@@ -165,6 +165,12 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0051](0051-variantes-mock-dev-prod-dos-apps-nativos.md) | Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod | `aprovado` (2026-12-13) |
 | [ADR-0057](0057-distribuicao-e-assinatura-dos-apps.md) | Distribuição da variante dev pelo Firebase App Distribution e assinatura de release na CI | `aprovado` (2026-12-13) |
 
+### Qualidade e testes (2026-12-13)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md) | E2E caixa preta contra o ambiente real (Maestro e Playwright sem mock, a partir de conta vazia) e login de teste por e-mail e senha atrás de toggle, só em dev | `proposto` (2026-12-13; regra decidida pelo responsável, `DEC-220` a `DEC-224`) |
+
 ## Relações importantes entre ADRs
 
 | ADR | Depende de / relaciona-se com |
@@ -198,6 +204,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0066**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0067**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

@@ -1,8 +1,8 @@
 ---
 id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
-deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
-afeta: [codigo, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md, 02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
+afeta: [codigo, codigo/e2e-mobile, codigo/e2e-web, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
 atualizado: 2026-12-13
 ---
 
@@ -19,11 +19,12 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda (
 3. **Um artefato, vários ambientes:** o artefato testado em `dev` é o mesmo promovido a `prod` (ADR-0009); testes não podem exigir rebuild.
 4. **Ambiente é parâmetro:** testes E2E recebem a URL base (`dev.my-family-pal.com`, `my-family-pal.com`, futuros `test.`/`performance-test.`) por variável, sem código específico de ambiente (RNF-MANUT-002).
 5. **Segurança e acessibilidade são testes, não revisões:** rodam no CI sempre que possível.
-6. **Dados de teste sintéticos:** nunca dados reais de usuários, nunca dados de saúde reais (`AGENTS.md`, regra 9).
+6. **Dados de teste sintéticos:** nunca dados reais de usuários, nunca dados de saúde reais (`AGENTS.md`, regra 9). No E2E, "sintético" quer dizer conta de teste criada pelo pré-voo e dados digitados pela própria jornada, no ambiente real; não quer dizer simulado.
 7. **Rastreabilidade:** todo teste que cobre um critério de aceite referencia o RF (nome do teste ou anotação, ex.: `[RF-IDF-CONVITE-001] Nome obrigatório`) e entra no [registro de validação](../validacoes/README.md) do RF, de onde a [matriz](../rastreabilidade/README.md) é gerada.
 8. **CI sem Mac nem dispositivo:** runner Linux; nada de macOS, emulador ou simulador na CI. O que depende disso roda localmente e deixa **evidência no PR** (seção 3.2).
 9. **Definition of Done no PR:** o template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)) lista os testes obrigatórios; o revisor não aprova sem ele preenchido (seção 3.3).
 10. **Local antes de `dev`:** mudança transversal é provada no [ambiente local](../../codigo/ambiente-local/README.md) antes do merge; o `dev` confirma o que só a AWS real mostra (ADR-0035, seção 7).
+11. **Simulado só abaixo do E2E (decisão do responsável, 2026-12-13, [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md), `DEC-220`):** testes de unidade, de componente e de estado (JVM/Roborazzi, Swift Testing/swift-snapshot-testing, Vitest, captura de design do web) podem usar adaptadores e dados simulados. **Maestro e Playwright são E2E e usam tudo real, sem nenhum mock, 100% caixa preta** (seção 2.7).
 
 ## 2. Pirâmide por tipo de componente
 
@@ -35,7 +36,7 @@ Define **o que** se testa em cada tipo de componente, **onde** cada teste roda (
 | Adaptadores e UI | Compose UI test na JVM (Robolectric) | Swift Testing + ViewInspector/snapshot (proposta) | Vitest + Testing Library | Vitest + `fastify.inject()` (rotas, erros RFC 9457, cabeçalhos); adaptadores DynamoDB com emulador/mocks |
 | Arquitetura (regras R1–R6 de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#4-como-cada-plataforma-verifica-as-regras), RNF-MANUT-010) | `./gradlew verifyArchitecture` (task Gradle própria; sem Konsist) | `scripts/verify.sh` (manifests + imports por pasta) | Teste Vitest de imports e `package.json` (`pnpm --filter <app> lint`; sem ESLint por causa do TS 7) | Teste Vitest `tests/architecture.test.ts` em `pnpm test`; serviço não depende de outro serviço |
 | Contrato | Cliente contra `codigo/contratos` | Idem | Cliente contra os schemas + **contrato de remotes MF** (2.2) | Provedor contra os schemas (2.5) |
-| Ponta a ponta | **Maestro** em emulador (`codigo/e2e-mobile`, **local**, no relatório da auditoria) | **Maestro** em simulador (**local**, no relatório da auditoria) | Playwright (CI headless; `dev` após deploy; local na mudança transversal) | Ambiente local (mudança transversal) e integração em `dev` |
+| Ponta a ponta (E2E caixa preta, seção 2.7) | **Maestro** em emulador, app `dev` contra a API de `dev` (`codigo/e2e-mobile`, **local**, no relatório da auditoria) | **Maestro** em simulador, app `dev` contra a API de `dev` (**local**, no relatório da auditoria) | **Playwright** contra o `web-app` publicado em `dev` (`codigo/e2e-web`; local e, depois, no `deploy-dev.yml`) | Exercitados pelas jornadas dos clientes; integração em `dev` |
 | Onde roda | CI Linux: unidade, Compose na JVM, arquitetura, lint, build debug. Local: instrumentados, benchmark, build de loja | CI Linux: regras e pacotes compatíveis com Linux (se houver). Local (Mac): `verify.sh`, `xcodebuild`, testes, build de loja | CI | CI (com DynamoDB Local no runner); `dev` |
 
 
@@ -71,7 +72,8 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 | Acessibilidade | axe-core em testes de componente e de página; Lighthouse CI (RNF-USAB-001, RNF-WEB-USAB-001) | PR |
 | Orçamento de bundle | Verificação de tamanho (<= 200 KB gzip na rota inicial, RNF-WEB-DESEMP-002) | PR |
 | Desempenho web | Lighthouse CI no PR; RUM em produção (RNF-WEB-DESEMP-001) | PR; prod |
-| E2E multi-navegador | Playwright em Chromium, Firefox e WebKit (RNF-COMPAT-003) | dev (após deploy) |
+| E2E caixa preta (seção 2.7) | Playwright contra o `web-app` publicado, com conta de teste criada pelo pré-voo (`codigo/e2e-web`); Chromium sempre, Firefox e WebKit na rodada multi-navegador (RNF-COMPAT-003) | dev (local antes do PR; após deploy quando entrar no `deploy-dev.yml`) |
+| Captura de design (não é E2E) | `capturar-web.cjs`: o Playwright só abre o app com adaptadores simulados e tira a foto de cada estado do roteiro, para a comparação com o protótipo | Local (G0) |
 | Dark mode, responsivo | Screenshots por tema e por largura (celular a desktop) | PR/dev |
 | Roteamento sob `/app` e SPA fallback | Teste de fumaça: `/`, `/app/`, `/app/any-route` (RNF-WEB-COMPAT-001) | dev, prod (sintético) |
 | Cabeçalhos de segurança | Verificação automática (CSP, HSTS; RNF-SEG-011, RNF-ADMIN-SEG-004) | dev |
@@ -141,16 +143,30 @@ Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de n
 
 Varredura de segredos (gitleaks), dependências (Dependabot/Renovate + auditoria do gerenciador), análise estática (CodeQL, proposta) e varredura dinâmica básica da borda em `dev` (OWASP ZAP baseline, proposta). Pentest externo antes do lançamento: pergunta em aberto (`PQ-057` em `08-governanca/backlog/perguntas-em-aberto.md`).
 
-### 2.7 Fim a fim (E2E) nos dois ambientes
+### 2.7 Fim a fim (E2E): caixa preta
+
+**Regra do responsável (2026-12-13, [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md), `DEC-220` a `DEC-224`, `RNF-MANUT-016`).** E2E é o que o **Maestro** (Android e iOS) e a suíte **Playwright** (`web-app`) fazem. Vale para os dois, sem exceção:
+
+1. **Tudo real, nenhum mock.** O teste roda o app `dev` (`com.myfamilypal.app.dev`) ou o `web-app` publicado, contra o Cognito e a API de `dev` (`https://dev.my-family-pal.com`). É proibido no E2E: variante `mock`, adaptador `Fake*`, flag `dev.fakeAdapters`, argumentos de lançamento `mfp.*`, personas, interceptar ou reescrever rede (`page.route`, proxy), escrever em tabela, forjar token e usar `x-dev-actor`.
+2. **Caixa preta.** O teste só conhece o que um cliente de fora conhece: a interface e a API pública. Seletores são os textos e papéis que a pessoa vê (do catálogo de textos); o teste não lê estado interno do app.
+3. **Sempre a partir de uma conta vazia.** Cada jornada começa pelo **pré-voo**: cria uma conta de teste nova por `CMD-CreateTestAccount` (`RF-IDF-TESTE-001`) e entra com e-mail e senha (`RF-IDF-TESTE-002`). A conta nasce sem termos aceitos e sem família; tudo o que a jornada precisa, ela cria pela interface. Uma segunda pessoa na jornada é outra conta de teste, preparada pela API pública com o token dela. Nenhuma jornada depende de dado deixado por outra, por semente ou por pessoa.
+4. **Máximo de cenários por iteração.** Uma jornada é longa e encadeada: cada passo aproveita o estado do anterior e confere os critérios de aceite por onde passa. **Não** se escreve um fluxo por tela nem por cenário. Antes de criar uma jornada, tente encaixar o cenário numa existente; jornada nova só quando o ponto de partida é incompatível (outro papel, outra conta, outro aparelho). A meta é o menor número de logins e de contas por módulo para o maior número de cenários cobertos. O nome da jornada cita todos os RFs que ela percorre.
+5. **Limpeza.** A jornada apaga as contas que criou (`CMD-DeleteTestAccount`), com sucesso ou falha; uma rotina diária em `dev` apaga o que sobrar depois de 24 h (`RF-IDF-TESTE-004`). Só contas do domínio de teste são tocadas.
+6. **Sem segredo no repositório.** A chave de teste chega por variável de ambiente (`MFP_E2E_TEST_KEY`, no `.env` local); a senha de cada conta é sorteada na execução.
+7. **O que o E2E não alcança fica no teste de estado**, com o motivo na matriz da auditoria: convite expirado (7 dias), erro de servidor, sem conexão no iOS, estados que dependem de data, e módulos que a variante `dev` ainda esconde (ADR-0051).
+
+Estrutura: [`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md) (`flows/<modulo>/NN-<jornada>.yaml`, pré-voo em `scripts/`) e [`codigo/e2e-web`](../../codigo/e2e-web/README.md) (`journeys/<modulo>/NN-<jornada>.spec.mjs`).
 
 | Ambiente | URL | O que roda | Quando |
 |---|---|---|---|
-| Local | `http://localhost:4000` (ambiente local, ADR-0035) | E2E web (Playwright) e mobile (emulador/simulador) das jornadas afetadas pela mudança, antes do merge | No PR, com evidência anexada |
-| `dev` | `dev.my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.dev.my-family-pal.com`) | Fumaça, E2E web com Playwright (no `deploy-dev.yml`), contrato, carga leve, segurança de borda, roteiro de fumaça do assistente (à mão, quando muda prompt ou modelo). **Mobile em `dev`**: localmente, emulador/simulador do desenvolvedor contra a API `dev` (links universais, login real), com evidência no PR | Após cada deploy em `dev` (merge em `main`) |
-| `prod` | `my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.my-family-pal.com`) | **Somente** fumaça e sintéticos de leitura (CloudWatch Synthetics): rotas estáticas, `/.well-known/*`, saúde da API, login de conta de teste dedicada; sem criar dados reais de famílias | Contínuo (SLO) e após deploy |
-| Futuros `test.`, `performance-test.` | `test.my-family-pal.com` etc. | `performance-test` receberia carga (k6) em escala; `test` receberia E2E pesado sem competir com `dev` | Sem retrabalho: só novo parâmetro |
+| `dev` | `dev.my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.dev.my-family-pal.com`) | **E2E caixa preta**: Maestro (emulador e simulador do desenvolvedor, app `dev`) e Playwright (`web-app` publicado). Mais fumaça, contrato, carga leve, segurança de borda e o roteiro de fumaça do assistente (à mão, quando muda prompt ou modelo) | Antes do PR (G0, local) nos módulos que o diff toca; após cada deploy em `dev` quando a suíte web entrar no `deploy-dev.yml` |
+| Local | `http://localhost:4000` (ambiente local, ADR-0035) | Ensaio de mudança transversal antes do merge (serviços e frontends da worktree). **Não é E2E** e não substitui a jornada em `dev`: o login é o emissor OIDC local | No PR de mudança transversal |
+| `prod` | `my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.my-family-pal.com`) | **Somente** fumaça e sintéticos de leitura (CloudWatch Synthetics): rotas estáticas, `/.well-known/*`, saúde da API. O login de teste por senha **não existe** em prod (`RNF-SEG-019`); sem criar dados de famílias | Contínuo (SLO) e após deploy |
+| Futuros `test.`, `performance-test.` | `test.my-family-pal.com` etc. | `performance-test` receberia carga (k6) em escala; `test` receberia o E2E sem competir com `dev` (a URL é parâmetro: `MFP_E2E_BASE_URL`) | Sem retrabalho: só novo parâmetro |
 
-Jornadas E2E mínimas da Fase 0 (todas derivadas dos RF): (1) primeiro login e criação de família; (2) convidar adulto, compartilhar link, aceitar em outro dispositivo/conta; (3) abrir link sem app instalado (fallback web e lojas); (4) adicionar dependente sem conta e vincular conta depois; (5) promover/rebaixar administrador e sair da família; (6) mesmas ações pelo assistente, incluindo confirmação; (7) backoffice: buscar família e ver ação auditada.
+Um PR que muda serviço ou infraestrutura só tem o E2E valendo depois que a mudança está em `dev`; até lá, o G0 registra a jornada como "aguardando deploy" e o PR diz isso.
+
+Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (1) primeiro login, termos, criação da família, gestão da família, convite criado, corrigido e cancelado, dependente, perfil próprio, sair, entrar de novo e excluir a conta; (2) convidar adulto, aceitar com outra conta, promover, rebaixar e remover; (3) convite indisponível e vínculo de conta de dependente; (4) navegação principal e dados guardados; (5) mesmas ações pelo assistente, incluindo confirmação, quando o módulo 04 estiver em `dev`; (6) backoffice: buscar família e ver ação auditada.
 
 ### 2.8 Acessibilidade, dark mode, foldable/tablet, desempenho
 
@@ -187,12 +203,13 @@ Decisão do responsável (2026-12-10, [ADR-0044](../../03-arquitetura/01-sistema
 |---|---|
 | Testes de cada componente afetado, por RF (unidade, contrato, Compose na JVM, Swift Testing, Vitest) | Suítes da `config.json` do módulo (`testes --executar`), JUnit em `_local/testes/` |
 | Capturas de estado de tela nativas (tamanhos de tela, claro e escuro) | Roborazzi (Android, JVM) e swift-snapshot-testing (iOS, simulador), importados pelo nome |
-| Fluxos ponta a ponta nos apps, com captura e vídeo | Maestro em emulador e simulador ([`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md)) |
-| Capturas e vídeos do web | Playwright pelo `roteiro-de-captura.json` (`capturar-web.cjs`) |
-| Aderência de cada captura ao protótipo aprovado, com limiar mínimo | `comparar-design.cjs` (protótipo de `05-design/telas` × captura; `aderencia_minima` na `config.json`) |
+| Jornadas E2E nos apps contra `dev`, com captura e vídeo (evidência de execução; **não** comparadas com o protótipo) | Maestro em emulador e simulador, app `dev` ([`codigo/e2e-mobile`](../../codigo/e2e-mobile/README.md)) |
+| Jornadas E2E do web contra `dev` (evidência de execução) | Playwright ([`codigo/e2e-web`](../../codigo/e2e-web/README.md)) |
+| Capturas de estado do web (com adaptadores simulados) | Captura de design pelo `roteiro-de-captura.json` (`capturar-web.cjs`) |
+| Aderência de cada **captura de estado** ao protótipo aprovado, com limiar mínimo | `comparar-design.cjs` (protótipo de `05-design/telas` × captura; `aderencia_minima` na `config.json`); capturas de origem `maestro` e `playwright-e2e` ficam fora (ADR-0066) |
 | Registro de validação, base e ⚠ revalidar, specs | `06-qualidade/validacoes`, `11-especificacoes` |
 
-O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos; os binários ficam em `_local/` (fora do git) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
+O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos (simulados nas capturas de estado; contas de teste no E2E); os binários ficam em `_local/` (fora do git) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
 
 Fora de módulo, a evidência continua no template: build de loja (versão/build, faixa interna/TestFlight, mapeamento/dSYM), roteiro de fumaça do assistente com `--llm dev` quando o PR muda prompt, modelo ou catálogo de ferramentas (o que foi pedido e o que aconteceu, em texto) e mudança só de infraestrutura.
 
@@ -207,7 +224,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | Portão | Posição | Critério para passar | Bloqueia |
 |---|---|---|---|
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
-| G0 — Antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate <modulo>` sem bloqueio para os RFs que o diff toca: testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas do roteiro (nativas, Maestro, Playwright) atualizadas em cada plataforma de UI afetada; **aderência ao protótipo ≥ limiar** em cada captura (ADR-0044) | Abertura do PR |
+| G0 — Antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate <modulo>` sem bloqueio para os RFs que o diff toca: testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas de estado do roteiro (Roborazzi, swift-snapshot-testing, captura de design do web) atualizadas em cada plataforma de UI afetada, com **aderência ao protótipo ≥ limiar** (ADR-0044); **jornadas E2E do módulo (Maestro e Playwright) passando contra `dev`** (ADR-0066) | Abertura do PR |
 | G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done), **resultado do G0 e link do relatório da auditoria de desenvolvimento** no último commit; instrumentados Android (API 30 e atual) e iOS no simulador (iOS 26 e atual) cobertos pelas suítes do relatório; fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
 | G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; sintéticos. O assistente não tem portão automático com modelo de verdade (ADR-0053): mudança de prompt ou de modelo passa pelo roteiro de fumaça à mão e pela leitura dos sinais | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
@@ -217,7 +234,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 
 ## 5. Estrutura de testes no repositório (proposta)
 
-Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035), reaproveitados pelos E2E. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
+Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); E2E em `codigo/e2e-mobile` (Maestro) e `codigo/e2e-web` (Playwright), sem semente: cada jornada cria a própria conta (seção 2.7); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035) servem só ao ensaio local. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
 
 ## Perguntas em aberto
 
