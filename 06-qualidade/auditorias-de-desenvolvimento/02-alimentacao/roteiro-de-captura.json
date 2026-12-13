@@ -1,0 +1,2313 @@
+{
+ "descricao": "O que capturar para provar visualmente o módulo 02, um item por estado de protótipo (81). Mesmo formato do roteiro do módulo 01. `criterios` liga a captura ao cenário do RF (`C03`, ou `RF-…:C03` quando o item prova mais de um RF); os cenários sem estado próprio estão em `cenarios_sem_estado` da config.json, com o motivo. `web.rota` segue a proposta de módulos da spec (diário, metas e restrições em `foods`); `web.passos` entra com a implementação do web, que abre caminho (regra 22). O leitor de código de barras só existe nos apps. Dados sempre sintéticos: `01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json`.",
+ "capturas": [
+  {
+   "id": "adicionar-alimento-busca",
+   "tela": "AdicionarAlimento",
+   "estado": "busca",
+   "rfs": [
+    "RF-ALI-DIARIO-003",
+    "RF-ALI-DIARIO-009",
+    "RF-ALI-DIARIO-005",
+    "RF-ALI-DIARIO-014",
+    "RF-ALI-ALIMENTO-001"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-003:C03",
+    "RF-ALI-DIARIO-009:C02",
+    "RF-ALI-DIARIO-005:C02",
+    "RF-ALI-DIARIO-014:C05"
+   ],
+   "descricao": "Busca com recentes e consumo do dia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `busca` do protótipo: Busca com recentes e consumo do dia"
+  },
+  {
+   "id": "adicionar-alimento-resultados",
+   "tela": "AdicionarAlimento",
+   "estado": "resultados",
+   "rfs": [
+    "RF-ALI-ALIMENTO-001",
+    "RF-ALI-ALIMENTO-015"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-001:C01",
+    "RF-ALI-ALIMENTO-015:C01",
+    "RF-ALI-ALIMENTO-015:C02"
+   ],
+   "descricao": "Resultados: família e catálogo base, com selo verificado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `resultados` do protótipo: Resultados: família e catálogo base, com selo verificado"
+  },
+  {
+   "id": "adicionar-alimento-favoritos",
+   "tela": "AdicionarAlimento",
+   "estado": "favoritos",
+   "rfs": [
+    "RF-ALI-DIARIO-009"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Favoritos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `favoritos` do protótipo: Favoritos"
+  },
+  {
+   "id": "adicionar-alimento-escolhidos",
+   "tela": "AdicionarAlimento",
+   "estado": "escolhidos",
+   "rfs": [
+    "RF-ALI-DIARIO-017"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Vários escolhidos de uma vez",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `escolhidos` do protótipo: Vários escolhidos de uma vez"
+  },
+  {
+   "id": "adicionar-alimento-descartar",
+   "tela": "AdicionarAlimento",
+   "estado": "descartar",
+   "rfs": [
+    "RF-ALI-DIARIO-017"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Sair com itens escolhidos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `descartar` do protótipo: Sair com itens escolhidos"
+  },
+  {
+   "id": "adicionar-alimento-registrado",
+   "tela": "AdicionarAlimento",
+   "estado": "registrado",
+   "rfs": [
+    "RF-ALI-DIARIO-017",
+    "RF-ALI-DIARIO-003"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-017:C01"
+   ],
+   "descricao": "Itens registrados",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `registrado` do protótipo: Itens registrados"
+  },
+  {
+   "id": "adicionar-alimento-cadastrar",
+   "tela": "AdicionarAlimento",
+   "estado": "cadastrar",
+   "rfs": [
+    "RF-ALI-DIARIO-003",
+    "RF-ALI-ALIMENTO-005",
+    "RF-ALI-RECEITA-003"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-003:C04"
+   ],
+   "descricao": "Cadastrar: alimento ou receita",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `cadastrar` do protótipo: Cadastrar: alimento ou receita"
+  },
+  {
+   "id": "adicionar-alimento-sem-resultado",
+   "tela": "AdicionarAlimento",
+   "estado": "semResultado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-001",
+    "RF-ALI-ALIMENTO-005"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-001:C02"
+   ],
+   "descricao": "Nada encontrado: cadastrar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `semResultado` do protótipo: Nada encontrado: cadastrar"
+  },
+  {
+   "id": "adicionar-alimento-detalhe",
+   "tela": "AdicionarAlimento",
+   "estado": "detalhe",
+   "rfs": [
+    "RF-ALI-DIARIO-003",
+    "RF-ALI-ALIMENTO-003",
+    "RF-ALI-ALIMENTO-010",
+    "RF-ALI-ALIMENTO-013",
+    "RF-ALI-ALIMENTO-014"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-003:C01",
+    "RF-ALI-DIARIO-003:C02",
+    "RF-ALI-ALIMENTO-003:C01",
+    "RF-ALI-ALIMENTO-010:C01",
+    "RF-ALI-ALIMENTO-013:C01",
+    "RF-ALI-ALIMENTO-014:C01"
+   ],
+   "descricao": "Detalhe e Quanto?",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `detalhe` do protótipo: Detalhe e Quanto?"
+  },
+  {
+   "id": "adicionar-alimento-liquido",
+   "tela": "AdicionarAlimento",
+   "estado": "liquido",
+   "rfs": [
+    "RF-ALI-ALIMENTO-010",
+    "RF-ALI-ALIMENTO-011"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-010:C02"
+   ],
+   "descricao": "Alimento líquido em mL",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `liquido` do protótipo: Alimento líquido em mL"
+  },
+  {
+   "id": "adicionar-alimento-receita",
+   "tela": "AdicionarAlimento",
+   "estado": "receita",
+   "rfs": [
+    "RF-ALI-DIARIO-005",
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-005:C01",
+    "RF-ALI-RESTRICAO-005:C02"
+   ],
+   "descricao": "Registrar uma receita da família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `receita` do protótipo: Registrar uma receita da família"
+  },
+  {
+   "id": "adicionar-alimento-aviso",
+   "tela": "AdicionarAlimento",
+   "estado": "aviso",
+   "rfs": [
+    "RF-ALI-RESTRICAO-005",
+    "RF-ALI-DIARIO-003"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-005:C01",
+    "RF-ALI-DIARIO-003:C06"
+   ],
+   "descricao": "Aviso de restrição antes de registrar, não bloqueia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `aviso` do protótipo: Aviso de restrição antes de registrar, não bloqueia"
+  },
+  {
+   "id": "adicionar-alimento-leitor",
+   "tela": "AdicionarAlimento",
+   "estado": "leitor",
+   "rfs": [
+    "RF-ALI-DIARIO-004",
+    "RF-ALI-ALIMENTO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-004:C01",
+    "RF-ALI-DIARIO-004:C02",
+    "RF-ALI-ALIMENTO-002:C01"
+   ],
+   "descricao": "Leitor de código de barras",
+   "plataformas": [
+    "and",
+    "ios"
+   ],
+   "como_chegar": "AdicionarAlimento, estado `leitor` do protótipo: Leitor de código de barras"
+  },
+  {
+   "id": "adicionar-alimento-digitar-codigo",
+   "tela": "AdicionarAlimento",
+   "estado": "digitarCodigo",
+   "rfs": [
+    "RF-ALI-DIARIO-004",
+    "RF-ALI-ALIMENTO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-004:C03",
+    "RF-ALI-ALIMENTO-002:C02",
+    "RF-ALI-ALIMENTO-002:C03"
+   ],
+   "descricao": "Digitar o código (web e sem câmera)",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)"
+  },
+  {
+   "id": "adicionar-alimento-nao-encontrado",
+   "tela": "AdicionarAlimento",
+   "estado": "naoEncontrado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-008",
+    "RF-ALI-DIARIO-004"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-008:C01",
+    "RF-ALI-DIARIO-004:C04"
+   ],
+   "descricao": "Código não encontrado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado"
+  },
+  {
+   "id": "adicionar-alimento-calorias-rapidas",
+   "tela": "AdicionarAlimento",
+   "estado": "caloriasRapidas",
+   "rfs": [
+    "RF-ALI-DIARIO-007"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Calorias rápidas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary/add",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "AdicionarAlimento, estado `caloriasRapidas` do protótipo: Calorias rápidas"
+  },
+  {
+   "id": "alimentos-lista",
+   "tela": "Alimentos",
+   "estado": "lista",
+   "rfs": [
+    "RF-ALI-ALIMENTO-001",
+    "RF-ALI-ALIMENTO-012",
+    "RF-ALI-ALIMENTO-015"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-001:C01",
+    "RF-ALI-ALIMENTO-012:C02",
+    "RF-ALI-ALIMENTO-015:C01"
+   ],
+   "descricao": "Catálogo: família e base, por categoria",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `lista` do protótipo: Catálogo: família e base, por categoria"
+  },
+  {
+   "id": "alimentos-vazio-familia",
+   "tela": "Alimentos",
+   "estado": "vazioFamilia",
+   "rfs": [
+    "RF-ALI-ALIMENTO-001"
+   ],
+   "criterios": [],
+   "descricao": "Sem alimentos da família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `vazioFamilia` do protótipo: Sem alimentos da família"
+  },
+  {
+   "id": "alimentos-detalhe-base",
+   "tela": "Alimentos",
+   "estado": "detalheBase",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003",
+    "RF-ALI-ALIMENTO-006",
+    "RF-ALI-ALIMENTO-013",
+    "RF-ALI-ALIMENTO-014",
+    "RF-ALI-RESTRICAO-006",
+    "RF-ALI-ALIMENTO-015",
+    "RF-ALI-ALIMENTO-010",
+    "RF-ALI-ALIMENTO-011"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-003:C01",
+    "RF-ALI-ALIMENTO-006:C02",
+    "RF-ALI-ALIMENTO-013:C01",
+    "RF-ALI-ALIMENTO-014:C01",
+    "RF-ALI-RESTRICAO-006:C02"
+   ],
+   "descricao": "Alimento do catálogo base, só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheBase` do protótipo: Alimento do catálogo base, só leitura"
+  },
+  {
+   "id": "alimentos-adicionado",
+   "tela": "Alimentos",
+   "estado": "adicionado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-004"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Adicionado à família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `adicionado` do protótipo: Adicionado à família"
+  },
+  {
+   "id": "alimentos-detalhe-familia",
+   "tela": "Alimentos",
+   "estado": "detalheFamilia",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003",
+    "RF-ALI-ALIMENTO-013",
+    "RF-ALI-ALIMENTO-015",
+    "RF-ALI-RESTRICAO-006"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-003:C01",
+    "RF-ALI-ALIMENTO-013:C02",
+    "RF-ALI-ALIMENTO-015:C02"
+   ],
+   "descricao": "Alimento da família, com alérgenos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
+  },
+  {
+   "id": "alimentos-acoes",
+   "tela": "Alimentos",
+   "estado": "acoes",
+   "rfs": [
+    "RF-ALI-ALIMENTO-006",
+    "RF-ALI-ALIMENTO-007"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-006:C01"
+   ],
+   "descricao": "Ações do alimento da família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `acoes` do protótipo: Ações do alimento da família"
+  },
+  {
+   "id": "alimentos-criar",
+   "tela": "Alimentos",
+   "estado": "criar",
+   "rfs": [
+    "RF-ALI-ALIMENTO-005",
+    "RF-ALI-ALIMENTO-011",
+    "RF-ALI-ALIMENTO-012",
+    "RF-ALI-ALIMENTO-013"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-005:C01",
+    "RF-ALI-ALIMENTO-011:C01",
+    "RF-ALI-ALIMENTO-012:C01",
+    "RF-ALI-ALIMENTO-013:C03"
+   ],
+   "descricao": "Cadastrar alimento por 100 g ou 100 mL",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criar` do protótipo: Cadastrar alimento por 100 g ou 100 mL"
+  },
+  {
+   "id": "alimentos-criar-porcao",
+   "tela": "Alimentos",
+   "estado": "criarPorcao",
+   "rfs": [
+    "RF-ALI-ALIMENTO-016"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Cadastrar com a porção do rótulo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarPorcao` do protótipo: Cadastrar com a porção do rótulo"
+  },
+  {
+   "id": "alimentos-medidas",
+   "tela": "Alimentos",
+   "estado": "medidas",
+   "rfs": [
+    "RF-ALI-ALIMENTO-010"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Medidas do alimento",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `medidas` do protótipo: Medidas do alimento"
+  },
+  {
+   "id": "alimentos-alergenos",
+   "tela": "Alimentos",
+   "estado": "alergenos",
+   "rfs": [
+    "RF-ALI-RESTRICAO-006"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alérgenos e dietas do alimento",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `alergenos` do protótipo: Alérgenos e dietas do alimento"
+  },
+  {
+   "id": "alimentos-excluir",
+   "tela": "Alimentos",
+   "estado": "excluir",
+   "rfs": [
+    "RF-ALI-ALIMENTO-007"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Excluir alimento da família",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `excluir` do protótipo: Excluir alimento da família"
+  },
+  {
+   "id": "cardapio-semana",
+   "tela": "Cardapio",
+   "estado": "semana",
+   "rfs": [
+    "RF-ALI-CARDAPIO-001",
+    "RF-ALI-CARDAPIO-003",
+    "RF-ALI-CARDAPIO-008"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-001:C01",
+    "RF-ALI-CARDAPIO-003:C01",
+    "RF-ALI-CARDAPIO-003:C02",
+    "RF-ALI-CARDAPIO-003:C03",
+    "RF-ALI-CARDAPIO-008:C01"
+   ],
+   "descricao": "Semana aprovada com a cobertura das metas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semana` do protótipo: Semana aprovada com a cobertura das metas"
+  },
+  {
+   "id": "cardapio-vazio",
+   "tela": "Cardapio",
+   "estado": "vazio",
+   "rfs": [
+    "RF-ALI-CARDAPIO-001",
+    "RF-ALI-CARDAPIO-002",
+    "RF-ALI-CARDAPIO-012"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-001:C02"
+   ],
+   "descricao": "Semana sem cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `vazio` do protótipo: Semana sem cardápio"
+  },
+  {
+   "id": "cardapio-gerar",
+   "tela": "Cardapio",
+   "estado": "gerar",
+   "rfs": [
+    "RF-ALI-CARDAPIO-002",
+    "RF-ALI-CARDAPIO-006",
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-002:C01",
+    "RF-ALI-CARDAPIO-006:C01",
+    "RF-ALI-CARDAPIO-006:C02",
+    "RF-ALI-RESTRICAO-004:C01",
+    "RF-ALI-RESTRICAO-004:C02"
+   ],
+   "descricao": "Gerar e substituir o rascunho",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `gerar` do protótipo: Gerar e substituir o rascunho"
+  },
+  {
+   "id": "cardapio-gerando",
+   "tela": "Cardapio",
+   "estado": "gerando",
+   "rfs": [
+    "RF-ALI-CARDAPIO-002"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Gerando",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `gerando` do protótipo: Gerando"
+  },
+  {
+   "id": "cardapio-rascunho",
+   "tela": "Cardapio",
+   "estado": "rascunho",
+   "rfs": [
+    "RF-ALI-CARDAPIO-005"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Rascunho para aprovar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `rascunho` do protótipo: Rascunho para aprovar"
+  },
+  {
+   "id": "cardapio-avisos",
+   "tela": "Cardapio",
+   "estado": "avisos",
+   "rfs": [
+    "RF-ALI-CARDAPIO-009",
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-009:C01",
+    "RF-ALI-RESTRICAO-004:C03"
+   ],
+   "descricao": "Metas não atendidas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `avisos` do protótipo: Metas não atendidas"
+  },
+  {
+   "id": "cardapio-aprovar",
+   "tela": "Cardapio",
+   "estado": "aprovar",
+   "rfs": [
+    "RF-ALI-CARDAPIO-005"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Aprovar o cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `aprovar` do protótipo: Aprovar o cardápio"
+  },
+  {
+   "id": "cardapio-aprovado",
+   "tela": "Cardapio",
+   "estado": "aprovado",
+   "rfs": [
+    "RF-ALI-CARDAPIO-005"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Cardápio aprovado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `aprovado` do protótipo: Cardápio aprovado"
+  },
+  {
+   "id": "cardapio-refeicao",
+   "tela": "Cardapio",
+   "estado": "refeicao",
+   "rfs": [
+    "RF-ALI-CARDAPIO-004",
+    "RF-ALI-RESTRICAO-004"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-004:C01",
+    "RF-ALI-CARDAPIO-004:C02",
+    "RF-ALI-RESTRICAO-004:C04"
+   ],
+   "descricao": "Ajustar uma refeição, restrição de quem come",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicao` do protótipo: Ajustar uma refeição, restrição de quem come"
+  },
+  {
+   "id": "cardapio-duplicar-refeicao",
+   "tela": "Cardapio",
+   "estado": "duplicarRefeicao",
+   "rfs": [
+    "RF-ALI-CARDAPIO-010"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Repetir uma refeição em outros dias",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `duplicarRefeicao` do protótipo: Repetir uma refeição em outros dias"
+  },
+  {
+   "id": "cardapio-duplicar-semana",
+   "tela": "Cardapio",
+   "estado": "duplicarSemana",
+   "rfs": [
+    "RF-ALI-CARDAPIO-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Repetir uma semana anterior",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `duplicarSemana` do protótipo: Repetir uma semana anterior"
+  },
+  {
+   "id": "cardapio-semana-passada",
+   "tela": "Cardapio",
+   "estado": "semanaPassada",
+   "rfs": [
+    "RF-ALI-CARDAPIO-008"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Semana passada, só consulta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaPassada` do protótipo: Semana passada, só consulta"
+  },
+  {
+   "id": "cardapio-hoje",
+   "tela": "Cardapio",
+   "estado": "hoje",
+   "rfs": [
+    "RF-ALI-CARDAPIO-011"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Cardápio de hoje e amanhã",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "diario-hoje",
+   "tela": "Diario",
+   "estado": "hoje",
+   "rfs": [
+    "RF-ALI-DIARIO-001",
+    "RF-ALI-DIARIO-013",
+    "RF-ALI-DIARIO-014",
+    "RF-ALI-DIARIO-016",
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-001:C01",
+    "RF-ALI-DIARIO-013:C01",
+    "RF-ALI-DIARIO-014:C01",
+    "RF-ALI-DIARIO-014:C02",
+    "RF-ALI-DIARIO-016:C01",
+    "RF-ALI-DIARIO-006:C03"
+   ],
+   "descricao": "Hoje, com meta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `hoje` do protótipo: Hoje, com meta"
+  },
+  {
+   "id": "diario-menu-add",
+   "tela": "Diario",
+   "estado": "menuAdd",
+   "rfs": [
+    "RF-ALI-DIARIO-015"
+   ],
+   "criterios": [
+    "C01",
+    "C03"
+   ],
+   "descricao": "Botão Adicionar: escolher a refeição ou exercício",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `menuAdd` do protótipo: Botão Adicionar: escolher a refeição ou exercício"
+  },
+  {
+   "id": "diario-refeicao",
+   "tela": "Diario",
+   "estado": "refeicao",
+   "rfs": [
+    "RF-ALI-DIARIO-016"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Detalhe da refeição",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `refeicao` do protótipo: Detalhe da refeição"
+  },
+  {
+   "id": "diario-item-acoes",
+   "tela": "Diario",
+   "estado": "itemAcoes",
+   "rfs": [
+    "RF-ALI-DIARIO-008"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ações de um registro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `itemAcoes` do protótipo: Ações de um registro"
+  },
+  {
+   "id": "diario-editar",
+   "tela": "Diario",
+   "estado": "editar",
+   "rfs": [
+    "RF-ALI-DIARIO-008"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Alterar um registro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `editar` do protótipo: Alterar um registro"
+  },
+  {
+   "id": "diario-removido",
+   "tela": "Diario",
+   "estado": "removido",
+   "rfs": [
+    "RF-ALI-DIARIO-008"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Registro removido, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `removido` do protótipo: Registro removido, com Desfazer"
+  },
+  {
+   "id": "diario-comi-planejado",
+   "tela": "Diario",
+   "estado": "comiPlanejado",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Comi o planejado: jantar do cardápio registrado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `comiPlanejado` do protótipo: Comi o planejado: jantar do cardápio registrado"
+  },
+  {
+   "id": "diario-copiar-refeicao",
+   "tela": "Diario",
+   "estado": "copiarRefeicao",
+   "rfs": [
+    "RF-ALI-DIARIO-010"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Copiar refeição de outro dia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `copiarRefeicao` do protótipo: Copiar refeição de outro dia"
+  },
+  {
+   "id": "diario-copiado",
+   "tela": "Diario",
+   "estado": "copiado",
+   "rfs": [
+    "RF-ALI-DIARIO-010"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Refeição copiada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `copiado` do protótipo: Refeição copiada"
+  },
+  {
+   "id": "diario-ontem",
+   "tela": "Diario",
+   "estado": "ontem",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Outro dia: ontem",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `ontem` do protótipo: Outro dia: ontem"
+  },
+  {
+   "id": "diario-futuro",
+   "tela": "Diario",
+   "estado": "futuro",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "C03",
+    "C04"
+   ],
+   "descricao": "Dia futuro: o planejado e o consumo estimado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `futuro` do protótipo: Dia futuro: o planejado e o consumo estimado"
+  },
+  {
+   "id": "diario-acima",
+   "tela": "Diario",
+   "estado": "acima",
+   "rfs": [
+    "RF-ALI-DIARIO-001",
+    "RF-ALI-DIARIO-014"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-001:C02",
+    "RF-ALI-DIARIO-014:C03"
+   ],
+   "descricao": "Acima da meta, sem cor de erro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `acima` do protótipo: Acima da meta, sem cor de erro"
+  },
+  {
+   "id": "diario-nutrientes",
+   "tela": "Diario",
+   "estado": "nutrientes",
+   "rfs": [
+    "RF-ALI-DIARIO-012"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Nutrientes do dia com parcial",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `nutrientes` do protótipo: Nutrientes do dia com parcial"
+  },
+  {
+   "id": "diario-marina",
+   "tela": "Diario",
+   "estado": "marina",
+   "rfs": [
+    "RF-ALI-DIARIO-011"
+   ],
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "descricao": "Diário de outro adulto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `marina` do protótipo: Diário de outro adulto"
+  },
+  {
+   "id": "diario-lia",
+   "tela": "Diario",
+   "estado": "lia",
+   "rfs": [
+    "RF-ALI-DIARIO-011",
+    "RF-ALI-DIARIO-001",
+    "RF-ALI-DIARIO-013",
+    "RF-ALI-DIARIO-014",
+    "RF-ALI-DIARIO-016",
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-011:C01",
+    "RF-ALI-DIARIO-001:C03",
+    "RF-ALI-DIARIO-013:C03",
+    "RF-ALI-DIARIO-014:C04",
+    "RF-ALI-DIARIO-016:C03"
+   ],
+   "descricao": "Diário do dependente, sem meta, aviso de alergia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `lia` do protótipo: Diário do dependente, sem meta, aviso de alergia"
+  },
+  {
+   "id": "diario-sem-conexao",
+   "tela": "Diario",
+   "estado": "semConexao",
+   "rfs": [
+    "RF-ALI-DIARIO-003",
+    "RF-ALI-DIARIO-008"
+   ],
+   "criterios": [],
+   "descricao": "Sem conexão: só leitura",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `semConexao` do protótipo: Sem conexão: só leitura"
+  },
+  {
+   "id": "diario-mais-acoes",
+   "tela": "Diario",
+   "estado": "maisAcoes",
+   "rfs": [
+    "RF-ALI-DIARIO-001"
+   ],
+   "criterios": [],
+   "descricao": "Mais ações do diário",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/diary",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `maisAcoes` do protótipo: Mais ações do diário"
+  },
+  {
+   "id": "meta-nutricional-ver",
+   "tela": "MetaNutricional",
+   "estado": "ver",
+   "rfs": [
+    "RF-ALI-MACRO-003"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ver a meta e quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `ver` do protótipo: Ver a meta e quem vê"
+  },
+  {
+   "id": "meta-nutricional-sem",
+   "tela": "MetaNutricional",
+   "estado": "sem",
+   "rfs": [
+    "RF-ALI-MACRO-003",
+    "RF-ALI-MACRO-001"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-003:C02"
+   ],
+   "descricao": "Sem meta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `sem` do protótipo: Sem meta"
+  },
+  {
+   "id": "meta-nutricional-gramas",
+   "tela": "MetaNutricional",
+   "estado": "gramas",
+   "rfs": [
+    "RF-ALI-MACRO-001",
+    "RF-ALI-MACRO-004"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-001:C01",
+    "RF-ALI-MACRO-004:C01"
+   ],
+   "descricao": "Definir ou alterar em gramas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: Definir ou alterar em gramas"
+  },
+  {
+   "id": "meta-nutricional-percentual",
+   "tela": "MetaNutricional",
+   "estado": "percentual",
+   "rfs": [
+    "RF-ALI-MACRO-009",
+    "RF-ALI-MACRO-011"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-009:C01",
+    "RF-ALI-MACRO-009:C03",
+    "RF-ALI-MACRO-009:C04",
+    "RF-ALI-MACRO-011:C01",
+    "RF-ALI-MACRO-011:C02"
+   ],
+   "descricao": "Calorias e % com restaurar padrão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão"
+  },
+  {
+   "id": "meta-nutricional-sugerida",
+   "tela": "MetaNutricional",
+   "estado": "sugerida",
+   "rfs": [
+    "RF-ALI-MACRO-010"
+   ],
+   "criterios": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06"
+   ],
+   "descricao": "Meta sugerida pelo objetivo de peso",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `sugerida` do protótipo: Meta sugerida pelo objetivo de peso"
+  },
+  {
+   "id": "meta-nutricional-antiga",
+   "tela": "MetaNutricional",
+   "estado": "antiga",
+   "rfs": [
+    "RF-ALI-MACRO-012"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Meta sugerida ficou antiga",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `antiga` do protótipo: Meta sugerida ficou antiga"
+  },
+  {
+   "id": "meta-nutricional-dependente",
+   "tela": "MetaNutricional",
+   "estado": "dependente",
+   "rfs": [
+    "RF-ALI-MACRO-002",
+    "RF-ALI-MACRO-010"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-002:C01",
+    "RF-ALI-MACRO-002:C02",
+    "RF-ALI-MACRO-010:C09"
+   ],
+   "descricao": "Meta do dependente",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `dependente` do protótipo: Meta do dependente"
+  },
+  {
+   "id": "meta-nutricional-outro-adulto",
+   "tela": "MetaNutricional",
+   "estado": "outroAdulto",
+   "rfs": [
+    "RF-ALI-MACRO-003"
+   ],
+   "criterios": [],
+   "descricao": "Meta de outro adulto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `outroAdulto` do protótipo: Meta de outro adulto"
+  },
+  {
+   "id": "meta-nutricional-historico",
+   "tela": "MetaNutricional",
+   "estado": "historico",
+   "rfs": [
+    "RF-ALI-MACRO-008"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Histórico de alterações",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `historico` do protótipo: Histórico de alterações"
+  },
+  {
+   "id": "meta-nutricional-remover",
+   "tela": "MetaNutricional",
+   "estado": "remover",
+   "rfs": [
+    "RF-ALI-MACRO-005"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Remover a meta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/targets",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `remover` do protótipo: Remover a meta"
+  },
+  {
+   "id": "receitas-lista",
+   "tela": "Receitas",
+   "estado": "lista",
+   "rfs": [
+    "RF-ALI-RECEITA-001",
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-001:C01",
+    "RF-ALI-RECEITA-001:C02",
+    "RF-ALI-RESTRICAO-005:C02"
+   ],
+   "descricao": "Receitas da família, com aviso de restrição",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `lista` do protótipo: Receitas da família, com aviso de restrição"
+  },
+  {
+   "id": "receitas-vazio",
+   "tela": "Receitas",
+   "estado": "vazio",
+   "rfs": [
+    "RF-ALI-RECEITA-001"
+   ],
+   "criterios": [
+    "C03"
+   ],
+   "descricao": "Sem receitas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `vazio` do protótipo: Sem receitas"
+  },
+  {
+   "id": "receitas-detalhe",
+   "tela": "Receitas",
+   "estado": "detalhe",
+   "rfs": [
+    "RF-ALI-RECEITA-002",
+    "RF-ALI-RECEITA-009"
+   ],
+   "criterios": [
+    "RF-ALI-RECEITA-002:C01",
+    "RF-ALI-RECEITA-009:C01",
+    "RF-ALI-RECEITA-009:C02"
+   ],
+   "descricao": "Receita: ingredientes, valores e nutrientes por porção",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `detalhe` do protótipo: Receita: ingredientes, valores e nutrientes por porção"
+  },
+  {
+   "id": "receitas-acoes",
+   "tela": "Receitas",
+   "estado": "acoes",
+   "rfs": [
+    "RF-ALI-RECEITA-004",
+    "RF-ALI-RECEITA-005"
+   ],
+   "criterios": [],
+   "descricao": "Ações da receita",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Ações da receita"
+  },
+  {
+   "id": "receitas-criar",
+   "tela": "Receitas",
+   "estado": "criar",
+   "rfs": [
+    "RF-ALI-RECEITA-003"
+   ],
+   "criterios": [
+    "C01",
+    "C04"
+   ],
+   "descricao": "Criar receita com as refeições em que se aplica",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `criar` do protótipo: Criar receita com as refeições em que se aplica"
+  },
+  {
+   "id": "receitas-ingrediente",
+   "tela": "Receitas",
+   "estado": "ingrediente",
+   "rfs": [
+    "RF-ALI-RECEITA-008"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Ingrediente numa medida do alimento",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: Ingrediente numa medida do alimento"
+  },
+  {
+   "id": "receitas-editar",
+   "tela": "Receitas",
+   "estado": "editar",
+   "rfs": [
+    "RF-ALI-RECEITA-004"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Editar receita",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `editar` do protótipo: Editar receita"
+  },
+  {
+   "id": "receitas-excluir",
+   "tela": "Receitas",
+   "estado": "excluir",
+   "rfs": [
+    "RF-ALI-RECEITA-005"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Excluir receita que está no cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `excluir` do protótipo: Excluir receita que está no cardápio"
+  },
+  {
+   "id": "receitas-excluida",
+   "tela": "Receitas",
+   "estado": "excluida",
+   "rfs": [
+    "RF-ALI-RECEITA-005"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Receita excluída",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "recipes",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Receitas, estado `excluida` do protótipo: Receita excluída"
+  },
+  {
+   "id": "restricoes-ver",
+   "tela": "Restricoes",
+   "estado": "ver",
+   "rfs": [
+    "RF-ALI-RESTRICAO-001",
+    "RF-ALI-RESTRICAO-002"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-001:C03"
+   ],
+   "descricao": "Restrições do membro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/restrictions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Restricoes, estado `ver` do protótipo: Restrições do membro"
+  },
+  {
+   "id": "restricoes-dieta",
+   "tela": "Restricoes",
+   "estado": "dieta",
+   "rfs": [
+    "RF-ALI-RESTRICAO-001"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Escolher a dieta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/restrictions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Restricoes, estado `dieta` do protótipo: Escolher a dieta"
+  },
+  {
+   "id": "restricoes-alergias",
+   "tela": "Restricoes",
+   "estado": "alergias",
+   "rfs": [
+    "RF-ALI-RESTRICAO-002"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alergias e intolerâncias do catálogo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/restrictions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Restricoes, estado `alergias` do protótipo: Alergias e intolerâncias do catálogo"
+  },
+  {
+   "id": "restricoes-salvo",
+   "tela": "Restricoes",
+   "estado": "salvo",
+   "rfs": [
+    "RF-ALI-RESTRICAO-002",
+    "RF-ALI-RESTRICAO-001"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-002:C01",
+    "RF-ALI-RESTRICAO-001:C01"
+   ],
+   "descricao": "Restrições salvas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/restrictions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Restricoes, estado `salvo` do protótipo: Restrições salvas"
+  },
+  {
+   "id": "restricoes-dependente",
+   "tela": "Restricoes",
+   "estado": "dependente",
+   "rfs": [
+    "RF-ALI-RESTRICAO-003"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Restrições do dependente",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/restrictions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Restricoes, estado `dependente` do protótipo: Restrições do dependente"
+  }
+ ]
+}

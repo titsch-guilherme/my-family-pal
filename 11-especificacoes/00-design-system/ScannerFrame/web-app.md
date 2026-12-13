@@ -1,0 +1,64 @@
+---
+id: ESP-DS-ScannerFrame-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+componente_ds: ScannerFrame
+componente: web-app
+deriva_de: [05-design/design-system/componentes/3-aprovado/ScannerFrame]
+afeta: [web-app]
+base: 4463b8bfc710ab4f
+atualizado: 2026-12-12
+---
+
+# ScannerFrame · web-app
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas; escreva só em "Notas de implementação"._
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
+| Já existe no código | — | não |
+
+## 2. O que implementar
+
+- **Alvo:** `ScannerFrame` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/ScannerFrame/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/ScannerFrame/preview.html)).
+- **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
+- **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- Sem regra de medida no CSS do design system.
+
+## 3. Quem depende
+
+- **Telas:** AdicionarAlimento.
+- **RFs:** RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-009, RF-ALI-DIARIO-017, RF-ALI-RESTRICAO-005. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+
+## 4. Verificação
+
+- Todas as variantes, estados (padrão, foco, desabilitado, erro quando houver) e temas claro e escuro do README; alvo de toque e contraste (RNF-USAB-001, RNF-USAB-003).
+- Teste de componente ou preview com captura no PR (unidade e componente (Vitest + Testing Library) em `tests/`).
+- `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`).
+
+## 5. Base desta spec
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do componente do design system |

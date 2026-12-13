@@ -70,7 +70,7 @@ Cenário: Ver a própria meta
 
 Cenário: Sem meta
   Dado que o membro não tem meta
-  Então vê "Sem meta definida" e a explicação de que o cardápio o considera com 1 porção padrão e sem cálculo
+  Então vê "Você ainda não tem meta" e a explicação de que o cardápio o considera com 1 porção padrão e sem cálculo
 ```
 
 ### RF-ALI-MACRO-004 — Alterar meta de macros
@@ -259,7 +259,7 @@ Cenário: Meta calculada
 Cenário: Peso mudou
   Dado que a meta de "Marina" foi calculada com 72 kg
   Quando ela registra 70 kg no progresso
-  Então a tela de metas mostra "Seu peso mudou 2 kg desde o cálculo" com "Recalcular"
+  Então a tela de metas avisa que a meta sugerida usou o peso de 72 kg e que o registro de hoje é 70 kg, com "Recalcular" e "Manter"
   E a meta não muda sozinha
 
 Cenário: Meta manual

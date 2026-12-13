@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-SAU
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `servico-saude` — 03-saude-e-exercicios

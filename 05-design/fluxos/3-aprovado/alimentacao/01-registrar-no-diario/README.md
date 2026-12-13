@@ -14,7 +14,7 @@ aprovado_em: 2026-12-12
 | | |
 |---|---|
 | Módulo | Alimentação (diário) |
-| Telas | [Diario](../../../../telas/3-aprovado/alimentacao/Diario/README.md) (`hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `semConexao`), [AdicionarAlimento](../../../../telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) (`busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `naoEncontrado`, `caloriasRapidas`, `semResultado`) |
+| Telas | [Diario](../../../../telas/3-aprovado/alimentacao/Diario/README.md) (`hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `semConexao`, `maisAcoes`), [AdicionarAlimento](../../../../telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) (`busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `naoEncontrado`, `caloriasRapidas`, `semResultado`) |
 | Requisitos | FL-ALI-DIARIO-01, FL-ALI-DIARIO-02, FL-ALI-ALIMENTO-01, FL-ALI-ALIMENTO-02; RF-ALI-DIARIO-001 a -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013, -014, -015; RF-ALI-RESTRICAO-005 |
 
 ```
@@ -25,11 +25,11 @@ Alimentação (seletor de seção: Cardápio | Diário | Receitas | Alimentos; a
      ├─ toca no cabeçalho da refeição ──▶ [`refeicao`] total, faixa, distribuição, itens e nutrientes
      ├─ toca num item ──▶ [`itemAcoes`] ──▶ Alterar [`editar`] | Remover [`removido`] (Desfazer)
      ├─ "Copiar de outro dia" ──▶ [`copiarRefeicao`] ──▶ [`copiado`]
-     ├─ "…" ──▶ Meta nutricional | Restrições | Nutrientes de hoje [`nutrientes`]
+     ├─ "…" ──▶ [`maisAcoes`] Meta nutricional | Restrições | Nutrientes de hoje [`nutrientes`]
      └─ Fab "Adicionar" ──▶ [`menuAdd`] refeição (a da hora marcada "Agora") ou Exercício (área de saúde)
             ▼  "Adicionar" de uma refeição também chega aqui, com a refeição escolhida
-       [AdicionarAlimento `busca`] consumo do dia, refeição, busca, Recentes | Favoritos | Escolhidos
-          ├─ digita ──▶ [`resultados`] família primeiro, depois catálogo base (selo Verificado)
+       [AdicionarAlimento `busca`] resumo compacto do dia em uma faixa (RF-ALI-DIARIO-014), refeição, busca, Recentes | Favoritos | Escolhidos
+          ├─ digita ──▶ [`resultados`] família primeiro, depois catálogo base (selo Verificado); receitas da família na mesma lista (selo Receita), "+" escolhe 1 porção (RF-ALI-DIARIO-005)
           │        └─ nada ──▶ [`semResultado`] ──▶ Cadastrar alimento (Alimentos `criar`) | Criar receita
           ├─ "+" em vários itens ──▶ [`escolhidos`] "Registrar 2 itens" ──▶ [`registrado`]
           │        └─ voltar com escolhidos ──▶ [`descartar`] "Descartar 2 itens escolhidos?"
@@ -40,6 +40,7 @@ Alimentação (seletor de seção: Cardápio | Diário | Receitas | Alimentos; a
           ├─ "Código de barras" ──▶ [`leitor`] ──▶ achou ──▶ `detalhe`
           │        ├─ "Digitar o código" ──▶ [`digitarCodigo`] (web e sem câmera)
           │        └─ não achou ──▶ [`naoEncontrado`] ──▶ Cadastrar com este código (Alimentos `criarPorcao`)
+          ├─ "Cadastrar" ──▶ [`cadastrar`] Novo alimento (Alimentos `criar`) | Nova receita ──▶ volta à busca com o item novo (RF-ALI-DIARIO-003)
           └─ "Calorias rápidas" ──▶ [`caloriasRapidas`]
 ```
 

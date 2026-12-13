@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-NAV-001
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-APP-NAV-001 — Destinos principais e ordem padrão

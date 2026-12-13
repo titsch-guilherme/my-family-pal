@@ -4,4 +4,79 @@
     <string name="recipes_error">Couldn\'t load. Try again in a moment.</string>
 
     <string name="recipes_title">Recipes</string>
+
+    <string name="nutrition_breakfast">Breakfast</string>
+    <string name="nutrition_lunch">Lunch</string>
+    <string name="nutrition_afternoon_snack">Afternoon snack</string>
+    <string name="nutrition_dinner">Dinner</string>
+    <string name="nutrition_late_snack">Late-night snack</string>
+    <string name="nutrition_meal">Meal</string>
+    <string name="nutrition_macros">Macros</string>
+    <string name="nutrition_calories">Calories</string>
+    <string name="nutrition_carbs">Carbs</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_fat">Fat</string>
+    <string name="nutrition_saturated">Saturated</string>
+    <string name="nutrition_unsaturated">Unsaturated</string>
+    <string name="nutrition_optional">(optional)</string>
+    <string name="nutrition_recipe">Recipe</string>
+    <string name="nutrition_measure">Measure</string>
+    <string name="nutrition_facts">Nutrition facts</string>
+    <string name="nutrition_facts_per">Nutrition facts (per %1$s)</string>
+    <string name="nutrition_values_per">Values per %1$s</string>
+    <string name="nutrition_split_label">Carbs %1$s%, protein %2$s%, fat %3$s% of calories</string>
+    <string name="nutrition_kcal_per_serving">%1$s kcal per serving</string>
+    <string name="nutrition_contains">Contains %1$s</string>
+    <string name="nutrition_restriction_warning">Contains %1$s: mind %3$s\'s %2$s</string>
+    <string name="nutrition_allergens_missing">Allergens not provided</string>
+    <string name="nutrition_log">Log</string>
+    <string name="nutrition_add">Add</string>
+    <string name="nutrition_edit">Edit</string>
+    <string name="nutrition_delete">Delete</string>
+    <string name="nutrition_delete_named">Delete “%1$s”?</string>
+    <string name="nutrition_undo">Undo</string>
+    <string name="nutrition_more_actions">More actions</string>
+    <string name="nutrition_mark_favorite">Mark as favorite</string>
+    <string name="nutrition_you">You</string>
+    <string name="nutrition_whose_data">Whose data</string>
+    <string name="nutrition_name">Name</string>
+    <string name="nutrition_today">Today</string>
+    <string name="nutrition_yesterday">Yesterday</string>
+    <string name="nutrition_tomorrow">Tomorrow</string>
+
+    <string name="add_food_new_recipe">New recipe</string>
+    <string name="add_food_create_recipe">Create recipe</string>
+
+    <string name="recipes_search_placeholder">Search recipe</string>
+    <string name="recipes_all">All</string>
+    <string name="recipes_lunch_and_dinner">Lunch and dinner</string>
+    <string name="recipes_snacks">Snacks</string>
+    <string name="recipes_favorites">Favorites</string>
+    <string name="recipes_servings_count">%1$s servings</string>
+    <string name="recipes_empty_body">The family\'s recipes go into the menu and the diary with values calculated from the ingredients.</string>
+    <string name="recipes_yields_short">makes %1$s</string>
+    <string name="recipes_ingredients">Ingredients</string>
+    <string name="recipes_instructions">Instructions</string>
+    <string name="recipes_nutrients_per_serving">Nutrients per serving</string>
+    <string name="recipes_partial_ingredients">* Partial: %1$s ingredient without this data (%2$s)</string>
+    <string name="recipes_log_to_diary">Log to diary</string>
+    <string name="recipes_mark_favorite">Mark as favorite</string>
+    <string name="recipes_meals_question">Which meals it fits</string>
+    <string name="recipes_meals_hint">Pick at least one. The menu only places it in those meals.</string>
+    <string name="recipes_yield_field">Makes (servings)</string>
+    <string name="recipes_prep_time">Prep time</string>
+    <string name="recipes_add_ingredient">Add ingredient</string>
+    <string name="recipes_calculated">calculated from the ingredients</string>
+    <string name="recipes_instructions_placeholder">Sauté the onion…</string>
+    <string name="recipes_save">Save recipe</string>
+    <string name="recipes_ingredient">Ingredient</string>
+    <string name="recipes_edit_title">Edit recipe</string>
+    <string name="recipes_delete_body">This recipe is on the menu for %1$s. Menus already planned don\'t change, and diary entries keep their values.</string>
+    <string name="recipes_deleted">Recipe deleted.</string>
+    <string name="recipes_add_one_ingredient">Add at least one ingredient.</string>
+
+    <string name="nutrition_serving">serving</string>
+    <string name="nutrition_servings">servings</string>
+
+    <string name="recipes_pick_one_meal">Pick at least one meal</string>
 </resources>

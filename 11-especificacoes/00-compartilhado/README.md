@@ -3,7 +3,7 @@ id: ESP-APP
 status: gerado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Specs de implementação — 00-compartilhado

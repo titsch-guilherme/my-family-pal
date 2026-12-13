@@ -1,0 +1,349 @@
+---
+id: ESP-RF-ALI-RESTRICAO-005-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-RESTRICAO-005
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [app-ios]
+base: 98e637be372c6b6b
+atualizado: 2026-12-13
+---
+
+# RF-ALI-RESTRICAO-005 · app-ios — Avisos de restrição no alimento, na receita e no diário
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-RESTRICAO-005](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-005--avisos-de-restrição-no-alimento-na-receita-e-no-diário) · capacidade `preferencias-e-restricoes` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro, quero ver o aviso quando um alimento tem algo que eu não posso comer, para decidir antes de usar.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | AdicionarAlimento, Diario, Receitas |
+| Componentes do design system em `3-aprovado` | ✅ | 27 componentes |
+| Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario, 02-planejar-a-semana |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureFoods` em `codigo/apps/app-ios/Packages/Features/Foods/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureFoods/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetDietaryRestrictions` | consulta (`GET`); respeita a consistência eventual | [GetDietaryRestrictions.v1.json](../../../../codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [AdicionarAlimento](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `semResultado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `naoEncontrado`, `caloriasRapidas` | compact, medium, expanded, large | [AdicionarAlimento.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html) | 3-aprovado |
+| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `semConexao`, `maisAcoes` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
+| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| EnergySummary | [EnergySummary/app-ios.md](../../../00-design-system/EnergySummary/app-ios.md) | 3-aprovado |
+| EnergySummaryCompact | [EnergySummaryCompact/app-ios.md](../../../00-design-system/EnergySummaryCompact/app-ios.md) | 3-aprovado |
+| Fab | [Fab/app-ios.md](../../../00-design-system/Fab/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| FoodItem | [FoodItem/app-ios.md](../../../00-design-system/FoodItem/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| MacroSplit | [MacroSplit/app-ios.md](../../../00-design-system/MacroSplit/app-ios.md) | 3-aprovado |
+| MealLog | [MealLog/app-ios.md](../../../00-design-system/MealLog/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| NutritionFacts | [NutritionFacts/app-ios.md](../../../00-design-system/NutritionFacts/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
+| ScannerFrame | [ScannerFrame/app-ios.md](../../../00-design-system/ScannerFrame/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
+| AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| AdicionarAlimento | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | falta |
+| AdicionarAlimento | `mfp-fab` | `floating` | `MfpFab` | falta |
+| AdicionarAlimento | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `MfpFoodItem` | falta |
+| AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `MfpIconButton` | ✓ |
+| AdicionarAlimento | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| AdicionarAlimento | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| AdicionarAlimento | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| AdicionarAlimento | `mfp-scanner` | — | `MfpScanner` | falta |
+| AdicionarAlimento | `mfp-segmented` | — | `MfpSegmented` | falta |
+| AdicionarAlimento | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| AdicionarAlimento | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| AdicionarAlimento | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| AdicionarAlimento | `mfp-tabs` | — | `MfpTabs` | falta |
+| AdicionarAlimento | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Diario | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Diario | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| Diario | `mfp-badge` | `success` | `MfpBadge` | ✓ |
+| Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Diario | `mfp-chip` | — | `MfpChip` | ✓ |
+| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
+| Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Diario | `mfp-field` | — | `MfpField` | ✓ |
+| Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Diario | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Diario | `mfp-meal-log` | — | `MfpMealLog` | falta |
+| Diario | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
+| Diario | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Diario | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Diario | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Diario | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Diario | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Receitas | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Receitas | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| Receitas | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Receitas | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Receitas | `mfp-card` | — | `MfpCard` | ✓ |
+| Receitas | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Receitas | `mfp-chip` | — | `MfpChip` | ✓ |
+| Receitas | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Receitas | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
+| Receitas | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Receitas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Receitas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Receitas | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Receitas | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Receitas | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Receitas | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Receitas | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Receitas | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AdicionarAlimento: `.sx-members`: gap 8px · padding 2px 0 4px
+- AdicionarAlimento: `.sx-section`: width 100%
+- AdicionarAlimento: `.sx-stack`: gap 12px · min-width 0
+- AdicionarAlimento: `.sx-split`: gap 16px
+- AdicionarAlimento: `.sx-grid`: gap 12px
+- AdicionarAlimento: `.sx-day`: gap 8px
+- AdicionarAlimento: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- AdicionarAlimento: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- AdicionarAlimento: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- AdicionarAlimento: `.sx-dock`: gap 10px · width 100%
+- AdicionarAlimento: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- AdicionarAlimento: `.sx-fields`: gap 16px
+- AdicionarAlimento: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- AdicionarAlimento: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- AdicionarAlimento: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- AdicionarAlimento: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- AdicionarAlimento: `.sx-big small`: font 500 14px/1 "DM Sans"
+- AdicionarAlimento: `.sx-chips`: gap 8px
+- AdicionarAlimento: `.sx-photo`: border-radius 16px
+- AdicionarAlimento: `.sx-photo svg`: width 40px · height 40px
+- AdicionarAlimento: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- AdicionarAlimento: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- AdicionarAlimento: `.sx-qty`: gap 12px
+- AdicionarAlimento: `.sx-row`: gap 12px
+- AdicionarAlimento: `.sx-fab-space`: height 72px
+- Diario: `.sx-members`: gap 8px · padding 2px 0 4px
+- Diario: `.sx-section`: width 100%
+- Diario: `.sx-stack`: gap 12px · min-width 0
+- Diario: `.sx-split`: gap 16px
+- Diario: `.sx-grid`: gap 12px
+- Diario: `.sx-day`: gap 8px
+- Diario: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Diario: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Diario: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Diario: `.sx-dock`: gap 10px · width 100%
+- Diario: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Diario: `.sx-fields`: gap 16px
+- Diario: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Diario: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Diario: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Diario: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Diario: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Diario: `.sx-chips`: gap 8px
+- Diario: `.sx-photo`: border-radius 16px
+- Diario: `.sx-photo svg`: width 40px · height 40px
+- Diario: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Diario: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Diario: `.sx-qty`: gap 12px
+- Diario: `.sx-row`: gap 12px
+- Diario: `.sx-fab-space`: height 72px
+- Receitas: `.sx-members`: gap 8px · padding 2px 0 4px
+- Receitas: `.sx-section`: width 100%
+- Receitas: `.sx-stack`: gap 12px · min-width 0
+- Receitas: `.sx-split`: gap 16px
+- Receitas: `.sx-grid`: gap 12px
+- Receitas: `.sx-day`: gap 8px
+- Receitas: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Receitas: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Receitas: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Receitas: `.sx-dock`: gap 10px · width 100%
+- Receitas: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Receitas: `.sx-fields`: gap 16px
+- Receitas: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Receitas: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Receitas: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Receitas: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Receitas: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Receitas: `.sx-chips`: gap 8px
+- Receitas: `.sx-photo`: border-radius 16px
+- Receitas: `.sx-photo svg`: width 40px · height 40px
+- Receitas: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Receitas: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Receitas: `.sx-qty`: gap 12px
+- Receitas: `.sx-row`: gap 12px
+- Receitas: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-receita` | AdicionarAlimento `receita` | compact | — |
+| `adicionar-alimento-aviso` | AdicionarAlimento `aviso` | compact | — |
+| `diario-lia` | Diario `lia` | compact | — |
+| `receitas-lista` | Receitas `lista` | compact | — |
+
+**Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md), [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-RESTRICAO-003` | Um alimento guarda os **alérgenos que contém** e as **dietas com que é compatível**, ambos do catálogo, e o estado "não informado" quando ninguém informou. Uma receita **herda** os alérgenos dos ingredientes e só é compatível com uma dieta se todos os ingredientes forem. Ingrediente "não informado" deixa a receita "parcialmente informada". |
+| `RN-ALI-RESTRICAO-006` | **Avisos:** detalhe do alimento, detalhe da receita, troca de receita no cardápio e registro no diário avisam quando há conflito com as restrições do membro em foco (no cardápio: de qualquer membro da família). Avisos informam e nunca bloqueiam, exceto a pergunta de confirmação da troca manual. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-PRIV-002](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), [RNF-PRIV-004](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Detalhe do alimento | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005Tests.swift` |
+| C02 Receita | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005Tests.swift` |
+| C03 Alimento sem informação | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao005Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-RESTRICAO-005] <título do cenário>`, para `grep -r RF-ALI-RESTRICAO-005 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RESTRICAO-005 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-RESTRICAO-005` | `7c8223d094816b53` |
+| Cenário | `Alimento sem informação` | `8b9c9ae1e1b8219e` |
+| Cenário | `Detalhe do alimento` | `866fbd3642d94858` |
+| Cenário | `Receita` | `5e7e63b011515a90` |
+| RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
+| RN | `RN-ALI-RESTRICAO-006` | `d853da11709ec804` |
+| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
+| Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `EnergySummary` | `78a26a322201cfa5` |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
+| Componente | `Fab` | `721c3d9673ee8979` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MacroSplit` | `86205948271f3231` |
+| Componente | `MealLog` | `576660c6f405db86` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Diario` (17e9d37d→c656e297); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
