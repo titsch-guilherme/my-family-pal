@@ -237,6 +237,7 @@
     <string name="session_step_item_done">Exercise %1$s of %2$s: %3$s (done)</string>
     <string name="session_step">Exercise %1$s of %2$s</string>
     <string name="session_skipped">Skipped: %1$s</string>
+    <string name="session_side_skipped">skipped</string>
     <string name="session_step_item_skipped">Exercise %1$s of %2$s: %3$s (skipped)</string>
     <string name="session_sets_done">%1$s of %2$s</string>
     <string name="session_superset_banner">Superset · %1$s of %2$s: %3$s → %4$s. Rest starts after %4$s and adds up both: %5$s.</string>
