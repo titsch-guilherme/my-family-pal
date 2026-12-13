@@ -20,7 +20,7 @@ import {
 import type { Macros, Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
-import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, PLANNED_TOMORROW, RESTRICTIONS, TARGETS, type StoredEntry } from './fake-diary-data.ts';
+import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, RESTRICTIONS, TARGETS, type StoredEntry } from './fake-diary-data.ts';
 import type { FakeFood } from './fake-foods-gateway.ts';
 
 export interface FakeRecipe {
@@ -59,7 +59,10 @@ export function createFakeDiaryState(): FakeDiaryState {
     targets: structuredClone(TARGETS),
     restrictions: structuredClone(RESTRICTIONS),
     favorites: structuredClone(FAVORITES),
-    planned: { guilherme: { [addDays(DIARY_TODAY, 1)]: structuredClone(PLANNED_TOMORROW) } },
+    planned: {
+      guilherme: { [DIARY_TODAY]: structuredClone(PLANNED_TODAY), [addDays(DIARY_TODAY, 1)]: structuredClone(PLANNED_TOMORROW) },
+      lia: { [DIARY_TODAY]: structuredClone(PLANNED_TODAY_LIA) },
+    },
     lateSnack: false,
     nextId: 1,
   };
@@ -110,6 +113,7 @@ export function fakeDiaryMethods(
   | 'logFood'
   | 'updateDiaryEntry'
   | 'deleteDiaryEntry'
+  | 'logPlannedMeal'
   | 'copyDiaryMeal'
   | 'setFavoriteItem'
   | 'searchRecipes'
@@ -232,6 +236,8 @@ export function fakeDiaryMethods(
         meals: mealSummaries(perMeal, target, state.lateSnack, false),
         nutrients,
         partialNutrients: ids.filter((n) => day.some((e) => e.nutrients?.[n] === undefined)),
+        // Any day the menu covers comes with its plan, so today offers "Comi o planejado" (DEC-104 item 10).
+        ...(state.planned[memberId]?.[date] ? { plannedMeals: state.planned[memberId][date] } : {}),
       };
     },
     async listRecentAndFavoriteItems(_familyId, memberId) {
@@ -273,6 +279,32 @@ export function fakeDiaryMethods(
       const created = input.items.map((item) => foodEntry(item, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId }));
       state.entries = [...state.entries, ...created];
       return { entryIds: created.map((e) => e.entryId), warnings: [...new Set(created.flatMap((e) => warningsOf(e, input.memberId)))] };
+    },
+    async logPlannedMeal(_familyId, input) {
+      await wait();
+      const me = access(input.memberId);
+      assertNotFuture(input.date);
+      const plan = state.planned[input.memberId]?.[input.date]?.find((p) => p.meal === input.meal);
+      if (!plan) throw new FoodsError('planned-meal-not-found');
+      const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === plan.recipeId);
+      const per = recipe?.perServing ?? { kcal: plan.kcal / plan.portion, proteinG: 0, carbsG: 0, fatG: 0 };
+      const entry: StoredEntry = {
+        entryId: id(),
+        memberId: input.memberId,
+        date: input.date,
+        meal: input.meal,
+        recordedBy: me.memberId,
+        kind: 'planned',
+        name: plan.recipeName,
+        sourceId: plan.recipeId,
+        quantity: plan.portion,
+        measureName: 'serving',
+        values: scale(per, plan.portion),
+        nutrients: {},
+        recordedAt: recordedAt(),
+      };
+      state.entries = [...state.entries, entry];
+      return { entryIds: [entry.entryId] };
     },
     async updateDiaryEntry(_familyId, entryId, changes) {
       await wait();

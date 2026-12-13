@@ -72,6 +72,10 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
     },
     updateDiaryEntry: async (familyId, entryId, changes) => void (await send('UpdateDiaryEntry', { familyId, entryId, ...changes })),
     deleteDiaryEntry: async (familyId, entryId) => void (await send('DeleteDiaryEntry', { familyId, entryId })),
+    logPlannedMeal: async (familyId, input) => {
+      const result = await send<{ entryIds?: string[] }>('LogPlannedMeal', { familyId, ...input });
+      return { entryIds: result.entryIds ?? [] };
+    },
     copyDiaryMeal: async (familyId, input) => {
       const result = await send<{ entryIds?: string[] }>('CopyDiaryMeal', { familyId, ...input });
       return { entryIds: result.entryIds ?? [] };

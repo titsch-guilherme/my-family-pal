@@ -648,6 +648,16 @@ export const ABOVE_TARGET_ENTRIES: StoredEntry[] = [
   },
 ];
 
+/** Today's dinner of the approved menu for Guilherme, not logged yet (prototype Diario, state `hoje`). */
+export const PLANNED_TODAY: PlannedMeal[] = [
+  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1.25, kcal: 512.5 },
+];
+
+/** Lia has no target: the menu gives her 1 serving (RN-ALI-MACRO-005). */
+export const PLANNED_TODAY_LIA: PlannedMeal[] = [
+  { meal: "dinner", recipeId: "receita-omelete-de-legumes", recipeName: "Omelete de legumes", portion: 1, kcal: 410 },
+];
+
 /** Approved menu of tomorrow for Guilherme (state `futuro`). */
 export const PLANNED_TOMORROW: PlannedMeal[] = [
   {

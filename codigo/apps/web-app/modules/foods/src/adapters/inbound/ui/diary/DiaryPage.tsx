@@ -24,14 +24,14 @@ import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal } from '../../../../domain/diary.ts';
+import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { BackIcon, MoreIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
-import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
+import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { EditEntrySheet } from './EditEntrySheet.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
 
@@ -158,6 +158,15 @@ export function DiaryPage() {
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
 
+  const atePlanned = async (plan: PlannedMeal) => {
+    const done = await action.run(() => gateway.logPlannedMeal(context.familyId, { memberId, date, meal: plan.meal }));
+    if (!done) return;
+    const entryId = done.entryIds[0];
+    snackbar({
+      text: t.diary.plannedLogged(mealName(plan.meal), plan.recipeName, plannedPortion(plan.portion)),
+      ...(entryId ? { action: { label: t.nutrition.undo, onAction: () => void action.run(() => gateway.deleteDiaryEntry(context.familyId, entryId).then(() => true)) } } : {}),
+    });
+  };
   const remove = async (entry: DiaryEntry) => {
     setItemOpen(null);
     const done = await action.run(async () => {
@@ -196,10 +205,30 @@ export function DiaryPage() {
     const items = future
       ? planned.map((p) => ({ id: p.recipeId, name: p.recipeName, meta: plannedMeta(p.portion), kcal: `${kcal(p.kcal)} kcal` }))
       : entries.map((e) => ({ id: e.entryId, name: e.name, meta: entryMeta(e) || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
+    // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
+    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;
     return (
       <MealLog
         key={meal}
         name={mealName(meal)}
+        {...(plan
+          ? {
+              planned: {
+                text: (
+                  <>
+                    {`${t.diary.onTheMenu}: `}
+                    <strong>{plan.recipeName}</strong>
+                    {` · ${plannedPortion(plan.portion)} · ${kcal(plan.kcal)} kcal`}
+                  </>
+                ),
+                action: (
+                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={() => void atePlanned(plan)}>
+                    {t.diary.atePlanned}
+                  </button>
+                ),
+              },
+            }
+          : {})}
         range={range}
         total={kcal(summary?.totalKcal ?? 0)}
         unit="kcal"

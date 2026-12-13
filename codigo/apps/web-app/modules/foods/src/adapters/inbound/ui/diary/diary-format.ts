@@ -92,6 +92,8 @@ export function warningNote(entryName: string, code: string, memberName: string)
 }
 
 /** "1,5 porções · Planejado" of a planned meal on a future day. */
+/** "1,25 porção" of the menu strip and the snackbar. */
+export const plannedPortion = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)}`;
 export const plannedMeta = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)} · ${t.diary.planned}`;
 
 export interface SummaryNumbers {

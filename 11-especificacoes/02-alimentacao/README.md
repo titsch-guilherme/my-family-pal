@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 02-alimentacao`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**266 specs** em 71 RFs, **266 prontas** para implementar (26 a atualizar, 145 a fazer, 95 em implementação).
+**266 specs** em 71 RFs, **266 prontas** para implementar (26 a atualizar, 144 a fazer, 96 em implementação).
 
 **Filas por componente:** [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -66,7 +66,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-ALI-DIARIO-003](diario-alimentar/RF-ALI-DIARIO-003/README.md) | Registrar um alimento numa refeição | [EI](diario-alimentar/RF-ALI-DIARIO-003/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-003/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-003/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-003/web-app.md) |
 | [RF-ALI-DIARIO-004](diario-alimentar/RF-ALI-DIARIO-004/README.md) | Registrar pelo leitor de código de barras | [AF](diario-alimentar/RF-ALI-DIARIO-004/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-004/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-004/app-ios.md) |  |
 | [RF-ALI-DIARIO-005](diario-alimentar/RF-ALI-DIARIO-005/README.md) | Registrar uma receita da família | [AF](diario-alimentar/RF-ALI-DIARIO-005/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-005/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-005/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-005/web-app.md) |
-| [RF-ALI-DIARIO-006](diario-alimentar/RF-ALI-DIARIO-006/README.md) | Registrar a refeição planejada no cardápio ("Comi o planejado") | [EI](diario-alimentar/RF-ALI-DIARIO-006/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-006/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-006/app-ios.md) | [AF](diario-alimentar/RF-ALI-DIARIO-006/web-app.md) |
+| [RF-ALI-DIARIO-006](diario-alimentar/RF-ALI-DIARIO-006/README.md) | Registrar a refeição planejada no cardápio ("Comi o planejado") | [EI](diario-alimentar/RF-ALI-DIARIO-006/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-006/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-006/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-006/web-app.md) |
 | [RF-ALI-DIARIO-007](diario-alimentar/RF-ALI-DIARIO-007/README.md) | Registrar calorias rápidas | [EI](diario-alimentar/RF-ALI-DIARIO-007/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-007/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-007/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-007/web-app.md) |
 | [RF-ALI-DIARIO-008](diario-alimentar/RF-ALI-DIARIO-008/README.md) | Editar e remover um registro | [EI](diario-alimentar/RF-ALI-DIARIO-008/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-008/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-008/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-008/web-app.md) |
 | [RF-ALI-DIARIO-009](diario-alimentar/RF-ALI-DIARIO-009/README.md) | Favoritos e recentes | [EI](diario-alimentar/RF-ALI-DIARIO-009/servico-alimentacao.md) | [AF](diario-alimentar/RF-ALI-DIARIO-009/app-android.md) | [AF](diario-alimentar/RF-ALI-DIARIO-009/app-ios.md) | [EI](diario-alimentar/RF-ALI-DIARIO-009/web-app.md) |

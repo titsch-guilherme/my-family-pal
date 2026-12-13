@@ -90,7 +90,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 38 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 39 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 40 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 41 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/web-app.md) | a fazer | pronta |  |
+| 41 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/web-app.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 42 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 43 | RF-ALI-DIARIO-008 | Editar e remover um registro | [spec](../diario-alimentar/RF-ALI-DIARIO-008/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 44 | RF-ALI-DIARIO-009 | Favoritos e recentes | [spec](../diario-alimentar/RF-ALI-DIARIO-009/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
