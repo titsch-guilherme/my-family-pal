@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-Accordion-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread Guilherme)
 componente_ds: Accordion
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Accordion]
 afeta: [web-app]
-base: 43c785259c9fbfae
-atualizado: 2026-12-08
+base: 2f56be7555ad15bb
+atualizado: 2026-12-13
 ---
 
 # Accordion · web-app
@@ -37,8 +37,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Quem depende
 
-- **Telas:** LandingInicio, LandingPrivacidade.
-- **RFs:** RF-LND-COOKIES-001, RF-LND-COOKIES-002, RF-LND-COOKIES-003, RF-LND-COOKIES-004, RF-LND-COOKIES-005, RF-LND-COOKIES-006, RF-LND-ESPERA-001, RF-LND-ESPERA-002, RF-LND-ESPERA-003, RF-LND-IDIOMA-001, RF-LND-IDIOMA-002, RF-LND-IDIOMA-003, RF-LND-IDIOMA-004, RF-LND-IDIOMA-005, RF-LND-IDIOMA-006, RF-LND-INICIO-001, RF-LND-INICIO-002, RF-LND-INICIO-003, RF-LND-INICIO-004, RF-LND-INICIO-005, RF-LND-INICIO-006, RF-LND-INICIO-007, RF-LND-INICIO-008, RF-LND-INICIO-009, RF-LND-INICIO-010, RF-LND-INICIO-011, RF-LND-LEGAL-001, RF-LND-LEGAL-002, RF-LND-LEGAL-003, RF-LND-LEGAL-005. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+- **Telas:** LandingInicio, LandingPrivacidade, SobreApp.
+- **RFs:** RF-IDF-SOBRE-001, RF-IDF-SOBRE-002, RF-IDF-SOBRE-003, RF-IDF-SOBRE-004, RF-IDF-SOBRE-005, RF-IDF-SOBRE-006, RF-LND-COOKIES-001, RF-LND-COOKIES-002, RF-LND-COOKIES-003, RF-LND-COOKIES-004, RF-LND-COOKIES-005, RF-LND-COOKIES-006, RF-LND-ESPERA-001, RF-LND-ESPERA-002, RF-LND-ESPERA-003, RF-LND-IDIOMA-001, RF-LND-IDIOMA-002, RF-LND-IDIOMA-003, RF-LND-IDIOMA-004, RF-LND-IDIOMA-005, RF-LND-IDIOMA-006, RF-LND-INICIO-001, RF-LND-INICIO-002, RF-LND-INICIO-003, RF-LND-INICIO-004, RF-LND-INICIO-005, RF-LND-INICIO-006, RF-LND-INICIO-007, RF-LND-INICIO-008, RF-LND-INICIO-009, RF-LND-INICIO-010, RF-LND-INICIO-011, RF-LND-LEGAL-001, RF-LND-LEGAL-002, RF-LND-LEGAL-003, RF-LND-LEGAL-005. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
 
 ## 4. Verificação
 
@@ -50,7 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Accordion` | `630532d0a271b2d3` |
+| Componente | `Accordion` | `ceea928c8d42482f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -65,3 +65,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-08 | status a fazer → em implementação | Claude (thread Guilherme) |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Componente `Accordion` (630532d0→ceea928c) |

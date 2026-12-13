@@ -16,7 +16,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 
 | Componente | `app-android` | `app-ios` | `web-app` |
 |---|---|---|---|
-| Accordion | [OB](Accordion/app-android.md) | [OB](Accordion/app-ios.md) | [EI](Accordion/web-app.md) |
+| Accordion | [OB](Accordion/app-android.md) | [OB](Accordion/app-ios.md) | [AT](Accordion/web-app.md) |
 | ActionDock | [EI](ActionDock/app-android.md) | [EI](ActionDock/app-ios.md) | [EI](ActionDock/web-app.md) |
 | Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
