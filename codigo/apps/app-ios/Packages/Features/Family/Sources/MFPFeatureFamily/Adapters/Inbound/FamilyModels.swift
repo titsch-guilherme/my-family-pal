@@ -349,7 +349,8 @@ extension MemberModel.Content {
             return (invite.map { [$0.state == .expired ? .renewInvite : .shareInvite] } ?? []) + [.fixName] + (invite == nil ? [] : [.cancelInvite])
         }
         if member.kind == .dependent {
-            guard data.viewer.isAdmin else { return [] }
+            // Todo adulto ativo é responsável pelo dependente (RN-IDF-MEMBRO-004, DIV-015).
+            guard data.viewer.isGuardian else { return [] }
             let account: [ProfileAction] = switch dependentLink {
             case .none: [.shareLink]
             case .pending: [.shareLinkAgain, .cancelLink]
@@ -388,7 +389,16 @@ public final class AddMemberModel: FamilyActionModel {
 
     public var name = ""
     public var dependent = false
+    /// Membro sem papel de administrador: adiciona só dependente, sem a caixa "É dependente" (Convite `membro`, DIV-015).
+    public private(set) var onlyDependent = false
+    public var addsDependent: Bool { onlyDependent || dependent }
     public var valid: Bool { FamilyRules.isValidName(name) }
+
+    /// Lê o papel de quem abre o formulário (o servidor decide; a tela só esconde a caixa).
+    public func prepare() async {
+        guard let context = try? await useCases.gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context) else { return }
+        onlyDependent = !viewer.isAdmin
+    }
 
     public func submit() async -> Outcome? {
         guard valid else { return nil }
@@ -397,7 +407,7 @@ public final class AddMemberModel: FamilyActionModel {
         let current: MyContext?
         do { current = try await useCases.gateway.getMyContext() } catch { actionError = asFamilyError(error); return nil }
         guard let context = current, let viewer = FamilyRules.viewer(of: context) else { return nil }
-        if dependent {
+        if dependent || !viewer.isAdmin {
             guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
             flash.toast = T.addDependentCreated(clean)
             return .dependent(memberId: id)

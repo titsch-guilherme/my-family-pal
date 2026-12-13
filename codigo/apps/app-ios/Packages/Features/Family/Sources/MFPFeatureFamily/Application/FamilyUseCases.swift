@@ -26,7 +26,7 @@ public struct FamilyUseCases: Sendable {
         guard let viewer = FamilyRules.viewer(of: context) else { return nil }
         async let family = gateway.getFamily(viewer.familyId)
         async let members = gateway.listMembers(viewer.familyId)
-        let invites = viewer.isAdmin ? try await gateway.listPendingInvites(viewer.familyId) : []
+        let invites = viewer.isGuardian ? try await gateway.listPendingInvites(viewer.familyId) : []
         return FamilyData(context: context, viewer: viewer, family: try await family,
                           members: FamilyRules.ordered(try await members, viewer: viewer), invites: invites)
     }

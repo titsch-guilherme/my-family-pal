@@ -58,6 +58,8 @@ public struct InviteLink: Equatable, Sendable {
 /// Quem está olhando a tela (papel e se é dependente).
 public struct Viewer: Equatable, Sendable, Codable {
     public let familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool
+    /// Todo adulto ativo (administrador ou membro) é responsável por todo dependente (RN-IDF-MEMBRO-004, DIV-015).
+    public var isGuardian: Bool { !isDependent }
 }
 
 /// Erro de uma chamada: o tipo (para a tela) e o código do serviço (`invalid-name`, `last-admin`...).

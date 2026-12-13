@@ -11,10 +11,11 @@ struct FamilyListView: View {
     /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
     @State var renaming = false
 
+    /// "Adicionar membro" para o administrador; "Adicionar dependente" para o membro (Familia `membro`, DIV-015).
     private var addLabel: some View {
         HStack(spacing: MfpSpace.s2) {
             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
-            Text(T.familyAdd)
+            Text(model.state.value?.viewer.isAdmin == false ? T.familyAddDependent : T.familyAdd)
         }
     }
 
@@ -46,7 +47,7 @@ struct FamilyListView: View {
                         }
                     }
                 } dock: {
-                    if data.viewer.isAdmin {
+                    if data.viewer.isGuardian {
                         MfpActionDock {
                             if model.isOnline {
                                 NavigationLink(value: Route.familyAdd) { addLabel }
@@ -97,12 +98,17 @@ struct AddMemberView: View {
         // mfp-screen__body--form: 560 de largura máxima contando o recuo de 24 dos dois lados, centrado (512 de conteúdo).
         MfpScreen(maxWidth: 512, spacing: MfpSpace.s5) {
             if model.actionError != nil {
-                MfpBanner(model.dependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
+                MfpBanner(model.addsDependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
             }
             MfpField(T.commonName, text: $model.name, help: T.commonNameHelp, placeholder: T.addPlaceholder, kind: .name,
                      maxLength: nameMaxLength, onSubmit: { submit() })
-            MfpCheckbox(T.addDependent, isOn: $model.dependent, description: T.addDependentHelp, card: true)
-            if model.dependent {
+            // O membro sem papel de administrador adiciona só dependente: sem a caixa (Convite `membro`, DIV-015).
+            if model.onlyDependent {
+                Text(T.addAdultsByAdmin).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+            } else {
+                MfpCheckbox(T.addDependent, isOn: $model.dependent, description: T.addDependentHelp, card: true)
+            }
+            if model.addsDependent {
                 MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle, glyph: MfpGlyph.shield)
                 // "Política de privacidade" é link dentro do texto do aviso, como no protótipo.
                 MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning, glyph: MfpGlyph.warning,
@@ -112,13 +118,14 @@ struct AddMemberView: View {
             }
         } dock: {
             MfpActionDock {
-                MfpButton(model.busy ? T.addSubmitting : model.dependent ? T.addSubmitDependent : T.addSubmitAdult,
-                          busy: model.busy, large: true, systemImage: model.dependent ? nil : "square.and.arrow.up") { submit() }
+                MfpButton(model.busy ? T.addSubmitting : model.addsDependent ? T.addSubmitDependent : T.addSubmitAdult,
+                          busy: model.busy, large: true, systemImage: model.addsDependent ? nil : "square.and.arrow.up") { submit() }
                 .disabled(!model.valid)
             }
         }
-        .mfpTopBar(T.addTitle, back: onClose == nil, backLabel: T.commonBack)
+        .mfpTopBar(model.onlyDependent ? T.addDependentTitle : T.addTitle, back: onClose == nil, backLabel: T.commonBack)
         .mfpHidesTabBarOnPhone()
+        .task { await model.prepare() }
         .sheet(item: $share, onDismiss: { if let onClose { onClose() } else { dismiss() } }) { ShareInviteSheet(request: $0) }
     }
 

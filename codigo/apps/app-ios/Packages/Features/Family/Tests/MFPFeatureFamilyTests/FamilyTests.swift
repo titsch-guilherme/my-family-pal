@@ -148,12 +148,13 @@ struct World {
         #expect(created.kind == .dependent && created.status == .active)
     }
 
-    @Test("[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não gerencia o dependente")
-    func memberCannotManageDependent() async {
+    @Test("[RF-IDF-MEMBRO-002] C02 membro adulto também é responsável e gerencia o dependente (DIV-015)")
+    func memberManagesDependent() async {
         let w = World("u-marina")
         let model = await w.loaded("m-lia")
-        #expect(!(await model.remove()))
-        #expect(model.actionError?.kind == .forbidden)
+        #expect(await model.remove())
+        #expect(model.actionError == nil)
+        #expect(await w.gateway.member("m-lia") == nil)
     }
 
     @Test("[RF-IDF-MEMBRO-005] convite de vínculo do dependente abre a folha de compartilhamento")

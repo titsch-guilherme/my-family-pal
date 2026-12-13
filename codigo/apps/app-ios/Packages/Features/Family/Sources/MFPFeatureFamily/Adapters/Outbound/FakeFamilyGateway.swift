@@ -115,6 +115,13 @@ public actor FakeFamilyGateway: FamilyGateway {
         guard isAdmin(v) else { throw FamilyError(.forbidden, "admin-required") }
         return v
     }
+    // Todo adulto ativo é responsável por todo dependente (RN-IDF-MEMBRO-004, DIV-015).
+    private func isGuardian(_ m: Member) -> Bool { m.kind == .adult && m.status == .active }
+    @discardableResult private func requireGuardian(_ f: Family) throws -> Member {
+        let v = try viewer(in: f)
+        guard isGuardian(v) else { throw FamilyError(.forbidden, "adult-required") }
+        return v
+    }
     private func memberOf(_ f: Family, _ id: String) throws -> Member {
         guard let m = f.members.first(where: { $0.memberId == id }) else { throw FamilyError(.notFound, "member-not-found") }
         return m
@@ -126,7 +133,7 @@ public actor FakeFamilyGateway: FamilyGateway {
     }
     private func item(_ viewer: Member, _ m: Member) -> MemberItem {
         MemberItem(memberId: m.memberId, displayName: m.displayName, kind: m.kind, role: m.kind == .adult ? m.role : nil, status: m.status,
-                   hasLinkedAccount: m.userId != nil, isGuardianOf: isAdmin(viewer) && m.kind == .dependent)
+                   hasLinkedAccount: m.userId != nil, isGuardianOf: isGuardian(viewer) && m.kind == .dependent)
     }
     private func admins(_ f: Family) -> [Member] { f.members.filter(isAdmin) }
     private func activeAdults(_ f: Family) -> [Member] { f.members.filter { $0.kind == .adult && $0.status == .active } }
@@ -188,14 +195,14 @@ public actor FakeFamilyGateway: FamilyGateway {
         let m = try memberOf(f, memberId)
         if v.kind == .dependent && v.memberId != memberId { throw FamilyError(.forbidden, "not-allowed") }
         // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada ao dependente.
-        let showsEmail = m.memberId == v.memberId || (isAdmin(v) && m.kind == .dependent)
+        let showsEmail = m.memberId == v.memberId || (isGuardian(v) && m.kind == .dependent)
         return MemberProfile(member: item(v, m), email: showsEmail ? m.userId.flatMap { users[$0]?.email } : nil)
     }
 
     public func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] {
         let f = try family(familyId)
-        try requireAdmin(f)
-        return try f.invites.filter { $0.status == "open" }.map {
+        let v = try requireGuardian(f)
+        return try f.invites.filter { $0.status == "open" && (isAdmin(v) || $0.type == .link) }.map {
             PendingInvite(inviteId: $0.inviteId, type: $0.type, targetMemberId: $0.targetMemberId,
                           invitedName: try memberOf(f, $0.targetMemberId).displayName, state: isOpen($0) ? .open : .expired, expiresAt: $0.expiresAt)
         }
@@ -210,8 +217,8 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL {
         let f = try family(familyId)
-        try requireAdmin(f)
         guard let invite = f.invites.first(where: { $0.inviteId == inviteId }) else { throw FamilyError(.notFound, "invite-not-found") }
+        if invite.type == .join { try requireAdmin(f) } else { try requireGuardian(f) }
         guard isOpen(invite) else { throw FamilyError(.conflict, "invite-not-open") }
         return URL(string: "https://dev.my-family-pal.com/invite/\(invite.token)")!
     }
@@ -244,9 +251,10 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func removeMember(_ familyId: String, memberId: String) async throws {
         let f = try family(familyId)
-        let v = try requireAdmin(f)
+        let target = try memberOf(f, memberId)
+        let v = target.kind == .dependent ? try requireGuardian(f) : try requireAdmin(f)
         if v.memberId == memberId { throw FamilyError(.validation, "use-leave-family") }
-        remove(try memberOf(f, memberId), from: f)
+        remove(target, from: f)
     }
 
     public func leaveFamily(_ familyId: String) async throws {
@@ -260,7 +268,7 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func addDependent(_ familyId: String, displayName: String) async throws -> String {
         let f = try family(familyId)
-        try requireAdmin(f)
+        try requireGuardian(f)
         let m = Member(nextId("m"), try name(displayName), .dependent, nil, .active)
         f.members.append(m)
         return m.memberId
@@ -270,9 +278,10 @@ public actor FakeFamilyGateway: FamilyGateway {
         let f = try family(familyId)
         let v = try viewer(in: f)
         let target = try memberOf(f, memberId)
-        // O adulto ativo edita o próprio nome; o administrador, o do dependente e o do pendente (RN-IDF-MEMBRO-010).
+        // O adulto ativo edita o próprio nome; o responsável (todo adulto ativo), o do dependente; o administrador, o do
+        // pendente (RN-IDF-MEMBRO-010, DIV-015).
         let own = v.memberId == memberId && v.kind == .adult
-        if !own && !(isAdmin(v) && (target.kind == .dependent || target.status == .pending)) {
+        if !own && !(isGuardian(v) && target.kind == .dependent) && !(isAdmin(v) && target.status == .pending) {
             throw FamilyError(.forbidden, "profile-edit-not-allowed")
         }
         target.displayName = try name(displayName)
@@ -280,7 +289,7 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func unlinkAccount(_ familyId: String, memberId: String) async throws {
         let f = try family(familyId)
-        try requireAdmin(f)
+        try requireGuardian(f)
         let target = try memberOf(f, memberId)
         guard let linked = target.userId else { throw FamilyError(.conflict, "account-not-linked") }
         users[linked]?.familyId = nil
@@ -289,7 +298,7 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func convertDependentToAdult(_ familyId: String, memberId: String) async throws {
         let f = try family(familyId)
-        try requireAdmin(f)
+        try requireGuardian(f)
         let target = try memberOf(f, memberId)
         if target.kind != .dependent { throw FamilyError(.validation, "not-a-dependent") }
         if target.userId == nil { throw FamilyError(.conflict, "account-not-linked") }
@@ -307,14 +316,14 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
         let f = try family(familyId)
-        try requireAdmin(f)
         let m = try memberOf(f, memberId)
+        if m.kind == .dependent { try requireGuardian(f) } else { try requireAdmin(f) }
         return issue(f, m.kind == .dependent ? .link : .join, memberId)
     }
 
     public func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
         let f = try family(familyId)
-        try requireAdmin(f)
+        try requireGuardian(f)
         let m = try memberOf(f, memberId)
         if m.kind != .dependent { throw FamilyError(.validation, "not-a-dependent") }
         if m.userId != nil { throw FamilyError(.conflict, "account-already-linked") }
@@ -323,8 +332,8 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func revokeInvite(_ familyId: String, inviteId: String) async throws {
         let f = try family(familyId)
-        try requireAdmin(f)
         guard let invite = f.invites.first(where: { $0.inviteId == inviteId }) else { throw FamilyError(.notFound, "invite-not-found") }
+        if invite.type == .join { try requireAdmin(f) } else { try requireGuardian(f) }
         invite.status = "revoked"
         let target = try memberOf(f, invite.targetMemberId)
         if invite.type == .join && target.status == .pending { f.members.removeAll { $0 === target } }
