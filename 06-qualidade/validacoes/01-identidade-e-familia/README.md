@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 44 de 44 RFs; a revalidar: 0.
+Registros: 44 de 50 RFs; a revalidar: 5.
 
 ### `autenticacao-google`
 
@@ -36,7 +36,7 @@ Registros: 44 de 44 RFs; a revalidar: 0.
 | RF-IDF-MEMBRO-002 | Perfil do dependente | automatizado | 4/4 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-002.md](cadastro-de-membros/RF-IDF-MEMBRO-002.md) |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | automatizado | 4/4 | E4 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-003.md](cadastro-de-membros/RF-IDF-MEMBRO-003.md) |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | automatizado | 9/9 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-004.md](cadastro-de-membros/RF-IDF-MEMBRO-004.md) |
-| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado | 12/12 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (1 artefato(s)) | 12/12 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | automatizado | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-006.md](cadastro-de-membros/RF-IDF-MEMBRO-006.md) |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | automatizado | 12/12 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-007.md](cadastro-de-membros/RF-IDF-MEMBRO-007.md) |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | automatizado | 8/8 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
@@ -49,9 +49,9 @@ Registros: 44 de 44 RFs; a revalidar: 0.
 |---|---|---|---|---|---|
 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | automatizado | 18/18 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-001.md](convites/RF-IDF-CONVITE-001.md) |
 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | automatizado | 9/9 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-002.md](convites/RF-IDF-CONVITE-002.md) |
-| RF-IDF-CONVITE-003 | Membro pendente após compartilhar | automatizado | 8/8 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-CONVITE-003.md](convites/RF-IDF-CONVITE-003.md) |
+| RF-IDF-CONVITE-003 | Membro pendente após compartilhar | automatizado ⚠ revalidar (1 artefato(s)) | 8/8 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-CONVITE-003.md](convites/RF-IDF-CONVITE-003.md) |
 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | automatizado | 24/24 | E4 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-004.md](convites/RF-IDF-CONVITE-004.md) |
-| RF-IDF-CONVITE-005 | Validade e uso único do convite | automatizado | 3/3 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-CONVITE-005.md](convites/RF-IDF-CONVITE-005.md) |
+| RF-IDF-CONVITE-005 | Validade e uso único do convite | automatizado ⚠ revalidar (1 artefato(s)) | 3/3 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-CONVITE-005.md](convites/RF-IDF-CONVITE-005.md) |
 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | automatizado | 5/5 | E6 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-006.md](convites/RF-IDF-CONVITE-006.md) |
 | RF-IDF-CONVITE-007 | Cancelar convite pendente | automatizado | 8/8 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-007.md](convites/RF-IDF-CONVITE-007.md) |
 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | automatizado | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-008.md](convites/RF-IDF-CONVITE-008.md) |
@@ -68,10 +68,21 @@ Registros: 44 de 44 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-IDF-FAMILIA-001 | Criar a primeira família | automatizado | 12/12 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-001.md](gestao-de-familia/RF-IDF-FAMILIA-001.md) |
-| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | automatizado | 12/12 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-002.md](gestao-de-familia/RF-IDF-FAMILIA-002.md) |
-| RF-IDF-FAMILIA-003 | Nome da família | automatizado | 8/8 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-FAMILIA-003.md](gestao-de-familia/RF-IDF-FAMILIA-003.md) |
+| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | automatizado ⚠ revalidar (2 artefato(s)) | 12/12 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-002.md](gestao-de-familia/RF-IDF-FAMILIA-002.md) |
+| RF-IDF-FAMILIA-003 | Nome da família | automatizado ⚠ revalidar (1 artefato(s)) | 8/8 | E4 2026-12-13 `3887349` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-FAMILIA-003.md](gestao-de-familia/RF-IDF-FAMILIA-003.md) |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | automatizado | 8/8 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-004.md](gestao-de-familia/RF-IDF-FAMILIA-004.md) |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | automatizado | 8/8 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-005.md](gestao-de-familia/RF-IDF-FAMILIA-005.md) |
 | RF-IDF-FAMILIA-006 | Remover membro adulto | automatizado | 16/16 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | automatizado | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-007.md](gestao-de-familia/RF-IDF-FAMILIA-007.md) |
 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | automatizado | 16/16 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-008.md](gestao-de-familia/RF-IDF-FAMILIA-008.md) |
+
+### `sobre-o-app`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | não iniciado | — | — | — |
+| RF-IDF-SOBRE-002 | Tela Sobre o app | não iniciado | — | — | — |
+| RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | não iniciado | — | — | — |
+| RF-IDF-SOBRE-004 | Licenças de código aberto | não iniciado | — | — | — |
+| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | não iniciado | — | — | — |
+| RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | não iniciado | — | — | — |

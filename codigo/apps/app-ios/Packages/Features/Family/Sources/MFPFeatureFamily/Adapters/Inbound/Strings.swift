@@ -21,6 +21,8 @@ enum T {
     static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
     static var commonLoading: String { pick("Carregando…", "Loading…") }
     static var commonSignOut: String { pick("Sair da conta", "Sign out") }
+    static var termsTerms: String { pick("Termos de Uso", "Terms of Use") }
+    static var termsPolicy: String { pick("Política de Privacidade", "Privacy Policy") }
     static var familyTitle: String { pick("Família", "Family") }
     static var familyLoading: String { pick("Carregando membros", "Loading members") }
     static var familyAdminHelp: String { pick("Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.", "You manage every profile in the family. Dependents don't need a Google account.") }
@@ -261,4 +263,55 @@ enum T {
     static func dataOfflineShowing(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time)", "Offline, showing data from \(time)") }
     static func dataOfflinePull(_ time: String) -> String { pick("Sem conexão. Os dados são de \(time)", "Offline. Data is from \(time)") }
     static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
+    static var aboutEntry: String { pick("Sobre o app", "About the app") }
+    static var aboutEntryMeta: String { pick("Perguntas frequentes, termos e licenças", "FAQ, terms and licenses") }
+    static var aboutTitle: String { pick("Sobre o app", "About the app") }
+    static func aboutVersion(_ version: String, _ build: String) -> String { pick("Versão \(version) (\(build))", "Version \(version) (\(build))") }
+    static var aboutFaq: String { pick("Perguntas frequentes", "Frequently asked questions") }
+    static var aboutFaqMeta: String { pick("Como usar cada parte do app", "How to use each part of the app") }
+    static func aboutLegalAccepted(_ version: String, _ date: String) -> String { pick("Versão \(version) · aceita em \(date)", "Version \(version) · accepted on \(date)") }
+    static var aboutLicenses: String { pick("Licenças e atribuições", "Licenses and attributions") }
+    static var aboutLicensesMeta: String { pick("Código aberto e fontes de dados", "Open source and data sources") }
+    static var aboutOpensInBrowser: String { pick("Abre no navegador", "Opens in the browser") }
+    static var aboutDataSection: String { pick("Dados e conteúdo", "Data and content") }
+    static var aboutLibrariesSection: String { pick("Bibliotecas de código aberto", "Open source libraries") }
+    static var aboutLibrariesLead: String { pick("Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.", "Third-party components included in this version of the app, with each one's license.") }
+    static func aboutLibraryMeta(_ version: String, _ license: String) -> String { pick("\(version) · \(license)", "\(version) · \(license)") }
+    static var aboutOffBody: String { pick("Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.", "Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.") }
+    static var aboutUsdaBody: String { pick("Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).", "Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).") }
+    static var aboutSourceLink: String { pick("Ver a fonte", "View source") }
+    static var aboutLicenseLink: String { pick("Ver a licença", "View license") }
+    static var aboutOffline: String { pick("Sem conexão. Esta página abre quando a internet voltar.", "No connection. This page opens when you're back online.") }
+    static var aboutFaqTopicsItem1: String { pick("Família e convites", "Family and invites") }
+    static var aboutFaqTopicsItem2: String { pick("Alimentação", "Food") }
+    static var aboutFaqTopicsItem3: String { pick("Saúde e treinos", "Health and workouts") }
+    static var aboutFaqTopicsItem4: String { pick("Assistente", "Assistant") }
+    static var aboutFaqTopicsItem5: String { pick("Conta e privacidade", "Account and privacy") }
+    static var aboutFaqFamilyQuestionsItem1: String { pick("Como convido alguém para a família?", "How do I invite someone to my family?") }
+    static var aboutFaqFamilyQuestionsItem2: String { pick("Meu filho precisa de conta Google?", "Does my child need a Google account?") }
+    static var aboutFaqFamilyQuestionsItem3: String { pick("Posso participar de mais de uma família?", "Can I be part of more than one family?") }
+    static var aboutFaqFamilyAnswersItem1: String { pick("Na tela Família, toque em Adicionar membro, escreva o nome e compartilhe o link pelo app que preferir. O link vale por 7 dias e pode ser usado uma vez. Só administradores convidam.", "On the Family screen, tap Add member, type the name and share the link with any app you like. The link is valid for 7 days and works once. Only admins can invite.") }
+    static var aboutFaqFamilyAnswersItem2: String { pick("Não. Ao adicionar, marque É dependente: o perfil é gerenciado pelos responsáveis da família. Se quiser, depois você vincula uma conta Google a esse perfil.", "No. When adding them, check Dependent: the profile is managed by the family's guardians. If you want, you can link a Google account to that profile later.") }
+    static var aboutFaqFamilyAnswersItem3: String { pick("Não. Cada conta participa de uma família por vez. Para entrar em outra, você sai da atual ao aceitar o novo convite.", "No. Each account belongs to one family at a time. To join another one, you leave your current family when you accept the new invite.") }
+    static var aboutFaqFoodQuestionsItem1: String { pick("Como monto o cardápio da semana?", "How do I plan the week's menu?") }
+    static var aboutFaqFoodQuestionsItem2: String { pick("Como registro o que comi?", "How do I log what I ate?") }
+    static var aboutFaqFoodQuestionsItem3: String { pick("De onde vêm os dados nutricionais?", "Where does the nutrition data come from?") }
+    static var aboutFaqFoodAnswersItem1: String { pick("Em Alimentação, abra Cardápio e adicione receitas ou alimentos às refeições de cada dia. Toda a família vê o mesmo cardápio.", "In Food, open Menu and add recipes or foods to each day's meals. The whole family sees the same menu.") }
+    static var aboutFaqFoodAnswersItem2: String { pick("Em Alimentação, abra Diário e adicione o alimento ou a receita na refeição. O diário soma calorias e macros e compara com a sua meta.", "In Food, open Diary and add the food or recipe to the meal. The diary adds up calories and macros and compares them with your goal.") }
+    static var aboutFaqFoodAnswersItem3: String { pick("Do USDA FoodData Central e do Open Food Facts, além dos alimentos que a sua família cadastra. Itens conferidos pela equipe têm o selo Verificado. As fontes estão em Sobre o app, Licenças e atribuições.", "From USDA FoodData Central and Open Food Facts, plus the foods your family adds. Items checked by our team have the Verified badge. The sources are listed in About the app, Licenses and attributions.") }
+    static var aboutFaqHealthQuestionsItem1: String { pick("Como acompanho meu peso ou minhas medidas?", "How do I track my weight or measurements?") }
+    static var aboutFaqHealthQuestionsItem2: String { pick("Como registro um treino?", "How do I log a workout?") }
+    static var aboutFaqHealthAnswersItem1: String { pick("Em Saúde, registre o peso ou a medida quando quiser. Se criar um objetivo, o app mostra o seu progresso no gráfico.", "In Health, log your weight or a measurement whenever you like. If you create a goal, the app shows your progress on the chart.") }
+    static var aboutFaqHealthAnswersItem2: String { pick("Em Saúde, abra Treinos, escolha o treino e toque em Iniciar. O app guia cada série e o descanso e, no fim, mostra o resumo.", "In Health, open Workouts, pick a workout and tap Start. The app guides each set and rest and shows a summary at the end.") }
+    static var aboutFaqAssistantQuestionsItem1: String { pick("O que o assistente pode fazer?", "What can the assistant do?") }
+    static var aboutFaqAssistantQuestionsItem2: String { pick("Por que o assistente pede confirmação?", "Why does the assistant ask for confirmation?") }
+    static var aboutFaqAssistantAnswersItem1: String { pick("Quase tudo o que você faz nas telas: montar o cardápio, registrar refeições e treinos, convidar pessoas. Ele age sempre com as suas permissões, nunca com mais.", "Almost everything you do on the screens: plan the menu, log meals and workouts, invite people. It always acts with your permissions, never more.") }
+    static var aboutFaqAssistantAnswersItem2: String { pick("Antes de ações que mudam ou apagam dados da família, como remover um membro, ele mostra o que vai fazer e só segue com o seu OK.", "Before actions that change or delete family data, such as removing a member, it shows what it will do and only goes ahead with your OK.") }
+    static var aboutFaqAccountQuestionsItem1: String { pick("Quem vê os meus dados?", "Who can see my data?") }
+    static var aboutFaqAccountQuestionsItem2: String { pick("Como excluo a minha conta?", "How do I delete my account?") }
+    static var aboutFaqAccountAnswersItem1: String { pick("Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.", "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.") }
+    static var aboutFaqAccountAnswersItem2: String { pick("No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.", "On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted.") }
+    static var aboutFaqMore: String { pick("Não encontrou o que procurava?", "Didn't find what you were looking for?") }
+    static var aboutFaqAskAssistant: String { pick("Pergunte ao assistente", "Ask the assistant") }
+    static var aboutFaqContact: String { pick("Escreva para support@my-family-pal.com", "Email support@my-family-pal.com") }
 }

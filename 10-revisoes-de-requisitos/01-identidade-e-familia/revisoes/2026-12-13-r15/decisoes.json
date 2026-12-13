@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r15",
+  "gerado_em": "2026-12-13T14:04:01",
+  "exportado_em": "2026-12-13T19:29:14Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "aprovado por mensagem na thread \"Adicionar 'Sobre o app' na tela Família\" em 2026-12-13 19:29 UTC (\"aprovado\")",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c44aa51a9878fb00",
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia"
+    }
+  }
+}
