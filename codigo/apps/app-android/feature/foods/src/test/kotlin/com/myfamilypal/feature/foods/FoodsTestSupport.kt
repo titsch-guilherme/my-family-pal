@@ -34,6 +34,8 @@ import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
+import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodViewModel
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -94,6 +96,10 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
     fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "") =
         AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, vm) } }
 

@@ -90,21 +90,21 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 38 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/app-android.md) | a fazer | pronta |  |
 | 39 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 40 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 41 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/app-android.md) | a fazer | pronta |  |
+| 41 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 42 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/app-android.md) | a fazer | pronta |  |
-| 43 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/app-android.md) | a fazer | pronta |  |
+| 43 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 44 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 45 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/app-android.md) | a fazer | pronta |  |
+| 45 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 46 | RF-ALI-DIARIO-008 | Editar e remover um registro | [spec](../diario-alimentar/RF-ALI-DIARIO-008/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 47 | RF-ALI-DIARIO-009 | Favoritos e recentes | [spec](../diario-alimentar/RF-ALI-DIARIO-009/app-android.md) | a fazer | pronta |  |
+| 47 | RF-ALI-DIARIO-009 | Favoritos e recentes | [spec](../diario-alimentar/RF-ALI-DIARIO-009/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 48 | RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | [spec](../diario-alimentar/RF-ALI-DIARIO-010/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 49 | RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | [spec](../diario-alimentar/RF-ALI-DIARIO-011/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 50 | RF-ALI-DIARIO-012 | Nutrientes do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-012/app-android.md) | a fazer | pronta |  |
+| 50 | RF-ALI-DIARIO-012 | Nutrientes do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-012/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 51 | RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-013/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 52 | RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | [spec](../diario-alimentar/RF-ALI-DIARIO-014/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 53 | RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-015/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 54 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | [spec](../diario-alimentar/RF-ALI-DIARIO-016/app-android.md) | a fazer | pronta |  |
-| 55 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | [spec](../diario-alimentar/RF-ALI-DIARIO-017/app-android.md) | a fazer | pronta |  |
+| 54 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | [spec](../diario-alimentar/RF-ALI-DIARIO-016/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 55 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | [spec](../diario-alimentar/RF-ALI-DIARIO-017/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 56 | RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-001/app-android.md) | a fazer | pronta |  |
 | 57 | RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-002/app-android.md) | a fazer | pronta |  |
 | 58 | RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-003/app-android.md) | a fazer | pronta |  |
