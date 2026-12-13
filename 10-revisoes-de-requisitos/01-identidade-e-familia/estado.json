@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T08:21:34",
+  "atualizado": "2026-12-13T09:03:54",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4103,6 +4103,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "af9413364c532e67"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)",
+          "divergencias": [
+            "DIV-083"
+          ],
+          "hash": "69e6919910aa7757",
+          "hash_anterior": "af9413364c532e67",
+          "feedback": "correção mecânica (DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)); DIV-083"
         }
       ],
       "decisao": "aprovado",
@@ -4110,7 +4124,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "af9413364c532e67"
+      "hash": "69e6919910aa7757"
     }
   },
   "rodadas": [

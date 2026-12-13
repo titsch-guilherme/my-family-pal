@@ -64,5 +64,5 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 43 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | implementada | pronta |  |
 | 44 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/servico-saude.md) | implementada | pronta |  |
 | 45 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | implementada | pronta |  |
-| 46 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | implementada | pronta |  |
+| 46 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | a atualizar | pronta |  |
 | 47 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | a atualizar | pronta |  |

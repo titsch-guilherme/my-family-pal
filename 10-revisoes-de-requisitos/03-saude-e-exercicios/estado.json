@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-13T08:21:20",
+  "atualizado": "2026-12-13T09:03:41",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2935,6 +2935,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c97799e2984b3e7"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-083: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)",
+          "divergencias": [
+            "DIV-083"
+          ],
+          "hash": "f9dafa35dbb888d1",
+          "hash_anterior": "0c97799e2984b3e7",
+          "feedback": "correção mecânica (DEC-083: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)); DIV-083"
         }
       ],
       "decisao": "aprovado",
@@ -2942,7 +2956,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c97799e2984b3e7"
+      "hash": "f9dafa35dbb888d1"
     },
     "COMP:NavigationRail": {
       "tipo": "COMP",
