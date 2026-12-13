@@ -1,6 +1,7 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/query-api/index.mjs e dist/projector/index.mjs. Zip e publicação ficam no IaC/CI.
 import { build } from 'esbuild';
+import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 const banner = [
   "import { createRequire as __mfpCreateRequire } from 'node:module';",
@@ -17,7 +18,7 @@ const functions = {
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
-  await build({
+  assertNoLocalCode(await build({
     entryPoints: { index: entry },
     outdir: `dist/${name}`,
     outExtension: { '.js': '.mjs' },
@@ -29,5 +30,6 @@ for (const [name, entry] of Object.entries(functions)) {
     minify: false,
     banner: { js: banner },
     logLevel: 'info',
-  });
+    metafile: true,
+  }));
 }

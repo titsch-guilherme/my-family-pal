@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { IdempotencyStore } from './idempotency.ts';
 import type { Metrics } from './metrics.ts';
 
@@ -30,12 +30,26 @@ export interface RequestContext {
   readonly startedAt: number;
 }
 
+/**
+ * Identity of a request that did not come through the API Gateway JWT authorizer: only the local composition root
+ * (`@mfp/service-kit/local`, used by `server.ts` and the tests) provides one. The Lambda entry points never import it,
+ * so the artifacts of dev and prod have no way to accept an identity outside the signed claims (ADR-0067).
+ */
+export interface LocalIdentity {
+  /** Actor of the request, or `undefined` (401 on protected routes). */
+  actor(request: FastifyRequest, requestedFamilyId: string | undefined): Actor | undefined;
+  /** Profile claims (`email`, `name`, `picture`, `authTime`) of the request, when the local edge sends them. */
+  profileClaims(request: FastifyRequest): Readonly<Record<string, unknown>> | undefined;
+}
+
 export interface ServiceInfo {
   readonly service: string;
   readonly side: ServiceSide;
   readonly env: string;
   readonly version: string;
   readonly idempotencyStore: IdempotencyStore;
+  /** Local identity (local and test only); always `undefined` in the AWS composition. */
+  readonly localIdentity: LocalIdentity | undefined;
   readonly pseudonymize: (value: string) => string;
   /** EMF metrics of the service (ADR-0011); `CommandAccepted`/`CommandRejected` are published by the kit. */
   readonly metrics: Metrics;

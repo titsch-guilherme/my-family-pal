@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CipherError, createFieldCipher, createKmsFieldCipher, createLocalFieldCipher, LOCAL_DEVELOPMENT_KEY, type KmsLike } from '../src/field-cipher.ts';
+import { CipherError, createFieldCipher, createKmsFieldCipher, type KmsLike } from '../src/field-cipher.ts';
+import { createLocalFieldCipher, LOCAL_DEVELOPMENT_KEY } from '../src/local/index.ts';
 
 const context = { service: 'identidade-familia', familyId: 'f-1', tokenHash: 'abc' };
 
@@ -37,9 +38,9 @@ describe('field cipher (ADR-0041)', () => {
     ]);
   });
 
-  it('the local cipher is refused outside local/test; kms needs the key id', async () => {
+  it('the AWS composition only builds the kms cipher, and kms needs the key id (ADR-0067)', async () => {
     await expect(createFieldCipher({ env: 'dev', mode: 'local' })).rejects.toBeInstanceOf(CipherError);
+    await expect(createFieldCipher({ env: 'local', mode: 'local' })).rejects.toBeInstanceOf(CipherError);
     await expect(createFieldCipher({ env: 'prod', mode: 'kms' })).rejects.toBeInstanceOf(CipherError);
-    await expect(createFieldCipher({ env: 'local', mode: 'local' })).resolves.toBeTruthy();
   });
 });

@@ -1,7 +1,7 @@
 import { MemoryItemRepository } from '../src/adapters/outbound/memory/memory-item-repository.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 
 export const FAMILY = '01JF8Y0000000000000000FAM1';
 export const OTHER_FAMILY = '01JF8Y0000000000000000FAM2';

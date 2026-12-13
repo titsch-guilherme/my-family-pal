@@ -1,8 +1,8 @@
 import { MemoryMailer } from '../src/adapters/outbound/memory/memory-mailer.ts';
 import { MemoryWaitlistRepository } from '../src/adapters/outbound/memory/memory-waitlist-repository.ts';
 import { buildApp } from '../src/main/app.ts';
-import { LOCAL_WAITLIST_SECRET, type Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import type { Config } from '../src/main/config.ts';
+import { LOCAL_WAITLIST_SECRET, createLocalContainer as createContainer } from '../src/main/local.ts';
 
 export const testConfig: Config = {
   env: 'test',
