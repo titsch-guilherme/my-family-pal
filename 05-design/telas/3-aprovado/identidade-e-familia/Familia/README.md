@@ -33,4 +33,4 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.
 
 - Selo "1" em Família (TabBar e NavigationRail) nos estados do administrador com a lista carregada (`admin`, `aposCompartilhar`, `renomear`): o convite da Ana expirou e o administrador precisa gerar outro (RF-APP-NAV-006, DEC-036). Vem do NavegacaoPrincipal e do DadosEConexao aprovados, que já mostram o selo sobre esta mesma lista. Sem selo em `membro` e em `carregando`.
 
-Reaprovado na rodada 2026-12-13-r14 (Guilherme, 2026-12-13 16:32 UTC).
+A tela continua em `3-aprovado` enquanto as threads de plataforma comparam com este caminho; a reaprovação é pela rodada de revisão do módulo.

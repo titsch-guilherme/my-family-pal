@@ -40,4 +40,4 @@ O código do web-app ganhou, depois da aprovação, o que outros protótipos apr
 | Ícone de compartilhar em "Compartilhar convite" (Pedro) e "Gerar novo convite" (Ana) | MembroPendente (mesma ação no celular) |
 | Perfil da Lia: "Com uma conta vinculada, Lia também pode alterar as próprias metas, objetivos e treinos." e a nota "Para converter em perfil adulto, vincule uma conta Google antes." | Dependente (r11 a r15, DIV-012/DIV-015) e catálogo de textos |
 
-Reaprovado na rodada 2026-12-13-r14 (Guilherme, 2026-12-13 16:32 UTC).
+A tela continua em `3-aprovado` enquanto as threads de plataforma comparam com este caminho; a reaprovação é pela rodada de revisão do módulo.
