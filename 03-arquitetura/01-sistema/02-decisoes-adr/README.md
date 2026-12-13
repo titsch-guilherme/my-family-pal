@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). **Próximo número livre: ADR-0051.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). **Próximo número livre: ADR-0056.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -71,7 +71,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada (linha do `web-app` substituída pelo ADR-0032) | `aprovado` |
 | [ADR-0022](0022-mobile-nativo-versoes-minimas-e-layout-adaptativo.md) | Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos | `aprovado` |
 | [ADR-0023](0023-convites-por-link-universal-e-deferred-deep-link.md) | Convites por link universal, share nativo e deferred deep link sem terceiros | `aprovado` |
-| [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` — **decisão adiada** (2026-12-07, reafirmado em 2026-12-12 na revisão r01 do 02; retomar ao implementar o `api-agente`) |
+| [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` — decisão adiada em 2026-12-07; **volta para decisão com o módulo 04** (atualização de 2026-12-13, `IA-P-12`) |
 
 ### Design system e plataformas visuais
 
@@ -146,6 +146,11 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0048](0048-leitor-de-codigo-de-barras.md) | Leitor de código de barras no aparelho, sem enviar imagem, e digitação na web | `aprovado` (2026-12-12, revisão holística) |
 | [ADR-0049](0049-registro-do-diario-sem-conexao.md) | Registro no próprio diário sem conexão (exceção ao ADR-0042) | `rejeitado` (2026-12-12, ALI-P-36: ações online first, offline só leitura) |
 | [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `aprovado` (2026-12-12, revisão holística) |
+| [ADR-0052](0052-laco-proprio-do-agente-sobre-a-api-converse.md) | Laço do agente próprio, em TypeScript, sobre a API Converse (responde PQ-046) | `proposto` (módulo 04) |
+| [ADR-0053](0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) | Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos | `proposto` (módulo 04) |
+| [ADR-0054](0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas do assistente: validadas pelo sistema e salvas de uma vez | `proposto` (módulo 04) |
+| [ADR-0055](0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Fotos enviadas ao assistente: envio direto, leitura única e descarte | `proposto` (módulo 04) |
+| [ADR-0056](0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) | Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo | `proposto` (módulo 04) |
 
 ## Relações importantes entre ADRs
 
@@ -180,6 +185,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0045**).
+1. Pegue o próximo número livre (hoje **ADR-0057**; o ADR-0045 segue reservado, e o ADR-0051 está em uso por outra frente ainda não mesclada, a das variantes dos apps).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

@@ -1,0 +1,824 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/queries/GetConversation.v1.json",
+  "title": "GetConversation",
+  "description": "Uma conversa, com as mensagens em partes tipadas (o mesmo formato do fluxo de eventos, ADR-0056).",
+  "x-contract": {
+    "id": "QRY-GetConversation",
+    "service": "agent",
+    "route": "GET /agent/v1/queries/GetConversation",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-002",
+      "RF-IA-CONVERSA-004",
+      "RF-IA-CONVERSA-005",
+      "RF-IA-CONVERSA-007",
+      "RF-IA-CONVERSA-008",
+      "RF-IA-CONVERSA-009",
+      "RF-IA-CONVERSA-010",
+      "RF-IA-CONVERSA-011",
+      "RF-IA-LIMITES-004",
+      "RF-IA-LIMITES-005",
+      "RF-IA-LIMITES-011",
+      "RF-IA-LIMITES-014",
+      "RF-IA-PLANOS-001",
+      "RF-IA-REGISTRO-001",
+      "RF-IA-RECEITA-001",
+      "RF-IA-CARDAPIO-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "conversationId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Título da conversa."
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "messageId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "assistant"
+                ],
+                "description": "Autor."
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante em UTC (ISO 8601)."
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "streaming",
+                  "interrupted",
+                  "failed",
+                  "not_sent"
+                ],
+                "description": "Estado da mensagem."
+              },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "text"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000,
+                          "description": "Texto do modelo. Única parte escrita pelo modelo (ADR-0056)."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "text"
+                      ],
+                      "description": "Texto do assistente ou do usuário."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "attachment"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "image"
+                          ],
+                          "description": "Tipo do anexo."
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "sent",
+                            "discarded"
+                          ],
+                          "description": "A imagem não fica guardada no servidor (ADR-0055)."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "kind",
+                        "state"
+                      ],
+                      "description": "Marca de que a mensagem levou uma foto."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "tool_status"
+                        },
+                        "statusKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do catálogo de textos (por exemplo `assistant.status.reading`)."
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "running",
+                            "done",
+                            "failed"
+                          ],
+                          "description": "Andamento."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "statusKey",
+                        "state"
+                      ],
+                      "description": "O que o assistente está fazendo."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "result_card"
+                        },
+                        "actionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        },
+                        "domain": {
+                          "type": "string",
+                          "enum": [
+                            "family",
+                            "nutrition",
+                            "health"
+                          ],
+                          "description": "Área do app, para o ícone."
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Título vindo do resultado do command."
+                        },
+                        "meta": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "description": "Linha de apoio vinda do resultado."
+                        },
+                        "target": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "memberId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60,
+                              "description": "Nome de exibição do membro."
+                            }
+                          },
+                          "required": [
+                            "memberId",
+                            "displayName"
+                          ],
+                          "description": "Membro-alvo, quando não é o próprio usuário do chat."
+                        },
+                        "link": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "destination": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Destino no app: id do catálogo de destinos (`catalogo_destinos`), nunca um endereço livre."
+                            },
+                            "entityId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            }
+                          },
+                          "required": [
+                            "destination"
+                          ],
+                          "description": "Atalho \"Abrir\" para a tela correspondente."
+                        },
+                        "undo": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "state": {
+                              "type": "string",
+                              "enum": [
+                                "available",
+                                "done",
+                                "expired"
+                              ],
+                              "description": "Estado do \"Desfazer\"."
+                            },
+                            "until": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "Instante em UTC (ISO 8601)."
+                            }
+                          },
+                          "required": [
+                            "state"
+                          ],
+                          "description": "Presente só em registros simples (RN-IA-CONVERSA-006)."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "actionId",
+                        "domain",
+                        "title"
+                      ],
+                      "description": "Cartão de resultado de uma ação executada."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "confirmation"
+                        },
+                        "pendingActionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        },
+                        "level": {
+                          "type": "string",
+                          "enum": [
+                            "simple",
+                            "reinforced"
+                          ],
+                          "description": "Nível de confirmação (RN-IA-LIMITES-004)."
+                        },
+                        "titleKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do catálogo de textos para o título."
+                        },
+                        "titleParams": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          "description": "Valores do título (nome do membro, por exemplo)."
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "labelKey": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "description": "Chave do catálogo de textos para o rótulo."
+                              },
+                              "value": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200,
+                                "description": "Valor, vindo do serviço ou dos parâmetros da ação."
+                              }
+                            },
+                            "required": [
+                              "labelKey",
+                              "value"
+                            ]
+                          },
+                          "description": "O que será feito, linha a linha.",
+                          "maxItems": 8
+                        },
+                        "consequenceKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do texto de consequência (confirmação reforçada)."
+                        },
+                        "confirmLabelKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do rótulo do botão de confirmar."
+                        },
+                        "actor": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60,
+                          "description": "Nome de quem confirma (\"Em nome de\")."
+                        },
+                        "target": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "memberId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60,
+                              "description": "Nome de exibição do membro."
+                            }
+                          },
+                          "required": [
+                            "memberId",
+                            "displayName"
+                          ],
+                          "description": "Membro-alvo, quando não é o próprio usuário do chat."
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "confirmed",
+                            "cancelled",
+                            "expired",
+                            "superseded"
+                          ],
+                          "description": "Estado do cartão."
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Instante em UTC (ISO 8601)."
+                        },
+                        "link": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "destination": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Destino no app: id do catálogo de destinos (`catalogo_destinos`), nunca um endereço livre."
+                            },
+                            "entityId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            }
+                          },
+                          "required": [
+                            "destination"
+                          ],
+                          "description": "Atalho \"Abrir\" para a tela correspondente."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "pendingActionId",
+                        "level",
+                        "titleKey",
+                        "details",
+                        "confirmLabelKey",
+                        "actor",
+                        "state"
+                      ],
+                      "description": "Cartão de confirmação, montado pelo sistema a partir da ação pendente."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "proposal"
+                        },
+                        "pendingActionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "workout_plan",
+                            "meal_log",
+                            "recipe"
+                          ],
+                          "description": "O que a proposta salva."
+                        },
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Nome do plano, da refeição ou da receita."
+                        },
+                        "subtitle": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200,
+                          "description": "Linha de apoio: modelo do plano, dia e refeição, porções e tempo."
+                        },
+                        "target": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "memberId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            },
+                            "displayName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60,
+                              "description": "Nome de exibição do membro."
+                            }
+                          },
+                          "required": [
+                            "memberId",
+                            "displayName"
+                          ],
+                          "description": "Membro-alvo, quando não é o próprio usuário do chat."
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "description": "Nome do item (treino, alimento, ingrediente)."
+                              },
+                              "detail": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200,
+                                "description": "Linha de detalhe: quantidade, séries e repetições, kcal."
+                              },
+                              "flag": {
+                                "type": "string",
+                                "enum": [
+                                  "default_measure",
+                                  "not_found",
+                                  "no_quantity",
+                                  "restriction"
+                                ],
+                                "description": "Marca do item, mostrada como etiqueta do catálogo de textos."
+                              },
+                              "lines": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 160,
+                                  "description": "Linha interna do item (um exercício do treino)."
+                                },
+                                "description": "Linhas internas do item.",
+                                "maxItems": 12
+                              }
+                            },
+                            "required": [
+                              "title"
+                            ]
+                          },
+                          "description": "Tudo o que será salvo (RN-IA-PLANOS-007).",
+                          "maxItems": 20
+                        },
+                        "total": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Total calculado pelo serviço (kcal e macros)."
+                        },
+                        "noticeKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do aviso da proposta."
+                        },
+                        "noticeEmphasis": {
+                          "type": "boolean",
+                          "description": "Aviso em destaque (proposta para dependente)."
+                        },
+                        "saveEnabled": {
+                          "type": "boolean",
+                          "description": "Falso quando há item a resolver (RN-IA-RECEITA-003)."
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "saved",
+                            "discarded",
+                            "expired",
+                            "superseded"
+                          ],
+                          "description": "Estado do cartão."
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Instante em UTC (ISO 8601)."
+                        },
+                        "link": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "destination": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Destino no app: id do catálogo de destinos (`catalogo_destinos`), nunca um endereço livre."
+                            },
+                            "entityId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            }
+                          },
+                          "required": [
+                            "destination"
+                          ],
+                          "description": "Atalho \"Abrir\" para a tela correspondente."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "pendingActionId",
+                        "kind",
+                        "title",
+                        "items",
+                        "saveEnabled",
+                        "state"
+                      ],
+                      "description": "Cartão de proposta (ADR-0054)."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "choice"
+                        },
+                        "choiceId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "optionId": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64,
+                                "description": "Identificador opaco (ULID)."
+                              },
+                              "label": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80,
+                                "description": "Rótulo vindo dos dados (nome do membro, do alimento)."
+                              }
+                            },
+                            "required": [
+                              "optionId",
+                              "label"
+                            ]
+                          },
+                          "description": "Opções de desambiguação.",
+                          "maxItems": 6
+                        },
+                        "selectedOptionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "choiceId",
+                        "options"
+                      ],
+                      "description": "Botões de escolha (RF-IA-CONVERSA-004)."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "device_action"
+                        },
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "share_invite",
+                            "open_barcode_scanner",
+                            "pick_photo",
+                            "open_screen"
+                          ],
+                          "description": "Ação do aparelho; só acontece com o toque (RN-IA-CONVERSA-011)."
+                        },
+                        "labelKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do rótulo do botão."
+                        },
+                        "payloadRef": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "description": "Identificador opaco (ULID)."
+                        },
+                        "link": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "destination": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Destino no app: id do catálogo de destinos (`catalogo_destinos`), nunca um endereço livre."
+                            },
+                            "entityId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Identificador opaco (ULID)."
+                            }
+                          },
+                          "required": [
+                            "destination"
+                          ],
+                          "description": "Atalho \"Abrir\" para a tela correspondente."
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "available",
+                            "used",
+                            "unavailable"
+                          ],
+                          "description": "Estado do botão."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "action",
+                        "labelKey",
+                        "state"
+                      ],
+                      "description": "Botão que aciona um recurso do aparelho."
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "notice"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "error",
+                            "limit",
+                            "unavailable",
+                            "interrupted",
+                            "permission",
+                            "safety",
+                            "expired"
+                          ],
+                          "description": "Tipo do aviso."
+                        },
+                        "messageKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "Chave do catálogo de textos."
+                        },
+                        "params": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          "description": "Valores da mensagem."
+                        },
+                        "retry": {
+                          "type": "boolean",
+                          "description": "Mostra \"Tentar de novo\"."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "kind",
+                        "messageKey"
+                      ],
+                      "description": "Aviso do sistema dentro da conversa."
+                    }
+                  ]
+                },
+                "description": "Partes tipadas, na ordem de exibição (ADR-0056).",
+                "maxItems": 40
+              }
+            },
+            "required": [
+              "messageId",
+              "role",
+              "createdAt",
+              "state",
+              "parts"
+            ]
+          },
+          "description": "Mensagens em ordem cronológica.",
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "conversationId",
+        "messages"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

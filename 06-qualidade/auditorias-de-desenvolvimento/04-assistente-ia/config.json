@@ -1,0 +1,195 @@
+{
+ "descricao": "Suítes que provam o módulo 04, no formato do módulo 01. O código ainda não existe: as suítes são as que o módulo vai ter (a pasta de cada uma já existe ou nasce com o primeiro RF). O comportamento do modelo não entra aqui: é provado pela avaliação do assistente (06-qualidade/avaliacao-do-assistente, portão GA do ADR-0053). As telas mostram conversas gravadas, então a aderência ao protótipo é determinística.",
+ "aderencia_minima": 0.95,
+ "contrato": "agent",
+ "catalogo_destinos": [
+  "assistant"
+ ],
+ "suites": [
+  {
+   "componente": "api-agente",
+   "nome": "unit",
+   "pasta": "codigo/servicos/api-agente",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "web-app",
+   "nome": "assistant",
+   "pasta": "codigo/apps/web-app/modules/assistant",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "web-app",
+   "nome": "ui-web",
+   "pasta": "codigo/pacotes/ui-web",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "app-android",
+   "nome": "unit-jvm",
+   "pasta": "codigo/apps/app-android",
+   "requer": [
+    "$ANDROID_HOME",
+    "local.properties"
+   ],
+   "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
+   "resultados": "**/build/test-results/**/TEST-*.xml",
+   "capturas": {
+    "pasta": "feature",
+    "plataforma": "and",
+    "origem": "roborazzi"
+   }
+  },
+  {
+   "componente": "app-ios",
+   "nome": "assistant",
+   "pasta": "codigo/apps/app-ios/Packages/Features/Assistant",
+   "requer": "xcrun",
+   "comando": "swift test --xunit-output .build/xunit.xml",
+   "resultados": ".build/xunit*.xml"
+  },
+  {
+   "componente": "app-ios",
+   "nome": "snapshots",
+   "pasta": "codigo/apps/app-ios",
+   "requer": "xcrun",
+   "comando": "scripts/snapshots.sh {saida_dir} {saida}",
+   "capturas": {
+    "pasta": "{saida_dir}",
+    "plataforma": "ios",
+    "origem": "swift-snapshot-testing"
+   }
+  },
+  {
+   "componente": "app-android",
+   "nome": "maestro",
+   "pasta": "codigo/e2e-mobile",
+   "requer": "maestro",
+   "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.dev true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/assistente-ia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+   "capturas": {
+    "pasta": "{saida_dir}",
+    "plataforma": "and",
+    "origem": "maestro"
+   }
+  },
+  {
+   "componente": "app-ios",
+   "nome": "maestro",
+   "pasta": "codigo/e2e-mobile",
+   "requer": "maestro",
+   "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/assistente-ia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+   "capturas": {
+    "pasta": "{saida_dir}",
+    "plataforma": "ios",
+    "origem": "maestro"
+   }
+  }
+ ],
+ "nativos": [
+  {
+   "componente": "Seletor de foto (RF-IA-RECEITA-001)",
+   "plataformas": [
+    "and",
+    "ios",
+    "web"
+   ],
+   "motivo": "A escolha da foto usa o seletor do sistema (Photo Picker no Android, PHPicker no iOS, input de arquivo no web), que não pede permissão ampla à galeria. O protótipo só desenha o botão \"Escolher foto\".",
+   "comparacao": "so_evidencia"
+  },
+  {
+   "componente": "Folha de compartilhamento (RF-IA-CONVERSA-010)",
+   "plataformas": [
+    "and",
+    "ios",
+    "web"
+   ],
+   "motivo": "\"Compartilhar convite\" abre a folha de compartilhamento do sistema, como no módulo 01.",
+   "comparacao": "so_evidencia"
+  },
+  {
+   "componente": "Teclado e ditado (RF-IA-CONVERSA-011)",
+   "plataformas": [
+    "and",
+    "ios"
+   ],
+   "motivo": "O campo de mensagem usa o teclado do sistema, inclusive o ditado; não há botão próprio de voz.",
+   "comparacao": "so_evidencia"
+  }
+ ],
+ "cenarios_sem_estado": [
+  {
+   "rf": "RF-IA-CONVERSA-001",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Sem sessão ou sem família a pessoa não chega à tela: o app leva à entrada ou à criação da família (telas do módulo 01). Provado por teste de navegação."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-006",
+   "criterios": [
+    "C04"
+   ],
+   "motivo": "Tocar numa sugestão envia o texto dela: é interação, sem desenho novo (o resultado é o estado `pensando`). Provado por teste de interface."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-009",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "Privacidade do histórico é regra do serviço (a consulta só devolve as conversas do próprio usuário). Provado por teste do api-agente."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-010",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Variação só do web sem câmera: o mesmo cartão do estado `leitor` com o rótulo de digitar o código. Provado por teste de interface do web."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-011",
+   "criterios": [
+    "C06",
+    "C07"
+   ],
+   "motivo": "Um pedido de cada vez é o botão de enviar trocado por \"Parar\" (estado `respondendo`); o anúncio ao leitor de tela não é visual. Provados por teste de interface e de acessibilidade."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-012",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "O limite atingido no meio da conversa mostra a mesma faixa do estado `limite`, com a conversa acima. Provado por teste do api-agente e de interface."
+  },
+  {
+   "rf": "RF-IA-LIMITES-005",
+   "criterios": [
+    "C05"
+   ],
+   "motivo": "Toque repetido é idempotência do serviço: o segundo toque não muda nada na tela (estado `confirmada`). Provado por teste do api-agente."
+  },
+  {
+   "rf": "RF-IA-LIMITES-010",
+   "criterios": [
+    "C01"
+   ],
+   "motivo": "A pessoa removida sai da tela do assistente: o app mostra o aviso do módulo 01. Provado por teste do api-agente e de navegação."
+  },
+  {
+   "rf": "RF-IA-RECEITA-001",
+   "criterios": [
+    "C09"
+   ],
+   "motivo": "A foto não ser guardada é regra do serviço (ADR-0055), sem desenho. Provado por teste do api-agente."
+  }
+ ],
+ "estados_sem_captura": [],
+ "rfs_sem_avaliacao": [
+  {
+   "rf": "RF-IA-LIMITES-008",
+   "motivo": "Auditoria das ações é gravação do serviço, não comportamento do modelo. Provada por teste do api-agente (cada command executado, recusado ou com erro deixa registro)."
+  }
+ ],
+ "excecoes_aderencia": [],
+ "telas_por_plataforma": [],
+ "adiamentos": []
+}

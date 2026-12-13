@@ -1,0 +1,203 @@
+---
+id: ESP-RF-IA-CONVERSA-006-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
+responsavel: 
+rf: RF-IA-CONVERSA-006
+componente: web-app
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
+afeta: [web-app]
+base: 83c9582dfa95c49a
+atualizado: 2026-12-12
+---
+
+# RF-IA-CONVERSA-006 · web-app — Sugestões iniciais conforme permissões
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IA-CONVERSA-006](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-006--sugestões-iniciais-conforme-permissões) · capacidade `conversacao` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+
+> Como membro, quero sugestões de pedidos para começar, para descobrir o que o assistente faz.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
+| Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Bloqueada:** resolva os itens ⛔ antes de começar.
+
+## 2. Onde implementar
+
+- **Módulo:** `@mfp/web-app-conversacao` (remote) em `codigo/apps/web-app/modules/conversacao/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetAssistantStart` | consulta (`GET`); respeita a consistência eventual | [GetAssistantStart.v1.json](../../../../codigo/contratos/agent/queries/GetAssistantStart.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) | `inicio`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `convite`, `leitor`, `erro`, `limite`, `indisponivel`, `longa`, `saude`, `plano`, `ajustar`, `refeicao`, `planejado`, `receita`, `cardapio`, `retomada` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html) | 1-rascunho |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| ChatBubble | [ChatBubble/web-app.md](../../../00-design-system/ChatBubble/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
+| Composer | [Composer/web-app.md](../../../00-design-system/Composer/web-app.md) | 3-aprovado |
+| ConfirmCard | [ConfirmCard/web-app.md](../../../00-design-system/ConfirmCard/web-app.md) | 3-aprovado |
+| EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
+| IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProposalCard | [ProposalCard/web-app.md](../../../00-design-system/ProposalCard/web-app.md) | 1-rascunho |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
+| TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Assistente | `mfp-avatar` | `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
+| Assistente | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
+| Assistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
+| Assistente | `mfp-button` | `danger`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| Assistente | `mfp-chat` | — | `Chat` | falta |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | falta |
+| Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
+| Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
+| Assistente | `mfp-chip` | `suggestion` | `Chip` | falta |
+| Assistente | `mfp-composer` | — | `Composer` | falta |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
+| Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| Assistente | `mfp-icon-button` | `filled`, `outline` | `IconButton` | ✓ |
+| Assistente | `mfp-list-item` | — | `ListItem` | ✓ |
+| Assistente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Assistente | `mfp-proposal-card` | `resolved` | `ProposalCard` | falta |
+| Assistente | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Assistente | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Assistente | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| Assistente | `mfp-typing` | — | `Typing` | falta |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Assistente: `.sx-card-actions`: gap 8px · margin-top 8px
+- Assistente: `.sx-card-actions--end`: margin-top 0
+- Assistente: `.sx-choices`: gap 8px · max-width 88%
+- Assistente: `.sx-changes`: margin 0 · padding-left 20px · gap 4px · font 400 14px/1.45 "DM Sans"
+- Assistente: `.sx-consequence`: margin 0 · font 500 14px/1.45 "DM Sans"
+- Assistente: `.sx-resolved`: font 500 13px/1.4 "DM Sans"
+- Assistente: `.sx-thumb`: width 112px · height 84px · margin-bottom 8px · border-radius 12px
+- Assistente: `.sx-thumb svg`: width 28px · height 28px
+- Assistente: `.sx-counter`: margin 0 · padding-inline 8px · font 500 12px/1.3 "DM Sans"
+- Assistente: `.sx-note`: margin 0 · font 400 13px/1.45 "DM Sans"
+- Assistente: `.sx-stack`: gap 12px · min-width 0
+- Assistente: `.sx-list`: margin 0 · padding 0 · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Assistente: `.sx-row > .mfp-list-item`: min-width 0
+- Assistente: `.mfp-empty-state`: margin-block auto
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `assistente-inicio` | Assistente `inicio` | compact, medium, expanded, large | — |
+| `assistente-inicio-membro` | Assistente `inicio-membro` | compact, medium, expanded, large | — |
+| `assistente-inicio-dependente` | Assistente `inicio-dependente` | compact, medium, expanded, large | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IA-CONVERSA-007` | As sugestões iniciais são escolhidas pelo sistema entre uma lista fixa, conforme o papel do usuário (`RN-IDF-MEMBRO-012`): só entram ações que ele pode executar. No máximo 4 por vez. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-AGENTE-SEG-004](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Sugestões para administrador | provável N/A | unidade + UI | `codigo/apps/web-app/modules/conversacao/tests/rf-ia-conversa-006.test.tsx` |
+| C02 Sugestões para membro | provável N/A | unidade + UI | `codigo/apps/web-app/modules/conversacao/tests/rf-ia-conversa-006.test.tsx` |
+| C03 Sugestões para dependente com conta | cobre | unidade + UI | `codigo/apps/web-app/modules/conversacao/tests/rf-ia-conversa-006.test.tsx` |
+| C04 Tocar em uma sugestão | cobre | unidade + UI | `codigo/apps/web-app/modules/conversacao/tests/rf-ia-conversa-006.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-CONVERSA-006] <título do cenário>`, para `grep -r RF-IA-CONVERSA-006 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-006.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-006 --componentes agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IA-CONVERSA-006` | `39f4ed98e3529279` |
+| Cenário | `Sugestões para administrador` | `382cd158cf5929e0` |
+| Cenário | `Sugestões para dependente com conta` | `14be942a3dc9e616` |
+| Cenário | `Sugestões para membro` | `8edf27b833bddf88` |
+| Cenário | `Tocar em uma sugestão` | `cc58d5ece87a5ef2` |
+| RN | `RN-IA-CONVERSA-007` | `6807804bf1c3cbb6` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `129124d9093f722c` |
+| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `ChatBubble` | `67acb76a2d00f116` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |

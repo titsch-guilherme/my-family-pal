@@ -93,6 +93,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 |---|---|---|---|
 | [ChatBubble](3-aprovado/ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | — |
 | [ConfirmCard](3-aprovado/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
+| [ProposalCard](1-rascunho/ProposalCard/README.md) (rascunho) | `mfp-proposal-card` + `--resolved`; `__header`, `__title`, `__subtitle`, `__target`, `__items`, `__item` (`--attention`), `__item-title`, `__item-detail`, `__lines`, `__total`, `__notice` (`--emphasis`), `__actions` | ADR-0054 |
 | [Composer](3-aprovado/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
 
 ### Site público (landing-page)

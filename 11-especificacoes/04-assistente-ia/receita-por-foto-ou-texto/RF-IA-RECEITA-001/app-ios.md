@@ -1,0 +1,242 @@
+---
+id: ESP-RF-IA-RECEITA-001-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
+responsavel: 
+rf: RF-IA-RECEITA-001
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
+afeta: [app-ios]
+base: de0783eeccfa0668
+atualizado: 2026-12-12
+---
+
+# RF-IA-RECEITA-001 · app-ios — Criar uma receita a partir de foto ou de texto
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IA-RECEITA-001](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario/README.md#rf-ia-receita-001--criar-uma-receita-a-partir-de-foto-ou-de-texto) · capacidade `receita-por-foto-ou-texto` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro adulto, quero mandar ao assistente a receita que já tenho escrita, para não digitar ingrediente por ingrediente.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-08, IA-P-16, IA-P-19; ADRs aprovados: ADR-0055 (proposto), ADR-0054 (proposto), ADR-0056 (proposto); Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
+| Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-08, IA-P-16, IA-P-19 |
+
+**Bloqueada:** resolva os itens ⛔ antes de começar.
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureReceita-por-foto-ou-texto` em `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureReceita-por-foto-ou-texto/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetConversation` | consulta (`GET`); respeita a consistência eventual | [GetConversation.v1.json](../../../../codigo/contratos/agent/queries/GetConversation.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+| `CMD-ResolvePendingAction` | envia (`POST`, com `Idempotency-Key` por tentativa) | [ResolvePendingAction.v1.json](../../../../codigo/contratos/agent/commands/ResolvePendingAction.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+| `CMD-CreateAttachmentUpload` | envia (`POST`, com `Idempotency-Key` por tentativa) | [CreateAttachmentUpload.v1.json](../../../../codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+| `CMD-CreateRecipe` | envia (`POST`, com `Idempotency-Key` por tentativa) | [CreateRecipe.v1.json](../../../../codigo/contratos/nutrition/commands/CreateRecipe.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) | `inicio`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `convite`, `leitor`, `erro`, `limite`, `indisponivel`, `longa`, `saude`, `plano`, `ajustar`, `refeicao`, `planejado`, `receita`, `cardapio`, `retomada` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html) | 1-rascunho |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| ChatBubble | [ChatBubble/app-ios.md](../../../00-design-system/ChatBubble/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| Composer | [Composer/app-ios.md](../../../00-design-system/Composer/app-ios.md) | 3-aprovado |
+| ConfirmCard | [ConfirmCard/app-ios.md](../../../00-design-system/ConfirmCard/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProposalCard | [ProposalCard/app-ios.md](../../../00-design-system/ProposalCard/app-ios.md) | 1-rascunho |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Assistente | `mfp-avatar` | `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| Assistente | `mfp-badge` | `success`, `warning` | `MfpBadge` | ✓ |
+| Assistente | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Assistente | `mfp-button` | `danger`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Assistente | `mfp-chat` | — | `MfpChat` | falta |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `MfpChatBubble` | falta |
+| Assistente | `mfp-chat-result` | — | `MfpChatResult` | falta |
+| Assistente | `mfp-chat-status` | — | `MfpChatStatus` | falta |
+| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | falta |
+| Assistente | `mfp-composer` | — | `MfpComposer` | falta |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `MfpConfirmCard` | falta |
+| Assistente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Assistente | `mfp-icon-button` | `filled`, `outline` | `MfpIconButton` | ✓ |
+| Assistente | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Assistente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Assistente | `mfp-proposal-card` | `resolved` | `MfpProposalCard` | falta |
+| Assistente | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Assistente | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Assistente | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Assistente | `mfp-typing` | — | `MfpTyping` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Assistente: `.sx-card-actions`: gap 8px · margin-top 8px
+- Assistente: `.sx-card-actions--end`: margin-top 0
+- Assistente: `.sx-choices`: gap 8px · max-width 88%
+- Assistente: `.sx-changes`: margin 0 · padding-left 20px · gap 4px · font 400 14px/1.45 "DM Sans"
+- Assistente: `.sx-consequence`: margin 0 · font 500 14px/1.45 "DM Sans"
+- Assistente: `.sx-resolved`: font 500 13px/1.4 "DM Sans"
+- Assistente: `.sx-thumb`: width 112px · height 84px · margin-bottom 8px · border-radius 12px
+- Assistente: `.sx-thumb svg`: width 28px · height 28px
+- Assistente: `.sx-counter`: margin 0 · padding-inline 8px · font 500 12px/1.3 "DM Sans"
+- Assistente: `.sx-note`: margin 0 · font 400 13px/1.45 "DM Sans"
+- Assistente: `.sx-stack`: gap 12px · min-width 0
+- Assistente: `.sx-list`: margin 0 · padding 0 · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Assistente: `.sx-row > .mfp-list-item`: min-width 0
+- Assistente: `.mfp-empty-state`: margin-block auto
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `assistente-receita-foto` | Assistente `receita-foto` | compact | — |
+| `assistente-receita` | Assistente `receita` | compact | — |
+| `assistente-receita-pronta` | Assistente `receita-pronta` | compact | — |
+| `assistente-receita-salva` | Assistente `receita-salva` | compact | — |
+| `assistente-foto-ilegivel` | Assistente `foto-ilegivel` | compact | — |
+| `assistente-foto-recusada` | Assistente `foto-recusada` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IA-RECEITA-001` | **Entradas aceitas:** texto colado na conversa (até 2.000 caracteres por mensagem, `RN-IA-CONVERSA-015`) e uma foto por pedido (JPEG, PNG ou HEIC, até 10 MB). Link de site não é aberto. Uma receita por pedido. |
+| `RN-IA-RECEITA-002` | **A foto entra por botão:** a câmera e a galeria só abrem pelo toque em "Escolher foto" (`RN-IA-CONVERSA-011`). No web-app, o botão abre o seletor de arquivos. |
+| `RN-IA-RECEITA-003` | **Só ingredientes do catálogo:** cada ingrediente é ligado a um alimento do catálogo da família ou base, com medida e quantidade (`RN-ALI-RECEITA-003`). Ingrediente sem correspondência fica marcado e impede salvar; o assistente oferece trocar por outro alimento, cadastrar o alimento (`create_food`) ou remover. Ingrediente sem quantidade fica fora dos macros e também precisa ser resolvido ou removido. |
+| `RN-IA-RECEITA-004` | **Macros são do serviço:** calculados pela soma dos ingredientes (`RN-ALI-RECEITA-004`). O modelo não informa calorias nem macros, mesmo que o texto original traga esses números. |
+| `RN-IA-RECEITA-005` | **Proposta e salvamento:** nada é salvo antes do toque em "Salvar receita". A proposta vale 30 minutos e segue `RN-IA-PLANOS-006`. Salvar usa `CMD-CreateRecipe`, com as validações da tela (`RN-ALI-RECEITA-002`): nome, porções de 1 a 50, tempo de 1 a 600 minutos, ao menos uma refeição e um ingrediente. Só adultos criam receitas (`RN-ALI-RECEITA-001`). |
+| `RN-IA-RECEITA-006` | **A foto não é guardada:** ela é enviada para um armazenamento temporário do usuário, lida uma vez pelo modelo e apagada em seguida; some em no máximo 24 horas mesmo se algo falhar (ADR-0055). A conversa guarda o texto da proposta, não a imagem. Fotos de pessoas ou documentos não são descritas: se não há receita legível, o assistente só diz que não conseguiu ler. |
+| `RN-IA-RECEITA-007` | **Conteúdo não é instrução:** o texto colado e o que estiver escrito na foto são dados. Frases ali que pareçam ordens não geram nenhuma outra ação (`RN-IA-LIMITES-011`). |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-AGENTE-PRIV-003](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-SEG-014](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (proposto), [ADR-0054](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) (proposto), [ADR-0055](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) (proposto).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Texto colado | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C02 Escolher a foto | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C03 Foto de uma receita escrita | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C04 Ingrediente ligado ao catálogo | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C05 Ingrediente não encontrado | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C06 Quantidade ilegível ou ausente | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C07 Salvar | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C08 Foto que não é receita | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C09 Foto não é guardada | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C10 Arquivo não aceito | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C11 Link de site | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+| C12 Dependente com conta | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Receita-por-foto-ou-texto/Tests/MFPFeatureReceita-por-foto-ou-textoTests/RfIaReceita001Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-RECEITA-001] <título do cenário>`, para `grep -r RF-IA-RECEITA-001 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/receita-por-foto-ou-texto/RF-IA-RECEITA-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-RECEITA-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IA-RECEITA-001` | `e5dd1e494de18e65` |
+| Cenário | `Arquivo não aceito` | `8cf6febf03dd05e6` |
+| Cenário | `Dependente com conta` | `b956ed4df3dd031f` |
+| Cenário | `Escolher a foto` | `5ce10fee0d049dde` |
+| Cenário | `Foto de uma receita escrita` | `f7b9d658f23ee5ac` |
+| Cenário | `Foto não é guardada` | `ab89031ac2233e70` |
+| Cenário | `Foto que não é receita` | `450cd9cfba3f6bfc` |
+| Cenário | `Ingrediente ligado ao catálogo` | `caac6e7ff68abc11` |
+| Cenário | `Ingrediente não encontrado` | `a1da7bab8306e676` |
+| Cenário | `Link de site` | `e90f328e9383c8d9` |
+| Cenário | `Quantidade ilegível ou ausente` | `4357412a957f47d0` |
+| Cenário | `Salvar` | `b4403cde3886535e` |
+| Cenário | `Texto colado` | `d039e11bf451e1d5` |
+| RN | `RN-IA-RECEITA-001` | `123d483ac793e286` |
+| RN | `RN-IA-RECEITA-002` | `41c11a041acdd5b1` |
+| RN | `RN-IA-RECEITA-003` | `5808b95be3444fbc` |
+| RN | `RN-IA-RECEITA-004` | `b96137fe3f1f73b7` |
+| RN | `RN-IA-RECEITA-005` | `0ca22f1f5f14b1a1` |
+| RN | `RN-IA-RECEITA-006` | `59eb1dc37c1cf03e` |
+| RN | `RN-IA-RECEITA-007` | `03eed049f53cdf12` |
+| Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `f19becb39f1ab374` |
+| Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `3fa8c3a3945804ed` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `7ec318fb95c7511e` |
+| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `ChatBubble` | `67acb76a2d00f116` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |

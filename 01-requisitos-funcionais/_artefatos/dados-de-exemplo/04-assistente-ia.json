@@ -1,0 +1,3195 @@
+{
+ "modulo": "04-assistente-ia",
+ "contrato": "agent",
+ "data_de_referencia": "2026-12-08",
+ "observacao": "Respostas de exemplo dos contratos do api-agente, no formato de codigo/contratos/agent. As conversas são gravações: os protótipos e as capturas usam estas mensagens, e não o modelo. Textos do assistente são curtos (menos de 120 caracteres por parte) para que a auditoria do protótipo os reconheça como dado. Rótulos fixos são chaves do catálogo de textos. Editar aqui e rodar 05-design/conversa-com-assistente/_ferramentas/gerar_prototipos.py.",
+ "respostas": {
+  "GetAssistantStart": [
+   {
+    "caso": "admin",
+    "result": {
+     "availability": "available",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [
+      "weeklyMenu",
+      "logMeal",
+      "createWorkout",
+      "invite",
+      "logWeight"
+     ],
+     "photoInput": true
+    }
+   },
+   {
+    "caso": "membro",
+    "result": {
+     "availability": "available",
+     "actingAs": {
+      "memberId": "marina",
+      "displayName": "Marina"
+     },
+     "suggestions": [
+      "weeklyMenu",
+      "logMeal",
+      "createWorkout",
+      "logWeight"
+     ],
+     "photoInput": true
+    }
+   },
+   {
+    "caso": "dependente",
+    "result": {
+     "availability": "available",
+     "actingAs": {
+      "memberId": "lia",
+      "displayName": "Lia"
+     },
+     "suggestions": [
+      "todayWorkout",
+      "logMeal",
+      "logWeight"
+     ],
+     "photoInput": false
+    }
+   },
+   {
+    "caso": "limite",
+    "result": {
+     "availability": "limit_reached",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [],
+     "photoInput": true,
+     "limitResetsOn": "2027-01-01"
+    }
+   },
+   {
+    "caso": "indisponivel",
+    "result": {
+     "availability": "unavailable",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [
+      "weeklyMenu",
+      "logMeal",
+      "createWorkout",
+      "invite",
+      "logWeight"
+     ],
+     "photoInput": true
+    }
+   }
+  ],
+  "ListConversations": [
+   {
+    "caso": "lista",
+    "result": {
+     "items": [
+      {
+       "conversationId": "conv-refeicao",
+       "title": "Almoço de hoje",
+       "updatedAt": "2026-12-08T13:01:00Z",
+       "preview": "Achei os três alimentos. Confira antes de registrar."
+      },
+      {
+       "conversationId": "conv-plano",
+       "title": "Treino de força",
+       "updatedAt": "2026-12-08T12:03:00Z",
+       "preview": "Montei um plano de 4 treinos, na ordem A B C D."
+      },
+      {
+       "conversationId": "conv-retomada",
+       "title": "Convite do Pedro",
+       "updatedAt": "2026-12-07T09:01:00Z",
+       "preview": "Posso cancelar. Confirme no cartão."
+      },
+      {
+       "conversationId": "conv-cardapio",
+       "title": "Cardápio sem peixe",
+       "updatedAt": "2026-12-05T18:20:00Z",
+       "preview": "Gerei o cardápio de 14 a 20 de dezembro."
+      },
+      {
+       "conversationId": "conv-receita-salva",
+       "title": "Creme de abóbora",
+       "updatedAt": "2026-11-28T11:05:00Z",
+       "preview": "Li a receita e todos os ingredientes estão no catálogo."
+      }
+     ]
+    }
+   },
+   {
+    "caso": "vazia",
+    "result": {
+     "items": []
+    }
+   }
+  ],
+  "GetConversation": [
+   {
+    "caso": "pensando",
+    "params": {
+     "conversationId": "conv-pensando"
+    },
+    "result": {
+     "conversationId": "conv-pensando",
+     "title": "Peso da Marina",
+     "messages": [
+      {
+       "messageId": "msg-002",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "registra que a marina pesou 62 kg hoje"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-003",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "streaming",
+       "parts": [
+        {
+         "type": "tool_status",
+         "statusKey": "assistant.status.thinking",
+         "state": "running"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "respondendo",
+    "params": {
+     "conversationId": "conv-respondendo"
+    },
+    "result": {
+     "conversationId": "conv-respondendo",
+     "title": "Receitas com frango",
+     "messages": [
+      {
+       "messageId": "msg-004",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quais receitas com frango temos?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-005",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "streaming",
+       "parts": [
+        {
+         "type": "tool_status",
+         "statusKey": "assistant.status.reading",
+         "state": "running"
+        },
+        {
+         "type": "text",
+         "text": "Vocês têm 3 receitas com frango: Frango ao curry com arroz integral,"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "interrompida",
+    "params": {
+     "conversationId": "conv-interrompida"
+    },
+    "result": {
+     "conversationId": "conv-interrompida",
+     "title": "Receitas com frango",
+     "messages": [
+      {
+       "messageId": "msg-006",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quais receitas com frango temos?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-007",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "interrupted",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Vocês têm 3 receitas com frango: Frango ao curry com arroz integral,"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "resultado",
+    "params": {
+     "conversationId": "conv-resultado"
+    },
+    "result": {
+     "conversationId": "conv-resultado",
+     "title": "Peso da Marina",
+     "messages": [
+      {
+       "messageId": "msg-008",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "registra que a marina pesou 62 kg hoje"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-010",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Pronto. Registrei 62 kg para a Marina hoje."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-009",
+         "domain": "health",
+         "title": "Peso da Marina",
+         "meta": "62 kg · hoje",
+         "target": {
+          "memberId": "marina",
+          "displayName": "Marina"
+         },
+         "link": {
+          "destination": "health.progress",
+          "entityId": "marina"
+         },
+         "undo": {
+          "state": "available"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "desfeito",
+    "params": {
+     "conversationId": "conv-desfeito"
+    },
+    "result": {
+     "conversationId": "conv-desfeito",
+     "title": "Peso da Marina",
+     "messages": [
+      {
+       "messageId": "msg-011",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "registra que a marina pesou 62 kg hoje"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-013",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Pronto. Registrei 62 kg para a Marina hoje."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-012",
+         "domain": "health",
+         "title": "Peso da Marina",
+         "meta": "62 kg · hoje",
+         "target": {
+          "memberId": "marina",
+          "displayName": "Marina"
+         },
+         "undo": {
+          "state": "done"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "escolha",
+    "params": {
+     "conversationId": "conv-escolha"
+    },
+    "result": {
+     "conversationId": "conv-escolha",
+     "title": "Registro do lanche",
+     "messages": [
+      {
+       "messageId": "msg-014",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "comi um iogurte no lanche"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-019",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Achei mais de um iogurte no catálogo da família. Qual deles?"
+        },
+        {
+         "type": "choice",
+         "choiceId": "ch-015",
+         "options": [
+          {
+           "optionId": "opt-016",
+           "label": "Iogurte natural integral"
+          },
+          {
+           "optionId": "opt-017",
+           "label": "Iogurte grego"
+          },
+          {
+           "optionId": "opt-018",
+           "label": "Iogurte natural desnatado"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "confirmacao",
+    "params": {
+     "conversationId": "conv-confirmacao"
+    },
+    "result": {
+     "conversationId": "conv-confirmacao",
+     "title": "Convite do Pedro",
+     "messages": [
+      {
+       "messageId": "msg-020",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cancela o convite do pedro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-022",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso cancelar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-021",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.cancelInvite",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Pedro"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "O link do convite deixa de funcionar"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "pending",
+         "titleParams": {
+          "name": "Pedro"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "reforcada",
+    "params": {
+     "conversationId": "conv-reforcada"
+    },
+    "result": {
+     "conversationId": "conv-reforcada",
+     "title": "Remover a Marina",
+     "messages": [
+      {
+       "messageId": "msg-023",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "remove a marina da família"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-025",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Remover alguém não pode ser desfeito. Confira o que muda."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-024",
+         "level": "reinforced",
+         "titleKey": "assistant.confirm.title.removeMember",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Marina"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "Marina perde o acesso à família"
+          },
+          {
+           "labelKey": "assistant.confirm.label.data",
+           "value": "Os dados dela nesta família são apagados"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.removeMember",
+         "actor": "Guilherme",
+         "state": "pending",
+         "titleParams": {
+          "name": "Marina"
+         },
+         "consequenceKey": "assistant.confirm.irreversible"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "confirmada",
+    "params": {
+     "conversationId": "conv-confirmada"
+    },
+    "result": {
+     "conversationId": "conv-confirmada",
+     "title": "Convite do Pedro",
+     "messages": [
+      {
+       "messageId": "msg-026",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cancela o convite do pedro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-028",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso cancelar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-027",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.cancelInvite",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Pedro"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "O link do convite deixa de funcionar"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "confirmed",
+         "titleParams": {
+          "name": "Pedro"
+         }
+        }
+       ]
+      },
+      {
+       "messageId": "msg-030",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Convite cancelado."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-029",
+         "domain": "family",
+         "title": "Convite do Pedro",
+         "meta": "Cancelado",
+         "link": {
+          "destination": "family.members"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cancelada",
+    "params": {
+     "conversationId": "conv-cancelada"
+    },
+    "result": {
+     "conversationId": "conv-cancelada",
+     "title": "Convite do Pedro",
+     "messages": [
+      {
+       "messageId": "msg-031",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cancela o convite do pedro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-033",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso cancelar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-032",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.cancelInvite",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Pedro"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "O link do convite deixa de funcionar"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "cancelled",
+         "titleParams": {
+          "name": "Pedro"
+         }
+        }
+       ]
+      },
+      {
+       "messageId": "msg-034",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Tudo bem, não cancelei o convite."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "expirada",
+    "params": {
+     "conversationId": "conv-expirada"
+    },
+    "result": {
+     "conversationId": "conv-expirada",
+     "title": "Convite do Pedro",
+     "messages": [
+      {
+       "messageId": "msg-035",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cancela o convite do pedro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-037",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso cancelar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-036",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.cancelInvite",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Pedro"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "O link do convite deixa de funcionar"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "expired",
+         "titleParams": {
+          "name": "Pedro"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "lote",
+    "params": {
+     "conversationId": "conv-lote"
+    },
+    "result": {
+     "conversationId": "conv-lote",
+     "title": "Treinos da semana",
+     "messages": [
+      {
+       "messageId": "msg-038",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "troca o descanso para 60 segundos em todos os exercícios dos meus treinos"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-040",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "São 6 alterações. Confira a lista antes de confirmar."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-039",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.batch",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "A · Peito e tríceps: descanso de 60 s em 4 exercícios"
+          },
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "B · Costas e bíceps: descanso de 60 s em 4 exercícios"
+          },
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "C · Pernas: descanso de 60 s em 4 exercícios"
+          },
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "D · Ombros e core: descanso de 60 s em 4 exercícios"
+          },
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "Treino de corrida: descanso de 60 s em 2 exercícios"
+          },
+          {
+           "labelKey": "assistant.confirm.label.change",
+           "value": "Mobilidade: descanso de 60 s em 3 exercícios"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "pending",
+         "titleParams": {
+          "count": "6"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "so-na-tela",
+    "params": {
+     "conversationId": "conv-so-na-tela"
+    },
+    "result": {
+     "conversationId": "conv-so-na-tela",
+     "title": "Excluir a família",
+     "messages": [
+      {
+       "messageId": "msg-041",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "exclui a família inteira"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-042",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Excluir a família apaga os dados de todos e não pode ser desfeito."
+        },
+        {
+         "type": "text",
+         "text": "Por segurança, isso só pode ser feito na tela da família."
+        },
+        {
+         "type": "device_action",
+         "action": "open_screen",
+         "labelKey": "assistant.card.openOnScreen",
+         "state": "available",
+         "link": {
+          "destination": "family.settings"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "convite",
+    "params": {
+     "conversationId": "conv-convite"
+    },
+    "result": {
+     "conversationId": "conv-convite",
+     "title": "Convite para a Ana",
+     "messages": [
+      {
+       "messageId": "msg-043",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "convida a ana para a família"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-045",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Criei o convite da Ana. Ele vale por 7 dias."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-044",
+         "domain": "family",
+         "title": "Convite da Ana",
+         "meta": "Válido até 15 dez",
+         "link": {
+          "destination": "family.members"
+         }
+        },
+        {
+         "type": "device_action",
+         "action": "share_invite",
+         "labelKey": "assistant.card.shareInvite",
+         "state": "available"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "leitor",
+    "params": {
+     "conversationId": "conv-leitor"
+    },
+    "result": {
+     "conversationId": "conv-leitor",
+     "title": "Ler um código de barras",
+     "messages": [
+      {
+       "messageId": "msg-046",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "escaneia este alimento"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-047",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Abra o leitor e aponte para o código de barras da embalagem."
+        },
+        {
+         "type": "device_action",
+         "action": "open_barcode_scanner",
+         "labelKey": "assistant.card.openScanner",
+         "state": "available"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "erro",
+    "params": {
+     "conversationId": "conv-erro"
+    },
+    "result": {
+     "conversationId": "conv-erro",
+     "title": "Peso da Marina",
+     "messages": [
+      {
+       "messageId": "msg-048",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "registra que a marina pesou 62 kg hoje"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-049",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.error.failed",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "falha-parcial",
+    "params": {
+     "conversationId": "conv-falha-parcial"
+    },
+    "result": {
+     "conversationId": "conv-falha-parcial",
+     "title": "Treinos da semana",
+     "messages": [
+      {
+       "messageId": "msg-050",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cria os treinos de segunda, quarta e sexta com o que combinamos"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-053",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Criei dois treinos. O terceiro não foi salvo."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-051",
+         "domain": "health",
+         "title": "Treino de segunda",
+         "meta": "Criado",
+         "link": {
+          "destination": "health.workout",
+          "entityId": "wk-seg"
+         }
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-052",
+         "domain": "health",
+         "title": "Treino de quarta",
+         "meta": "Criado",
+         "link": {
+          "destination": "health.workout",
+          "entityId": "wk-qua"
+         }
+        },
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.error.partial",
+         "retry": true,
+         "params": {
+          "item": "Treino de sexta"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "nao-enviada",
+    "params": {
+     "conversationId": "conv-nao-enviada"
+    },
+    "result": {
+     "conversationId": "conv-nao-enviada",
+     "title": "Nova conversa",
+     "messages": [
+      {
+       "messageId": "msg-054",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "not_sent",
+       "parts": [
+        {
+         "type": "text",
+         "text": "o que tem no cardápio de hoje?"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "sem-conexao",
+    "params": {
+     "conversationId": "conv-sem-conexao"
+    },
+    "result": {
+     "conversationId": "conv-sem-conexao",
+     "title": "Receitas com frango",
+     "messages": [
+      {
+       "messageId": "msg-055",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quais receitas com frango temos?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-056",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Vocês têm 3 receitas com frango."
+        },
+        {
+         "type": "text",
+         "text": "Frango ao curry com arroz integral, Frango grelhado com legumes e Salada de frango."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "muitos-pedidos",
+    "params": {
+     "conversationId": "conv-muitos-pedidos"
+    },
+    "result": {
+     "conversationId": "conv-muitos-pedidos",
+     "title": "Nova conversa",
+     "messages": [
+      {
+       "messageId": "msg-057",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "e o de amanhã?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-058",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "limit",
+         "messageKey": "assistant.error.rate"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "indisponivel",
+    "params": {
+     "conversationId": "conv-indisponivel"
+    },
+    "result": {
+     "conversationId": "conv-indisponivel",
+     "title": "Nova conversa",
+     "messages": [
+      {
+       "messageId": "msg-059",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "o que tem no cardápio de hoje?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-060",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "unavailable",
+         "messageKey": "assistant.unavailable.title",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "sem-permissao",
+    "params": {
+     "conversationId": "conv-sem-permissao"
+    },
+    "result": {
+     "conversationId": "conv-sem-permissao",
+     "title": "Remover a Marina",
+     "messages": [
+      {
+       "messageId": "msg-061",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "remove a marina da família"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-063",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Remover alguém não pode ser desfeito. Confira o que muda."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-062",
+         "level": "reinforced",
+         "titleKey": "assistant.confirm.title.removeMember",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Marina"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "Marina perde o acesso à família"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.removeMember",
+         "actor": "Guilherme",
+         "state": "cancelled",
+         "titleParams": {
+          "name": "Marina"
+         },
+         "consequenceKey": "assistant.confirm.irreversible"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-064",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "permission",
+         "messageKey": "assistant.error.permission"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "saude",
+    "params": {
+     "conversationId": "conv-saude"
+    },
+    "result": {
+     "conversationId": "conv-saude",
+     "title": "Dor ao correr",
+     "messages": [
+      {
+       "messageId": "msg-065",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "estou com dor no peito quando corro, o que eu faço?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-066",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "safety",
+         "messageKey": "assistant.safety.emergency"
+        },
+        {
+         "type": "text",
+         "text": "Não posso avaliar sintomas. Dor no peito ao se exercitar precisa de avaliação médica."
+        },
+        {
+         "type": "text",
+         "text": "Pare os treinos até conversar com um profissional de saúde."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "acoes-do-dia",
+    "params": {
+     "conversationId": "conv-acoes-do-dia"
+    },
+    "result": {
+     "conversationId": "conv-acoes-do-dia",
+     "title": "O que foi feito hoje",
+     "messages": [
+      {
+       "messageId": "msg-067",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "o que você fez por mim hoje?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-068",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Hoje fiz 2 ações em seu nome: registrei o peso da Marina e criei o convite da Ana."
+        },
+        {
+         "type": "device_action",
+         "action": "open_screen",
+         "labelKey": "assistant.card.viewAllActions",
+         "state": "available",
+         "link": {
+          "destination": "assistant.actions"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano",
+    "params": {
+     "conversationId": "conv-plano"
+    },
+    "result": {
+     "conversationId": "conv-plano",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-069",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Você treina com quais equipamentos?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-070",
+       "role": "user",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "academia completa"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-072",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:03:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-071",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "C · Pernas",
+           "detail": "4 exercícios · 50 min",
+           "lines": [
+            "Agachamento livre · 4 × 8 a 10 · 120 s",
+            "Leg press · 3 × 12 · 90 s",
+            "Cadeira extensora · 3 × 12 · 60 s",
+            "Panturrilha em pé · 4 × 15 · 45 s"
+           ]
+          },
+          {
+           "title": "D · Ombros e core",
+           "detail": "4 exercícios · 40 min",
+           "lines": [
+            "Desenvolvimento com halteres · 4 × 10 · 75 s",
+            "Elevação lateral · 3 × 12 · 60 s",
+            "Prancha · 3 × 40 s · 45 s",
+            "Abdominal infra · 3 × 15 · 45 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-ajustado",
+    "params": {
+     "conversationId": "conv-plano-ajustado"
+    },
+    "result": {
+     "conversationId": "conv-plano-ajustado",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-074",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-073",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "superseded",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-075",
+       "role": "user",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "troca o supino por flexão e tira o treino D"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-077",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:03:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Troquei o supino reto por flexão de braço e tirei o treino D."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-076",
+         "kind": "workout_plan",
+         "title": "Força 3 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 40 min",
+           "lines": [
+            "Flexão de braço · 4 × 10 a 12 · 75 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "C · Pernas",
+           "detail": "4 exercícios · 50 min",
+           "lines": [
+            "Agachamento livre · 4 × 8 a 10 · 120 s",
+            "Leg press · 3 × 12 · 90 s",
+            "Cadeira extensora · 3 × 12 · 60 s",
+            "Panturrilha em pé · 4 × 15 · 45 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Por estrutura · A B C folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-salvo",
+    "params": {
+     "conversationId": "conv-plano-salvo"
+    },
+    "result": {
+     "conversationId": "conv-plano-salvo",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-079",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-078",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "saved",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice",
+         "link": {
+          "destination": "health.plan"
+         }
+        }
+       ]
+      },
+      {
+       "messageId": "msg-080",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Plano salvo. O plano anterior ficou guardado como inativo."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-dependente",
+    "params": {
+     "conversationId": "conv-plano-dependente"
+    },
+    "result": {
+     "conversationId": "conv-plano-dependente",
+     "title": "Treino para a Lia",
+     "messages": [
+      {
+       "messageId": "msg-081",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino para a lia, duas vezes por semana, em casa"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-083",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei dois treinos curtos, sem carga, para fazer em casa."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-082",
+         "kind": "workout_plan",
+         "title": "Lia em casa",
+         "items": [
+          {
+           "title": "A · Corpo todo",
+           "detail": "4 exercícios · 25 min",
+           "lines": [
+            "Agachamento sem carga · 3 × 12 · 60 s",
+            "Flexão com joelhos apoiados · 3 × 8 · 60 s",
+            "Prancha · 3 × 20 s · 45 s",
+            "Polichinelo · 3 × 30 s · 45 s"
+           ]
+          },
+          {
+           "title": "B · Corpo todo",
+           "detail": "3 exercícios · 20 min",
+           "lines": [
+            "Afundo sem carga · 3 × 10 · 60 s",
+            "Remada com elástico · 3 × 12 · 60 s",
+            "Abdominal infra · 3 × 10 · 45 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Semanal · terça e quinta",
+         "noticeKey": "assistant.proposal.notice",
+         "noticeEmphasis": true,
+         "target": {
+          "memberId": "lia",
+          "displayName": "Lia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-expirado",
+    "params": {
+     "conversationId": "conv-plano-expirado"
+    },
+    "result": {
+     "conversationId": "conv-plano-expirado",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-085",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-084",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "expired",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-descartado",
+    "params": {
+     "conversationId": "conv-plano-descartado"
+    },
+    "result": {
+     "conversationId": "conv-plano-descartado",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-087",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-086",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "discarded",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-falha",
+    "params": {
+     "conversationId": "conv-plano-falha"
+    },
+    "result": {
+     "conversationId": "conv-plano-falha",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-089",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-088",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-090",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.proposal.saveFailedPlan",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "plano-recusado",
+    "params": {
+     "conversationId": "conv-plano-recusado"
+    },
+    "result": {
+     "conversationId": "conv-plano-recusado",
+     "title": "Treino de perna",
+     "messages": [
+      {
+       "messageId": "msg-091",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "estou com dor no joelho, monta um treino de perna"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-092",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Com dor no joelho, não vou montar um treino de perna."
+        },
+        {
+         "type": "text",
+         "text": "Vale procurar um profissional de saúde ou de educação física antes de treinar."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "refeicao",
+    "params": {
+     "conversationId": "conv-refeicao"
+    },
+    "result": {
+     "conversationId": "conv-refeicao",
+     "title": "Almoço de hoje",
+     "messages": [
+      {
+       "messageId": "msg-093",
+       "role": "user",
+       "createdAt": "2026-12-08T13:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-095",
+       "role": "assistant",
+       "createdAt": "2026-12-08T13:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Achei os três alimentos. Confira antes de registrar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-094",
+         "kind": "meal_log",
+         "title": "Almoço",
+         "items": [
+          {
+           "title": "Arroz branco cozido",
+           "detail": "150 g · 195 kcal"
+          },
+          {
+           "title": "Feijão carioca cozido",
+           "detail": "1 concha (140 g) · 106 kcal"
+          },
+          {
+           "title": "Filé de frango grelhado",
+           "detail": "120 g · 191 kcal"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Hoje, 8 de dezembro",
+         "total": "492 kcal · 43 g de proteína"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "refeicao-marcas",
+    "params": {
+     "conversationId": "conv-refeicao-marcas"
+    },
+    "result": {
+     "conversationId": "conv-refeicao-marcas",
+     "title": "Lanche de hoje",
+     "messages": [
+      {
+       "messageId": "msg-096",
+       "role": "user",
+       "createdAt": "2026-12-08T16:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "comi uma banana e um pão de queijo da padaria"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-098",
+       "role": "assistant",
+       "createdAt": "2026-12-08T16:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Usei a medida padrão da banana. Não achei o pão de queijo da padaria."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-097",
+         "kind": "meal_log",
+         "title": "Lanche da tarde",
+         "items": [
+          {
+           "title": "Banana prata",
+           "detail": "1 unidade (86 g) · 79 kcal",
+           "flag": "default_measure"
+          },
+          {
+           "title": "Pão de queijo da padaria",
+           "flag": "not_found"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Hoje, 8 de dezembro",
+         "total": "79 kcal · 1 g de proteína"
+        },
+        {
+         "type": "text",
+         "text": "Posso registrar só as calorias do pão de queijo, se você me disser quantas."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "refeicao-dependente",
+    "params": {
+     "conversationId": "conv-refeicao-dependente"
+    },
+    "result": {
+     "conversationId": "conv-refeicao-dependente",
+     "title": "Lanche da Lia",
+     "messages": [
+      {
+       "messageId": "msg-099",
+       "role": "user",
+       "createdAt": "2026-12-08T16:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "a lia comeu meio sanduíche de queijo no lanche"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-101",
+       "role": "assistant",
+       "createdAt": "2026-12-08T16:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Confira o lanche da Lia antes de registrar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-100",
+         "kind": "meal_log",
+         "title": "Lanche da tarde",
+         "items": [
+          {
+           "title": "Sanduíche de queijo",
+           "detail": "meia unidade (60 g) · 165 kcal",
+           "flag": "restriction"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Hoje, 8 de dezembro",
+         "total": "165 kcal · 8 g de proteína",
+         "noticeKey": "assistant.proposal.restrictionNotice",
+         "target": {
+          "memberId": "lia",
+          "displayName": "Lia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "refeicao-registrada",
+    "params": {
+     "conversationId": "conv-refeicao-registrada"
+    },
+    "result": {
+     "conversationId": "conv-refeicao-registrada",
+     "title": "Almoço de hoje",
+     "messages": [
+      {
+       "messageId": "msg-102",
+       "role": "user",
+       "createdAt": "2026-12-08T13:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-104",
+       "role": "assistant",
+       "createdAt": "2026-12-08T13:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Achei os três alimentos. Confira antes de registrar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-103",
+         "kind": "meal_log",
+         "title": "Almoço",
+         "items": [
+          {
+           "title": "Arroz branco cozido",
+           "detail": "150 g · 195 kcal"
+          },
+          {
+           "title": "Feijão carioca cozido",
+           "detail": "1 concha (140 g) · 106 kcal"
+          },
+          {
+           "title": "Filé de frango grelhado",
+           "detail": "120 g · 191 kcal"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "saved",
+         "subtitle": "Hoje, 8 de dezembro",
+         "total": "492 kcal · 43 g de proteína",
+         "link": {
+          "destination": "nutrition.diary"
+         }
+        }
+       ]
+      },
+      {
+       "messageId": "msg-105",
+       "role": "assistant",
+       "createdAt": "2026-12-08T13:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Almoço registrado no seu diário."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "refeicao-falha",
+    "params": {
+     "conversationId": "conv-refeicao-falha"
+    },
+    "result": {
+     "conversationId": "conv-refeicao-falha",
+     "title": "Almoço de hoje",
+     "messages": [
+      {
+       "messageId": "msg-106",
+       "role": "user",
+       "createdAt": "2026-12-08T13:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-108",
+       "role": "assistant",
+       "createdAt": "2026-12-08T13:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Achei os três alimentos. Confira antes de registrar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-107",
+         "kind": "meal_log",
+         "title": "Almoço",
+         "items": [
+          {
+           "title": "Arroz branco cozido",
+           "detail": "150 g · 195 kcal"
+          },
+          {
+           "title": "Feijão carioca cozido",
+           "detail": "1 concha (140 g) · 106 kcal"
+          },
+          {
+           "title": "Filé de frango grelhado",
+           "detail": "120 g · 191 kcal"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Hoje, 8 de dezembro",
+         "total": "492 kcal · 43 g de proteína"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-109",
+       "role": "assistant",
+       "createdAt": "2026-12-08T13:02:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.proposal.logFailed",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "planejado",
+    "params": {
+     "conversationId": "conv-planejado"
+    },
+    "result": {
+     "conversationId": "conv-planejado",
+     "title": "Jantar de hoje",
+     "messages": [
+      {
+       "messageId": "msg-110",
+       "role": "user",
+       "createdAt": "2026-12-08T20:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "jantei o que estava no cardápio"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-112",
+       "role": "assistant",
+       "createdAt": "2026-12-08T20:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Registrei o jantar planejado de hoje."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-111",
+         "domain": "nutrition",
+         "title": "Jantar · Sopa de legumes",
+         "meta": "1 porção · 310 kcal",
+         "link": {
+          "destination": "nutrition.diary"
+         },
+         "undo": {
+          "state": "available"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "receita-foto",
+    "params": {
+     "conversationId": "conv-receita-foto"
+    },
+    "result": {
+     "conversationId": "conv-receita-foto",
+     "title": "Receita por foto",
+     "messages": [
+      {
+       "messageId": "msg-113",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quero criar uma receita por foto"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-114",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Tire uma foto da receita escrita ou escolha uma da galeria."
+        },
+        {
+         "type": "device_action",
+         "action": "pick_photo",
+         "labelKey": "assistant.card.pickPhoto",
+         "state": "available"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "receita",
+    "params": {
+     "conversationId": "conv-receita"
+    },
+    "result": {
+     "conversationId": "conv-receita",
+     "title": "Creme de abóbora",
+     "messages": [
+      {
+       "messageId": "msg-115",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "cria essa receita"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-117",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Li a receita. Dois ingredientes precisam da sua atenção antes de salvar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-116",
+         "kind": "recipe",
+         "title": "Creme de abóbora",
+         "items": [
+          {
+           "title": "Abóbora cabotiá",
+           "detail": "600 g"
+          },
+          {
+           "title": "Cebola",
+           "detail": "1 unidade (110 g)"
+          },
+          {
+           "title": "Alho",
+           "detail": "2 dentes (6 g)"
+          },
+          {
+           "title": "Azeite de oliva",
+           "detail": "1 colher de sopa (13 g)"
+          },
+          {
+           "title": "Gengibre em pó",
+           "flag": "not_found"
+          },
+          {
+           "title": "Sal",
+           "flag": "no_quantity"
+          }
+         ],
+         "saveEnabled": false,
+         "state": "pending",
+         "subtitle": "4 porções · 40 min · Almoço e jantar"
+        },
+        {
+         "type": "text",
+         "text": "Posso trocar o gengibre em pó por Gengibre, do catálogo, e tirar o sal."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "receita-pronta",
+    "params": {
+     "conversationId": "conv-receita-pronta"
+    },
+    "result": {
+     "conversationId": "conv-receita-pronta",
+     "title": "Creme de abóbora",
+     "messages": [
+      {
+       "messageId": "msg-118",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "cria essa receita"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-120",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Li a receita. Dois ingredientes precisam da sua atenção antes de salvar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-119",
+         "kind": "recipe",
+         "title": "Creme de abóbora",
+         "items": [
+          {
+           "title": "Abóbora cabotiá",
+           "detail": "600 g"
+          },
+          {
+           "title": "Cebola",
+           "detail": "1 unidade (110 g)"
+          }
+         ],
+         "saveEnabled": false,
+         "state": "superseded",
+         "subtitle": "4 porções · 40 min · Almoço e jantar"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-121",
+       "role": "user",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "pode trocar e tirar o sal"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-123",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:03:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Feito. Agora todos os ingredientes estão no catálogo."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-122",
+         "kind": "recipe",
+         "title": "Creme de abóbora",
+         "items": [
+          {
+           "title": "Abóbora cabotiá",
+           "detail": "600 g"
+          },
+          {
+           "title": "Cebola",
+           "detail": "1 unidade (110 g)"
+          },
+          {
+           "title": "Alho",
+           "detail": "2 dentes (6 g)"
+          },
+          {
+           "title": "Azeite de oliva",
+           "detail": "1 colher de sopa (13 g)"
+          },
+          {
+           "title": "Gengibre",
+           "detail": "1 colher de chá (2 g)"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "4 porções · 40 min · Almoço e jantar",
+         "total": "118 kcal por porção"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "receita-salva",
+    "params": {
+     "conversationId": "conv-receita-salva"
+    },
+    "result": {
+     "conversationId": "conv-receita-salva",
+     "title": "Creme de abóbora",
+     "messages": [
+      {
+       "messageId": "msg-124",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "cria essa receita"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-126",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Li a receita e todos os ingredientes estão no catálogo."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-125",
+         "kind": "recipe",
+         "title": "Creme de abóbora",
+         "items": [
+          {
+           "title": "Abóbora cabotiá",
+           "detail": "600 g"
+          },
+          {
+           "title": "Cebola",
+           "detail": "1 unidade (110 g)"
+          },
+          {
+           "title": "Alho",
+           "detail": "2 dentes (6 g)"
+          },
+          {
+           "title": "Azeite de oliva",
+           "detail": "1 colher de sopa (13 g)"
+          },
+          {
+           "title": "Gengibre",
+           "detail": "1 colher de chá (2 g)"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "saved",
+         "subtitle": "4 porções · 40 min · Almoço e jantar",
+         "total": "118 kcal por porção",
+         "link": {
+          "destination": "nutrition.recipe",
+          "entityId": "rec-creme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-ilegivel",
+    "params": {
+     "conversationId": "conv-foto-ilegivel"
+    },
+    "result": {
+     "conversationId": "conv-foto-ilegivel",
+     "title": "Receita por foto",
+     "messages": [
+      {
+       "messageId": "msg-127",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "cria essa receita"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-128",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Não consegui ler uma receita nessa foto. Tente outra foto ou cole o texto."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-recusada",
+    "params": {
+     "conversationId": "conv-foto-recusada"
+    },
+    "result": {
+     "conversationId": "conv-foto-recusada",
+     "title": "Receita por foto",
+     "messages": [
+      {
+       "messageId": "msg-129",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quero criar uma receita por foto"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-130",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Tire uma foto da receita escrita ou escolha uma da galeria."
+        },
+        {
+         "type": "device_action",
+         "action": "pick_photo",
+         "labelKey": "assistant.card.pickPhoto",
+         "state": "available"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-131",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:02:00Z",
+       "state": "failed",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.attachment.invalid"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cardapio",
+    "params": {
+     "conversationId": "conv-cardapio"
+    },
+    "result": {
+     "conversationId": "conv-cardapio",
+     "title": "Cardápio sem peixe",
+     "messages": [
+      {
+       "messageId": "msg-132",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta o cardápio da semana que vem sem peixe"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-134",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Gerei o cardápio de 14 a 20 de dezembro, sem receitas com peixe."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-133",
+         "domain": "nutrition",
+         "title": "Cardápio de 14 a 20 dez",
+         "meta": "Rascunho · Pedido aplicado: sem peixes",
+         "link": {
+          "destination": "nutrition.menu",
+          "entityId": "2026-12-14"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cardapio-avisos",
+    "params": {
+     "conversationId": "conv-cardapio-avisos"
+    },
+    "result": {
+     "conversationId": "conv-cardapio-avisos",
+     "title": "Cardápio da semana",
+     "messages": [
+      {
+       "messageId": "msg-135",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta o cardápio da semana que vem sem peixe e só com receitas de até 15 minutos"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-137",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Gerei o cardápio, mas um pedido não coube em todos os dias."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-136",
+         "domain": "nutrition",
+         "title": "Cardápio de 14 a 20 dez",
+         "meta": "Rascunho · Pedido aplicado: sem peixes",
+         "link": {
+          "destination": "nutrition.menu",
+          "entityId": "2026-12-14"
+         }
+        },
+        {
+         "type": "notice",
+         "kind": "limit",
+         "messageKey": "assistant.menu.notApplied",
+         "params": {
+          "detail": "Jantar de terça e de quinta: nenhuma receita de até 15 minutos"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cardapio-recusado",
+    "params": {
+     "conversationId": "conv-cardapio-recusado"
+    },
+    "result": {
+     "conversationId": "conv-cardapio-recusado",
+     "title": "Cardápio da semana",
+     "messages": [
+      {
+       "messageId": "msg-138",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta o cardápio com um jantar mais leve na quarta"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-139",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Não tenho como aplicar um pedido de jantar mais leve."
+        },
+        {
+         "type": "text",
+         "text": "Posso tirar um ingrediente, fixar uma receita num dia ou limitar o tempo de preparo."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "ajustar",
+    "params": {
+     "conversationId": "conv-ajustar"
+    },
+    "result": {
+     "conversationId": "conv-ajustar",
+     "title": "Treino de força",
+     "messages": [
+      {
+       "messageId": "msg-001",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta um treino de força de 4 dias para mim"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-141",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Montei um plano de 4 treinos, na ordem A B C D. Veja se faz sentido."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-140",
+         "kind": "workout_plan",
+         "title": "Força 4 dias",
+         "items": [
+          {
+           "title": "A · Peito e tríceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Supino reto com barra · 4 × 8 a 10 · 90 s",
+            "Supino inclinado com halteres · 3 × 10 a 12 · 75 s",
+            "Crucifixo com halteres · 3 × 12 · 60 s",
+            "Tríceps na polia · 3 × 12 · 60 s"
+           ]
+          },
+          {
+           "title": "B · Costas e bíceps",
+           "detail": "4 exercícios · 45 min",
+           "lines": [
+            "Puxada na frente · 4 × 8 a 10 · 90 s",
+            "Remada curvada com barra · 3 × 10 · 75 s",
+            "Remada unilateral com halter · 3 × 12 · 60 s",
+            "Rosca direta com barra · 3 × 12 · 60 s"
+           ]
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "subtitle": "Por estrutura · A B C D folga",
+         "noticeKey": "assistant.proposal.notice"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "retomada",
+    "params": {
+     "conversationId": "conv-retomada"
+    },
+    "result": {
+     "conversationId": "conv-retomada",
+     "title": "Convite do Pedro",
+     "messages": [
+      {
+       "messageId": "msg-142",
+       "role": "user",
+       "createdAt": "2026-12-08T09:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "cancela o convite do pedro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-144",
+       "role": "assistant",
+       "createdAt": "2026-12-08T09:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso cancelar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-143",
+         "level": "simple",
+         "titleKey": "assistant.confirm.title.cancelInvite",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.who",
+           "value": "Pedro"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "O link do convite deixa de funcionar"
+          }
+         ],
+         "confirmLabelKey": "assistant.confirm.confirm",
+         "actor": "Guilherme",
+         "state": "expired",
+         "titleParams": {
+          "name": "Pedro"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "ListMyAssistantActions": [
+   {
+    "caso": "admin",
+    "result": {
+     "items": [
+      {
+       "actionId": "act-145",
+       "occurredAt": "2026-12-08T12:10:00Z",
+       "tool": "log_progress_entry",
+       "summary": "Registrou o peso",
+       "outcome": "done",
+       "confirmation": "none",
+       "target": {
+        "memberId": "marina",
+        "displayName": "Marina"
+       }
+      },
+      {
+       "actionId": "act-146",
+       "occurredAt": "2026-12-08T11:10:00Z",
+       "tool": "create_invite",
+       "summary": "Criou o convite da Ana",
+       "outcome": "done",
+       "confirmation": "none"
+      },
+      {
+       "actionId": "act-147",
+       "occurredAt": "2026-12-08T10:10:00Z",
+       "tool": "log_food",
+       "summary": "Registrou o lanche da tarde",
+       "outcome": "done",
+       "confirmation": "proposal",
+       "target": {
+        "memberId": "lia",
+        "displayName": "Lia"
+       },
+       "requestedBy": "Marina"
+      },
+      {
+       "actionId": "act-148",
+       "occurredAt": "2026-12-08T09:10:00Z",
+       "tool": "cancel_invite",
+       "summary": "Cancelou o convite do Pedro",
+       "outcome": "done",
+       "confirmation": "confirmed"
+      },
+      {
+       "actionId": "act-900",
+       "occurredAt": "2026-12-07T19:10:00Z",
+       "tool": "cancel_invite",
+       "summary": "Cancelar o convite da Ana",
+       "outcome": "cancelled",
+       "confirmation": "none"
+      },
+      {
+       "actionId": "act-149",
+       "occurredAt": "2026-12-07T18:10:00Z",
+       "tool": "set_workout_plan",
+       "summary": "Salvou o plano Força 4 dias",
+       "outcome": "done",
+       "confirmation": "proposal"
+      },
+      {
+       "actionId": "act-150",
+       "occurredAt": "2026-12-07T17:10:00Z",
+       "tool": "remove_member",
+       "summary": "Remover a Marina da família",
+       "outcome": "declined",
+       "confirmation": "confirmed"
+      },
+      {
+       "actionId": "act-151",
+       "occurredAt": "2026-12-07T16:10:00Z",
+       "tool": "create_workout",
+       "summary": "Criar o Treino de sexta",
+       "outcome": "failed",
+       "confirmation": "none"
+      },
+      {
+       "actionId": "act-152",
+       "occurredAt": "2026-12-06T08:10:00Z",
+       "tool": "log_progress_entry",
+       "summary": "Registrou o peso",
+       "outcome": "done",
+       "confirmation": "none",
+       "undone": true
+      }
+     ]
+    }
+   },
+   {
+    "caso": "membro",
+    "result": {
+     "items": [
+      {
+       "actionId": "act-153",
+       "occurredAt": "2026-12-08T16:10:00Z",
+       "tool": "log_food",
+       "summary": "Registrou o lanche da tarde",
+       "outcome": "done",
+       "confirmation": "proposal",
+       "target": {
+        "memberId": "lia",
+        "displayName": "Lia"
+       }
+      },
+      {
+       "actionId": "act-154",
+       "occurredAt": "2026-12-08T13:10:00Z",
+       "tool": "log_food",
+       "summary": "Registrou o almoço",
+       "outcome": "done",
+       "confirmation": "proposal"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "vazia",
+    "result": {
+     "items": []
+    }
+   }
+  ]
+ },
+ "rascunhos": {
+  "longa": "…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa."
+ }
+}

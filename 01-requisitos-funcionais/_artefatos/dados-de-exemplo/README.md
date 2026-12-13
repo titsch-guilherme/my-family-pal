@@ -38,3 +38,13 @@ Mude o JSON e o protótipo juntos (skill `/sincronizar-prototipo`) e rode:
 ```sh
 python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/dados_de_exemplo.py verificar
 ```
+
+## Dados de exemplo por módulo
+
+Além do arquivo principal, cada módulo com telas tem um arquivo `<modulo>.json` nesta pasta, com **respostas de exemplo no formato do contrato**: `{"modulo", "contrato", "data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. O comando de prontidão valida cada `result` contra o schema da consulta em `codigo/contratos/`.
+
+| Arquivo | Contrato | O que traz |
+|---|---|---|
+| [`04-assistente-ia.json`](04-assistente-ia.json) | `agent` | Início do assistente por papel (5 casos), lista de conversas (2), ações do assistente (3) e **49 conversas gravadas** de `QRY-GetConversation`, uma por estado da tela. São a fonte dos protótipos do módulo (`05-design/_ferramentas/gerar_prototipos_assistente.py`) e das capturas das três plataformas. O campo `rascunhos` guarda textos digitados que a tela mostra sem enviar |
+
+As pessoas são as mesmas do arquivo principal (Guilherme, Marina, Lia, Pedro, Ana).

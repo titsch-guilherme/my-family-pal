@@ -1,0 +1,145 @@
+{
+  "modulo": "04-assistente-ia",
+  "sha": "70475fe4",
+  "gerado_em": "2026-12-13T04:10:58",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "AcoesDoAssistente": {
+      "prototipo": "05-design/telas/1-rascunho/assistente-ia/AcoesDoAssistente/AcoesDoAssistente.dc.html",
+      "etapa": "1-rascunho",
+      "hash": "e329f89d7c2cb382",
+      "estados": [
+        "lista",
+        "membro",
+        "vazia"
+      ],
+      "renderizacoes": 12,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 22,
+        "dado": 15,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Assistente": {
+      "prototipo": "05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html",
+      "etapa": "1-rascunho",
+      "hash": "c8bd291781000dfd",
+      "estados": [
+        "inicio",
+        "inicio-membro",
+        "inicio-dependente",
+        "pensando",
+        "respondendo",
+        "interrompida",
+        "resultado",
+        "desfeito",
+        "escolha",
+        "confirmacao",
+        "reforcada",
+        "confirmada",
+        "cancelada",
+        "expirada",
+        "lote",
+        "so-na-tela",
+        "sem-permissao",
+        "convite",
+        "leitor",
+        "erro",
+        "falha-parcial",
+        "nao-enviada",
+        "sem-conexao",
+        "limite",
+        "muitos-pedidos",
+        "indisponivel",
+        "longa",
+        "saude",
+        "acoes-do-dia",
+        "plano",
+        "ajustar",
+        "plano-ajustado",
+        "plano-salvo",
+        "plano-dependente",
+        "plano-expirado",
+        "plano-descartado",
+        "plano-falha",
+        "plano-recusado",
+        "refeicao",
+        "refeicao-marcas",
+        "refeicao-dependente",
+        "refeicao-registrada",
+        "refeicao-falha",
+        "planejado",
+        "receita-foto",
+        "receita",
+        "receita-pronta",
+        "receita-salva",
+        "foto-ilegivel",
+        "foto-recusada",
+        "cardapio",
+        "cardapio-avisos",
+        "cardapio-recusado",
+        "retomada"
+      ],
+      "renderizacoes": 216,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 95,
+        "dado": 167,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "HistoricoConversas": {
+      "prototipo": "05-design/telas/1-rascunho/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
+      "etapa": "1-rascunho",
+      "hash": "5acddb7a9ea44bc4",
+      "estados": [
+        "lista",
+        "apagar",
+        "apagada",
+        "apagar-tudo",
+        "vazia"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 23,
+        "dado": 10,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 3,
+    "estados": 62,
+    "renderizacoes": 248,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 140,
+      "dado": 192,
+      "fora": 0
+    }
+  }
+}

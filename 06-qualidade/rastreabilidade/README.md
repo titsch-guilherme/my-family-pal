@@ -127,51 +127,79 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 ### 1.2 Assistente (`RF-IA-*`)
 
-Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html` (protótipo inicial) e as diretrizes de [`05-design/conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md). Por isso `n/p` abaixo.
+Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) (proposto em 2026-12-13) e schemas em [`codigo/contratos/agent`](../../codigo/contratos/agent/README.md). As ferramentas são os contratos dos outros serviços (catálogo de ferramentas, gerado). Telas em rascunho (R1): `Assistente`, `HistoricoConversas`, `AcoesDoAssistente`. Requisitos só de `agente` não têm tela própria. O que depende do modelo é provado na [avaliação do assistente](../avaliacao-do-assistente/README.md), não na coluna Teste.
 
 #### Catálogo de ferramentas (`catalogo-de-ferramentas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | agente | todos os CMD/QRY expostos | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0018 | — | NI |
-| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | agente | — | RNF-MANUT-008 | ADR-0017 | — | NI |
-| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | agente | todos os CMD/QRY (coluna "Assistente" do catálogo) | RNF-AGENTE-SEG-005, RNF-MANUT-006 | ADR-0018 | — | NI |
-| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel | agente | `QRY-GetMyContext` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
-| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | agente, id-fam | CMD/QRY com `memberId` | RNF-AGENTE-SEG-009 | ADR-0017 | — | NI |
+| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | agente | todos os contratos expostos (`x-assistant`) | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | agente | — | RNF-MANUT-008 | ADR-0017, ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | agente | todos os contratos expostos (`x-assistant`) | RNF-AGENTE-SEG-005, RNF-MANUT-006 | ADR-0018, ADR-0052, ADR-0054 | — | NI |
+| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel do usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-004 | ADR-0017, ADR-0052 | — | NI |
+| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | agente, id-fam | QRY-ListFamilyMembers | RNF-AGENTE-SEG-009 | ADR-0017 | — | NI |
 | RF-IA-FERRAMENTAS-006 | Catálogo atualizado junto com a capacidade | doc/CI | — | RNF-MANUT-008 | ADR-0030 | — | NI |
 
 #### Confirmações e limites (`confirmacoes-e-limites`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário | agente, id-fam | token do usuário em todo CMD/QRY | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003 | ADR-0017, ADR-0015 | — | NI |
-| RF-IA-LIMITES-002 | Paridade com a interface | agente, apps | todos | RNF-AGENTE-SEG-001 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | id-fam | autorização no serviço | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-004 | Níveis de confirmação | agente, apps | colunas "Assistente/Confirmação" do catálogo | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | agente, apps | evento estruturado da UI | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | CMD com `guardian` | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-007 | Dados de outro adulto | agente, serviços | QRY de saúde (módulos 02/03) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions (publicada pelo `api-agente`, proposta) | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | n/p | NI |
-| RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | agente, id-fam | QRY-GetMyContext | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | — | NI |
-| RF-IA-LIMITES-011 | Pedidos em lote | agente | vários CMD | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017 | n/p | NI |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003 | ADR-0017, ADR-0015 | R1 Assistente | NI |
+| RF-IA-LIMITES-002 | Paridade com a interface | agente | — | RNF-AGENTE-SEG-001 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | — | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-007 | Dados de outro adulto | agente | — | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | — | NI |
+| RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | — | NI |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | R1 Assistente | NI |
+| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017, ADR-0052 | R1 Assistente | NI |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
-| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | agente, sau | `get_workout_plan`, `list_workouts`, `search_exercises`, `get_exercise_history`, `create_workout`, `set_workout_plan` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | NI |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001 | ADR-0053, ADR-0056 | R1 Assistente | NI |
 
 #### Conversação (`conversacao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | — (endpoint `/agent`) | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | n/p | NI |
-| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD/QRY por ferramenta | RNF-AGENTE-DESEMP-001, RNF-DESEMP-004 | ADR-0007, ADR-0024 | n/p | NI |
-| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext (`get_current_user_context`) | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
-| RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | agente | QRY-ListFamilyMembers | RNF-AGENTE-QUAL-001 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | agente, apps | — | RNF-USAB-012 | ADR-0007 | n/p | NI |
-| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | agente, apps | QRY-GetMyContext | RNF-AGENTE-SEG-004 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-008 | Falha ao executar | agente, apps | erros dos contratos | RNF-AGENTE-DISP-001, RNF-DISP-005 | ADR-0007 | n/p | NI |
-| RF-IA-CONVERSA-009 | Histórico da conversa | agente | — (armazenamento da conversa) | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | n/p | NI |
-| RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, agente | — | RNF-AGENTE-SEG-007 | ADR-0022 | n/p | NI |
+| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | NI |
+| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | NI |
+| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
+| RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014 | ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | NI |
+| RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006 | ADR-0017, ADR-0053 | — | NI |
+| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005 | ADR-0007, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | NI |
+| RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001 | ADR-0024 | R1 Assistente | NI |
+| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | NI |
+
+#### Planos de treino (`planos-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | and, ios, web, agente, sau | QRY-GetConversation, CMD-ResolvePendingAction, CMD-CreateWorkout, CMD-SetWorkoutPlan | RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001 | ADR-0054, ADR-0056, ADR-0053 | R1 Assistente | NI |
+
+#### Registro alimentar (`registro-alimentar`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | and, ios, web, agente, ali | QRY-GetConversation, CMD-ResolvePendingAction, CMD-LogFood, CMD-LogPlannedMeal | RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001, RNF-PRIV-004 | ADR-0054, ADR-0056, ADR-0053 | R1 Assistente | NI |
+
+#### Cardápio por pedido (`cardapio-por-pedido`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | and, ios, web, agente, ali | QRY-GetConversation, CMD-GenerateWeeklyMenu | RNF-AGENTE-QUAL-001 | ADR-0050, ADR-0056 | R1 Assistente | NI |
+
+#### Receita por foto ou texto (`receita-por-foto-ou-texto`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | and, ios, web, agente, ali | QRY-GetConversation, CMD-ResolvePendingAction, CMD-CreateAttachmentUpload, CMD-CreateRecipe | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001 | ADR-0055, ADR-0054, ADR-0056 | R1 Assistente | NI |
 
 ### 1.3 Alimentação (`RF-ALI-*`)
 

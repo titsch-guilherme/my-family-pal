@@ -1,0 +1,61 @@
+---
+id: ESP-FILA-IOS-IA
+status: gerado
+afeta: [app-ios]
+atualizado: 2026-12-12
+---
+
+# Fila de `app-ios` — 04-assistente-ia
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Tudo o que `app-ios` precisa implementar neste módulo, na ordem sugerida. Pegue a primeira spec `a fazer` e `pronta`, marque `em implementação` com o seu nome (`especificacao.py status <RF> app-ios "em implementação" --responsavel <quem>`) e siga a spec.
+
+## Design system (app-ios)
+
+Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
+
+| Componente | Spec | Status | Prontidão |
+|---|---|---|---|
+| Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | em implementação | pronta |
+| Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
+| Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
+| Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
+| ChatBubble | [ChatBubble/app-ios.md](../../00-design-system/ChatBubble/app-ios.md) | a fazer | pronta |
+| Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
+| Composer | [Composer/app-ios.md](../../00-design-system/Composer/app-ios.md) | a fazer | pronta |
+| ConfirmCard | [ConfirmCard/app-ios.md](../../00-design-system/ConfirmCard/app-ios.md) | a fazer | pronta |
+| EmptyState | [EmptyState/app-ios.md](../../00-design-system/EmptyState/app-ios.md) | em implementação | pronta |
+| IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
+| ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | em implementação | pronta |
+| ProposalCard | [ProposalCard/app-ios.md](../../00-design-system/ProposalCard/app-ios.md) | a fazer | bloqueada |
+| Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
+| TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |
+
+## Requisitos
+
+| # | RF | Título | Spec | Status | Prontidão | Responsável |
+|---|---|---|---|---|---|---|
+| 1 | RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | [spec](../cardapio-por-pedido/RF-IA-CARDAPIO-001/app-ios.md) | a fazer | bloqueada |  |
+| 2 | RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-001/app-ios.md) | a fazer | bloqueada |  |
+| 3 | RF-IA-LIMITES-004 | Níveis de confirmação | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-004/app-ios.md) | a fazer | bloqueada |  |
+| 4 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/app-ios.md) | a fazer | bloqueada |  |
+| 5 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-010/app-ios.md) | a fazer | bloqueada |  |
+| 6 | RF-IA-LIMITES-011 | Pedidos em lote | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-011/app-ios.md) | a fazer | bloqueada |  |
+| 7 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-013/app-ios.md) | a fazer | bloqueada |  |
+| 8 | RF-IA-LIMITES-014 | Limites em temas de saúde | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-014/app-ios.md) | a fazer | bloqueada |  |
+| 9 | RF-IA-CONVERSA-001 | Acesso ao assistente | [spec](../conversacao/RF-IA-CONVERSA-001/app-ios.md) | a fazer | bloqueada |  |
+| 10 | RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | [spec](../conversacao/RF-IA-CONVERSA-004/app-ios.md) | a fazer | bloqueada |  |
+| 11 | RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | [spec](../conversacao/RF-IA-CONVERSA-005/app-ios.md) | a fazer | bloqueada |  |
+| 12 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | [spec](../conversacao/RF-IA-CONVERSA-006/app-ios.md) | a fazer | bloqueada |  |
+| 13 | RF-IA-CONVERSA-008 | Falha ao executar | [spec](../conversacao/RF-IA-CONVERSA-008/app-ios.md) | a fazer | bloqueada |  |
+| 14 | RF-IA-CONVERSA-009 | Histórico de conversas | [spec](../conversacao/RF-IA-CONVERSA-009/app-ios.md) | a fazer | bloqueada |  |
+| 15 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | [spec](../conversacao/RF-IA-CONVERSA-010/app-ios.md) | a fazer | bloqueada |  |
+| 16 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | [spec](../conversacao/RF-IA-CONVERSA-011/app-ios.md) | a fazer | bloqueada |  |
+| 17 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | [spec](../conversacao/RF-IA-CONVERSA-012/app-ios.md) | a fazer | bloqueada |  |
+| 18 | RF-IA-CONVERSA-013 | Sem conexão | [spec](../conversacao/RF-IA-CONVERSA-013/app-ios.md) | a fazer | bloqueada |  |
+| 19 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/app-ios.md) | a fazer | bloqueada |  |
+| 20 | RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | [spec](../receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-ios.md) | a fazer | bloqueada |  |
+| 21 | RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | [spec](../registro-alimentar/RF-IA-REGISTRO-001/app-ios.md) | a fazer | bloqueada |  |

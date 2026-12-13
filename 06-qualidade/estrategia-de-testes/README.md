@@ -3,7 +3,7 @@ id: QUAL-ESTRATEGIA-TESTES
 status: rascunho
 deriva_de: [02-requisitos-nao-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/09-modulos-e-camadas/README.md, 07-devops/ci-cd/README.md]
 afeta: [codigo, .github, codigo/ambiente-local, 07-devops/ci-cd, 06-qualidade/rastreabilidade, 06-qualidade/validacoes]
-atualizado: 2026-12-10
+atualizado: 2026-12-13
 ---
 
 # Estratégia de testes
@@ -101,6 +101,19 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 
 Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3, com `fastify.inject()` em `/invocations` e `/ping` (ADR-0033). Na CI o LLM é o adaptador **`mock`** (determinístico, sem custo); o modelo real só entra na avaliação em `dev` e, opcionalmente, no ambiente local com `--llm dev` (ADR-0035, ADR-0036). A qualidade **do comportamento do modelo** é tratada em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md), que é o portão específico para este componente. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
 
+#### Dois contextos de qualidade para o assistente (2026-12-13, ADR-0053)
+
+O que o **sistema** garante e o que o **modelo** faz são provados em lugares diferentes, porque um é determinístico e o outro não:
+
+| | Contexto determinístico | [Avaliação do assistente](../avaliacao-do-assistente/README.md) |
+|---|---|---|
+| Prova | Permissão, confirmação, validação, cartões, limites, telas | Entender o pedido, escolher a ferramenta, perguntar, recusar, não obedecer conteúdo |
+| Modelo | Roteirizado (`mock`) | O de verdade |
+| Resultado | Passa ou falha | Taxa em N execuções, com intervalo de confiança |
+| Portão | G0 e G1 (merge) | GA, dentro do G2 (promoção a `prod`) |
+
+Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de novo até passar"; (2) a avaliação nunca é a única defesa de uma regra de segurança; (3) as telas do assistente são capturadas com **conversas gravadas** (dados de exemplo no formato do contrato), então a aderência ao protótipo continua determinística; (4) um cenário Gherkin do módulo 04 pode ser provado por teste, por caso de avaliação ou pelos dois, e o comando de prontidão aceita as três formas.
+
 ### 2.5 Contratos (`codigo/contratos/`)
 
 | Teste | Descrição |
@@ -196,7 +209,7 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
 | G0 — Antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate <modulo>` sem bloqueio para os RFs que o diff toca: testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas do roteiro (nativas, Maestro, Playwright) atualizadas em cada plataforma de UI afetada; **aderência ao protótipo ≥ limiar** em cada captura (ADR-0044) | Abertura do PR |
 | G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done), **resultado do G0 e link do relatório da auditoria de desenvolvimento** no último commit; instrumentados Android (API 30 e atual) e iOS no simulador (iOS 26 e atual) cobertos pelas suítes do relatório; fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
-| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; **avaliação do assistente** com o modelo real (limiares do [conjunto de avaliação](../avaliacao-do-assistente/README.md)); sintéticos | Promoção a `prod` |
+| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; **avaliação do assistente** com o modelo real: portão **GA** (conjuntos críticos com todas as execuções passando; conjuntos de qualidade pelo limite inferior de Wilson, conforme [`limiares.json`](../avaliacao-do-assistente/limiares.json)); sintéticos | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |
 | G5 — Release de loja (local) | PR de release mobile | Instrumentados em API 30 e atual e iOS 26 e atual; macrobenchmark/XCTest metrics dentro da meta; acessibilidade manual; App Links/Universal Links verificados em `dev`; rótulos de privacidade; build assinado enviado à faixa interna/TestFlight — tudo com **evidência no PR de release** | Envio à produção das lojas |

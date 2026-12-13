@@ -1,0 +1,20 @@
+---
+id: ESP-FILA-ID-FAM-IA
+status: gerado
+afeta: [servico-identidade-familia]
+atualizado: 2026-12-12
+---
+
+# Fila de `servico-identidade-familia` — 04-assistente-ia
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na ordem sugerida. Pegue a primeira spec `a fazer` e `pronta`, marque `em implementação` com o seu nome (`especificacao.py status <RF> servico-identidade-familia "em implementação" --responsavel <quem>`) e siga a spec.
+
+## Requisitos
+
+| # | RF | Título | Spec | Status | Prontidão | Responsável |
+|---|---|---|---|---|---|---|
+| 1 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 2 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 3 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) | a fazer | bloqueada |  |

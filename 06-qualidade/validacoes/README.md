@@ -62,6 +62,8 @@ Gerado por `validacao.py novo <RF-ID>`, já com um critério por cenário Gherki
 | Critério | `C<NN>` + **título exato** do cenário Gherkin (o script compara pelo título) |
 | Componente | Abreviação da matriz (`and`, `ios`, `web`, `id-fam`, `agente`...). Um critério coberto em várias plataformas ganha uma linha por plataforma |
 | Nível | `unidade`, `componente`, `contrato`, `integração`, `instrumentado`, `E2E`, `avaliação`, `manual` |
+
+O nível `avaliação` é o dos casos da [avaliação do assistente](../avaliacao-do-assistente/README.md): a linha do registro cita o caso (`EVAL-…`), e a execução guarda a taxa de acerto e o resultado de `avaliacao.py decidir`, não um "passou" de teste comum. Um cenário do módulo 04 provado só por avaliação tem linha de nível `avaliação` no componente `api-agente`; se o sistema também garante a regra, tem as duas linhas.
 | Teste | Caminho do arquivo em `codigo/` (pode ter `::NomeDoTeste`), ou `N/A — motivo` (ex.: cenário depende de pergunta em aberto) |
 | Onde roda | `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod` ([estratégia §3](../estrategia-de-testes/README.md#3-onde-cada-teste-roda-ci--local--dev--prod)) |
 | Execução / Resultado | ID da execução mais recente que cobre o critério (`E<n>`) e `passou` / `falhou` / `pulou` |

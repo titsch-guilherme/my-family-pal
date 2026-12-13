@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/ResolvePendingAction.v1.json",
+  "title": "ResolvePendingAction",
+  "description": "Decisão da pessoa sobre um cartão de confirmação ou de proposta, dada por toque na interface (RN-IA-LIMITES-005). Confirmar executa exatamente o que foi guardado na ação pendente.",
+  "x-contract": {
+    "id": "CMD-ResolvePendingAction",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/ResolvePendingAction",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-LIMITES-004",
+      "RF-IA-LIMITES-005",
+      "RF-IA-LIMITES-011",
+      "RF-IA-PLANOS-001",
+      "RF-IA-REGISTRO-001",
+      "RF-IA-RECEITA-001"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pendingActionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "confirm",
+        "reject"
+      ],
+      "description": "Confirmar (ou salvar a proposta) ou cancelar (ou descartar)."
+    }
+  },
+  "required": [
+    "pendingActionId",
+    "decision"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "state": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "cancelled",
+          "saved",
+          "discarded",
+          "expired",
+          "failed"
+        ],
+        "description": "Estado final da ação pendente."
+      },
+      "actionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      }
+    },
+    "required": [
+      "state"
+    ]
+  }
+}

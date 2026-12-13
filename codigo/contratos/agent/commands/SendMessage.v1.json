@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/SendMessage.v1.json",
+  "title": "SendMessage",
+  "description": "Envia um pedido ao assistente. A resposta é um fluxo de eventos (text/event-stream) com as partes da mensagem (ADR-0056).",
+  "x-contract": {
+    "id": "CMD-SendMessage",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/SendMessage",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-002",
+      "RF-IA-CONVERSA-011",
+      "RF-IA-CONVERSA-012",
+      "RF-IA-CONVERSA-013"
+    ],
+    "streaming": "text/event-stream"
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Conversa existente; ausente para começar uma nova."
+    },
+    "clientMessageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "ULID gerado no aparelho; repetir o envio não duplica o pedido."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Pedido da pessoa (RN-IA-CONVERSA-015)."
+    },
+    "suggestionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Sugestão tocada, quando o pedido veio de uma."
+    },
+    "attachmentId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Foto enviada antes por CMD-CreateAttachmentUpload."
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choiceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "optionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "choiceId",
+        "optionId"
+      ],
+      "description": "Resposta a uma parte `choice`."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app."
+    }
+  },
+  "required": [
+    "clientMessageId",
+    "locale"
+  ],
+  "x-result": {
+    "type": "string",
+    "description": "Fluxo SSE: message.started, text.delta, tool.started, tool.finished, part.added, message.completed, message.failed. Schemas dos eventos em `agent/stream/`."
+  }
+}

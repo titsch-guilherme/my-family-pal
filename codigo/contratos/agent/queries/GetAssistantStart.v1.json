@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/queries/GetAssistantStart.v1.json",
+  "title": "GetAssistantStart",
+  "description": "Estado inicial da tela do assistente: disponibilidade, limite de uso, em nome de quem age e sugestões permitidas ao papel.",
+  "x-contract": {
+    "id": "QRY-GetAssistantStart",
+    "service": "agent",
+    "route": "GET /agent/v1/queries/GetAssistantStart",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-001",
+      "RF-IA-CONVERSA-006",
+      "RF-IA-CONVERSA-012"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "type": "string",
+          "enum": [
+            "available",
+            "limit_reached",
+            "unavailable"
+          ],
+          "description": "Disponibilidade do assistente para este usuário."
+        },
+        "limitResetsOn": {
+          "type": "string",
+          "format": "date",
+          "description": "Dia em que o limite mensal volta (só com `limit_reached`)."
+        },
+        "actingAs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "memberId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "Nome do usuário do chat."
+            }
+          },
+          "required": [
+            "memberId",
+            "displayName"
+          ],
+          "description": "Usuário do chat: o assistente age com as capacidades dele."
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Id da sugestão (chave `assistant.suggestion.<id>` no catálogo de textos)."
+          },
+          "description": "Sugestões iniciais conforme o papel (RN-IA-CONVERSA-007).",
+          "maxItems": 6
+        },
+        "photoInput": {
+          "type": "boolean",
+          "description": "Se o envio de foto está disponível neste aparelho e ambiente."
+        }
+      },
+      "required": [
+        "availability",
+        "actingAs",
+        "suggestions",
+        "photoInput"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

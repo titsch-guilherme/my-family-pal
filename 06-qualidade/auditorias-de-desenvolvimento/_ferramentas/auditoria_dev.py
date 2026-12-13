@@ -1369,6 +1369,9 @@ def _nomes_de_exemplo() -> set[str]:
         elif isinstance(o, str) and 1 < len(o) < 80:
             achados.add(o)
     anda(ler_json(DADOS_EXEMPLO_JSON, {}))
+    # Os dados de exemplo por módulo (respostas no formato do contrato) também são dados, não rótulos da interface.
+    for p in sorted(glob.glob(os.path.join(R, os.path.dirname(DADOS_EXEMPLO_JSON), "[0-9][0-9]-*.json"))):
+        anda(ler_json(os.path.relpath(p, R), {}))
     return achados
 
 
@@ -1522,6 +1525,25 @@ def _estados_do_item(i: dict) -> set[tuple[str, str]]:
     return pares
 
 
+AVALIACAO_PY = "06-qualidade/avaliacao-do-assistente/_ferramentas/avaliacao.py"
+
+
+def _avaliacao():
+    """Módulo da avaliação do assistente (contexto de qualidade próprio, ADR-0053), ou None se não existir."""
+    caminho = os.path.join(R, AVALIACAO_PY)
+    if not os.path.exists(caminho):
+        return None
+    spec = importlib.util.spec_from_file_location("avaliacao_do_assistente", caminho)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def _cenarios_avaliados() -> dict[str, set[str]]:
+    av = _avaliacao()
+    return av.cobertos_por_avaliacao() if av else {}
+
+
 def matriz(mod: str, ctx: dict) -> dict:
     """Cenário → estado → item do roteiro. Um cenário de RF com tela está coberto quando um item do roteiro o cita em
     `criterios` (`C03`, ou `RF-…:C03` se o item prova mais de um RF), ou quando a config o declara sem estado visual."""
@@ -1531,6 +1553,10 @@ def matriz(mod: str, ctx: dict) -> dict:
     sem_captura = {(e.get("tela"), s) for e in cfg.get("estados_sem_captura", []) if e.get("motivo") for s in e.get("estados", [])}
     falta_cenario, falta_estado, estado_inexistente = [], [], []
     total = cobertos = 0
+    # Comportamento do modelo não se prova por captura: o cenário também conta como ligado quando um caso da
+    # avaliação do assistente o cita (06-qualidade/avaliacao-do-assistente, ADR-0053).
+    avaliados = _cenarios_avaliados()
+    por_avaliacao = 0
     for r in ctx["rfs"]:
         if not r["telas"] or not any(c in PLATAFORMAS_UI for c in r["comps"]):
             continue
@@ -1548,6 +1574,9 @@ def matriz(mod: str, ctx: dict) -> dict:
             total += 1
             if cid in citados or (rid, cid) in sem_estado:
                 cobertos += 1
+            elif cid in avaliados.get(rid, ()):
+                cobertos += 1
+                por_avaliacao += 1
             else:
                 falta_cenario.append(f"{rid} {cid} \"{titulo}\"")
     usados = set()
@@ -1561,7 +1590,7 @@ def matriz(mod: str, ctx: dict) -> dict:
         if tela in telas and estado and estado not in telas[tela]["estados"]:
             estado_inexistente.append(f"{tela} `{estado}` (o README da tela não declara esse estado)")
     return {"cenarios": total, "cobertos": cobertos, "falta_cenario": falta_cenario, "falta_estado": falta_estado,
-            "estado_inexistente": estado_inexistente, "telas": telas}
+            "estado_inexistente": estado_inexistente, "telas": telas, "por_avaliacao": por_avaliacao}
 
 
 def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
@@ -1781,7 +1810,8 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
     if len(set(grupos["roteiro"])) > 8:
         b.append(f"… e mais {len(set(grupos['roteiro'])) - 8} tela(s) × plataforma sem item no roteiro")
     secao("matriz", "Matriz cenário → estado → item do roteiro", b, list(dict.fromkeys(grupos["outro_modulo"]))[:6],
-          f"{m['cobertos']} de {m['cenarios']} cenários ligados a um estado")
+          f"{m['cobertos']} de {m['cenarios']} cenários ligados a um estado"
+          + (f" ({m['por_avaliacao']} deles por caso da avaliação do assistente)" if m.get("por_avaliacao") else ""))
 
     # 5. Dados de exemplo no formato do contrato
     d = dados_do_modulo(mod, ctx)
@@ -1819,6 +1849,24 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
 
     # 8. Divergências
     secao("divergencias", "Nenhuma divergência aberta", [f"divergência {x}" for x in divergencias_abertas(mod)])
+
+    # 9. Avaliação do assistente: só para módulos com RF no componente `api-agente`
+    if any("api-agente" in r["comps"] for r in ctx["rfs"]):
+        av, b, resumo = _avaliacao(), [], ""
+        if av is None:
+            b.append(f"o módulo tem RF no agente e não existe {AVALIACAO_PY}")
+        else:
+            b += av.verificar()[:12]
+            prov = av.cobertos_por_avaliacao()
+            ids = {r["id"] for r in ctx["rfs"]}
+            n_casos = sum(len(c.get("casos", [])) for c in av.conjuntos())
+            sem = [r["id"] for r in ctx["rfs"] if "api-agente" in r["comps"] and not r["telas"] and not prov.get(r["id"])
+                   and r["id"] not in {e.get("rf") for e in cfg.get("rfs_sem_avaliacao", []) if e.get("motivo")}]
+            if sem:
+                b.append(f"{len(sem)} RF(s) do agente sem tela e sem nenhum caso de avaliação (escreva o caso ou declare em `rfs_sem_avaliacao` com motivo): "
+                         + ", ".join(sem[:8]))
+            resumo = f"{n_casos} casos; {sum(len(v) for k, v in prov.items() if k in ids)} cenários do módulo citados"
+        secao("avaliacao", "Avaliação do assistente coerente (casos, limiares, rubricas)", b, resumo=resumo)
 
     total = sum(len(s["bloqueios"]) for s in secoes)
     return {"modulo": mod, "sha": sha_atual(), "data": agora(), "pronto": total == 0, "bloqueios": total, "secoes": secoes}
