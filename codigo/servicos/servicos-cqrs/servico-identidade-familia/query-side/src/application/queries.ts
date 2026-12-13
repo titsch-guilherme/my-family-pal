@@ -162,12 +162,17 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     };
   },
 
-  /** QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005): admins; open and expired invites, never the token. */
+  /**
+   * QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005/-014): open and expired invites, never the token. Admins see all;
+   * a member without the admin role sees only the account-link invites of the dependents he is guardian of (DIV-015).
+   */
   listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
-    if (!isAdmin(viewer)) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+    if (!isActiveAdult(viewer)) throw new ForbiddenError('Operação restrita aos adultos da família.', 'adult-required');
+    const onlyLinks = !isAdmin(viewer);
     const now = clock.now();
     const items = family.invites.flatMap((invite) => {
+      if (onlyLinks && invite.type !== 'link') return [];
       const state = inviteState(invite, now);
       const target = family.members.find((m) => m.memberId === invite.targetMemberId);
       const pending = invite.type === 'join' ? target?.status === 'pending' : target?.accountLink === 'pending';

@@ -46,10 +46,14 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     expect(list.textContent).toContain('Menor de idade · gerenciado por você');
   });
 
-  it('[RF-IDF-FAMILIA-002] C02 só administradores veem "Adicionar membro" e "Renomear a família"', async () => {
+  it('[RF-IDF-FAMILIA-002] C02 o membro vê "Adicionar dependente", a ajuda e "gerenciado por você"; não renomeia (DIV-015)', async () => {
     await renderFamily('/family', { as: 'u-marina' });
-    await screen.findByRole('list', { name: 'Membros da família' });
+    const list = await screen.findByRole('list', { name: 'Membros da família' });
+    await within(list).findAllByRole('listitem');
     expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
+    expect(screen.getByRole('link', { name: /Adicionar dependente/ })).toBeTruthy();
+    expect(screen.getByText('Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.')).toBeTruthy();
+    expect(list.textContent).toContain('Menor de idade · gerenciado por você');
     expect(screen.queryByRole('button', { name: 'Renomear a família' })).toBeNull();
   });
 

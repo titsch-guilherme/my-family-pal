@@ -31,7 +31,7 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
   it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade', async () => {
     await renderGoals('/measurements/assessment');
     await threeSkinfolds();
-    expect(await screen.findByText(/Eles servem só para este cálculo/)).toBeTruthy();
+    expect(await screen.findByText(/perfil de saúde. Confira ou altere/)).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Masculino' })).toBeTruthy();
     expect(screen.getByLabelText('Idade')).toBeTruthy();
   });
