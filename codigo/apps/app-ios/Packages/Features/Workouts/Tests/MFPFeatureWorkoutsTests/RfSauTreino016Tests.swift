@@ -40,7 +40,11 @@ import Testing
 
     @Test("[RF-SAU-TREINO-016] C04 Sem permissão")
     func noPermission() async throws {
-        let w = await World(viewer: World.m)
+        // DIV-015: Marina is a guardian of Theo too, so he is a copy target; a dependent only copies to themselves.
+        let marina = await World(viewer: World.m)
+        let all = try await marina.gateway.members()
+        #expect(WorkoutAccess.copyTargets(all, viewer: try await marina.viewer(), source: World.m).contains { $0.id == World.t })
+        let w = await World(viewer: World.lia, withLia: true)
         let members = try await w.gateway.members()
         #expect(!WorkoutAccess.copyTargets(members, viewer: try await w.viewer(), source: World.m).contains { $0.id == World.t })
         await #expect(throws: WorkoutsError(.forbidden)) {
