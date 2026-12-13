@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-001-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-001
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Cenário `Busca sem resultado` (b3ddce2f→60afebe5); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (b917e689→4e589120) |
+| 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |

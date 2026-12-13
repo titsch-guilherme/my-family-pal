@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 71735d899cddb097
-atualizado: 2026-12-12
+base: aac5d444d88d1206
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-011 · app-android — Alimento líquido em mililitros
@@ -241,8 +241,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cadastrar em mL` | `eb12429fc8ca08e8` |
 | Cenário | `Unidade imperial` | `f80883f0a885bbdb` |
 | RN | `RN-ALI-ALIMENTO-013` | `02675badadaf9368` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `b3d20e8dd70fddfa` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
 | Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
 | Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -282,3 +282,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (e0cdf747→b3d20e8d); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (b3d20e8d→7d3a5e7e) |

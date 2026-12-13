@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: d8846a0dfd5151f1
-atualizado: 2026-12-12
+base: 66b48b3460cd5b58
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-005 · app-ios — Cadastrar alimento próprio
@@ -198,7 +198,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-004` | `58034c7999f5e246` |
 | RN | `RN-ALI-ALIMENTO-005` | `1e33340dd9e6f702` |
 | RN | `RN-ALI-ALIMENTO-011` | `a3c7eb168b5735e0` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/events/FoodCreated.v1.json` | `7b697268b624609c` |
 | Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -236,3 +236,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-012-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-012
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: d433e329d9338d64
+base: 454490faf438cb45
 atualizado: 2026-12-13
 ---
 
@@ -151,6 +151,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-071** (2026-12-13): **Implementação do catálogo de alimentos (módulo 02).** (1) A seção Alimentos abre com a lista do catálogo sem texto de busca (tela `Alimentos: lista`), mas o `QRY-SearchFoods` exigia texto: o parâmetro `text` passa a ser opcional; sem ele a consulta lista o catálogo (família primeiro, depois o base, com o filtro de…
+- **DEC-086** (2026-12-13): **Correções do code review do PR 67 (catálogo de alimentos).** (DEC-072 a DEC-079 ficaram livres; 080 a 085 estão em uso por outras frentes, por isso o módulo 02 segue do 086.) (1) Unicidade sob concorrência (B2): `CreateFood` e `AddFoodToFamilyCatalog` gravam na mesma transação um registro guarda `FAMILY#<f>` / `GU… _(vigente; itens 7, 8 e 9 a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -191,8 +192,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Escolher a categoria` | `bd31a401a1dc5e81` |
 | Cenário | `Filtrar a busca` | `5f82b4af2be4dade` |
 | RN | `RN-ALI-ALIMENTO-015` | `466ef9082e6b6bce` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `66075d40e6bc63ab` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
 | Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -232,3 +233,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (b917e689→4e589120) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3); Contrato `codigo/contratos/nutrition/commands/UpdateFood.v1.json` (66075d40→0ee9e6df) |
+| 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |

@@ -7,7 +7,7 @@ rf: RF-ALI-RESTRICAO-006
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b481bebf7a21270c
+base: a55df7d50b9e5b91
 atualizado: 2026-12-13
 ---
 
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alimento do catálogo base` | `b5dd108bee4e2857` |
 | Cenário | `Marcar ao cadastrar` | `eaf850dd4d8dca9a` |
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodAllergens.v1.json` | `c7f06da8f081d202` |
 | Contrato | `codigo/contratos/nutrition/events/FoodUpdated.v1.json` | `a087d11024ea4bf7` |
 <!-- gerado:fim -->
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |
+| 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |

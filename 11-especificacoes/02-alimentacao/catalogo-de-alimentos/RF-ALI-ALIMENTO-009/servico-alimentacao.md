@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 49e5a29897b6b16a
-atualizado: 2026-12-12
+base: 49b5c991c7fb17c8
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-009 · servico-alimentacao — Catálogo base somente leitura para a família
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `ac34e0a11b4b42c1` |
 | Contrato | `codigo/contratos/nutrition/commands/DeleteFood.v1.json` | `a482e34e4ba79cfe` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `66075d40e6bc63ab` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateFood.v1.json` (66075d40→0ee9e6df) |

@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 571f767833e9e7d4
-atualizado: 2026-12-12
+base: bd76572301141d86
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-006 · app-android — Marcar alérgenos e dietas de um alimento da família
@@ -191,7 +191,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alimento do catálogo base` | `b5dd108bee4e2857` |
 | Cenário | `Marcar ao cadastrar` | `eaf850dd4d8dca9a` |
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodAllergens.v1.json` | `c7f06da8f081d202` |
 | Contrato | `codigo/contratos/nutrition/events/FoodUpdated.v1.json` | `a087d11024ea4bf7` |
 | Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
@@ -230,3 +230,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |
