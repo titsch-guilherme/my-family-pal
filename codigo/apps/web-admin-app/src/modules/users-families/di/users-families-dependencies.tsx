@@ -1,4 +1,4 @@
-// Composição do módulo: escolhe o adaptador (HTTP ou fake, pela flag `dev.fakeAdapters`) e cria os casos de uso.
+// Module composition: picks the adapter (HTTP or fake, through the `dev.fakeAdapters` flag) and creates the use cases.
 
 import { useFlag } from '@mfp/web-config/react';
 import { useHttpClient } from '@mfp/web-networking/react';
@@ -18,7 +18,7 @@ export function createUsersFamiliesUseCases(directory: FamilyDirectory): UsersFa
   return { searchFamilies: createSearchFamilies({ directory }) };
 }
 
-/** `directory` permite injetar um fake em testes. */
+/** `directory` allows injecting a fake in tests. */
 export function UsersFamiliesDependenciesProvider(props: { readonly directory?: FamilyDirectory; readonly children?: ReactNode }) {
   const http = useHttpClient('api');
   const useFake = useFlag('dev.fakeAdapters', false);

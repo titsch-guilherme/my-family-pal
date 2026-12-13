@@ -3,8 +3,8 @@ import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
 
-// Entrada Lambda (API Gateway HTTP API, payload v2). O app é criado uma vez por instância (cold start);
-// `request.awsLambda` expõe as claims do autorizador JWT ao plugin de autenticação do service-kit.
+// Lambda entry point (API Gateway HTTP API, payload v2). The app is created once per instance (cold start);
+// `request.awsLambda` exposes the JWT authorizer claims to the service-kit authentication plugin.
 const app = buildApp(await createContainer(loadConfig(process.env)));
 
 export const handler = awsLambdaFastify(app);

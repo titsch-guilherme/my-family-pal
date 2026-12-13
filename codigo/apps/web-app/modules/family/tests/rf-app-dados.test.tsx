@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// RF-APP-DADOS-001 a -004 (00-compartilhado, dados-e-conexao; protótipo compartilhado/DadosEConexao) na tela Família
-// do web-app: dados da aba em memória, atualizar (puxar e botão), sem conexão e ações indisponíveis.
+// RF-APP-DADOS-001 to -004 (00-compartilhado, dados-e-conexao; compartilhado/DadosEConexao prototype) on the Family
+// screen of the web-app: tab data in memory, refresh (pull and button), offline, and unavailable actions.
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { onlineManager } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -62,7 +62,7 @@ afterEach(() => {
 });
 
 describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', () => {
-  it('[RF-APP-DADOS-001] C01 e C03 a atualização mantém a lista na tela e só mostra o indicador discreto', async () => {
+  it('[RF-APP-DADOS-001] C01 and C03 refreshing keeps the list on screen and only shows the subtle indicator', async () => {
     setWidth(1300);
     const c = controlledMembers();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
@@ -76,7 +76,7 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
     await waitFor(() => expect(screen.queryByRole('progressbar', { name: 'Atualizando' })).toBeNull());
   });
 
-  it('[RF-APP-DADOS-001] C02 primeira vez: estado de carregamento até os dados chegarem', async () => {
+  it('[RF-APP-DADOS-001] C02 first time: loading state until the data arrives', async () => {
     const c = controlledMembers();
     c.holdNext();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
@@ -87,7 +87,7 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
 });
 
 describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
-  it('[RF-APP-DADOS-002] C01 puxar no topo da lista e soltar busca de novo', async () => {
+  it('[RF-APP-DADOS-002] C01 pulling at the top of the list and releasing fetches again', async () => {
     const c = controlledMembers();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
     const target = await list();
@@ -98,7 +98,7 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     await waitFor(() => expect(c.calls()).toBe(before + 1));
   });
 
-  it('[RF-APP-DADOS-002] C02 arrastar no meio da lista só rola, sem atualizar', async () => {
+  it('[RF-APP-DADOS-002] C02 dragging in the middle of the list only scrolls, without refreshing', async () => {
     const c = controlledMembers();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
     const target = await list();
@@ -113,7 +113,7 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     expect(c.calls()).toBe(before);
   });
 
-  it('[RF-APP-DADOS-002] C03 e C04 botão "Atualizar" na janela larga e anúncio "Atualizado"', async () => {
+  it('[RF-APP-DADOS-002] C03 and C04 "Atualizar" button on the wide window and "Atualizado" announcement', async () => {
     setWidth(1300);
     const c = controlledMembers();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
@@ -124,7 +124,7 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     expect(await screen.findByText('Atualizado')).toBeTruthy();
   });
 
-  it('[RF-APP-DADOS-002] celular não tem o botão "Atualizar" (usa o gesto)', async () => {
+  it('[RF-APP-DADOS-002] the phone has no "Atualizar" button (uses the gesture)', async () => {
     await renderFamily('/family');
     await list();
     expect(screen.queryByRole('button', { name: 'Atualizar' })).toBeNull();
@@ -165,7 +165,7 @@ describe('RF-APP-DADOS-003 Sem conexão: a tela continua legível', () => {
     await waitFor(() => expect(c.calls()).toBeGreaterThan(before));
   });
 
-  it('[RF-APP-DADOS-003] C03 com conexão não há aviso de dado antigo', async () => {
+  it('[RF-APP-DADOS-003] C03 online there is no stale data notice', async () => {
     await renderFamily('/family');
     await list();
     expect(screen.queryByText(/Sem conexão/)).toBeNull();
@@ -173,7 +173,7 @@ describe('RF-APP-DADOS-003 Sem conexão: a tela continua legível', () => {
 });
 
 describe('RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis', () => {
-  it('[RF-APP-DADOS-004] C01 e C02 "Adicionar membro" indisponível, com o aviso, e nada é enfileirado', async () => {
+  it('[RF-APP-DADOS-004] C01 and C02 "Adicionar membro" unavailable, with the notice, and nothing is queued', async () => {
     await renderFamily('/family');
     await list();
     setOnline(false);
@@ -195,8 +195,8 @@ describe('RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponívei
   });
 });
 
-describe('RF-APP-DADOS perfis de membro', () => {
-  it('[RF-APP-DADOS-003] C01 o perfil continua legível sem conexão, com o aviso e a hora', async () => {
+describe('RF-APP-DADOS member profiles', () => {
+  it('[RF-APP-DADOS-003] C01 the profile stays readable offline, with the notice and the time', async () => {
     await renderFamily('/family/members/m-lia1');
     await screen.findByRole('button', { name: 'Editar nome' });
     setOnline(false);
@@ -206,7 +206,7 @@ describe('RF-APP-DADOS perfis de membro', () => {
     expect(screen.getByRole('button', { name: 'Editar nome' })).toBeTruthy();
   });
 
-  it('[RF-APP-DADOS-004] C02 ação no perfil sem conexão avisa e não envia nada', async () => {
+  it('[RF-APP-DADOS-004] C02 an action on the profile while offline warns and sends nothing', async () => {
     const { state } = await renderFamily('/family/members/m-lia1');
     await screen.findByRole('button', { name: 'Editar nome' });
     const before = JSON.stringify(state.families.get('f-1'));

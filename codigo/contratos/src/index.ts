@@ -21,6 +21,8 @@ export interface ProblemDetails {
   readonly instance?: string;
   readonly code?: string;
   readonly correlationId?: string;
+  /** W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2). */
+  readonly traceId?: string;
   readonly errors?: ReadonlyArray<{ readonly pointer: string; readonly detail: string }>;
 }
 

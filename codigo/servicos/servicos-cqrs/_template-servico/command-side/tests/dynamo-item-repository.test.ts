@@ -61,7 +61,7 @@ const canceled = (...codes: string[]) =>
   });
 
 describe('DynamoItemRepository (client mockado)', () => {
-  it('grava estado + outbox + idempotência em UMA transação, com chaves por família', async () => {
+  it('writes state + outbox + idempotency in ONE transaction, with per-family keys', async () => {
     const client = fakeClient();
     await new DynamoItemRepository(client, 'mfp-dev-template-servico-write', () => now).create(commit);
 
@@ -80,14 +80,14 @@ describe('DynamoItemRepository (client mockado)', () => {
     expect(puts[2]!.ConditionExpression).toBe('attribute_not_exists(PK) OR expiresAt <= :nowSeconds');
   });
 
-  it('chave de idempotência já gravada -> DuplicateRequestError', async () => {
+  it('idempotency key already written -> DuplicateRequestError', async () => {
     const client = fakeClient(() => {
       throw canceled('None', 'None', 'ConditionalCheckFailed');
     });
     await expect(new DynamoItemRepository(client, 't').create(commit)).rejects.toBeInstanceOf(DuplicateRequestError);
   });
 
-  it('item já existente -> ConflictError; outros erros propagam', async () => {
+  it('existing item -> ConflictError; other errors propagate', async () => {
     const exists = fakeClient(() => {
       throw canceled('ConditionalCheckFailed', 'None', 'None');
     });
@@ -100,7 +100,7 @@ describe('DynamoItemRepository (client mockado)', () => {
 });
 
 describe('DynamoIdempotencyStore (client mockado)', () => {
-  it('lê com consistência forte, descarta registro expirado e nunca grava', async () => {
+  it('reads with strong consistency, discards an expired record and never writes', async () => {
     const live = fakeClient(() => ({ Item: { ...commit.idempotency, expiresAt: 2_000_000_000 } }));
     const store = new DynamoIdempotencyStore(live, 't', () => 1_900_000_000);
     expect(await store.find('user-1', KEY)).toMatchObject({ key: KEY });
@@ -108,6 +108,6 @@ describe('DynamoIdempotencyStore (client mockado)', () => {
 
     const expired = new DynamoIdempotencyStore(fakeClient(() => ({ Item: commit.idempotency })), 't', () => 1_900_000_000);
     expect(await expired.find('user-1', KEY)).toBeUndefined();
-    await expect(store.save()).rejects.toThrow(/transacional/);
+    await expect(store.save()).rejects.toThrow(/transactional/);
   });
 });

@@ -7,7 +7,7 @@ export interface ConsoleTelemetryOptions {
   readonly context?: TelemetryAttributes;
 }
 
-/** Adaptador para dev: escreve no console já saneado (mostra exatamente o que iria para o RUM). */
+/** Dev adapter: writes to the console already sanitized (shows exactly what would go to RUM). */
 export function createConsoleTelemetry(options: ConsoleTelemetryOptions = {}): Telemetry {
   const out = options.console ?? globalThis.console;
   const ctx = options.context ?? {};
@@ -21,9 +21,9 @@ export function createConsoleTelemetry(options: ConsoleTelemetryOptions = {}): T
 }
 
 /**
- * Subconjunto do cliente do CloudWatch RUM (`aws-rum-web`, classe `AwsRum`) de que precisamos.
- * O SDK não é dependência deste pacote: o app cria o cliente (config do app monitor vem do
- * config.json) e o passa aqui. Ver ADR-0012.
+ * Subset of the CloudWatch RUM client (`aws-rum-web`, `AwsRum` class) that we need.
+ * The SDK is not a dependency of this package: the app creates the client (the app monitor config comes from
+ * config.json) and passes it here. See ADR-0012.
  */
 export interface RumClientLike {
   recordEvent(eventType: string, eventData: object): void;
@@ -33,7 +33,7 @@ export interface RumClientLike {
 
 export interface RumTelemetryOptions {
   readonly context?: TelemetryAttributes;
-  /** Prefixo dos eventos customizados. Padrão `mfp.`. */
+  /** Prefix of the custom events. Default `mfp.`. */
   readonly eventPrefix?: string;
 }
 
@@ -43,7 +43,7 @@ export function createRumTelemetry(client: RumClientLike, options: RumTelemetryO
   const attrs = (a?: TelemetryAttributes) => sanitizeAttributes({ ...ctx, ...a });
   return {
     event: (name, a) => client.recordEvent(`${prefix}${name}`, attrs(a)),
-    // Envia um Error sintético só com metadados: a mensagem original pode ter dados pessoais.
+    // Sends a synthetic Error with metadata only: the original message may hold personal data.
     error: (error, a) => {
       const d = describeError(error);
       const synthetic = new Error([d.kind, d.status, d.code].filter((x) => x !== undefined).join(' ') || d.name);

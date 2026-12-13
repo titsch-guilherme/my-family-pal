@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import type { IdempotencyStore } from './idempotency.ts';
+import type { Metrics } from './metrics.ts';
 
 export type ServiceSide = 'command' | 'query';
 export type ActorType = 'user' | 'assistant' | 'admin' | 'system';
@@ -36,6 +37,8 @@ export interface ServiceInfo {
   readonly version: string;
   readonly idempotencyStore: IdempotencyStore;
   readonly pseudonymize: (value: string) => string;
+  /** EMF metrics of the service (ADR-0011); `CommandAccepted`/`CommandRejected` are published by the kit. */
+  readonly metrics: Metrics;
 }
 
 declare module 'fastify' {
@@ -44,6 +47,8 @@ declare module 'fastify' {
     actor: Actor | undefined;
     /** Operação lógica (ex.: `CreateItem`), definida pelo helper de rota; vai para o access log. */
     operation: string | undefined;
+    /** Stable error code of a rejected/failed request (set by the error handler; `reason` of `CommandRejected`). */
+    errorCode: string | undefined;
   }
   interface FastifyInstance {
     mfp: ServiceInfo;

@@ -3,7 +3,7 @@ import { decodePageToken, encodePageToken } from '../../../application/page-toke
 import type { ItemPage, ItemView } from '../../../domain/item-view.ts';
 import type { ItemViewRepository } from '../../../ports/item-view-repository.ts';
 
-/** Adaptador em memória: testes e execução local. */
+/** In-memory adapter: tests and local runs. */
 export class MemoryItemViewRepository implements ItemViewRepository {
   readonly #views = new Map<string, ItemView>();
 
@@ -16,7 +16,7 @@ export class MemoryItemViewRepository implements ItemViewRepository {
     if (options.nextToken) {
       const key = decodePageToken(options.nextToken);
       if (!key || key.familyId !== familyId || typeof key.itemId !== 'string') {
-        return Promise.reject(new ValidationError('nextToken inválido.'));
+        return Promise.reject(new ValidationError('Invalid nextToken.'));
       }
       after = key.itemId;
     }

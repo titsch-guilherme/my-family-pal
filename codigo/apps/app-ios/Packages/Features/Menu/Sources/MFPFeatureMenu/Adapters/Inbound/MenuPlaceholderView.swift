@@ -1,7 +1,7 @@
 import MFPDesignSystem
 import SwiftUI
 
-/// Tela placeholder de `Cardápio`.
+/// Placeholder screen of `Cardápio`.
 public struct MenuPlaceholderView: View {
     private let title: String
     public init(title: String) { self.title = title }

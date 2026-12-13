@@ -21,7 +21,7 @@ Runbook de desenvolvimento (deploy, rollback e alarmes serão preenchidos com o 
 cd codigo/apps/app-ios
 scripts/verify.sh                       # regras de arquitetura + build/test de todos os pacotes
 XCODEGEN=... scripts/generate-project.sh
-open MyFamilyPal.xcodeproj              # esquema MyFamilyPal-Dev (simulador)
+open MyFamilyPal.xcodeproj              # esquemas MyFamilyPal-Mock (em memória), -Dev (login real) e -Prod (ADR-0051)
 ```
 
 ## Ambiente local e evidências de teste

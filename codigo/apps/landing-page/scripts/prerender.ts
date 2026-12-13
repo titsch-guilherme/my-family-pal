@@ -1,6 +1,6 @@
-// Pré-renderização estática (roda após `vite build` e `vite build --ssr`): gera um HTML por rota em dist/.
-// Escolha (README do app): script próprio sobre o build SSR do Vite, em vez de React Router em modo framework —
-// são poucas rotas estáticas (cada página em en-US e pt-BR), o resultado é verificável em um teste de build e não há segunda camada de roteamento/loader.
+// Static prerendering (runs after `vite build` and `vite build --ssr`): generates one HTML per route in dist/.
+// Choice (app README): our own script over Vite's SSR build, instead of React Router in framework mode;
+// there are few static routes (each page in en-US and pt-BR), the result is verifiable in a build test and there is no second routing/loader layer.
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

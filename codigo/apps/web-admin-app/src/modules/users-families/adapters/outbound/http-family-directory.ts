@@ -1,7 +1,7 @@
-// Adaptador HTTP da porta FamilyDirectory contra a API ADMINISTRATIVA (ADR-0003, ADR-0015):
-//   GET https://admin.<domínio>/api/family/v1/queries/AdminSearchFamilies?by=<email|id|name>&term=<valor>
-// O cliente `api` do runtime usa a mesma origem (apiBaseUrl = ''), que no host admin. é a HTTP API do backoffice.
-// DTO e nome da query são PROVISÓRIOS até existirem em codigo/contratos (contratos administrativos).
+// HTTP adapter of the FamilyDirectory port against the ADMINISTRATIVE API (ADR-0003, ADR-0015):
+//   GET https://admin.<domain>/api/family/v1/queries/AdminSearchFamilies?by=<email|id|name>&term=<value>
+// The runtime `api` client uses the same origin (apiBaseUrl = ''), which on the admin. host is the backoffice HTTP API.
+// DTO and query name are PROVISIONAL until they exist in codigo/contratos (administrative contracts).
 
 import { query, type HttpClient } from '@mfp/web-networking';
 import type { FamilyDirectory } from '../../domain/family-directory.ts';

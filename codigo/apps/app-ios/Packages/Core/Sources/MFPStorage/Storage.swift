@@ -1,6 +1,6 @@
 import Foundation
 
-/// Cache local de leitura; limpeza no logout. `SwiftDataCacheStore` no app, `InMemoryCacheStore` em testes.
+/// Local read cache; cleared on logout. `SwiftDataCacheStore` in the app, `InMemoryCacheStore` in tests.
 public protocol CacheStore: Sendable {
     func value(forKey key: String) async -> Data?
     func set(_ value: Data, forKey key: String) async
@@ -26,8 +26,8 @@ final class CacheEntry {
     init(key: String, value: Data) { self.key = key; self.value = value }
 }
 
-/// Cache no aparelho com SwiftData (ADR-0038): último estado conhecido de cada tela (RF-APP-DADOS-001), apagado no
-/// logout com `removeAll()`. `inMemory` serve aos testes.
+/// On-device cache with SwiftData (ADR-0038): last known state of each screen (RF-APP-DADOS-001), deleted on
+/// logout with `removeAll()`. `inMemory` is for tests.
 @ModelActor
 public actor SwiftDataCacheStore: CacheStore {
     public static func make(inMemory: Bool = false) throws -> SwiftDataCacheStore {

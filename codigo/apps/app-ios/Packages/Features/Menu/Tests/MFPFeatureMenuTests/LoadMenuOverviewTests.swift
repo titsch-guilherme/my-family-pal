@@ -1,5 +1,6 @@
 import Testing
 @testable import MFPFeatureMenu
+import MFPFeatureMenuFakes
 
 @Suite struct LoadMenuOverviewTests {
     @Test func returnsOverviewFromRepository() async throws {

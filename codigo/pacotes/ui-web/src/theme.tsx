@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 
-/** `system` segue `prefers-color-scheme` (comportamento padrão de tokens.css). */
+/** `system` follows `prefers-color-scheme` (default behavior of tokens.css). */
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type ColorScheme = 'light' | 'dark';
 
@@ -25,17 +25,17 @@ const systemScheme = (): ColorScheme =>
 const ThemeContext = createContext<ThemeState | null>(null);
 
 export interface ThemeProviderProps {
-  /** Modo inicial. Padrão `system`. */
+  /** Initial mode. Default `system`. */
   readonly defaultMode?: ThemeMode;
-  /** Elemento que recebe `data-theme` (padrão `document.documentElement`). */
+  /** Element that receives `data-theme` (default `document.documentElement`). */
   readonly target?: HTMLElement;
   readonly onModeChange?: (mode: ThemeMode) => void;
   readonly children?: ReactNode;
 }
 
 /**
- * Aplica o tema pelas variáveis de tokens.css: em `system` remove `data-theme` (vale a media query
- * `prefers-color-scheme`); em `light`/`dark` fixa `data-theme`. Não persiste a escolha.
+ * Applies the theme through the tokens.css variables: in `system` it removes `data-theme` (the
+ * `prefers-color-scheme` media query applies); in `light`/`dark` it sets `data-theme`. Does not persist the choice.
  */
 export function ThemeProvider(props: ThemeProviderProps) {
   const [mode, setModeState] = useState<ThemeMode>(props.defaultMode ?? 'system');

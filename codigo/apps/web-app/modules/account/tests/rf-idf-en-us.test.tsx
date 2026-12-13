@@ -14,7 +14,7 @@ afterEach(() => {
 });
 
 describe('Conta em en-US', () => {
-  it('[RF-LND-LEGAL-002] os termos aparecem em inglês e ligam as páginas sem prefixo', async () => {
+  it('[RF-LND-LEGAL-002] the terms show in English and link the pages without prefix', async () => {
     await renderAccount('/account/terms', createFakeAccountState(null));
     expect(await screen.findByRole('heading', { name: 'Before you start' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Accept and create account' })).toBeTruthy();

@@ -29,7 +29,7 @@ function setup(response: Response | (() => Promise<Response>), token: string | n
   });
   const lastCall = () => {
     const call = fetchMock.mock.calls.at(-1);
-    if (!call) throw new Error('fetch não chamado');
+    if (!call) throw new Error('fetch not called');
     const [url, init] = call;
     return { url: String(url), init: init as RequestInit, headers: new Headers((init as RequestInit).headers) };
   };
@@ -52,7 +52,7 @@ describe('createFetchHttpClient', () => {
     expect(res.correlationId).toBe('corr-1');
   });
 
-  it('não envia Authorization sem sessão ou quando authenticated=false', async () => {
+  it('does not send Authorization without a session or when authenticated=false', async () => {
     const { client, lastCall } = setup(jsonResponse({}), null);
     await client.request({ method: 'GET', path: '/x' });
     expect(lastCall().headers.has('authorization')).toBe(false);
@@ -76,7 +76,7 @@ describe('createFetchHttpClient', () => {
     expect(httpError.correlationId).toBe('corr-1');
   });
 
-  it('sintetiza ProblemDetails quando o corpo de erro não é RFC 9457 e avisa 401', async () => {
+  it('synthesizes ProblemDetails when the error body is not RFC 9457 and reports 401', async () => {
     const onUnauthorized = vi.fn();
     const client = createFetchHttpClient({
       baseUrl: '',
@@ -104,7 +104,7 @@ describe('createFetchHttpClient', () => {
 });
 
 describe('command() e query()', () => {
-  it('command faz POST no commandPath com Idempotency-Key e corpo JSON', async () => {
+  it('command does a POST to the commandPath with Idempotency-Key and a JSON body', async () => {
     const { client, lastCall } = setup(jsonResponse({ commandId: 'c1', status: 'accepted' }, 202));
     const result = await command(client, {
       service: 'family',
@@ -122,14 +122,14 @@ describe('command() e query()', () => {
     expect(result.status).toBe('accepted');
   });
 
-  it('command gera Idempotency-Key quando não informada', async () => {
+  it('command generates an Idempotency-Key when not given', async () => {
     const { client, lastCall } = setup(jsonResponse({ commandId: 'c1', status: 'completed' }));
     await command(client, { service: 'nutrition', major: 2, name: 'CreateRecipe', body: {} });
     expect(lastCall().url).toContain('/api/nutrition/v2/commands/CreateRecipe');
     expect(lastCall().headers.get('idempotency-key')).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('query faz GET no queryPath com parâmetros na query string', async () => {
+  it('query does a GET to the queryPath with parameters in the query string', async () => {
     const { client, lastCall } = setup(jsonResponse({ items: [] }));
     await query(client, { service: 'family', name: 'ListFamilyMembers', params: { status: 'active', page: 2, skip: undefined, tag: ['a', 'b'] } });
     const { url, init, headers } = lastCall();
@@ -140,7 +140,7 @@ describe('command() e query()', () => {
 });
 
 describe('createTraceparent', () => {
-  it('gera traceparent W3C válido e distinto a cada chamada', () => {
+  it('generates a valid W3C traceparent, different on each call', () => {
     const a = createTraceparent();
     const b = createTraceparent();
     expect(a).toMatch(TRACEPARENT_PATTERN);

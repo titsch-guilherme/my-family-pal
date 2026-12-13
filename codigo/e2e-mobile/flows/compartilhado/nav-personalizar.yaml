@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Personalizar navegação: reordenar, Início fixo, Restaurar padrão · tela NavegacaoPrincipal · estado personalizar
+# Customize navigation: reorder, Home fixed, Restore default · screen NavegacaoPrincipal · state personalizar
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Guilherme \\(você\\)"

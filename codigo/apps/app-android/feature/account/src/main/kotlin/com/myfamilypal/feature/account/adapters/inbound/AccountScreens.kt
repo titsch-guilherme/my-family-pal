@@ -71,7 +71,7 @@ private fun CollectNavigation(flow: Flow<AccountNav>) {
     }
 }
 
-/** proto-facts: chave (`text-secondary`) e valor em duas colunas, 14/1,45, 6 entre linhas e 16 entre colunas. */
+/** proto-facts: key (`text-secondary`) and value in two columns, 14/1.45, 6 between rows and 16 between columns. */
 @Composable
 private fun ProfileFacts(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -84,7 +84,7 @@ private fun ProfileFacts(rows: List<Pair<String, String>>, modifier: Modifier = 
     }
 }
 
-/** Coluna de entrada (largura de formulário, centralizada). */
+/** Entry column (form width, centered). */
 @Composable
 private fun EntryColumn(center: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     Column(
@@ -99,7 +99,7 @@ private fun EntryColumn(center: Boolean = true, content: @Composable ColumnScope
 @Composable
 private fun Secondary(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
 
-/** Introdução e login Google (TELA-IDF-LOGIN): ilustração, logotipo e nome em cima; aviso, botão e notas embaixo. */
+/** Intro and Google login (TELA-IDF-LOGIN): illustration, logo and name on top; notice, button and notes at the bottom. */
 @Composable
 fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
@@ -147,7 +147,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
     )
 }
 
-/** Sem tela própria: decide o destino depois do login (RF-IDF-AUTH-005). */
+/** No screen of its own: decides the destination after login (RF-IDF-AUTH-005). */
 @Composable
 fun AccountStartRoute(viewModel: AccountStartViewModel = hiltViewModel()) {
     val failed by viewModel.failed.collectAsStateWithLifecycle()
@@ -163,7 +163,7 @@ fun AccountStartRoute(viewModel: AccountStartViewModel = hiltViewModel()) {
     }
 }
 
-/** Termos no primeiro acesso (TELA-IDF-TERMOS, RF-IDF-AUTH-011): logotipo, texto e documentos em cima; ações embaixo. */
+/** Terms on first access (TELA-IDF-TERMOS, RF-IDF-AUTH-011): logo, text and documents on top; actions at the bottom. */
 @Composable
 fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
@@ -207,7 +207,7 @@ fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
     )
 }
 
-/** Sobrelinha (label 13/700 secundária), título h1 (Fraunces 28, 6 abaixo) e texto de abertura (16/1,5, 10 abaixo). */
+/** Overline (label 13/700 secondary), h1 title (Fraunces 28, 6 below) and lead text (16/1.5, 10 below). */
 @Composable
 internal fun EntryHeading(overline: String?, title: String, lead: String) {
     Column {
@@ -218,9 +218,9 @@ internal fun EntryHeading(overline: String?, title: String, lead: String) {
 }
 
 /**
- * Perfil da conta sem família (PerfilAdulto, estado semFamilia): TopBar "Seu perfil" com voltar, cartão com avatar, nome,
- * "Conta Google" e os dados (e-mail, família: nenhuma ainda), e as ações Sair da conta (contorno) e Excluir conta
- * (perigo). Com família, o perfil é o de membro.
+ * Profile of the account without family (PerfilAdulto, semFamilia state): TopBar "Seu perfil" with back, card with avatar, name,
+ * "Conta Google" and the data (e-mail, family: none yet), and the actions Sign out (outlined) and Delete account
+ * (danger). With a family, the profile is the member one.
  */
 @Composable
 fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {

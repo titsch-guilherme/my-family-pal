@@ -5,6 +5,7 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 // Cenários Gherkin do módulo 01 (identidade e família) no iOS, com a família semente de Guilherme no serviço em
 // memória. O que a tela mostra vem do estado do modelo (`MemberModel.Content.actions`, `dependentLink`...) e do
@@ -232,7 +233,9 @@ private func code(_ block: () async throws -> Void) async -> String? {
     func dependentDoes() async throws {
         let w = await liaSignedIn()
         let own = await w.loaded("m-lia")
-        #expect(try content(own).actions.isEmpty) // nem "Sair da família"
+        // Só "Sair da conta" (RF-IDF-AUTH-008): nem "Sair da família" (RN-IDF-MEMBRO-007) nem "Excluir conta"
+        // (RN-IDF-AUTH-010).
+        #expect(try content(own).actions == [.signOut])
         let add = AddMemberModel(useCases: w.useCases, flash: w.flash)
         add.name = "Rafa"
         #expect(await add.submit() == nil && add.actionError?.code == "admin-required")

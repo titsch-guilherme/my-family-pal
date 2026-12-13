@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.foods
 
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.foods.adapters.outbound.FakeFoodRepository
+import com.myfamilypal.feature.foods.fake.FakeFoodRepository
 import com.myfamilypal.feature.foods.application.ListFoods
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

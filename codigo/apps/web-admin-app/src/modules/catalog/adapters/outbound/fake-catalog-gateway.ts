@@ -1,4 +1,4 @@
-// Adaptador fake. O adaptador HTTP (admin.<domínio>/api/nutrition) entra quando o contrato administrativo existir.
+// Fake adapter. The HTTP adapter (admin.<domain>/api/nutrition) comes when the administrative contract exists.
 
 import type { CatalogGateway, CatalogOverview } from '../../domain/catalog-overview.ts';
 

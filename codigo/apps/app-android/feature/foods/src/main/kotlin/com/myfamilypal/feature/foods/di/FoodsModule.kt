@@ -3,7 +3,6 @@ package com.myfamilypal.feature.foods.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
-import com.myfamilypal.feature.foods.adapters.outbound.FakeFoodRepository
 import com.myfamilypal.feature.foods.application.ListFoods
 import com.myfamilypal.feature.foods.domain.FoodRepository
 import dagger.Module
@@ -15,9 +14,8 @@ import dagger.multibindings.IntoSet
 @Module
 @InstallIn(SingletonComponent::class)
 object FoodsModule {
-    // PLACEHOLDER: troque o Fake pelo adaptador HTTP quando o serviço existir.
-    @Provides
-    fun provideFoodRepository(): FoodRepository = FakeFoodRepository()
+    // A porta de saída é ligada pelo :app (ADR-0051): simulada só na variante mock; sem serviço ainda, vazia em dev e prod,
+    // onde o destino fica escondido.
 
     @Provides
     fun provideListFoods(repository: FoodRepository) = ListFoods(repository)

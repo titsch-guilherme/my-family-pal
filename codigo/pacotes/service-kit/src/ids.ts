@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
-/** ULID (26 chars, ordenável por tempo) para chaves `EVENT#<ulid>` do outbox. */
+/** ULID (26 chars, time-sortable) for the outbox `EVENT#<ulid>` keys. */
 export const ulid = (now: number = Date.now()): string => {
   let time = '';
   let t = now;
