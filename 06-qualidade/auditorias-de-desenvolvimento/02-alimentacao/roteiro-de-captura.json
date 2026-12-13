@@ -506,7 +506,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods?persona=vazio",
     "tamanhos": [
      "compact",
      "medium",
@@ -544,7 +544,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-arroz-branco-cozido",
     "tamanhos": [
      "compact",
      "medium",
@@ -571,7 +571,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-arroz-branco-cozido",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Arroz branco cozido agora é da família."
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -603,7 +611,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-pao-de-queijo-da-vo",
     "tamanhos": [
      "compact",
      "medium",
@@ -631,7 +639,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-pao-de-queijo-da-vo",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -664,7 +677,51 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Nome",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Cadastrar alimento",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -692,7 +749,72 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/new",
+    "passos": [
+     {
+      "clicar": "Por porção do rótulo"
+     },
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Biscoito integral de aveia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Porção do rótulo",
+       "valor": "30"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção (opcional)",
+       "valor": "6 biscoitos"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "130"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "20"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "3"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "4,2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Nome",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Cadastrar alimento",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -719,7 +841,27 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-pao-de-queijo-da-vo/measures",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Equivale a",
+       "valor": "120"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome (opcional)",
+       "valor": "1 porção da festa"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Medidas",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -746,7 +888,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-pao-de-queijo-da-vo/allergens",
     "tamanhos": [
      "compact",
      "medium",
@@ -773,7 +915,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods",
+    "rota": "foods/alimento-pao-de-queijo-da-vo",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": "Excluir"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",

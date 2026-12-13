@@ -2,6 +2,7 @@
 // Catalog of foods (02-alimentacao/catalogo-de-alimentos): list, detail, create/edit, measures and allergens.
 
 import { routes } from '@mfp/web-navigation';
+import { SnackbarProvider } from '@mfp/ui';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { AllergensPage } from './adapters/inbound/ui/AllergensPage.tsx';
@@ -21,9 +22,11 @@ const foodsModule: FeatureModule<'foods'> = {
     {
       path: 'foods',
       element: (
-        <FoodsDependenciesProvider>
-          <Outlet />
-        </FoodsDependenciesProvider>
+        <SnackbarProvider>
+          <FoodsDependenciesProvider>
+            <Outlet />
+          </FoodsDependenciesProvider>
+        </SnackbarProvider>
       ),
       children: [
         { index: true, element: <FoodsListPage /> },

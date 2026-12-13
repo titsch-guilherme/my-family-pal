@@ -355,7 +355,367 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "2b995d5e319eee69",
-    "ROTEIRO": "526a04f6065e662f"
+    "ROTEIRO": "fb0f398a29b1432b",
+    "TEXTO:common.back": "c3b2f3321a234f95",
+    "TEXTO:common.cancel": "78cfcebb4759524e",
+    "TEXTO:common.close": "6878bae514b3c9dc",
+    "TEXTO:common.mainAction": "cf0e36f5d7f819de",
+    "TEXTO:common.network": "9846b553804ef65d",
+    "TEXTO:common.retry": "7e11379180a2bb00",
+    "TEXTO:common.save": "fa0d0a427b526ea7",
+    "TEXTO:foods.allergensSaved": "7fc7c2cc67ad17b3",
+    "TEXTO:foods.barcodeLine": "be0f4dec636ee3d2",
+    "TEXTO:foods.carbsShort": "0e179e070768a322",
+    "TEXTO:foods.deleted": "3463a1ed2a352eda",
+    "TEXTO:foods.detailNoteBase": "567503c5bb3c6d00",
+    "TEXTO:foods.detailNoteFamily": "2d5b08e0447b38a3",
+    "TEXTO:foods.dietBadgeVegan": "e5b0b98679bc8b9e",
+    "TEXTO:foods.dietBadgeVegetarian": "24ef82e9d0f494ef",
+    "TEXTO:foods.editFood": "90c0374608a70647",
+    "TEXTO:foods.errorBarcode": "11fd097d19e07def",
+    "TEXTO:foods.errorBarcodeTaken": "77b5d3eda2dae602",
+    "TEXTO:foods.errorMacroRequired": "1e081bad101e8f5a",
+    "TEXTO:foods.errorMacrosOver100": "81775858f0fc3eaa",
+    "TEXTO:foods.errorMeasureName": "05ef8f74c20a60bc",
+    "TEXTO:foods.errorNameRequired": "72cf1159b2a2b548",
+    "TEXTO:foods.errorPositive": "d9553848575857bf",
+    "TEXTO:foods.fatShort": "b26f2ae5e1b43c97",
+    "TEXTO:foods.itemMeta": "33e9bc2bbac00d74",
+    "TEXTO:foods.measureAdded": "fb93f02900e55e94",
+    "TEXTO:foods.measureEquals": "54fb45df552ff6a0",
+    "TEXTO:foods.measureLine": "d7465a06ee324599",
+    "TEXTO:foods.measureWithAmount": "e79d306816d66557",
+    "TEXTO:foods.notFound": "865b9f319f7dd5ee",
+    "TEXTO:foods.proteinShort": "ba24c56d6c85e10e",
+    "TEXTO:foods.saved": "251cdbb550dfb76a",
+    "TEXTO:foods.unitLabel": "e12688a915526d46",
+    "TEXTO:nav.nutrition": "4047068b51c6d996",
+    "TEXTO:navigation.nutritionSections": "a8f5d8a7ba7e2fc6"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TEXTO:common.back",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "c3b2f3321a234f95"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "78cfcebb4759524e"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "6878bae514b3c9dc"
+    },
+    {
+      "item": "TEXTO:common.mainAction",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "cf0e36f5d7f819de"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "9846b553804ef65d"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "7e11379180a2bb00"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "fa0d0a427b526ea7"
+    },
+    {
+      "item": "TEXTO:foods.allergensSaved",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "7fc7c2cc67ad17b3"
+    },
+    {
+      "item": "TEXTO:foods.barcodeLine",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "be0f4dec636ee3d2"
+    },
+    {
+      "item": "TEXTO:foods.carbsShort",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "0e179e070768a322"
+    },
+    {
+      "item": "TEXTO:foods.deleted",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "3463a1ed2a352eda"
+    },
+    {
+      "item": "TEXTO:foods.detailNoteBase",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "567503c5bb3c6d00"
+    },
+    {
+      "item": "TEXTO:foods.detailNoteFamily",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "2d5b08e0447b38a3"
+    },
+    {
+      "item": "TEXTO:foods.dietBadgeVegan",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "e5b0b98679bc8b9e"
+    },
+    {
+      "item": "TEXTO:foods.dietBadgeVegetarian",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "24ef82e9d0f494ef"
+    },
+    {
+      "item": "TEXTO:foods.editFood",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "90c0374608a70647"
+    },
+    {
+      "item": "TEXTO:foods.errorBarcode",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "11fd097d19e07def"
+    },
+    {
+      "item": "TEXTO:foods.errorBarcodeTaken",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "77b5d3eda2dae602"
+    },
+    {
+      "item": "TEXTO:foods.errorMacroRequired",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "1e081bad101e8f5a"
+    },
+    {
+      "item": "TEXTO:foods.errorMacrosOver100",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "81775858f0fc3eaa"
+    },
+    {
+      "item": "TEXTO:foods.errorMeasureName",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "05ef8f74c20a60bc"
+    },
+    {
+      "item": "TEXTO:foods.errorNameRequired",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "72cf1159b2a2b548"
+    },
+    {
+      "item": "TEXTO:foods.errorPositive",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "d9553848575857bf"
+    },
+    {
+      "item": "TEXTO:foods.fatShort",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "b26f2ae5e1b43c97"
+    },
+    {
+      "item": "TEXTO:foods.itemMeta",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "33e9bc2bbac00d74"
+    },
+    {
+      "item": "TEXTO:foods.measureAdded",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "fb93f02900e55e94"
+    },
+    {
+      "item": "TEXTO:foods.measureEquals",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "54fb45df552ff6a0"
+    },
+    {
+      "item": "TEXTO:foods.measureLine",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "d7465a06ee324599"
+    },
+    {
+      "item": "TEXTO:foods.measureWithAmount",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "e79d306816d66557"
+    },
+    {
+      "item": "TEXTO:foods.notFound",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "865b9f319f7dd5ee"
+    },
+    {
+      "item": "TEXTO:foods.proteinShort",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "ba24c56d6c85e10e"
+    },
+    {
+      "item": "TEXTO:foods.saved",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "251cdbb550dfb76a"
+    },
+    {
+      "item": "TEXTO:foods.unitLabel",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "e12688a915526d46"
+    },
+    {
+      "item": "TEXTO:nav.nutrition",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "4047068b51c6d996"
+    },
+    {
+      "item": "TEXTO:navigation.nutritionSections",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:12",
+      "sha": "71bdd459",
+      "de": "",
+      "para": "a8f5d8a7ba7e2fc6"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-071",
+      "em": "2026-12-13T00:26:13",
+      "sha": "71bdd459",
+      "de": "526a04f6065e662f",
+      "para": "fb0f398a29b1432b"
+    }
+  ]
 }

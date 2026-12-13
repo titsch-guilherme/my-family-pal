@@ -1,0 +1,1034 @@
+{
+  "modulo": "02-alimentacao",
+  "capturas": [
+    {
+      "arquivo": "web-alimentos-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ações do alimento da família",
+      "roteiro": "alimentos-acoes",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-acoes-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ações do alimento da família",
+      "roteiro": "alimentos-acoes",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-acoes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ações do alimento da família",
+      "roteiro": "alimentos-acoes",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-acoes-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-006:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ações do alimento da família",
+      "roteiro": "alimentos-acoes",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-adicionado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "adicionado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionado à família",
+      "roteiro": "alimentos-adicionado",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-adicionado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "adicionado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Adicionado à família",
+      "roteiro": "alimentos-adicionado",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-adicionado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "adicionado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Adicionado à família",
+      "roteiro": "alimentos-adicionado",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-adicionado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "adicionado",
+      "rfs": [
+        "RF-ALI-ALIMENTO-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Adicionado à família",
+      "roteiro": "alimentos-adicionado",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-alergenos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "alergenos",
+      "rfs": [
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alérgenos e dietas do alimento",
+      "roteiro": "alimentos-alergenos",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-alergenos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "alergenos",
+      "rfs": [
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alérgenos e dietas do alimento",
+      "roteiro": "alimentos-alergenos",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-alergenos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "alergenos",
+      "rfs": [
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alérgenos e dietas do alimento",
+      "roteiro": "alimentos-alergenos",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-alergenos-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "alergenos",
+      "rfs": [
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alérgenos e dietas do alimento",
+      "roteiro": "alimentos-alergenos",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C01",
+        "RF-ALI-ALIMENTO-011:C01",
+        "RF-ALI-ALIMENTO-012:C01",
+        "RF-ALI-ALIMENTO-013:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento por 100 g ou 100 mL",
+      "roteiro": "alimentos-criar",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:22:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C01",
+        "RF-ALI-ALIMENTO-011:C01",
+        "RF-ALI-ALIMENTO-012:C01",
+        "RF-ALI-ALIMENTO-013:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento por 100 g ou 100 mL",
+      "roteiro": "alimentos-criar",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:22:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C01",
+        "RF-ALI-ALIMENTO-011:C01",
+        "RF-ALI-ALIMENTO-012:C01",
+        "RF-ALI-ALIMENTO-013:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento por 100 g ou 100 mL",
+      "roteiro": "alimentos-criar",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:23:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C01",
+        "RF-ALI-ALIMENTO-011:C01",
+        "RF-ALI-ALIMENTO-012:C01",
+        "RF-ALI-ALIMENTO-013:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento por 100 g ou 100 mL",
+      "roteiro": "alimentos-criar",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:22:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-porcao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarPorcao",
+      "rfs": [
+        "RF-ALI-ALIMENTO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastrar com a porção do rótulo",
+      "roteiro": "alimentos-criar-porcao",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:25:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-porcao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarPorcao",
+      "rfs": [
+        "RF-ALI-ALIMENTO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastrar com a porção do rótulo",
+      "roteiro": "alimentos-criar-porcao",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:25:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-porcao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarPorcao",
+      "rfs": [
+        "RF-ALI-ALIMENTO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastrar com a porção do rótulo",
+      "roteiro": "alimentos-criar-porcao",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:25:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-porcao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarPorcao",
+      "rfs": [
+        "RF-ALI-ALIMENTO-016"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastrar com a porção do rótulo",
+      "roteiro": "alimentos-criar-porcao",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:25:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-base-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-RESTRICAO-006",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-006:C02",
+        "RF-ALI-ALIMENTO-013:C01",
+        "RF-ALI-ALIMENTO-014:C01",
+        "RF-ALI-RESTRICAO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento do catálogo base, só leitura",
+      "roteiro": "alimentos-detalhe-base",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-base-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-RESTRICAO-006",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-006:C02",
+        "RF-ALI-ALIMENTO-013:C01",
+        "RF-ALI-ALIMENTO-014:C01",
+        "RF-ALI-RESTRICAO-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento do catálogo base, só leitura",
+      "roteiro": "alimentos-detalhe-base",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-base-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-RESTRICAO-006",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-006:C02",
+        "RF-ALI-ALIMENTO-013:C01",
+        "RF-ALI-ALIMENTO-014:C01",
+        "RF-ALI-RESTRICAO-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento do catálogo base, só leitura",
+      "roteiro": "alimentos-detalhe-base",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-base-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheBase",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-RESTRICAO-006",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-006:C02",
+        "RF-ALI-ALIMENTO-013:C01",
+        "RF-ALI-ALIMENTO-014:C01",
+        "RF-ALI-RESTRICAO-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento do catálogo base, só leitura",
+      "roteiro": "alimentos-detalhe-base",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-familia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-013:C02",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento da família, com alérgenos",
+      "roteiro": "alimentos-detalhe-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-familia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-013:C02",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento da família, com alérgenos",
+      "roteiro": "alimentos-detalhe-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-familia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-013:C02",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento da família, com alérgenos",
+      "roteiro": "alimentos-detalhe-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-familia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-003:C01",
+        "RF-ALI-ALIMENTO-013:C02",
+        "RF-ALI-ALIMENTO-015:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento da família, com alérgenos",
+      "roteiro": "alimentos-detalhe-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir alimento da família",
+      "roteiro": "alimentos-excluir",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-excluir-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Excluir alimento da família",
+      "roteiro": "alimentos-excluir",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-excluir-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Excluir alimento da família",
+      "roteiro": "alimentos-excluir",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-excluir-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-ALIMENTO-007"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Excluir alimento da família",
+      "roteiro": "alimentos-excluir",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:19:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:19:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:19:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-lista-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-015"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-001:C01",
+        "RF-ALI-ALIMENTO-012:C02",
+        "RF-ALI-ALIMENTO-015:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Catálogo: família e base, por categoria",
+      "roteiro": "alimentos-lista",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:19:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-medidas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "medidas",
+      "rfs": [
+        "RF-ALI-ALIMENTO-010"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Medidas do alimento",
+      "roteiro": "alimentos-medidas",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-medidas-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "medidas",
+      "rfs": [
+        "RF-ALI-ALIMENTO-010"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Medidas do alimento",
+      "roteiro": "alimentos-medidas",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-medidas-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "medidas",
+      "rfs": [
+        "RF-ALI-ALIMENTO-010"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Medidas do alimento",
+      "roteiro": "alimentos-medidas",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-medidas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "medidas",
+      "rfs": [
+        "RF-ALI-ALIMENTO-010"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Medidas do alimento",
+      "roteiro": "alimentos-medidas",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:21:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-vazio-familia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "vazioFamilia",
+      "rfs": [
+        "RF-ALI-ALIMENTO-001"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem alimentos da família",
+      "roteiro": "alimentos-vazio-familia",
+      "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
+      "sha": "71bdd459",
+      "capturado_em": "2026-12-13T00:20:02",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-13T00:25:34"
+}

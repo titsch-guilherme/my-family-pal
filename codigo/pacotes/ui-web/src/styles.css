@@ -145,14 +145,21 @@ body,
 .mfp-nutri-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
 .mfp-nutri-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
 .mfp-nutri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The category filter marks the chosen chip by its fill only (prototype Alimentos, no check glyph). */
+.mfp-nutri-chips .mfp-chip__check { display: none; }
 .mfp-nutri-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
 .mfp-nutri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
 .mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
 .mfp-nutri-segmented { width: 100%; }
 .mfp-nutri-segmented > .mfp-segmented__item { flex: 1; }
-.mfp-nutri-checks { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+/* Group of checkboxes laid out as direct items of the stack (the prototype has no wrapper): the fieldset keeps the
+   accessible grouping without adding a box. */
+.mfp-nutri-checks { display: contents; }
+.mfp-nutri-checks > legend { padding: 0; float: none; width: auto; }
 @media (min-width: 600px) {
   .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mfp-pane .mfp-action-dock > .mfp-button--primary { min-width: 280px; }
 }
+/* Banner without a title: the body starts at the top, as the prototype draws it (margin only separates it from a title). */
+.mfp-banner__body:first-child { margin-top: 0; }

@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { FoodSummary } from '../../../domain/food.ts';
 import { FoodBar, Loading } from './FoodBar.tsx';
-import { amount, categoryName, grams, measureKindName, nutrientName, nutrientUnit, num } from './format.ts';
+import { amount, categoryName, measureKindName, nutrientName, nutrientUnit, num } from './format.ts';
 import { LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
@@ -20,9 +20,10 @@ export function foodMacros(item: Pick<FoodSummary, 'perDefault' | 'nutrients'>):
   const m = item.perDefault;
   const fiber = item.nutrients?.fiber;
   return [
-    { kind: 'carbs', text: t.foods.carbsShort(grams(m.carbsG)) },
-    { kind: 'protein', text: t.foods.proteinShort(grams(m.proteinG)) },
-    { kind: 'fat', text: t.foods.fatShort(grams(m.fatG)) },
+    // Whole grams on the list line, as the prototype draws it ("G 0 g"); the detail keeps one decimal below 1 g.
+    { kind: 'carbs', text: t.foods.carbsShort(num(m.carbsG, 0)) },
+    { kind: 'protein', text: t.foods.proteinShort(num(m.proteinG, 0)) },
+    { kind: 'fat', text: t.foods.fatShort(num(m.fatG, 0)) },
     ...(fiber ? [{ text: `${nutrientName('fiber')} ${num(fiber, 0)} ${nutrientUnit('fiber')}` }] : []),
   ];
 }
