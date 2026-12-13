@@ -12,7 +12,7 @@ atualizado: 2026-12-07
 
 ### RF-IDF-MEMBRO-001 — Adicionar dependente
 
-**Como** administrador, **quero** adicionar uma criança ou adolescente informando só o nome, **para** planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
+**Como** adulto da família (administrador ou membro), **quero** adicionar uma criança ou adolescente informando só o nome, **para** planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
 
 - Origem: pedido (iteração 3), protótipo `Convite.dc.html` (caixa marcada). Regras: `RN-IDF-MEMBRO-003`, `RN-IDF-CONVITE-002`. Fluxo: `FL-IDF-MEMBRO-01`.
 
@@ -30,9 +30,15 @@ Cenário: Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-
   Então o app mostra um aviso (disclaimer) sobre o tratamento de dados de dependentes e a responsabilidade do adulto, com link para a Política de Privacidade
   E o texto do aviso está a definir junto com os termos de uso e a política de privacidade
 
-Cenário: Sem permissão
-  Dado que o usuário tem papel Membro
-  Então ele não tem acesso a "Adicionar" (decidido em 2026-12-07, PQ-024)
+Cenário: Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)
+  Dado que o usuário é adulto ativo com papel Membro
+  Quando ele toca em "Adicionar dependente", digita "Theo" e toca em "Adicionar à família"
+  Então o perfil "Theo" é criado imediatamente, sem convite e sem conta Google
+  E "Theo" aparece na tela Família com a descrição "Menor de idade · gerenciado por você" para todos os adultos
+
+Cenário: Dependente sem permissão
+  Dado que o usuário é dependente com conta vinculada
+  Então ele não tem acesso a "Adicionar" (decidido em 2026-12-07, PQ-026)
 ```
 
 ### RF-IDF-MEMBRO-002 — Perfil do dependente

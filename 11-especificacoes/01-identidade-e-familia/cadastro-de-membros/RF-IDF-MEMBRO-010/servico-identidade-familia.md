@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-010-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-010
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 4491018c2a082648
-atualizado: 2026-12-09
+base: d6115c1dd00aeaf9
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-010 · servico-identidade-familia — Ações conforme papel, em todos os canais
@@ -45,7 +45,7 @@ Sem contrato próprio. Matriz: autorização em todos os CMD/QRY.
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-012` | As ações permitidas a cada papel seguem a matriz de permissões abaixo. **Entre adultos não há restrição de visibilidade nem de edição:** todo adulto ativo (administrador ou membro) vê e edita as informações dos outros adultos nos módulos 02 e 03 (metas, cardápio, treinos, objetivos, progresso, medidas), sem delegação nem consentimento por escopo (decidido em 2026-12-07, PQ-028 e PQ-144). Dependentes continuam com os responsáveis. A exceção é a identidade da conta: o nome de exibição e a conta Google de um adulto só ele altera (`RN-IDF-MEMBRO-010`). |
+| `RN-IDF-MEMBRO-012` | As ações permitidas a cada papel seguem a matriz de permissões abaixo. **Entre adultos não há restrição de visibilidade nem de edição:** todo adulto ativo (administrador ou membro) vê e edita as informações dos outros adultos nos módulos 02 e 03 (metas, cardápio, treinos, objetivos, progresso, medidas), sem delegação nem consentimento por escopo (decidido em 2026-12-07, PQ-028 e PQ-144). Dependentes ficam com os responsáveis, que são todos os adultos ativos (`RN-IDF-MEMBRO-004`). A exceção é a identidade da conta: o nome de exibição e a conta Google de um adulto só ele altera (`RN-IDF-MEMBRO-010`). |
 | `RN-IDF-MEMBRO-013` | A matriz vale para todos os canais (app Android, app iOS, web-app e assistente). A interface esconde o que não é permitido, mas a autoridade final é o serviço que executa a ação, que recusa qualquer ação fora da matriz. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
@@ -80,7 +80,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Interface esconde ações não permitidas` | `38772e31609e8678` |
 | Cenário | `Mesma regra no assistente` | `158567a21fd10d85` |
 | Cenário | `Servidor recusa mesmo sem a interface` | `5ffaba13f518a578` |
-| RN | `RN-IDF-MEMBRO-012` | `381815c0c6cf9a74` |
+| RN | `RN-IDF-MEMBRO-012` | `e41026e15037a4b4` |
 | RN | `RN-IDF-MEMBRO-013` | `04e7ef5e5b250112` |
 <!-- gerado:fim -->
 
@@ -97,3 +97,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-012` (381815c0→e41026e1) |

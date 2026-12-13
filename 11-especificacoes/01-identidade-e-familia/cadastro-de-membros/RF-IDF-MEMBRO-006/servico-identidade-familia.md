@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-006-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-006
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 15aec00eb5a94525
-atualizado: 2026-12-09
+base: a017eb4b16fca136
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-006 · servico-identidade-familia — Desvincular conta Google do dependente
@@ -50,6 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
 | `RN-IDF-MEMBRO-008` | O responsável pode desvincular a conta do dependente a qualquer momento (confirmação simples). O perfil e os dados permanecem; a conta perde o acesso na próxima requisição e fica sem família. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
@@ -80,6 +81,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-IDF-MEMBRO-006` | `40d29fe440b6c88f` |
 | Cenário | `Desvincular` | `7e7253046b8ab66e` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | RN | `RN-IDF-MEMBRO-008` | `43928335f33ca9e8` |
 | Contrato | `codigo/contratos/family/commands/UnlinkAccountFromMember.v1.json` | `bd42a5731edb8a81` |
 | Contrato | `codigo/contratos/family/events/AccountUnlinkedFromMember.v1.json` | `0d9c3844dbb411be` |
@@ -98,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-004` (novo) |

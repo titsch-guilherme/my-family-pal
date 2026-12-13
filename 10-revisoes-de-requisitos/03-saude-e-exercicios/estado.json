@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-12T20:42:07",
+  "atualizado": "2026-12-13T08:21:20",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -30,14 +30,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f3bff1565933c2be"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c025caad211741c9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-12-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f3bff1565933c2be"
+      "hash": "c025caad211741c9"
     },
     "PQ:SAU-P-01": {
       "tipo": "PQ",
@@ -1909,14 +1917,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "adc61088a10fefb2"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0d3f04fe7f685931"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-12-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "adc61088a10fefb2"
+      "hash": "0d3f04fe7f685931"
     },
     "RF:RF-SAU-TREINO-001": {
       "tipo": "RF",
@@ -2576,7 +2592,7 @@
     "RF:RF-SAU-PROGRESSO-008": {
       "tipo": "RF",
       "id": "RF-SAU-PROGRESSO-008",
-      "titulo": "Gordura corporal estimada pelas dobras [sugestão SAU-P-25]",
+      "titulo": "Gordura corporal estimada pelas dobras",
       "historico": [
         {
           "rodada": "2026-12-10-r03",
@@ -2585,14 +2601,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9679c86a9eefa1a9"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bb3bf6b776a87939"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-12-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9679c86a9eefa1a9"
+      "hash": "bb3bf6b776a87939"
     },
     "ART:catalogo-de-medidas": {
       "tipo": "ART",
@@ -2701,17 +2725,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "265e760eda908747"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "87f0e6b7ee8e94ba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r12",
-      "data": "2026-12-12",
+      "rodada": "2026-12-12-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "265e760eda908747",
+      "hash": "87f0e6b7ee8e94ba",
       "rfs_hash": {
         "RF-SAU-PROGRESSO-007": "5c7408a7943fc3fc",
-        "RF-SAU-PROGRESSO-008": "9679c86a9eefa1a9"
+        "RF-SAU-PROGRESSO-008": "bb3bf6b776a87939"
       }
     },
     "TELA:saude-e-exercicios/Objetivos": {
@@ -2895,14 +2927,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b4bf21c88ffccbfe"
+        },
+        {
+          "rodada": "2026-12-12-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c97799e2984b3e7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r12",
-      "data": "2026-12-12",
+      "rodada": "2026-12-12-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b4bf21c88ffccbfe"
+      "hash": "0c97799e2984b3e7"
     },
     "COMP:NavigationRail": {
       "tipo": "COMP",
@@ -3103,6 +3143,20 @@
         "em": "2026-12-12T20:42:07",
         "confirmado_por": "Guilherme, thread Projeto para criar app de gestão familiar, 2026-12-12 23:41 UTC (\"Aprovado\", rodada r12 e item 4)"
       }
+    },
+    {
+      "rodada": "2026-12-12-r13",
+      "gerada_em": "2026-12-12T23:32:37",
+      "itens": 124,
+      "registrada_em": "2026-12-13T08:21:15",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T08:21:15",
+        "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:20 UTC (\"ambos aprovados\")"
+      }
     }
   ],
   "auditorias": [
@@ -3180,6 +3234,26 @@
         "RF": 47,
         "CAP": 5,
         "ART": 3,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 25,
+        "ADR": 8
+      }
+    },
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T08:21:20",
+      "total_rf": 47,
+      "prontos": 47,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 6,
+        "RF": 47,
+        "CAP": 5,
+        "ART": 4,
         "TELA": 7,
         "FLUXO": 2,
         "COMP": 25,

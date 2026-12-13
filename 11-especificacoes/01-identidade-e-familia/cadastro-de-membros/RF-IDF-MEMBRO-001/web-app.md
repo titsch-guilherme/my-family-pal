@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-001-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 174c01dd84673b23
-atualizado: 2026-12-11
+base: c490f64f5bc16a0b
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-001 · web-app — Adicionar dependente (com aviso ao marcar "dependente", proposto)
@@ -18,13 +18,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 **Requisito:** [RF-IDF-MEMBRO-001](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-001--adicionar-dependente) · capacidade `cadastro-de-membros` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
 
-> Como administrador, quero adicionar uma criança ou adolescente informando só o nome, para planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
+> Como adulto da família (administrador ou membro), quero adicionar uma criança ou adolescente informando só o nome, para planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
 
 ## 1. Pronta para implementar?
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r11 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Convite, Dependente |
 | Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor`, `membro` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 | [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` | compact, medium, expanded, large | [Dependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -119,6 +119,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-002** (2026-12-11): Família e perfis de membro em `expanded` e `large` (tablet e web) seguem o **FamiliaAdaptativa** (lista à esquerda, perfil à direita, gaveta da navegação no `large`), e a auditoria compara esses tamanhos com ele. As telas avulsas (PerfilAdulto, MembroPendente, Dependente) valem para `compact` e `medium`
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -126,7 +127,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-003` | Só administradores adicionam dependentes. Nome obrigatório (mesma regra de `RN-IDF-CONVITE-002`). Ao marcar "É dependente", o app mostra um aviso (disclaimer) sobre dados de dependentes; o texto está a definir com os termos de uso e a política de privacidade (PQ-051). O perfil é criado na hora, sem convite e sem conta Google. |
+| `RN-IDF-MEMBRO-003` | Qualquer adulto ativo da família (administrador ou membro) adiciona dependentes (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). Nome obrigatório (mesma regra de `RN-IDF-CONVITE-002`). Ao marcar "É dependente", o app mostra um aviso (disclaimer) sobre dados de dependentes; o texto está a definir com os termos de uso e a política de privacidade (PQ-051). O perfil é criado na hora, sem convite e sem conta Google. |
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -141,7 +143,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Adicionar dependente | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
 | C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
-| C03 Sem permissão | provável N/A | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
+| C04 Dependente sem permissão | provável N/A | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-001] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-001 codigo/` achar todos.
 
@@ -156,15 +159,17 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-MEMBRO-001` | `6695ebd3ba198a40` |
+| RF | `RF-IDF-MEMBRO-001` | `38aad892d70feb4b` |
 | Cenário | `Adicionar dependente` | `aadc2eea6c0c8fd2` |
 | Cenário | `Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)` | `3976d063588d71bb` |
-| Cenário | `Sem permissão` | `d665d9ba8bfa5d68` |
-| RN | `RN-IDF-MEMBRO-003` | `5428c7bd56004baf` |
+| Cenário | `Dependente sem permissão` | `0291845fcc7637d2` |
+| Cenário | `Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)` | `0b78b6ae7903cfeb` |
+| RN | `RN-IDF-MEMBRO-003` | `627ab527a798bfcb` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/events/DependentAdded.v1.json` | `f4c34692b21243cc` |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` |
-| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` |
+| Tela | `identidade-e-familia/Convite` | `fdbc3a887738c487` |
 | Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -176,13 +181,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -202,3 +207,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Dependente sem permissão` (novo); Cenário `Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Sem permissão` (removido); Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7); RF `RF-IDF-MEMBRO-001` (6695ebd3→38aad892); RN `RN-IDF-MEMBRO-003` (5428c7bd→627ab527); RN `RN-IDF-MEMBRO-004` (novo); Tela `identidade-e-familia/Convite` (234aa23a→fdbc3a88) |

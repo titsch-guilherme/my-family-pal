@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 03-saude-e-exercicios`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**185 specs** em 47 RFs, **185 prontas** para implementar (185 implementada).
+**185 specs** em 47 RFs, **185 prontas** para implementar (5 a atualizar, 2 a fazer, 178 implementada).
 
 **Filas por componente:** [`servico-saude`](_por-componente/servico-saude.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -63,5 +63,5 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-PROGRESSO-004](progresso/RF-SAU-PROGRESSO-004/README.md) | Excluir registro | [OK](progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | [OK](progresso/RF-SAU-PROGRESSO-004/app-android.md) | [OK](progresso/RF-SAU-PROGRESSO-004/app-ios.md) | [OK](progresso/RF-SAU-PROGRESSO-004/web-app.md) |
 | [RF-SAU-PROGRESSO-005](progresso/RF-SAU-PROGRESSO-005/README.md) | Registrar medida sem objetivo | [OK](progresso/RF-SAU-PROGRESSO-005/servico-saude.md) | [OK](progresso/RF-SAU-PROGRESSO-005/app-android.md) | [OK](progresso/RF-SAU-PROGRESSO-005/app-ios.md) | [OK](progresso/RF-SAU-PROGRESSO-005/web-app.md) |
 | [RF-SAU-PROGRESSO-006](progresso/RF-SAU-PROGRESSO-006/README.md) | Registrar progresso de um dependente e do próprio dependente com conta | [OK](progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | [OK](progresso/RF-SAU-PROGRESSO-006/app-android.md) | [OK](progresso/RF-SAU-PROGRESSO-006/app-ios.md) | [OK](progresso/RF-SAU-PROGRESSO-006/web-app.md) |
-| [RF-SAU-PROGRESSO-007](progresso/RF-SAU-PROGRESSO-007/README.md) | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [OK](progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | [OK](progresso/RF-SAU-PROGRESSO-007/app-android.md) | [OK](progresso/RF-SAU-PROGRESSO-007/app-ios.md) | [OK](progresso/RF-SAU-PROGRESSO-007/web-app.md) |
-| [RF-SAU-PROGRESSO-008](progresso/RF-SAU-PROGRESSO-008/README.md) | Gordura corporal estimada pelas dobras | [OK](progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | [OK](progresso/RF-SAU-PROGRESSO-008/app-android.md) | [OK](progresso/RF-SAU-PROGRESSO-008/app-ios.md) | [OK](progresso/RF-SAU-PROGRESSO-008/web-app.md) |
+| [RF-SAU-PROGRESSO-007](progresso/RF-SAU-PROGRESSO-007/README.md) | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [OK](progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | [AT](progresso/RF-SAU-PROGRESSO-007/app-android.md) | [AF](progresso/RF-SAU-PROGRESSO-007/app-ios.md) | [AT](progresso/RF-SAU-PROGRESSO-007/web-app.md) |
+| [RF-SAU-PROGRESSO-008](progresso/RF-SAU-PROGRESSO-008/README.md) | Gordura corporal estimada pelas dobras | [AT](progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | [AT](progresso/RF-SAU-PROGRESSO-008/app-android.md) | [AF](progresso/RF-SAU-PROGRESSO-008/app-ios.md) | [AT](progresso/RF-SAU-PROGRESSO-008/web-app.md) |

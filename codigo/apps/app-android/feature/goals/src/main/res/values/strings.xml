@@ -206,11 +206,12 @@
     <string name="assessment_more_measures">%1$s more measurements: %2$s</string>
     <string name="assessment_more_measures_forearms_calves">forearms and calves</string>
     <string name="assessment_before_calc">Before calculating</string>
-    <string name="assessment_profile_banner">To estimate body fat, the formula needs sex and age. They\'re used only for this calculation and aren\'t saved to your profile.</string>
+    <string name="assessment_profile_banner">To estimate body fat, the formula uses the sex and date of birth in your health profile. Check or change them; what you enter is saved for future calculations.</string>
     <string name="assessment_sex">Sex for the formula</string>
     <string name="assessment_male">Male</string>
     <string name="assessment_female">Female</string>
     <string name="assessment_age">Age</string>
+    <string name="assessment_birth_date">Date of birth</string>
     <string name="assessment_age_unit">years</string>
     <string name="assessment_calc_and_save">Calculate and save</string>
     <string name="assessment_result_label">%1$s · estimated</string>

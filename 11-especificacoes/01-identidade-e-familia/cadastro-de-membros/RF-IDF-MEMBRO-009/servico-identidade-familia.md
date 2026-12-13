@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-009-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-009
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: b48b9b77cb9a173a
-atualizado: 2026-12-09
+base: 3fa5b90834a015b8
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-009 · servico-identidade-familia — Editar nome de exibição
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-010` | Nome de exibição: 1 a 60 caracteres. Adulto ativo edita o próprio (e só ele; a abertura de edição entre adultos de `RN-IDF-MEMBRO-012` vale para os dados dos módulos, não para a identidade da conta); o responsável edita o do dependente; administrador corrige o nome de um pendente antes do aceite; ninguém edita o nome de outro adulto ativo. |
+| `RN-IDF-MEMBRO-010` | Nome de exibição: 1 a 60 caracteres. Adulto ativo edita o próprio (e só ele; a abertura de edição entre adultos de `RN-IDF-MEMBRO-012` vale para os dados dos módulos, não para a identidade da conta); o responsável (qualquer adulto ativo) edita o do dependente; administrador corrige o nome de um pendente antes do aceite; ninguém edita o nome de outro adulto ativo. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Administrador corrige nome de pendente` | `e55ca10fdaa89bf3` |
 | Cenário | `Administrador não edita nome de outro adulto ativo` | `a404281ea7385559` |
 | Cenário | `Adulto edita o próprio nome` | `9da94608740fb667` |
-| RN | `RN-IDF-MEMBRO-010` | `881088228745fc93` |
+| RN | `RN-IDF-MEMBRO-010` | `130c7af510f1ad14` |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
 | Contrato | `codigo/contratos/family/events/MemberProfileUpdated.v1.json` | `22372e0e58dbbc79` |
 <!-- gerado:fim -->
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-010` (88108822→130c7af5) |

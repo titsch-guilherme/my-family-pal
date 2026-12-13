@@ -189,7 +189,7 @@ Cenário: Conta para os objetivos
 
 **Como** membro adulto, **quero** ver a estimativa da minha gordura corporal a partir das dobras, **para** não depender de outra ferramenta para fazer a conta.
 
-- Origem: pedido (2026-12-10, revisão r02 do módulo); (decidido em 2026-12-10, SAU-P-25). Regras: `RN-SAU-PROGRESSO-010`.
+- Origem: pedido (2026-12-10, revisão r02 do módulo); (decidido em 2026-12-10, SAU-P-25); perfil de saúde (decidido em 2026-12-12, ALI-P-25; aplicado em 2026-12-13, DIV-012). Regras: `RN-SAU-PROGRESSO-010`, `RN-SAU-PROGRESSO-011`.
 
 ```gherkin
 Cenário: Estimativa a partir de 3 dobras
@@ -197,11 +197,18 @@ Cenário: Estimativa a partir de 3 dobras
   Quando salva a avaliação de 3 dobras
   Então o app registra "Gordura corporal: 14,9% (estimado pelas dobras)"
 
-Cenário: Falta sexo ou idade
-  Dado que o perfil não tem sexo nem data de nascimento
+Cenário: Falta sexo ou data de nascimento
+  Dado que o perfil de saúde não tem sexo nem data de nascimento
   Quando salva uma avaliação de dobras
-  Então o app pergunta os dois só para o cálculo e explica para que servem
+  Então o app pergunta os dois antes de calcular e explica para que servem
+  E guarda no perfil de saúde o que a pessoa informar
   E, se a pessoa não informar, salva as dobras sem a estimativa
+
+Cenário: Perfil de saúde já preenchido
+  Dado que o perfil de saúde tem sexo masculino e data de nascimento 14/03/1996
+  Quando salva uma avaliação de dobras
+  Então o app mostra os dois preenchidos para conferir ou alterar antes de calcular
+  E uma alteração feita ali fica guardada no perfil de saúde
 
 Cenário: Dependente
   Dado uma avaliação de dobras do dependente "Theo"

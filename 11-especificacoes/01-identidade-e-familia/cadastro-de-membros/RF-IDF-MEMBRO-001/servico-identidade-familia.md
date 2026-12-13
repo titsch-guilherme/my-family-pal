@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-001-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-001
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 327c60441de0059c
-atualizado: 2026-12-09
+base: 66a7751338298436
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-001 · servico-identidade-familia — Adicionar dependente (com aviso ao marcar "dependente", proposto)
@@ -18,13 +18,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 **Requisito:** [RF-IDF-MEMBRO-001](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-001--adicionar-dependente) · capacidade `cadastro-de-membros` · visão do RF: [README](README.md) · fila: [_por-componente/servico-identidade-familia.md](../../_por-componente/servico-identidade-familia.md)
 
-> Como administrador, quero adicionar uma criança ou adolescente informando só o nome, para planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
+> Como adulto da família (administrador ou membro), quero adicionar uma criança ou adolescente informando só o nome, para planejar refeições e acompanhar a saúde dele sem que ele precise de conta.
 
 ## 1. Pronta para implementar?
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r11 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -44,13 +44,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-AddDependent` | trata no `command-side` (handler + agregado + outbox) | [AddDependent.v1.json](../../../../codigo/contratos/family/commands/AddDependent.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 | `EVT-DependentAdded` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [DependentAdded.v1.json](../../../../codigo/contratos/family/events/DependentAdded.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-| `EVT-MemberJoined` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [MemberJoined.v1.json](../../../../codigo/contratos/family/events/MemberJoined.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `EVT-MemberJoined` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [MemberJoined.v1.json](../../../../codigo/contratos/family/events/MemberJoined.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
 
 ## 4. Regras de negócio
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-003` | Só administradores adicionam dependentes. Nome obrigatório (mesma regra de `RN-IDF-CONVITE-002`). Ao marcar "É dependente", o app mostra um aviso (disclaimer) sobre dados de dependentes; o texto está a definir com os termos de uso e a política de privacidade (PQ-051). O perfil é criado na hora, sem convite e sem conta Google. |
+| `RN-IDF-MEMBRO-003` | Qualquer adulto ativo da família (administrador ou membro) adiciona dependentes (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). Nome obrigatório (mesma regra de `RN-IDF-CONVITE-002`). Ao marcar "É dependente", o app mostra um aviso (disclaimer) sobre dados de dependentes; o texto está a definir com os termos de uso e a política de privacidade (PQ-051). O perfil é criado na hora, sem convite e sem conta Google. |
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -65,7 +66,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Adicionar dependente | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts` |
 | C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts` |
-| C03 Sem permissão | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts` |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts` |
+| C04 Dependente sem permissão | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-001] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-001 codigo/` achar todos.
 
@@ -80,11 +82,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-MEMBRO-001` | `6695ebd3ba198a40` |
+| RF | `RF-IDF-MEMBRO-001` | `38aad892d70feb4b` |
 | Cenário | `Adicionar dependente` | `aadc2eea6c0c8fd2` |
 | Cenário | `Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)` | `3976d063588d71bb` |
-| Cenário | `Sem permissão` | `d665d9ba8bfa5d68` |
-| RN | `RN-IDF-MEMBRO-003` | `5428c7bd56004baf` |
+| Cenário | `Dependente sem permissão` | `0291845fcc7637d2` |
+| Cenário | `Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)` | `0b78b6ae7903cfeb` |
+| RN | `RN-IDF-MEMBRO-003` | `627ab527a798bfcb` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/events/DependentAdded.v1.json` | `f4c34692b21243cc` |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` |
@@ -103,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Dependente sem permissão` (novo); Cenário `Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Sem permissão` (removido); RF `RF-IDF-MEMBRO-001` (6695ebd3→38aad892); RN `RN-IDF-MEMBRO-003` (5428c7bd→627ab527); RN `RN-IDF-MEMBRO-004` (novo) |

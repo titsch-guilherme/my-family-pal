@@ -16,7 +16,7 @@ As permissões do assistente são as da matriz `RN-IDF-MEMBRO-012`, aplicadas ao
 |---|---|---|---|---|---|
 | `list_family_members` | query | Lista membros visíveis ao usuário, com tipo, papel e status | qualquer membro (pendentes só para administrador) | nenhuma | RF-IDF-FAMILIA-002 |
 | `get_member_profile` | query | Perfil de um membro (dados conforme permissão) | qualquer membro | nenhuma | RF-IDF-MEMBRO-002, -008 |
-| `add_dependent_member` | command | Cria perfil de dependente com o nome informado | administrador | nenhuma | RF-IDF-MEMBRO-001 |
+| `add_dependent_member` | command | Cria perfil de dependente com o nome informado | qualquer adulto ativo (revisto em 2026-12-13, DIV-015) | nenhuma | RF-IDF-MEMBRO-001 |
 | `update_member_name` | command | Altera nome de exibição (o próprio, de dependente ou de pendente) | conforme `RN-IDF-MEMBRO-010` | nenhuma | RF-IDF-MEMBRO-009 |
 | `unlink_dependent_account` | command | Desvincula a conta Google do dependente | responsável pelo dependente | simples | RF-IDF-MEMBRO-006 |
 | `convert_dependent_to_adult` | command | Converte perfil de dependente em adulto | responsável pelo dependente | reforçada | RF-IDF-MEMBRO-007 |
@@ -28,7 +28,7 @@ Não há ferramenta para excluir conta (`delete_account` é só pela interface, 
 | Pedido do usuário | Comportamento esperado |
 |---|---|
 | "Quem está na família?" | `list_family_members`; lista nomes com papel e selos. |
-| "Adiciona a Lia, ela é dependente" | Administrador: `add_dependent_member(name="Lia")`; responde com cartão "Perfil da Lia criado" e atalho para o perfil. |
+| "Adiciona a Lia, ela é dependente" | Adulto ativo (administrador ou membro): `add_dependent_member(name="Lia")`; responde com cartão "Perfil da Lia criado" e atalho para o perfil. |
 | "Coloca a meta de proteína da Lia em 40 g" | Responsável: usa a ferramenta de metas do módulo 02 com o membro-alvo Lia. Não responsável: explica que só o responsável gerencia os dados da Lia. |
 | "Coloca a meta de proteína da Jessica em 120 g" | Adulto pedindo sobre outro adulto: usa a ferramenta de metas do módulo 02 com o membro-alvo Jessica, sem restrição (decidido em 2026-12-07, PQ-028). |
 | "Exclui minha conta" | O assistente não executa: explica que a exclusão é feita em Perfil > Excluir conta, com reautenticação (`RF-IDF-AUTH-010`; PQ-030, PQ-041). |
@@ -50,11 +50,16 @@ Cenário: Responsável age em nome do dependente
   Quando ele pede "adiciona 30 minutos de bicicleta no treino da Lia"
   Então o assistente executa a ação no perfil da Lia
 
+Cenário: Membro adulto age em nome do dependente (revisto em 2026-12-13, DIV-015)
+  Dado que o usuário do chat é adulto com papel Membro
+  Quando ele pede "muda a meta de calorias da Lia"
+  Então o assistente executa a ação, porque todo adulto ativo é responsável pela Lia (RN-IDF-MEMBRO-004)
+
 Cenário: Não responsável tenta agir em nome do dependente
-  Dado que o usuário do chat é adulto com papel Membro e não é responsável pela Lia
+  Dado que o usuário do chat é o Theo, dependente com conta vinculada
   Quando ele pede "muda a meta de calorias da Lia"
   Então nenhuma alteração é feita
-  E o assistente explica que só o responsável pela Lia pode fazer isso
+  E o assistente explica que só um adulto da família pode fazer isso
 
 Cenário: Dependente com conta altera a própria meta (revisto em 2026-12-08)
   Dado que o usuário do chat é a Lia, dependente com conta vinculada

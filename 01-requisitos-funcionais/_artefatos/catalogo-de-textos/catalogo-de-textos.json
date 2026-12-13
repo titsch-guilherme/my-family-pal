@@ -1533,9 +1533,27 @@
         "web:family"
       ]
     },
+    "family.memberHelp": {
+      "en-US": "You manage the dependents' profiles. Dependents don't need a Google account.",
+      "pt-BR": "Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
     "family.add": {
       "en-US": "Add member",
       "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.addDependent": {
+      "en-US": "Add dependent",
+      "pt-BR": "Adicionar dependente",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1686,8 +1704,8 @@
       ]
     },
     "family.dependentViewIntro": {
-      "en-US": "The admins manage the family. You only see the members' names.",
-      "pt-BR": "Quem gerencia a família são os administradores. Você vê só os nomes dos membros.",
+      "en-US": "The adults in your family manage your profile. You only see the members' names.",
+      "pt-BR": "Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1697,6 +1715,15 @@
     "family.metaYourGuardian": {
       "en-US": "Admin · your guardian",
       "pt-BR": "Administrador · seu responsável",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaMemberGuardian": {
+      "en-US": "Member · your guardian",
+      "pt-BR": "Membro · seu responsável",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1960,6 +1987,24 @@
     "add.title": {
       "en-US": "Add member",
       "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentTitle": {
+      "en-US": "Add dependent",
+      "pt-BR": "Adicionar dependente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.adultsByAdmin": {
+      "en-US": "To invite an adult, ask an admin.",
+      "pt-BR": "Para convidar um adulto, peça a um administrador.",
       "destinos": [
         "android:family",
         "ios:family",
@@ -2650,8 +2695,8 @@
       ]
     },
     "adult.promoteBody": {
-      "en-US": "{name} will be able to invite and remove members, add and manage dependents, change roles and rename the family.",
-      "pt-BR": "{name} poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.",
+      "en-US": "{name} will be able to invite and remove adults, change roles and rename the family.",
+      "pt-BR": "{name} poderá convidar e remover adultos, mudar papéis e renomear a família.",
       "parametros": [
         "name"
       ],
@@ -9239,8 +9284,8 @@
       ]
     },
     "assessment.profileBanner": {
-      "en-US": "To estimate body fat, the formula needs sex and age. They're used only for this calculation and aren't saved to your profile.",
-      "pt-BR": "Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.",
+      "en-US": "To estimate body fat, the formula uses the sex and date of birth in your health profile. Check or change them; what you enter is saved for future calculations.",
+      "pt-BR": "Para estimar a gordura, a conta usa o sexo e a data de nascimento do seu perfil de saúde. Confira ou altere; o que você informar fica guardado para as próximas contas.",
       "destinos": [
         "android:goals",
         "ios:goals",
@@ -9277,6 +9322,15 @@
     "assessment.age": {
       "en-US": "Age",
       "pt-BR": "Idade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.birthDate": {
+      "en-US": "Date of birth",
+      "pt-BR": "Data de nascimento",
       "destinos": [
         "android:goals",
         "ios:goals",

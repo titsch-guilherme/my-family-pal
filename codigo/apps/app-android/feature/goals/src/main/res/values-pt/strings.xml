@@ -206,11 +206,12 @@
     <string name="assessment_more_measures">Mais %1$s medidas: %2$s</string>
     <string name="assessment_more_measures_forearms_calves">antebraços e panturrilhas</string>
     <string name="assessment_before_calc">Antes de calcular</string>
-    <string name="assessment_profile_banner">Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.</string>
+    <string name="assessment_profile_banner">Para estimar a gordura, a conta usa o sexo e a data de nascimento do seu perfil de saúde. Confira ou altere; o que você informar fica guardado para as próximas contas.</string>
     <string name="assessment_sex">Sexo para a equação</string>
     <string name="assessment_male">Masculino</string>
     <string name="assessment_female">Feminino</string>
     <string name="assessment_age">Idade</string>
+    <string name="assessment_birth_date">Data de nascimento</string>
     <string name="assessment_age_unit">anos</string>
     <string name="assessment_calc_and_save">Calcular e salvar</string>
     <string name="assessment_result_label">%1$s · estimado</string>

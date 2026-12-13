@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Chip]
 afeta: [app-ios]
 base: 71fd67ff76cb2cd0
-atualizado: 2026-12-12
+atualizado: 2026-12-11
 ---
 
 # Chip · app-ios
@@ -63,4 +63,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 
 | Data | Evento | Detalhe |
 |---|---|---|
-| 2026-12-12 | criada | gerada a partir do componente do design system |
+| 2026-12-11 | criada | gerada a partir do componente do design system |

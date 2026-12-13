@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T20:45:17",
+  "atualizado": "2026-12-13T08:21:34",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -22,14 +22,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "23da17f69cf28b10"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6ea3427ca92a8f90"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "23da17f69cf28b10"
+      "hash": "6ea3427ca92a8f90"
     },
     "CAP:autenticacao-google": {
       "tipo": "CAP",
@@ -423,14 +431,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b5cc87becc7d8f53"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4b296fa9abfc1b45"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b5cc87becc7d8f53"
+      "hash": "4b296fa9abfc1b45"
     },
     "RF:RF-IDF-MEMBRO-001": {
       "tipo": "RF",
@@ -452,14 +468,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "63eefa82d1df2f02"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "83bf1b1d3dc9ea48"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "63eefa82d1df2f02"
+      "hash": "83bf1b1d3dc9ea48"
     },
     "RF:RF-IDF-MEMBRO-002": {
       "tipo": "RF",
@@ -798,14 +822,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "51293feac1175e22"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a773d3c2cf8df187"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "51293feac1175e22"
+      "hash": "a773d3c2cf8df187"
     },
     "RF:RF-IDF-CONVITE-001": {
       "tipo": "RF",
@@ -827,14 +859,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "76c770d35b6df464"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aadb7f37f96e4a09"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "76c770d35b6df464"
+      "hash": "aadb7f37f96e4a09"
     },
     "RF:RF-IDF-CONVITE-002": {
       "tipo": "RF",
@@ -1310,14 +1350,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72f10406be08ea72"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1411a135e384ba56"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "72f10406be08ea72"
+      "hash": "1411a135e384ba56"
     },
     "RF:RF-IDF-FAMILIA-001": {
       "tipo": "RF",
@@ -1376,14 +1424,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aceee69be662467e"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a52c7f3a95255203"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aceee69be662467e"
+      "hash": "a52c7f3a95255203"
     },
     "RF:RF-IDF-FAMILIA-003": {
       "tipo": "RF",
@@ -1801,6 +1857,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "05b3c4a82fee1cfd"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11",
+          "divergencias": [
+            "DIV-015"
+          ],
+          "hash": "fa004b016c0e1f3a",
+          "hash_anterior": "05b3c4a82fee1cfd",
+          "feedback": "correção mecânica (DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11); DIV-015"
         }
       ],
       "decisao": "aprovado",
@@ -1808,7 +1878,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "05b3c4a82fee1cfd"
+      "hash": "fa004b016c0e1f3a"
     },
     "PQ:IDF-P-08": {
       "tipo": "PQ",
@@ -1838,6 +1908,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "17c79872dc39d3dc"
+        },
+        {
+          "rodada": "2026-12-08-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme Titschkoski",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11",
+          "divergencias": [
+            "DIV-015"
+          ],
+          "hash": "55c1123c1ff5973e",
+          "hash_anterior": "17c79872dc39d3dc",
+          "feedback": "correção mecânica (DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11); DIV-015"
         }
       ],
       "decisao": "aprovado",
@@ -1845,7 +1929,7 @@
       "data": "2026-12-08",
       "revisor": "Guilherme Titschkoski",
       "feedback": "",
-      "hash": "17c79872dc39d3dc"
+      "hash": "55c1123c1ff5973e"
     },
     "PQ:IDF-P-09": {
       "tipo": "PQ",
@@ -3206,14 +3290,27 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "234aa23a7130c69b"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fdbc3a887738c487"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
-      "data": "2026-12-11",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "234aa23a7130c69b"
+      "hash": "fdbc3a887738c487",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-001": "aadb7f37f96e4a09",
+        "RF-IDF-CONVITE-002": "70f25ba67e199c4c",
+        "RF-IDF-MEMBRO-001": "83bf1b1d3dc9ea48"
+      }
     },
     "TELA:identidade-e-familia/ConviteWeb": {
       "tipo": "TELA",
@@ -3313,14 +3410,28 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "15eae8104de9b7f2"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c3c3b7dcb68d1b9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "15eae8104de9b7f2"
+      "hash": "1c3c3b7dcb68d1b9",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
+        "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
+        "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
+        "RF-IDF-FAMILIA-003": "aad9e31a5b813d15"
+      }
     },
     "TELA:identidade-e-familia/FamiliaAdaptativa": {
       "tipo": "TELA",
@@ -3588,14 +3699,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "232bcbdb262361a0"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2efc7bd7710825a0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r07",
-      "data": "2026-12-11",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "232bcbdb262361a0",
+      "hash": "2efc7bd7710825a0",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "a3395759c6777e9f",
@@ -3673,14 +3792,37 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8503937857032cd9"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4c52b2b7b395e6e6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8503937857032cd9"
+      "hash": "4c52b2b7b395e6e6",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-001": "aadb7f37f96e4a09",
+        "RF-IDF-CONVITE-002": "70f25ba67e199c4c",
+        "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
+        "RF-IDF-CONVITE-004": "9fafb291f4777a71",
+        "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
+        "RF-IDF-CONVITE-006": "c873ca473dd553bd",
+        "RF-IDF-CONVITE-007": "aa8a96eb73fbaad8",
+        "RF-IDF-CONVITE-008": "77ad186a06ed8e04",
+        "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
+        "RF-IDF-MEMBRO-001": "83bf1b1d3dc9ea48",
+        "RF-IDF-MEMBRO-002": "c8501626f1def4e9",
+        "RF-IDF-MEMBRO-003": "3c484e31660ca556",
+        "RF-IDF-MEMBRO-004": "29326104c78e8a25"
+      }
     },
     "FLUXO:identidade-e-familia/03-aceitar-convite": {
       "tipo": "FLUXO",
@@ -3789,14 +3931,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7cd4a63ab6f952b3"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cc8e848b59bf86b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7cd4a63ab6f952b3"
+      "hash": "cc8e848b59bf86b2",
+      "rfs_hash": {
+        "RF-IDF-MEMBRO-005": "00366a0ecdf9eaef"
+      }
     },
     "TELA:identidade-e-familia/Termos": {
       "tipo": "TELA",
@@ -3892,14 +4045,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c1cd5d0a3c04dd08"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c97799e2984b3e7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r08",
-      "data": "2026-12-12",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c1cd5d0a3c04dd08"
+      "hash": "0c97799e2984b3e7"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -3934,14 +4095,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a6c8bc828dc6331b"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "af9413364c532e67"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
+      "rodada": "2026-12-12-r11",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a6c8bc828dc6331b"
+      "hash": "af9413364c532e67"
     }
   },
   "rodadas": [
@@ -4060,6 +4229,20 @@
         "em": "2026-12-11T20:45:17",
         "confirmado_por": "Guilherme, 'aprovado' no chat do projeto em 2026-12-12 01:44 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-12-r11",
+      "gerada_em": "2026-12-12T23:32:31",
+      "itens": 116,
+      "registrada_em": "2026-12-13T08:21:14",
+      "revisor": "Guilherme",
+      "aprovados": 14,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T08:21:14",
+        "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:20 UTC (\"ambos aprovados\")"
+      }
     }
   ],
   "auditorias": [
@@ -4099,6 +4282,26 @@
         "FLUXO": 4,
         "COMP": 17,
         "ADR": 10
+      }
+    },
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T08:21:19",
+      "total_rf": 44,
+      "prontos": 44,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 16,
+        "RF": 44,
+        "CAP": 4,
+        "ART": 2,
+        "TELA": 13,
+        "FLUXO": 4,
+        "COMP": 17,
+        "ADR": 13
       }
     }
   ]

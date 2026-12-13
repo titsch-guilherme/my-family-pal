@@ -208,11 +208,12 @@ enum T {
     static func assessmentMoreMeasures(_ count: Int, _ names: String) -> String { pick("Mais \(count) medidas: \(names)", "\(count) more measurements: \(names)") }
     static var assessmentMoreMeasuresForearmsCalves: String { pick("antebraços e panturrilhas", "forearms and calves") }
     static var assessmentBeforeCalc: String { pick("Antes de calcular", "Before calculating") }
-    static var assessmentProfileBanner: String { pick("Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.", "To estimate body fat, the formula needs sex and age. They're used only for this calculation and aren't saved to your profile.") }
+    static var assessmentProfileBanner: String { pick("Para estimar a gordura, a conta usa o sexo e a data de nascimento do seu perfil de saúde. Confira ou altere; o que você informar fica guardado para as próximas contas.", "To estimate body fat, the formula uses the sex and date of birth in your health profile. Check or change them; what you enter is saved for future calculations.") }
     static var assessmentSex: String { pick("Sexo para a equação", "Sex for the formula") }
     static var assessmentMale: String { pick("Masculino", "Male") }
     static var assessmentFemale: String { pick("Feminino", "Female") }
     static var assessmentAge: String { pick("Idade", "Age") }
+    static var assessmentBirthDate: String { pick("Data de nascimento", "Date of birth") }
     static var assessmentAgeUnit: String { pick("anos", "years") }
     static var assessmentCalcAndSave: String { pick("Calcular e salvar", "Calculate and save") }
     static func assessmentResultLabel(_ measure: String) -> String { pick("\(measure) · estimado", "\(measure) · estimated") }

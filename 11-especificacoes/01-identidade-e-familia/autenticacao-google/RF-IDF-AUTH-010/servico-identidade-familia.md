@@ -45,7 +45,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-DeleteUserAccount` | trata no `command-side` (handler + agregado + outbox) | [DeleteUserAccount.v1.json](../../../../codigo/contratos/family/commands/DeleteUserAccount.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 | `EVT-MemberLeft` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [MemberLeft.v1.json](../../../../codigo/contratos/family/events/MemberLeft.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-| `EVT-FamilyDeleted` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [FamilyDeleted.v1.json](../../../../codigo/contratos/family/events/FamilyDeleted.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `EVT-FamilyDeleted` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [FamilyDeleted.v1.json](../../../../codigo/contratos/family/events/FamilyDeleted.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
 | `EVT-UserAccountDeleted` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [UserAccountDeleted.v1.json](../../../../codigo/contratos/family/events/UserAccountDeleted.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 
 ## 4. Regras de negócio
