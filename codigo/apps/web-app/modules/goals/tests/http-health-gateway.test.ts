@@ -23,7 +23,7 @@ const everyAnswer = {
   RecordProgress: accepted('e-2'),
   UpdateProgressEntry: accepted('e-2'),
   DeleteProgressEntry: accepted('e-2'),
-  RecordBodyAssessment: accepted('a-1', { entryIds: ['e-3'], estimatedBodyFatPercent: 14.9, reachedGoalIds: [] }),
+  RecordBodyAssessment: accepted('a-1', { entryIds: ['e-3'], estimatedBodyFatPercent: 14.9, reachedGoalIds: [], missingProfile: [] }),
   DeleteBodyAssessment: accepted('a-1'),
   UpdateHealthProfile: accepted('m-1'),
   GetHealthProfile: profile,
