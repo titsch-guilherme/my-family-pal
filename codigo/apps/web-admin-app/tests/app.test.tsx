@@ -62,6 +62,7 @@ describe('safeReturnTo', () => {
   it('aceita só caminhos internos fora de /auth', () => {
     expect(safeReturnTo('/catalog')).toBe('/catalog');
     expect(safeReturnTo('//evil.com')).toBe('/');
+    expect(safeReturnTo('/\\evil.com')).toBe('/');
     expect(safeReturnTo('https://evil.com')).toBe('/');
     expect(safeReturnTo('/auth/callback')).toBe('/');
     expect(safeReturnTo(null)).toBe('/');

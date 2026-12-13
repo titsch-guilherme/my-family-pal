@@ -128,6 +128,8 @@ describe('shell', () => {
   it('[RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada', () => {
     expect(safeReturnTo(null)).toBe('/account/start');
     expect(safeReturnTo('//evil.example')).toBe('/account/start');
+    expect(safeReturnTo('/\\evil.example')).toBe('/account/start');
+    expect(safeReturnTo('/\tevil.example')).toBe('/account/start');
     expect(safeReturnTo('/invite/tok')).toBe('/invite/tok');
   });
 });

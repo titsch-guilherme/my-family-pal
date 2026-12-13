@@ -50,7 +50,10 @@ jobs:
             security) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SECURITY; environment=platform; default="mfp-security-audit" ;;
             shared) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SHARED; environment=platform; default="mfp-shared-dns" ;;
           esac
-          { echo "app=$app"; echo "account-key=$key"; echo "environment=$environment"; echo "stacks=${STACKS:-$default}"; } >> "$GITHUB_OUTPUT"
+          stacks="${STACKS:-$default}"
+          # Stack names or --all only (free-text input): checked before it reaches any shell command.
+          if ! printf '%s' "$stacks" | grep -qE '^(--all|[A-Za-z0-9*-]+( [A-Za-z0-9*-]+)*)$'; then echo "::error::Invalid stacks: $stacks"; exit 1; fi
+          { echo "app=$app"; echo "account-key=$key"; echo "environment=$environment"; echo "stacks=$stacks"; } >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/infra-setup
         with:
           dotenv: ${{ secrets.MFP_DOTENV }}
@@ -59,8 +62,9 @@ jobs:
         working-directory: codigo/infra
         env:
           KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+          APP: ${{ steps.target.outputs.app }}
         run: |
-          npx cdk synth -a "${{ steps.target.outputs.app }}" -q -o cdk.out
+          npx cdk synth -a "$APP" -q -o cdk.out
           tar -c cdk.out | openssl enc -aes-256-cbc -pbkdf2 -pass env:KEY -out cdk.out.tar.enc
       - id: account
         env:
@@ -74,9 +78,12 @@ jobs:
           mask-aws-account-id: true
       - name: cdk diff (shown in the run summary before the approval)
         working-directory: codigo/infra
+        env:
+          STACKS: ${{ steps.target.outputs.stacks }}
         run: |
           set -o pipefail
-          npx cdk diff --app cdk.out ${{ steps.target.outputs.stacks }} --method template --no-color 2>&1 \
+          # shellcheck disable=SC2086 # the list was validated in the Target step; word splitting is intended
+          npx cdk diff --app cdk.out $STACKS --method template --no-color 2>&1 \
             | sed -E 's/[0-9]{12}/<account>/g; s/(o-|r-|ou-)[a-z0-9-]{4,}/\1<id>/g; s/ssoins-[a-f0-9]{16}/ssoins-<id>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
             | tee diff.txt
           { echo '```'; tail -c 60000 diff.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

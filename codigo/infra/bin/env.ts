@@ -89,24 +89,29 @@ new ssm.StringParameter(identity, 'WebAppClientIdParameter', {
 // Files and `config.json` of the web apps, shared by the edge and the preview origin.
 const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
 const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
-const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId }) => ({
-  // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev.
-  landing: { ...base, auth: { mode: 'dev' }, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
-  webApp: {
-    ...base,
-    auth: {
-      mode: 'cognito',
-      domain: auth.domain,
-      clientId: auth.clientId,
-      redirectPath: '/app/auth/callback',
-      logoutPath: '/app/',
-      scopes: ['openid', 'email', 'profile'],
-      identityProvider: 'Google',
+const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId }) => {
+  const cognito = {
+    mode: 'cognito',
+    domain: auth.domain,
+    clientId: auth.clientId,
+    redirectPath: '/app/auth/callback',
+    logoutPath: '/app/',
+    scopes: ['openid', 'email', 'profile'],
+    identityProvider: 'Google',
+  };
+  return {
+    // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev. The landing has no session,
+    // but its config.json must still pass @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would
+    // then drop every flag of the file and run on its defaults).
+    landing: { ...base, auth: cognito, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
+    webApp: {
+      ...base,
+      auth: cognito,
+      remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
+      flags: {},
     },
-    remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
-    flags: {},
-  },
-});
+  };
+};
 const flag = (name: string) => app.node.tryGetContext(name) === 'true' || app.node.tryGetContext(name) === true;
 
 // The edge needs the zone delegated by the registrar (certificate by DNS): deployed with `-c edge=true` once it is.
