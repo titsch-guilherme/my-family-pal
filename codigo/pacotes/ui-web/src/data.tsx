@@ -1,0 +1,161 @@
+// Data and connection on every screen with user or family data (00-compartilhado, dados-e-conexao, RF-APP-DADOS-001
+// to -004; prototype compartilhado/DadosEConexao). The screen keeps its own queries; these pieces only draw the
+// shared states: the quiet progress bar while refreshing, the offline banner, pull to refresh on touch screens, the
+// "Atualizar" button from expanded, and the "Atualizado" announcement.
+
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type TouchEvent } from 'react';
+import { ProgressBar } from './display.tsx';
+import { Banner } from './forms.tsx';
+
+const subscribeOnline = (onChange: () => void) => {
+  window.addEventListener('online', onChange);
+  window.addEventListener('offline', onChange);
+  return () => {
+    window.removeEventListener('online', onChange);
+    window.removeEventListener('offline', onChange);
+  };
+};
+
+/** `navigator.onLine`, kept current by the browser's online/offline events. */
+export function useOnlineStatus(): boolean {
+  return useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+}
+
+/** "14:32" in the page language: the time the data on screen was fetched. */
+export function formatDataTime(epochMs: number, locale = typeof document === 'undefined' ? 'en-US' : document.documentElement.lang || 'en-US'): string {
+  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(epochMs));
+}
+
+export function RefreshIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+      <path d="M20 4v7h-7" />
+    </svg>
+  );
+}
+
+const OFFLINE_ICON = (
+  <svg className="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 9.5-2.4M8.5 15.5a5 5 0 0 1 4-1.4M12 19h.01M3 3l18 18" />
+  </svg>
+);
+
+export interface DataStatusProps {
+  /** A refresh is running (not the first load): only the quiet progress bar, no text (APP-P-10). */
+  readonly refreshing: boolean;
+  /** Offline with data on screen: the banner with the time of the data (RN-APP-DADOS-004). */
+  readonly offlineText?: string | undefined;
+  readonly refreshingLabel: string;
+  /** Text announced to screen readers when a refresh ends ("Atualizado"); empty while nothing ended. */
+  readonly announcement?: string | undefined;
+}
+
+/** Shared states above a data screen's content: progress while refreshing, offline banner, live announcement. */
+export function DataStatus({ refreshing, offlineText, refreshingLabel, announcement }: DataStatusProps) {
+  return (
+    <>
+      <div className="mfp-data-progress">{refreshing ? <ProgressBar label={refreshingLabel} /> : null}</div>
+      {offlineText ? (
+        <Banner tone="warning" icon={OFFLINE_ICON}>
+          {offlineText}
+        </Banner>
+      ) : null}
+      <span className="mfp-visually-hidden" role="status" aria-live="polite">
+        {announcement ?? ''}
+      </span>
+    </>
+  );
+}
+
+export interface PullToRefreshProps {
+  readonly onRefresh: () => void;
+  /** No new pull while one runs (RN-APP-DADOS-003). */
+  readonly refreshing: boolean;
+  readonly label: string;
+  /** Screens of a task in progress and forms have no pull to refresh. */
+  readonly disabled?: boolean;
+  readonly children: ReactNode;
+}
+
+const PULL_THRESHOLD = 64;
+
+const scrolledToTop = (el: HTMLElement | null): boolean => {
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    if (node.scrollTop > 0) return false;
+  }
+  return (document.scrollingElement?.scrollTop ?? 0) <= 0;
+};
+
+/**
+ * Pull down at the top of the content and let go to refresh (touch screens only: mouse and keyboard use the
+ * "Atualizar" button from expanded). Pulling in the middle of the list only scrolls.
+ */
+export function PullToRefresh({ onRefresh, refreshing, label, disabled, children }: PullToRefreshProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const start = useRef<number | null>(null);
+  const [pull, setPull] = useState(0);
+  const onTouchStart = (e: TouchEvent) => {
+    start.current = !disabled && !refreshing && scrolledToTop(root.current) ? (e.touches[0]?.clientY ?? null) : null;
+  };
+  const onTouchMove = (e: TouchEvent) => {
+    if (start.current === null) return;
+    setPull(Math.max(0, (e.touches[0]?.clientY ?? start.current) - start.current));
+  };
+  const onTouchEnd = () => {
+    if (start.current !== null && pull >= PULL_THRESHOLD) onRefresh();
+    start.current = null;
+    setPull(0);
+  };
+  const showPuck = refreshing || pull > 8;
+  return (
+    <div ref={root} className="mfp-pull" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
+      {showPuck ? (
+        <div className="mfp-pull__indicator" role={refreshing ? 'status' : undefined} aria-label={refreshing ? label : undefined}>
+          <span className="mfp-pull__puck" style={refreshing ? undefined : { transform: `rotate(${Math.min(pull, PULL_THRESHOLD) * 4}deg)` }}>
+            <span className={refreshing ? 'mfp-spinner' : 'mfp-pull__arrow'} aria-hidden="true" />
+          </span>
+        </div>
+      ) : null}
+      {children}
+    </div>
+  );
+}
+
+export interface ScreenRefreshOptions {
+  /** Refetch every query of the screen; resolves when all are back. */
+  readonly refetch: () => Promise<unknown>;
+  readonly online: boolean;
+  /** Called instead of refetching when offline (the screen shows "Sem conexão. Os dados são de {hora}"). */
+  readonly onOffline: () => void;
+  /** Announced at the end of a refresh the member asked for. */
+  readonly doneText: string;
+}
+
+/** A refresh the member asked for (pull or "Atualizar"): one at a time, announced when it ends. */
+export function useScreenRefresh({ refetch, online, onOffline, doneText }: ScreenRefreshOptions) {
+  const [refreshing, setRefreshing] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
+  const busy = useRef(false);
+  const refresh = useCallback(() => {
+    if (busy.current) return;
+    if (!online) {
+      onOffline();
+      return;
+    }
+    busy.current = true;
+    setRefreshing(true);
+    setAnnouncement('');
+    void refetch().finally(() => {
+      busy.current = false;
+      setRefreshing(false);
+      setAnnouncement(doneText);
+    });
+  }, [refetch, online, onOffline, doneText]);
+  useEffect(() => {
+    if (!announcement) return undefined;
+    const t = setTimeout(() => setAnnouncement(''), 3000);
+    return () => clearTimeout(t);
+  }, [announcement]);
+  return { refresh, refreshing, announcement } as const;
+}

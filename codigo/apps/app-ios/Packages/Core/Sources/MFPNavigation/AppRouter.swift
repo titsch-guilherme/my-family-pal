@@ -1,51 +1,60 @@
 import Foundation
-import MFPNavigation
 import Observation
 
-/// Estado de navegação do app. Implementa a porta `Navigator` do core para as features.
+/// Estado de navegação do app (no pacote para ser testado sem o app: RF-APP-NAV-003, -005, -007, -010). Implementa a porta `Navigator` do core para as features.
 @MainActor @Observable
-final class AppRouter: Navigator {
-    var selectedTab: Tab = .home
+public final class AppRouter: Navigator {
+    public var selectedTab: Tab = .home
     /// Fluxo de entrada em tela cheia, sem as abas (introdução, destino após o login, termos, criar família).
     /// `nil` enquanto o app ainda não sabe se há sessão: mostra a abertura.
-    var entry: Route? = nil
-    var launched = false
-    var familyPath: [Route] = []
-    var showingAccount = false
-    var pendingInviteToken: String?
+    public var entry: Route? = nil
+    public var launched = false
+    public var familyPath: [Route] = []
+    public var showingAccount = false
+    public var pendingInviteToken: String?
     /// "Mais" (RN-APP-NAV-002) e Personalizar navegação (RF-APP-NAV-010).
-    var showingMore = false
-    var showingNavigationSettings = false
+    public var showingMore = false
+    public var showingNavigationSettings = false
     /// Última seção usada em cada destino com seções (RN-APP-NAV-008); abre na primeira na primeira visita.
-    var sections: [Tab: Route] = [:]
+    public var sections: [Tab: Route] = [:]
     /// Aumenta quando o membro toca no destino atual já na raiz: a tela rola ao topo (APP-P-01).
-    var reselections = 0
+    public var reselections = 0
 
     /// Ordem dos destinos do membro (RN-APP-NAV-013), guardada no aparelho. Valer em todos os aparelhos dele depende do
     /// endpoint de preferências do membro (adaptador remoto a fazer).
-    var navigationOrder: [Tab] = Tab.normalize(UserDefaults.standard.stringArray(forKey: AppRouter.orderKey))
+    public var navigationOrder: [Tab]
+    @ObservationIgnored private let defaults: UserDefaults
 
-    static let orderKey = "mfp.navigation.order"
+    /// `defaults` guarda a ordem dos destinos no aparelho (testes passam um domínio próprio).
+    public init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        navigationOrder = Tab.normalize(defaults.stringArray(forKey: AppRouter.orderKey))
+    }
 
-    func saveNavigationOrder(_ order: [Tab]?) {
-        if let order { UserDefaults.standard.set(order.map(\.rawValue), forKey: Self.orderKey) } else { UserDefaults.standard.removeObject(forKey: Self.orderKey) }
+    public static let orderKey = "mfp.navigation.order"
+
+    public func saveNavigationOrder(_ order: [Tab]?) {
+        if let order { defaults.set(order.map(\.rawValue), forKey: Self.orderKey) } else { defaults.removeObject(forKey: Self.orderKey) }
         navigationOrder = Tab.normalize(order?.map(\.rawValue))
     }
 
     /// Seção atual de um destino com seções.
-    func section(of tab: Tab) -> Route { sections[tab] ?? tab.root }
+    public func section(of tab: Tab) -> Route { sections[tab] ?? tab.root }
 
     /// Toque num destino da navegação (RF-APP-NAV-003): troca, preservando o estado; no atual, volta à raiz ou rola ao topo.
-    func select(_ tab: Tab) {
+    public func select(_ tab: Tab) {
         showingMore = false
         guard tab == selectedTab else { selectedTab = tab; return }
         if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
     }
 
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
-    var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
+    public var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
 
-    func go(to route: Route) {
+    /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
+    public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
+
+    public func go(to route: Route) {
         launched = true
         switch route {
         case .intro, .accountStart, .accountTerms, .familyCreate:
@@ -90,8 +99,11 @@ final class AppRouter: Navigator {
     }
 
     /// Sessão encerrada (sair, excluir conta): volta à introdução; um convite aberto continua na frente.
-    func sessionEnded() {
+    /// A ordem dos destinos é de cada membro (RN-APP-NAV-013) e, sem o endpoint de preferências, fica só no aparelho:
+    /// a sessão encerrada a apaga, para quem entrar depois não herdar a de outro membro (DEC-034).
+    public func sessionEnded() {
         familyPath = []
+        saveNavigationOrder(nil)
         go(to: .intro)
     }
 }

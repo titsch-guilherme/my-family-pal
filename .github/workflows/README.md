@@ -3,14 +3,14 @@ id: GH-WORKFLOWS
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 07-devops/ci-cd]
 afeta: [codigo, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # .github/workflows
 
 Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto); pipelines e promoção dev → prod: [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md).
 
-> **Um workflow ativo: `ci-docs.yml`** (2026-12-11, BKL-024), com as checagens de documentos que não dependem de código: marcadores de conflito, catálogo de textos, specs e registros de validação. Os demais seguem planejados. **Próximo passo:** criar os arquivos na primeira iteração de implementação, nesta ordem: `_node.yml` → `ci-web-app.yml`, `ci-web-admin-app.yml`, `ci-landing-page.yml`, `ci-servicos.yml`, `ci-contratos.yml` → `ci-app-android.yml`, `ci-app-ios.yml`, `ci-api-agente.yml` → `ci-infra.yml` e `_cdk-deploy.yml`, `_frontend-deploy.yml` → `deploy-dev.yml` → `deploy-prod.yml`; depois, configurar a proteção de `main` (checks `<workflow> / resultado`) e os Environments `dev` e `prod`.
+> **Ativos:** `ci-docs.yml` (2026-12-11, BKL-024), com as checagens de documentos que não dependem de código, e, desde 2026-12-12, os da infraestrutura: `ci-infra.yml`, `_cdk-deploy.yml`, `deploy-dev.yml`, `deploy-prod.yml` e `deploy-platform.yml`, com o setup comum na ação composta [`../actions/infra-setup`](../actions/infra-setup/action.yml). Os que falam com a AWS esperam a variável `MFP_CI_AWS_READY=true` (segredos, variáveis e Environments em [`07-devops/ci-cd` §5.1](../../07-devops/ci-cd/README.md#51-configuração-do-github-para-a-infraestrutura)). **Próximo passo:** `_node.yml` → `ci-web-app.yml`, `ci-web-admin-app.yml`, `ci-landing-page.yml`, `ci-servicos.yml`, `ci-contratos.yml` → `ci-app-android.yml`, `ci-app-ios.yml`, `ci-api-agente.yml` → `_frontend-deploy.yml`; depois, a proteção de `main` (checks `<workflow> / resultado`).
 
 ## Arquivos previstos
 
@@ -24,12 +24,13 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 | `ci-servicos.yml` | CI | `codigo/servicos/servicos-cqrs/**`, `service-kit`, contratos, base | Matriz serviço × lado: typecheck, test, contrato, cobertura, bundle; DynamoDB Local como *service container* |
 | `ci-api-agente.yml` | CI (+ agendado) | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Typecheck, test com LLM `mock`, contrato das ferramentas, imagem sem publicar; agendado: avaliação semanal em `dev` |
 | `ci-contratos.yml` | CI | `codigo/contratos/**` | Schemas, exemplos, retrocompatibilidade, cobertura do catálogo, flags |
-| `ci-infra.yml` | CI (+ agendado) | `codigo/infra/**` | Asserções, `cdk synth`, `cdk-nag`, `cdk diff` (OIDC `mfp-ci-plan`); agendado: drift de `prod` |
+| `ci-infra.yml` | CI (+ agendado) | `codigo/infra/**`, serviços, `service-kit`, contratos, base, workflows de infra | **Ativo.** Typecheck, testes, `cdk synth` de `dev`, `org` e `platform` com IDs fictícios e `cdk-nag`; `cdk diff` (OIDC `mfp-ci-plan`) comentado no PR sem IDs; agendado: `cdk drift` de `dev` |
 | `ci-docs.yml` | CI | todo PR e `push` em `main` | **Ativo.** `verificar_merge.py marcadores`, `catalogo_de_textos.py verificar`, `especificacao.py verificar`, `validacao.py verificar` (só Python da biblioteca padrão, sem segredo). A fazer: links relativos e front matter (templates de PR são exceção) e o filtro de caminho pelo job `changes` |
-| `deploy-dev.yml` | Deploy | `push` em `main` | Build único por SHA → implanta só o que mudou em `dev` → G2 (fumaça, integração, E2E, avaliação do assistente com o modelo real) |
-| `deploy-prod.yml` | Deploy | `workflow_dispatch` (SHA aprovado em `dev`) | Aprovação manual no Environment `prod` → mesmos artefatos → canário com rollback |
+| `deploy-dev.yml` | Deploy | `push` em `main` | **Ativo.** Synth único por SHA (`dev` e, quando existir, `prod`), artefato cifrado, deploy em `dev`. G2 entra quando as suítes existirem |
+| `deploy-prod.yml` | Deploy | `workflow_dispatch` (SHA aprovado em `dev`) | **Ativo, sem efeito até existir `envs/prod.ts`.** Confere o `deploy-dev` do SHA, aprovação no Environment `prod`, deploy do mesmo artefato |
 | `_node.yml` | Reutilizável | — | Node/pnpm fixados, conferência de toolchain, `pnpm install --frozen-lockfile`, tarefas por filtro |
-| `_cdk-deploy.yml` | Reutilizável | — | OIDC `mfp-ci-deploy`, `cdk deploy` de um `cdk.out` |
+| `_cdk-deploy.yml` | Reutilizável | — | **Ativo.** Decifra o `cdk.out`, OIDC `mfp-ci-deploy` da conta alvo, `cdk deploy` do assembly pronto |
+| `deploy-platform.yml` | Deploy | `workflow_dispatch` (`org`, `security`, `shared`) | **Ativo.** Synth, `cdk diff` no resumo, aprovação no Environment `org` ou `platform`, deploy |
 | `_frontend-deploy.yml` | Reutilizável | — | `s3 sync` com cache correto, `config.json`, invalidação |
 
 ## Regras

@@ -1,0 +1,85 @@
+# Reusable: deploys a cloud assembly that was synthesized once (07-devops/infra-como-codigo §8, ADR-0009 item 3).
+# The assembly arrives as an encrypted artifact (it holds account ids and the repository is public) and is deployed with
+# the OIDC role `mfp-ci-deploy` of the target account, which trusts only the GitHub Environment given here; approval
+# rules (required reviewers) live in that Environment.
+name: _cdk-deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub Environment (dev, prod, org, platform)
+        type: string
+        required: true
+      artifact:
+        description: Name of the encrypted cdk.out artifact
+        type: string
+        required: true
+      run-id:
+        description: Run that produced the artifact (empty = this run)
+        type: string
+        default: ''
+      account-key:
+        description: Key of the target account in the MFP_DOTENV secret (e.g. MFP_AWS_ACCOUNT_DEV)
+        type: string
+        required: true
+      stacks:
+        description: Stacks to deploy
+        type: string
+        default: '--all'
+    secrets:
+      MFP_DOTENV:
+        required: true
+      MFP_ARTIFACT_KEY:
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: deploy (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: cdk-deploy-${{ inputs.environment }}-${{ inputs.account-key }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+        with:
+          bundles: 'false'
+      - id: account
+        name: Account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+          KEY: ${{ inputs.account-key }}
+        run: |
+          id=$(printf '%s\n' "$DOTENV" | sed -n "s/^${KEY}=//p")
+          test -n "$id"
+          echo "::add-mask::$id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: codigo/infra
+          run-id: ${{ inputs.run-id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Decrypt the assembly
+        working-directory: codigo/infra
+        env:
+          KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:KEY -in cdk.out.tar.enc | tar -x
+          test -f cdk.out/manifest.json
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-deploy
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - name: cdk deploy
+        working-directory: codigo/infra
+        run: npx cdk deploy --app cdk.out ${{ inputs.stacks }} --require-approval never --progress events --no-color

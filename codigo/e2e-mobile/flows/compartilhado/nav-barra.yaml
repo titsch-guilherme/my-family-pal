@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Barra no rodapé, cinco destinos na ordem padrão, Família atual · tela NavegacaoPrincipal · estado padrao
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-barra-compact

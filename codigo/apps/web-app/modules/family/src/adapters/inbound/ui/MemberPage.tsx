@@ -40,6 +40,7 @@ import {
   type PendingInvite,
   type Viewer,
 } from '../../../domain/family.ts';
+import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen.tsx';
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
 import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
@@ -369,7 +370,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07), depois das ações da conta
   // (o protótipo PerfilAdulto, anterior à navegação configurável, termina em "Excluir conta").
   const preferences = own ? (
-    <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
+    <Link to={routes.navigation.customize()} className={listItemClass()}>
       <ListItemContent title={t.navigation.customize} chevron />
     </Link>
   ) : null;
@@ -390,6 +391,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
 
   return (
     <Screen centered gap={4} topBar={<DetailBar title={own ? t.adult.ownTitle : profile.displayName} />} overlays={rename.dialog}>
+      <DataStatusSlot />
       {card}
       {notes}
       {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
@@ -612,6 +614,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
 
   return (
     <Screen centered gap={4} topBar={<DetailBar title={name} />} overlays={rename.dialog}>
+      <DataStatusSlot />
       <Header member={profile} name={title} meta={meta} badge={badge} />
       {control}
       {guardian ? (
@@ -752,6 +755,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
         ) : undefined
       }
     >
+      <DataStatusSlot />
       {header()}
       {expiredBanner}
       {invite ? (
@@ -785,6 +789,7 @@ export function MemberPage() {
   const members = useMembers(familyId);
   const invites = usePendingInvites(familyId, viewer?.isAdmin ?? false);
   const profile = useMemberProfile(familyId, memberId);
+  const data = useDataScreen([profile, members, summary, invites]);
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 
@@ -820,7 +825,7 @@ export function MemberPage() {
   const view =
     profile.data.status === 'pending' ? <PendingMember {...shared$} /> : profile.data.kind === 'dependent' ? <DependentProfile {...shared$} /> : <AdultProfile {...shared$} />;
   return (
-    <>
+    <DataStatusProvider status={data.status}>
       {view}
       <ConfirmDialog spec={dialog} onClose={() => setDialog(null)} />
       <ShareInviteDialog
@@ -831,6 +836,6 @@ export function MemberPage() {
         {...(shared?.title ? { title: shared.title } : {})}
         onClose={() => setShared(null)}
       />
-    </>
+    </DataStatusProvider>
   );
 }

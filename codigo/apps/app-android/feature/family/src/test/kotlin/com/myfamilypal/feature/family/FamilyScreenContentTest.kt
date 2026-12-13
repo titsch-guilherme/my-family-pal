@@ -65,7 +65,7 @@ class FamilyScreenContentTest {
     private fun count(text: String, substring: Boolean) = compose.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().size
     private fun exists(text: String, substring: Boolean = false) = assertTrue(count(text, substring) > 0, "esperava o texto \"$text\" na tela")
     private fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "não esperava o texto \"$text\" na tela")
-    private fun member(w: World, id: String) = show { MemberRoute(id, MemberViewModel(w.useCases, w.session)) }
+    private fun member(w: World, id: String) = show { MemberRoute(id, MemberViewModel(w.useCases, w.session, w.data)) }
 
     /** Lia com conta vinculada (a conta de teste de Pedro, sem outra família). */
     private fun linkLia(w: World) {
@@ -124,7 +124,7 @@ class FamilyScreenContentTest {
 
     private fun familyAsMember(): World {
         val w = World("u-marina")
-        show { FamilyRoute(FamilyViewModel(w.useCases)) }
+        show { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
         exists("Marina", substring = true)
         return w
     }
@@ -152,9 +152,28 @@ class FamilyScreenContentTest {
     @Test
     fun `administrador vê "Adicionar membro" e o lápis de renomear (controle dos testes do papel Membro)`() {
         val w = World()
-        show { FamilyRoute(FamilyViewModel(w.useCases)) }
+        show { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
         exists("Adicionar membro")
         compose.onNodeWithContentDescription("Renomear a família").assertExists()
+    }
+
+    @Test
+    fun `(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes`() {
+        val w = World()
+        linkLia(w)
+        w.state.currentUserId = "u-pedro"
+        show { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
+        exists("Quem gerencia a família são os administradores. Você vê só os nomes dos membros.")
+        exists("Administrador · seu responsável")
+        exists("Membro")
+        exists("Dependente · conta vinculada")
+        // Sem convites pendentes nem a situação dos outros membros.
+        absent("Pedro")
+        absent("Ana")
+        absent("Ativo")
+        absent("Convite expirado", substring = true)
+        absent("Adicionar membro")
+        compose.onNodeWithContentDescription("Renomear a família").assertDoesNotExist()
     }
 
     // ---------------------------------------------------------------- Perfil do dependente

@@ -36,8 +36,13 @@ enum T {
     static func familyMetaAdult(_ role: String) -> String { pick("Conta Google · \(role)", "Google account · \(role)") }
     static var familyMetaPendingOpen: String { pick("Convite compartilhado · aguardando", "Invite shared · waiting") }
     static var familyMetaPendingExpired: String { pick("Convite expirado · gere um novo", "Invite expired · create a new one") }
+    static var familyBadgeInviteFailedOne: String { pick("1 convite falhou", "1 invite failed") }
+    static func familyBadgeInviteFailedMany(_ count: String) -> String { pick("\(count) convites falharam", "\(count) invites failed") }
     static var familyMetaDependentGuardian: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
+    static var familyDependentViewIntro: String { pick("Quem gerencia a família são os administradores. Você vê só os nomes dos membros.", "The admins manage the family. You only see the members' names.") }
+    static var familyMetaYourGuardian: String { pick("Administrador · seu responsável", "Admin · your guardian") }
+    static var familyMetaDependentLinkedSelf: String { pick("Dependente · conta vinculada", "Dependent · linked account") }
     static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }
     static var familyListLabel: String { pick("Membros da família", "Family members") }
     static func createHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }
@@ -245,4 +250,10 @@ enum T {
     static var acceptNetworkTitle: String { pick("Não foi possível carregar o convite", "Couldn't load the invite") }
     static var acceptNetworkBody: String { pick("Verifique a conexão e tente de novo.", "Check your connection and try again.") }
     static var navigationCustomize: String { pick("Personalizar navegação", "Customize navigation") }
+    static var dataRefresh: String { pick("Atualizar", "Refresh") }
+    static var dataRefreshing: String { pick("Atualizando", "Refreshing") }
+    static var dataRefreshed: String { pick("Atualizado", "Updated") }
+    static func dataOfflineShowing(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time)", "Offline, showing data from \(time)") }
+    static func dataOfflinePull(_ time: String) -> String { pick("Sem conexão. Os dados são de \(time)", "Offline. Data is from \(time)") }
+    static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
 }

@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-tela-larga"
+tags:
+  - compartilhado
+  - tablet
+---
+# Família em tela larga: trilho (medium) ou gaveta (expanded, large) · tela NavegacaoPrincipal · estado padrao
+# Roda à parte, num tablet ou com a tela do emulador redimensionada; CAP = nav-rail ou nav-gaveta, SIZE = o tamanho.
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-${CAP}-${SIZE}

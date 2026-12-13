@@ -1,14 +1,14 @@
 ---
 id: CODIGO-INFRA
 status: em implementação
-deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 07-devops/infra-como-codigo, 02-requisitos-nao-funcionais/01-sistema/custos]
+deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 07-devops/infra-como-codigo, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [07-devops/ci-cd, codigo/ambiente-local]
-atualizado: 2026-12-09
+atualizado: 2026-12-12
 ---
 
 # codigo/infra
 
-Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). A app de ambiente (`bin/env.ts`) já existe para `dev`; a app `org`, `prod`, `agent`, `web-admin` e `observability` ainda não.
+Infraestrutura como código do My Family Pal em **AWS CDK v2 (TypeScript)** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Três apps: a de ambiente (`bin/env.ts`, hoje só `dev`), a da organização (`bin/org.ts`, conta de gerenciamento) e a das contas de suporte (`bin/platform.ts`, `mfp-security` e `mfp-shared`). Ainda faltam `envs/prod.ts` e as pilhas `agent`, `web-admin` e `observability`.
 
 ## Uso (dev)
 
@@ -30,35 +30,56 @@ Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (
 
 A documentação completa (princípios, configuração por ambiente, bootstrap, ordem de deploy, nomes e tags) está em [`07-devops/infra-como-codigo`](../../07-devops/infra-como-codigo/README.md). A arquitetura que este código implementa está em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md).
 
-## Estrutura esperada
+## Apps da organização e das contas de suporte (ADR-0001)
+
+| App | Pilha | Conta | O que tem |
+|---|---|---|---|
+| `org` | `mfp-org-structure` | gerenciamento | OUs e contas-membro (importadas, sempre retidas) |
+| `org` | `mfp-org-identity` | gerenciamento | Permission sets `ReadOnly`, `Developer`, `PlatformAdmin`, `SecurityAudit`, `BreakGlass` (1 h), `Billing` e as atribuições do administrador (as que existem são importadas) |
+| `org` | `mfp-org-billing` | gerenciamento | Budgets `mfp-dev-mensal` (US$ 20) e `mfp-prod-mensal` (US$ 50) e o Cost Anomaly Detection (US$ 5 e 40%), importados |
+| `org` | `mfp-org-services` | gerenciamento | Tipos de política (SCP, RCP, tag), acesso confiável de CloudTrail, GuardDuty, Access Analyzer, IAM e Identity Center, `mfp-security` como administradora delegada, gestão centralizada de root, StackSets da organização |
+| `org` | `mfp-org-guardrails` | gerenciamento | SCPs, RCPs e tag policy de `contas-e-isolamento` §2, anexadas conforme `guardrails.stage` (`detached` → `nonprod` → `all`; hoje `detached`) |
+| `org` | `mfp-org-baseline` | gerenciamento | StackSets `mfp-cdk-bootstrap` (security, shared, prod; a dev já tinha bootstrap manual) e `mfp-baseline` (OIDC do GitHub, `mfp-ci-plan`, `mfp-ci-deploy`, S3 Block Public Access da conta, encaminhamento de alarmes) em todas as contas-membro |
+| `org` | `mfp-org-management` | gerenciamento | OIDC e roles de CI da própria conta (Environment `org`), trilha organizacional `mfp-org-trail` e alarmes de root, BreakGlass e mudanças na organização |
+| `platform` | `mfp-security-audit` | `mfp-security` | Bucket de log archive com chave KMS (1 ano), GuardDuty da organização (só a proteção básica), Access Analyzer da organização, barramento e tópico de alarmes por e-mail |
+| `platform` | `mfp-shared-dns` | `mfp-shared` | Zona apex `my-family-pal.com`, delegação NS de `dev`, CAA e a role `mfp-dns-prod-writer`. Não muda nada na internet até a troca de servidores de nome no GoDaddy |
+
+Valores privados (IDs de conta, OUs, Identity Center, e-mails) vêm do `.env` da raiz (modelo em [`.env.example`](../../.env.example)); `scripts/org-import-mapping.ts --env` descobre a maioria. Com `MFP_PLACEHOLDER_IDS=1` (testes e CI de PR) tudo vira ID fictício. Primeira execução, import e ordem de deploy: [`07-devops/infra-como-codigo` §4.1](../../07-devops/infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy).
+
+## Estrutura
 
 ```
 codigo/infra/
-├── bin/          org.ts (organização) · env.ts (um ambiente, -c env=<nome>)
-├── envs/         _schema.ts · org.ts · dev.ts · prod.ts   (região us-east-1, budget, auth.restrictToAllowlist)
-├── lib/          org (inclui Budgets) · baseline · security · shared · edge · identity · data · messaging
-│                 api · services/<servico> · agent · web · observability · constructs
-├── aspects/      tags obrigatórias, retenção de logs, regras cdk-nag
-└── test/         asserções e snapshots por pilha
+├── bin/          env.ts (um ambiente, -c env=<nome>) · org.ts (organização) · platform.ts (security e shared)
+├── envs/         _schema.ts · dev.ts · _org-schema.ts · org.ts · _vars.ts (valores do .env e IDs fictícios)
+├── lib/          dns · data · messaging · identity · api · edge · services/<servico> (ambiente)
+│                 org/ (estrutura, Identity Center, billing, serviços, guardrails, StackSets, gerenciamento)
+│                 baseline/ (template do StackSet, acesso de CI, eventos de segurança, template do cdk bootstrap)
+│                 platform/ (auditoria na mfp-security, DNS apex na mfp-shared)
+├── aspects/      tags obrigatórias
+├── scripts/      org-import-mapping.ts (mapeamento do cdk import, fora do repositório)
+└── test/         asserções das apps org e platform (vitest)
 ```
 
-## Comandos (previstos)
+## Comandos
 
-Na CI, estes comandos rodam no `ci-infra.yml` (synth, `cdk-nag`, diff) e os deploys nos `deploy-dev.yml`/`deploy-prod.yml` via `_cdk-deploy.yml` ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md); ainda não criados). Esta pasta ainda **não** é pacote do workspace pnpm de `codigo/` (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)). Os comandos abaixo usam `npm`/`npx` como referência; se a IaC entrar no workspace, viram `pnpm --filter <pacote-da-infra> ...` com o lockfile único e Node 26.14.0.
+Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR via `mfp-ci-plan`, drift semanal), `deploy-dev.yml`, `deploy-prod.yml` e `deploy-platform.yml` via `_cdk-deploy.yml` ([`07-devops/ci-cd`](../../07-devops/ci-cd/README.md) §3.5). Localmente, em `codigo/infra`:
 
 | Ação | Comando |
 |---|---|
-| Sintetizar um ambiente | `npx cdk synth -c env=dev` |
-| Ver diferenças | `npx cdk diff -c env=prod` (role de plan via SSO/OIDC) |
-| Implantar (só pelo pipeline em `prod`) | `npx cdk deploy -c env=dev --all` |
-| Testes | `npm test` |
-| App da organização | `npx cdk deploy -a "npx ts-node bin/org.ts"` (conta `mfp-management`, aprovação manual) |
+| Testes e tipos | `pnpm test` · `pnpm typecheck` |
+| Synth (com `cdk-nag` em org e platform) | `pnpm synth` · `pnpm synth:org` · `pnpm synth:platform` |
+| Diff da organização | `npx cdk diff -a "node bin/org.ts" --profile <admin da gerenciamento>` |
+| Mapeamento do import | `node scripts/org-import-mapping.ts --profile <admin da gerenciamento> --out <pasta fora do repositório>` |
+| Atualizar o template do bootstrap | `pnpm bootstrap-template` (ao subir a versão do `aws-cdk`) |
 
 ## Regras
 
 - Ambiente é parâmetro: nada específico de ambiente fora de `envs/`.
 - Nenhum segredo neste diretório; o CDK cria recursos de segredo vazios e o valor é inserido fora do código.
-- Toda pilha recebe as tags obrigatórias e passa no `cdk-nag`.
+- Toda pilha recebe as tags obrigatórias; as apps `org` e `platform` passam no `cdk-nag` (achado sem justificativa falha o synth; a app de ambiente ainda não roda o `cdk-nag`).
+- Recursos importados da organização (OUs, contas, permission sets, Budgets) são sempre retidos: apagar a pilha nunca fecha conta nem remove OU. Os IDs lógicos de `lib/org/ids.ts` não mudam.
+- SCP/RCP só sobe de estágio (`guardrails.stage`) com o ok explícito do responsável.
 - Recursos com estado ficam em pilhas separadas, com retenção e proteção contra exclusão em `prod`.
 - Definições de tabela e de assinatura de eventos dos serviços são as mesmas lidas pelo [ambiente local](../ambiente-local/README.md) (ADR-0035), para não divergirem.
 - E-mails da allowlist de `dev` não entram aqui: o CDK cria o parâmetro SSM vazio.

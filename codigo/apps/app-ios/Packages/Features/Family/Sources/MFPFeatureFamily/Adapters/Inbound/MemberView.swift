@@ -34,11 +34,13 @@ struct MemberView: View {
                 MfpScreen { content } dock: {
                     if case .ready(let c) = model.state, c.member.status == .pending { pendingDock(c) }
                 }
+                .refreshable { await model.userRefresh() }
+                .dataStatus(model, hasData: model.state.value != nil)
                 .mfpTopBar(title, backLabel: T.commonBack)
                 .mfpHidesTabBarOnPhone()
             }
         }
-        .task { await model.refresh() }
+        .task { await model.load() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
         .confirmHost($confirm)
         .nameDialog(model.state.value?.member.status == .pending ? T.pendingFixName : T.adultEditName, isPresented: $renaming,

@@ -1,0 +1,104 @@
+# Deploy of the organization (`org` app, management account) and of the support accounts (`platform` app: mfp-security,
+# mfp-shared) (ADR-0001, 07-devops/ci-cd §3.5). Always manual: synth, `cdk diff` in the run summary through
+# `mfp-ci-plan`, then deploy after approval in the GitHub Environment `org` or `platform`.
+# Guardrail (SCP/RCP) rollout stages and the first `cdk import` are not done here: see 07-devops/infra-como-codigo §4.1.
+name: deploy-platform
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to deploy
+        required: true
+        type: choice
+        options: [org, security, shared]
+      stacks:
+        description: Stacks (default = all of the target)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-platform-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: plan (${{ inputs.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      account-key: ${{ steps.target.outputs.account-key }}
+      environment: ${{ steps.target.outputs.environment }}
+      stacks: ${{ steps.target.outputs.stacks }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: target
+        name: Target
+        env:
+          TARGET: ${{ inputs.target }}
+          STACKS: ${{ inputs.stacks }}
+        run: |
+          case "$TARGET" in
+            org) app="node bin/org.ts"; key=MFP_AWS_ACCOUNT_MANAGEMENT; environment=org; default="--all" ;;
+            security) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SECURITY; environment=platform; default="mfp-security-audit" ;;
+            shared) app="node bin/platform.ts"; key=MFP_AWS_ACCOUNT_SHARED; environment=platform; default="mfp-shared-dns" ;;
+          esac
+          { echo "app=$app"; echo "account-key=$key"; echo "environment=$environment"; echo "stacks=${STACKS:-$default}"; } >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/infra-setup
+        with:
+          dotenv: ${{ secrets.MFP_DOTENV }}
+          bundles: 'false'
+      - name: Synth and encrypt
+        working-directory: codigo/infra
+        env:
+          KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+        run: |
+          npx cdk synth -a "${{ steps.target.outputs.app }}" -q -o cdk.out
+          tar -c cdk.out | openssl enc -aes-256-cbc -pbkdf2 -pass env:KEY -out cdk.out.tar.enc
+      - id: account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+          KEY: ${{ steps.target.outputs.account-key }}
+        run: echo "id=$(printf '%s\n' "$DOTENV" | sed -n "s/^${KEY}=//p")" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-plan
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - name: cdk diff (shown in the run summary before the approval)
+        working-directory: codigo/infra
+        run: |
+          set -o pipefail
+          npx cdk diff --app cdk.out ${{ steps.target.outputs.stacks }} --method template --no-color 2>&1 \
+            | sed -E 's/[0-9]{12}/<account>/g; s/(o-|r-|ou-)[a-z0-9-]{4,}/\1<id>/g; s/ssoins-[a-f0-9]{16}/ssoins-<id>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
+            | tee diff.txt
+          { echo '```'; tail -c 60000 diff.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cdk-out-${{ inputs.target }}-${{ github.run_id }}
+          path: codigo/infra/cdk.out.tar.enc
+          retention-days: 7
+
+  deploy:
+    name: deploy
+    needs: [plan]
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: ./.github/workflows/_cdk-deploy.yml
+    with:
+      environment: ${{ needs.plan.outputs.environment }}
+      artifact: cdk-out-${{ inputs.target }}-${{ github.run_id }}
+      account-key: ${{ needs.plan.outputs.account-key }}
+      stacks: ${{ needs.plan.outputs.stacks }}
+    secrets:
+      MFP_DOTENV: ${{ secrets.MFP_DOTENV }}
+      MFP_ARTIFACT_KEY: ${{ secrets.MFP_ARTIFACT_KEY }}

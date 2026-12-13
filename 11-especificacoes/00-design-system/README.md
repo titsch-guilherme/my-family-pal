@@ -3,7 +3,7 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Specs de implementação — design system
@@ -36,6 +36,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | MealCard |  |  | [AF](MealCard/web-app.md) |
 | NavigationRail | [EI](NavigationRail/app-android.md) | [EI](NavigationRail/app-ios.md) | [EI](NavigationRail/web-app.md) |
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
+| SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |

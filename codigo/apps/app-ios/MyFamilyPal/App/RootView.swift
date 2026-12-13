@@ -37,7 +37,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: $router.showingAccount) {
             NavigationStack { dependencies.account.makeProfileView(navigator: router) }
         }
-        .sheet(isPresented: $router.showingNavigationSettings) {
+        .fullScreenCover(isPresented: $router.showingNavigationSettings) {
             CustomizeNavigationView(router: router)
         }
         .sheet(isPresented: $router.showingMore) { moreSheet }
@@ -76,7 +76,7 @@ struct RootView: View {
     private static let moreId = "more"
 
     private var barSelection: String {
-        arranged.more.contains(router.selectedTab) ? Self.moreId : router.selectedTab.rawValue
+        Destination.barCurrent(router.selectedTab, in: arranged.drawer)?.rawValue ?? Self.moreId
     }
 
     private func onSelect(_ item: MfpNavItem) {
@@ -86,11 +86,11 @@ struct RootView: View {
 
     private var shell: some View {
         GeometryReader { geo in
-            let width = geo.size.width
+            let form = NavigationForm.forWidth(geo.size.width)
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
-                    if width >= 600 {
-                        let drawer = width >= 1200
+                    if form != .bar {
+                        let drawer = form == .drawer
                         MfpNavRail(
                             items: drawer ? arranged.drawer.map(item) : barItems,
                             selected: drawer ? router.selectedTab.rawValue : barSelection,
@@ -116,7 +116,7 @@ struct RootView: View {
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
-                if width < 600 && router.atRoot && !keyboardOpen {
+                if router.showsBar(form: form, keyboardOpen: keyboardOpen) {
                     MfpTabBar(items: barItems, selected: barSelection, label: AppText.shellMainNavigation, onSelect: onSelect)
                 }
             }

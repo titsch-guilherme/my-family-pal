@@ -47,6 +47,13 @@ const val NAME_MAX_LENGTH = 60
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 object FamilyRules {
+    /**
+     * Convites que falharam e exigem ação do administrador (RF-APP-NAV-006, RN-APP-NAV-007): os expirados, que ele
+     * precisa gerar de novo. Quem não é administrador não resolve convite, então não vê selo.
+     */
+    fun failedInviteCount(invites: List<PendingInvite>, isAdmin: Boolean): Int =
+        if (isAdmin) invites.count { it.state == InviteState.Expired } else 0
+
     fun normalizeName(value: String): String = value.trim().replace(Regex("\\s+"), " ")
     fun isValidName(value: String): Boolean = normalizeName(value).let { it.isNotEmpty() && it.length <= NAME_MAX_LENGTH }
     fun firstName(name: String): String = name.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
@@ -74,6 +81,19 @@ object FamilyRules {
 
     /** Um dependente abre só o próprio perfil (RN-IDF-MEMBRO-012). */
     fun canOpen(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
+
+    /**
+     * Membros que a lista mostra. O dependente vê só os nomes: sem convites pendentes, os adultos primeiro e ele
+     * por último (InicioDependente, estado `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+     */
+    fun visibleMembers(viewer: Viewer, members: List<MemberItem>): List<MemberItem> {
+        if (!viewer.isDependent) return members
+        val visible = members.filter { it.status != MemberStatus.Pending }
+        return visible.filter { it.memberId != viewer.memberId } + visible.filter { it.memberId == viewer.memberId }
+    }
+
+    /** O dependente vê o Badge de situação só na própria linha. */
+    fun showsStatusBadge(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
 }
 
 /** Porta para o servico-identidade-familia (queries e commands de `codigo/contratos/family`). */

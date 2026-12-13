@@ -1,0 +1,60 @@
+# Deploy to prod (07-devops/ci-cd §4, ADR-0009): manual, with the SHA that went through deploy-dev. Deploys the very
+# assembly synthesized by that run (no rebuild) after approval in the GitHub Environment `prod` (required reviewer: the
+# product owner). Needs envs/prod.ts: until it exists, deploy-dev produces no prod assembly and this workflow stops at
+# the check.
+name: deploy-prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit of main already deployed to dev
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run-id: ${{ steps.run.outputs.id }}
+    steps:
+      - id: run
+        name: Successful deploy-dev for the SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-dev.yml/runs?head_sha=${SHA}&status=success" --jq '.workflow_runs[0].id')
+          if [ -z "$id" ] || [ "$id" = "null" ]; then echo "::error::No successful deploy-dev run for ${SHA}."; exit 1; fi
+          count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/artifacts" --jq "[.artifacts[] | select(.name == \"cdk-out-prod-${SHA}\" and (.expired | not))] | length")
+          if [ "$count" != "1" ]; then echo "::error::Run ${id} has no prod assembly (envs/prod.ts missing or artifact expired)."; exit 1; fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: deploy
+    needs: [check]
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: ./.github/workflows/_cdk-deploy.yml
+    with:
+      environment: prod
+      artifact: cdk-out-prod-${{ inputs.sha }}
+      run-id: ${{ needs.check.outputs.run-id }}
+      account-key: MFP_AWS_ACCOUNT_PROD
+    secrets:
+      MFP_DOTENV: ${{ secrets.MFP_DOTENV }}
+      MFP_ARTIFACT_KEY: ${{ secrets.MFP_ARTIFACT_KEY }}

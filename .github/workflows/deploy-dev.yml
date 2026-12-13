@@ -1,0 +1,72 @@
+# Deploy to dev after a merge in main (07-devops/ci-cd §4, ADR-0009). Synthesizes the cloud assembly once per SHA,
+# for dev and, when envs/prod.ts exists, for prod (promoted later by deploy-prod.yml without a new synth), then deploys
+# dev through `_cdk-deploy.yml`. The G2 gate (smoke, E2E, assistant evaluation) joins when those suites exist.
+# Runs only once the CI roles exist (repository variable MFP_CI_AWS_READY=true).
+name: deploy-dev
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - codigo/infra/**
+      - codigo/servicos/servicos-cqrs/**
+      - codigo/pacotes/service-kit/**
+      - codigo/contratos/**
+      - codigo/pnpm-lock.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  synth:
+    name: synth
+    if: vars.MFP_CI_AWS_READY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+        with:
+          dotenv: ${{ secrets.MFP_DOTENV }}
+      - name: Synth and encrypt
+        working-directory: codigo/infra
+        env:
+          KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+        run: |
+          for env in dev prod; do
+            [ -f "envs/${env}.ts" ] || continue
+            npx cdk synth -c env="${env}" -c version="${GITHUB_SHA}" -q -o "out-${env}/cdk.out"
+            tar -C "out-${env}" -c cdk.out | openssl enc -aes-256-cbc -pbkdf2 -pass env:KEY -out "out-${env}/cdk.out.tar.enc"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cdk-out-dev-${{ github.sha }}
+          path: codigo/infra/out-dev/cdk.out.tar.enc
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cdk-out-prod-${{ github.sha }}
+          path: codigo/infra/out-prod/cdk.out.tar.enc
+          retention-days: 30
+          if-no-files-found: ignore
+
+  deploy:
+    name: deploy
+    needs: [synth]
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: ./.github/workflows/_cdk-deploy.yml
+    with:
+      environment: dev
+      artifact: cdk-out-dev-${{ github.sha }}
+      account-key: MFP_AWS_ACCOUNT_DEV
+    secrets:
+      MFP_DOTENV: ${{ secrets.MFP_DOTENV }}
+      MFP_ARTIFACT_KEY: ${{ secrets.MFP_ARTIFACT_KEY }}

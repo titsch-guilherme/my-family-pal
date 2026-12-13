@@ -31,11 +31,9 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItemColors
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -45,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
@@ -102,6 +101,12 @@ private fun itemColors(module: MfpModule?): NavigationSuiteItemColors {
     )
 }
 
+/** Tags de teste das formas da navegação (RF-APP-NAV-002); a gaveta é a que não tem barra nem rail. */
+object MfpNavTags {
+    const val TAB_BAR = "mfp-tab-bar"
+    const val RAIL = "mfp-nav-rail"
+}
+
 /**
  * Navegação principal adaptativa: TabBar (`compact`), NavigationRail (`medium`/`expanded`) e rail expandido (`large`+),
  * sobre `bg-surface`. Rótulos sempre visíveis, 700 no ativo. `visible = false` esconde a navegação (fluxos de entrada);
@@ -126,7 +131,12 @@ fun MfpNavigationSuite(
     val colorsByModule = listOf<MfpModule?>(null, *MfpModule.entries.toTypedArray()).associateWith { itemColors(it) }
     // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).
     val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    val adaptive = if (windowWidth >= 1200.dp) NavigationSuiteType.NavigationDrawer else NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
+    // Só a largura decide (RF-APP-NAV-002 C02/C04): celular em paisagem, com altura compact, também usa o rail.
+    val adaptive = when {
+        windowWidth >= 1200.dp -> NavigationSuiteType.NavigationDrawer
+        windowWidth >= 600.dp -> NavigationSuiteType.NavigationRail
+        else -> NavigationSuiteType.NavigationBar
+    }
     // The TabBar shows only at the main destinations (detail screens take the whole height); the rail stays.
     val layoutType = if (!visible || (adaptive == NavigationSuiteType.NavigationBar && !showTabBar)) NavigationSuiteType.None else adaptive
     if (layoutType == NavigationSuiteType.NavigationBar) {
@@ -183,7 +193,7 @@ fun MfpNavigationSuite(
 @Composable
 fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier) {
     val c = MfpTheme.colors
-    Column(modifier.fillMaxWidth().background(c.bgSurface)) {
+    Column(modifier.fillMaxWidth().background(c.bgSurface).testTag(MfpNavTags.TAB_BAR)) {
         HorizontalDivider(color = c.borderDefault)
         Row(
             Modifier.fillMaxWidth().selectableGroup().navigationBarsPadding().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
@@ -200,7 +210,7 @@ fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (
 @Composable
 fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier) {
     val c = MfpTheme.colors
-    Row(modifier.fillMaxHeight().background(c.bgSurface)) {
+    Row(modifier.fillMaxHeight().background(c.bgSurface).testTag(MfpNavTags.RAIL)) {
         Column(
             Modifier
                 .width(79.dp)

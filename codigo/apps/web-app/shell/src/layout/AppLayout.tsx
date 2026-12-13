@@ -5,7 +5,7 @@
 // último lugar de cada destino e tocar no destino atual.
 
 import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
-import { arrangeDestinations, destinationOf, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
+import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, type DestinationSectionsValue } from '@mfp/web-navigation/react';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
@@ -56,7 +56,7 @@ export function AppLayout() {
   const { bar, more } = arrangeDestinations(destinations);
   const drawer = sizeClass === 'large' || sizeClass === 'xlarge';
   const shown = drawer ? destinations : bar;
-  const currentInMore = !drawer && !!current && more.some((d) => d.id === current.id);
+  const currentInMore = !drawer && isCurrentInMore(destinations.map((d) => d.id), current?.id);
 
   useEffect(() => setMoreOpen(false), [pathname]);
 

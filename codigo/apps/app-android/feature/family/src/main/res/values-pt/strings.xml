@@ -29,8 +29,13 @@
     <string name="family_meta_adult">Conta Google · %1$s</string>
     <string name="family_meta_pending_open">Convite compartilhado · aguardando</string>
     <string name="family_meta_pending_expired">Convite expirado · gere um novo</string>
+    <string name="family_badge_invite_failed_one">1 convite falhou</string>
+    <string name="family_badge_invite_failed_many">%1$s convites falharam</string>
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
+    <string name="family_dependent_view_intro">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</string>
+    <string name="family_meta_your_guardian">Administrador · seu responsável</string>
+    <string name="family_meta_dependent_linked_self">Dependente · conta vinculada</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>
     <string name="family_list_label">Membros da família</string>
 
@@ -248,4 +253,11 @@
     <string name="accept_network_body">Verifique a conexão e tente de novo.</string>
 
     <string name="navigation_customize">Personalizar navegação</string>
+
+    <string name="data_refresh">Atualizar</string>
+    <string name="data_refreshing">Atualizando</string>
+    <string name="data_refreshed">Atualizado</string>
+    <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
+    <string name="data_offline_pull">Sem conexão. Os dados são de %1$s</string>
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
 </resources>

@@ -11,6 +11,13 @@ struct FamilyListView: View {
     /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
     @State var renaming = false
 
+    private var addLabel: some View {
+        HStack(spacing: MfpSpace.s2) {
+            StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
+            Text(T.familyAdd)
+        }
+    }
+
     var body: some View {
         Group {
             switch model.state {
@@ -24,15 +31,13 @@ struct FamilyListView: View {
                 // As in the prototype: help text and the member cards (8 pt apart) in a 560 pt column, 12 pt between
                 // blocks; "Adicionar membro" anchored in the ActionDock.
                 MfpScreen(maxWidth: 560, spacing: MfpSpace.s3) {
-                    if data.viewer.isAdmin {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                    }
+                    FamilyHelp(viewer: data.viewer)
                     VStack(spacing: MfpSpace.s2) {
-                        ForEach(data.members) { member in
+                        ForEach(FamilyRules.visibleMembers(data.viewer, data.members)) { member in
                             let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
                                                   meta: memberMeta(member, viewer: data.viewer, invites: data.invites)) {
                                 MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
-                            } trailing: { StatusBadge(member: member) }
+                            } trailing: { StatusBadge(member: member, viewer: data.viewer) }
                             if FamilyRules.canOpen(data.viewer, member) {
                                 NavigationLink(value: Route.familyMember(id: member.memberId)) { row }.buttonStyle(.plain)
                             } else {
@@ -43,17 +48,21 @@ struct FamilyListView: View {
                 } dock: {
                     if data.viewer.isAdmin {
                         MfpActionDock {
-                            NavigationLink(value: Route.familyAdd) {
-                                HStack(spacing: MfpSpace.s2) {
-                                    StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
-                                    Text(T.familyAdd)
-                                }
+                            if model.isOnline {
+                                NavigationLink(value: Route.familyAdd) { addLabel }
+                                    .buttonStyle(.mfp(.primary, large: true))
+                            } else {
+                                // RF-APP-DADOS-004 C01: indisponível sem conexão; tocar explica.
+                                Button { model.requireOnline() } label: { addLabel }
+                                    .buttonStyle(.mfp(.primary, large: true))
+                                    .opacity(0.4)
+                                    .accessibilityAddTraits(.isButton)
+                                    .accessibilityValue(T.dataOfflineAction)
                             }
-                            .buttonStyle(.mfp(.primary, large: true))
                         }
                     }
                 }
-                .refreshable { await model.refresh() }
+                .refreshable { await model.userRefresh() }
                 .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: data.family.name, help: T.familyRenameHelp) { name in
                     await model.rename(name)
                 }
@@ -63,11 +72,13 @@ struct FamilyListView: View {
         // TopBar grande da tela raiz: o nome da família como sobrelinha e "Renomear" (lápis) para administradores.
         .mfpTopBar(T.familyTitle, overline: model.state.value?.family.name, large: true, back: false) {
             if model.state.value?.viewer.isAdmin == true {
-                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { renaming = true }
+                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if model.requireOnline() { renaming = true } }
+                    .opacity(model.isOnline ? 1 : 0.4)
             }
         }
+        .dataStatus(model, hasData: model.state.value != nil)
         .modifier(ToastOverlay(flash: model.flash))
-        .task { await model.refresh() }
+        .task { await model.load() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
     }
 }

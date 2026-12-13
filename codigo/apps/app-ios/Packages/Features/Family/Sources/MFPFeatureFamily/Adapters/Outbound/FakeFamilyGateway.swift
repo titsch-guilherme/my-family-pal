@@ -37,6 +37,8 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     /// Usuário da persona "nova" dos testes E2E e das capturas: Guilherme ainda sem família.
     public static let personaNova = "u-persona-nova"
+    /// Usuário da persona "dependente" (RF-APP-NAV-008): a Lia com a conta vinculada de dependente.
+    public static let personaDependente = "u-lia"
     public static let pedroToken = "token-pedro-0000000000000"
     public static let anaToken = "token-ana-00000000000000000"
 
@@ -69,12 +71,14 @@ public actor FakeFamilyGateway: FamilyGateway {
         ]
         // Persona "nova" dos testes E2E (ADR-0044): pessoa sem família (os termos ficam com o FakeAccountGateway).
         if currentUserId == Self.personaNova { users[Self.personaNova] = User(Self.personaNova, "Guilherme Silva", "nova@example.test") }
+        let liaLinked = currentUserId == Self.personaDependente
+        if liaLinked { users[Self.personaDependente] = User(Self.personaDependente, "Lia Silva", "lia@example.test", familyId: "f-1") }
         families = ["f-1": Family("f-1", "Família de Guilherme", [
             Member("m-guilherme", "Guilherme", .adult, .admin, .active, userId: "u-guilherme"),
             Member("m-marina", "Marina", .adult, .member, .active, userId: "u-marina"),
             Member("m-pedro", "Pedro", .adult, .member, .pending),
             Member("m-ana", "Ana", .adult, .member, .pending),
-            Member("m-lia", "Lia", .dependent, nil, .active),
+            Member("m-lia", "Lia", .dependent, nil, .active, userId: liaLinked ? Self.personaDependente : nil),
         ], [
             Invite("i-pedro", .join, "m-pedro", Self.pedroToken, "open", days(5)),
             Invite("i-ana", .join, "m-ana", Self.anaToken, "open", days(-3)),
@@ -85,6 +89,10 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func setCurrentUser(_ id: String) { currentUserId = id }
     public func setRecentSignIn(_ value: Bool) { recentSignIn = value }
+    /// Leituras da família (cada carga começa por `getMyContext`) e queda de rede simulada (RF-APP-DADOS, testes).
+    public private(set) var contextReads = 0
+    public var networkDown = false
+    public func setNetworkDown(_ value: Bool) { networkDown = value }
     public func member(_ id: String, in familyId: String = "f-1") -> Member? { families[familyId]?.members.first { $0.memberId == id } }
     public func familyId(ofUser id: String) -> String? { users[id]?.familyId }
     public func linkAccount(memberId: String, userId: String) {
@@ -152,6 +160,8 @@ public actor FakeFamilyGateway: FamilyGateway {
     // MARK: Queries
 
     public func getMyContext() async throws -> MyContext? {
+        contextReads += 1
+        if networkDown { throw FamilyError(.network) }
         guard let user = users[currentUserId] else { return nil }
         let f = user.familyId.flatMap { families[$0] }
         let m = f?.members.first { $0.userId == user.userId }

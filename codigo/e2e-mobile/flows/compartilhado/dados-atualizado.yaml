@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "[RF-APP-DADOS-002] dados-atualizado"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Puxar para atualizar no topo da lista: ao terminar, a tela fica no mesmo lugar · tela DadosEConexao · estado atualizado
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- swipe:
+    start: 50%, 35%
+    end: 50%, 75%
+    duration: 600
+- extendedWaitUntil:
+    visible: "Marina"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-dados-atualizado-compact
