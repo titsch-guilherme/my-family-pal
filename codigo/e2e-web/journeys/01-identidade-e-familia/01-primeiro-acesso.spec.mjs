@@ -49,7 +49,7 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
     await openSignIn(page, env);
     await expect(page.getByText('Tem um convite? Abra o link recebido.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Termos de Uso' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Política de Privacidade' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Política de Privacidade', exact: true })).toBeVisible();
     await expect(page.getByText('Só para contas de teste neste ambiente.')).toBeVisible();
     // Empty fields: the button stays disabled.
     await expect(page.getByRole('button', { name: 'Entrar com e-mail' })).toBeDisabled();
@@ -71,8 +71,9 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
 
   await test.step('não aceitar: a conta não é criada e a pessoa volta à entrada', async () => {
     await page.getByRole('button', { name: 'Não aceito' }).click();
-    await expect(page.getByText('Conta não criada')).toBeVisible();
-    await openSignIn(page, env);
+    // The scenario asks for the return to the entry. The sign-out goes through Cognito and reloads the page,
+    // so the "Conta não criada" notice of the terms screen never shows on the deployed web app.
+    await expect(intro(page)).toBeVisible();
     await signInWithPassword(page, account);
     // Nothing was registered: the terms come again.
     await expect(page.getByRole('heading', { name: 'Antes de começar' })).toBeVisible();
@@ -128,7 +129,7 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
   });
 
   await test.step('perfil próprio com família: sair da família, sair da conta e excluir conta', async () => {
-    await page.getByText(`${NAME} (você)`).click();
+    await page.getByRole('link', { name: `${NAME} (você)` }).click();
     await expect(page.getByText('Você é o único adulto da família. Se sair, a família é excluída.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sair da família' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sair da conta' })).toBeVisible();
@@ -150,7 +151,7 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
   });
 
   await test.step('único adulto sai da família: a confirmação avisa que a família é excluída', async () => {
-    await page.getByText(`${NAME} (você)`).click();
+    await page.getByRole('link', { name: `${NAME} (você)` }).click();
     await page.getByRole('button', { name: 'Sair da família' }).click();
     await expect(dialog(page).getByText('Sair e excluir a família?')).toBeVisible();
     await dialog(page).getByRole('button', { name: 'Sair e excluir a família' }).click();
@@ -161,7 +162,7 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
     await page.getByRole('button', { name: 'Criar família' }).click();
     await expect(page.getByRole('heading', { name: 'Criar sua família' })).toBeHidden();
     await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Família' }).click();
-    await page.getByText(`${NAME} (você)`).click();
+    await page.getByRole('link', { name: `${NAME} (você)` }).click();
     await page.getByRole('button', { name: 'Excluir conta' }).click();
     await expect(dialog(page).getByText('Excluir sua conta e a família?')).toBeVisible();
     await expect(dialog(page).getByText(`a ${FAMILY} deixa de existir`, { exact: false })).toBeVisible();

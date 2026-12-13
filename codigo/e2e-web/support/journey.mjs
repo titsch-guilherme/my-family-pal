@@ -30,7 +30,7 @@ export const openSignIn = async (page, env) => {
 
 /** Types the e-mail and password of a test account in the sign-in form of the dev environment (RF-IDF-TESTE-002). */
 export const signInWithPassword = async (page, account, password = account.password) => {
-  await page.getByLabel('E-mail').fill(account.email);
-  await page.getByLabel('Senha').fill(password);
+  await page.getByLabel('E-mail', { exact: true }).fill(account.email);
+  await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
 };
