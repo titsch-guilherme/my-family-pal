@@ -130,14 +130,14 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         snackbarAboveDock = true,
         scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
-        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && o.nextDay?.workout != null) ({
+        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || (ui.workoutId != null && ui.day != null))) ({
             val text = when {
-                ui.dayTab && !wide -> stringResource(R.string.workouts_start_this)
+                ui.workoutId != null || (ui.dayTab && !wide) -> stringResource(R.string.workouts_start_this)
                 weekly -> stringResource(R.string.workouts_start)
                 else -> stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
             }
             MfpActionDock(withTabBar = true) {
-                MfpButton(text, { if (ui.dayTab && !wide) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
+                MfpButton(text, { if (ui.workoutId != null || (ui.dayTab && !wide)) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
             }
         }) else null,
     ) {
@@ -200,8 +200,8 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
         )
         return
     }
-    val plan = o.plan ?: return
-    PlanCard(plan.name, planMeta(o), vm::openPlanMenu)
+    // Workouts without a plan (DEC-192): no plan card; the overview offers "Criar plano" and lists them.
+    o.plan?.let { PlanCard(it.name, planMeta(o), vm::openPlanMenu) }
     if (wide) {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.width(380.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { Overview(o, ui, vm) }
@@ -212,6 +212,7 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
         val weekday = o.days.getOrNull(ui.dayPosition ?: -1)?.weekday
         val dayLabel = when {
             day == null -> stringResource(R.string.workouts_day_detail)
+            ui.workoutId != null -> day.name
             weekday != null -> stringResource(R.string.health_join_dot, weekdayShort(weekday), day.name)
             else -> stringResource(R.string.workouts_day_tab, ui.dayNumber ?: 0, day.name)
         }
@@ -320,7 +321,14 @@ private fun OngoingBanner(title: String, body: String, action: String, onAction:
 
 @Composable
 private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel) {
-    if (o.plan?.model == PlanModel.Weekly) {
+    if (o.plan == null) {
+        // Workouts but no plan (web: "Criar plano" and the list under "Treinos").
+        MfpButton(stringResource(R.string.workouts_create_plan), vm::openCreatePlan, style = MfpButtonStyle.Outline, modifier = Modifier.fillMaxWidth())
+        OtherWorkouts(stringResource(R.string.nav_workouts_section), o, ui, vm)
+        MfpButton(stringResource(R.string.workouts_add_workout), { vm.newWorkout(asPlan = false) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
+        return
+    }
+    if (o.plan.model == PlanModel.Weekly) {
         WeekStrip(o)
         val next = o.nextDay?.workout
         val whenText = nextWhen(o)
@@ -336,6 +344,37 @@ private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.newWorkout(asPlan = false) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
         MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
+    }
+    if (o.others.isNotEmpty()) OtherWorkouts(stringResource(R.string.workouts_other_workouts), o, ui, vm)
+}
+
+/** Workouts outside the plan (DEC-192): number, name, meta and when it was last done; opens its detail. */
+@Composable
+private fun OtherWorkouts(title: String, o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel) {
+    val c = MfpTheme.colors
+    Text(title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold), color = c.textPrimary, modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        o.others.forEachIndexed { i, w ->
+            val shape = RoundedCornerShape(16.dp)
+            val selected = ui.workoutId == w.id
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .background(c.bgSurface, shape)
+                    .border(if (selected) 2.5.dp else 1.5.dp, if (selected) c.actionPrimaryBg else c.borderDefault, shape)
+                    .clickable(role = Role.Button, onClick = { vm.openWorkout(w.id) })
+                    .padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DayNumber(i + 1, false)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(w.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
+                    Text(dayMeta(w, ui.vocabulary), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+                }
+                w.lastSessionOn?.let { Text(daysAgo(it, o.today), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Normal), color = c.textSecondary) }
+            }
+        }
     }
 }
 
@@ -459,7 +498,8 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
     var muscles by remember { mutableStateOf(false) }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
         val weekday = ui.overview.days.getOrNull(ui.dayPosition ?: -1)
-        if (weekday?.weekday != null) WeekdayTile(weekday.weekday, weekday.time, rest = false) else DayNumber(ui.dayNumber ?: 1)
+        val otherIndex = ui.workoutId?.let { id -> ui.overview.others.indexOfFirst { it.id == id } }?.takeIf { it >= 0 }
+        if (weekday?.weekday != null) WeekdayTile(weekday.weekday, weekday.time, rest = false) else DayNumber(otherIndex?.plus(1) ?: ui.dayNumber ?: 1)
         Column(Modifier.weight(1f)) {
             Text(day.name, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, lineHeight = 26.4.sp), modifier = Modifier.semantics { heading() })
             val n = day.exercises.size

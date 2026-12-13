@@ -91,6 +91,16 @@ DIAGRAMS = [
         ("profile", "edit", ""), ("profile", "leave", ""), ("profile", "signout", ""), ("profile", "delete", ""),
         ("signout", "intro", "confirma"),
     ]),
+    ("Identidade", "05. Sobre o app", "Aberta pelo item no fim da tela Família. Ainda não há fluxo documentado: segue a tela SobreApp (RF-IDF-SOBRE-001 a -006).", [
+        S("family", 0, 1, "Família", "item no fim da lista", f"{IDF}/Familia"),
+        S("about", 1, 1, "Sobre o app", "versão e quatro itens", f"{IDF}/SobreApp"),
+        S("faq", 2, 0, "Perguntas frequentes", "", f"{IDF}/SobreApp"),
+        S("licenses", 2, 1, "Licenças", "dados e bibliotecas", f"{IDF}/SobreApp"),
+        X("legal", 2, 2, "Termos e Política", "abrem no navegador"),
+        S("license", 3, 1, "Texto da licença", "", f"{IDF}/SobreApp"),
+    ], [
+        ("family", "about", ""), ("about", "faq", ""), ("about", "licenses", ""), ("about", "legal", ""), ("licenses", "license", ""),
+    ]),
     ("Alimentação", "01. Registrar o que comeu", "", [
         S("diary", 0, 1, "Diário", "hoje, por pessoa", f"{ALI}/Diario"),
         S("meal", 1, 0, "Refeição", "itens: editar, remover", f"{ALI}/Diario"),

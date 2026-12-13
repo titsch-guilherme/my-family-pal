@@ -1,0 +1,167 @@
+---
+id: ESP-RF-IDF-SOBRE-004-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IDF-SOBRE-004
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
+afeta: [app-ios]
+base: 3afd049929b15339
+atualizado: 2026-12-13
+---
+
+# RF-IDF-SOBRE-004 · app-ios — Licenças de código aberto
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IDF-SOBRE-004](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario/README.md#rf-idf-sobre-004--licenças-de-código-aberto) · capacidade `sobre-o-app` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como usuário (e como equipe do produto, para cumprir as licenças), quero ver os componentes de código aberto que o app usa e a licença de cada um, para saber de onde vem o software e ler os termos que acompanham cada componente.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r13 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | SobreApp |
+| Componentes do design system em `3-aprovado` | ✅ | 9 componentes |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-21 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureSobre-o-app` em `codigo/apps/app-ios/Packages/Features/Sobre-o-app/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureSobre-o-app/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Accordion | [Accordion/app-ios.md](../../../00-design-system/Accordion/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| SobreApp | `mfp-accordion` | — | `MfpAccordion` | falta |
+| SobreApp | `mfp-button` | `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| SobreApp | `mfp-card` | — | `MfpCard` | ✓ |
+| SobreApp | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| SobreApp | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| SobreApp | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| SobreApp | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| SobreApp | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| SobreApp | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- SobreApp: `.sobre-head`: gap 12px
+- SobreApp: `.sobre-head__symbol`: width 48px · height 48px · border-radius 12px
+- SobreApp: `.sobre-head__symbol img`: width 100% · height 100%
+- SobreApp: `.sobre-links`: gap 8px · margin-top 8px
+- SobreApp: `.sobre-license`: font 400 14px/1.6 "DM Sans" · margin 0
+- SobreApp: `.sobre-more`: gap 8px · padding-top 8px
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IDF-SOBRE-005` | A lista de bibliotecas de código aberto é **gerada no build** de cada plataforma a partir das dependências que entram no pacote (Android, iOS e web-app têm listas próprias) e vai dentro do app, com o nome, a versão, o identificador SPDX da licença e o texto completo da licença com o aviso de copyright. Dependência só de teste ou de build não entra. Ativos empacotados que não vêm do gerenciador de dependências (fontes DM Sans e Fraunces, OFL-1.1; ícones Lucide, ISC) entram por uma lista complementar versionada no código. O build falha se uma dependência do pacote não tiver licença identificada. Ferramenta de cada plataforma: **(decidido em 2026-12-13, IDF-P-21)**. |
+| `RN-IDF-SOBRE-008` | Perguntas frequentes e licenças funcionam sem conexão (conteúdo empacotado). Só os links externos (termos, política, fonte e licença de dados, e-mail de suporte) dependem de conexão; sem ela, seguem `RF-APP-DADOS-004`. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** — (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0029](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0029-iconografia-e-fontes-empacotadas.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Lista de bibliotecas | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+| C02 Fontes e ícones empacotados | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+| C03 Texto completo da licença | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+| C04 Lista fiel ao que foi instalado | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+| C05 Sem conexão | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-004] <título do cenário>`, para `grep -r RF-IDF-SOBRE-004 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-SOBRE-004 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IDF-SOBRE-004` | `eee1274f3c45793a` |
+| Cenário | `Fontes e ícones empacotados` | `b9043944c0696bcb` |
+| Cenário | `Lista de bibliotecas` | `f9b23921fec9717a` |
+| Cenário | `Lista fiel ao que foi instalado` | `7971e9a2b4734fba` |
+| Cenário | `Sem conexão` | `aa1ea8c9a407b826` |
+| Cenário | `Texto completo da licença` | `413ab088109ca280` |
+| RN | `RN-IDF-SOBRE-005` | `9433a838f51bb0df` |
+| RN | `RN-IDF-SOBRE-008` | `6b02687032a6f7a8` |
+| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` |
+| Componente | `Accordion` | `ceea928c8d42482f` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-13 | criada | gerada a partir do RF aprovado |

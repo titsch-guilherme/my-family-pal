@@ -1,6 +1,6 @@
 ---
-id: MEM-LOG-2026-12-13-51
-iteracao: 51
+id: MEM-LOG-2026-12-13-52
+iteracao: 52
 status: ativo
 data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree design-system-notas)
@@ -8,7 +8,7 @@ pedido: design system consolidado, notas e mapa de navegação ([prompt](../../9
 atualizado: 2026-12-13
 ---
 
-# Iteração 51 — Design system consolidado e mapa de navegação
+# Iteração 52 — Design system consolidado e mapa de navegação
 
 ## O que foi feito
 

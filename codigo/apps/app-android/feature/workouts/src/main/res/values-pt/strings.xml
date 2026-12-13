@@ -168,6 +168,7 @@
     <string name="workouts_rest_suggested_cycle_end">Folga sugerida; depois, o ciclo recomeça no Dia 1</string>
     <string name="workouts_add_workout">Adicionar treino</string>
     <string name="workouts_add_rest">Adicionar folga</string>
+    <string name="workouts_other_workouts">Outros treinos</string>
     <string name="workouts_next_workout">Próximo treino · %1$s</string>
     <string name="workouts_tomorrow_at">amanhã %1$s</string>
     <string name="workouts_day_detail">Detalhe do dia</string>

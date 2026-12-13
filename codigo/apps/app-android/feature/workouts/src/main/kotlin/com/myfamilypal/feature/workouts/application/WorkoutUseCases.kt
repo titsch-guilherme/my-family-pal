@@ -52,6 +52,8 @@ data class WorkoutsOverview(
 ) {
     val nextDay: PlanDay? get() = nextPosition?.let { days.getOrNull(it) }
     val empty: Boolean get() = workouts.isEmpty() && plan == null
+    /** Workouts outside the active plan (all of them without a plan): "Outros treinos" / "Treinos" (DEC-192). */
+    val others: List<Workout> get() = days.mapNotNull { it.workout?.id }.toSet().let { inPlan -> workouts.filter { it.id !in inPlan } }
     val copyTargets: List<HealthMember> get() = HealthAccess.copyTargets(viewer, member.id)
 }
 

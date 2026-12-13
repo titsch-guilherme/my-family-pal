@@ -83,6 +83,12 @@
                 </li>
               </sc-for>
             </ul>
+            <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista -->
+          <a class="mfp-list-item" href="{{aboutHref}}" style="margin-top:var(--mfp-space-3)">
+              <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
+              <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
+              <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+            </a>
           </section>
 
           <section class="mfp-list-detail__detail" aria-label="Detalhe do membro">
@@ -263,6 +269,7 @@ class Component extends DCLogic {
       theme, themes, tabs, members, states, d,
       // "Atualizar" na TopBar larga é do web-app (APP-P-09); nos apps o gesto de puxar atualiza. `?plataforma=and|ios` esconde.
       showRefresh: !['and', 'ios'].includes(q.get('plataforma')),
+      aboutHref: '../SobreApp/SobreApp.dc.html?size=expanded&theme=' + theme,
       sel: renaming ? 'renomear' : (sel || 'nenhum'),
       familyName, renameValue,
       isRename: renaming,

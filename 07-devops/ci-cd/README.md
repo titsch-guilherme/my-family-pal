@@ -103,7 +103,7 @@ Igual aos serviços, com três diferenças:
 | Aprovação | PR de release com evidências (portão G5) + revisão da loja | idem |
 | Pós-release | Mapeamento enviado ao Crashlytics no build local ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) | dSYM enviado ao Crashlytics no build local |
 
-Runbook da distribuição e das chaves: [`distribuicao-dos-apps.md`](distribuicao-dos-apps.md). O iOS segue local até existir a conta Apple Developer (backlog EP-23). Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
+Runbook da distribuição e das chaves: [`distribuicao-dos-apps.md`](distribuicao-dos-apps.md). App iOS de dev no Mac com Apple ID gratuito: [`app-ios-no-mac-com-apple-id-gratuito.md`](app-ios-no-mac-com-apple-id-gratuito.md). O iOS segue local até existir a conta Apple Developer (backlog EP-23). Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
 
 ### 3.5 Infraestrutura (`codigo/infra`)
 

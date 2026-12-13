@@ -134,7 +134,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [SiteHeader](3-aprovado/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | — |
 | [SiteFooter](3-aprovado/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | — |
 | [StoreBadge](3-aprovado/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | — |
-| [Accordion](3-aprovado/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes e sumário da landing | — |
+| [Accordion](3-aprovado/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes da landing e do app (Sobre o app), sumário da landing | — |
 
 ### Marca
 

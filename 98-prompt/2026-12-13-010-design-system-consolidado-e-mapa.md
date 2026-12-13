@@ -4,3 +4,4 @@
 2. "faça a revisao das notas, e atualize o repo para usar o design sytem consolidado que voce gerou"
 3. "faça uma visão de fluxo de navegaçao tambem entre as telas"
 4. "revise com as ultimas infos que foram mergeadas, e abra um PR"
+5. "Sim, ligue o Auto-fix"

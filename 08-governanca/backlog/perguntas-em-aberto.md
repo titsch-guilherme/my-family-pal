@@ -3,7 +3,7 @@ id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 01-requisitos-funcionais/00-compartilhado, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Registro consolidado de perguntas em aberto
@@ -113,6 +113,9 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-137 <a id="pq-137"></a> | **[respondida — Aceita a sugestão: Mensagem única sem nomes: "Peça a quem enviou o link para compartilhar um novo convite" (`RN-IDF-CONVITE-015`, `RF-IDF-CONVITE-011`). Decidido em 2026-12-08 pelo responsável na revisão r01 do módulo 01.]** A mensagem de convite indisponível pode citar quem convidou? Citar o nome contradiz a regra de mensagem idêntica para todos os casos (token inexistente não pode revelar nomes) | IDF-P-18; protótipo `1-auth-e-convite` (telas 10 e 11); revisão de consistência | Mensagem única sem nomes: "Peça a quem enviou o link para compartilhar um novo convite" (`RN-IDF-CONVITE-015`, `RF-IDF-CONVITE-011`) | VIS-FASE-0 | Média |
 | PQ-138 | "Compartilhar de novo" reutiliza o mesmo link (`RN-IDF-CONVITE-010`), mas o token é guardado só como hash. Guardar também o token cifrado (CMK do serviço) para `QRY-GetInviteShareLink`, manter o link só no dispositivo, ou gerar link novo a cada compartilhamento? | Catálogo `servico-identidade-familia`; `03-arquitetura/01-sistema/04-dados` (`Invite`); revisão de consistência | Token cifrado com a CMK, lido só por `QRY-GetInviteShareLink` (proposta do catálogo) | VIS-FASE-0 | Média |
 | PQ-139 <a id="pq-139"></a> | **[respondida — Aceita a sugestão: responsável vê "Menor de idade · gerenciado por você"; demais, "Menor de idade". Decidido em 2026-12-08 pelo responsável na revisão r01 do módulo 01 ("aceitar todas as sugestões").]** Texto do dependente na lista para quem não é responsável: só "Menor de idade" (como no protótipo) | Coordenação (protótipo 1); `RN-IDF-MEMBRO-002` | Responsável vê "Menor de idade · gerenciado por você"; demais, "Menor de idade". Depende de PQ sobre quem é responsável (IDF-P-07) | VIS-FASE-0 | Baixa |
+| PQ-286 <a id="pq-286"></a> | **[respondida — Aceita a sugestão (IDF-P-19). Decidido em 2026-12-13 pelo responsável, revisão r13 do módulo 01.]** O que a lista de perguntas frequentes do "Sobre o app" oferece quando a resposta não basta? | IDF-P-19; `RF-IDF-SOBRE-006` | "Pergunte ao assistente" e o contato `support@my-family-pal.com` no fim da lista | VIS-FASE-0 | Baixa |
+| PQ-287 <a id="pq-287"></a> | **[respondida — Aceita a sugestão (IDF-P-20). Decidido em 2026-12-13 pelo responsável, revisão r13 do módulo 01.]** O FAQ do app vai dentro do app (catálogo de textos) ou é remoto e editável no backoffice? | IDF-P-20; `RN-IDF-SOBRE-007` | Dentro do app, no catálogo de textos; FAQ remoto no backlog (`BL-IDF-SOBRE-01`) | VIS-FASE-0 | Média |
+| PQ-288 <a id="pq-288"></a> | **[respondida — Aceita a sugestão (IDF-P-21). Decidido em 2026-12-13 pelo responsável, revisão r13 do módulo 01.]** Como cada plataforma gera no build a lista de licenças de código aberto? | IDF-P-21; `RN-IDF-SOBRE-005` | AboutLibraries (Android), LicensePlist (iOS), plugin de licenças do webpack (web-app); ADR antes de implementar | VIS-FASE-0 | Média |
 
 ### 3. Assistente
 
