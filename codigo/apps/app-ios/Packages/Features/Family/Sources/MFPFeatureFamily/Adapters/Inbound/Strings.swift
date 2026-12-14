@@ -256,6 +256,7 @@ enum T {
     static var dataRefreshing: String { pick("Atualizando", "Refreshing") }
     static var dataRefreshed: String { pick("Atualizado", "Updated") }
     static func dataOfflineShowing(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time)", "Offline, showing data from \(time)") }
+    static func dataRefreshFailedShowing(_ time: String) -> String { pick("Não foi possível atualizar, mostrando dados de \(time)", "Couldn't refresh, showing data from \(time)") }
     static func dataOfflinePull(_ time: String) -> String { pick("Sem conexão. Os dados são de \(time)", "Offline. Data is from \(time)") }
     static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
     static var familyMemberHelp: String { pick("Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.", "You manage the dependents' profiles. Dependents don't need a Google account.") }

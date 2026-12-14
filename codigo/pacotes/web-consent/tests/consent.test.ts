@@ -95,6 +95,23 @@ describe('GA4 adapter', () => {
     expect(layer.at(-1)).toEqual(['event', 'page_view', { page_location: `${window.location.origin}/invite/:token`, page_title: document.title }]);
   });
 
+  it('[RF-LND-COOKIES-003] cr01 LND-001: every hit takes the route template, never the real address', () => {
+    delete (window as { dataLayer?: unknown }).dataLayer;
+    delete (window as { gtag?: unknown }).gtag;
+    window.history.replaceState(null, '', '/invite/tok_secret_ABCDEFGHIJKLMNOP?code=1');
+    const analytics = createGa4Analytics('G-TEST1234', { window: window as never, document: { referrer: 'https://my-family-pal.com/invite/tok_other_ABCDEFGHIJKL', cookie: '', title: 'Invite', createElement: (tag: 'script') => document.createElement(tag), head: document.head } });
+    analytics.pageView('/invite/:token');
+    analytics.enable();
+    analytics.event('cta_click', { placement: 'hero' });
+    const layer = (window as unknown as { dataLayer: IArguments[] }).dataLayer.map((args) => [...args]);
+    const sets = layer.filter((args) => args[0] === 'set');
+    expect(sets[0]?.[1]).toEqual({ page_location: `${window.location.origin}/invite/:token`, page_referrer: 'https://my-family-pal.com/', page_title: 'Invite' });
+    expect(layer.find((args) => args[0] === 'config')?.[2]).toMatchObject({ page_location: `${window.location.origin}/invite/:token` });
+    expect(JSON.stringify(layer)).not.toContain('tok_');
+    expect(JSON.stringify(layer)).not.toContain('code=');
+    window.history.replaceState(null, '', '/');
+  });
+
   it('[RF-LND-COOKIES-004] Retirar o consentimento: stops measuring and deletes the GA cookies', () => {
     const analytics = createGa4Analytics('G-TEST1234', env());
     analytics.enable();

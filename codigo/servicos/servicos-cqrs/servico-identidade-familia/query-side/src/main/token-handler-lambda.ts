@@ -19,7 +19,13 @@ const callApi = async (target: string, body: object): Promise<Record<string, unk
     headers: { 'content-type': 'application/x-amz-json-1.1', 'x-amz-target': `AWSCognitoIdentityProviderService.${target}` },
     body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`Cognito ${target} answered ${response.status}`);
+  if (!response.ok) {
+    // The error body names the exception: `{ "__type": "NotAuthorizedException", "message": "..." }`.
+    const failure = (await response.json().catch(() => ({}))) as { __type?: string; message?: string };
+    throw Object.assign(new Error(failure.message ?? `Cognito ${target} answered ${response.status}`), {
+      name: (failure.__type ?? 'CognitoError').split('#').pop() as string,
+    });
+  }
   return (await response.json()) as Record<string, unknown>;
 };
 
@@ -54,6 +60,18 @@ const cognito: CognitoTokens = {
   },
   async revoke(refreshToken) {
     await callApi('RevokeToken', { Token: refreshToken, ClientId: clientId });
+  },
+  async signInWithPassword(email, password) {
+    const out = await callApi('InitiateAuth', { AuthFlow: 'USER_PASSWORD_AUTH', ClientId: clientId, AuthParameters: { USERNAME: email, PASSWORD: password } });
+    const result = out['AuthenticationResult'] as { AccessToken?: string; IdToken?: string; RefreshToken?: string; ExpiresIn?: number } | undefined;
+    // A challenge (none is configured) is not a session.
+    if (!result?.AccessToken) throw Object.assign(new Error('no tokens'), { name: 'no-tokens' });
+    return {
+      accessToken: result.AccessToken,
+      expiresIn: result.ExpiresIn ?? 3600,
+      ...(result.IdToken ? { idToken: result.IdToken } : {}),
+      ...(result.RefreshToken ? { refreshToken: result.RefreshToken } : {}),
+    };
   },
 };
 
