@@ -82,10 +82,26 @@ export function useMyContext(enabled = true) {
  */
 const settlingUntil = new WeakMap<QueryClient, number>();
 
-const whileSettling = (client: QueryClient) => ({
-  retry: (failures: number) => failures < SETTLE_DELAYS_MS.length && Date.now() < (settlingUntil.get(client) ?? 0),
-  retryDelay: (failures: number) => SETTLE_DELAYS_MS[Math.min(failures, SETTLE_DELAYS_MS.length) - 1] ?? 1000,
-});
+const whileSettling = (client: QueryClient) => {
+  const settling = () => Date.now() < (settlingUntil.get(client) ?? 0);
+  // Outside the window the app's own policy stays (web-runtime: a server error or a dropped connection is tried again).
+  const defaults = client.getDefaultOptions().queries ?? {};
+  return {
+    retry: (failures: number, error: Error): boolean => {
+      if (settling()) return failures < SETTLE_DELAYS_MS.length;
+      const fallback = defaults.retry;
+      if (typeof fallback === 'function') return fallback(failures, error);
+      if (typeof fallback === 'number') return failures < fallback;
+      return fallback ?? false;
+    },
+    retryDelay: (failures: number, error: Error): number => {
+      if (settling()) return SETTLE_DELAYS_MS[Math.min(failures, SETTLE_DELAYS_MS.length) - 1] ?? 1000;
+      const fallback = defaults.retryDelay;
+      if (typeof fallback === 'function') return fallback(failures, error);
+      return typeof fallback === 'number' ? fallback : Math.min(1000 * 2 ** (failures - 1), 30_000);
+    },
+  };
+};
 
 export function useFamilySummary(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
