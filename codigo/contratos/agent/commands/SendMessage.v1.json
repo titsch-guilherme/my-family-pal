@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/agent/commands/SendMessage.v1.json",
   "title": "SendMessage",
-  "description": "Envia um pedido ao assistente. A resposta é um fluxo de eventos (text/event-stream) com as partes da mensagem (ADR-0056).",
+  "description": "Envia um pedido ao assistente. A resposta é um fluxo de eventos (text/event-stream) com as partes da mensagem (ADR-0056). Precisa de ao menos uma entrada: `text`, `attachmentId`, `choice` ou `suggestionId` (RN-IA-CONVERSA-015).",
   "x-contract": {
     "id": "CMD-SendMessage",
     "service": "agent",
@@ -215,5 +215,27 @@
   "x-result": {
     "type": "string",
     "description": "Fluxo SSE: message.started, text.delta, tool.started, tool.finished, part.added, message.completed, message.failed. Schemas dos eventos em `agent/stream/`."
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "required": [
+        "attachmentId"
+      ]
+    },
+    {
+      "required": [
+        "choice"
+      ]
+    },
+    {
+      "required": [
+        "suggestionId"
+      ]
+    }
+  ]
 }

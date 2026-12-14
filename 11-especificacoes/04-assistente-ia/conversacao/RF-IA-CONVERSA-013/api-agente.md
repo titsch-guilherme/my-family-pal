@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-013
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 4cfb4a74a7ed8bb9
-atualizado: 2026-12-13
+base: e50c424a8a51156a
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-013 · api-agente — Sem conexão
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conexão cai durante a resposta` | `96e6c1f0f43202d6` |
 | Cenário | `Enviar sem conexão` | `9058b73d8dcd9470` |
 | RN | `RN-IA-CONVERSA-017` | `f7cba5a4827002ac` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6) |

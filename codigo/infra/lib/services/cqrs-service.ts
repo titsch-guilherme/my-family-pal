@@ -16,8 +16,10 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as pipes from 'aws-cdk-lib/aws-pipes';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { pseudonymSecretName } from '../data-stack.ts';
 import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
 
@@ -55,6 +57,37 @@ export const serviceFunctions =
         removalPolicy: RemovalPolicy.DESTROY,
       }),
     });
+
+export interface PseudonymSecretAccess {
+  /** Only the secret's name (`PSEUDONYM_SECRET_ID`): the function reads the value at the cold start. */
+  readonly variables: Readonly<Record<string, string>>;
+  /** Lets a function read the secret, decrypting with the environment key only through Secrets Manager. */
+  readonly grantRead: (fn: lambda.IFunction) => void;
+}
+
+/**
+ * HMAC key of `actor_hash`/`family_hash` (secret created by `mfp-<env>-data`). Only its name goes into the Lambda
+ * configuration and the service reads the value at the cold start (`resolveSecretVariables` of the service kit): a
+ * resolved value would sit in the function's variables, readable by anyone with `lambda:GetFunctionConfiguration`
+ * (TRV-009). The HTTP apps and the workers refuse to start in prod without it.
+ */
+export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.IKey): PseudonymSecretAccess => {
+  const name = pseudonymSecretName(config.name);
+  const secret = secretsmanager.Secret.fromSecretNameV2(scope, 'PseudonymSecret', name);
+  return {
+    variables: { PSEUDONYM_SECRET_ID: name },
+    grantRead: (fn) => {
+      secret.grantRead(fn);
+      fn.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['kms:Decrypt'],
+          resources: [key.keyArn],
+          conditions: { StringEquals: { 'kms:ViaService': `secretsmanager.${scope.region}.amazonaws.com` } },
+        }),
+      );
+    },
+  };
+};
 
 /** Projector queue with its DLQ (5 receives, 14 days) feeding the projector function with partial batch failures. */
 export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): { queue: sqs.Queue; dlq: sqs.Queue } => {

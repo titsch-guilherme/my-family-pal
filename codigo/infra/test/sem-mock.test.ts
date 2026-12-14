@@ -58,6 +58,19 @@ describe.each(['dev', 'prod'] as const)('assembly of %s', (env) => {
     expect(new Set(stores)).toEqual(new Set(['dynamodb']));
   });
 
+  it('keeps no secret value in a function configuration, only the secret ids (TRV-009)', () => {
+    const functions = templates(outdir).flatMap(({ file, json }) =>
+      Object.entries(json.Resources ?? {})
+        .filter(([, r]) => r.Type === 'AWS::Lambda::Function')
+        .map(([id, r]) => ({ id: `${file}:${id}`, variables: r.Properties?.Environment?.Variables ?? {} })),
+    );
+    // A `SecretValue` resolved by CloudFormation shows as a `{{resolve:secretsmanager:...}}` dynamic reference.
+    expect(functions.filter((f) => JSON.stringify(f.variables).includes('{{resolve:secretsmanager')).map((f) => f.id)).toEqual([]);
+    expect(functions.filter((f) => 'PSEUDONYM_SECRET' in f.variables).map((f) => f.id)).toEqual([]);
+    // Not vacuous: the service functions get the secret's name.
+    expect(functions.filter((f) => 'PSEUDONYM_SECRET_ID' in f.variables).length).toBeGreaterThan(8);
+  });
+
   it('passes the artifact check (templates, Lambda bundles and web assets)', () => {
     expect(scan([outdir], { env })).toEqual([]);
   }, 120_000);

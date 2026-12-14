@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CARDAPIO-001
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CARDAPIO-001 — Gerar o cardápio da semana com pedidos

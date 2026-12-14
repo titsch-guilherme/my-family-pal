@@ -1,0 +1,70 @@
+# Contract checks (ADR-0018, ADR-0069; code review cr01, BKO-017). Linux runner, no secret.
+# Every JSON Schema of codigo/contratos (public contracts and the Admin* mirrors) is draft 2020-12 and compiles in
+# Ajv 2020 in strict-schema mode, and the hand-written core typechecks. The drift of the generated Admin* mirrors and of
+# the administrative catalog is checked in ci-docs (admin_contracts.py check), which runs on every pull request.
+name: ci-contratos
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-contratos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      contracts: ${{ steps.filter.outputs.contracts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "contracts=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-contratos\.yml$|\.github/actions/node-setup/)'; then
+            echo "contracts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "contracts=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify
+    needs: [changes]
+    if: needs.changes.outputs.contracts == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/node-setup
+      - name: Typecheck
+        working-directory: codigo/contratos
+        run: pnpm run typecheck
+      - name: Schemas compile (Ajv 2020)
+        if: always()
+        working-directory: codigo/contratos
+        run: pnpm run test
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac

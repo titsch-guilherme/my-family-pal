@@ -303,32 +303,22 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       });
     },
 
-    /** Scheduler only (`system`): runs outside `run` because the actor is not a user. */
+    /**
+     * Scheduler only (`system`, the expiry sweep): through `run`, so a concurrent change of the family is retried on
+     * fresh state like any command (cr01 IDF-007).
+     */
     expireInvite: async (envelope: CommandEnvelope, body: { inviteId: string }) => {
       if (envelope.actor.type !== 'system') {
         throw new ForbiddenError('Operation reserved to the scheduler.', 'system-only');
       }
       const location = await deps.repo.findInviteById(body.inviteId);
       if (!location) throw new DomainError('invite-not-found', 'Invite not found.', 404);
-      const family = await deps.repo.getFamily(location.familyId);
-      const users = new Map<string, UserAccount>();
-      const before: Snapshot = { family, users };
-      const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, family, users);
-      const result = rules.expireInvite(draft, body.inviteId);
-      const change = draft.change();
-      const output: CommandOutput = { aggregateId: location.familyId, result };
-      await deps.repo.commit({
-        before,
-        change,
-        meta: {
-          correlationId: envelope.correlationId,
-          traceparent: envelope.traceparent,
-          causationId: envelope.idempotency.key,
-          actorType: 'system',
-        },
-        idempotency: envelope.idempotency.recordFor(output),
+      return run(deps, envelope, {
+        familyId: location.familyId,
+        allowSystem: true,
+        apply: (draft) => rules.expireInvite(draft, body.inviteId),
+        output: (result) => ({ aggregateId: location.familyId, result }),
       });
-      return output;
     },
   };
 };

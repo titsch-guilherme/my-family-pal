@@ -1,0 +1,77 @@
+# Backoffice checks (ADR-0036, ADR-0069; code review cr01, BKO-017). Linux runner, no secret.
+# Typecheck, unit and component tests, the architecture rules (lint) and the Vite build of codigo/apps/web-admin-app.
+# Runs when the app, the web packages it uses, the contracts or the workspace base change.
+name: ci-web-admin-app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-admin-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/apps/web-admin-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-web-admin-app\.yml$|\.github/actions/node-setup/)'; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify
+    needs: [changes]
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/node-setup
+      - name: Typecheck
+        working-directory: codigo/apps/web-admin-app
+        run: pnpm run typecheck
+      - name: Tests
+        if: always()
+        working-directory: codigo/apps/web-admin-app
+        run: pnpm run test
+      - name: Architecture rules
+        if: always()
+        working-directory: codigo/apps/web-admin-app
+        run: pnpm run lint
+      - name: Build
+        if: always()
+        working-directory: codigo/apps/web-admin-app
+        run: pnpm run build
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac
