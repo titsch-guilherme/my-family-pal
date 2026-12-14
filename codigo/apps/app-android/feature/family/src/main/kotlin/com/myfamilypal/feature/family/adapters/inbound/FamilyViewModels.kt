@@ -331,7 +331,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             )
         }
 
-        internal fun forgetAdded() = synchronized(savedMembers) { savedMembers.clear() }
+        /** Forgets every member added here: the session ended or another account signed in (they are this account's). */
+        fun forgetAdded() = synchronized(savedMembers) { savedMembers.clear() }
 
         /** What the list still has to bring; taken once, by the list that is shown again. */
         internal fun takeExpectedOnList(): List<(FamilyData) -> Boolean> = synchronized(expectedOnList) {
