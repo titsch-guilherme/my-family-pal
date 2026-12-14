@@ -36,10 +36,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Teste apaga a conta que criou | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Teste apaga a conta que criou | id-fam | unitário (casos de uso, com o diretório, o toggle e a exclusão trocados por dublês) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-unit.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Teste apaga a conta que criou | dev | — | N/A — só se prova ponta a ponta contra dev; entra na jornada E2E do módulo depois da publicação (ADR-0066, seção Transição) | — | — | pendente |
 | C02 Apagar duas vezes | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Só contas de teste | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Expurgo diário | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Expurgo diário | id-fam | unitário (casos de uso, com o diretório, o toggle e a exclusão trocados por dublês) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-unit.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Expurgo diário | infra | síntese do CDK (dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -49,6 +51,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `f13a3464` | Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-n2oaao`; PR do login de teste. Sem execução em dev: o caminho só existe lá depois do merge e da publicação pela esteira |
+| E2 | 2026-12-13 | `e02ef589` | Local macOS: Vitest (serviço de identidade e família, command-side: 115 testes) | passou | branch `claude/project-thread-n2oaao`; PR dos casos de teste do login de teste, só serviço |
 
 ## 3. RNF verificados junto
 
