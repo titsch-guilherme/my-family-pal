@@ -5,12 +5,12 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
-import com.myfamilypal.feature.workouts.adapters.outbound.session.InMemorySessionDrafts
 import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.application.session.StartResult
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.RestState
+import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
 import java.time.Instant
@@ -86,4 +86,13 @@ class SessionVmHarness(val w: SessionWorld) {
 fun summaryVm(w: SessionWorld): com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel {
     kotlinx.coroutines.Dispatchers.setMain(kotlinx.coroutines.test.UnconfinedTestDispatcher())
     return com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel(w.sessions)
+}
+
+/** In memory, for the tests only (ADR-0067: no in-memory double in the main sources of dev and prod). */
+class InMemorySessionDrafts : SessionDrafts {
+    val sessions = linkedMapOf<String, WorkoutSession>()
+    override suspend fun get(memberId: String) = sessions.values.firstOrNull { it.memberId == memberId }
+    override suspend fun byId(sessionId: String) = sessions[sessionId]
+    override suspend fun put(session: WorkoutSession) { sessions[session.id] = session }
+    override suspend fun remove(sessionId: String) { sessions.remove(sessionId) }
 }

@@ -20,13 +20,38 @@ public final class IntroModel {
     public private(set) var outcome: SignInOutcome?
     public private(set) var next: Route?
     private let session: any SessionProvider
+    private let testSignIn: any TestSignIn
 
-    public init(session: any SessionProvider) { self.session = session }
+    /// E-mail and password form of E2E test accounts (RF-IDF-TESTE-002): only in the Dev build with the toggle on.
+    public private(set) var testSignInAvailable = false
+    public private(set) var testBusy = false
+    /// One notice for every refusal, without saying which part was wrong (RN-IDF-TESTE-007).
+    public private(set) var testFailed = false
+
+    public init(session: any SessionProvider, testSignIn: any TestSignIn = NoTestSignIn()) {
+        self.session = session
+        self.testSignIn = testSignIn
+    }
+
+    /// Reads the toggle; the form stays hidden until it answers on.
+    public func loadTestSignIn() async { testSignInAvailable = await testSignIn.isAvailable() }
+
+    public func signInWithPassword(email: String, password: String) async {
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !busy, !testBusy, !email.isEmpty, !password.isEmpty else { return }
+        testBusy = true
+        outcome = nil
+        testFailed = false
+        let result = await testSignIn.signIn(email: email, password: password)
+        testBusy = false
+        if result == .success { next = .accountStart } else { testFailed = true }
+    }
 
     public func signIn() async {
         guard !busy else { return }
         busy = true
         outcome = nil
+        testFailed = false
         let result = await session.signIn()
         busy = false
         switch result {

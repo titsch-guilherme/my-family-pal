@@ -4,7 +4,7 @@ import { hashInviteToken } from '../src/adapters/outbound/crypto/invite-tokens.t
 import { MemoryIdentityRepository } from '../src/adapters/outbound/memory/memory-identity-repository.ts';
 import { buildApp } from '../src/main/app.ts';
 import { DEFAULT_TERMS_VERSION, type Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 
 export const TERMS = DEFAULT_TERMS_VERSION;
@@ -23,6 +23,7 @@ export const testConfig: Config = {
   tokenCipher: 'local',
   inviteTokenKmsKeyId: undefined,
   inviteTokenLocalKey: undefined,
+  testAccounts: undefined,
 };
 
 export interface Persona {

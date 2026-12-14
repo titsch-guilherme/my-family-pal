@@ -115,3 +115,25 @@ Passo a passo: [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md).
 2. Haverá um ambiente `test` antes do lançamento, ou `dev` + aprovação manual basta?
 3. ~~Orçamento mensal de `prod`.~~ Respondida (PQ-068): `prod` US$ 50/mês, `dev` US$ 20/mês.
 4. ~~Distribuição da variante dev dos apps: faixa interna da Play Console e TestFlight a partir da máquina do desenvolvedor (ADR-0036) bastam, ou entra o Firebase App Distribution?~~ Respondida (2026-12-13, ADR-0057): Firebase App Distribution.
+
+## Contas de teste E2E (só dev)
+
+Regras em [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) e na capacidade [`login-de-teste`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md).
+
+| Item | dev | prod |
+|---|---|---|
+| `auth.testAccounts` (`codigo/infra/envs`) | `true` | `false` (a validação do CDK recusa `true`) |
+| Fluxo `USER_PASSWORD_AUTH` nos clientes do Cognito | ligado | desligado |
+| Rotas `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` | existem, com chave | não existem |
+| Expurgo diário de contas de teste com mais de 24 h | existe | não existe |
+| Flag `auth.password-sign-in.enabled` (AppConfig, perfil `flags` de `mfp-<env>-flags`) | ligada pelo catálogo | travada em desligada |
+| Parâmetro `auth_password_sign_in_ui_enabled` (Firebase Remote Config) | `true` em `my-family-pal-dev` | não existe; a build de prod não lê |
+
+Chave de teste: o CDK gera o segredo `mfp/dev/identity/test-account-key`. Para rodar o E2E no Mac, leia o valor e guarde no `.env` local (fora do git), sem colar em thread, log ou arquivo versionado:
+
+```bash
+printf 'MFP_E2E_TEST_KEY=%s\n' "$(aws secretsmanager get-secret-value --profile mfp-dev --secret-id mfp/dev/identity/test-account-key --query SecretString --output text)" >> .env
+```
+
+Para desligar o login de teste sem publicar código: mude a flag no AppConfig (o servidor passa a recusar criação, login e renovação de sessão) e o parâmetro do Remote Config (o formulário some dos apps).
+

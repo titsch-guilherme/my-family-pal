@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 50 de 50 RFs; a revalidar: 0.
+Registros: 54 de 54 RFs; a revalidar: 0.
 
 ### `autenticacao-google`
 
@@ -75,6 +75,15 @@ Registros: 50 de 50 RFs; a revalidar: 0.
 | RF-IDF-FAMILIA-006 | Remover membro adulto | automatizado | 16/16 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | automatizado | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-007.md](gestao-de-familia/RF-IDF-FAMILIA-007.md) |
 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | automatizado | 16/16 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-FAMILIA-008.md](gestao-de-familia/RF-IDF-FAMILIA-008.md) |
+
+### `login-de-teste`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IDF-TESTE-001 | Criar conta de teste por API | em andamento | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-001.md](login-de-teste/RF-IDF-TESTE-001.md) |
+| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | em andamento | 32/32 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-002.md](login-de-teste/RF-IDF-TESTE-002.md) |
+| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | em andamento | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-003.md](login-de-teste/RF-IDF-TESTE-003.md) |
+| RF-IDF-TESTE-004 | Apagar contas de teste | em andamento | 6/6 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-004.md](login-de-teste/RF-IDF-TESTE-004.md) |
 
 ### `sobre-o-app`
 

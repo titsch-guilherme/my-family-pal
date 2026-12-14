@@ -22,6 +22,12 @@ Cenário: Funcionalidade nova sem ferramenta
   Então a capacidade não cumpre o critério de passagem para a arquitetura
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Funcionalidade nova sem ferramenta | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-FERRAMENTAS-002 — Ficha obrigatória de cada ferramenta
 
 **Como** quem mantém o assistente, **quero** que cada ferramenta tenha uma ficha completa, **para** saber o que ela faz, quem pode usá-la e se pede confirmação.
@@ -39,6 +45,13 @@ Cenário: Ficha vem do contrato
   Então a ficha da ferramenta é lida do schema do contrato
   E a tabela do catálogo é gerada dele, sem edição manual
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Ficha completa | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Ficha vem do contrato | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-FERRAMENTAS-003 — Ferramentas espelham commands e queries
 
@@ -58,6 +71,13 @@ Cenário: Ferramenta de proposta não grava
   Então ela só monta o cartão de proposta
   E a gravação acontece pelos commands do serviço, depois do toque em salvar
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Sem atalho de dados | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Ferramenta de proposta não grava | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-FERRAMENTAS-004 — Ferramentas visíveis conforme o papel do usuário
 
@@ -79,6 +99,14 @@ Cenário: Mudança de papel durante a conversa
   Dado que o usuário foi promovido a administrador durante a conversa
   Então a partir do pedido seguinte as ferramentas de administrador passam a ser oferecidas
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Membro não vê ferramentas de administrador | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Dependente com conta | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Mudança de papel durante a conversa | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-FERRAMENTAS-005 — Membro-alvo nas ferramentas
 
@@ -102,6 +130,14 @@ Cenário: Alvo padrão
   Então o membro-alvo é o próprio usuário do chat
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Membro-alvo permitido | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Membro-alvo não permitido | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Alvo padrão | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-FERRAMENTAS-006 — Catálogo atualizado junto com a capacidade
 
 **Como** quem mantém a documentação, **quero** que o catálogo mude no mesmo momento que a capacidade, **para** que o assistente nunca fique atrás das telas.
@@ -118,3 +154,11 @@ Cenário: Catálogo desatualizado
   Dado que um contrato mudou e a tabela não foi gerada de novo
   Então a verificação do catálogo (`avaliacao.py verificar`) acusa a diferença
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Capacidade alterada | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Catálogo desatualizado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+

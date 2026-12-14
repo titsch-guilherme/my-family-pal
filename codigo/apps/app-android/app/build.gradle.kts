@@ -100,7 +100,8 @@ android {
         }
     }
 
-    // dev e prod compartilham a ligação real (Cognito, HTTP); mock tem a sua (src/mock).
+    // dev e prod compartilham a ligação real (Cognito, HTTP); mock tem a sua (src/mock). O que só dev tem (login de
+    // teste por e-mail e senha atrás do Remote Config, ADR-0066) fica em src/dev; src/prod traz a versão vazia.
     sourceSets["dev"].kotlin.srcDir("src/live/kotlin")
     sourceSets["prod"].kotlin.srcDir("src/live/kotlin")
 
@@ -184,6 +185,8 @@ dependencies {
     // decisão de consentimento (ADR-0012).
     "devImplementation"(platform(libs.firebase.bom))
     "devImplementation"(libs.firebase.crashlytics)
+    // Remote Config só em dev (ADR-0066): o toggle que mostra o login de teste. prod não leva o SDK nem o formulário.
+    "devImplementation"(libs.firebase.config)
     "prodImplementation"(platform(libs.firebase.bom))
     "prodImplementation"(libs.firebase.crashlytics)
 

@@ -38,6 +38,14 @@ Cenário: Membro que entra numa família já organizada
   Então ela não vê os primeiros passos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Família recém-criada | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Cada passo leva à tela certa | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Membro que entra numa família já organizada | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-PASSOS-002 — Passo feito some da lista (decidido em 2026-12-10, INI-P-01)
 
 **Como** administrador, **quero** que o passo que já fiz saia da lista, **para** ver só o que falta.
@@ -66,6 +74,14 @@ Cenário: Todos os passos concluídos
   Então o Início não mostra a área de primeiros passos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Passo concluído | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Treino cadastrado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Todos os passos concluídos | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-PASSOS-003 — Dispensar os primeiros passos (decidido em 2026-12-10, INI-P-01)
 
 **Como** administrador que já sabe o que fazer, **quero** esconder os primeiros passos, **para** ir direto ao resumo do dia.
@@ -87,3 +103,11 @@ Cenário: Dispensar vale só para quem dispensou
   Quando a Jessica, outra administradora da mesma família, abre o Início
   Então ela ainda vê os passos que faltam
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Dispensar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Dispensar vale só para quem dispensou | — | and, ios, web | and, ios, web | and, ios, web |
+

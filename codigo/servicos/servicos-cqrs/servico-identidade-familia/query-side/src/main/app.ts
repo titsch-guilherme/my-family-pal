@@ -15,10 +15,11 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     side: 'query',
     env: config.env,
     version: config.version,
+    ...(container.localIdentity ? { localIdentity: container.localIdentity } : {}),
     ...(config.logLevel ? { logLevel: config.logLevel } : {}),
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  registerQueryRoutes(app, container.handlers);
+  registerQueryRoutes(app, container.handlers, container.flags);
   return app;
 };

@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T14:20:01",
+  "atualizado": "2026-12-13T19:15:41",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -2119,6 +2119,1203 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "77a0f4211b0b008b"
+    },
+    "CT:RF-BKO-ACESSO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-001 · casos de teste",
+      "titulo": "Entrar com passkey",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f4503493b58a4d47"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f4503493b58a4d47"
+    },
+    "CT:RF-BKO-ACESSO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-002 · casos de teste",
+      "titulo": "Primeiro acesso: cadastrar passkey e método de reserva",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "37ea6b7466adce6d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "37ea6b7466adce6d"
+    },
+    "CT:RF-BKO-ACESSO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-003 · casos de teste",
+      "titulo": "Um login para o frontend, a API e o MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a511e50ad3f845f0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a511e50ad3f845f0"
+    },
+    "CT:RF-BKO-ACESSO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-004 · casos de teste",
+      "titulo": "Reautenticar antes de ação irreversível",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "05e1dc31393b497d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "05e1dc31393b497d"
+    },
+    "CT:RF-BKO-ACESSO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-005 · casos de teste",
+      "titulo": "Sessão com prazo e saída",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e9d8b5cf7fc2f9ea"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e9d8b5cf7fc2f9ea"
+    },
+    "CT:RF-BKO-ACESSO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-006 · casos de teste",
+      "titulo": "Gerir operadores",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72c672012392eb96"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "72c672012392eb96"
+    },
+    "CT:RF-BKO-ACESSO-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-007 · casos de teste",
+      "titulo": "Papel limita o que aparece e o que executa",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d55ae5032af60c0d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d55ae5032af60c0d"
+    },
+    "CT:RF-BKO-ACESSO-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-008 · casos de teste",
+      "titulo": "Recuperar o acesso quando perde a passkey",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef0a7d3f8c6180fd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ef0a7d3f8c6180fd"
+    },
+    "CT:RF-BKO-ACAO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-001 · casos de teste",
+      "titulo": "Bloquear e desbloquear usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "89fc7cb476b9f765"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "89fc7cb476b9f765"
+    },
+    "CT:RF-BKO-ACAO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-002 · casos de teste",
+      "titulo": "Bloquear e desbloquear família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4495c19cec457e90"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4495c19cec457e90"
+    },
+    "CT:RF-BKO-ACAO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-003 · casos de teste",
+      "titulo": "Encerrar as sessões do usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7da3e077133384ff"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7da3e077133384ff"
+    },
+    "CT:RF-BKO-ACAO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-004 · casos de teste",
+      "titulo": "Cancelar convite pendente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "737b19c2be4ff13c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "737b19c2be4ff13c"
+    },
+    "CT:RF-BKO-ACAO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-005 · casos de teste",
+      "titulo": "Promover adulto a administrador da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f8968165ea31f22e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f8968165ea31f22e"
+    },
+    "CT:RF-BKO-ACAO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-006 · casos de teste",
+      "titulo": "Remover membro da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "11d05aeb58aa7b65"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "11d05aeb58aa7b65"
+    },
+    "CT:RF-BKO-ACAO-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-007 · casos de teste",
+      "titulo": "Exportar os dados de um usuário a pedido do titular",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2ddfd3372b2ae60a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2ddfd3372b2ae60a"
+    },
+    "CT:RF-BKO-ACAO-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-008 · casos de teste",
+      "titulo": "Excluir a conta a pedido do titular",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b055e96112fef185"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b055e96112fef185"
+    },
+    "CT:RF-BKO-ACAO-009": {
+      "tipo": "CT",
+      "id": "RF-BKO-ACAO-009 · casos de teste",
+      "titulo": "Confirmação de um clique, resultado e desfazer",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cd4c8ca05c9f5c7a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cd4c8ca05c9f5c7a"
+    },
+    "CT:RF-BKO-API-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-001 · casos de teste",
+      "titulo": "Acessar a API com o login do operador",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "48cc6b5fd0e32d74"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "48cc6b5fd0e32d74"
+    },
+    "CT:RF-BKO-API-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-002 · casos de teste",
+      "titulo": "Consultar usuários, famílias e dados dos membros pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f975fcaf81a5cdef"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f975fcaf81a5cdef"
+    },
+    "CT:RF-BKO-API-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-003 · casos de teste",
+      "titulo": "Gerir o cardápio de uma família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b45c6ba4bfef7020"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b45c6ba4bfef7020"
+    },
+    "CT:RF-BKO-API-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-004 · casos de teste",
+      "titulo": "Gerir as receitas de uma família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c721a333ab75336"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0c721a333ab75336"
+    },
+    "CT:RF-BKO-API-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-005 · casos de teste",
+      "titulo": "Gerir alimentos, metas e restrições pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "430c56896b046421"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "430c56896b046421"
+    },
+    "CT:RF-BKO-API-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-006 · casos de teste",
+      "titulo": "Executar as ações de família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "553c0401048e697d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "553c0401048e697d"
+    },
+    "CT:RF-BKO-API-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-007 · casos de teste",
+      "titulo": "Contrato publicado e versionado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5b03b0fcccd3de38"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5b03b0fcccd3de38"
+    },
+    "CT:RF-BKO-API-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-008 · casos de teste",
+      "titulo": "Erros, limites e repetição segura",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "46e5822cad7766a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "46e5822cad7766a9"
+    },
+    "CT:RF-BKO-API-009": {
+      "tipo": "CT",
+      "id": "RF-BKO-API-009 · casos de teste",
+      "titulo": "Gerir treinos e objetivos de um membro pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "43f541cd52eb6f62"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "43f541cd52eb6f62"
+    },
+    "CT:RF-BKO-CATBASE-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-001 · casos de teste",
+      "titulo": "Consultar o catálogo base",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "78a314175d1bc19f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "78a314175d1bc19f"
+    },
+    "CT:RF-BKO-CATBASE-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-002 · casos de teste",
+      "titulo": "Enviar um lote e ver a prévia",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "774a556b04d6d3d7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "774a556b04d6d3d7"
+    },
+    "CT:RF-BKO-CATBASE-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-003 · casos de teste",
+      "titulo": "Aplicar o lote e acompanhar o processamento",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d50f09ea9a607e5a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d50f09ea9a607e5a"
+    },
+    "CT:RF-BKO-CATBASE-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-004 · casos de teste",
+      "titulo": "Desativar, reativar e verificar itens em lote",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a2b8997d40712581"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a2b8997d40712581"
+    },
+    "CT:RF-BKO-CATBASE-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-005 · casos de teste",
+      "titulo": "Corrigir um item pela tela",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "523c3981b7cc075b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "523c3981b7cc075b"
+    },
+    "CT:RF-BKO-CATBASE-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-006 · casos de teste",
+      "titulo": "Revisar sugestões de produtos das famílias",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4c49d8b84561ab2e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4c49d8b84561ab2e"
+    },
+    "CT:RF-BKO-CATBASE-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-007 · casos de teste",
+      "titulo": "Desfazer um lote aplicado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "91e1807513bf0d02"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "91e1807513bf0d02"
+    },
+    "CT:RF-BKO-CATBASE-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-CATBASE-008 · casos de teste",
+      "titulo": "Histórico do item e dos lotes",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69d50de1165ddf48"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "69d50de1165ddf48"
+    },
+    "CT:RF-BKO-MCP-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-001 · casos de teste",
+      "titulo": "Conectar um cliente MCP com o login do operador",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "58c3ee42f7a1b737"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "58c3ee42f7a1b737"
+    },
+    "CT:RF-BKO-MCP-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-002 · casos de teste",
+      "titulo": "Toda operação do backoffice é uma ferramenta",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "364bd726e74d38f8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "364bd726e74d38f8"
+    },
+    "CT:RF-BKO-MCP-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-003 · casos de teste",
+      "titulo": "Ferramentas conforme o papel",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4b3055936d2eea1f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4b3055936d2eea1f"
+    },
+    "CT:RF-BKO-MCP-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-004 · casos de teste",
+      "titulo": "Confirmação em duas etapas para o que muda dados",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b04d86896dfcc572"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b04d86896dfcc572"
+    },
+    "CT:RF-BKO-MCP-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-005 · casos de teste",
+      "titulo": "Motivo e dado sensível pelo MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "59564263208d2493"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "59564263208d2493"
+    },
+    "CT:RF-BKO-MCP-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-006 · casos de teste",
+      "titulo": "Lotes e resultados longos pelo MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d9899d85df8b6b0f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d9899d85df8b6b0f"
+    },
+    "CT:RF-BKO-MCP-007": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-007 · casos de teste",
+      "titulo": "Ver e desconectar clientes MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4a69a8743a48b9c7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4a69a8743a48b9c7"
+    },
+    "CT:RF-BKO-MCP-008": {
+      "tipo": "CT",
+      "id": "RF-BKO-MCP-008 · casos de teste",
+      "titulo": "Erros e limites claros para o cliente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "53670e85b27cf6b7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "53670e85b27cf6b7"
+    },
+    "CT:RF-BKO-AUDIT-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-001 · casos de teste",
+      "titulo": "Registrar leituras e ações de todos os canais",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8ffcd7e7c65af517"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8ffcd7e7c65af517"
+    },
+    "CT:RF-BKO-AUDIT-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-002 · casos de teste",
+      "titulo": "Consultar a trilha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7e023ce446936f63"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7e023ce446936f63"
+    },
+    "CT:RF-BKO-AUDIT-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-003 · casos de teste",
+      "titulo": "Trilha imutável e com retenção definida",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f8476ea6a77d678e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f8476ea6a77d678e"
+    },
+    "CT:RF-BKO-USOIA-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-001 · casos de teste",
+      "titulo": "Ver os parâmetros de uso do assistente em vigor",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a0cdb167b4673f7f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a0cdb167b4673f7f"
+    },
+    "CT:RF-BKO-USOIA-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-002 · casos de teste",
+      "titulo": "Alterar o teto mensal padrão por família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9d8d4b933465231d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9d8d4b933465231d"
+    },
+    "CT:RF-BKO-USOIA-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-003 · casos de teste",
+      "titulo": "Definir uma exceção de teto para uma família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "acd4dae0ede2b311"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "acd4dae0ede2b311"
+    },
+    "CT:RF-BKO-USOIA-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-004 · casos de teste",
+      "titulo": "Alterar os limites por pedido do agente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "39c0f67c6c30ecbe"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "39c0f67c6c30ecbe"
+    },
+    "CT:RF-BKO-USOIA-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-005 · casos de teste",
+      "titulo": "Ver o consumo do assistente por família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b5f9f567b93989d7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b5f9f567b93989d7"
+    },
+    "CT:RF-BKO-USOIA-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-USOIA-006 · casos de teste",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03f2632aa7b12558"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03f2632aa7b12558"
+    },
+    "CT:RF-BKO-VISAO-001": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-001 · casos de teste",
+      "titulo": "Buscar usuário ou família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "766b5f475b8e6ce6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "766b5f475b8e6ce6"
+    },
+    "CT:RF-BKO-VISAO-002": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-002 · casos de teste",
+      "titulo": "Ficha do usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "293fd268daec41c2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "293fd268daec41c2"
+    },
+    "CT:RF-BKO-VISAO-003": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-003 · casos de teste",
+      "titulo": "Ficha da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5c08b82b98474e79"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5c08b82b98474e79"
+    },
+    "CT:RF-BKO-VISAO-004": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-004 · casos de teste",
+      "titulo": "Dados do membro em cada módulo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26f48d40e65e4078"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "26f48d40e65e4078"
+    },
+    "CT:RF-BKO-VISAO-005": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-005 · casos de teste",
+      "titulo": "Revelar dado sensível com motivo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3b43790e5dd1bb7a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3b43790e5dd1bb7a"
+    },
+    "CT:RF-BKO-VISAO-006": {
+      "tipo": "CT",
+      "id": "RF-BKO-VISAO-006 · casos de teste",
+      "titulo": "Linha do tempo da conta e da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e0910dfb70c0df92"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e0910dfb70c0df92"
     }
   },
   "rodadas": [
@@ -2177,6 +3374,16 @@
         "em": "2026-12-13T13:50:55",
         "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggy5sSFgMb53R3DwMnNkJcF9j), 2026-12-13 18:50 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-13-r03",
+      "gerada_em": "2026-12-13T19:09:17",
+      "itens": 177,
+      "registrada_em": "2026-12-13T19:15:41",
+      "revisor": "Guilherme",
+      "aprovados": 57,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

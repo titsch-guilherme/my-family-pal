@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-LND
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Fila de `app-android` — 06-landing-page

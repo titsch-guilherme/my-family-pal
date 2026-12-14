@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-13-r18 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-13T23:01:35.000Z · registrado em 2026-12-13T18:01:51
+Revisor: **Guilherme** · exportado em 2026-12-13T23:01:35.000Z · registrado em 2026-12-13T19:20:13
 
 Resultado: **3 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 3 itens.
 
@@ -21,4 +21,10 @@ Resultado: **3 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 3 
 | Tela | identidade-e-familia/SobreApp | 14. Sobre o app | — |
 | Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
 | ADR | ADR-0068 | Lista de licenças de código aberto gerada no build de cada app | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- ART:catalogo-de-textos
 

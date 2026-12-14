@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IDF-SOBRE-002-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: thread Implementar Sobre o app (claude/sobre-o-app)
+responsavel: 
 rf: RF-IDF-SOBRE-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: f17353e5124ad9fd
+base: 83ea3f84d9ef5f7e
 atualizado: 2026-12-13
 ---
 
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r13 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | SobreApp |
-| Componentes do design system em `3-aprovado` | ✅ | 9 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 8 componentes |
 
 **Pronta.**
 
@@ -59,7 +59,6 @@ Sem contrato próprio. Matriz: —.
 | ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
-| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
@@ -73,7 +72,6 @@ Sem contrato próprio. Matriz: —.
 | SobreApp | `mfp-list-item` | — | `ListItem` | ✓ |
 | SobreApp | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | SobreApp | `mfp-snackbar` | — | `Snackbar` | ✓ |
-| SobreApp | `mfp-tab-bar` | — | `TabBar` | ✓ |
 | SobreApp | `mfp-top-bar` | — | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
@@ -98,6 +96,13 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-219** (2026-12-14): **Captura do FAQ aberto no Android escuro aceita por exceção.** `and-sobre-faq-aberta-compact-escuro-nativo.png` (SobreApp `faqAberta`, compact, tema escuro) fica em 94,9%. Medidas, cores e quebras de linha batem com o protótipo aprovado na r18; a diferença é a rasterização do texto do Android no tema escuro, e a me…
+- **DEC-220** (2026-12-13): (DEC-201 a DEC-219 são de outras threads.) **Maestro e Playwright são testes E2E e usam tudo real, sem nenhum mock: 100% caixa preta**, contra a API de dev. Testes automatizados nativos do Android e do iOS (JVM/Roborazzi, swift-snapshot-testing) podem ter dados simulados
+- **DEC-224** (2026-12-13): Regra do Playwright e do Maestro: **otimizar os fluxos para cobrir o máximo de cenários possíveis numa única iteração** (jornadas longas e encadeadas, não um fluxo por tela)
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
+- **DEC-244** (2026-12-13): A flag `dev.fakeAdapters` só existe dentro do build local (escolhe entre os perfis memória e completo do `pnpm local:up`): a leitura dela fica no arquivo `*.local` (gancho `useLocalAdapters`), para que o nome nem entre nos bundles. O `@mfp/web-config` recusa `auth.mode "dev"` e qualquer flag `dev.*` em dev e prod. _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
+- **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -118,16 +123,17 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 7. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Conteúdo da tela | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
-| C02 Versão no web-app | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
-| C03 Idioma | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
-| C04 Sem conexão | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
+| C01 Conteúdo da tela | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
+| C02 Versão no web-app | cobre | Unitário, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
+| C03 Idioma | cobre | Unitário, Screenshot | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
+| C04 Sem conexão | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-002.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-002] <título do cenário>`, para `grep -r RF-IDF-SOBRE-002 codigo/` achar todos.
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-IDF-SOBRE-002.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-SOBRE-002 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
@@ -146,7 +152,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
 | RN | `RN-IDF-SOBRE-002` | `d6f3c4dfa18b7507` |
 | RN | `RN-IDF-SOBRE-008` | `6b02687032a6f7a8` |
-| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` |
+| Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` |
 | Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
@@ -154,7 +160,6 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
-| Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -169,4 +174,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
-| 2026-12-13 | status a fazer → em implementação | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 2026-12-13 | base alterada | Componente `TabBar` (removido); Tela `identidade-e-familia/SobreApp` (e9acc76e→65fa328c) |

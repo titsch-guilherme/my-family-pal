@@ -34,6 +34,15 @@ Cenário: Falha também é registrada
   Então a tentativa entra na trilha com o resultado "recusada" e o código
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ação pelo frontend | id-fam | admin, id-fam | — | admin |
+| C02 Leitura pelo MCP | — | mcp, id-fam | — | — |
+| C03 Revelação | ali, sau | admin, ali, sau | — | — |
+| C04 Falha também é registrada | ali, id-fam, sau, mcp | ali, id-fam, sau | — | — |
+
 ### RF-BKO-AUDIT-002 — Consultar a trilha
 
 **Como** administrador da plataforma, **quero** filtrar a trilha, **para** investigar um acesso ou responder a um titular.
@@ -55,6 +64,14 @@ Cenário: Exportar para o titular
   Então recebe um arquivo com quem acessou os dados dele, quando e por quê, sem os dados em si
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Filtros | — | admin, id-fam | admin | admin |
+| C02 Próprias ações | — | admin, id-fam | admin | admin |
+| C03 Exportar para o titular | id-fam | admin, id-fam, ali, sau, mcp | — | admin |
+
 ### RF-BKO-AUDIT-003 — Trilha imutável e com retenção definida
 
 **Como** administrador da plataforma, **quero** que ninguém consiga apagar ou alterar a trilha, **para** que ela valha como prova.
@@ -68,3 +85,11 @@ Cenário: Sem alteração
 Cenário: Retenção
   Então cada registro é guardado por 2 anos e depois apagado automaticamente
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Sem alteração | ali, id-fam, sau, mcp | — | — | — |
+| C02 Retenção | ali, id-fam, sau | — | — | — |
+

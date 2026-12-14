@@ -31,4 +31,12 @@ class VariantWiringTest {
         )
         fakes.forEach { name -> assertTrue("$name está no classpath de dev", runCatching { Class.forName(name) }.isFailure) }
     }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) dev tem o fluxo de senha de conta de teste e o toggle do Remote Config`() {
+        val config = com.myfamilypal.core.auth.CognitoConfig(BuildConfig.AUTH_DOMAIN, "client", BuildConfig.AUTH_REDIRECT_URI)
+        assertTrue(com.myfamilypal.app.di.VariantTestSignIn.passwordApi(config) != null)
+        assertEquals("auth_password_sign_in_ui_enabled", com.myfamilypal.app.di.VariantTestSignIn.TOGGLE)
+        assertTrue(runCatching { Class.forName("com.google.firebase.remoteconfig.FirebaseRemoteConfig") }.isSuccess)
+    }
 }

@@ -41,6 +41,16 @@ Cenário: Escolher vários para o treino
   Então os três entram no fim do treino com 3 séries e o descanso padrão
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Buscar por nome | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Filtrar por grupo muscular e equipamento | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Busca no idioma do app | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Nada encontrado | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Escolher vários para o treino | — | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-EXERCICIO-002 — Ver exercício
 
 **Como** membro adulto, **quero** ver como fazer um exercício e quais músculos ele trabalha, **para** executar com segurança.
@@ -57,6 +67,13 @@ Cenário: Atalho para o histórico
   Dado que o membro já fez o exercício
   Então o detalhe mostra o último registro e o 1RM estimado, com o link "Ver histórico"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhe de um exercício base | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Atalho para o histórico | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
 
@@ -78,6 +95,14 @@ Cenário: Sem grupo muscular
   Então o exercício é salvo e não aparece no mapa muscular do resumo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Criar | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Campos mínimos | sau | and, ios, web | — | and, ios, web |
+| C03 Sem grupo muscular | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
 
 **Como** adulto da família, **quero** corrigir ou apagar um exercício personalizado, **para** manter a biblioteca da família arrumada.
@@ -98,6 +123,14 @@ Cenário: Excluir em uso
 Cenário: Exercício base não é editável
   Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como exercício da família"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Editar | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Excluir em uso | sau | and, ios, web | — | and, ios, web |
+| C03 Exercício base não é editável | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro
 
@@ -123,6 +156,14 @@ Cenário: Histórico de outro membro
   E um dependente com conta vê só o próprio
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Histórico | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Durante a execução | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Histórico de outro membro | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-EXERCICIO-006 — Recordes pessoais por exercício
 
 **Como** membro, **quero** saber quando bati um recorde, **para** comemorar a evolução.
@@ -143,3 +184,12 @@ Cenário: Primeira vez não é recorde
   Dado que é a primeira sessão do exercício
   Então nenhuma série recebe o selo de recorde
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Recorde na sessão | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Lista de recordes | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Primeira vez não é recorde | sau | and, ios, web | and, ios, web | and, ios, web |
+

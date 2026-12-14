@@ -30,6 +30,14 @@ Cenário: Outro adulto
   Então ela vê os objetivos do Bruno (decidido em 2026-12-07, PQ-028 e PQ-144)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem objetivos | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Outro adulto | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-OBJETIVO-002 — Criar objetivo
 
 **Como** membro adulto, **quero** criar um objetivo com valor atual, alvo e prazo, **para** acompanhar meu avanço.
@@ -59,6 +67,16 @@ Cenário: Dependente com conta vinculada
   Então "Novo objetivo" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Objetivo de peso | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Medida corporal | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Desempenho | — | and, ios, web | — | and, ios, web |
+| C04 Alvo igual ao valor atual | sau | and, ios, web | — | and, ios, web |
+| C05 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-OBJETIVO-003 — Ver andamento do objetivo
 
 **Como** dono do objetivo, **quero** ver onde estou em relação ao alvo, **para** me manter motivado.
@@ -80,6 +98,14 @@ Cenário: Prazo
   Então o app mostra o prazo e quantos dias faltam
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Andamento | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Alvo ultrapassado | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Prazo | sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-OBJETIVO-004 — Editar objetivo
 
 **Como** dono do objetivo, **quero** ajustar alvo, prazo e título, **para** refletir mudanças de plano.
@@ -96,6 +122,13 @@ Cenário: Alterar alvo
 Cenário: Tipo e unidade
   Então tipo e unidade não podem ser alterados (crie outro objetivo)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Alterar alvo | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Tipo e unidade | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-OBJETIVO-005 — Concluir e arquivar objetivo
 
@@ -118,6 +151,14 @@ Cenário: Reativar
   Então ele volta a Ativo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Alvo atingido | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Arquivar | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Reativar | — | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-OBJETIVO-006 — Excluir objetivo
 
 **Como** dono do objetivo, **quero** excluir um objetivo criado por engano, **para** removê-lo por completo.
@@ -135,6 +176,13 @@ Cenário: Objetivo com histórico
   Então o app avisa que os 12 registros também serão apagados, de forma irreversível, e oferece "Arquivar"
   E exige confirmação reforçada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Objetivo sem registros além do inicial | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Objetivo com histórico | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-OBJETIVO-007 — Gerenciar os objetivos de um dependente
 
@@ -156,4 +204,12 @@ Cenário: Dependente com conta vinculada
   Dado que "Theo" tem conta vinculada
   Então ele vê e altera os objetivos dele (revisto em 2026-12-08, revisão r01)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável cria o objetivo | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Aviso de saúde | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Dependente com conta vinculada | — | and, ios, web | and, ios, web | and, ios, web |
 

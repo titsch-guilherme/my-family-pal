@@ -35,7 +35,7 @@ let package = Package(
         .target(name: "MFPTelemetry"),
         // Avisos locais (ADR-0039): fim do descanso do treino guiado.
         .target(name: "MFPNotifications"),
-        .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
+        .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts", "MFPNotifications"]),
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
         .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),
         .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),

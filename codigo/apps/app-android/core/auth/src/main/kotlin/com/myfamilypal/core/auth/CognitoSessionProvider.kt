@@ -24,7 +24,9 @@ class CognitoSessionProvider(
     private val store: TokenStore,
     private val browser: BrowserLauncher,
     private val now: () -> Long = System::currentTimeMillis,
-) : SessionProvider {
+    /** Password flow of E2E test accounts (ADR-0066); `null` in every build but dev: the sign-in is then refused here. */
+    private val passwords: PasswordAuthApi? = null,
+) : SessionProvider, PasswordSignIn {
 
     private val mutex = Mutex()
     private var tokens: Tokens? = store.load()
@@ -70,14 +72,25 @@ class CognitoSessionProvider(
         return SignInOutcome.Success
     }
 
+    /** RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal. */
+    override suspend fun signInWithPassword(email: String, password: String): SignInOutcome {
+        val api = passwords ?: return SignInOutcome.Failed
+        val response = runCatching { api.signIn(email, password) }.getOrNull() ?: return SignInOutcome.Failed
+        mutex.withLock { apply(response, previousRefresh = null, viaApi = true) }
+        return SignInOutcome.Success
+    }
+
     override suspend fun accessToken(): String? = mutex.withLock {
         val current = tokens ?: return@withLock null
         if (current.expiresAtMillis - now() > REFRESH_MARGIN_MS) return@withLock current.accessToken
         val refresh = current.refreshToken ?: return@withLock clear()
-        val response = runCatching { endpoint.token(mapOf("grant_type" to "refresh_token", "refresh_token" to refresh)) }
+        val response = runCatching {
+            if (current.viaApi) (passwords ?: return@withLock clear()).refresh(refresh)
+            else endpoint.token(mapOf("grant_type" to "refresh_token", "refresh_token" to refresh))
+        }
             .getOrElse { return@withLock null } // no network: keeps the session, the call fails and can be retried
             ?: return@withLock clear() // refresh refused: session ended
-        apply(response, previousRefresh = refresh).accessToken
+        apply(response, previousRefresh = refresh, viaApi = current.viaApi).accessToken
     }
 
     override suspend fun signOut() {
@@ -85,9 +98,9 @@ class CognitoSessionProvider(
         refresh?.let { endpoint.revoke(it) }
     }
 
-    private fun apply(response: TokenResponse, previousRefresh: String?): Tokens {
+    private fun apply(response: TokenResponse, previousRefresh: String?, viaApi: Boolean = false): Tokens {
         val expiresAt = Claims.expiresAtMillis(response.accessToken).takeIf { it > 0 } ?: (now() + response.expiresInSeconds * 1000)
-        val next = Tokens(response.accessToken, response.idToken, response.refreshToken ?: previousRefresh, expiresAt)
+        val next = Tokens(response.accessToken, response.idToken, response.refreshToken ?: previousRefresh, expiresAt, viaApi)
         tokens = next
         store.save(next)
         state.value = Claims.session(next.accessToken, next.idToken)

@@ -5,13 +5,13 @@ import {
   buildAuthorizeUrl,
   computeCodeChallenge,
   createCognitoSessionProvider,
-  createDevSessionProvider,
   createInMemorySessionStore,
   createPkcePair,
   decodeJwtPayload,
   generateCodeVerifier,
   type TransientStorage,
 } from '../src/index.ts';
+import { createDevSessionProvider } from '../src/local.ts';
 
 describe('PKCE', () => {
   it('computes the S256 code_challenge of the RFC 7636 test vector (appendix B)', async () => {
@@ -138,5 +138,58 @@ describe('adaptador Cognito', () => {
 
   it('decodifica payload de JWT', () => {
     expect(decodeJwtPayload(jwt({ sub: 'x', 'mfp:uid': 'u' }))).toEqual({ sub: 'x', 'mfp:uid': 'u' });
+  });
+
+  // RF-IDF-TESTE-002 (ADR-0066): e-mail and password sign-in of E2E test accounts, through the Cognito API.
+  describe('password sign-in of test accounts (RF-IDF-TESTE-002)', () => {
+    const prefixDomain = { ...base, domain: 'https://mfp-dev-auth.auth.us-east-1.amazoncognito.com' };
+    const result = (extra: Record<string, unknown> = {}) =>
+      Response.json({ AuthenticationResult: { AccessToken: jwt({ sub: 'u-test' }), IdToken: jwt({ sub: 'u-test', email: 'e2e-x@e2e.my-family-pal.test' }), RefreshToken: 'r-api', ExpiresIn: 900, ...extra } });
+
+    it('signs in with InitiateAuth USER_PASSWORD_AUTH and keeps the same kind of session', async () => {
+      const fetchMock = vi.fn<typeof fetch>(async () => result());
+      const provider = createCognitoSessionProvider({ ...prefixDomain, transientStorage: memoryStorage(), navigate: vi.fn(), fetch: fetchMock });
+      await provider.signInWithPassword?.(' e2e-x@e2e.my-family-pal.test ', 'uma-senha-sorteada');
+      const [url, init] = fetchMock.mock.calls[0] ?? [];
+      expect(String(url)).toBe('https://cognito-idp.us-east-1.amazonaws.com/');
+      expect((init?.headers as Record<string, string>)['x-amz-target']).toBe('AWSCognitoIdentityProviderService.InitiateAuth');
+      expect(JSON.parse(String(init?.body))).toEqual({
+        AuthFlow: 'USER_PASSWORD_AUTH',
+        ClientId: 'web-app',
+        AuthParameters: { USERNAME: 'e2e-x@e2e.my-family-pal.test', PASSWORD: 'uma-senha-sorteada' },
+      });
+      expect(provider.getSnapshot().status).toBe('authenticated');
+      expect(provider.getSnapshot().session?.user.subject).toBe('u-test');
+    });
+
+    it('refreshes a password session through the API, not through /oauth2/token', async () => {
+      let now = 1_000_000;
+      const fetchMock = vi.fn<typeof fetch>(async () => result());
+      const provider = createCognitoSessionProvider({ ...prefixDomain, transientStorage: memoryStorage(), navigate: vi.fn(), fetch: fetchMock, now: () => now });
+      await provider.signInWithPassword?.('e2e-x@e2e.my-family-pal.test', 'uma-senha-sorteada');
+      now += 900_000;
+      expect(await provider.getAccessToken()).toBeTruthy();
+      const [url, init] = fetchMock.mock.calls[1] ?? [];
+      expect(String(url)).toBe('https://cognito-idp.us-east-1.amazonaws.com/');
+      expect(JSON.parse(String(init?.body))).toMatchObject({ AuthFlow: 'REFRESH_TOKEN_AUTH', AuthParameters: { REFRESH_TOKEN: 'r-api' } });
+    });
+
+    it('answers one error for a wrong password, an unknown e-mail, a disabled toggle or a challenge', async () => {
+      const refusals = [
+        () => Response.json({ __type: 'NotAuthorizedException', message: 'Incorrect username or password.' }, { status: 400 }),
+        () => Response.json({ __type: 'UserLambdaValidationException', message: 'PreTokenGeneration failed' }, { status: 400 }),
+        () => Response.json({ ChallengeName: 'NEW_PASSWORD_REQUIRED' }),
+      ];
+      for (const refuse of refusals) {
+        const provider = createCognitoSessionProvider({ ...prefixDomain, transientStorage: memoryStorage(), navigate: vi.fn(), fetch: vi.fn<typeof fetch>(async () => refuse()) });
+        await expect(provider.signInWithPassword?.('e2e-x@e2e.my-family-pal.test', 'errada')).rejects.toMatchObject({ code: 'invalid-credentials' });
+        expect(provider.getSnapshot().status).not.toBe('authenticated');
+      }
+    });
+
+    it('is not offered when the region of the user pool is unknown, and is with an explicit region', () => {
+      expect(createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: vi.fn() }).signInWithPassword).toBeUndefined();
+      expect(createCognitoSessionProvider({ ...base, region: 'us-east-1', transientStorage: memoryStorage(), navigate: vi.fn() }).signInWithPassword).toBeDefined();
+    });
   });
 });

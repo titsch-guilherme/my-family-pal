@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-11T11:48:57",
+  "atualizado": "2026-12-13T19:16:03",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -802,6 +802,300 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "dd6ec2806665e71f"
+    },
+    "CT:RF-INI-ATALHO-001": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-001 · casos de teste",
+      "titulo": "Atalhos no Início",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81c5f630f119ecb6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "81c5f630f119ecb6"
+    },
+    "CT:RF-INI-ATALHO-002": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-002 · casos de teste",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9fd9ea7f2712c198"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9fd9ea7f2712c198"
+    },
+    "CT:RF-INI-ATALHO-003": {
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-003 · casos de teste",
+      "titulo": "Atalhos padrão",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "33e12b6e94493d11"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "33e12b6e94493d11"
+    },
+    "CT:RF-INI-PASSOS-001": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-001 · casos de teste",
+      "titulo": "Sugerir os primeiros passos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cbe973a8231dfb24"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cbe973a8231dfb24"
+    },
+    "CT:RF-INI-PASSOS-002": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-002 · casos de teste",
+      "titulo": "Passo feito some da lista",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "17d46cb06c1c0493"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "17d46cb06c1c0493"
+    },
+    "CT:RF-INI-PASSOS-003": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-003 · casos de teste",
+      "titulo": "Dispensar os primeiros passos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "866dc326d7b4bca1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "866dc326d7b4bca1"
+    },
+    "CT:RF-INI-RESUMO-001": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-001 · casos de teste",
+      "titulo": "Saudação com o nome e a data",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c9c3345cbd641956"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c9c3345cbd641956"
+    },
+    "CT:RF-INI-RESUMO-002": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-002 · casos de teste",
+      "titulo": "Pilha de avisos que pedem ação",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1dda8f94e840e653"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1dda8f94e840e653"
+    },
+    "CT:RF-INI-RESUMO-003": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-003 · casos de teste",
+      "titulo": "Próxima refeição da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cb93873a60272348"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cb93873a60272348"
+    },
+    "CT:RF-INI-RESUMO-004": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-004 · casos de teste",
+      "titulo": "Próximo treino de quem está usando",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6cca5155fdf8df3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e6cca5155fdf8df3"
+    },
+    "CT:RF-INI-RESUMO-005": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-005 · casos de teste",
+      "titulo": "Atalho para o assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b6c2855753b2ed6a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b6c2855753b2ed6a"
+    },
+    "CT:RF-INI-RESUMO-006": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-006 · casos de teste",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2465116adb83ed3e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2465116adb83ed3e"
+    },
+    "CT:RF-INI-RESUMO-007": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-007 · casos de teste",
+      "titulo": "Carregamento, erro e sem conexão",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4bc44268d99f806d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4bc44268d99f806d"
+    },
+    "CT:RF-INI-RESUMO-008": {
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-008 · casos de teste",
+      "titulo": "Layout por tamanho de tela",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r05",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "814c5780ef4baccc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r05",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "814c5780ef4baccc"
     }
   },
   "rodadas": [
@@ -838,6 +1132,16 @@
       "registrada_em": "2026-12-11T11:48:57",
       "revisor": "Guilherme",
       "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-13-r05",
+      "gerada_em": "2026-12-13T19:11:26",
+      "itens": 45,
+      "registrada_em": "2026-12-13T19:16:03",
+      "revisor": "Guilherme",
+      "aprovados": 14,
       "rejeitados": 0,
       "pendentes": 0
     }

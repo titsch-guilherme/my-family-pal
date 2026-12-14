@@ -15,6 +15,8 @@ export const prod: EnvConfig = {
     // Google OAuth Web client `mfp-prod-cognito` of the project `my-family-pal` (public id; created 2026-12-13).
     googleClientId: '540724368760-fncnndl45nk8ps4omh60a7f8guiqfhfd.apps.googleusercontent.com',
     googleClientSecretName: 'mfp/prod/identity/google-client-secret',
+    // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
+    testAccounts: false,
     callbacks: {
       web: [`${origin}/app/auth/callback`],
       android: [`${origin}/app/auth/callback/android`, 'com.myfamilypal.app:/oauth2redirect'],
@@ -28,8 +30,11 @@ export const prod: EnvConfig = {
   },
   api: { corsOrigins: [origin] },
   mail: { domain: 'my-family-pal.com', from: 'My Family Pal <no-reply@my-family-pal.com>' },
-  // Landing only, on the apex, from Amplify while CloudFront is blocked (approved 2026-12-13); deployed by deploy-prod.
-  preview: { inPipeline: true, webApp: false },
+  // Landing and web-app (my-family-pal.com/app), on the apex, from Amplify while CloudFront is blocked; deployed by
+  // deploy-prod with the owner's approval (landing approved 2026-12-13, web-app DEC-166). Any Google account can sign in.
+  preview: { inPipeline: true, webApp: true },
+  // No service in prod yet (ADR-0051 decision 6, DEC-167): out of the web-app until theirs is deployed here.
+  webApp: { hiddenModules: ['foods', 'recipes', 'menu', 'assistant'] },
   apexZone: {
     name: 'my-family-pal.com',
     writerRoleArn: `arn:aws:iam::${process.env.MFP_AWS_ACCOUNT_SHARED ?? ''}:role/mfp-dns-prod-writer`,

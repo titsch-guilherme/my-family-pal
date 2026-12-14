@@ -12,6 +12,7 @@ import {
   traceFromMessage,
   xrayTraceId,
 } from '../src/index.ts';
+import { InMemoryIdempotencyStore, devHeaderIdentity } from '../src/local/index.ts';
 
 type Line = Record<string, unknown> & { _aws?: { CloudWatchMetrics: Array<{ Namespace: string; Dimensions: string[][]; Metrics: Array<{ Name: string; Unit: string }> }> } };
 
@@ -103,7 +104,7 @@ describe('HTTP app logs and command metrics', () => {
 
   const build = (service = 'servico-demo') => {
     const { lines, stream } = sink();
-    const app = createServiceApp({ service, side: 'command', env: 'test', logStream: stream, pseudonymSecret: 'segredo' });
+    const app = createServiceApp({ service, side: 'command', env: 'test', logStream: stream, pseudonymSecret: 'segredo', idempotencyStore: new InMemoryIdempotencyStore(), localIdentity: devHeaderIdentity });
     registerCommand<{ familyId: string; name: string }, { name: string }>(app, {
       slug: 'demo',
       major: 1,

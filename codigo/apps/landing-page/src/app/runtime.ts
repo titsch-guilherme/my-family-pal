@@ -4,9 +4,10 @@ import { parseRuntimeConfig, type RuntimeConfig } from '@mfp/web-config';
 import { createFetchHttpClient, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
 import { createRumTelemetryFromConfig } from '@mfp/web-telemetry/rum';
-import { createFakeInvitePreviewGateway, createHttpInvitePreviewGateway, type InvitePreviewGateway } from '../modules/invite-fallback/index.ts';
-import { createFakeWaitlistGateway, createHttpWaitlistGateway, type WaitlistGateway } from '../modules/waitlist/index.ts';
+import { createHttpInvitePreviewGateway, type InvitePreviewGateway } from '../modules/invite-fallback/index.ts';
+import { createHttpWaitlistGateway, type WaitlistGateway } from '../modules/waitlist/index.ts';
 import { analyticsFor, deferredAnalytics } from './analytics.ts';
+import { localAdapters } from './local-adapters.local.ts';
 import { settingsFromConfig, type LandingSettings } from './settings.ts';
 
 export const CONFIG_URL = '/config.json';
@@ -19,7 +20,7 @@ export interface LandingRuntime {
   readonly consentStore: ConsentStore;
   readonly analytics: Analytics;
   readonly waitlist: WaitlistGateway;
-  /** QRY-GetInvitePreview; the fake with `dev.fakeAdapters`. Absent (pre-render, tests): HTTP over `http`. */
+  /** QRY-GetInvitePreview; the local fake with `dev.fakeAdapters` (local build only). Absent (pre-render, tests): HTTP over `http`. */
   readonly invitePreview?: InvitePreviewGateway;
 }
 
@@ -31,14 +32,6 @@ async function loadConfig(fetchImpl: typeof fetch): Promise<RuntimeConfig | null
     return null;
   }
 }
-
-/** Local token that confirms with the fake gateway (`/waitlist/confirm#t=local-confirm-token-0001`). */
-export const FAKE_CONFIRM_TOKEN = 'local-confirm-token-0001';
-
-/** Local invite of the canonical sample data (Guilherme invited Pedro), valid with the fake gateway (`/invite/<token>`). */
-export const FAKE_INVITE_TOKEN = 'token-pedro-0000000000000';
-const fakeInvites = createFakeInvitePreviewGateway({ preview: { state: 'valid', familyName: 'Família de Guilherme', inviterFirstName: 'Guilherme', invitedName: 'Pedro' } });
-const unavailable = createFakeInvitePreviewGateway();
 
 /**
  * A landing não tem sessão nem React Query: só HTTP anônimo (QRY-GetInvitePreview, CMD-*Waitlist*), telemetria e
@@ -55,9 +48,9 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
     if (c?.telemetry.sink === 'rum') return createRumTelemetryFromConfig(c, 'landing-page', 'dev') ?? noopTelemetry;
     return noopTelemetry;
   });
-  const waitlistReady = settings.then((s) => (s.fakeWaitlist ? createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }) : createHttpWaitlistGateway(http)));
+  const waitlistReady = settings.then((s) => (s.fakeWaitlist && localAdapters ? localAdapters.waitlist() : createHttpWaitlistGateway(http)));
   const inviteReady = settings.then((s): InvitePreviewGateway =>
-    s.fakeAdapters ? { getPreview: (token) => (token === FAKE_INVITE_TOKEN ? fakeInvites : unavailable).getPreview(token) } : createHttpInvitePreviewGateway(http),
+    s.fakeAdapters && localAdapters ? localAdapters.invitePreview() : createHttpInvitePreviewGateway(http),
   );
   return {
     http,

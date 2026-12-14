@@ -73,13 +73,13 @@ FLUXO_DIR = "05-design/fluxos"
 ART_DIR = "01-requisitos-funcionais/_artefatos"
 UI_COMPONENTES = {"and", "ios", "web", "apps", "admin", "land"}
 TIPO_ROTULO = {
-    "MOD": "Módulo", "CAP": "Capacidade", "RF": "Requisito", "PQ": "Pergunta em aberto",
+    "MOD": "Módulo", "CAP": "Capacidade", "RF": "Requisito", "CT": "Casos de teste", "PQ": "Pergunta em aberto",
     "ADR": "ADR", "COMP": "Componente", "TELA": "Tela", "FLUXO": "Fluxo", "ART": "Artefato",
 }
-ROTULO_KPI = {"RF": "Requisitos aprovados", "PQ": "Perguntas decididas", "ADR": "ADRs aprovados",
+ROTULO_KPI = {"RF": "Requisitos aprovados", "CT": "Casos de teste aprovados", "PQ": "Perguntas decididas", "ADR": "ADRs aprovados",
               "COMP": "Componentes aprovados", "TELA": "Telas aprovadas", "FLUXO": "Fluxos aprovados",
               "ART": "Artefatos aprovados"}
-ORDEM_TIPOS = ["MOD", "CAP", "RF", "ART", "PQ", "ADR", "COMP", "TELA", "FLUXO"]
+ORDEM_TIPOS = ["MOD", "CAP", "RF", "CT", "ART", "PQ", "ADR", "COMP", "TELA", "FLUXO"]
 
 R = ""  # raiz do repositório
 
@@ -262,6 +262,164 @@ def expandir_ids(texto: str) -> set[str]:
         for k in range(int(ini), int(fim) + 1):
             out.add(f"{prefixo}{k:0{len(ini)}d}")
     return out
+
+
+# ------------------------------------------------------- casos de teste do RF
+# Cada RF termina com a tabela **Casos de teste** (template em `_template-modulo/.../historias-de-usuario`,
+# regras em `06-qualidade/estrategia-de-testes` §2.9, DEC-260 a DEC-262): uma linha por cenário Gherkin (`C01`…)
+# e, se preciso, casos a mais (`T01`…), com os componentes que testam o caso em cada camada. A tabela não entra no
+# hash do RF nem na base da validação: tem aprovação própria (item `CT:<RF>`), então incluir ou mudar casos de teste
+# não invalida a aprovação da história.
+
+CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
+ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "id-fam", "ali", "sau", "espera", "infra"}
+UI_ABREV = {"and", "ios", "web", "admin", "land"}
+MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)
+CENARIO_RE = re.compile(r"^\s*(?:Cen[áa]rio|Esquema do [Cc]en[áa]rio|Scenario(?: Outline)?):\s*(.+?)\s*$", re.M)
+
+
+def separar_casos(historia: str) -> tuple[str, str]:
+    """(história sem o bloco de casos de teste, bloco). O bloco vai da marca até o fim da seção do RF."""
+    m = MARCA_CASOS.search(historia)
+    if not m:
+        return historia, ""
+    return historia[: m.start()].rstrip() + "\n", historia[m.start():]
+
+
+def titulos_cenarios(historia: str) -> list[str]:
+    blocos = re.findall(r"```gherkin\n(.*?)```", historia, re.S) or [historia]
+    return [m.group(1) for b in blocos for m in CENARIO_RE.finditer(b)]
+
+
+def _norm_titulo(t: str) -> str:
+    return re.sub(r"\s+", " ", t.strip().strip("*`\"“”")).strip().lower()
+
+
+def expandir_comps(cel: str) -> list[str]:
+    out: list[str] = []
+    for x in re.split(r"[,;]", cel.replace("`", "")):
+        x = x.strip().lower()
+        if not x or x in ("—", "-", "–"):
+            continue
+        for y in (["and", "ios", "web"] if x == "apps" else [x]):
+            if y not in out:
+                out.append(y)
+    return out
+
+
+def ler_casos(bloco: str) -> dict:
+    """{'linhas': [{'id','titulo','camadas': {camada: [abrev]}}], 'erros': [...]} do bloco **Casos de teste**."""
+    res: dict = {"linhas": [], "erros": []}
+    tabs = tabelas(bloco)
+    if not tabs:
+        res["erros"].append("bloco **Casos de teste** sem tabela")
+        return res
+    cab, linhas, _ = tabs[0]
+    nomes = [_norm_titulo(h) for h in cab]
+    idx = {}
+    for camada in CAMADAS:
+        alvo = _norm_titulo(ROTULO_CAMADA[camada])
+        if alvo in nomes:
+            idx[camada] = nomes.index(alvo)
+    faltam = [ROTULO_CAMADA[c] for c in CAMADAS if c not in idx]
+    if faltam:
+        res["erros"].append("tabela de casos de teste sem a(s) coluna(s) " + ", ".join(faltam)
+                            + " (cabeçalho: Caso de teste | Unitário | Mockado | Screenshot | E2E)")
+    for c in linhas:
+        if not c or not c[0].strip():
+            continue
+        m = re.match(r"^\**`?([CT]\d{2})`?\**\s*[—–:-]?\s*(.*)$", c[0].strip())
+        if not m:
+            res["erros"].append(f"linha sem ID de caso (`C01 …` ou `T01 …`): {c[0][:60]}")
+            continue
+        camadas = {k: expandir_comps(c[i]) for k, i in idx.items() if i < len(c)}
+        res["linhas"].append({"id": m.group(1), "titulo": m.group(2).strip(), "camadas": {k: v for k, v in camadas.items() if v}})
+    return res
+
+
+def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_teste: set[str] | None = None) -> dict:
+    """Presença e coerência dos casos de teste de um RF.
+
+    `comps_rf`: abreviações da matriz (`and`, `ios`, `web`, `id-fam`…; `apps` já expandido). `sem_teste`: cenários
+    (`C01`…) observados por telemetria (módulo 04, ADR-0053), que não precisam de camada.
+    Devolve {'erros', 'avisos', 'linhas', 'cobertura': {camada: n de cenários}, 'cenarios': n}.
+    """
+    sem_teste = sem_teste or set()
+    cens = titulos_cenarios(historia)
+    out = {"erros": [], "avisos": [], "linhas": [], "cobertura": {c: 0 for c in CAMADAS}, "cenarios": len(cens)}
+    if not bloco:
+        return out
+    lidos = ler_casos(bloco)
+    out["erros"] += lidos["erros"]
+    out["linhas"] = lidos["linhas"]
+    vistos: dict[str, dict] = {}
+    usados: set[str] = set()
+    for ln in lidos["linhas"]:
+        cid = ln["id"]
+        if cid in vistos:
+            out["erros"].append(f"{cid} repetido")
+            continue
+        vistos[cid] = ln
+        if cid.startswith("C"):
+            n = int(cid[1:])
+            if n < 1 or n > len(cens):
+                out["erros"].append(f"{cid}: o RF tem {len(cens)} cenário(s)")
+                continue
+            if ln["titulo"] and _norm_titulo(ln["titulo"]) != _norm_titulo(cens[n - 1]):
+                out["erros"].append(f"{cid}: título diferente do cenário (“{cens[n - 1][:60]}”)")
+        elif not ln["titulo"]:
+            out["erros"].append(f"{cid}: caso a mais sem descrição")
+        if not ln["camadas"] and cid not in sem_teste:
+            out["erros"].append(f"{cid}: nenhuma camada marcada")
+        for camada, comps in ln["camadas"].items():
+            for ab in comps:
+                usados.add(ab)
+                if ab not in COMPONENTES_ABREV:
+                    out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): componente desconhecido `{ab}`")
+                elif comps_rf and ab not in comps_rf:
+                    out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não é componente do RF na matriz")
+                if camada in ("screenshot", "e2e") and ab in COMPONENTES_ABREV and ab not in UI_ABREV:
+                    out["erros"].append(f"{cid} ({ROTULO_CAMADA[camada]}): `{ab}` não tem interface; "
+                                        + ("captura é de tela" if camada == "screenshot" else "E2E entra por um cliente (Maestro ou Playwright)"))
+            if comps and cid.startswith("C"):
+                out["cobertura"][camada] += 1
+    for i, t in enumerate(cens, 1):
+        cid = f"C{i:02d}"
+        if cid not in vistos and cid not in sem_teste:
+            out["erros"].append(f"{cid} sem caso de teste (“{t[:60]}”)")
+    sem_caso = sorted(c for c in comps_rf if c not in usados and c in COMPONENTES_ABREV)
+    if sem_caso and lidos["linhas"]:
+        out["avisos"].append("componente(s) do RF sem nenhum caso: " + ", ".join(sem_caso))
+    return out
+
+
+# Transição (DEC-262): enquanto os PRs por módulo preenchem as tabelas, RF sem casos de teste ou com casos ainda não
+# aprovados é aviso. Tabela incoerente com os cenários já é falha. Quando todos os módulos tiverem os casos aprovados,
+# as duas constantes passam a FALHA.
+CT_SEM_TABELA = "aviso"
+CT_NAO_APROVADO = "aviso"
+SINAIS_IA = "06-qualidade/avaliacao-do-assistente/sinais.json"
+
+
+def cenarios_por_telemetria() -> dict[str, set[str]]:
+    """RF → {C01…}: cenários do módulo 04 observados em uso por um sinal (ADR-0053), sem teste determinístico."""
+    out: dict[str, set[str]] = {}
+    try:
+        sinais = json.loads(ler(SINAIS_IA) or "{}").get("sinais", [])
+    except ValueError:
+        return out
+    for s_ in sinais:
+        for ref in s_.get("rf", []):
+            rid, _, cid = ref.partition(":")
+            if cid:
+                out.setdefault(rid, set()).add(cid)
+    return out
+
+
+def hash_casos(rid: str, historia: str, bloco: str) -> str:
+    """Hash da aprovação dos casos de teste: a tabela e os títulos dos cenários a que ela se refere."""
+    return hash_de(f"{rid}|casos", bloco, "\n".join(titulos_cenarios(historia)))
 
 
 def rel_link(destino_repo: str, pasta_saida_repo: str) -> str:
@@ -486,13 +644,13 @@ def coletar(mod: str) -> dict:
                 tit = c[idx.get("título", 1)] if len(c) > 1 else ""
                 origem = c[idx["origem"]] if "origem" in idx and idx["origem"] < len(c) else ""
                 status = c[idx["status"]].strip("` ") if "status" in idx and idx["status"] < len(c) else "?"
-                historia = hist_por_rf.get(rid, "")
+                historia, casos_bloco = separar_casos(hist_por_rf.get(rid, ""))
                 sugestoes = sorted(set(re.findall(r"sugest[ãa]o\s+([A-Z]+-P-\d+)", origem + historia, re.I)))
                 rf = {
                     "tipo": "RF", "id": rid, "titulo": tit, "origem": origem, "status_doc": status,
                     "capacidade": cap, "historia": historia,
                     "tem_historia": bool(historia), "tem_gherkin": "```gherkin" in historia or "Cenário:" in historia,
-                    "regras": rn_por_rf.get(rid, []), "sugestoes": sugestoes,
+                    "regras": rn_por_rf.get(rid, []), "sugestoes": sugestoes, "casos_bloco": casos_bloco,
                     "ua_cita": rid in ua_ids, "ua_ferramentas": ua_ferramentas, "ua_preenchido": ua_preenchido,
                     "fontes": [f"{cdir}/README.md", f"{cdir}/historias-de-usuario/README.md"],
                     "hash": hash_de(f"{rid}|{tit}|{origem}", historia),
@@ -531,6 +689,20 @@ def coletar(mod: str) -> dict:
         for c in linhas:
             if c and c[0].startswith("RF-"):
                 matriz[c[0]] = {nomes[i]: (c[i] if i < len(c) else "") for i in range(len(nomes))}
+
+    # Casos de teste de cada RF: item próprio de aprovação (`CT:<RF>`), separado da história
+    for rid in inv["rfs"]:
+        rf = itens[f"RF:{rid}"]
+        comps_rf = set(expandir_comps((matriz.get(rid) or {}).get("componentes", "")))
+        rf["comps_abrev"] = sorted(comps_rf)
+        if not rf["casos_bloco"]:
+            continue
+        itens[f"CT:{rid}"] = {
+            "tipo": "CT", "id": f"{rid} · casos de teste", "rf": rid, "titulo": rf["titulo"],
+            "capacidade": rf["capacidade"], "bloco": rf["casos_bloco"], "status_doc": "proposto",
+            "fontes": [f"{mod_dir}/capacidades/{rf['capacidade']}/historias-de-usuario/README.md"],
+            "hash": hash_casos(rid, rf["historia"], rf["casos_bloco"]),
+        }
 
     # ADRs
     adrs_todos = {}
@@ -814,6 +986,9 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             return v["status_fm"] == "aprovado"
         if t == "PQ":
             return v["decidido_doc"]
+        if t == "CT":
+            # casos de teste não têm status no documento: a aprovação vive só no estado.json da revisão
+            return aprovado_rev(f"CT:{v['rf']}")
         return v.get("status_doc") in ("aprovado", "implementado")
 
     def resolucao(chave: str) -> str:
@@ -863,6 +1038,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             fluxos_por_rf.setdefault(rid, []).append(fk)
     pq_mod = {v["id"]: v for v in itens.values() if v["tipo"] == "PQ"}
 
+    sem_teste_ia = cenarios_por_telemetria()
     resultado_rf = []
     for rid in inv["rfs"]:
         rf = itens[f"RF:{rid}"]
@@ -917,6 +1093,36 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         else:
             ck("Requisito", "assistente", "Uso via assistente", OK if rf["ua_cita"] else AVISO,
                "" if rf["ua_cita"] else "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface).")
+        # Casos de teste e camada (estratégia de testes §2.9, DEC-260 a DEC-262)
+        ct_k = f"CT:{rid}"
+        ct = checar_casos(rid, rf["historia"], rf["casos_bloco"], set(rf.get("comps_abrev", [])), sem_teste_ia.get(rid, set()))
+        rf["casos"] = ct
+        rf["casos_aprovados"] = aprovado_rev(ct_k)
+        if not rf["casos_bloco"]:
+            ck("Requisito", "casos", "Casos de teste com camada", CT_SEM_TABELA,
+               "Sem a tabela **Casos de teste** (um caso por cenário, com unitário, mockado, screenshot ou E2E).")
+            if CT_SEM_TABELA == FALHA:
+                bloqueio(f"{ct_k}#ausente", "CT", f"{rid}: casos de teste", "ausentes", rid, True)
+        elif ct["erros"]:
+            ck("Requisito", "casos", "Casos de teste com camada", FALHA, "; ".join(ct["erros"][:6]) + ("…" if len(ct["erros"]) > 6 else ""))
+            bloqueio(ct_k, "CT", f"Casos de teste de {rid}", "incoerentes com os cenários", rid)
+        else:
+            cob = ", ".join(f"{ROTULO_CAMADA[c]} {n}" for c, n in ct["cobertura"].items() if n)
+            if rejeitado_rev(ct_k):
+                ck("Requisito", "casos", "Casos de teste com camada", FALHA, f"Rejeitados na rodada {sit[ct_k]['rodada']}: {sit[ct_k]['feedback']}")
+                bloqueio(ct_k, "CT", f"Casos de teste de {rid}", "rejeitados (retrabalho)", rid)
+            elif invalidada(ct_k):
+                ck("Requisito", "casos", "Casos de teste com camada", CT_NAO_APROVADO, f"{motivo_inv(ct_k)} ({cob})")
+                if CT_NAO_APROVADO == FALHA:
+                    bloqueio(ct_k, "CT", f"Casos de teste de {rid}", "alterados depois da aprovação", rid)
+            elif aprovado_rev(ct_k):
+                ck("Requisito", "casos", "Casos de teste com camada", AVISO if ct["avisos"] else OK,
+                   f"aprovados na rodada {sit[ct_k]['rodada']}; cenários por camada: {cob}" + ("; " + "; ".join(ct["avisos"]) if ct["avisos"] else ""))
+            else:
+                ck("Requisito", "casos", "Casos de teste com camada", CT_NAO_APROVADO,
+                   f"a aprovar; cenários por camada: {cob}" + ("; " + "; ".join(ct["avisos"]) if ct["avisos"] else ""))
+                if CT_NAO_APROVADO == FALHA:
+                    bloqueio(f"CTCAP:{rf['capacidade']}", "CT", f"Aprovação dos casos de teste da capacidade {rf['capacidade']}", "não aprovados", rid)
         ck("Requisito", "regras", "Regras de negócio", OK if rf["regras"] else AVISO,
            ", ".join(r["id"] for r in rf["regras"]) if rf["regras"] else "Nenhuma RN aponta para este RF.")
         arts, nao_a = rf.get("artefatos", []), []
@@ -1097,7 +1303,7 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         for rid in v["rfs"]:
             if rid in inv["rfs"] and rid not in bloqueios[f"PQ:{v['id']}"]["rfs"]:
                 bloqueios[f"PQ:{v['id']}"]["rfs"].append(rid)
-    ordem_tipo = {"PQ": 0, "RF": 1, "ART": 2, "MATRIZ": 3, "ADR": 4, "CONTRATO": 5, "SCHEMA": 6, "COMP": 7, "TELA": 8, "FLUXO": 9, "CAP": 10}
+    ordem_tipo = {"PQ": 0, "RF": 1, "CT": 1.5, "ART": 2, "MATRIZ": 3, "ADR": 4, "CONTRATO": 5, "SCHEMA": 6, "COMP": 7, "TELA": 8, "FLUXO": 9, "CAP": 10}
     lista_bloq = sorted(bloqueios.values(), key=lambda b: (-len(b["rfs"]), ordem_tipo.get(b["tipo"], 99), b["rotulo"]))
 
     por_tipo: dict[str, dict] = {}
@@ -1791,6 +1997,27 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                 f'(não pedem nova decisão; voltam só se o conteúdo mudar)</summary>'
                 f'<div class="tw"><table><tbody>{"".join(linhas)}</tbody></table></div></details>')
 
+    def pill_casos(rf: dict) -> str:
+        c = rf.get("casos") or {}
+        if c.get("erros"):
+            return f' <span class="pill falha">{len(c["erros"])} incoerência(s)</span>'
+        return ' <span class="pill ok">coerente com os cenários</span>'
+
+    def corpo_casos(rf: dict) -> str:
+        """Cenários do RF e a tabela de casos de teste, com o que a auditoria achou."""
+        c = rf.get("casos") or {}
+        cens = "".join(f"<li><code>C{i:02d}</code> {esc(t)}</li>" for i, t in enumerate(titulos_cenarios(rf["historia"]), 1))
+        cob = " · ".join(f"{ROTULO_CAMADA[k]}: {n} de {c.get('cenarios', 0)} cenário(s)" for k, n in (c.get("cobertura") or {}).items())
+        probs = "".join(f'<li class="pill falha">{esc(e)}</li>' for e in c.get("erros", [])) + "".join(
+            f'<li class="pill aviso">{esc(e)}</li>' for e in c.get("avisos", []))
+        return (f'<div class="small muted">Casos de teste de <a href="#{anc("RF:" + rf["id"])}">{esc(rf["id"])}</a> e a camada em que cada um é '
+                f'implementado: <strong>unitário</strong> (regra, caso de uso, view model, sem interface), <strong>mockado</strong> '
+                f'(interface ou integração com dados simulados), <strong>screenshot</strong> (captura de estado comparada ao protótipo) '
+                f'e <strong>E2E</strong> (Maestro ou Playwright, caixa preta contra dev, sem mock). Aprovar aqui não muda a aprovação do RF.</div>'
+                f'<details><summary>Cenários do RF</summary><ol class="small" style="list-style:none;padding-left:0">{cens}</ol></details>'
+                f'<div class="doc">{md_html(rf["casos_bloco"], rf["fontes"][1], saida_dir, rebaixar=1)}</div>'
+                f'<div class="small muted">{esc(cob)}</div>' + (f'<ul class="small">{probs}</ul>' if probs else ""))
+
     # Módulo
     mk = f"MOD:{inv['modulo']}"
     add(mk, secao_item(mk, "", doc(f"{PASTA_RF}/{inv['modulo']}/README.md", "Visão, escopo, atores, capacidades e perguntas do módulo", True)), "Visão do módulo")
@@ -1830,6 +2057,9 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             corpo = (f'<div class="small muted">Capacidade {esc(cap)} · Origem: {md_inline(rf["origem"], {"fonte": rf["fontes"][0], "saida": saida_dir})}</div>'
                      f'<div class="rel">{"".join(rel)}</div><div class="doc">{hist}</div>{regras}{faltas}')
             add(rk, secao_item(rk, cab, corpo), rid.split("-", 2)[-1])
+            ctk = f"CT:{rid}"
+            if ctk in itens:
+                add(ctk, secao_item(ctk, pill_casos(rf), corpo_casos(rf)), rid.split("-", 2)[-1] + " · casos")
     # Artefatos anexos aos requisitos
     for k in sorted(x for x in itens if x.startswith("ART:")):
         a = itens[k]
@@ -1921,18 +2151,18 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
                  + "".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in f["rfs"]) + "</div>" + doc(f["fontes"][0], "Sequência, desvios e telas grandes", True))
         add(k, secao_item(k, f' <span class="pill {"ok" if f["etapa"] == "3-aprovado" else "aviso"}">{esc(f["etapa"])}</span>', corpo), f["nome"])
 
-    secoes_titulo = {"MOD": "Módulo", "CAP": "Requisitos (capacidades e RFs)", "PQ": "Perguntas em aberto", "ADR": "ADRs relacionados",
+    secoes_titulo = {"MOD": "Módulo", "CAP": "Requisitos (capacidades, RFs e casos de teste)", "CT": "Casos de teste", "PQ": "Perguntas em aberto", "ADR": "ADRs relacionados",
                      "COMP": "Componentes do design system", "TELA": "Telas", "FLUXO": "Fluxos", "ART": "Artefatos anexos aos requisitos"}
 
     def grupo(t: str) -> list[str]:
-        return ["CAP", "RF"] if t == "CAP" else [t]
+        return ["CAP", "RF", "CT"] if t == "CAP" else [t]
 
     def n_resolv(t: str) -> int:
         return sum(len(resolv[x]) for x in grupo(t))
     nav_html = [f'<h1>{"Revisão consolidada" if consolidado else "Revisão holística"}</h1><div class="small muted">{esc(inv["titulo"])}<br>'
                 f'{("Rodadas " + esc(rodada)) if consolidado else ("Rodada " + esc(rodada))}</div>']
     for t in ORDEM_TIPOS:
-        if t == "RF":
+        if t in ("RF", "CT"):
             continue
         if not nav[t] and not n_resolv(t) and t != "CAP":
             continue
@@ -1941,26 +2171,29 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             # RFs aninhados à capacidade (só os que pedem decisão)
             for cap in inv["caps"]:
                 ck_ = "CAP:" + cap
-                pend_rfs = [r for r in itens[ck_]["rfs"] if "RF:" + r in blocos["RF"]]
+                pend_rfs = [r for r in itens[ck_]["rfs"] if "RF:" + r in blocos["RF"] or "CT:" + r in blocos["CT"]]
                 if ck_ not in blocos["CAP"] and not pend_rfs:
                     continue
                 nav_html.append(f'<a href="#{anc(ck_)}"><span><strong>{esc(cap)}</strong></span><span class="d {esc(dec_item.get(ck_, ""))}"></span></a>')
                 for rid in pend_rfs:
-                    nav_html.append(f'<a href="#{anc("RF:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">{esc(itens["RF:" + rid]["titulo"][:28])}</span></span><span class="d {esc(dec_item.get("RF:" + rid, ""))}"></span></a>')
+                    if "RF:" + rid in blocos["RF"]:
+                        nav_html.append(f'<a href="#{anc("RF:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">{esc(itens["RF:" + rid]["titulo"][:28])}</span></span><span class="d {esc(dec_item.get("RF:" + rid, ""))}"></span></a>')
+                    if "CT:" + rid in blocos["CT"]:
+                        nav_html.append(f'<a href="#{anc("CT:" + rid)}" style="padding-left:18px"><span>{esc(rid.split("-", 2)[-1])} <span class="muted small">casos de teste</span></span><span class="d {esc(dec_item.get("CT:" + rid, ""))}"></span></a>')
         else:
             nav_html.extend(nav[t])
         if n_resolv(t):
             nav_html.append(f'<a href="#res-{grupo(t)[0]}" class="small muted"><span>✓ {n_resolv(t)} já aprovado(s) ou decidido(s)</span></a>')
     conteudo = []
     for t in ORDEM_TIPOS:
-        if t == "RF" or (not blocos[t] and not n_resolv(t) and t != "CAP"):
+        if t in ("RF", "CT") or (not blocos[t] and not n_resolv(t) and t != "CAP"):
             continue
         conteudo.append(f'<h2 id="sec-{t}">{esc(secoes_titulo[t])}</h2>')
         if t == "CAP":
             # intercala capacidade e seus RFs na ordem; capacidade já aprovada vira um cabeçalho simples
             for cap in inv["caps"]:
                 ck_ = f"CAP:{cap}"
-                pend_rfs = [blocos["RF"][f"RF:{r}"] for r in itens[ck_]["rfs"] if f"RF:{r}" in blocos["RF"]]
+                pend_rfs = [blocos[t_][f"{t_}:{r}"] for r in itens[ck_]["rfs"] for t_ in ("RF", "CT") if f"{t_}:{r}" in blocos[t_]]
                 if ck_ in blocos["CAP"]:
                     conteudo.append(blocos["CAP"][ck_])
                 elif pend_rfs:

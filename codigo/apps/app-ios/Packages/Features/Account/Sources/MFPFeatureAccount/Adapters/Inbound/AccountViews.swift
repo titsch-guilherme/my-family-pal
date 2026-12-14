@@ -17,6 +17,8 @@ struct IntroView: View {
     @State var model: IntroModel
     let legal: LegalLinks
     let navigator: any Navigator
+    @State private var testEmail = ""
+    @State private var testPassword = ""
 
     var body: some View {
         GeometryReader { g in
@@ -31,12 +33,28 @@ struct IntroView: View {
                 MfpButton(model.busy ? A.introSigningIn : A.introContinue, variant: .google, busy: model.busy, large: true) {
                     Task { await model.signIn() }
                 }
+                if model.testSignInAvailable { testSignInForm }
                 Text(A.introInviteHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 MfpLegalNotice(A.introLegal, links: [(A.termsTerms, legal.terms), (A.termsPolicy, legal.privacy)])
             }
         }
+        .task { await model.loadTestSignIn() }
         .follow(model.next, navigator)
+    }
+
+    /// E-mail and password of an E2E test account (RF-IDF-TESTE-002): Dev build only, behind the Remote Config toggle.
+    @ViewBuilder private var testSignInForm: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(A.introTestOnly).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary)
+            if model.testFailed { MfpBanner(A.introTestSignInFailed, tone: .danger) }
+            MfpField(A.introTestEmail, text: $testEmail, kind: .email)
+            MfpField(A.introTestPassword, text: $testPassword, kind: .password)
+            MfpButton(model.testBusy ? A.introSigningIn : A.introTestSignIn, variant: .secondary, busy: model.testBusy, large: true) {
+                Task { await model.signInWithPassword(email: testEmail, password: testPassword) }
+            }
+            .disabled(testEmail.trimmingCharacters(in: .whitespaces).isEmpty || testPassword.isEmpty)
+        }
     }
 }
 

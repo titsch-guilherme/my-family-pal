@@ -1,6 +1,6 @@
 // API pública de @mfp/service-kit (ADR-0033).
 export { createServiceApp, type ServiceAppOptions } from './app.ts';
-export type { Actor, ActorType, FamilyRole, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
+export type { Actor, ActorType, FamilyRole, LocalIdentity, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
 export { assertFamilyAdmin, assertFamilyMember, roleInFamily } from './authz.ts';
 export {
   ConflictError,
@@ -15,7 +15,6 @@ export {
 } from './errors.ts';
 export {
   IDEMPOTENCY_TTL_SECONDS,
-  InMemoryIdempotencyStore,
   fingerprintOf,
   stableStringify,
   type IdempotencyRecord,
@@ -37,7 +36,7 @@ export {
   type WorkerLogger,
   type WorkerOptions,
 } from './worker.ts';
-export { CLAIM_MEMBERSHIPS, CLAIM_UID, DEV_ACTOR_HEADER, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
+export { CLAIM_MEMBERSHIPS, CLAIM_UID, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
 export { PROBLEM_CONTENT_TYPE, buildProblem, sendProblem, type ServiceProblem } from './plugins/error-handler.ts';
 export {
   commandResponse,

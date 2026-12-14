@@ -38,6 +38,10 @@ const MAX_ATTEMPTS = 3;
 interface Plan<R> {
   /** Family the command works on (`undefined`: the actor's current family, if any). */
   readonly familyId?: string | undefined;
+  /** Account the command works on when it is not the actor's (system commands only). */
+  readonly subject?: string | undefined;
+  /** Accepts a `system` actor (the test-account cleanup, ADR-0066). */
+  readonly allowSystem?: boolean | undefined;
   readonly apply: (draft: Draft) => R;
   readonly output: (result: R, change: Change) => CommandOutput;
 }
@@ -49,11 +53,11 @@ interface Plan<R> {
  */
 const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
   const { actor } = envelope;
-  if (actor.type !== 'user' && actor.type !== 'assistant') {
+  if (actor.type !== 'user' && actor.type !== 'assistant' && !(plan.allowSystem && actor.type === 'system')) {
     throw new ForbiddenError('Operation allowed only to the user themself.', 'user-required');
   }
   for (let attempt = 1; ; attempt += 1) {
-    const before = await load(deps.repo, actor.userId, plan.familyId);
+    const before = await load(deps.repo, plan.subject ?? actor.userId, plan.familyId);
     const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.family, before.users);
     const result = plan.apply(draft);
     const change = draft.change();
@@ -166,6 +170,18 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       run(deps, envelope, {
         apply: (draft) => rules.deleteUserAccount(draft, envelope.actor.userId, profile.authTime),
         output: (result) => ({ aggregateId: envelope.actor.userId, result }),
+      }),
+
+    /**
+     * Data side of CMD-DeleteTestAccount (RN-IDF-TESTE-010): the rule of CMD-DeleteUserAccount without the
+     * reauthentication window, run by the system for an E2E test account. The caller checks the reserved domain.
+     */
+    deleteTestAccountData: (envelope: CommandEnvelope, userId: string) =>
+      run(deps, envelope, {
+        subject: userId,
+        allowSystem: true,
+        apply: (draft) => rules.deleteUserAccount(draft, userId, Math.floor(draft.ctx.now.getTime() / 1000)),
+        output: (result) => ({ aggregateId: userId, result }),
       }),
 
     createFamily: (envelope: CommandEnvelope, body: { name: string }) =>

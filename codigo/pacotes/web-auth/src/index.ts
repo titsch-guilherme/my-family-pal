@@ -27,4 +27,3 @@ export {
   type CognitoSessionProviderOptions,
   type TransientStorage,
 } from './cognito-session-provider.ts';
-export { createDevSessionProvider, type DevSessionProviderOptions } from './dev-session-provider.ts';

@@ -46,6 +46,11 @@ export const PT_BR = {
     expired: 'Sua sessão terminou. Entre de novo.',
     restrictedTitle: 'Ambiente restrito',
     restrictedBody: 'Esta conta não foi convidada para o ambiente de desenvolvimento.',
+    testEmail: 'E-mail',
+    testPassword: 'Senha',
+    testSignIn: 'Entrar com e-mail',
+    testSignInFailed: 'E-mail ou senha incorretos.',
+    testOnly: 'Só para contas de teste neste ambiente.',
   },
   navigation: {
     healthSections: 'Seções de saúde',
@@ -114,6 +119,11 @@ export const EN_US: Texts = {
     expired: 'Your session ended. Sign in again.',
     restrictedTitle: 'Restricted environment',
     restrictedBody: "This account wasn't invited to the development environment.",
+    testEmail: 'E-mail',
+    testPassword: 'Password',
+    testSignIn: 'Sign in with e-mail',
+    testSignInFailed: 'Incorrect e-mail or password.',
+    testOnly: 'Test accounts only in this environment.',
   },
   navigation: {
     healthSections: 'Health sections',

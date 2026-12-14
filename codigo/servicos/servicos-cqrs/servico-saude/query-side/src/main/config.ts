@@ -12,8 +12,6 @@ export interface Config {
   readonly version: string;
   readonly logLevel: string | undefined;
   readonly pseudonymSecret: string | undefined;
-  /** `memory` store only: start with the sample family of the prototypes (`SEED_SAMPLE_FAMILY=false` turns it off). */
-  readonly seedSampleFamily: boolean;
 }
 
 /** Reads the configuration from the environment (Lambda variables set by the IaC) and refuses dangerous combinations. */
@@ -34,6 +32,5 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
-    seedSampleFamily: store === 'memory' && vars.SEED_SAMPLE_FAMILY !== 'false',
   };
 };

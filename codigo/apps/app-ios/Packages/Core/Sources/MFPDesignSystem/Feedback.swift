@@ -171,7 +171,8 @@ public struct MfpEmptyState<Actions: View>: View {
 // MARK: - Field
 
 /// Tipos de entrada do Field: números usam teclado numérico e a unidade aparece dentro do campo.
-public enum MfpFieldKind: Sendable { case text, name, integer, decimal, email, longText }
+/// `password`: hidden characters, no autofill (sign-in of E2E test accounts in the Dev build, ADR-0066).
+public enum MfpFieldKind: Sendable { case text, name, integer, decimal, email, longText, password }
 
 /// Mensagem abaixo do campo: ajuda em `text-secondary`, ou erro em `danger-fg` com ícone.
 public struct MfpFieldMessage: View {
@@ -236,7 +237,13 @@ public struct MfpField: View {
             // Com unidade (`mfp-field--unit`): número alinhado ao fim, algarismos tabulares, unidade à direita.
             HStack(spacing: MfpSpace.s2) {
                 if let systemImage { Image(systemName: systemImage).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
-                TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
+                Group {
+                    if kind == .password {
+                        SecureField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) })
+                    } else {
+                        TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
+                    }
+                }
                     .lineLimit(kind == .longText ? 3...8 : 1...1)
                     .multilineTextAlignment(unit == nil ? .leading : .trailing)
                     .monospacedDigit()
@@ -246,8 +253,10 @@ public struct MfpField: View {
                     .disabled(readOnly)
                     #if canImport(UIKit)
                     .keyboardType(keyboard)
-                    .textInputAutocapitalization(kind == .email ? .never : kind == .name ? .words : .sentences)
-                    .textContentType(kind == .email ? .emailAddress : kind == .name ? .name : nil)
+                    .textInputAutocapitalization(kind == .email || kind == .password ? .never : kind == .name ? .words : .sentences)
+                    // `.oneTimeCode` on the password keeps the system from offering to save or suggest one.
+                    .textContentType(kind == .email ? .emailAddress : kind == .name ? .name : kind == .password ? .oneTimeCode : nil)
+                    .autocorrectionDisabled(kind == .email || kind == .password)
                     #endif
                     .onChange(of: text) { _, next in
                         if let maxLength, next.count > maxLength { text = String(next.prefix(maxLength)) }

@@ -35,6 +35,14 @@ Cenário: Sem atalhos
   Então o Início não mostra a área de atalhos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Atalho abre o destino | — | and, ios, web | — | and, ios, web |
+| C02 Atalho para uma seção | — | and, ios, web | — | and, ios, web |
+| C03 Sem atalhos | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação (decidido em 2026-12-10, APP-P-07)
 
 **Como** membro, **quero** escolher os atalhos do Início na mesma tela em que ordeno a navegação, **para** organizar o acesso às áreas num lugar só.
@@ -62,6 +70,14 @@ Cenário: Atalhos valem em todos os aparelhos do membro
   Então o Início mostra os mesmos atalhos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Escolher atalhos | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | and, ios, web | and, ios, web | — | and, ios, web |
+| C03 Atalhos valem em todos os aparelhos do membro | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-ATALHO-003 — Atalhos padrão (decidido em 2026-12-10, INI-P-09)
 
 **Como** membro que ainda não personalizou o Início, **quero** que os destinos que ficaram fora da barra apareçam como atalhos, **para** não depender só do "Mais".
@@ -86,3 +102,12 @@ Cenário: Restaurar padrão
   Quando ele toca em "Restaurar padrão" em "Personalizar navegação" e confirma
   Então o Início volta aos atalhos padrão
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Destinos em "Mais" viram atalhos | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Cinco destinos ou menos | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Restaurar padrão | — | and, ios, web | — | and, ios, web |
+

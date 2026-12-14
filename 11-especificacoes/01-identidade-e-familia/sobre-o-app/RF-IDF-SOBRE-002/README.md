@@ -17,9 +17,9 @@ Requisito: [RF-IDF-SOBRE-002](../../../../01-requisitos-funcionais/01-identidade
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, Button, Card, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
+[SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, Button, Card, IconButton, ListItem, NavigationRail, Snackbar, TopBar

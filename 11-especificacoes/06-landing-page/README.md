@@ -3,14 +3,14 @@ id: ESP-LND
 status: gerado
 deriva_de: [01-requisitos-funcionais/06-landing-page, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Specs de implementação — 06-landing-page
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 06-landing-page`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**59 specs** em 42 RFs, **59 prontas** para implementar (58 a atualizar, 1 implementada).
+**59 specs** em 42 RFs, **54 prontas** para implementar (58 a atualizar, 1 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -36,11 +36,11 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-LND-IDIOMA-005](idioma-e-regiao/RF-LND-IDIOMA-005/README.md) | Idioma levado ao app |  |  |  | [AT](idioma-e-regiao/RF-LND-IDIOMA-005/web-app.md) | [AT](idioma-e-regiao/RF-LND-IDIOMA-005/landing-page.md) |
 | [RF-LND-IDIOMA-006](idioma-e-regiao/RF-LND-IDIOMA-006/README.md) | Selos das lojas e formatos por idioma |  |  |  |  | [AT](idioma-e-regiao/RF-LND-IDIOMA-006/landing-page.md) |
 | [RF-LND-ESPERA-001](lista-de-espera/RF-LND-ESPERA-001/README.md) | Modo lista de espera no lugar dos selos das lojas |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-001/landing-page.md) |
-| [RF-LND-ESPERA-002](lista-de-espera/RF-LND-ESPERA-002/README.md) | Inscrever o e-mail |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-002/landing-page.md) |
-| [RF-LND-ESPERA-003](lista-de-espera/RF-LND-ESPERA-003/README.md) | Informar o uso do e-mail e registrar o consentimento |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-003/landing-page.md) |
-| [RF-LND-ESPERA-004](lista-de-espera/RF-LND-ESPERA-004/README.md) | Confirmar o e-mail |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-004/landing-page.md) |
-| [RF-LND-ESPERA-005](lista-de-espera/RF-LND-ESPERA-005/README.md) | Sair da lista |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-005/landing-page.md) |
-| [RF-LND-ESPERA-006](lista-de-espera/RF-LND-ESPERA-006/README.md) | Fim do modo lista de espera e retenção da inscrição |  |  |  |  | [AT](lista-de-espera/RF-LND-ESPERA-006/landing-page.md) |
+| [RF-LND-ESPERA-002](lista-de-espera/RF-LND-ESPERA-002/README.md) | Inscrever o e-mail |  |  |  |  | [AT ⛔](lista-de-espera/RF-LND-ESPERA-002/landing-page.md) |
+| [RF-LND-ESPERA-003](lista-de-espera/RF-LND-ESPERA-003/README.md) | Informar o uso do e-mail e registrar o consentimento |  |  |  |  | [AT ⛔](lista-de-espera/RF-LND-ESPERA-003/landing-page.md) |
+| [RF-LND-ESPERA-004](lista-de-espera/RF-LND-ESPERA-004/README.md) | Confirmar o e-mail |  |  |  |  | [AT ⛔](lista-de-espera/RF-LND-ESPERA-004/landing-page.md) |
+| [RF-LND-ESPERA-005](lista-de-espera/RF-LND-ESPERA-005/README.md) | Sair da lista |  |  |  |  | [AT ⛔](lista-de-espera/RF-LND-ESPERA-005/landing-page.md) |
+| [RF-LND-ESPERA-006](lista-de-espera/RF-LND-ESPERA-006/README.md) | Fim do modo lista de espera e retenção da inscrição |  |  |  |  | [AT ⛔](lista-de-espera/RF-LND-ESPERA-006/landing-page.md) |
 | [RF-LND-INICIO-001](pagina-inicial/RF-LND-INICIO-001/README.md) | Cabeçalho: logotipo, navegação, idioma e "Entrar" |  |  |  | [AT](pagina-inicial/RF-LND-INICIO-001/web-app.md) | [AT](pagina-inicial/RF-LND-INICIO-001/landing-page.md) |
 | [RF-LND-INICIO-002](pagina-inicial/RF-LND-INICIO-002/README.md) | Proposta de valor e chamada principal (hero) |  |  |  |  | [AT](pagina-inicial/RF-LND-INICIO-002/landing-page.md) |
 | [RF-LND-INICIO-003](pagina-inicial/RF-LND-INICIO-003/README.md) | Obter o app conforme o dispositivo |  |  |  | [AT](pagina-inicial/RF-LND-INICIO-003/web-app.md) | [AT](pagina-inicial/RF-LND-INICIO-003/landing-page.md) |

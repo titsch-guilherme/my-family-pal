@@ -44,7 +44,7 @@ codigo/apps/web-admin-app/
 - **Menu:** `NavItem.moduleId` é tipado com os ids do web-app; por isso os módulos do backoffice deixam `navItems` vazio e exportam uma entrada de menu própria (`navEntry`). Ver pergunta 3.
 - **Regras de dependência** (verificadas por `pnpm --filter @mfp/web-admin-app lint`, teste Vitest sobre o código real): R1 módulo não importa outro módulo nem `src/app`; R2 `domain` não importa React, HTTP, adaptadores nem pacotes; R3 `application` só importa `domain`; R4 adaptador de saída não importa UI nem `di`; R5 `src/app` só importa módulos pelo `index.ts`. As mesmas regras do web-app (§3.3 do catálogo), com o layout `src/modules/<id>/`.
 - **Pacotes técnicos reutilizados:** `@mfp/web-runtime` (bootstrap/providers), `@mfp/web-networking`, `@mfp/web-auth`, `@mfp/web-config`, `@mfp/web-telemetry`, `@mfp/web-navigation`, `@mfp/ui` (tema e `styles.css`) e `@mfp/contracts`.
-- **Adaptadores fake:** a flag `dev.fakeAdapters` do `config.json` (só local) liga os fakes de `users-families`; `catalog` e `assistant-monitoring` usam só fake até existirem os contratos administrativos.
+- **Adaptadores fake (só no build local, ADR-0067):** no `pnpm dev`, a flag `dev.fakeAdapters` liga os fakes de `users-families`, e `catalog` e `assistant-monitoring` usam o fake até existirem os contratos administrativos. Os fakes moram em `*.local.ts(x)`; o `pnpm build` usa os gêmeos `*.release.ts(x)`: em dev e prod, `users-families` fica sem diretório e `catalog`/`assistant-monitoring` mostram o estado de erro (DEC-245).
 
 ## Autenticação e autorização
 

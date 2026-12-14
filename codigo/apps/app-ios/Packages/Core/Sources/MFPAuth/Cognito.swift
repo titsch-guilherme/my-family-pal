@@ -27,11 +27,15 @@ public struct Tokens: Sendable, Equatable, Codable {
     public let idToken: String?
     public let refreshToken: String?
     public let expiresAt: Date
-    public init(accessToken: String, idToken: String?, refreshToken: String?, expiresAt: Date) {
+    /// `true`: issued by the Cognito API (password sign-in of E2E test accounts, ADR-0066) and refreshed through it.
+    /// Optional so that tokens saved before this field still decode.
+    public let viaAPI: Bool?
+    public init(accessToken: String, idToken: String?, refreshToken: String?, expiresAt: Date, viaAPI: Bool? = nil) {
         self.accessToken = accessToken
         self.idToken = idToken
         self.refreshToken = refreshToken
         self.expiresAt = expiresAt
+        self.viaAPI = viaAPI
     }
 }
 
@@ -116,16 +120,19 @@ enum Claims {
 /// Real session (ADR-0015): Cognito managed login with Google through `WebAuthenticator`, tokens in the `TokenStore`
 /// (Keychain) and refreshed with the refresh token. An account not invited in dev (PQ-073) becomes `.restricted`; closing the
 /// sheet becomes `.cancelled` (RF-IDF-AUTH-007).
-public actor CognitoSessionProvider: SessionProvider {
+public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     private let config: CognitoConfig
     private let endpoint: any TokenEndpoint
     private let store: any TokenStore
     private let authenticator: any WebAuthenticator
     private let now: @Sendable () -> Date
+    /// Password flow of E2E test accounts (ADR-0066); `nil` in every build but Dev: the sign-in is then refused here.
+    private let passwords: (any PasswordAuthAPI)?
     private var tokens: Tokens?
 
     public init(config: CognitoConfig, endpoint: any TokenEndpoint, store: any TokenStore, authenticator: any WebAuthenticator,
-                now: @escaping @Sendable () -> Date = Date.init) {
+                now: @escaping @Sendable () -> Date = Date.init, passwords: (any PasswordAuthAPI)? = nil) {
+        self.passwords = passwords
         self.config = config
         self.endpoint = endpoint
         self.store = store
@@ -173,14 +180,29 @@ public actor CognitoSessionProvider: SessionProvider {
         return .success
     }
 
+    /// RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal.
+    public func signInWithPassword(email: String, password: String) async -> SignInOutcome {
+        guard let passwords, let response = try? await passwords.signIn(email: email, password: password) else { return .failed }
+        apply(response, previousRefresh: nil, viaAPI: true)
+        return .success
+    }
+
     public func accessToken() async -> String? {
         guard let current = tokens else { return nil }
         if current.expiresAt.timeIntervalSince(now()) > 60 { return current.accessToken }
         guard let refresh = current.refreshToken else { return clear() }
         let response: TokenResponse?
-        do { response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh]) } catch { return nil }
+        let viaAPI = current.viaAPI == true
+        do {
+            if viaAPI {
+                guard let passwords else { return clear() }
+                response = try await passwords.refresh(refreshToken: refresh)
+            } else {
+                response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh])
+            }
+        } catch { return nil }
         guard let response else { return clear() }
-        return apply(response, previousRefresh: refresh).accessToken
+        return apply(response, previousRefresh: refresh, viaAPI: viaAPI).accessToken
     }
 
     public func signOut() async {
@@ -190,9 +212,10 @@ public actor CognitoSessionProvider: SessionProvider {
     }
 
     @discardableResult
-    private func apply(_ response: TokenResponse, previousRefresh: String?) -> Tokens {
+    private func apply(_ response: TokenResponse, previousRefresh: String?, viaAPI: Bool = false) -> Tokens {
         let next = Tokens(accessToken: response.accessToken, idToken: response.idToken, refreshToken: response.refreshToken ?? previousRefresh,
-                          expiresAt: Claims.expiry(response.accessToken) ?? now().addingTimeInterval(response.expiresIn))
+                          expiresAt: Claims.expiry(response.accessToken) ?? now().addingTimeInterval(response.expiresIn),
+                          viaAPI: viaAPI ? true : nil)
         tokens = next
         store.save(next)
         return next

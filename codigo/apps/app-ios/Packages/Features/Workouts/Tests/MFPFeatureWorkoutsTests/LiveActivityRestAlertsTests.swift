@@ -2,6 +2,8 @@ import Foundation
 import Testing
 import MFPNotifications
 @testable import MFPFeatureWorkouts
+import MFPFeatureWorkoutsFakes
+import MFPTesting
 
 // Avisos fora do app (ADR-0039, RN-SAU-EXECUCAO-005): Live Activity com a série e o descanso, aviso local 3 s antes do
 // fim do descanso com o som de contagem, cancelado quando o descanso acaba ou a sessão termina.

@@ -55,6 +55,17 @@ Cenário: Tela pequena
   E "Entrar" e a troca de idioma continuam alcançáveis nesse menu
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Itens do cabeçalho | — | land, web | land, web | land, web |
+| C02 Logotipo leva à página inicial | — | land, web | — | land, web |
+| C03 Entrar leva ao web-app | — | land, web | land, web | land, web |
+| C04 Entrar no ambiente dev | — | land, web | — | land, web |
+| C05 Atalho de seção | — | land, web | — | land, web |
+| C06 Tela pequena | — | land, web | land, web | land, web |
+
 ### RF-LND-INICIO-002 — Proposta de valor e chamada principal (hero)
 
 **Como** visitante, **quero** entender logo no início o que é o My Family Pal e como começar, **para** decidir em segundos se o produto serve para a minha família.
@@ -81,6 +92,14 @@ Cenário: Sem promessa além da fase
   Dado que um módulo ainda não está disponível em produção
   Então o hero não o apresenta como disponível (RN-LND-INICIO-003)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo do hero | — | land | land | land |
+| C02 Ação primária | — | land | land | land |
+| C03 Sem promessa além da fase | — | land | — | — |
 
 ### RF-LND-INICIO-003 — Obter o app conforme o dispositivo
 
@@ -127,6 +146,18 @@ Cenário: Modo lista de espera
   E no lugar deles aparece a inscrição por e-mail (RF-LND-ESPERA-001)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Celular Android | — | land, web | land, web | — |
+| C02 iPhone ou iPad | — | land, web | land, web | — |
+| C03 Computador | — | land, web | land, web | — |
+| C04 Selo leva à ficha da loja | — | land, web | land, web | — |
+| C05 Usar no navegador | — | land, web | — | land, web |
+| C06 Dispositivo não identificado | — | land, web | land, web | land, web |
+| C07 Modo lista de espera | — | land, web | land, web | — |
+
 ### RF-LND-INICIO-004 — Como funciona em 3 passos
 
 **Como** visitante, **quero** ver em três passos como a família começa a usar o produto, **para** entender que é simples antes de baixar.
@@ -155,6 +186,14 @@ Cenário: Passo de módulo ainda não disponível
 Cenário: Sem cadastro extra
   Então nenhum passo menciona senha, e-mail ou formulário de cadastro
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Os três passos | land | land | land | land |
+| C02 Passo de módulo ainda não disponível | — | land | land | land |
+| C03 Sem cadastro extra | — | land | — | — |
 
 ### RF-LND-INICIO-005 — Módulos do produto
 
@@ -185,6 +224,15 @@ Cenário: Sem prescrição
   Então os cartões de alimentação e de saúde não prometem resultado de saúde, dieta prescrita ou substituição de profissional
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cartões dos módulos | — | land | land | land |
+| C02 Saiba mais | — | land | land | land |
+| C03 Módulo ainda não lançado | — | land | land | — |
+| C04 Sem prescrição | — | land | — | — |
+
 ### RF-LND-INICIO-006 — Destaque do assistente AI Native
 
 **Como** visitante, **quero** ver o que o assistente faz por mim e com que limites, **para** confiar que ele ajuda sem agir além do que eu permitiria.
@@ -212,6 +260,14 @@ Cenário: Interativo não é oferecido
   Então a seção não oferece um chat para o visitante conversar com o assistente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da seção | land | land | land | land |
+| C02 Exemplos fiéis à fase | — | land | land | land |
+| C03 Interativo não é oferecido | — | land | — | — |
+
 ### RF-LND-INICIO-007 — Privacidade e dependentes
 
 **Como** responsável por uma criança, **quero** saber como o produto trata os dados da família e das crianças, **para** decidir se coloco a minha família nele.
@@ -234,6 +290,13 @@ Cenário: Afirmação sem respaldo na política
   Dado que uma afirmação da seção não está na Política de privacidade vigente
   Então a afirmação não é publicada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Conteúdo da seção | — | land | land | land | — |
+| C02 Afirmação sem respaldo na política | land | — | — | — | conferência do conteúdo contra a política |
 
 ### RF-LND-INICIO-008 — Em breve: módulos futuros
 
@@ -259,6 +322,14 @@ Cenário: Sem promessa
   Então a seção traz um aviso de que os módulos futuros fazem parte da visão e podem mudar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista de módulos futuros | land | land | land | land |
+| C02 Módulo que passa a existir | land | land | — | — |
+| C03 Sem promessa | — | land | land | land |
+
 ### RF-LND-INICIO-009 — Perguntas frequentes
 
 **Como** visitante, **quero** respostas curtas para as dúvidas comuns, **para** tirar dúvidas sem precisar de contato.
@@ -283,6 +354,14 @@ Cenário: Conteúdo indexável
   Então perguntas e respostas estão no HTML da página mesmo fechadas (RNF-LANDING-DESEMP-002)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Perguntas e respostas | land | land | land | land | — |
+| C02 Resposta que depende de decisão em aberto | land | — | — | — | conferência do conteúdo contra as decisões em aberto |
+| C03 Conteúdo indexável | — | land | — | land | — |
+
 ### RF-LND-INICIO-010 — Chamada final
 
 **Como** visitante que leu a página, **quero** uma última chamada para começar, **para** não voltar ao topo para baixar o app.
@@ -302,6 +381,13 @@ Cenário: Chamada final no modo lista de espera
   Dado que a landing está no modo lista de espera
   Então a chamada final oferece a mesma inscrição por e-mail do hero (RF-LND-ESPERA-001)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Chamada final no modo lançamento | — | land | land | — |
+| C02 Chamada final no modo lista de espera | — | land | land | — |
 
 ### RF-LND-INICIO-011 — Rodapé
 
@@ -328,3 +414,12 @@ Cenário: Links legais
   Quando o visitante toca em "Excluir conta"
   Então ele vai para a página pública de exclusão de conta (RF-LND-LEGAL-004)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Itens do rodapé | land | land | land | land |
+| C02 Contato | — | land | land | land |
+| C03 Links legais | land | land | — | land |
+

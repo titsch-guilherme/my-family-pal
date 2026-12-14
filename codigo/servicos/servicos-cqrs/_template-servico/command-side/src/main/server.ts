@@ -1,10 +1,11 @@
 import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
-import { createContainer } from './container.ts';
+import { createLocalContainer } from './local.ts';
 
 // Local run: `node --watch src/main/server.ts` (Node 26 strips the types on its own).
-// In-memory adapters by default; authentication through the `x-dev-actor` header (only outside prod).
+// Local composition (main/local.ts, ADR-0067): in-memory adapters by default and the `x-dev-actor` header of the
+// local edge. Never bundled into a Lambda.
 const config = loadConfig(process.env);
-const app = buildApp(await createContainer(config));
+const app = buildApp(await createLocalContainer(config));
 
 await app.listen({ host: '127.0.0.1', port: config.port });

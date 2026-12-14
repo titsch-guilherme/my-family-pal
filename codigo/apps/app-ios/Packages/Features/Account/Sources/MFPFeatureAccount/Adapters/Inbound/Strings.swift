@@ -19,6 +19,11 @@ enum A {
     static var introExpired: String { pick("Sua sessão terminou. Entre de novo.", "Your session ended. Sign in again.") }
     static var introRestrictedTitle: String { pick("Ambiente restrito", "Restricted environment") }
     static var introRestrictedBody: String { pick("Esta conta não foi convidada para o ambiente de desenvolvimento.", "This account wasn't invited to the development environment.") }
+    static var introTestEmail: String { pick("E-mail", "E-mail") }
+    static var introTestPassword: String { pick("Senha", "Password") }
+    static var introTestSignIn: String { pick("Entrar com e-mail", "Sign in with e-mail") }
+    static var introTestSignInFailed: String { pick("E-mail ou senha incorretos.", "Incorrect e-mail or password.") }
+    static var introTestOnly: String { pick("Só para contas de teste neste ambiente.", "Test accounts only in this environment.") }
     static var startLoading: String { pick("Abrindo sua conta", "Opening your account") }
     static var startError: String { pick("Não foi possível abrir sua conta", "Couldn't open your account") }
     static func termsHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }

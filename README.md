@@ -54,6 +54,18 @@ Módulos, camadas e versões exatas de cada plataforma: [`03-arquitetura/01-sist
 
 Infraestrutura proposta: AWS multi-conta (dev e prod separados), serverless e com custo próximo de zero sem uso, Cognito com Google federado. Visão geral e diagrama em [`03-arquitetura/01-sistema/01-contexto-e-visao-geral`](03-arquitetura/01-sistema/01-contexto-e-visao-geral/README.md).
 
+## Testes
+
+Duas famílias, com fronteira fixa ([ADR-0066](03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md); regras em [`06-qualidade/estrategia-de-testes`](06-qualidade/estrategia-de-testes/README.md)):
+
+| Família | Onde mora | Pode usar dados simulados? |
+|---|---|---|
+| Testes nativos e de componente (unidade, tela, contrato, capturas de estado) | Dentro de cada projeto em `codigo/` | Sim |
+| E2E com Maestro (Android e iOS) | [`codigo/e2e-mobile`](codigo/e2e-mobile/README.md) | Não: caixa preta contra dev |
+| E2E com Playwright (web) | `codigo/e2e-web` | Não: caixa preta contra dev |
+
+Os E2E entram por um login de e-mail e senha que só existe em dev, atrás de toggle, com contas de teste criadas e apagadas por API a cada execução (capacidade [`login-de-teste`](01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md)). Em prod o login é só Google, e o servidor recusa senha e conta de teste.
+
 ## Convenções de flexibilidade
 
 - **Adicionar módulo funcional:** copie `01-requisitos-funcionais/_template-modulo` e use o próximo número.

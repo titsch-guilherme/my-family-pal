@@ -1,18 +1,5 @@
 import Foundation
 
-/// Sessão em andamento em memória (testes e capturas).
-public actor InMemorySessionStore: SessionStore {
-    var sessions: [String: WorkoutSession] = [:]
-    var uploads: [WorkoutSession] = []
-    public init(_ initial: [WorkoutSession] = []) { for s in initial { sessions[s.memberId] = s } }
-    public func load(memberId: String) async -> WorkoutSession? { sessions[memberId] }
-    public func save(_ s: WorkoutSession) async { sessions[s.memberId] = s }
-    public func clear(memberId: String) async { sessions[memberId] = nil }
-    public func pendingUploads() async -> [WorkoutSession] { uploads }
-    public func enqueueUpload(_ s: WorkoutSession) async { uploads.removeAll { $0.id == s.id }; uploads.append(s) }
-    public func removeUpload(id: String) async { uploads.removeAll { $0.id == id } }
-}
-
 /// Sessão em andamento guardada em arquivo no aparelho (RN-SAU-EXECUCAO-010): sobrevive ao app fechado ou reiniciado.
 public actor FileSessionStore: SessionStore {
     struct Snapshot: Codable { var sessions: [String: WorkoutSession] = [:]; var uploads: [WorkoutSession] = [] }
@@ -37,16 +24,12 @@ public actor FileSessionStore: SessionStore {
     public func removeUpload(id: String) async { state.uploads.removeAll { $0.id == id }; flush() }
 }
 
-/// Avisos que não fazem nada (testes, capturas e macOS); registra as chamadas para os testes.
-public actor RecordingRestAlerts: RestAlerts {
-    public private(set) var permissionRequests = 0
-    public private(set) var updates: [WorkoutSession] = []
-    public private(set) var ended = 0
-    var decided: Bool
-    let grant: Bool
-    public init(decided: Bool = true, grant: Bool = true) { self.decided = decided; self.grant = grant }
-    public func notificationsDecided() async -> Bool { decided }
-    public func requestNotifications() async -> Bool { permissionRequests += 1; decided = true; return grant }
-    public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async { updates.append(s) }
-    public func sessionEnded() async { ended += 1 }
+/// Avisos que não fazem nada: o fallback fora do iOS (sem ActivityKit) e o padrão de quem não passa avisos. Não guarda
+/// nada; os dublês que registram as chamadas ficam em `MFPFeatureWorkoutsFakes` (ADR-0051, ADR-0067).
+public struct SilentRestAlerts: RestAlerts {
+    public init() {}
+    public func notificationsDecided() async -> Bool { true }
+    public func requestNotifications() async -> Bool { false }
+    public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async {}
+    public func sessionEnded() async {}
 }
