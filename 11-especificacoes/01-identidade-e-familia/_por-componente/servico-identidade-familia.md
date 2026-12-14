@@ -22,7 +22,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 1 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | implementada | pronta |  |
 | 2 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 3 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/servico-identidade-familia.md) | implementada | pronta |  |
-| 4 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/servico-identidade-familia.md) | em implementação | pronta | Claude (thread Manter sessão do web-app ao abrir link) |
+| 4 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/servico-identidade-familia.md) | implementada | pronta | Claude (thread Manter sessão do web-app ao abrir link) |
 | 5 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/servico-identidade-familia.md) | implementada | pronta |  |
 | 6 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/servico-identidade-familia.md) | implementada | pronta |  |
 | 7 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/servico-identidade-familia.md) | implementada | pronta |  |

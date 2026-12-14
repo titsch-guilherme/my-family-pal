@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-006-servico-identidade-familia
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread Manter sessão do web-app ao abrir link)
 rf: RF-IDF-AUTH-006
@@ -95,3 +95,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | Claude (thread Manter sessão do web-app ao abrir link) |
+| 2026-12-13 | status em implementação → implementada |  |

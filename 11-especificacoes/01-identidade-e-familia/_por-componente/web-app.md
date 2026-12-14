@@ -41,7 +41,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/web-app.md) | implementada | pronta |  |
-| 2 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/web-app.md) | em implementação | pronta | Claude (thread Manter sessão do web-app ao abrir link) |
+| 2 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/web-app.md) | implementada | pronta | Claude (thread Manter sessão do web-app ao abrir link) |
 | 3 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/web-app.md) | implementada | pronta |  |
 | 4 | RF-IDF-AUTH-009 | Login no web-app | [spec](../autenticacao-google/RF-IDF-AUTH-009/web-app.md) | implementada | pronta |  |
 | 5 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/web-app.md) | implementada | pronta |  |
