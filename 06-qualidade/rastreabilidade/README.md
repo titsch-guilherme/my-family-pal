@@ -205,6 +205,7 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001 | ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
+| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-SEG-017 | ADR-0072 | R1 Assistente (estado novo) | NI |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)
 
@@ -516,6 +517,8 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | admin, mcp, agente | `CMD-AdminSetAssistantRequestLimits` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | admin, mcp, agente | `QRY-AdminGetAssistantUsage` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente | NI |
 | RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | admin, mcp, agente | `QRY-AdminListAssistantSettingChanges` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | admin, mcp, agente | `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `QRY-AdminListAssistantControls` | RNF-AGENTE-SEG-017, RNF-AGENTE-SEG-018, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | admin, mcp, agente | `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride`, `QRY-AdminListAssistantControls` | RNF-AGENTE-SEG-019, RNF-AGENTE-QUAL-005, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 7 UsoDoAssistente | NI |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |

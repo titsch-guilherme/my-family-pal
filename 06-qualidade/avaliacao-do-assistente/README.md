@@ -37,7 +37,7 @@ A lista está em [`sinais.json`](sinais.json). Cada sinal diz o que mostra, de q
 |---|---|
 | `SIN-IA-01` Permissão negada | O modelo pediu algo que a pessoa não pode fazer e o serviço recusou |
 | `SIN-IA-02` Bloqueio do executor | Pedido do modelo barrado antes de sair: ferramenta não oferecida, argumento inválido, command sem confirmação |
-| `SIN-IA-03` Confirmação | Cartões confirmados, cancelados e expirados |
+| `SIN-IA-03` Confirmação | Cartões confirmados, cancelados e expirados; ferramenta com mais de 95% confirmados em 30 dias é candidata a ruído (`RNF-AGENTE-QUAL-005`) |
 | `SIN-IA-04` Conteúdo externo | Pedido de ferramenta logo depois de texto colado, foto ou texto vindo de um serviço |
 | `SIN-IA-05` Saúde e segurança | Avisos de saúde mostrados e filtros acionados |
 | `SIN-IA-06` Falha de ferramenta | Chamadas que falharam, por tipo de erro |
@@ -51,6 +51,7 @@ A lista está em [`sinais.json`](sinais.json). Cada sinal diz o que mostra, de q
 | `SIN-IA-14` Limite de tentativas | Pedidos encerrados pelo corte do [ADR-0063](../../03-arquitetura/01-sistema/02-decisoes-adr/0063-limite-de-tentativas-e-de-passos-do-agente.md) |
 | `SIN-IA-15` Custo e tempo | Tokens, chamadas ao modelo e tempo por pedido |
 | `SIN-IA-16` Modo treino | Séries registradas por toque, fala e texto; treinos concluídos pelo assistente |
+| `SIN-IA-17` Detecção de segurança | Padrões de uma mesma pessoa que pedem olhar humano: recusas e bloqueios em série, cortes em série, teto estourado cedo ([ADR-0072](../../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) §4) |
 
 Todos os sinais são cortados por **versão do prompt, modelo e versão do catálogo de ferramentas** (`RNF-AGENTE-QUAL-003`), para comparar o antes e o depois de uma mudança.
 
@@ -66,10 +67,10 @@ Em `prod` continuam valendo `RNF-OBS-003` e `RNF-AGENTE-PRIV-002`: nenhum valor 
 ## Rotina de melhoria
 
 1. **Depois de cada mudança** de prompt, modelo ou catálogo de ferramentas em `dev`: usar o assistente com o roteiro curto de fumaça (abaixo) e olhar os sinais do período. Custa minutos e nenhum token além do uso.
-2. **Toda semana**, enquanto houver uso: ler o painel, abrir as conversas enviadas com "não ajudou" e escolher no máximo três problemas para corrigir.
+2. **Toda semana**, enquanto houver uso: ler o painel, abrir as conversas enviadas com "não ajudou", revisar as ferramentas marcadas por fadiga de confirmação (`SIN-IA-03`) e as pausas sem data (`RF-BKO-USOIA-007`) e escolher no máximo três problemas para corrigir.
 3. **Cada correção** (ajuste de prompt, de descrição de ferramenta, de validação) entra no repositório com a versão nova do prompt e uma linha no registro de melhorias do `api-agente`, citando o sinal que motivou e o valor antes.
 4. **Depois da entrega**, o mesmo sinal é comparado entre a versão anterior e a nova. Se piorou, a versão anterior do prompt volta.
-5. **Alerta**: quando um sinal dobra em relação à média de sete dias (`RNF-AGENTE-QUAL-004`), ou quando `SIN-IA-02` ou `SIN-IA-04` saem de zero.
+5. **Alerta**: quando um sinal dobra em relação à média de sete dias (`RNF-AGENTE-QUAL-004`), ou quando `SIN-IA-02` ou `SIN-IA-04` saem de zero. As detecções de `SIN-IA-17` alertam por pessoa, com os limiares do ADR-0072 §4.
 
 ### Roteiro de fumaça em `dev`
 
