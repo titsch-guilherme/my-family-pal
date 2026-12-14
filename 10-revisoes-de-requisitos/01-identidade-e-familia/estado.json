@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T21:01:06",
+  "atualizado": "2026-12-13T21:30:39",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3488,16 +3488,23 @@
           "hash": "461fe61eb06bf8bc",
           "hash_anterior": "62d7cd2f55f8006f",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-13-r21",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c992c05b7a94ade2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-13-r21",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "461fe61eb06bf8bc",
+      "hash": "c992c05b7a94ade2",
       "rfs_hash": {
-        "RF-APP-NAV-006": null,
         "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
@@ -6093,7 +6100,15 @@
       "rodada": "2026-12-13-r21",
       "gerada_em": "2026-12-13T21:01:05",
       "itens": 193,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T21:30:39",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T21:30:39",
+        "confirmado_por": "Guilherme, thread do Sobre o app, 2026-12-14 02:30 UTC (\"aprovado r21\")"
+      }
     }
   ],
   "auditorias": [
