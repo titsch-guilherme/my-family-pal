@@ -65,6 +65,29 @@ class FamilyAndMembersTest {
     }
 
     @Test
+    fun `(RF-IDF-FAMILIA-008) logo depois de sair, a família antiga ainda na leitura não leva ao início`() = runTest(main.dispatcher) {
+        val w = World()
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.name = "Silva"
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.familyId = "f-1"
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertTrue(effects.isEmpty())
+        assertEquals("Silva", assertIs<Load.Ready<CreateFamilyViewModel.Content>>(vm.state.value).value.leftFamily)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) depois de sair, outra família (convite aceito) leva ao início`() = runTest(main.dispatcher) {
+        val w = World()
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.name = "Outra"
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.familyId = "f-antiga"
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
+    }
+
+    @Test
     fun `(RF-IDF-FAMILIA-001) quem já tem família vai para o início`() = runTest(main.dispatcher) {
         val w = World()
         val vm = CreateFamilyViewModel(w.useCases, w.session)
