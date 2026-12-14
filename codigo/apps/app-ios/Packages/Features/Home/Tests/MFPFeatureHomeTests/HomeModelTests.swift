@@ -60,7 +60,7 @@ import Testing
         #expect(m.notices.value?.isEmpty == false)
     }
 
-    @Test("[RF-INI-RESUMO-002] C01 dispensar o aviso do topo mostra o próximo e fica nas preferências")
+    @Test("[RF-INI-RESUMO-002] C03 dispensar o aviso do topo mostra o próximo e fica nas preferências")
     func dismissNotice() async {
         let m = await model()
         m.dismissNotice("failed-invite:I-ANA")
@@ -94,7 +94,7 @@ import Testing
         #expect(m.steps.value??.map(\.step) == [.addMembers, .firstWorkout])
     }
 
-    @Test("[RF-INI-RESUMO-001] C01 enquanto o contexto carrega, a saudação usa o nome da sessão")
+    @Test("[RF-INI-RESUMO-001] enquanto o contexto carrega, a saudação usa o nome da sessão")
     func loadingUsesSessionName() async {
         let m = HomeModel(gateway: FakeHomeGateway(state: "carregando"), preferences: MemberPreferencesStore(),
                           clock: { FakeHomeGateway.timeOf("carregando") })
