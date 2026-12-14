@@ -108,17 +108,19 @@ interface ValidInviteProps {
 
 function ValidInvite({ preview, token, t, platform, storeListings }: ValidInviteProps) {
   const plan = planInvite(platform, storeListings, token);
-  const lead = preview.invitedName ? t.leadNamed(preview.invitedName) : null;
+  // A link invite always names the dependent's profile; without the name it reads as a join invite.
+  const link = preview.type === 'link' && preview.invitedName ? preview.invitedName : null;
+  const lead = link ? t.linkLeadNamed(preview.inviterFirstName, link) : preview.invitedName ? t.leadNamed(preview.invitedName) : null;
   return (
     <>
       <div className="lp-invite__hero">
         <span className="mfp-avatar-stack" aria-hidden="true">
           <Avatar name={preview.inviterFirstName} size="xl" tone={avatarToneFor(preview.inviterFirstName)} />
-          <Avatar name="?" size="xl" placeholder />
+          {link ? <Avatar name={link} size="xl" tone={avatarToneFor(link)} /> : <Avatar name="?" size="xl" placeholder />}
         </span>
         <div>
-          <p className="mfp-text-label mfp-text-secondary">{t.overline(preview.inviterFirstName)}</p>
-          <h1 className="mfp-text-h1">{t.title(preview.inviterFirstName)}</h1>
+          <p className="mfp-text-label mfp-text-secondary">{link ? t.linkOverline(preview.inviterFirstName) : t.overline(preview.inviterFirstName)}</p>
+          <h1 className="mfp-text-h1">{link ? t.linkTitle(link) : t.title(preview.inviterFirstName)}</h1>
           <p className="mfp-text-body mfp-text-secondary">
             {lead ? (
               <>

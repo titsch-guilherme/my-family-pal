@@ -34,7 +34,7 @@ export const localAdapters: LocalAdapters | undefined = {
   }),
   waitlist: () => createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }),
   invitePreview: () => {
-    const invites = createFakeInvitePreviewGateway({ preview: { state: 'valid', familyName: 'Família de Guilherme', inviterFirstName: 'Guilherme', invitedName: 'Pedro' } });
+    const invites = createFakeInvitePreviewGateway({ preview: { state: 'valid', type: 'join', familyName: 'Família de Guilherme', inviterFirstName: 'Guilherme', invitedName: 'Pedro' } });
     const unavailable = createFakeInvitePreviewGateway();
     return { getPreview: (token) => (token === FAKE_INVITE_TOKEN ? invites : unavailable).getPreview(token) };
   },
