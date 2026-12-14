@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-IA
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `servico-saude` — 04-assistente-ia

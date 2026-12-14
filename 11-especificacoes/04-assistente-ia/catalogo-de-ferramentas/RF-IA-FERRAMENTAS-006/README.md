@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-FERRAMENTAS-006
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas]
 afeta: []
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-IA-FERRAMENTAS-006 — Catálogo atualizado junto com a capacidade
