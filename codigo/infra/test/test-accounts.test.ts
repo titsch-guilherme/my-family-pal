@@ -239,6 +239,17 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
     }
   });
 
+  it('(RF-IDF-SENHA-009) C02 pre authentication and custom message triggers hold every password path to the flag', () => {
+    for (const [name, identity] of Object.entries(pools)) {
+      identity.hasResourceProperties('AWS::Cognito::UserPool', {
+        LambdaConfig: Match.objectLike({ PreAuthentication: Match.anyValue(), CustomMessage: Match.anyValue(), PreSignUp: Match.anyValue() }),
+      });
+      for (const fn of ['preauth', 'custommessage']) {
+        expect(variablesOf(identity, `mfp-${name}-identidade-familia-${fn}`).FLAGS_APPCONFIG_APPLICATION).toBeDefined();
+      }
+    }
+  });
+
   it('(RF-IDF-SENHA-008) C01 only pre sign-up may list, link and delete users, and only in user pools', () => {
     for (const identity of Object.values(pools)) {
       identity.hasResourceProperties('AWS::IAM::Policy', {
