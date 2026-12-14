@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-14T13:15:43",
+  "atualizado": "2026-12-14T13:22:44",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -27529,8 +27529,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:27"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:17"
     },
     {
       "arquivo": "ios-cardapio-aprovado-compact-nativo.png",
@@ -27552,8 +27552,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:28"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:19"
     },
     {
       "arquivo": "ios-cardapio-aprovado-expanded-escuro-nativo.png",
@@ -27584,8 +27584,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:29"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:20"
     },
     {
       "arquivo": "ios-cardapio-aprovado-expanded-nativo.png",
@@ -27607,8 +27607,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:30"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:22"
     },
     {
       "arquivo": "ios-cardapio-aprovado-large-escuro-nativo.png",
@@ -27630,8 +27630,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:31"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:23"
     },
     {
       "arquivo": "ios-cardapio-aprovado-large-nativo.png",
@@ -27653,8 +27653,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:33"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:25"
     },
     {
       "arquivo": "ios-cardapio-aprovado-medium-escuro-nativo.png",
@@ -27701,8 +27701,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:34"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:26"
     },
     {
       "arquivo": "ios-cardapio-aprovado-medium-nativo.png",
@@ -27733,8 +27733,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:35"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:28"
     },
     {
       "arquivo": "ios-cardapio-aprovar-compact-escuro-nativo.png",
@@ -27756,8 +27756,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:36"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:29"
     },
     {
       "arquivo": "ios-cardapio-aprovar-compact-nativo.png",
@@ -27779,8 +27779,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:37"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:31"
     },
     {
       "arquivo": "ios-cardapio-aprovar-expanded-escuro-nativo.png",
@@ -27802,8 +27802,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:39"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:32"
     },
     {
       "arquivo": "ios-cardapio-aprovar-expanded-nativo.png",
@@ -27825,8 +27825,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:40"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:34"
     },
     {
       "arquivo": "ios-cardapio-aprovar-large-escuro-nativo.png",
@@ -27848,8 +27848,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:41"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:35"
     },
     {
       "arquivo": "ios-cardapio-aprovar-large-nativo.png",
@@ -27871,8 +27871,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:42"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:37"
     },
     {
       "arquivo": "ios-cardapio-aprovar-medium-escuro-nativo.png",
@@ -27903,8 +27903,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:43"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:38"
     },
     {
       "arquivo": "ios-cardapio-aprovar-medium-nativo.png",
@@ -27935,8 +27935,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:45"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:39"
     },
     {
       "arquivo": "ios-cardapio-avisos-compact-escuro-nativo.png",
@@ -27958,8 +27958,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:46"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:41"
     },
     {
       "arquivo": "ios-cardapio-avisos-compact-nativo.png",
@@ -27981,8 +27981,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:47"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:42"
     },
     {
       "arquivo": "ios-cardapio-avisos-expanded-escuro-nativo.png",
@@ -28004,8 +28004,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:48"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:43"
     },
     {
       "arquivo": "ios-cardapio-avisos-expanded-nativo.png",
@@ -28027,8 +28027,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:49"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:45"
     },
     {
       "arquivo": "ios-cardapio-avisos-large-escuro-nativo.png",
@@ -28050,8 +28050,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:51"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:46"
     },
     {
       "arquivo": "ios-cardapio-avisos-large-nativo.png",
@@ -28073,8 +28073,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:52"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:48"
     },
     {
       "arquivo": "ios-cardapio-avisos-medium-escuro-nativo.png",
@@ -28105,8 +28105,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:53"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:50"
     },
     {
       "arquivo": "ios-cardapio-avisos-medium-nativo.png",
@@ -28137,8 +28137,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:54"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:51"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-compact-escuro-nativo.png",
@@ -28160,8 +28160,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:56"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:52"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-compact-nativo.png",
@@ -28183,8 +28183,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:57"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:54"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-expanded-escuro-nativo.png",
@@ -28223,8 +28223,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:58"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:55"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-expanded-nativo.png",
@@ -28255,8 +28255,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:32:59"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:57"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-large-escuro-nativo.png",
@@ -28303,8 +28303,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:00"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:58"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-large-nativo.png",
@@ -28359,8 +28359,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:02"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:20:59"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-medium-escuro-nativo.png",
@@ -28382,8 +28382,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:03"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:01"
     },
     {
       "arquivo": "ios-cardapio-duplicar-refeicao-medium-nativo.png",
@@ -28414,8 +28414,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:04"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:02"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-compact-escuro-nativo.png",
@@ -28446,8 +28446,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:05"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:04"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-compact-nativo.png",
@@ -28478,8 +28478,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:06"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:05"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-expanded-escuro-nativo.png",
@@ -28510,8 +28510,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:08"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:06"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-expanded-nativo.png",
@@ -28542,8 +28542,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:09"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:08"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-large-escuro-nativo.png",
@@ -28590,8 +28590,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:10"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:09"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-large-nativo.png",
@@ -28638,8 +28638,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:11"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:11"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-medium-escuro-nativo.png",
@@ -28670,8 +28670,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:13"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:12"
     },
     {
       "arquivo": "ios-cardapio-duplicar-semana-medium-nativo.png",
@@ -28702,8 +28702,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:14"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:14"
     },
     {
       "arquivo": "ios-cardapio-gerando-compact-escuro-nativo.png",
@@ -28716,17 +28716,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-compact-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-compact-escuro-nativo.png",
-      "ssim": 0.9768,
+      "ssim": 0.9773,
       "layout": 1,
       "cor": 0.9965,
-      "conteudo": 0.4266,
-      "aderencia": 0.9877,
+      "conteudo": 0.4264,
+      "aderencia": 0.988,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:15"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:15"
     },
     {
       "arquivo": "ios-cardapio-gerando-compact-nativo.png",
@@ -28739,17 +28739,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-compact-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-compact-nativo.png",
-      "ssim": 0.9713,
+      "ssim": 0.9719,
       "layout": 1,
       "cor": 0.998,
       "conteudo": 0.3985,
-      "aderencia": 0.9853,
+      "aderencia": 0.9855,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:16"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:16"
     },
     {
       "arquivo": "ios-cardapio-gerando-expanded-escuro-nativo.png",
@@ -28762,17 +28762,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-expanded-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-expanded-escuro-nativo.png",
-      "ssim": 0.9865,
+      "ssim": 0.9868,
       "layout": 1,
-      "cor": 0.999,
+      "cor": 0.9989,
       "conteudo": 0.2773,
-      "aderencia": 0.993,
+      "aderencia": 0.9932,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:17"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:18"
     },
     {
       "arquivo": "ios-cardapio-gerando-expanded-nativo.png",
@@ -28785,17 +28785,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-expanded-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-expanded-nativo.png",
-      "ssim": 0.9831,
+      "ssim": 0.9835,
       "layout": 1,
-      "cor": 0.9989,
+      "cor": 0.9988,
       "conteudo": 0.2484,
-      "aderencia": 0.9913,
+      "aderencia": 0.9915,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:19"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:19"
     },
     {
       "arquivo": "ios-cardapio-gerando-large-escuro-nativo.png",
@@ -28808,17 +28808,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-large-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-large-escuro-nativo.png",
-      "ssim": 0.991,
+      "ssim": 0.9912,
       "layout": 1,
-      "cor": 0.9986,
+      "cor": 0.9985,
       "conteudo": 0.2074,
-      "aderencia": 0.9952,
+      "aderencia": 0.9953,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:20"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:21"
     },
     {
       "arquivo": "ios-cardapio-gerando-large-nativo.png",
@@ -28831,17 +28831,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-large-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-large-nativo.png",
-      "ssim": 0.9891,
+      "ssim": 0.9894,
       "layout": 1,
-      "cor": 0.999,
+      "cor": 0.9988,
       "conteudo": 0.1839,
-      "aderencia": 0.9943,
+      "aderencia": 0.9945,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:21"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:22"
     },
     {
       "arquivo": "ios-cardapio-gerando-medium-escuro-nativo.png",
@@ -28854,17 +28854,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-medium-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-medium-escuro-nativo.png",
-      "ssim": 0.9815,
+      "ssim": 0.9819,
       "layout": 1,
-      "cor": 0.9981,
+      "cor": 0.998,
       "conteudo": 0.3436,
-      "aderencia": 0.9904,
+      "aderencia": 0.9905,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:22"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:24"
     },
     {
       "arquivo": "ios-cardapio-gerando-medium-nativo.png",
@@ -28877,17 +28877,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerando-medium-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerando-medium-nativo.png",
-      "ssim": 0.9742,
+      "ssim": 0.9746,
       "layout": 1,
       "cor": 0.9986,
       "conteudo": 0.2736,
-      "aderencia": 0.9868,
+      "aderencia": 0.987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:24"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:25"
     },
     {
       "arquivo": "ios-cardapio-gerar-compact-escuro-nativo.png",
@@ -28900,26 +28900,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-compact-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-compact-escuro-nativo.png",
-      "ssim": 0.5199,
-      "layout": 0.9502,
-      "cor": 0.9849,
-      "conteudo": 0.823,
-      "aderencia": 0.742,
+      "ssim": 0.485,
+      "layout": 0.9873,
+      "cor": 0.9862,
+      "conteudo": 0.7782,
+      "aderencia": 0.7359,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0211,
-          "x": 0.082,
-          "y": 0.218,
-          "w": 0.349,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:25"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:26"
     },
     {
       "arquivo": "ios-cardapio-gerar-compact-nativo.png",
@@ -28932,26 +28923,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-compact-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-compact-nativo.png",
-      "ssim": 0.4426,
-      "layout": 0.9473,
-      "cor": 0.9004,
-      "conteudo": 0.7946,
-      "aderencia": 0.6856,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0282,
-          "x": 0.082,
-          "y": 0.232,
-          "w": 0.349,
-          "h": 0.152
-        }
-      ],
+      "ssim": 0.4006,
+      "layout": 0.9824,
+      "cor": 0.9255,
+      "conteudo": 0.7813,
+      "aderencia": 0.6801,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:26"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:28"
     },
     {
       "arquivo": "ios-cardapio-gerar-expanded-escuro-nativo.png",
@@ -28964,21 +28946,13 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-expanded-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-expanded-escuro-nativo.png",
-      "ssim": 0.5518,
-      "layout": 0.8234,
-      "cor": 0.9879,
-      "conteudo": 0.6627,
-      "aderencia": 0.7205,
+      "ssim": 0.7042,
+      "layout": 0.965,
+      "cor": 0.9916,
+      "conteudo": 0.5381,
+      "aderencia": 0.8399,
       "deslocamento": 0,
       "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0447,
-          "x": 0.172,
-          "y": 0.417,
-          "w": 0.211,
-          "h": 0.563
-        },
         {
           "tipo": "tom diferente",
           "area": 0.0389,
@@ -28986,20 +28960,12 @@
           "y": 0.354,
           "w": 0.078,
           "h": 0.625
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0223,
-          "x": 0.477,
-          "y": 0.531,
-          "w": 0.352,
-          "h": 0.125
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:27"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:29"
     },
     {
       "arquivo": "ios-cardapio-gerar-expanded-nativo.png",
@@ -29012,11 +28978,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-expanded-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-expanded-nativo.png",
-      "ssim": 0.4617,
-      "layout": 0.8087,
-      "cor": 0.9041,
-      "conteudo": 0.5715,
-      "aderencia": 0.6543,
+      "ssim": 0.601,
+      "layout": 0.9364,
+      "cor": 0.89,
+      "conteudo": 0.5225,
+      "aderencia": 0.7594,
       "deslocamento": 0,
       "regioes": [
         {
@@ -29026,28 +28992,12 @@
           "y": 0.198,
           "w": 0.102,
           "h": 0.802
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.037,
-          "x": 0.164,
-          "y": 0.427,
-          "w": 0.211,
-          "h": 0.531
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0235,
-          "x": 0.188,
-          "y": 0.26,
-          "w": 0.32,
-          "h": 0.135
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:28"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:30"
     },
     {
       "arquivo": "ios-cardapio-gerar-large-escuro-nativo.png",
@@ -29060,11 +29010,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-large-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-large-escuro-nativo.png",
-      "ssim": 0.5314,
-      "layout": 0.7573,
-      "cor": 0.9952,
-      "conteudo": 0.6792,
-      "aderencia": 0.6919,
+      "ssim": 0.6009,
+      "layout": 0.8733,
+      "cor": 0.9907,
+      "conteudo": 0.5784,
+      "aderencia": 0.7606,
       "deslocamento": 0,
       "regioes": [
         {
@@ -29076,26 +29026,26 @@
           "h": 0.969
         },
         {
-          "tipo": "faltando",
-          "area": 0.0628,
-          "x": 0.267,
-          "y": 0.542,
-          "w": 0.467,
-          "h": 0.444
+          "tipo": "tom diferente",
+          "area": 0.031,
+          "x": 0.711,
+          "y": 0.622,
+          "w": 0.161,
+          "h": 0.338
         },
         {
-          "tipo": "tom diferente",
-          "area": 0.023,
-          "x": 0.711,
-          "y": 0.711,
-          "w": 0.133,
-          "h": 0.249
+          "tipo": "faltando",
+          "area": 0.028,
+          "x": 0.267,
+          "y": 0.604,
+          "w": 0.111,
+          "h": 0.382
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:30"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:32"
     },
     {
       "arquivo": "ios-cardapio-gerar-large-nativo.png",
@@ -29108,11 +29058,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-large-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-large-nativo.png",
-      "ssim": 0.5363,
-      "layout": 0.7336,
-      "cor": 0.697,
-      "conteudo": 0.5991,
-      "aderencia": 0.6277,
+      "ssim": 0.6161,
+      "layout": 0.8338,
+      "cor": 0.6585,
+      "conteudo": 0.5702,
+      "aderencia": 0.6899,
       "deslocamento": 0,
       "regioes": [
         {
@@ -29124,26 +29074,26 @@
           "h": 0.996
         },
         {
-          "tipo": "faltando",
-          "area": 0.0592,
-          "x": 0.261,
-          "y": 0.551,
-          "w": 0.478,
-          "h": 0.436
+          "tipo": "a mais",
+          "area": 0.0368,
+          "x": 0.672,
+          "y": 0.613,
+          "w": 0.178,
+          "h": 0.347
         },
         {
-          "tipo": "a mais",
-          "area": 0.0285,
-          "x": 0.706,
-          "y": 0.676,
-          "w": 0.144,
-          "h": 0.284
+          "tipo": "faltando",
+          "area": 0.0351,
+          "x": 0.261,
+          "y": 0.596,
+          "w": 0.117,
+          "h": 0.391
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:31"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:33"
     },
     {
       "arquivo": "ios-cardapio-gerar-medium-escuro-nativo.png",
@@ -29156,11 +29106,11 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-medium-dark-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-medium-escuro-nativo.png",
-      "ssim": 0.5491,
-      "layout": 0.8678,
-      "cor": 0.9887,
-      "conteudo": 0.8188,
-      "aderencia": 0.7326,
+      "ssim": 0.7018,
+      "layout": 0.9759,
+      "cor": 0.9928,
+      "conteudo": 0.6649,
+      "aderencia": 0.8423,
       "deslocamento": 0,
       "regioes": [
         {
@@ -29170,36 +29120,12 @@
           "y": 0.39,
           "w": 0.107,
           "h": 0.589
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0258,
-          "x": 0.487,
-          "y": 0.58,
-          "w": 0.475,
-          "h": 0.105
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0232,
-          "x": 0.154,
-          "y": 0.219,
-          "w": 0.368,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0231,
-          "x": 0.415,
-          "y": 0.77,
-          "w": 0.522,
-          "h": 0.076
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:32"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:35"
     },
     {
       "arquivo": "ios-cardapio-gerar-medium-nativo.png",
@@ -29212,50 +29138,26 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-gerar-medium-light-ios.png",
       "diff_img": "diff-ios-cardapio-gerar-medium-nativo.png",
-      "ssim": 0.4316,
-      "layout": 0.8344,
-      "cor": 0.9199,
-      "conteudo": 0.7278,
-      "aderencia": 0.6501,
+      "ssim": 0.606,
+      "layout": 0.9421,
+      "cor": 0.8755,
+      "conteudo": 0.6457,
+      "aderencia": 0.7607,
       "deslocamento": 0,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.0571,
+          "area": 0.0586,
           "x": 0,
           "y": 0.285,
           "w": 0.154,
           "h": 0.713
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0301,
-          "x": 0.166,
-          "y": 0.238,
-          "w": 0.356,
-          "h": 0.152
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0266,
-          "x": 0.427,
-          "y": 0.741,
-          "w": 0.499,
-          "h": 0.105
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0206,
-          "x": 0.487,
-          "y": 0.57,
-          "w": 0.463,
-          "h": 0.114
         }
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:33"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:36"
     },
     {
       "arquivo": "ios-cardapio-hoje-compact-escuro-nativo.png",
@@ -29277,8 +29179,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:35"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:37"
     },
     {
       "arquivo": "ios-cardapio-hoje-compact-nativo.png",
@@ -29300,8 +29202,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:36"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:38"
     },
     {
       "arquivo": "ios-cardapio-hoje-expanded-escuro-nativo.png",
@@ -29323,8 +29225,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:37"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:40"
     },
     {
       "arquivo": "ios-cardapio-hoje-expanded-nativo.png",
@@ -29346,8 +29248,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:38"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:41"
     },
     {
       "arquivo": "ios-cardapio-hoje-large-escuro-nativo.png",
@@ -29369,8 +29271,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:39"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:43"
     },
     {
       "arquivo": "ios-cardapio-hoje-large-nativo.png",
@@ -29392,8 +29294,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:41"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:44"
     },
     {
       "arquivo": "ios-cardapio-hoje-medium-escuro-nativo.png",
@@ -29415,8 +29317,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:42"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:45"
     },
     {
       "arquivo": "ios-cardapio-hoje-medium-nativo.png",
@@ -29438,8 +29340,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:43"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:47"
     },
     {
       "arquivo": "ios-cardapio-rascunho-compact-escuro-nativo.png",
@@ -29461,8 +29363,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:44"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:48"
     },
     {
       "arquivo": "ios-cardapio-rascunho-compact-nativo.png",
@@ -29484,8 +29386,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:45"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:49"
     },
     {
       "arquivo": "ios-cardapio-rascunho-expanded-escuro-nativo.png",
@@ -29507,8 +29409,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:47"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:50"
     },
     {
       "arquivo": "ios-cardapio-rascunho-expanded-nativo.png",
@@ -29530,8 +29432,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:48"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:52"
     },
     {
       "arquivo": "ios-cardapio-rascunho-large-escuro-nativo.png",
@@ -29553,8 +29455,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:49"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:53"
     },
     {
       "arquivo": "ios-cardapio-rascunho-large-nativo.png",
@@ -29576,8 +29478,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:51"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:54"
     },
     {
       "arquivo": "ios-cardapio-rascunho-medium-escuro-nativo.png",
@@ -29608,8 +29510,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:52"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:56"
     },
     {
       "arquivo": "ios-cardapio-rascunho-medium-nativo.png",
@@ -29640,8 +29542,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:53"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:57"
     },
     {
       "arquivo": "ios-cardapio-refeicao-compact-escuro-nativo.png",
@@ -29663,8 +29565,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:54"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:21:59"
     },
     {
       "arquivo": "ios-cardapio-refeicao-compact-nativo.png",
@@ -29686,8 +29588,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:55"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:00"
     },
     {
       "arquivo": "ios-cardapio-refeicao-expanded-escuro-nativo.png",
@@ -29718,8 +29620,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:57"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:02"
     },
     {
       "arquivo": "ios-cardapio-refeicao-expanded-nativo.png",
@@ -29750,8 +29652,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:58"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:03"
     },
     {
       "arquivo": "ios-cardapio-refeicao-large-escuro-nativo.png",
@@ -29782,8 +29684,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:33:59"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:05"
     },
     {
       "arquivo": "ios-cardapio-refeicao-large-nativo.png",
@@ -29830,8 +29732,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:00"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:07"
     },
     {
       "arquivo": "ios-cardapio-refeicao-medium-escuro-nativo.png",
@@ -29862,8 +29764,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:02"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:09"
     },
     {
       "arquivo": "ios-cardapio-refeicao-medium-nativo.png",
@@ -29902,8 +29804,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:03"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:10"
     },
     {
       "arquivo": "ios-cardapio-semana-compact-escuro-nativo.png",
@@ -29925,8 +29827,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:04"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:11"
     },
     {
       "arquivo": "ios-cardapio-semana-compact-nativo.png",
@@ -29948,8 +29850,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:05"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:12"
     },
     {
       "arquivo": "ios-cardapio-semana-expanded-escuro-nativo.png",
@@ -29971,8 +29873,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:06"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:14"
     },
     {
       "arquivo": "ios-cardapio-semana-expanded-nativo.png",
@@ -29994,8 +29896,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:07"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:15"
     },
     {
       "arquivo": "ios-cardapio-semana-large-escuro-nativo.png",
@@ -30017,8 +29919,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:09"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:17"
     },
     {
       "arquivo": "ios-cardapio-semana-large-nativo.png",
@@ -30040,8 +29942,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:10"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:18"
     },
     {
       "arquivo": "ios-cardapio-semana-medium-escuro-nativo.png",
@@ -30063,8 +29965,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:11"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:19"
     },
     {
       "arquivo": "ios-cardapio-semana-medium-nativo.png",
@@ -30086,8 +29988,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:13"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:21"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-compact-escuro-nativo.png",
@@ -30100,17 +30002,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-compact-dark-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-compact-escuro-nativo.png",
-      "ssim": 0.5238,
-      "layout": 0.9651,
-      "cor": 0.987,
-      "conteudo": 0.8318,
-      "aderencia": 0.7488,
+      "ssim": 0.9621,
+      "layout": 0.9958,
+      "cor": 0.9915,
+      "conteudo": 0.7561,
+      "aderencia": 0.9781,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:14"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:22"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-compact-nativo.png",
@@ -30123,26 +30025,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-compact-light-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-compact-nativo.png",
-      "ssim": 0.4948,
-      "layout": 0.9748,
-      "cor": 0.9961,
-      "conteudo": 0.8005,
-      "aderencia": 0.739,
+      "ssim": 0.9548,
+      "layout": 0.9997,
+      "cor": 0.9955,
+      "conteudo": 0.6917,
+      "aderencia": 0.9764,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0284,
-          "x": 0.595,
-          "y": 0.427,
-          "w": 0.39,
-          "h": 0.104
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:15"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:23"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-expanded-escuro-nativo.png",
@@ -30155,34 +30048,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-expanded-dark-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-expanded-escuro-nativo.png",
-      "ssim": 0.5623,
-      "layout": 0.9324,
-      "cor": 0.9834,
-      "conteudo": 0.5906,
-      "aderencia": 0.7575,
+      "ssim": 0.9724,
+      "layout": 0.99,
+      "cor": 0.9962,
+      "conteudo": 0.5121,
+      "aderencia": 0.9824,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0233,
-          "x": 0.406,
-          "y": 0.427,
-          "w": 0.5,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0221,
-          "x": 0.445,
-          "y": 0.74,
-          "w": 0.43,
-          "h": 0.063
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:16"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:25"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-expanded-nativo.png",
@@ -30195,26 +30071,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-expanded-light-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-expanded-nativo.png",
-      "ssim": 0.5253,
-      "layout": 0.9123,
-      "cor": 0.9863,
-      "conteudo": 0.5644,
-      "aderencia": 0.7336,
+      "ssim": 0.9659,
+      "layout": 0.9963,
+      "cor": 0.9975,
+      "conteudo": 0.4489,
+      "aderencia": 0.9813,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0249,
-          "x": 0.398,
-          "y": 0.427,
-          "w": 0.5,
-          "h": 0.073
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:18"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:26"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-large-escuro-nativo.png",
@@ -30227,17 +30094,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-large-dark-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-large-escuro-nativo.png",
-      "ssim": 0.5485,
-      "layout": 0.9232,
-      "cor": 0.9933,
-      "conteudo": 0.461,
-      "aderencia": 0.7499,
+      "ssim": 0.9671,
+      "layout": 0.9921,
+      "cor": 0.9953,
+      "conteudo": 0.3965,
+      "aderencia": 0.9802,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:19"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:28"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-large-nativo.png",
@@ -30250,17 +30117,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-large-light-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-large-nativo.png",
-      "ssim": 0.5265,
-      "layout": 0.9161,
-      "cor": 0.9972,
-      "conteudo": 0.4408,
-      "aderencia": 0.7375,
+      "ssim": 0.9609,
+      "layout": 0.9974,
+      "cor": 0.9966,
+      "conteudo": 0.3613,
+      "aderencia": 0.979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:20"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:29"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-medium-escuro-nativo.png",
@@ -30273,26 +30140,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-medium-dark-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-medium-escuro-nativo.png",
-      "ssim": 0.5282,
-      "layout": 0.9599,
-      "cor": 0.9753,
-      "conteudo": 0.7448,
-      "aderencia": 0.7472,
+      "ssim": 0.9653,
+      "layout": 1,
+      "cor": 0.9954,
+      "conteudo": 0.6475,
+      "aderencia": 0.9817,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0307,
-          "x": 0.309,
-          "y": 0.39,
-          "w": 0.653,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:21"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:30"
     },
     {
       "arquivo": "ios-cardapio-semana-passada-medium-nativo.png",
@@ -30305,26 +30163,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "prototipo_img": "proto-Cardapio-semanaPassada-medium-light-ios.png",
       "diff_img": "diff-ios-cardapio-semana-passada-medium-nativo.png",
-      "ssim": 0.4829,
-      "layout": 0.9344,
-      "cor": 0.9799,
-      "conteudo": 0.6794,
-      "aderencia": 0.7178,
+      "ssim": 0.9589,
+      "layout": 0.9972,
+      "cor": 0.9965,
+      "conteudo": 0.5372,
+      "aderencia": 0.9779,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0513,
-          "x": 0.273,
-          "y": 0.361,
-          "w": 0.7,
-          "h": 0.133
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:22"
+      "status": "ok",
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:32"
     },
     {
       "arquivo": "ios-cardapio-vazio-compact-escuro-nativo.png",
@@ -30346,8 +30195,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:24"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:33"
     },
     {
       "arquivo": "ios-cardapio-vazio-compact-nativo.png",
@@ -30369,8 +30218,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:25"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:35"
     },
     {
       "arquivo": "ios-cardapio-vazio-expanded-escuro-nativo.png",
@@ -30392,8 +30241,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:26"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:36"
     },
     {
       "arquivo": "ios-cardapio-vazio-expanded-nativo.png",
@@ -30415,8 +30264,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:27"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:38"
     },
     {
       "arquivo": "ios-cardapio-vazio-large-escuro-nativo.png",
@@ -30438,8 +30287,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:29"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:39"
     },
     {
       "arquivo": "ios-cardapio-vazio-large-nativo.png",
@@ -30461,8 +30310,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:30"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:41"
     },
     {
       "arquivo": "ios-cardapio-vazio-medium-escuro-nativo.png",
@@ -30484,8 +30333,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:31"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:42"
     },
     {
       "arquivo": "ios-cardapio-vazio-medium-nativo.png",
@@ -30507,8 +30356,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "407fb443",
-      "comparado_em": "2026-12-14T12:34:32"
+      "sha": "1f52b7212",
+      "comparado_em": "2026-12-14T13:22:43"
     },
     {
       "arquivo": "ios-diario-acima-compact-escuro-nativo.png",

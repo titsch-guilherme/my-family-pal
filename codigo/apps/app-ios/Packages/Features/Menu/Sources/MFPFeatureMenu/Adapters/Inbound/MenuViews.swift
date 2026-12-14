@@ -142,18 +142,18 @@ struct MenuWeekView: View {
 
     @ViewBuilder private func body(_ s: MenuWeekModel.State, _ menu: WeeklyMenu) -> some View {
         let meals = MenuRules.mealsOf(menu, s.day)
+        MfpCluster(spacing: MfpSpace.s2) {
+            ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
+        }
+        .accessibilityLabel(T.menuDay)
         if s.past {
-            // A past week is for consulting what was served: the meals, without the day chips and the coverage (prototype
-            // Cardapio, `semanaPassada`), as the web.
+            // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
+            // (prototype Cardapio, `semanaPassada`, r11 / DEC-337), as the web.
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 if meals.isEmpty { Note(T.menuNoMealsDay) }
                 ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context) }
             }
         } else {
-            MfpCluster(spacing: MfpSpace.s2) {
-                ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
-            }
-            .accessibilityLabel(T.menuDay)
             MenuViewport { viewport in split(s, menu, meals, viewport: viewport) }
         }
     }
@@ -249,7 +249,8 @@ struct GenerateSheet: View {
     let menu: WeeklyMenu?
     let snackbar: MfpSnackbarCenter
     @State private var lateSnack: Bool
-    @State private var replaceIt = false
+    // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
+    @State private var replaceIt = true
 
     init(model: MenuWeekModel, state: MenuWeekModel.State, menu: WeeklyMenu?, snackbar: MfpSnackbarCenter) {
         self.model = model; self.state = state; self.menu = menu; self.snackbar = snackbar
