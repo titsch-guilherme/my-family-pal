@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T02:51:51Z",
-  "commit": "573957e05e72bcb089ced70d779caaae3c6a52a3",
+  "gerado_em": "2026-12-14T03:00:40Z",
+  "commit": "7c73800e07107c886a225bc31d02424b85b46188",
   "itens": [
     {
       "grupo": "PROD",
@@ -24,6 +24,27 @@
       "notas": [],
       "chave": "BKL:BL-APP-DADOS-02",
       "hash": "31abeaa5db739ffb"
+    },
+    {
+      "grupo": "PROD",
+      "id": "BL-IDF-UNIDADES-01",
+      "titulo": "Configuração das unidades de medida do membro",
+      "modulo": "01-identidade-e-familia (capacidade cadastro-de-membros), com impacto em 02, 03 e 05",
+      "origem": "Pedido do responsável (2026-12-14, project chat)",
+      "data": "2026-12-14",
+      "descricao": "**Configuração das unidades de medida do membro:** sub-tela do membro na tela Família onde cada pessoa escolhe as unidades em que vê e registra os valores. Dois modos: **simples**, com as predefinições Imperial (US) e Internacional (BR); e **granular**, com uma unidade por capacidade do app. Exemplo do responsável: mora nos EUA e é brasileiro; tira as medidas corporais em mm e o peso corporal em kg, mas registra as cargas da academia em lb. Capacidades afetadas: medidas e peso corporal (`03-saude-e-exercicios`, capacidades `objetivos` e `progresso`), cargas dos treinos (`treinos` e `execucao-de-treino`), porções, ingredientes e energia da alimentação (`02-alimentacao`: `catalogo-de-alimentos`, `catalogo-de-receitas`, `diario-alimentar`) e a ficha do usuário no backoffice (`RN-BKO-VISAO-003`). Armazenamento continua em SI e a conversão só na apresentação (`RNF-I18N-008`, PQ-147); o padrão de quem não configurou segue o locale. Detalha o item \"Unidade de medida configurável\" do EP-16, que hoje prevê só métrico ou imperial por usuário",
+      "estado": "proposto",
+      "estado_texto": "proposto; entra na próxima rodada do módulo 01",
+      "links": [
+        [
+          "08-governanca/backlog/README.md",
+          458
+        ]
+      ],
+      "criterio": "",
+      "notas": [],
+      "chave": "BKL:BL-IDF-UNIDADES-01",
+      "hash": "47b47112d4b6370d"
     },
     {
       "grupo": "PROD",
@@ -542,7 +563,7 @@
       "id": "EP-16.3",
       "titulo": "Unidade de medida configurável, com armazenamento em SI e conversão só na apresentação",
       "modulo": "transversal (i18n)",
-      "origem": "EP-16 Internacionalização, unidades e catálogo dos EUA; PQ-147",
+      "origem": "EP-16 Internacionalização, unidades e catálogo dos EUA; PQ-147; modos simples e granular por capacidade em `BL-IDF-UNIDADES-01`",
       "data": "2026-12-07",
       "descricao": "Unidade de medida configurável, com armazenamento em SI e conversão só na apresentação",
       "criterio": "",
