@@ -2,7 +2,8 @@
 // (03-cqrs-e-eventos), the same shape as the identity service: write table Stream -> EventBridge Pipe (outbox items
 // only, enriched into the CloudEvent) -> environment bus -> rule `mfp.nutrition.*` -> SQS (+ DLQ) -> projector -> read table.
 // Built with the helpers of cqrs-service.ts under the construct ids it always had, so no logical id changes (cr01 TRV-004).
-import { Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
+import * as triggers from 'aws-cdk-lib/triggers';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
@@ -67,6 +68,13 @@ export class AlimentacaoStack extends Stack {
     props.readTable.grantReadData(query);
     pseudonym.grantRead(query);
     props.writeTable.grantReadData(query);
+
+    // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
+    // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
+    // items, which the outbox Pipe does not forward (only `entity = Event`).
+    const baseLoad = fn('BaseCatalogLoad', serviceDist(SERVICE, 'command-side', 'base-catalog-load'), 'index.handler', { TABLE_NAME: props.writeTable.tableName }, 900);
+    props.writeTable.grantReadWriteData(baseLoad);
+    new triggers.Trigger(this, 'BaseCatalogLoadTrigger', { handler: baseLoad, executeAfter: [command, query], timeout: Duration.minutes(15) });
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
     const projector = fn(

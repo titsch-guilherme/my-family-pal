@@ -1,22 +1,22 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-017-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread Coordenar o primeiro round de melhorias)
 rf: RF-ALI-ALIMENTO-017
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 41cafdf2212a84c4
-atualizado: 2026-12-12
+base: 282fc99f9afe0f21
+atualizado: 2026-12-14
 ---
 
-# RF-ALI-ALIMENTO-017 · servico-alimentacao — Gerar o catálogo inicial de alimentos (carga única)
+# RF-ALI-ALIMENTO-017 · servico-alimentacao — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
 
 <!-- gerado:inicio -->
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
 
-**Requisito:** [RF-ALI-ALIMENTO-017](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-017--gerar-o-catálogo-inicial-de-alimentos-carga-única) · capacidade `catalogo-de-alimentos` · visão do RF: [README](README.md) · fila: [_por-componente/servico-alimentacao.md](../../_por-componente/servico-alimentacao.md)
+**Requisito:** [RF-ALI-ALIMENTO-017](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-017--gerar-o-catálogo-inicial-de-alimentos-e-aplicá-lo-no-deploy) · capacidade `catalogo-de-alimentos` · visão do RF: [README](README.md) · fila: [_por-componente/servico-alimentacao.md](../../_por-componente/servico-alimentacao.md)
 
 > Como equipe do produto, quero gerar uma vez um artefato com o catálogo inicial de alimentos, para que a primeira versão do app já tenha alimentos para buscar e ler pelo código de barras, sem depender do backoffice pronto.
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r03 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r15 (2026-12-14) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
@@ -56,8 +56,10 @@ Nenhuma regra de negócio cita este RF.
 |---|---|---|---|
 | C01 Gerar o artefato | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
 | C02 Open Food Facts em partição separada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
-| C03 Carga no serviço | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
-| C04 Depois da carga inicial | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
+| C03 Carga aplicada no deploy | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
+| C04 Deploy com a mesma versão do artefato | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
+| C05 Versão nova do artefato | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
+| C06 Item corrigido no backoffice | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-ALIMENTO-017] <título do cenário>`, para `grep -r RF-ALI-ALIMENTO-017 codigo/` achar todos.
 
@@ -73,11 +75,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-ALIMENTO-017` | `f670b51fabcd03e3` |
-| Cenário | `Carga no serviço` | `0cc04faa4ad29fb2` |
-| Cenário | `Depois da carga inicial` | `3af8639ff97077ba` |
+| RF | `RF-ALI-ALIMENTO-017` | `0b940d40053e983f` |
+| Cenário | `Carga aplicada no deploy` | `cce3920e6a8cfd3e` |
+| Cenário | `Deploy com a mesma versão do artefato` | `fd6b1dfbb0e7fa07` |
 | Cenário | `Gerar o artefato` | `3ad9d70eac9a4f33` |
+| Cenário | `Item corrigido no backoffice` | `f768ac19e540f72e` |
 | Cenário | `Open Food Facts em partição separada` | `63e9a394f3392b03` |
+| Cenário | `Versão nova do artefato` | `1657694bdd9fd1ae` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -91,3 +95,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Cenário `Carga aplicada no deploy` (novo); Cenário `Carga no serviço` (removido); Cenário `Deploy com a mesma versão do artefato` (novo); Cenário `Depois da carga inicial` (removido); Cenário `Item corrigido no backoffice` (novo); Cenário `Versão nova do artefato` (novo); RF `RF-ALI-ALIMENTO-017` (f670b51f→0b940d40) |
+| 2026-12-14 | status a fazer → em implementação | Claude (thread Coordenar o primeiro round de melhorias) |
