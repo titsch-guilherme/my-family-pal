@@ -142,7 +142,7 @@ export function ProfilePage() {
             <Button variant="text" onClick={() => setStep(null)}>
               {t.profile.cancel}
             </Button>
-            <Button onClick={() => void session.signIn({ returnTo: location.pathname })}>{t.profile.reauthConfirm}</Button>
+            <Button onClick={() => void session.signIn({ returnTo: location.pathname, reauthenticate: true })}>{t.profile.reauthConfirm}</Button>
           </>
         }
       />

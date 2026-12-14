@@ -52,6 +52,8 @@ export interface AuthorizeUrlParams {
   readonly codeChallenge: string;
   /** Cognito: `Google` skips the chooser screen and goes straight to Google. */
   readonly identityProvider?: string;
+  /** OIDC `prompt=login`: the user signs in again even with a live session (reauthentication). */
+  readonly prompt?: 'login';
 }
 
 export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
@@ -64,6 +66,7 @@ export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
   url.searchParams.set('code_challenge', params.codeChallenge);
   url.searchParams.set('code_challenge_method', 'S256');
   if (params.identityProvider) url.searchParams.set('identity_provider', params.identityProvider);
+  if (params.prompt) url.searchParams.set('prompt', params.prompt);
   return url.toString();
 }
 
