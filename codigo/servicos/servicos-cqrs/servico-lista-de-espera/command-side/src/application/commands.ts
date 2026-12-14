@@ -1,6 +1,6 @@
 // Use cases of the public commands (ADR-0037 §1 and §7). No actor: anyone may call them, so every answer is the same
 // whatever the address or token (RN-LND-ESPERA-009, RF-LND-ESPERA-005), and nothing here logs the email or a token.
-import { DomainError } from '@mfp/service-kit/errors';
+import { ConflictError, DomainError } from '@mfp/service-kit/errors';
 import {
   canResend,
   confirm,
@@ -41,12 +41,20 @@ export class LinkUnavailableError extends DomainError {
   }
 }
 
-const retryOnce = async <T>(run: () => Promise<T>): Promise<T> => {
-  try {
-    return await run();
-  } catch (error) {
-    if (error instanceof ConcurrentChangeError) return run();
-    throw error;
+const MAX_ATTEMPTS = 3;
+
+/**
+ * A change cancelled by a concurrent one (a version or lookup that moved, or DynamoDB's `TransactionConflict`) runs
+ * again on fresh state; after the last attempt it is a 409, not an unhandled 500 (DEC-335, as DEC-385).
+ */
+const retryOnConcurrentChange = async <T>(run: () => Promise<T>): Promise<T> => {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await run();
+    } catch (error) {
+      if (!(error instanceof ConcurrentChangeError)) throw error;
+      if (attempt >= MAX_ATTEMPTS) throw new ConflictError('Another change happened at the same time; try again.', 'concurrent-update');
+    }
   }
 };
 
@@ -64,7 +72,7 @@ const tokensFor = (deps: WaitlistDeps, entryId: string) => {
 export const joinWaitlist =
   (deps: WaitlistDeps) =>
   (cmd: JoinWaitlist): Promise<JoinOutcome> =>
-    retryOnce(async () => {
+    retryOnConcurrentChange(async () => {
       const now = deps.clock.now();
       const email = normalizeEmail(cmd.email);
       const emailHash = deps.keys.hashEmail(email);
@@ -112,7 +120,7 @@ export const joinWaitlist =
 export const confirmWaitlistEmail =
   (deps: WaitlistDeps) =>
   (cmd: { readonly token: string; readonly meta: EventMetadata }): Promise<ConfirmOutcome> =>
-    retryOnce(async () => {
+    retryOnConcurrentChange(async () => {
       const now = deps.clock.now();
       const found = await deps.entries.findByTokenHash(deps.keys.hashToken(cmd.token));
       if (!found || found.kind !== 'confirm') throw new LinkUnavailableError();
