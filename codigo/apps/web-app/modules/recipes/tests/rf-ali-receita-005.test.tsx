@@ -25,6 +25,6 @@ describe('RF-ALI-RECEITA-005 Excluir receita', () => {
     await click('Mais ações');
     await click('Excluir');
     const dialog = await screen.findByRole('alertdialog', { name: 'Excluir “Frango ao curry com arroz”?' });
-    expect(dialog.textContent).toContain('Esta receita está no cardápio de 7 a 13 dez. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.');
+    expect(dialog.textContent).toContain('Esta receita está no cardápio de 7 a 13 de dezembro. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.');
   });
 });
