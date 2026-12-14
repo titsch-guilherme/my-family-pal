@@ -234,6 +234,8 @@ def coletar() -> list[dict]:
                     continue
                 c = celulas(l)
                 desc, origem = c[1], c[2] if len(c) > 2 else ""
+                if re.search(r"promovido a RF", desc + origem, re.I):
+                    continue  # virou requisito: sai do backlog, a tabela da capacidade guarda só o histórico
                 mod = rel.split("/")[1]
                 cap = rel.split("/capacidades/")[1].split("/")[0] if "/capacidades/" in rel else ""
                 add(grupo="CAP", id=m.group(1), titulo=titulo_curto(desc), modulo=mod + (f" ({cap})" if cap else ""),

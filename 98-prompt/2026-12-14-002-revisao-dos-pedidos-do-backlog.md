@@ -26,3 +26,10 @@ Registrado como `BL-IDF-PERFIL-01` em `08-governanca/backlog/README.md`; a revis
 > BL-IDF-SOBRE-01
 
 Linha tirada da tabela de itens de produto, com nota de remoção logo abaixo; PQ-287 atualizada; revisão do backlog regerada.
+
+## Pedido seguinte (2026-12-14)
+
+> revisar o backlog removendo os items de login que implementamos,
+> sobre o danger zone, não, manter apenas acoes atuais existentes
+
+Removidos do EP-14 os itens do login por e-mail e senha (viraram `RF-IDF-SENHA-*`); `BL-IDF-AUTH-01` e `-02` (promovidos a RF) saem da revisão do backlog; ficam `BL-IDF-AUTH-03` e `BL-IDF-AUTH-04`. `BL-IDF-PERFIL-01` registra a decisão: só as ações existentes, sem "Excluir família".
