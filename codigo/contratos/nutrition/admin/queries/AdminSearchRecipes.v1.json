@@ -180,6 +180,23 @@
                 "maximum": 50,
                 "description": "Rendimento em porções."
               },
+              "meals": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "breakfast",
+                    "lunch",
+                    "afternoon_snack",
+                    "dinner",
+                    "late_snack"
+                  ],
+                  "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                },
+                "minItems": 0,
+                "maxItems": 5,
+                "description": "Refeições em que a receita se aplica, para a linha da lista (RF-ALI-RECEITA-001 C01; DEC-103)."
+              },
               "prepMinutes": {
                 "type": "integer",
                 "minimum": 1,
