@@ -116,12 +116,16 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
     ) {
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         // RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version.
-        if (s.menuWeeks.isNotEmpty()) MfpBanner(stringResource(R.string.recipes_in_menu_edit_note, RecipesFormat.weeksText(res, s.menuWeeks)), tone = MfpTone.Info)
+        // The banners sit above the form's stack, 16 dp from it (the page gap), not the 12 of the fields.
+        if (s.menuWeeks.isNotEmpty()) MfpBanner(stringResource(R.string.recipes_in_menu_edit_note, RecipesFormat.weeksText(res, s.menuWeeks)), Modifier.padding(bottom = 4.dp), tone = MfpTone.Info)
         MfpField(label = stringResource(R.string.nutrition_name), value = form.name, onValueChange = { v -> vm.change { it.copy(name = v) } }, maxLength = 80, error = shown(FormField.Name))
         // sx-fieldset: the legend in the field label style, the checkboxes and the help, 8 dp apart.
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.recipes_meals_question), style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
-            MealGroup.entries.forEach { g -> MfpCheckbox(RecipesFormat.groupName(res, g), g in form.groups, { vm.toggleGroup(g) }) }
+            // The checkbox rows keep their 48 dp targets; the prototype's 44 dp label rows sit 4 dp higher (mfp-checkbox).
+            Column(Modifier.trimVertical(top = 4.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MealGroup.entries.forEach { g -> MfpCheckbox(RecipesFormat.groupName(res, g), g in form.groups, { vm.toggleGroup(g) }) }
+            }
             val mealsError = shown(FormField.Meals)
             Text(
                 mealsError ?: stringResource(R.string.recipes_meals_hint),

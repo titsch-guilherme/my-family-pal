@@ -103,8 +103,9 @@ internal fun RecipesFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
+    Box(modifier.fillMaxSize()) {
     Scaffold(
-        modifier = modifier,
+        modifier = Modifier.fillMaxSize(),
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
             // The bar lines up with the 720 dp reading column, as the prototype's top bar does on wide windows.
@@ -123,7 +124,9 @@ internal fun RecipesFrame(
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        // With a dock the Snackbar sits above it; without one it floats over the content and the FAB, as proto.css
+        // `.proto-snackbar` (84 dp from the bottom, 20 dp above the tab bar on the phone's root screens).
+        snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -134,6 +137,11 @@ internal fun RecipesFrame(
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
             }
         }
+    }
+    if (dock == null) {
+        val bottom = if (!back && mfpCompactWindow()) 20.dp else 84.dp
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
+    }
     }
 }
 
@@ -321,9 +329,12 @@ internal fun commandErrorText(code: String): String = when (code) {
  * Lays the content out [amount] shorter at the top and at the bottom: the 48 dp touch targets around 40 dp chips take no
  * room in the prototype (`.mfp-chip::before { inset: -4px 0 }`), so the row keeps the 16 dp gaps of the stack around it.
  */
-internal fun Modifier.trimVertical(amount: Dp): Modifier = layout { measurable, constraints ->
-    val trim = amount.roundToPx()
+internal fun Modifier.trimVertical(amount: Dp): Modifier = trimVertical(amount, amount)
+
+/** As [trimVertical], with a different trim at the [top] and at the [bottom]. */
+internal fun Modifier.trimVertical(top: Dp, bottom: Dp): Modifier = layout { measurable, constraints ->
+    val t = top.roundToPx()
     val placeable = measurable.measure(constraints)
-    val height = (placeable.height - trim * 2).coerceAtLeast(0)
-    layout(placeable.width, height) { placeable.place(0, -trim) }
+    val height = (placeable.height - t - bottom.roundToPx()).coerceAtLeast(0)
+    layout(placeable.width, height) { placeable.place(0, -t) }
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHostState
@@ -246,7 +247,7 @@ internal fun RecipeDetailScreen(
         title = c?.recipe?.name ?: stringResource(R.string.recipes_title),
         snackbar = snackbar,
         actions = if (c != null) ({ MfpIconButton(RecipeIcons.More, moreLabel, { sheet = true }) }) else null,
-        dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.fillMaxWidth(), large = true) } }) else null,
+        dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.widthIn(min = 280.dp), large = true) } }) else null,
     ) {
         when (state) {
             Load.Loading -> RecipesLoading()
