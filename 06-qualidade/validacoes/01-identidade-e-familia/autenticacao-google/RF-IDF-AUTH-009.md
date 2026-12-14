@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [web-app]
 rf: RF-IDF-AUTH-009
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Validação — RF-IDF-AUTH-009 Login no web-app
@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Conta não convidada no ambiente dev` | `ae9f98ed01209de2` | E2 |
 | Cenário | `Mesma regra de destino` | `162ef0250b38b3f6` | E2 |
 | RN | `RN-IDF-AUTH-002` | `ed5e6982b5f26e31` | E2 |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` | E2 |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` | E3 |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -36,9 +36,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Acesso ao web-app sem sessão em qualquer ambiente | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Conta não convidada no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Mesma regra de destino | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Acesso ao web-app sem sessão em qualquer ambiente | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Conta não convidada no ambiente dev | web | unidade + UI (jsdom) | `codigo/apps/web-app/shell/tests/app-shell.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Mesma regra de destino | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
+| E3 | 2026-12-13 | `279e4141` | Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS | passou | PR titsch-guilherme/my-family-pal#94 |
 
 ## 3. RNF verificados junto
 
@@ -61,6 +62,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02, C03 | — | E2 |
+| V2 | 2026-12-13 | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` d9f9324f→22df786f | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 

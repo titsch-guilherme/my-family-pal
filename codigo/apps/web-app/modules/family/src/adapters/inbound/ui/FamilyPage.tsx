@@ -1,6 +1,7 @@
 // Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003, RF-IDF-MEMBRO-010): list of members and, from
 // `expanded` width, list-detail with the profile on the right (FamiliaAdaptativa). "Adicionar membro" sits in
-// the ActionDock for admins (decision 13 of the module's design).
+// the ActionDock for admins (decision 13 of the module's design). "Sobre o app" closes the list for everyone, whatever
+// the role or the state of the list (RF-IDF-SOBRE-001).
 
 import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
 import { publishDestinationBadge, routes } from '@mfp/web-navigation';
@@ -8,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { badgeOf, failedInviteCount, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
 import { EditIcon, PeopleIcon, PlusIcon } from './icons.tsx';
@@ -81,11 +83,26 @@ export function FamilyPage() {
   const [renaming, setRenaming] = useState(false);
   const detail = useMatch({ path: '/family/:section/*' });
   const adding = useMatch({ path: '/family/add' });
+  const about = useMatch({ path: '/family/about/*' });
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
   const data = useDataScreen([members, summary, invites, context]);
   useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
+  usePrefetchLicenses();
 
+  // About the app is bundled with the app: it opens while the family loads, fails or is offline (RF-IDF-SOBRE-002 C04).
+  // Same element positions as the compact layout below, so the page is kept (not remounted) when the family arrives.
+  if (about && (context.isPending || context.error)) {
+    return (
+      <div className="mfp-list-detail" data-pane="detail">
+        {null}
+        <section className="mfp-list-detail__detail">
+          <Outlet />
+        </section>
+        {null}
+      </div>
+    );
+  }
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
   if (context.error) {
     return <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void context.refetch()}>{t.common.retry}</Button>} />;
@@ -226,6 +243,7 @@ export function FamilyPage() {
             <section className="mfp-list-detail__list" aria-label={t.family.listLabel}>
               {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
               {listBody}
+              <AboutEntry />
             </section>
             <section className="mfp-list-detail__detail">
               {detail ? <Outlet /> : <EmptyState illustration={<PeopleIcon />} title={t.family.chooseMember} body={t.family.chooseMemberBodyWide} />}
@@ -243,6 +261,7 @@ export function FamilyPage() {
       <Screen className="mfp-list-detail__list" aria-labelledby="family-title" topBar={topBar} dock={dock}>
         {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
         {listBody}
+        <AboutEntry />
       </Screen>
       <section className="mfp-list-detail__detail">{detail ? <Outlet /> : null}</section>
       {nameDialog}

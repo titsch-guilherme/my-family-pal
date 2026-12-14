@@ -1,0 +1,139 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "sha": "fc043716",
+  "gerado_em": "2026-12-13T19:40:47",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "Familia": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "0ca9a4d39b94138f",
+      "estados": [
+        "admin",
+        "membro",
+        "carregando",
+        "aposCompartilhar",
+        "renomear"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 34,
+        "dado": 5,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "FamiliaAdaptativa": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e534cb1f71418dc1",
+      "estados": [
+        "nenhum",
+        "guilherme",
+        "marina",
+        "pedro",
+        "ana",
+        "lia",
+        "&pane=detail",
+        "renomear"
+      ],
+      "renderizacoes": 32,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "a página não desenhou `.proto-screen`",
+          "ocorrencias": 32,
+          "onde": [
+            "nenhum@compact",
+            "nenhum@expanded",
+            "nenhum@medium",
+            "nenhum@large",
+            "guilherme@compact",
+            "guilherme@medium",
+            "marina@medium",
+            "guilherme@large"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 0,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 1
+    },
+    "SobreApp": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "046685766a6054c0",
+      "estados": [
+        "inicio",
+        "faq",
+        "faqAberta",
+        "licencas",
+        "licencaDetalhe",
+        "semConexao"
+      ],
+      "renderizacoes": 24,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "Fraunces",
+          "estado": "licencas"
+        },
+        {
+          "texto": "Hilt",
+          "estado": "licencas"
+        },
+        {
+          "texto": "Ktor",
+          "estado": "licencas"
+        },
+        {
+          "texto": "Lucide",
+          "estado": "licencas"
+        },
+        {
+          "texto": "Licença",
+          "estado": "licencaDetalhe"
+        }
+      ],
+      "textos": {
+        "catalogo": 68,
+        "dado": 0,
+        "fora": 5
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 3,
+    "estados": 19,
+    "renderizacoes": 76,
+    "bloqueios": 1,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 1
+    },
+    "textos": {
+      "catalogo": 102,
+      "dado": 5,
+      "fora": 5
+    }
+  }
+}

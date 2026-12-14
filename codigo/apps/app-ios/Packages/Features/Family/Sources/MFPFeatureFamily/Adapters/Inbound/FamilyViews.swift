@@ -11,6 +11,11 @@ struct FamilyListView: View {
     /// "Nome da família" dialog open (capture tests can open it already open).
     @State var renaming = false
 
+    /// "Sobre o app" after the members (RF-IDF-SOBRE-001).
+    private var aboutLink: some View {
+        NavigationLink(value: Route.familyAbout) { AboutEntry() }.buttonStyle(.plain)
+    }
+
     /// "Adicionar membro" for the admin; "Adicionar dependente" for the member (Familia `membro`, DIV-015).
     private var addLabel: some View {
         HStack(spacing: MfpSpace.s2) {
@@ -23,10 +28,17 @@ struct FamilyListView: View {
         Group {
             switch model.state {
             case .loading:
-                ProgressView(T.familyLoading).frame(maxWidth: .infinity, maxHeight: .infinity)
+                // RF-IDF-SOBRE-001 C04: "Sobre o app" stays available while the family loads or fails.
+                VStack(spacing: MfpSpace.s4) {
+                    ProgressView(T.familyLoading).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    aboutLink.padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
+                }
             case .failed(let error):
-                MfpEmptyState(error.kind == .forbidden ? T.familyNoAccess : T.familyLoadError, systemImage: "exclamationmark.triangle", tone: .danger) {
-                    if error.kind != .forbidden { MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } } }
+                VStack(spacing: MfpSpace.s4) {
+                    MfpEmptyState(error.kind == .forbidden ? T.familyNoAccess : T.familyLoadError, systemImage: "exclamationmark.triangle", tone: .danger) {
+                        if error.kind != .forbidden { MfpButton(T.commonRetry, variant: .outline) { Task { await model.refresh() } } }
+                    }
+                    aboutLink.padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
                 }
             case .ready(let data):
                 // As in the prototype: help text and the member cards (8 pt apart) in a 560 pt column, 12 pt between
@@ -46,6 +58,7 @@ struct FamilyListView: View {
                             }
                         }
                     }
+                    aboutLink.padding(.top, MfpSpace.s3)
                 } dock: {
                     if data.viewer.isGuardian {
                         MfpActionDock {
