@@ -1,15 +1,17 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/lambda, dist/test-account-purge and dist/account-erasure (index.mjs + sourcemaps). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/lambda, dist/test-account-purge, dist/account-erasure and dist/unconfirmed-purge (index.mjs + sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // `lambda`: the HTTP API. `test-account-purge`: daily purge of E2E test accounts (ADR-0066), a bundle of its own that
-// the IaC only deploys where the capability exists (never in prod).
+// the IaC only deploys where the capability exists (never in prod). `unconfirmed-purge`: daily purge of password
+// accounts that never confirmed their e-mail (RN-IDF-SENHA-005), every environment.
 const functions = {
   lambda: 'src/main/lambda.ts',
   'test-account-purge': 'src/main/test-account-purge-lambda.ts',
   // Deletes the sign-in of an erased account from the user pool (EVT-UserAccountDeleted, cr01 IDF-001).
   'account-erasure': 'src/main/account-erasure-lambda.ts',
+  'unconfirmed-purge': 'src/main/unconfirmed-purge-lambda.ts',
   // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
   'invite-expiry': 'src/main/invite-expiry-lambda.ts',
 } as const;
