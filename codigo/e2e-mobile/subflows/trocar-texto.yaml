@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: trocar o texto de um campo preenchido
+---
+# ATUAL: texto que está no campo (é por ele que o campo é achado). NOVO: texto que fica no lugar.
+- tapOn: ${ATUAL}
+- eraseText: 80
+- inputText: ${NOVO}
+- runFlow: fechar-teclado.yaml

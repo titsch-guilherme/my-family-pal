@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: fechar o teclado
+---
+# No Android pelo comando; no iOS pela tecla de retorno (o comando do Maestro toca na tela e pode acertar um botão).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
