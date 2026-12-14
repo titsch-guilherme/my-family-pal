@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-13T21:00:50",
+  "atualizado": "2026-12-13T23:35:37",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -1210,7 +1210,7 @@
       "rodada": "2026-12-13-r06",
       "gerada_em": "2026-12-13T20:50:24",
       "itens": 58,
-      "registrada_em": "2026-12-13T21:00:29",
+      "registrada_em": "2026-12-13T23:35:24",
       "revisor": "Guilherme",
       "aprovados": 3,
       "rejeitados": 0,
@@ -1240,7 +1240,7 @@
     },
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T21:00:50",
+      "gerado_em": "2026-12-13T23:35:37",
       "total_rf": 14,
       "prontos": 10,
       "percentual": 71.4,
@@ -1251,7 +1251,7 @@
         "PQ": 3,
         "RF": 14,
         "CAP": 3,
-        "ART": 1,
+        "ART": 0,
         "CT": 14,
         "TELA": 1,
         "COMP": 12,

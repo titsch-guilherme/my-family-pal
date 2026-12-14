@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-13T21:00:48",
+  "atualizado": "2026-12-13T23:35:38",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1295,7 +1295,7 @@
       "rodada": "2026-12-13-r10",
       "gerada_em": "2026-12-13T20:50:43",
       "itens": 67,
-      "registrada_em": "2026-12-13T21:00:48",
+      "registrada_em": "2026-12-13T23:35:27",
       "revisor": "Guilherme",
       "aprovados": 2,
       "rejeitados": 0,
@@ -1321,6 +1321,26 @@
         "RF": 10,
         "CAP": 1,
         "ADR": 3
+      }
+    },
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T23:35:38",
+      "total_rf": 15,
+      "prontos": 14,
+      "percentual": 93.3,
+      "bloqueios": 1,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 3,
+        "RF": 15,
+        "CAP": 2,
+        "ART": 0,
+        "CT": 15,
+        "TELA": 2,
+        "COMP": 15,
+        "ADR": 6
       }
     }
   ]
