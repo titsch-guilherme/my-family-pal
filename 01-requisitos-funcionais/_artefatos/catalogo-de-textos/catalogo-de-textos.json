@@ -796,6 +796,7 @@
         "android:recipes",
         "android:foods",
         "android:assistant",
+        "ios:home",
         "ios:foods",
         "ios:recipes",
         "ios:menu"

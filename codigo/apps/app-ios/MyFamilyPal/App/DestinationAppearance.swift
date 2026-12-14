@@ -32,3 +32,18 @@ extension MFPNavigation.Tab {
         }
     }
 }
+
+extension MFPNavigation.Route {
+    /// Name of a destination's section (selector, rail and Home shortcuts).
+    var sectionLabel: String {
+        switch self {
+        case .menu: AppText.navMenuSection
+        case .recipes: AppText.navRecipes
+        case .diary: AppText.navDiary
+        case .foods: AppText.navFoods
+        case .workouts: AppText.navWorkoutsSection
+        case .goals: AppText.navGoals
+        default: AppText.navMeasurements
+        }
+    }
+}

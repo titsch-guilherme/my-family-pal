@@ -14,12 +14,21 @@ struct CustomizeNavigationView: View {
     @State private var confirmingRestore = false
     @State private var dragging: Destination?
     @State private var announcement: String?
+    /// Home shortcuts (RF-INI-ATALHO-002): the ones shown today are the starting point (default included); saved only if
+    /// the member changed them.
+    @State private var picked: [String]
+    private let shownShortcuts: [String]
     @Environment(\.dismiss) private var dismiss
 
     init(router: AppRouter) {
         self.router = router
         _order = State(initialValue: router.navigationOrder)
+        let shown = router.homeShortcuts.map(\.id)
+        shownShortcuts = shown
+        _picked = State(initialValue: shown)
     }
+
+    private var chosenShortcuts: [String]? { router.preferences.preferences.homeShortcuts?.value ?? nil }
 
     var body: some View {
         MfpScreen(spacing: MfpSpace.s3) {
@@ -29,13 +38,15 @@ struct CustomizeNavigationView: View {
                 row(d, index: index, inBar: split.bar.contains(d), showsPlace: !split.more.isEmpty)
             }
             MfpButton(AppText.navigationRestore, variant: .outline, fullWidth: false) { confirmingRestore = true }
-                .disabled(order == router.defaultOrder)
+                .disabled(order == router.defaultOrder && router.navigationOrder == router.defaultOrder && chosenShortcuts == nil)
+            shortcuts
         } dock: {
             MfpButton(AppText.commonSave) {
-                router.saveNavigationOrder(order == router.defaultOrder ? nil : order)
+                if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
+                if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
                 dismiss()
             }
-            .disabled(order == router.navigationOrder)
+            .disabled(order == router.navigationOrder && picked == shownShortcuts)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             MfpTopBar(AppText.navigationCustomize, backLabel: AppText.commonBack, onBack: { dismiss() })
@@ -44,10 +55,32 @@ struct CustomizeNavigationView: View {
             Button(AppText.commonCancel, role: .cancel) {}
             Button(AppText.navigationRestoreConfirm) {
                 order = router.defaultOrder
+                router.saveNavigationOrder(nil)
+                // "Restaurar padrão" also puts the shortcuts back to the default (RN-INI-ATALHO-003).
+                if chosenShortcuts != nil { router.saveHomeShortcuts(nil) }
+                picked = HomeShortcuts.resolve(nil, ordered: router.defaultOrder).map(\.id)
                 announce(AppText.navigationRestore)
             }
         } message: {
             Text(AppText.navigationRestoreBody)
+        }
+    }
+
+    /// "Atalhos no Início" (RF-INI-ATALHO-002): each section of a destination with sections, the destination otherwise, at
+    /// most four; the others are disabled while four are checked.
+    @ViewBuilder private var shortcuts: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            Text(AppText.navigationHomeShortcutsTitle).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+            Text(AppText.navigationHomeShortcutsLimit).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+        }
+        .padding(.top, MfpSpace.s3)
+        ForEach(HomeShortcuts.options(order)) { option in
+            let checked = picked.contains(option.id)
+            MfpCheckbox(option.section?.sectionLabel ?? option.destination.label,
+                        isOn: Binding(get: { checked }, set: { _ in picked = HomeShortcuts.toggle(picked, option.id) }),
+                        description: option.section == nil ? nil : option.destination.label)
+                .disabled(!checked && picked.count >= HomeShortcuts.max)
         }
     }
 

@@ -5,9 +5,8 @@ import Testing
 /// Destinos por variante (ADR-0051): Dev e Prod mostram só o que tem serviço implementado; a Mock mostra todos.
 @MainActor @Suite struct AvailableDestinationsTests {
     private func router(_ available: [Tab], saved: [String]? = nil) -> AppRouter {
-        let defaults = UserDefaults(suiteName: "mfp.tests.\(UUID().uuidString)")!
-        if let saved { defaults.set(saved, forKey: AppRouter.orderKey) }
-        let r = AppRouter(defaults: defaults, available: available)
+        let r = AppRouter(available: available)
+        if let saved { r.preferences.update(navigationOrder: .set(saved)) }
         r.go(to: .home)
         return r
     }

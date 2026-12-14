@@ -10,6 +10,10 @@ import com.myfamilypal.core.networking.ConnectivityMonitor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -33,10 +37,38 @@ class MemberPreferencesSync(
                 store.refresh()
             }
         }
+        // A failure with a connection (a 5xx, a timeout) is sent again by itself, waiting longer each time: not only when
+        // the connection comes back (RF-APP-NAV-010 C01).
+        scope.launch {
+            combine(store.state.map { it.pending }.distinctUntilChanged(), connectivity.online) { pending, online -> pending && online }
+                .collectLatest { retrying ->
+                    var wait = RETRY_FIRST_MS
+                    while (retrying && store.state.value.pending) {
+                        delay(wait)
+                        store.retry()
+                        wait = (wait * 2).coerceAtMost(RETRY_MAX_MS)
+                    }
+                }
+        }
     }
 
-    fun onSession(signedIn: Boolean) {
-        scope.launch { store.configure(if (signedIn) backend else null) }
+    /** `member`: the signed-in user's id (`null` = signed out). */
+    fun onSession(member: String?) {
+        scope.launch { store.configure(if (member != null) backend else null, member) }
+    }
+
+    private companion object {
+        const val RETRY_FIRST_MS = 2_000L
+        const val RETRY_MAX_MS = 60_000L
+    }
+}
+
+/** Unsent preference changes on the device, per member (app-private SharedPreferences). */
+class SharedPreferencesPendingStorage(context: android.content.Context) : com.myfamilypal.core.navigation.PendingPreferencesStorage {
+    private val prefs = context.getSharedPreferences("mfp.preferences.pending", android.content.Context.MODE_PRIVATE)
+    override fun read(member: String): String? = prefs.getString(member, null)
+    override fun write(member: String, value: String?) {
+        prefs.edit().apply { if (value == null) remove(member) else putString(member, value) }.apply()
     }
 }
 
