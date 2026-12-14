@@ -705,6 +705,10 @@ def secao_por_tamanho(r: dict) -> str:
         if t.get("prototipo") and e.get("hash") != hashlib.sha256(open(os.path.join(R, t["prototipo"]), "rb").read()).hexdigest()[:16]:
             notas.append(f"- {t['nome']}: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).")
         for z, l in e["por_tamanho"].items():
+            # Noutro protótipo: a linha mostra a estrutura dele nesse tamanho, que é a que o app segue.
+            irmao = (est.get(l.get("segue") or "") or {}).get("por_tamanho", {}).get(z)
+            if irmao:
+                l = {**irmao, "segue": l["segue"], "estados_diferentes": 0}
             dif = f" ({l['estados_diferentes']} estado(s) diferem)" if l.get("estados_diferentes") else ""
             linhas.append(f"| {t['nome']} | {z} | {_ROTULO_NAV.get(l['nav'], l['nav'])}{dif} | {l['paineis']}{' (lado a lado)' if l['paineis'] > 1 else ''} | "
                           f"{str(l['grade']) + ' colunas' if l['grade'] > 1 else '—'} | {_ROTULO_DOCK.get(l['dock'], l['dock'])} | {l.get('segue') or 'o próprio'} |")

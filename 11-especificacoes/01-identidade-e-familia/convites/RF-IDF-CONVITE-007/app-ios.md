@@ -60,8 +60,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | MembroPendente | compact | sem navegação | 1 | — | botão de largura total | o próprio |
 | MembroPendente | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| MembroPendente | expanded | NavigationRail | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
-| MembroPendente | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+| MembroPendente | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
+| MembroPendente | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

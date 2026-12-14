@@ -57,8 +57,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | Familia | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
 | Familia | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| Familia | expanded | NavigationRail | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
-| Familia | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+| Familia | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
+| Familia | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 | FamiliaAdaptativa | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
 | FamiliaAdaptativa | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | FamiliaAdaptativa | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |

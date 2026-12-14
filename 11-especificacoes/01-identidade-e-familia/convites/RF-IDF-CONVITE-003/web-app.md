@@ -61,8 +61,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | Familia | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
 | Familia | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| Familia | expanded | NavigationRail | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
-| Familia | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+| Familia | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
+| Familia | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
