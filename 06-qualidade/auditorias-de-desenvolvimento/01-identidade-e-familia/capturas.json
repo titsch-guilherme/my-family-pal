@@ -8427,9 +8427,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:51",
       "origem": "playwright"
     },
     {
@@ -8448,9 +8448,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:56",
       "origem": "playwright"
     },
     {
@@ -8470,9 +8470,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:41",
       "origem": "playwright"
     },
     {
@@ -8492,9 +8492,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:46",
       "origem": "playwright"
     },
     {
@@ -8518,9 +8518,9 @@
       "tema": "claro",
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:30",
       "origem": "playwright"
     },
     {
@@ -8544,9 +8544,9 @@
       "tema": "claro",
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:12:36",
       "origem": "playwright"
     },
     {
@@ -8565,9 +8565,9 @@
       "tema": "claro",
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:13:19",
       "origem": "playwright"
     },
     {
@@ -8586,9 +8586,9 @@
       "tema": "claro",
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:13:56",
       "origem": "playwright"
     },
     {
@@ -8612,9 +8612,9 @@
       "tema": "claro",
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:13:02",
       "origem": "playwright"
     },
     {
@@ -8638,9 +8638,9 @@
       "tema": "claro",
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:13:09",
       "origem": "playwright"
     },
     {
@@ -8661,9 +8661,9 @@
       "tema": "claro",
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:14:55",
       "origem": "playwright"
     },
     {
@@ -8684,9 +8684,9 @@
       "tema": "claro",
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:03:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
+      "sha": "99141c05",
+      "capturado_em": "2026-12-13T20:17:48",
       "origem": "playwright"
     },
     {
@@ -8766,5 +8766,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T19:55:17"
+  "atualizado": "2026-12-13T20:17:48"
 }

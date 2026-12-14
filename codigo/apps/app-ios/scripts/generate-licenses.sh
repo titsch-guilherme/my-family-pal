@@ -30,7 +30,7 @@ import json, os, re, sys
 resolved, checkouts, out = sys.argv[1:4]
 
 # Packages that are only used by the tests (never linked to the app).
-TEST_ONLY = {"swift-snapshot-testing", "swift-custom-dump", "xctest-dynamic-overlay", "swift-issue-reporting", "swift-syntax"}
+TEST_ONLY = {"swift-snapshot-testing", "swift-custom-dump", "xctest-dynamic-overlay", "swift-issue-reporting", "swift-syntax", "viewinspector"}  # viewinspector: DEC-291
 
 # Packages whose license file is not a recognizable SPDX text: identity -> SPDX. Anything else unknown fails.
 KNOWN: dict = {}

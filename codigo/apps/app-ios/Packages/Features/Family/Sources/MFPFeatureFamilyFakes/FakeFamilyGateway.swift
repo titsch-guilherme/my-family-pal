@@ -94,6 +94,9 @@ public actor FakeFamilyGateway: FamilyGateway {
     public private(set) var contextReads = 0
     public var networkDown = false
     public func setNetworkDown(_ value: Bool) { networkDown = value }
+    /// Terms the current user accepted (`terms-X+privacy-Y` and when): the prototype's 0.1 on 8 December by default.
+    public var acceptedTerms = (version: "terms-0.1+privacy-0.1", at: "2026-12-08T14:00:00Z")
+    public func setAcceptedTerms(_ version: String, at: String) { acceptedTerms = (version, at) }
     public func member(_ id: String, in familyId: String = "f-1") -> Member? { families[familyId]?.members.first { $0.memberId == id } }
     public func familyId(ofUser id: String) -> String? { users[id]?.familyId }
     public func linkAccount(memberId: String, userId: String) {
@@ -176,7 +179,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         let ctx = f.flatMap { f in m.map { ContextFamily(familyId: f.familyId, name: f.name, memberId: $0.memberId, kind: $0.kind, role: $0.role) } }
         // Accepted on the prototype's day (SobreApp): terms and policy 0.1 on 8 December.
         return MyContext(userId: user.userId, displayName: user.name, family: ctx,
-                         termsAcceptedVersion: "terms-0.1+privacy-0.1", termsAcceptedAt: "2026-12-08T14:00:00Z")
+                         termsAcceptedVersion: acceptedTerms.version, termsAcceptedAt: acceptedTerms.at)
     }
 
     public func getFamily(_ familyId: String) async throws -> FamilySummary {
