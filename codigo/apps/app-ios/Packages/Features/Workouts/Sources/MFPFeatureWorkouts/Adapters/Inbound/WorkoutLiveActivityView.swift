@@ -77,7 +77,8 @@ private struct Actions: View {
     }
 }
 
-private struct LockScreenView: View {
+/// The lock-screen presentation. Internal so the capture test can draw it: the system only shows it outside the app.
+struct LockScreenView: View {
     let attributes: WorkoutActivityAttributes
     let state: WorkoutActivityAttributes.ContentState
     var body: some View {

@@ -322,6 +322,38 @@ import UIKit
         try await gravarSessao("execucao-treino-descanso-fim", w, f)
     }
 
+    #if canImport(ActivityKit)
+    /// Outside the app the rest shows as a Live Activity on the lock screen (ADR-0039). The system draws it there, so a
+    /// test cannot reach the real lock screen: this draws the same view with the state the session publishes, on the
+    /// tint the widget asks for. Evidence only (the script marks it so); the wallpaper and the clock are the system's.
+    @Test("[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano")
+    func execucaoSegundoPlano() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, logFirst: true)
+        let local = try #require(f.session)
+        let glance = try #require(SessionGlance(local, language: .ptBR))
+        // The countdown of the view follows the real clock, so the rest of the prototype's state ends from now.
+        var state = WorkoutActivityAttributes.ContentState(glance)
+        if let total = state.restTotalSeconds, let ends = glance.restEndsAt {
+            state.restEndsAt = Date.now.addingTimeInterval(ends.timeIntervalSince(w.clock.now))
+            state.restTotalSeconds = total
+        }
+        let attributes = WorkoutActivityAttributes(sessionId: local.id, workoutName: local.workoutName)
+        try await Captura.gravar("execucao-treino-segundo-plano", moldura: .nenhuma, tamanhos: [.compact]) {
+            VStack {
+                Spacer()
+                LockScreenView(attributes: attributes, state: state)
+                    .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 24))
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 96)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(white: 0.18))
+            .toolbar(.hidden, for: .navigationBar)
+        }
+    }
+    #endif
+
     @Test("[RF-SAU-EXECUCAO-002] execucao-treino-peso-corporal")
     func execucaoPesoCorporal() async throws {
         let w = await World()
@@ -586,10 +618,10 @@ enum Captura {
 
     /// `largo`: a tela em `expanded` quando ali ela é outra, já com o rail ao lado (não usado em Treinos).
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
-                                @ViewBuilder _ tela: () -> V) async throws {
+                                tamanhos: [Tamanho] = Tamanho.allCases, @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
-        for tamanho in Tamanho.allCases {
+        for tamanho in tamanhos {
             for escuro in [false, true] {
                 let traits = UITraitCollection { t in
                     t.horizontalSizeClass = tamanho == .compact ? .compact : .regular
