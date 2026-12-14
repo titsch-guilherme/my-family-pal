@@ -39,11 +39,24 @@ public final class FamilyFlash {
     /// The family the person has just left on this device, which the read model may still report for a moment
     /// (E2E journey 03 against dev, 2026-12-14: after "Sair da família" the app opened "Início" of the family left).
     private var familyJustLeft: (id: String, until: Date)?
+    /// Until when the family created on this device may still be missing from the read model (E2E journey 01 on iOS
+    /// against dev, 2026-12-14: CreateFamily was projected 1.25 s later, the context read in between said "no
+    /// family", and Família sent the person back to "Criar sua família").
+    private var familyJustCreatedUntil: Date?
     public init() {}
+
+    func familyCreated(now: Date = Date()) { familyJustCreatedUntil = now.addingTimeInterval(Self.removedMemberWindow) }
+
+    /// Whether "no family" in the context may be the read model still behind the family just created.
+    func hasJustCreatedFamily(now: Date = Date()) -> Bool { familyJustCreatedUntil.map { $0 > now } ?? false }
+
+    /// A read showed the family: nothing to wait for anymore.
+    func familyRead() { familyJustCreatedUntil = nil }
 
     func familyLeft(_ familyId: String, name: String, now: Date = Date()) {
         leftFamily = name
         familyJustLeft = (familyId, now.addingTimeInterval(Self.removedMemberWindow))
+        familyJustCreatedUntil = nil
     }
 
     /// Whether the context still names the family just left because the read model has not caught up.
@@ -257,6 +270,19 @@ public class FamilyActionModel {
     /// is the read model catching up.
     var readChanges = 0
 
+    /// `loadFamily`, asked again with the settle waits while the context still lacks the family created on this
+    /// device. If it never shows, the load fails (the screen offers to try again) instead of answering "no family",
+    /// which sends the person to "Criar sua família".
+    func loadFamilyOnceProjected() async throws -> FamilyData? {
+        var data = try await useCases.loadFamily()
+        for delay in settleDelays where data == nil && flash.hasJustCreatedFamily() {
+            await settleSleep(delay)
+            data = try await useCases.loadFamily()
+        }
+        if data != nil { flash.familyRead() } else if flash.hasJustCreatedFamily() { throw FamilyError(.notFound, "family-not-projected") }
+        return data
+    }
+
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
     /// one could bring back the old projection and undo it).
@@ -327,7 +353,7 @@ public final class FamilyListModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            if let loaded = try await useCases.loadFamily() {
+            if let loaded = try await loadFamilyOnceProjected() {
                 let shown = flash.withoutRemoved(loaded.members)
                 let listed = shown.hiding
                     ? FamilyData(context: loaded.context, viewer: loaded.viewer, family: loaded.family, members: shown.members, invites: loaded.invites)
@@ -405,7 +431,7 @@ public final class MemberModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            guard let data = try await useCases.loadFamily() else { noFamily = true; return }
+            guard let data = try await loadFamilyOnceProjected() else { noFamily = true; return }
             let read = try await profileOnceProjected(data.viewer.familyId)
             // A read that still lacks a change made on this device does not undo it on screen.
             let content = Content(data: flash.withChanges(data), profile: flash.withChanges(read))
@@ -663,7 +689,7 @@ public final class CreateFamilyModel: FamilyActionModel {
 
     /// Whether an account created in this run still waits for a read, and how a read that shows it says so
     /// (`NewAccount`; the tests replace them).
-    var newAccountAwaitingRead: @MainActor () -> Bool = { NewAccount.awaitingRead }
+    var newAccountAwaitingRead: @MainActor (String?) -> Bool = { NewAccount.awaitingRead(for: $0) }
     var newAccountRead: @MainActor () -> Void = { NewAccount.awaitingRead = false }
 
     override public func refresh() async {
@@ -673,17 +699,19 @@ public final class CreateFamilyModel: FamilyActionModel {
             // 2026-12-14: the projection took 9.5 s). So "no account" is asked again with the settle waits, the
             // screen loading, and after the last one it is a failed load, with "Tentar de novo". Without a new
             // account, no account goes to the terms as before.
+            // Only for the person who accepted them: someone else on the same device goes to the terms.
+            let awaited = newAccountAwaitingRead(await session.currentSession()?.userId)
             var read = try await useCases.gateway.getMyContext()
-            for delay in settleDelays where read == nil && newAccountAwaitingRead() {
+            for delay in settleDelays where read == nil && awaited {
                 state = .loading
                 await settleSleep(delay)
                 read = try await useCases.gateway.getMyContext()
             }
             guard let context = read else {
-                if newAccountAwaitingRead() { state = .failed(FamilyError(.notFound, "account-not-registered")) } else { next = .terms }
+                if awaited { state = .failed(FamilyError(.notFound, "account-not-registered")) } else { next = .terms }
                 return
             }
-            newAccountRead()
+            if awaited { newAccountRead() }
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
@@ -697,6 +725,7 @@ public final class CreateFamilyModel: FamilyActionModel {
         guard FamilyRules.isValidName(name) else { return }
         created = true
         if await act({ try await useCases.createFamily(name: name) }) != nil {
+            flash.familyCreated()
             flash.leftFamily = nil
             next = .home
         } else {

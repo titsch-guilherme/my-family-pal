@@ -673,9 +673,11 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
             // dev, 2026-12-14: the projection took 9.5 s). So "no account" is asked again with the settle waits, the
             // screen loading, and after the last one it is a failed load, with "Tentar de novo". Without a new
             // account, no account goes to the terms as before.
+            // Only for the person who accepted them: someone else on the same device goes to the terms.
+            val awaited = NewAccount.awaitingReadFor(session.session.value?.userId)
             var r = useCases.gateway.getMyContext()
             for (wait in SETTLE_DELAYS_MS) {
-                if (!NewAccount.awaitingRead || r !is MfpResult.Success || r.value != null) break
+                if (!awaited || r !is MfpResult.Success || r.value != null) break
                 _state.value = Load.Loading
                 delay(wait)
                 r = useCases.gateway.getMyContext()
@@ -684,9 +686,9 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val context = r.value
-                    if (context != null) NewAccount.awaitingRead = false
+                    if (context != null && awaited) NewAccount.awaitingRead = false
                     when {
-                        context == null && NewAccount.awaitingRead -> _state.value = Load.Failed(MfpError.NotFound("account-not-registered"))
+                        context == null && awaited -> _state.value = Load.Failed(MfpError.NotFound("account-not-registered"))
                         context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
                         // Right after leaving, the read model may still show the old family (the projection lags the
                         // command): the person has just left it, so the screen stays. Any other family (an invite

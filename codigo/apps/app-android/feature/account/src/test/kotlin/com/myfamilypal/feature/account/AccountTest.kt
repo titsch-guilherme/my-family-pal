@@ -124,6 +124,8 @@ class AccountTest {
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+        // The mark of the new account belongs to the session that accepted (review of PR 219).
+        assertEquals("user-1", com.myfamilypal.core.common.NewAccount.userId)
     }
 
     @Test

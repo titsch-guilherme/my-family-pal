@@ -99,9 +99,13 @@ import MFPAuthFakes
     func acceptsTerms() async {
         let gateway = FakeAccountGateway(context: nil)
         let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider())
+        // The mark of the new account belongs to the session that accepted (review of PR 219).
+        var owner: String?
+        model.newAccountOwner = { owner = $0 }
         await model.accept()
         #expect(await gateway.acceptedVersion == currentTermsVersion)
         #expect(model.next == .familyCreate)
+        #expect(owner == "user-1")
     }
 
     @Test("[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada")

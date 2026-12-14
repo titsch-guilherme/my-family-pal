@@ -8,4 +8,12 @@ package com.myfamilypal.core.common
  */
 object NewAccount {
     @Volatile var awaitingRead: Boolean = false
+
+    /**
+     * Whose account it is (the user of the session that accepted the terms). Someone else who signs in on the same
+     * device afterwards has no new account: for them "no account" is true and goes to the terms (review of PR 219).
+     */
+    @Volatile var userId: String? = null
+
+    fun awaitingReadFor(user: String?): Boolean = awaitingRead && user != null && user == userId
 }
