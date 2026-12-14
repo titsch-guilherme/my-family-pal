@@ -25,7 +25,7 @@ struct HomeView: View {
     /// Taps on the Home destination already at the root: scroll to the top (RN-APP-NAV-005).
     var reselections: Int = 0
 
-    @State private var snackbar = MfpSnackbarCenter()
+    @State var snackbar = MfpSnackbarCenter()
     @Environment(\.mfpLeadingNavigationWidth) private var leadingNavigation
 
     var body: some View {
@@ -53,9 +53,14 @@ struct HomeView: View {
                     if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false).padding(.horizontal, side) }
                 }
             }
+            // The prototype's snackbar sits 84 pt above the bottom of the window: above the TabBar on a phone, and as
+            // high from 600 pt, where the rail leaves the bottom free. Centered in the window (the prototype's snackbar ignores the rail).
+            .overlay {
+                Color.clear.mfpSnackbar(snackbar)
+                    .padding(.bottom, window >= 600 ? 68 : 0).padding(.leading, -leadingNavigation)
+            }
         }
         .background(MfpColor.bgApp)
-        .mfpSnackbar(snackbar)
         .accessibilityAction(named: Text(T.dataRefresh)) { Task { await pullToRefresh() } }
         .onChange(of: model.refreshedCount) { _, _ in AccessibilityNotification.Announcement(T.dataRefreshed).post() }
         .task(id: launched) { await model.start(launched) }
@@ -80,15 +85,17 @@ struct HomeView: View {
     }
 
     private func topBar(wide: Bool) -> some View {
-        MfpTopBar(greeting, overline: Self.longDate(model.now.date), large: true) {
-            if wide { MfpIconButton(T.dataRefresh, glyph: MfpGlyph.refresh) { Task { await pullToRefresh() } } }
+        MfpTopBar(greeting, overline: Self.longDate(model.now.date), large: true, actions: {
+            if wide, model.context.value != nil { MfpIconButton(T.dataRefresh, glyph: MfpGlyph.refresh) { Task { await pullToRefresh() } } }
             if !name.isEmpty {
                 Button { navigator.go(to: .account) } label: { MfpAvatar(name, size: .small) }
                     .buttonStyle(.plain)
                     .frame(width: 48, height: 48)
+                    // The 32 pt avatar ends at the content's edge, as in the prototype; the 48 pt target goes past it.
+                    .padding(.trailing, -8)
                     .accessibilityLabel(T.profileTitle)
             }
-        }
+        })
     }
 
     private var actions: HomeActions {
@@ -107,8 +114,10 @@ struct HomeView: View {
         await model.refresh()
     }
 
-    /// Time of the stored data, in the device format (14:32 or 2:32 PM).
-    static func time(_ date: Date?) -> String { date.map { $0.formatted(date: .omitted, time: .shortened) } ?? "" }
+    /// Time of the stored data, in the app language's format (18:42 in Portuguese, 6:42 PM in English).
+    static func time(_ date: Date?) -> String {
+        date.map { $0.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)) } ?? ""
+    }
 
     /// "Terça-feira, 8 de dezembro" in the app language (RN-INI-RESUMO-001).
     static func longDate(_ date: LocalDate) -> String {
@@ -155,8 +164,17 @@ private struct HomeBody: View {
     var body: some View {
         switch model.context {
         case .loading:
+            // The places of the cards, in the grid of the screen, and the assistant's entry across it.
             VStack(spacing: MfpSpace.s4) {
-                Placeholder(height: 168); Placeholder(height: 76); Placeholder(height: 76); Placeholder(height: 52)
+                if twoColumns {
+                    HStack(alignment: .top, spacing: MfpSpace.s4) {
+                        VStack(spacing: MfpSpace.s4) { Placeholder(height: 168); Placeholder(height: 76) }
+                        Placeholder(height: 76)
+                    }
+                } else {
+                    Placeholder(height: 168); Placeholder(height: 76); Placeholder(height: 76)
+                }
+                Placeholder(height: 52)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(T.homeLoading)
@@ -202,13 +220,14 @@ private struct HomeBody: View {
                 VStack(spacing: 0) {
                     let pending = steps.filter { !$0.done }
                     ForEach(Array(pending.enumerated()), id: \.offset) { i, item in
+                        if i > 0 { MfpListDivider() }
                         Button { actions.navigate(Self.route(item.step)) } label: {
-                            MfpListItem(Self.label(item.step), compact: true, divided: i < pending.count - 1, chevron: true)
+                            MfpListItem(Self.label(item.step), compact: true, divided: true, chevron: true)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.top, MfpSpace.s2)
+                .mfpDividedList()
             }
             .accessibilityIdentifier(HomeTags.steps))
         }
@@ -232,10 +251,14 @@ private struct HomeBody: View {
             default: nil
             }
             return AnyView(MfpCard(.brand) {
-                if let overline {
-                    Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textOnBrand)
+                // mfp-card__overline and the title 4 pt below it.
+                VStack(alignment: .leading, spacing: 4) {
+                    if let overline {
+                        Text(overline.uppercased()).font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textOnBrand)
+                    }
+                    MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, color: MfpColor.textOnBrand)
+                        .accessibilityAddTraits(.isHeader)
                 }
-                Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textOnBrand).accessibilityAddTraits(.isHeader)
                 HStack(spacing: MfpSpace.s2) {
                     MfpButton(action, variant: .onBrandSecondary, fullWidth: false) {
                         if familyData && !actions.isOnline { actions.offlineAction() } else { actions.navigate(route) }
@@ -261,7 +284,7 @@ private struct HomeBody: View {
                 MfpCard {
                     HStack(spacing: MfpSpace.s3) {
                         MfpListItemIcon(path: MfpGlyph.food, module: .alimentacao)
-                        MfpCardHeader(next.meal.recipeName, overline: T.homeNextMeal(overline)).frame(maxWidth: .infinity, alignment: .leading)
+                        CardTitle(next.meal.recipeName, overline: T.homeNextMeal(overline))
                         if next.draft { MfpBadge(T.menuStatusDraft, tone: .warning) }
                     }
                 }
@@ -282,7 +305,7 @@ private struct HomeBody: View {
                 MfpCard {
                     HStack(spacing: MfpSpace.s3) {
                         MfpListItemIcon(path: MfpGlyph.health, module: .saude)
-                        MfpCardHeader(next.name, overline: Self.workoutWhen(next)).frame(maxWidth: .infinity, alignment: .leading)
+                        CardTitle(next.name, overline: Self.workoutWhen(next))
                     }
                 }
             }
@@ -338,6 +361,23 @@ private struct HomeBody: View {
     }
 }
 
+/// mfp-card__overline and mfp-card__title (4 pt apart), with the browser's line breaks: the overline keeps " ·" with
+/// the word before it, and the title breaks greedily (`MfpParagraph`), as in the prototype.
+private struct CardTitle: View {
+    let title: String
+    let overline: String
+    init(_ title: String, overline: String) { self.title = title; self.overline = overline }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(overline.uppercased().replacingOccurrences(of: " · ", with: "\u{00A0}· "))
+                .font(MfpFont.badge).tracking(0.6).foregroundStyle(MfpColor.textSecondary)
+            MfpParagraph(title, .sans(.bold), size: 17, style: .headline, lineHeight: 1.3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}
+
 private struct Placeholder: View {
     let height: CGFloat
     var body: some View {
@@ -351,9 +391,9 @@ private struct CardError: View {
     let text: String
     let retry: () -> Void
     var body: some View {
-        MfpBanner(text, tone: .danger) {
+        MfpBanner(text, tone: .danger, actions: {
             MfpButton(T.commonRetry, variant: .text, size: .small, fullWidth: false, action: retry)
-        }
+        })
     }
 }
 
@@ -435,17 +475,17 @@ private struct AssistantEntry: View {
                 Text(T.homeAssistantEntry).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 ZStack {
-                    Circle().fill(MfpColor.bgBrand)
-                    StrokeGlyph(MfpGlyph.arrowUp).frame(width: 20, height: 20).foregroundStyle(MfpColor.textOnBrand)
+                    Circle().fill(MfpColor.actionPrimaryBg)
+                    StrokeGlyph(MfpGlyph.arrowUp).frame(width: 20, height: 20).foregroundStyle(MfpColor.actionPrimaryFg)
                 }
                 .frame(width: 44, height: 44)
                 .accessibilityHidden(true)
             }
             .padding(.leading, MfpSpace.s4).padding(.trailing, MfpSpace.s1).padding(.vertical, MfpSpace.s1)
             .frame(minHeight: 52)
-            .background(MfpColor.bgSurface, in: RoundedRectangle(cornerRadius: 26))
-            .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
-            .contentShape(RoundedRectangle(cornerRadius: 26))
+            .background(MfpColor.bgSurface, in: Capsule())
+            .overlay(RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .padding(.vertical, MfpSpace.s2)
