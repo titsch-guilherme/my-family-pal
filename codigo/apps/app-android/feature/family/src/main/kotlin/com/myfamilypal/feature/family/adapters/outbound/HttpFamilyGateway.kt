@@ -125,7 +125,8 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
     override suspend fun createAccountLinkInvite(familyId: String, memberId: String) = invite(C.createAccountLinkInvite, MemberRefBody(familyId, memberId))
     override suspend fun revokeInvite(familyId: String, inviteId: String) =
         ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId))
-    override suspend fun acceptInvite(token: String) = ack(C.acceptInvite, AcceptInviteBody(token))
+    override suspend fun acceptInvite(token: String, leaveCurrentFamily: Boolean) =
+        ack(C.acceptInvite, AcceptInviteBody(token, leaveCurrentFamily.takeIf { it }))
     override suspend fun registerUserAccount(termsVersion: String) = ack(C.registerUserAccount, RegisterUserAccountBody(termsVersion))
     override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())
 }

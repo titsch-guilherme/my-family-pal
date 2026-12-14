@@ -54,6 +54,19 @@ class CognitoSessionProviderTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-010) reauthentication asks for a fresh sign-in with prompt=login, the normal sign-in does not (cr01 IDF-002)`() = runTest {
+        val access = jwt("""{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}""")
+        var opened = ""
+        val provider = CognitoSessionProvider(config, FakeEndpoint(TokenResponse(access, "id", "refresh-1", 3600)), MemoryStore(), { opened = it })
+        val result = async { provider.reauthenticate() }
+        yield()
+        assertTrue(opened.contains("prompt=login") && opened.contains("identity_provider=Google"))
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Success, result.await())
+        assertTrue(!provider.authorizeUrl("c", "s").contains("prompt="))
+    }
+
+    @Test
     fun closingTheTabIsACancelAndANotInvitedAccountIsRestricted() = runTest {
         val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {})
         val cancelled = async { provider.signIn() }

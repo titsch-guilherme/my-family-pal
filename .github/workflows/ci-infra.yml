@@ -1,6 +1,6 @@
 # Infrastructure checks (ADR-0009, ADR-0036, 07-devops/ci-cd §3.5). Linux runner.
 # - verify: typecheck, assertion tests, synth of the environment (dev), org and platform apps with placeholder ids;
-#   cdk-nag runs inside the synth of org and platform and fails it on an unacknowledged finding.
+#   cdk-nag runs inside the synth of every app and fails it on an unacknowledged finding.
 # - diff: `cdk diff` of every app against the live accounts through the OIDC role `mfp-ci-plan` (read only, no user
 #   data), published on the pull request with account ids removed. Runs only once the roles exist
 #   (repository variable MFP_CI_AWS_READY=true) and never for pull requests from forks.

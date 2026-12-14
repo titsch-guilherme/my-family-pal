@@ -54,6 +54,20 @@ object AppModule {
     fun provideNavigationOrderStore(store: com.myfamilypal.core.navigation.MemberPreferencesStore): com.myfamilypal.core.navigation.NavigationOrderStore =
         com.myfamilypal.app.preferences.MemberPreferencesNavigationOrderStore(store, appScope)
 
+    /** The device's data follows the signed-in account (cr01 CMP-001, DEC-445). */
+    @Provides
+    @Singleton
+    fun provideSessionDataCleanup(cache: com.myfamilypal.core.storage.LocalCache): com.myfamilypal.app.session.SessionDataCleanup =
+        com.myfamilypal.app.session.SessionDataCleanup(cache)
+
+    /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
+    @Provides
+    @Singleton
+    fun providePendingWorkSync(
+        archive: com.myfamilypal.feature.workouts.domain.session.SessionArchive,
+        connectivity: com.myfamilypal.core.networking.ConnectivityMonitor,
+    ): com.myfamilypal.app.session.PendingWorkSync = com.myfamilypal.app.session.PendingWorkSync(archive, connectivity, appScope)
+
     private val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 }
 

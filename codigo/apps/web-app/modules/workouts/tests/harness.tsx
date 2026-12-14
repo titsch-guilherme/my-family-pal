@@ -1,5 +1,6 @@
 // Renders the workouts module as the shell does (StandaloneModuleRoutes) over the fake gateways.
 import { SnackbarProvider } from '@mfp/ui';
+import { forgetEndedSessions } from '../src/application/session-use-cases.ts';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
@@ -17,6 +18,7 @@ export async function renderWorkouts(
   path: string,
   options: { readonly variant?: string | null; readonly fake?: FakeWorkouts; readonly protoStates?: boolean; readonly edit?: (fake: FakeWorkouts) => void } = {},
 ): Promise<FakeWorkouts> {
+  forgetEndedSessions();
   const fake = options.fake ?? createFakeWorkouts(options.variant ?? new URL(path, 'http://x').searchParams.get('state'));
   options.edit?.(fake);
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });

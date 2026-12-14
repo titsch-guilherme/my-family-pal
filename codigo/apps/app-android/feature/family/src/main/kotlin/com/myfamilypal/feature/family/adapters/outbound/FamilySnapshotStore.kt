@@ -20,7 +20,8 @@ import javax.inject.Inject
 
 /**
  * The last known family state, stored on the device (Room through [LocalCache], ADR-0038) so the screen opens with
- * it and refreshes in the background (RF-APP-DADOS-001; RN-APP-DADOS-001). Deleted on logout with the rest of the cache.
+ * it and refreshes in the background (RF-APP-DADOS-001; RN-APP-DADOS-001). Deleted with the rest of the cache when the
+ * session ends or another account signs in (`SessionDataCleanup` in the app, cr01 CMP-001).
  */
 class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : FamilySnapshots {
 

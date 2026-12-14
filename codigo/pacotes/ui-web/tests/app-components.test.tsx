@@ -108,6 +108,22 @@ describe('navegação', () => {
     expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe('Objetivos');
   });
 
+  it('[RF-APP-NAV-004] C03 o destino aberto pelo teclado continua com o foco quando a gaveta passa a listar as suas seções', () => {
+    // Found by the module 00 journey: the link of the destination was mounted again when it became the current one
+    // with sections, and the focus fell back to the page, so Tab started over from the top.
+    const sections = [{ id: 'workouts', label: 'Treinos', href: '/app/workouts', current: true }];
+    const at = (current: string) => destinations.map((d) => ({ ...d, current: d.id === current }));
+    const { rerender } = render(<NavigationRail destinations={at('family')} expanded />);
+    const link = screen.getByRole('link', { name: 'Início' });
+    link.focus();
+    rerender(<NavigationRail destinations={at('home')} expanded sections={sections} />);
+    expect(screen.getByRole('link', { name: 'Início' })).toBe(link);
+    expect(document.activeElement).toBe(link);
+    expect(screen.getByRole('link', { name: 'Treinos' })).toBeTruthy();
+    rerender(<NavigationRail destinations={at('family')} expanded />);
+    expect(document.activeElement).toBe(link);
+  });
+
   it('TopBar tem o h1 da tela; ActionDock segura a ação principal', () => {
     render(
       <>

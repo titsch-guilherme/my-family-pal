@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-14-r05",
+  "gerado_em": "2026-12-14T07:48:26",
+  "exportado_em": "2026-12-14T13:39:45.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisão dada por mensagem no chat do projeto em 2026-12-14T13:39Z (cmsg_01BhvHafZXCXoX3zaoHyXggy8zD9jgzYJk1Tp98dGrCGZP): \"Pode aprovar de 1 a 4\", sendo o item 1 a rodada r05 do 04 (PR 159). Arquivo montado pelo agente a partir da mensagem.",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7aad7806be130bb2",
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia"
+    },
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "982856a1613fa2d4",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    },
+    "CAP:confirmacoes-e-limites": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "46a9cb498c097c7c",
+      "tipo": "CAP",
+      "id": "CAP-IA-LIMITES",
+      "titulo": "confirmacoes-e-limites"
+    }
+  }
+}

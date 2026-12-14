@@ -269,6 +269,22 @@ class InvitesTest {
         assertTrue(created !in w.state.families.keys)
     }
 
+    // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
+    @Test
+    fun `(RF-IDF-CONVITE-013) C01 convite cancelado durante a troca - o único adulto continua na família atual`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        val created = (w.useCases.createFamily("Família de Casey") as com.myfamilypal.core.common.MfpResult.Success).value
+        val vm = invite(w, PEDRO_TOKEN)
+        advanceUntilIdle()
+        assertTrue(assertIs<State.OtherFamily>(vm.state.value).onlyAdult)
+        w.state.families.values.flatMap { it.invites }.first { it.token == PEDRO_TOKEN }.status = "revoked"
+        vm.switchAndAccept()
+        advanceUntilIdle()
+        assertEquals(State.Unavailable, vm.state.value)
+        assertTrue(created in w.state.families.keys)
+        assertEquals(created, w.state.users.getValue("u-casey").familyId)
+    }
+
     @Test
     fun `(RF-IDF-CONVITE-013) C03 único administrador com outros adultos é bloqueado`() = runTest(main.dispatcher) {
         val w = World("u-casey")

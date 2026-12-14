@@ -1,8 +1,8 @@
 import type { Actor } from '@mfp/service-kit';
-import { assertFamilyMember } from '@mfp/service-kit/authz';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, type FoodDetail, type SearchItem } from '../domain/food-view.ts';
-import type { BaseCatalogSource, FoodReadModel } from '../ports/read-model.ts';
+import { memberOf } from '../domain/access.ts';
+import type { BaseCatalogSource, DirectoryStore, FoodReadModel } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
 
 export const PAGE_SIZE = 25;
@@ -42,11 +42,11 @@ function cursorOffset(cursor: string, search: string): number {
   return offset;
 }
 
-export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSource) {
+export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 'getDirectory'>, base: BaseCatalogSource) {
   return {
     /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
     searchFoods: async (q: SearchFoodsQuery): Promise<SearchFoodsResult> => {
-      assertFamilyMember(q.actor, q.familyId);
+      await memberOf(views, q.actor, q.familyId);
       const needle = q.text === undefined ? '' : normalize(q.text);
       if (q.text !== undefined && needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
       const inCategory = (c: string | null) => q.category === undefined || c === q.category;
@@ -72,7 +72,7 @@ export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSourc
 
     /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
     getFood: async (q: FoodQuery): Promise<FoodDetail> => {
-      assertFamilyMember(q.actor, q.familyId);
+      await memberOf(views, q.actor, q.familyId);
       const family = await views.getFamilyFood(q.familyId, q.foodId);
       if (family) return foodDetail(family, 'family', family);
       const item = await base.get(q.foodId);
@@ -82,14 +82,13 @@ export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSourc
 
     /** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RN-ALI-ALIMENTO-006): the family's catalog first, then the base. */
     lookupFoodByBarcode: async (q: BarcodeQuery): Promise<{ foodId: string | null; canCreate: boolean }> => {
-      assertFamilyMember(q.actor, q.familyId);
+      const me = await memberOf(views, q.actor, q.familyId);
       const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode === q.barcode);
       if (family) return { foodId: family.foodId, canCreate: false };
       const item = (await base.list()).find((b) => b.active && b.barcode === q.barcode);
       if (item) return { foodId: item.foodId, canCreate: false };
       // RF-ALI-ALIMENTO-008: unknown code leads adults to the form with the code filled in; dependents cannot create.
-      const role = q.actor.memberships[q.familyId];
-      return { foodId: null, canCreate: role !== undefined && role !== 'dependent' };
+      return { foodId: null, canCreate: me.kind === 'adult' };
     },
   };
 }

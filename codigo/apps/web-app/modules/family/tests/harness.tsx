@@ -38,6 +38,8 @@ export async function renderFamily(
     /** About the app: license lists and the modules available in this version (default: all of them). */
     readonly licenses?: LicenseSource;
     readonly modules?: ReadonlyArray<string>;
+    /** Keep the app's own retries of a failed read (default: no retries, so a failure shows at once). */
+    readonly appRetries?: boolean;
   } = {},
 ): Promise<Harness> {
   const state = options.state ?? createFakeState(() => NOW);
@@ -45,7 +47,7 @@ export async function renderFamily(
   const gateway = { ...createFakeFamilyGateway(state), ...options.gateway };
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
-  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  if (!options.appRetries) runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   if (options.signedIn !== false) await runtime.session.initialize();
   render(
     <WebRuntimeProvider runtime={runtime}>
