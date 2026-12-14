@@ -34,7 +34,7 @@ struct MenuMealView: View {
 
     var body: some View {
         let s = model.content
-        MenuPage(title: T.menuAdjustMeal, onBack: onBack, snackbar: snackbar) {
+        MenuPage(title: T.menuAdjustMeal, onBack: onBack, snackbar: snackbar, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: MenuLoading()
             case .failed: MenuLoadError { Task { await model.retry() } }
@@ -45,7 +45,7 @@ struct MenuMealView: View {
             if let s {
                 MfpActionDock {
                     MfpButton(T.menuSave, busy: model.busy, large: true) { Task { if await model.save() { onBack() } } }
-                        .disabled(s.invalid || !s.changed)
+                        .disabled(s.invalid)
                 }
             }
         }
@@ -58,17 +58,26 @@ struct MenuMealView: View {
         Note(mealNote(s.meal))
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         FamilyMealCard(meal: s.shown, context: s.context)
-        ForEach(conflictTexts(MenuRules.conflicts(s.info, s.restrictions, restrictionOf: MFmt.restrictionFor), s.context), id: \.self) {
-            MfpBanner($0, tone: .warning)
+        // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
+        // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04), as Android.
+        let allergens = MenuRules.conflicts(s.info, s.restrictions, restrictionOf: MFmt.restrictionFor).filter { if case .allergen = $0 { true } else { false } }
+        ForEach(conflictTexts(allergens, s.context), id: \.self) {
+            MfpBanner("\($0).", tone: .warning, glyph: MenuGlyph.warning)
         }
         Panel(label: T.menuServings) {
             PanelHeading(T.menuServings)
-            ForEach(s.context.members, id: \.memberId) { m in
-                let manual = s.meal.servings.first { $0.memberId == m.memberId }?.manual == true
-                MfpField(m.displayName, text: Binding(get: { s.texts[m.memberId] ?? "" }, set: { model.setServing(m.memberId, $0) }),
-                         help: manual ? T.menuManualServing : nil,
-                         error: (s.parsed[m.memberId] ?? nil) == nil ? T.menuServingsHint : nil,
-                         kind: .decimal)
+            // mfp-form-grid: one column on the phone, two from 600, 16 apart; the user's own field reads "Você".
+            MenuViewport { viewport in
+                let columns = viewport >= 520 ? 2 : 1
+                let rows = stride(from: 0, to: s.context.members.count, by: columns).map { Array(s.context.members[$0..<min($0 + columns, s.context.members.count)]) }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    ForEach(rows.indices, id: \.self) { i in
+                        HStack(alignment: .top, spacing: MfpSpace.s4) {
+                            ForEach(rows[i], id: \.memberId) { m in servingField(s, m).frame(maxWidth: .infinity) }
+                            if rows[i].count < columns { Color.clear.frame(maxWidth: .infinity, maxHeight: 0) }
+                        }
+                    }
+                }
             }
             Note(T.menuServingsHint)
         }
@@ -77,6 +86,15 @@ struct MenuMealView: View {
             SheetAction(glyph: MenuGlyph.copy, title: T.menuRepeatOtherDays) { model.repeatDays = []; model.sheet = .repeatMeal }
             SheetAction(glyph: MenuGlyph.clear, title: T.menuLeaveEmpty) { Task { if await model.clear() { onBack() } } }
         }
+    }
+
+    private func servingField(_ s: MenuMealModel.State, _ m: Member) -> some View {
+        let manual = s.meal.servings.first { $0.memberId == m.memberId }?.manual == true
+        return MfpField(MFmt.memberName(s.context, m.memberId, me: s.context.memberId),
+                        text: Binding(get: { s.texts[m.memberId] ?? "" }, set: { model.setServing(m.memberId, $0) }),
+                        help: manual ? T.menuManualServing : nil,
+                        error: (s.parsed[m.memberId] ?? nil) == nil ? T.menuServingsHint : nil,
+                        kind: .decimal)
     }
 
     @ViewBuilder private func sheets(_ s: MenuMealModel.State) -> some View {
