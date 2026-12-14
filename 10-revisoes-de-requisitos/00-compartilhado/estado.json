@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T23:02:13",
+  "atualizado": "2026-12-13T19:00:13",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -949,6 +949,12 @@
         "em": "2026-12-12T23:02:13",
         "confirmado_por": "Guilherme, thread 'Fechar o pacote do módulo 02', 2026-12-13 04:01 UTC ('r-08 aprovado')"
       }
+    },
+    {
+      "rodada": "2026-12-13-r09",
+      "gerada_em": "2026-12-13T19:00:13",
+      "itens": 66,
+      "registrada_em": null
     }
   ],
   "auditorias": [
