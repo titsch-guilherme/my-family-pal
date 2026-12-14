@@ -106,9 +106,11 @@ public enum FamilyRules {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
+    /// 1 to 60 after normalizing, counted in UTF-16 code units as the service, Android and web count them
+    /// (`String.length`), not in grapheme clusters: a name with a composed emoji is longer than it looks (cr01 IDF-011).
     public static func isValidName(_ value: String) -> Bool {
         let name = normalizeName(value)
-        return !name.isEmpty && name.count <= nameMaxLength
+        return !name.isEmpty && name.utf16.count <= nameMaxLength
     }
 
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }

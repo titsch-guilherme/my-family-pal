@@ -7,8 +7,8 @@ rf: RF-IA-PLANOS-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 73534f88f0d03023
-atualizado: 2026-12-13
+base: 47a20952c68b5299
+atualizado: 2026-12-14
 ---
 
 # RF-IA-PLANOS-001 · api-agente — Sugerir e montar um plano de treino
@@ -134,9 +134,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-PLANOS-006` | `c7c08adea64e2ff5` |
 | RN | `RN-IA-PLANOS-007` | `67ac919349b15a7b` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
-| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `ea72f65be931893b` |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Ferramenta | `create_workout`, `set_workout_plan` | `38a3b5d089114a1c` |
 | Ferramenta | `get_workout_plan`, `list_workouts` | `6646d16e431b96df` |
 | Ferramenta | `propose_workout_plan` | `08341bae2b1f9a92` |
@@ -158,3 +158,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-PLANOS-001` (c8e11834→5e726765) |
 | 2026-12-13 | base alterada | RF `RF-IA-PLANOS-001` (5e726765→0a65ab6f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc); Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (647ee9cc→ea72f65b) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (ea72f65b→0c20c35c) |

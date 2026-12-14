@@ -268,6 +268,22 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
       });
     }
   });
+
+  it('keeps the pre sign-up trigger to the families pool by its tag, never another pool of the account (BKO-003)', () => {
+    for (const identity of Object.values(pools)) {
+      identity.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminLinkProviderForUser', 'cognito-idp:AdminDeleteUser'],
+              Condition: { StringEquals: { 'aws:ResourceTag/mfp:pool': 'users' } },
+            }),
+          ]),
+        },
+      });
+      identity.hasResourceProperties('AWS::Cognito::UserPool', { UserPoolTags: Match.objectLike({ 'mfp:pool': 'users' }) });
+    }
+  });
 });
 
 // Commands of e-mail and password sign-in in both environments (ADR-0071).
@@ -296,6 +312,16 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       });
     });
 
+    it(`(RF-IDF-SENHA-002) ${name}: a daily schedule purges unconfirmed password accounts, with list and delete only`, () => {
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-unconfirmed-purge`, ScheduleExpression: 'rate(1 day)' });
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-unconfirmedpurge`);
+      expect(variables.USER_POOL_ID).toBeDefined();
+      expect(variables.TEST_ACCOUNTS).toBeUndefined();
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]) },
+      });
+    });
+
     it(`(RF-IDF-SENHA-001) ${name}: the command function sends the "you already have an account" e-mail only from the environment's domain`, () => {
       const domain = name === 'prod' ? 'my-family-pal.com' : 'dev.my-family-pal.com';
       expect(variablesOf(service, `mfp-${name}-identidade-familia-command`).MAIL_FROM).toContain(`@${domain}>`);
@@ -321,6 +347,16 @@ describe('account erasure (RF-IDF-AUTH-010, cr01 IDF-001)', () => {
           Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]),
         },
       });
+    }
+  });
+});
+
+describe('invite expiry (RF-IDF-CONVITE-005, cr01 IDF-007)', () => {
+  it('in every environment, a schedule runs the sweep every 6 hours', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-inviteexpiry`)).toHaveProperty('TABLE_NAME');
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-invite-expiry`, ScheduleExpression: 'rate(6 hours)' });
     }
   });
 });

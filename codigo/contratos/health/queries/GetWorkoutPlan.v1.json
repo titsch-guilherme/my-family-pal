@@ -15,9 +15,9 @@
   },
   "x-assistant": {
     "exposed": true,
-    "tool": "get_workout_plan | get_workout_schedule",
+    "tool": "get_workout_plan",
     "confirmation": "none",
-    "description": "Plano ativo do membro, com o próximo treino; e os planos inativos."
+    "description": "Plano ativo do membro, com o próximo treino; e os planos inativos. Também responde \"qual é a minha agenda\" ou \"o cronograma\" de treinos e o treino de hoje."
   },
   "type": "object",
   "properties": {

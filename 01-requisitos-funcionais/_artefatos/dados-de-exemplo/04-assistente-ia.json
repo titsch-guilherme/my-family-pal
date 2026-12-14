@@ -477,6 +477,7 @@
          "confirmLabelKey": "assistant.confirm.confirm",
          "actor": "Guilherme",
          "state": "pending",
+         "expiresAt": "2026-12-08T12:06:00Z",
          "titleParams": {
           "name": "Pedro"
          }
@@ -539,6 +540,7 @@
          "confirmLabelKey": "assistant.confirm.removeMember",
          "actor": "Guilherme",
          "state": "pending",
+         "expiresAt": "2026-12-08T12:06:00Z",
          "titleParams": {
           "name": "Marina"
          },
@@ -822,6 +824,7 @@
          "confirmLabelKey": "assistant.confirm.confirm",
          "actor": "Guilherme",
          "state": "pending",
+         "expiresAt": "2026-12-08T12:06:00Z",
          "titleParams": {
           "count": "6"
          }
@@ -1484,6 +1487,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:33:00Z",
          "subtitle": "Por estrutura · A B C D folga",
          "noticeKey": "assistant.proposal.notice"
         }
@@ -1608,6 +1612,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:33:00Z",
          "subtitle": "Por estrutura · A B C folga",
          "noticeKey": "assistant.proposal.notice"
         }
@@ -1758,6 +1763,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:31:00Z",
          "subtitle": "Semanal · terça e quinta",
          "noticeKey": "assistant.proposal.notice",
          "noticeEmphasis": true,
@@ -1967,6 +1973,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:31:00Z",
          "subtitle": "Por estrutura · A B C D folga",
          "noticeKey": "assistant.proposal.notice"
         }
@@ -2081,6 +2088,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T13:31:00Z",
          "subtitle": "Hoje, 8 de dezembro",
          "total": "492 kcal · 43 g de proteína"
         }
@@ -2138,6 +2146,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T16:31:00Z",
          "subtitle": "Hoje, 8 de dezembro",
          "total": "79 kcal · 1 g de proteína"
         },
@@ -2195,6 +2204,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T16:31:00Z",
          "subtitle": "Hoje, 8 de dezembro",
          "total": "165 kcal · 8 g de proteína",
          "noticeKey": "assistant.proposal.restrictionNotice",
@@ -2335,6 +2345,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T13:31:00Z",
          "subtitle": "Hoje, 8 de dezembro",
          "total": "492 kcal · 43 g de proteína"
         }
@@ -2517,6 +2528,7 @@
          ],
          "saveEnabled": false,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:31:00Z",
          "subtitle": "4 porções · 40 min · Almoço e jantar"
         },
         {
@@ -2636,6 +2648,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:33:00Z",
          "subtitle": "4 porções · 40 min · Almoço e jantar",
          "total": "118 kcal por porção"
         }
@@ -3019,6 +3032,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:31:00Z",
          "subtitle": "Por estrutura · A B C D folga",
          "noticeKey": "assistant.proposal.notice"
         }
@@ -4184,7 +4198,8 @@
          ],
          "confirmLabelKey": "assistant.workout.finish",
          "actor": "Guilherme",
-         "state": "pending"
+         "state": "pending",
+         "expiresAt": "2026-12-08T12:06:00Z"
         }
        ]
       }
@@ -4239,7 +4254,8 @@
          ],
          "confirmLabelKey": "assistant.workout.discard",
          "actor": "Guilherme",
-         "state": "pending"
+         "state": "pending",
+         "expiresAt": "2026-12-08T12:06:00Z"
         }
        ]
       }
@@ -4472,6 +4488,7 @@
          ],
          "saveEnabled": true,
          "state": "pending",
+         "expiresAt": "2026-12-08T12:31:00Z",
          "total": "414 kcal · 36 g de proteína"
         }
        ]
