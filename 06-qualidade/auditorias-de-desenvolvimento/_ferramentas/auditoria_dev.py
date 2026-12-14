@@ -539,6 +539,15 @@ def cobertura_e2e(mod: str) -> set[tuple[str, str, str]]:
             if isinstance(l, dict) and l.get("situacao") == "coberto"}
 
 
+def cita(item: dict, rid: str, cid: str) -> bool:
+    """O item do roteiro (ou a captura) cita o cenário `cid` do RF `rid`: `RF-…:C03`, ou `C03` quando o item é de um RF
+    só. Mesma regra da matriz cenário → estado (`matriz`): `C03` solto num item de vários RFs não diz de qual RF é."""
+    crit = item.get("criterios", [])
+    if f"{rid}:{cid}" in crit:
+        return True
+    return cid in crit and len(item.get("rfs", [])) <= 1
+
+
 def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comps: list[str]) -> dict:
     """Confere, para cada caso de teste × componente da tabela do RF, um teste na camada declarada.
 
@@ -575,7 +584,7 @@ def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comp
                           and val.camada_do_nivel(l["nivel"]) == camada and passou(l)]
                 ok = bool(no_reg)
                 if not ok and camada == "screenshot":
-                    ok = any(c["plataforma"] == PLAT_DE_ABREV.get(ab, ab) and c.get("tipo") == "imagem" and cid in c.get("criterios", []) for c in caps)
+                    ok = any(c["plataforma"] == PLAT_DE_ABREV.get(ab, ab) and c.get("tipo") == "imagem" and cita(c, rid, cid) for c in caps)
                 if not ok and camada == "e2e":
                     ok = (rid, cid, PLAT_DE_ABREV.get(ab, ab)) in e2e
                 linha_t["camadas"].setdefault(camada, []).append((ab, ok))
@@ -752,7 +761,7 @@ def coletar(mod: str) -> dict:
             cid = f"C{i:02d}"
             linhas = [c for c in crit if val.normalizar_titulo(c["criterio"]) == val.normalizar_titulo(titulo)]
             ok_l = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))]
-            caps_c = [c["arquivo"] for c in caps if cid in c.get("criterios", [])]
+            caps_c = [c["arquivo"] for c in caps if cita(c, rf["id"], cid)]
             falta_c = [x["componente"] for x in sem_linha if x["cenario"] == cid]
             cens.append({"id": cid, "titulo": titulo, "gherkin": texto.strip(), "linhas": linhas, "sem_linha": falta_c,
                          "status": OK if linhas and len(ok_l) == len(linhas) and not falta_c else (AVISO if ok_l else FALHA),

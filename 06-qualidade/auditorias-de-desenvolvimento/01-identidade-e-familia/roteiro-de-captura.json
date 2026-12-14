@@ -1077,8 +1077,8 @@
         "RF-IDF-CONVITE-011"
       ],
       "criterios": [
-        "C01",
-        "C02"
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
       ],
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
       "plataformas": [

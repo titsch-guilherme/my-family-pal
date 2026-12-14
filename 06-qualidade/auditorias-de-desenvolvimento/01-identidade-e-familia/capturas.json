@@ -7084,8 +7084,8 @@
         "RF-IDF-CONVITE-011"
       ],
       "criterios": [
-        "C01",
-        "C02"
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
       ],
       "tamanho": "compact",
       "tema": "escuro",
@@ -7107,8 +7107,8 @@
         "RF-IDF-CONVITE-011"
       ],
       "criterios": [
-        "C01",
-        "C02"
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
       ],
       "tamanho": "compact",
       "tema": "claro",
@@ -7130,8 +7130,8 @@
         "RF-IDF-CONVITE-011"
       ],
       "criterios": [
-        "C01",
-        "C02"
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
       ],
       "tamanho": "large",
       "tema": "escuro",
@@ -7153,8 +7153,8 @@
         "RF-IDF-CONVITE-011"
       ],
       "criterios": [
-        "C01",
-        "C02"
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
