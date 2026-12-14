@@ -57,8 +57,15 @@ object AppModule {
     /** The device's data follows the signed-in account (cr01 CMP-001, DEC-445). */
     @Provides
     @Singleton
-    fun provideSessionDataCleanup(cache: com.myfamilypal.core.storage.LocalCache): com.myfamilypal.app.session.SessionDataCleanup =
-        com.myfamilypal.app.session.SessionDataCleanup(cache)
+    fun provideSessionDataCleanup(
+        cache: com.myfamilypal.core.storage.LocalCache,
+        health: com.myfamilypal.feature.goals.application.HealthUseCases,
+    ): com.myfamilypal.app.session.SessionDataCleanup =
+        com.myfamilypal.app.session.SessionDataCleanup(cache) {
+            // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
+            health.forgetSaved()
+            com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
+        }
 
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
     @Provides

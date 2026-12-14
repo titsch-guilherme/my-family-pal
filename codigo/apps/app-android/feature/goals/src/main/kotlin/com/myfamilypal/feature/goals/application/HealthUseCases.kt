@@ -51,6 +51,9 @@ class HealthUseCases(
 
     private fun forget(goalId: String) = synchronized(savedGoals) { savedGoals.remove(goalId) }
 
+    /** Forgets every goal created here: the session ended or another account signed in (they are this account's). */
+    fun forgetSaved() = synchronized(savedGoals) { savedGoals.clear() }
+
     /** RF-SAU-OBJETIVO-002, RF-SAU-OBJETIVO-007 */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String> = when {
         !GoalRules.isValidValue(command.initialValue) -> invalid(HealthErrors.VALUE_NOT_POSITIVE, "initialValue")

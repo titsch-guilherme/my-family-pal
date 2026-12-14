@@ -174,6 +174,14 @@ class RfAppDados006Test {
     }
 
     @Test
+    fun `(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - the end of the session forgets the saved goal`() = runBlocking {
+        gateway.lag = true
+        useCases.createGoal(command).ok()
+        useCases.forgetSaved()
+        assertTrue(useCases.snapshot().ok().goalsOf("guilherme").isEmpty(), "whoever signs in next sees none")
+    }
+
+    @Test
     fun `(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - the screen shows the saved goal and settles when the read catches up`() {
         gateway.lag = true
         val vm = screen()

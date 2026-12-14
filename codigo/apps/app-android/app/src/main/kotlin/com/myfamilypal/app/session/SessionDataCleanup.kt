@@ -10,15 +10,21 @@ import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArc
  * stay; each one is tagged with its user and is sent only when that user signs in again (DEC-445).
  *
  * The owner of the cache is written in the cache itself, so a change of account is caught even across a restart.
+ *
+ * [forgetInMemory] drops what the screens keep in memory for the same account: the goals and members just created
+ * that the read model did not list yet (RN-APP-DADOS-008, DEC-531). Without it, whoever signs in next on the same
+ * device would see, for up to 60 s, an item of the previous family (review of PR 230).
  */
-class SessionDataCleanup(private val cache: LocalCache) {
+class SessionDataCleanup(private val cache: LocalCache, private val forgetInMemory: () -> Unit = {}) {
     suspend fun onSession(userId: String?) {
         val owner = cache.get(OWNER_KEY)
         if (userId == null) {
+            forgetInMemory()
             cache.clearExcept(KEPT)
             return
         }
         if (owner != userId) {
+            forgetInMemory()
             // A different account, or the first run of a build that did not track the owner: nothing read before is
             // known to be this account's.
             if (owner != null || cache.get(ANY_READ_KEY) != null) cache.clearExcept(KEPT)
