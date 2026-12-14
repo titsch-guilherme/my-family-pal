@@ -64,3 +64,10 @@ Onde parou e o que falta no Sobre (G0):
 4. 49 casos E2E do Sobre: só depois do merge e deploy em dev (ADR-0066).
 5. A suíte `app-ios__snapshots.xml` ficou só com o pacote Família (21 testes): rodar `scripts/snapshots.sh` completo antes do G0 final, para não perder os resultados de Account.
 6. Atualizar a descrição do PR 94 (rascunho em scratchpad, perdido no reinício) separando o que é do Sobre do que fica fora.
+
+## Retomada depois do reinício (2026-12-14, 02:00 a 02:40 UTC)
+
+- DEC-295: protótipo `Familia · carregando` com a faixa sobreposta (DEC-170); rodada `2026-12-13-r21` só com essa tela, standalone em `_local/` e publicada em https://claude.ai/artifact/TatyLDqR8SRL5qLrK19Kic. Falta a aprovação do Guilherme.
+- Main trazida de novo (estado do 01 juntado; aprovações da r18 desta branch mantidas). Capturas web (18), Android e iOS (Family e Account) refeitas; RF-IDF-SOBRE-001 revalidado (E5, rodada V3).
+- G0 em `74bf61e9`: BLOQUEADO (679 no módulo); no Sobre só os 49 E2E (pós-deploy) e 7 de screenshot com DEC-292 a 294. Descrição do PR 94 atualizada com a separação.
+- Próximo: registrar a r21 quando o Guilherme aprovar; servidor da rodada na porta 8021 (pid 7291).
