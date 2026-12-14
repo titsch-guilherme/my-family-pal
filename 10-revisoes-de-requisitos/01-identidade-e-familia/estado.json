@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T20:21:27",
+  "atualizado": "2026-12-13T21:16:09",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -6037,6 +6037,12 @@
         "em": "2026-12-13T20:19:56",
         "confirmado_por": "Guilherme, thread Manter sessão do web-app ao abrir link, 2026-12-14 01:13 UTC (Aceito as sugestões)"
       }
+    },
+    {
+      "rodada": "2026-12-13-r21",
+      "gerada_em": "2026-12-13T21:16:09",
+      "itens": 192,
+      "registrada_em": null
     }
   ],
   "auditorias": [

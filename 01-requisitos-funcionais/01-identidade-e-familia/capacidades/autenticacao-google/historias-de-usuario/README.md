@@ -38,8 +38,8 @@ Cenário: Fim da splash com sessão
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Abertura do app no Android ou iOS | — | — | — | and, ios | splash do sistema, fora das capturas de componente |
-| C02 Fim da splash sem sessão | — | and, ios | — | and, ios | — |
-| C03 Fim da splash com sessão | — | and, ios | — | and, ios | — |
+| C02 Fim da splash sem sessão | — | and | — | and, ios | — |
+| C03 Fim da splash com sessão | — | and | — | and, ios | — |
 
 ### RF-IDF-AUTH-002 — Tela de introdução
 
@@ -66,8 +66,8 @@ Cenário: Não há outros meios de entrada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conteúdo da introdução | — | and, ios | and, ios | and, ios |
-| C02 Não há outros meios de entrada | — | and, ios | and, ios | — |
+| C01 Conteúdo da introdução | — | and | and, ios | and, ios |
+| C02 Não há outros meios de entrada | — | and | and, ios | — |
 
 ### RF-IDF-AUTH-003 — Entrar com conta Google
 
@@ -94,8 +94,8 @@ Cenário: Mesma conta em outro dispositivo
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Login bem-sucedido | — | and, ios | and, ios | — | tela do Google fora do E2E (ADR-0066) |
-| C02 Mesma conta em outro dispositivo | id-fam | id-fam | — | — | — |
+| C01 Login bem-sucedido | — | — | — | — | tela do Google fora do E2E (ADR-0066); estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C02 Mesma conta em outro dispositivo | id-fam | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-AUTH-004 — Criação da conta no primeiro acesso
 
@@ -114,9 +114,9 @@ Cenário: Primeiro login de uma conta Google
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Primeiro login de uma conta Google | id-fam | id-fam | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Primeiro login de uma conta Google | id-fam | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-AUTH-005 — Destino após o login (decidido em 2026-12-07, PQ-022)
 
@@ -148,7 +148,7 @@ Cenário: Usuário sem família e sem convite
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Usuário que já participa de uma família | and, ios, web, id-fam | — | — | and, ios, web |
-| C02 Login iniciado pelo aceite de convite | — | and, ios, web | — | and, ios, web |
+| C02 Login iniciado pelo aceite de convite | — | and, web | — | and, ios, web |
 | C03 Usuário sem família e sem convite | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-AUTH-006 — Sessão mantida entre aberturas
@@ -180,11 +180,11 @@ Cenário: Abrir um endereço do web-app com sessão válida
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Reabrir o app com sessão válida | web, id-fam | and, ios | — | and, ios, web |
-| C02 Sessão expirada ou revogada | and, ios, web, id-fam | and, ios | — | — |
-| C03 Abrir um endereço do web-app com sessão válida | web | — | — | web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Reabrir o app com sessão válida | web, id-fam | and | — | and, ios, web | — |
+| C02 Sessão expirada ou revogada | and, ios, web, id-fam | and | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C03 Abrir um endereço do web-app com sessão válida | web | — | — | web | — |
 
 ### RF-IDF-AUTH-007 — Login cancelado ou com falha
 
@@ -210,8 +210,8 @@ Cenário: Falha de rede ou do provedor
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Usuário cancela a tela do Google | — | and, ios | — | — | tela do Google fora do E2E (ADR-0066) |
-| C02 Falha de rede ou do provedor | — | and, ios | and, ios | — | — |
+| C01 Usuário cancela a tela do Google | — | — | — | — | tela do Google fora do E2E (ADR-0066); estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C02 Falha de rede ou do provedor | — | and | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-AUTH-008 — Sair da conta
 
@@ -237,8 +237,8 @@ Cenário: Sair da conta não é sair da família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Sair da conta | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Sair da conta não é sair da família | — | and, ios, web | — | and, ios, web |
+| C01 Sair da conta | — | web | and, ios, web | and, ios, web |
+| C02 Sair da conta não é sair da família | — | and, web | — | and, ios, web |
 
 ### RF-IDF-AUTH-009 — Login no web-app
 
@@ -275,7 +275,7 @@ Cenário: Mesma regra de destino
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Acesso ao web-app sem sessão em qualquer ambiente | — | web | web | web |
-| C02 Conta não convidada no ambiente dev | — | web | web | — |
+| C02 Conta não convidada no ambiente dev | — | web | — | — |
 | C03 Mesma regra de destino | web | — | — | web |
 
 ### RF-IDF-AUTH-010 — Excluir conta
@@ -314,10 +314,10 @@ Cenário: Dependente com conta vinculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Itens no perfil | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Excluir conta | id-fam | and, ios, web, id-fam | and, ios, web | and, ios, web |
-| C03 Único administrador ou único adulto ativo | id-fam | and, ios, web, id-fam | and, ios, web | and, ios, web |
-| C04 Dependente com conta vinculada | id-fam | and, ios, web | — | — |
+| C01 Itens no perfil | — | and, web | and, ios, web | and, ios, web |
+| C02 Excluir conta | id-fam | web | and, ios, web | and, ios, web |
+| C03 Único administrador ou único adulto ativo | id-fam | and, web | — | and, ios, web |
+| C04 Dependente com conta vinculada | id-fam | and, web | — | — |
 
 ### RF-IDF-AUTH-011 — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
 
@@ -347,7 +347,7 @@ Cenário: Nova versão dos termos
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Primeiro acesso | id-fam | and, ios, web | and, ios, web | and, ios, web | — |
-| C02 Não aceita | — | and, ios, web | — | and, ios, web | — |
-| C03 Nova versão dos termos | id-fam | and, ios, web | — | — | exige publicar outra versão dos termos, fora do E2E |
+| C01 Primeiro acesso | id-fam | web | and, ios, web | and, ios, web | — |
+| C02 Não aceita | — | web | — | and, ios, web | — |
+| C03 Nova versão dos termos | id-fam | and, web | — | — | exige publicar outra versão dos termos, fora do E2E; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 

@@ -117,13 +117,13 @@ Cenário: Build de prod
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | — | — | and, ios, web | and, ios, web | — |
-| C02 Entrar com a conta de teste | — | and, ios, web | — | and, ios, web | — |
-| C03 Sessão igual à do login com Google | id-fam | id-fam | — | — | — |
-| C04 E-mail ou senha incorretos | — | and, ios, web | and, ios, web | and, ios, web | — |
-| C05 Campos vazios | — | and, ios, web | and, ios, web | and, ios, web | — |
-| C06 Toggle desligado | — | and, ios, web | and, ios, web | — | o E2E roda em dev com o toggle ligado |
-| C07 Build de prod | and, ios, web | and, ios, web | — | — | E2E só roda em dev (ADR-0066) |
+| C01 Formulário visível na build de dev com o toggle ligado | — | — | — | and, ios, web | — |
+| C02 Entrar com a conta de teste | — | web | — | and, ios, web | — |
+| C03 Sessão igual à do login com Google | id-fam | — | — | — | — |
+| C04 E-mail ou senha incorretos | — | web | — | and, ios, web | — |
+| C05 Campos vazios | — | web | — | and, ios, web | — |
+| C06 Toggle desligado | — | web | — | — | o E2E roda em dev com o toggle ligado; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C07 Build de prod | and, ios, web | web | — | — | E2E só roda em dev (ADR-0066); estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-TESTE-003 — Recusa no servidor fora de dev ou com o toggle desligado
 
@@ -168,7 +168,7 @@ Cenário: Conta Google não é afetada
 |---|---|---|---|---|---|
 | C01 Prod não tem o caminho | infra | id-fam | — | — | — |
 | C02 Toggle desligado em dev recusa a criação | — | id-fam | — | — | — |
-| C03 Toggle desligado em dev recusa o login e a renovação | id-fam, infra | and, ios, web | — | — | — |
+| C03 Toggle desligado em dev recusa o login e a renovação | id-fam, infra | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 | C04 Senha só para contas de teste | id-fam, infra | — | — | — | — |
 | C05 Conta Google não é afetada | infra | — | — | — | login com Google fora do E2E; os apps não mudam neste RF |
 
