@@ -13,7 +13,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -35,7 +38,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -57,7 +63,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -79,7 +88,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -101,7 +113,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -121,7 +136,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -141,7 +158,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -161,7 +180,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -181,7 +202,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -201,7 +224,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -221,7 +246,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -241,7 +268,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -261,7 +290,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -283,7 +314,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -305,7 +339,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -322,9 +359,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -341,9 +383,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -360,9 +407,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -379,9 +431,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -398,9 +455,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -417,9 +479,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -436,9 +503,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -500,7 +572,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -520,7 +597,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -540,7 +622,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -560,7 +647,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -580,7 +672,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -600,7 +697,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -620,7 +722,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -640,7 +747,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -660,7 +770,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -680,7 +793,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -700,7 +816,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -720,7 +839,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -740,7 +862,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -760,7 +885,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -782,7 +910,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -804,7 +935,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -826,7 +960,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -848,7 +985,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -870,7 +1010,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -892,7 +1035,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -914,7 +1060,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -941,7 +1090,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -968,7 +1121,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -995,7 +1152,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -1022,7 +1183,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -1049,7 +1214,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -1076,7 +1245,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -1103,7 +1276,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -1124,7 +1301,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1145,7 +1325,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1166,7 +1349,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1187,7 +1373,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1208,7 +1397,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1229,7 +1421,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1250,7 +1445,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -1269,7 +1467,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -1288,7 +1488,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -1307,7 +1509,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -1326,7 +1530,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -1345,7 +1551,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -1370,7 +1578,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -1395,7 +1607,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -1420,7 +1636,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -1445,7 +1665,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -1470,7 +1694,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -1495,7 +1723,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -1520,7 +1752,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -1539,7 +1775,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -1558,7 +1796,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -1577,7 +1817,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -1596,7 +1838,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -1615,7 +1859,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -1634,7 +1880,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -1653,7 +1901,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -1672,7 +1922,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -1691,7 +1943,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -1710,7 +1964,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -1730,7 +1986,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1750,7 +2008,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1770,7 +2030,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1790,7 +2052,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1810,7 +2074,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1830,7 +2096,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -1850,7 +2118,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -2023,7 +2293,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2042,7 +2314,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2061,7 +2335,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2080,7 +2356,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2099,7 +2377,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2118,7 +2398,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2137,7 +2419,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -2159,9 +2443,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2183,9 +2471,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2207,9 +2499,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2231,9 +2527,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2255,9 +2555,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2279,9 +2583,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2303,9 +2611,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -2324,9 +2636,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2345,9 +2661,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2366,9 +2686,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2387,9 +2711,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2408,9 +2736,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2429,9 +2761,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2450,9 +2786,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -2471,7 +2811,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2490,7 +2832,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2509,7 +2853,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2528,7 +2874,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2547,7 +2895,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2566,7 +2916,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -2585,7 +2937,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de remover membro adulto",
@@ -2604,7 +2958,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
@@ -2623,7 +2979,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
@@ -2642,7 +3000,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Confirmação de remover membro adulto",
@@ -2661,7 +3021,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
@@ -2680,7 +3042,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2699,7 +3063,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2718,7 +3084,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2737,7 +3105,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2756,7 +3126,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2775,7 +3147,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2794,7 +3168,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -2813,7 +3189,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2832,7 +3210,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2851,7 +3231,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2870,7 +3252,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2889,7 +3273,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2908,7 +3294,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2927,7 +3315,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -2949,7 +3339,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -2971,7 +3364,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -2993,7 +3389,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -3015,7 +3414,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -3037,7 +3439,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -3057,7 +3462,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3077,7 +3484,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3097,7 +3506,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3117,7 +3528,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3137,7 +3550,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3157,7 +3572,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3177,7 +3594,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3197,7 +3616,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -3219,7 +3640,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -3241,7 +3665,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -3258,9 +3685,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3277,9 +3709,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3296,9 +3733,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3315,9 +3757,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3334,9 +3781,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3353,9 +3805,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3372,9 +3829,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -3436,7 +3898,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3456,7 +3923,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3476,7 +3948,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3496,7 +3973,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3516,7 +3998,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3536,7 +4023,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3556,7 +4048,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -3576,7 +4073,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3596,7 +4096,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3616,7 +4119,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3636,7 +4142,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3656,7 +4165,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3676,7 +4188,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3696,7 +4211,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -3718,7 +4236,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3740,7 +4261,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3762,7 +4286,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3784,7 +4311,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3806,7 +4336,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3828,7 +4361,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3850,7 +4386,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -3877,7 +4416,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -3904,7 +4447,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -3931,7 +4478,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -3958,7 +4509,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -3985,7 +4540,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -4012,7 +4571,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -4039,7 +4602,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -4060,7 +4627,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4081,7 +4651,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4102,7 +4675,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4123,7 +4699,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4144,7 +4723,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4165,7 +4747,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4186,7 +4771,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -4205,7 +4793,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -4224,7 +4814,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -4243,7 +4835,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -4262,7 +4856,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -4281,7 +4877,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -4300,7 +4898,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -4319,7 +4919,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -4344,7 +4946,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -4369,7 +4975,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -4394,7 +5004,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -4419,7 +5033,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -4444,7 +5062,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -4469,7 +5091,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -4494,7 +5120,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -4513,7 +5143,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -4532,7 +5164,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -4552,7 +5186,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4572,7 +5208,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4592,7 +5230,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4612,7 +5252,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4632,7 +5274,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4652,7 +5296,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4672,7 +5318,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -4845,7 +5493,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -4867,9 +5517,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -4891,9 +5545,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -4915,9 +5573,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -4939,9 +5601,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -4963,9 +5629,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -4987,9 +5657,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -5011,9 +5685,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -5032,9 +5710,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5053,9 +5735,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5074,9 +5760,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5095,9 +5785,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5116,9 +5810,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5137,9 +5835,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5158,9 +5860,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -5179,7 +5885,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -5198,7 +5906,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -5217,7 +5927,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
@@ -5236,7 +5948,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -5255,7 +5969,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5274,7 +5990,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5293,7 +6011,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5312,7 +6032,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5331,7 +6053,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5350,7 +6074,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5369,7 +6095,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -5391,7 +6119,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -5413,7 +6144,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -5433,7 +6167,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -5453,7 +6189,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -5473,7 +6211,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -5493,7 +6233,9 @@
         "RF-IDF-CONVITE-010",
         "RF-IDF-CONVITE-012"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
@@ -5515,7 +6257,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -5537,7 +6282,10 @@
         "RF-IDF-CONVITE-013",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
@@ -5554,9 +6302,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -5573,9 +6326,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -5592,9 +6350,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -5611,9 +6374,14 @@
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
@@ -5717,7 +6485,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -5737,7 +6510,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -5757,7 +6535,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -5777,7 +6560,12 @@
         "RF-IDF-MEMBRO-001",
         "RF-IDF-CONVITE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
@@ -5797,7 +6585,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -5817,7 +6608,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -5837,7 +6631,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -5857,7 +6654,10 @@
         "RF-IDF-CONVITE-001",
         "RF-IDF-CONVITE-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
@@ -5874,9 +6674,14 @@
       "tela": "ConviteWeb",
       "estado": "android",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
@@ -5893,9 +6698,14 @@
       "tela": "ConviteWeb",
       "estado": "android",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
@@ -6004,9 +6814,14 @@
       "tela": "ConviteWeb",
       "estado": "ios",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
@@ -6023,9 +6838,14 @@
       "tela": "ConviteWeb",
       "estado": "ios",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
@@ -6042,9 +6862,14 @@
       "tela": "ConviteWeb",
       "estado": "ios",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
@@ -6061,9 +6886,14 @@
       "tela": "ConviteWeb",
       "estado": "ios",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
@@ -6080,9 +6910,14 @@
       "tela": "ConviteWeb",
       "estado": "android",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
@@ -6099,9 +6934,14 @@
       "tela": "ConviteWeb",
       "estado": "android",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
@@ -6123,7 +6963,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -6145,7 +6988,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -6167,7 +7013,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -6189,7 +7038,10 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
@@ -6216,7 +7068,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -6243,7 +7099,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -6270,7 +7130,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -6297,7 +7161,11 @@
         "RF-IDF-MEMBRO-009",
         "RF-IDF-CONVITE-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
@@ -6318,7 +7186,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6339,7 +7210,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6360,7 +7234,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6381,7 +7258,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6402,7 +7282,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6423,7 +7306,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6444,7 +7330,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6465,7 +7354,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
@@ -6484,7 +7376,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
@@ -6503,7 +7397,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
@@ -6528,7 +7424,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -6553,7 +7453,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -6578,7 +7482,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Introdução e Entrar com Google",
@@ -6603,7 +7511,11 @@
         "RF-IDF-AUTH-007",
         "RF-IDF-AUTH-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
@@ -6622,7 +7534,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -6641,7 +7555,9 @@
       "rfs": [
         "RF-IDF-CONVITE-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
@@ -6660,7 +7576,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -6679,7 +7597,9 @@
       "rfs": [
         "RF-IDF-MEMBRO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
@@ -6699,7 +7619,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -6719,7 +7641,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -6739,7 +7663,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -6759,7 +7685,9 @@
         "RF-IDF-CONVITE-008",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
@@ -6866,7 +7794,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -6885,7 +7815,9 @@
       "rfs": [
         "RF-IDF-AUTH-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
@@ -6907,9 +7839,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -6931,9 +7867,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -6955,9 +7895,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -6979,9 +7923,13 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
@@ -7000,9 +7948,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -7021,9 +7973,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -7042,9 +7998,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -7063,9 +8023,13 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
@@ -7084,7 +8048,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -7103,7 +8069,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -7122,7 +8090,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -7141,7 +8111,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
@@ -7160,7 +8132,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de remover membro adulto",
@@ -7179,7 +8153,9 @@
       "rfs": [
         "RF-IDF-FAMILIA-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
@@ -7198,7 +8174,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -7217,7 +8195,9 @@
       "rfs": [
         "RF-IDF-AUTH-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
@@ -7236,7 +8216,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -7255,7 +8237,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -7274,7 +8258,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
@@ -7293,7 +8279,9 @@
       "rfs": [
         "RF-IDF-AUTH-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",

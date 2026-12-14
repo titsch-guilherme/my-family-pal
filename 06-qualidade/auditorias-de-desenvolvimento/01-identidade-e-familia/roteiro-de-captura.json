@@ -10,7 +10,10 @@
         "RF-IDF-CONVITE-003",
         "RF-IDF-CONVITE-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-003:C01",
+        "RF-IDF-FAMILIA-002:C01"
+      ],
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
       "plataformas": [
         "web",
@@ -80,7 +83,10 @@
             "implementacao": 320
           }
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-FAMILIA-003:C01"
+      ]
     },
     {
       "id": "adicionar-membro",
@@ -100,7 +106,11 @@
         "rota": "family/add"
       },
       "como_chegar": "Família → Adicionar membro",
-      "estado_movel": "vazio"
+      "estado_movel": "vazio",
+      "criterios": [
+        "RF-IDF-CONVITE-001:C01",
+        "RF-IDF-CONVITE-001:C02"
+      ]
     },
     {
       "id": "adicionar-dependente",
@@ -130,7 +140,13 @@
           }
         ]
       },
-      "como_chegar": "Família → Adicionar membro → nome + marcar É dependente"
+      "como_chegar": "Família → Adicionar membro → nome + marcar É dependente",
+      "criterios": [
+        "RF-IDF-CONVITE-001:C03",
+        "RF-IDF-CONVITE-001:C04",
+        "RF-IDF-MEMBRO-001:C01",
+        "RF-IDF-MEMBRO-001:C02"
+      ]
     },
     {
       "id": "compartilhar-convite",
@@ -194,7 +210,8 @@
         "RF-IDF-FAMILIA-004",
         "RF-IDF-FAMILIA-006",
         "RF-IDF-FAMILIA-005",
-        "RF-IDF-MEMBRO-009"
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-FAMILIA-002"
       ],
       "descricao": "Administrador vê o perfil de um membro adulto",
       "plataformas": [
@@ -219,7 +236,11 @@
             "implementacao": 320
           }
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-FAMILIA-002:C03",
+        "RF-IDF-MEMBRO-008:C01"
+      ]
     },
     {
       "id": "promover-admin",
@@ -258,7 +279,10 @@
           }
         ]
       },
-      "como_chegar": "Família → membro adulto → Tornar administrador → confirmar"
+      "como_chegar": "Família → membro adulto → Tornar administrador → confirmar",
+      "criterios": [
+        "RF-IDF-FAMILIA-004:C01"
+      ]
     },
     {
       "id": "remover-membro",
@@ -284,7 +308,10 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → membro adulto → Remover da família"
+      "como_chegar": "Família → membro adulto → Remover da família",
+      "criterios": [
+        "RF-IDF-FAMILIA-006:C01"
+      ]
     },
     {
       "id": "pendente-valido",
@@ -345,7 +372,10 @@
           "compact"
         ]
       },
-      "como_chegar": "Membro pendente → Cancelar convite"
+      "como_chegar": "Membro pendente → Cancelar convite",
+      "criterios": [
+        "RF-IDF-CONVITE-007:C01"
+      ]
     },
     {
       "id": "pendente-corrigir-nome",
@@ -371,7 +401,10 @@
           "compact"
         ]
       },
-      "como_chegar": "Membro pendente → Corrigir nome"
+      "como_chegar": "Membro pendente → Corrigir nome",
+      "criterios": [
+        "RF-IDF-MEMBRO-009:C03"
+      ]
     },
     {
       "id": "pendente-expirado",
@@ -404,7 +437,10 @@
             "implementacao": 320
           }
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-CONVITE-008:C01"
+      ]
     },
     {
       "id": "dependente",
@@ -448,7 +484,12 @@
             "implementacao": 320
           }
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-MEMBRO-002:C01",
+        "RF-IDF-MEMBRO-004:C01",
+        "RF-IDF-MEMBRO-007:C02"
+      ]
     },
     {
       "id": "aceitar-convite",
@@ -499,7 +540,11 @@
           "estado": "validoConectado",
           "origem": "maestro"
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ]
     },
     {
       "id": "aceitar-convite-fluxo",
@@ -527,14 +572,18 @@
           }
         ]
       },
-      "como_chegar": "Link de convite → Aceitar convite"
+      "como_chegar": "Link de convite → Aceitar convite",
+      "criterios": [
+        "RF-IDF-CONVITE-012:C01"
+      ]
     },
     {
       "id": "convite-indisponivel",
       "tela": "AceitarConvite",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-011"
+        "RF-IDF-CONVITE-011",
+        "RF-IDF-CONVITE-007"
       ],
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "plataformas": [
@@ -545,7 +594,12 @@
       "web": {
         "rota": "invite/token-ana-00000000000000000"
       },
-      "como_chegar": "Abrir um link de convite expirado"
+      "como_chegar": "Abrir um link de convite expirado",
+      "criterios": [
+        "RF-IDF-CONVITE-007:C02",
+        "RF-IDF-CONVITE-011:C01",
+        "RF-IDF-CONVITE-011:C02"
+      ]
     },
     {
       "id": "termos",
@@ -563,7 +617,10 @@
       "web": {
         "rota": "account/terms"
       },
-      "como_chegar": "Primeiro login de uma conta nova"
+      "como_chegar": "Primeiro login de uma conta nova",
+      "criterios": [
+        "RF-IDF-AUTH-011:C01"
+      ]
     },
     {
       "id": "perfil-proprio",
@@ -572,7 +629,8 @@
       "rfs": [
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
-        "RF-IDF-FAMILIA-008"
+        "RF-IDF-FAMILIA-008",
+        "RF-IDF-MEMBRO-008"
       ],
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "plataformas": [
@@ -584,7 +642,11 @@
         "rota": "account/profile"
       },
       "estado_movel": "proprioUltimoAdmin",
-      "como_chegar": "Avatar/Seu perfil"
+      "como_chegar": "Avatar/Seu perfil",
+      "criterios": [
+        "RF-IDF-AUTH-010:C01",
+        "RF-IDF-MEMBRO-008:C02"
+      ]
     },
     {
       "id": "excluir-conta",
@@ -642,7 +704,10 @@
         "ios": {
           "estado": "confirmarExcluirContaUltimoAdmin"
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ]
     },
     {
       "id": "sair-conta",
@@ -700,7 +765,10 @@
         "ios": {
           "estado": "confirmarSairContaUltimoAdmin"
         }
-      }
+      },
+      "criterios": [
+        "RF-IDF-AUTH-008:C01"
+      ]
     },
     {
       "id": "login",
@@ -751,7 +819,12 @@
           "compact",
           "large"
         ]
-      }
+      },
+      "criterios": [
+        "RF-IDF-AUTH-002:C01",
+        "RF-IDF-AUTH-002:C02",
+        "RF-IDF-AUTH-009:C01"
+      ]
     },
     {
       "id": "criar-familia",
@@ -776,16 +849,25 @@
           "compact",
           "large"
         ]
-      }
+      },
+      "criterios": [
+        "RF-IDF-AUTH-005:C03",
+        "RF-IDF-FAMILIA-001:C01"
+      ]
     },
     {
       "id": "convite-web",
       "tela": "ConviteWeb",
       "estado": "android",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
       "plataformas": [
         "web"
@@ -819,9 +901,14 @@
       "tela": "ConviteWeb",
       "estado": "ios",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-CONVITE-004:C02",
+        "RF-IDF-CONVITE-009:C01",
+        "RF-IDF-CONVITE-009:C02"
+      ],
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
       "plataformas": [
         "web"
