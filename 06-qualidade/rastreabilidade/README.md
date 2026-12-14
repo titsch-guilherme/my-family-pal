@@ -620,7 +620,7 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 26/26 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | EA 21/21 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md)) |
 | RF-INI-RESUMO-003 | Próxima refeição da família | apps | QRY-GetWeeklyMenu | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `lancheDaNoite` | EA 27/27 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-003.md)) |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 10/10 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 11/11 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
 | RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 3/3 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-005.md)) |
 | RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 4/4 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | EA 13/13 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-007.md)) |
@@ -631,7 +631,7 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
 | RF-INI-ATALHO-001 | Atalhos no Início | apps | QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `comAtalhos` | EA 9/9 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-001.md)) |
-| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | EA 7/7 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-002.md)) |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-002.md)) |
 | RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-003.md)) |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
