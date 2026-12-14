@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T19:15:36. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T08:24:09. Não edite à mão._
 
-## Prontidão atual (2026-12-13)
+## Prontidão atual (2026-12-14)
 
 **47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -48,6 +48,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-14-r17](revisoes/2026-12-14-r17/) | 2026-12-14 | 2026-12-14 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r16](revisoes/2026-12-13-r16/) | 2026-12-13 | 2026-12-13 | Guilherme | 47 | 0 | 0 |
 | [2026-12-13-r15](revisoes/2026-12-13-r15/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
 | [2026-12-12-r13](revisoes/2026-12-12-r13/) | 2026-12-12 | 2026-12-13 | Guilherme | 5 | 0 | 0 |
