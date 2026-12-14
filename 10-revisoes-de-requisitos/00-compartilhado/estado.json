@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-13T19:00:13",
+  "atualizado": "2026-12-13T19:16:05",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -855,6 +855,321 @@
         "RF-APP-NAV-009": "e61562408dae4ddb",
         "RF-APP-NAV-010": "bf5a26f9b0383cf8"
       }
+    },
+    "CT:RF-APP-DADOS-001": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-001 · casos de teste",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bf16b9457fa26f71"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bf16b9457fa26f71"
+    },
+    "CT:RF-APP-DADOS-002": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-002 · casos de teste",
+      "titulo": "Puxar para atualizar",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7868a8278a58e143"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7868a8278a58e143"
+    },
+    "CT:RF-APP-DADOS-003": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-003 · casos de teste",
+      "titulo": "Sem conexão: a tela continua legível",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d35d00ee0661c837"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d35d00ee0661c837"
+    },
+    "CT:RF-APP-DADOS-004": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-004 · casos de teste",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2912d78df52bf0dd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2912d78df52bf0dd"
+    },
+    "CT:RF-APP-DADOS-005": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-005 · casos de teste",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc1c798bb3a54ecc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dc1c798bb3a54ecc"
+    },
+    "CT:RF-APP-NAV-001": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-001 · casos de teste",
+      "titulo": "Destinos principais e ordem padrão",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69ac899031afcda7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "69ac899031afcda7"
+    },
+    "CT:RF-APP-NAV-002": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-002 · casos de teste",
+      "titulo": "Forma da navegação pela largura da janela",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2c002b12424aced5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2c002b12424aced5"
+    },
+    "CT:RF-APP-NAV-003": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-003 · casos de teste",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ebddfb3b2d46a8cc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ebddfb3b2d46a8cc"
+    },
+    "CT:RF-APP-NAV-004": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-004 · casos de teste",
+      "titulo": "Destino atual visível e anunciado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "794aa2943ea32958"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "794aa2943ea32958"
+    },
+    "CT:RF-APP-NAV-005": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-005 · casos de teste",
+      "titulo": "Onde a navegação aparece e onde some",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d74a68b44ae8d78a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d74a68b44ae8d78a"
+    },
+    "CT:RF-APP-NAV-006": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-006 · casos de teste",
+      "titulo": "Selo de atenção num destino",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d8e862edd0f95a50"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d8e862edd0f95a50"
+    },
+    "CT:RF-APP-NAV-007": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-007 · casos de teste",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6aa0499b5e173be6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6aa0499b5e173be6"
+    },
+    "CT:RF-APP-NAV-008": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-008 · casos de teste",
+      "titulo": "Mesma navegação para o dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "02774c58f12f2265"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "02774c58f12f2265"
+    },
+    "CT:RF-APP-NAV-009": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-009 · casos de teste",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b79ef3352082c10"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7b79ef3352082c10"
+    },
+    "CT:RF-APP-NAV-010": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-010 · casos de teste",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r09",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "31c5f2c86eb9d391"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r09",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "31c5f2c86eb9d391"
     }
   },
   "rodadas": [
@@ -954,7 +1269,11 @@
       "rodada": "2026-12-13-r09",
       "gerada_em": "2026-12-13T19:00:13",
       "itens": 66,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T19:16:05",
+      "revisor": "Guilherme",
+      "aprovados": 15,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
