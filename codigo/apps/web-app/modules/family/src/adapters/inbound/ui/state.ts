@@ -73,9 +73,25 @@ export function useMyContext(enabled = true) {
   });
 }
 
+/**
+ * Until when the read models may still be behind a command of this visit. A screen opened in that window can be
+ * refused by a read that has not caught up (E2E journey 03 against dev, 2026-12-14: "Você não tem acesso a esta
+ * família" on the list opened right after creating the family, with nothing left to read it again). In the window a
+ * refused read is tried again with the waits of SETTLE_DELAYS_MS, and the screen stays loading; outside it the
+ * error shows at once, as before.
+ */
+const settlingUntil = new WeakMap<QueryClient, number>();
+
+const whileSettling = (client: QueryClient) => ({
+  retry: (failures: number) => failures < SETTLE_DELAYS_MS.length && Date.now() < (settlingUntil.get(client) ?? 0),
+  retryDelay: (failures: number) => SETTLE_DELAYS_MS[Math.min(failures, SETTLE_DELAYS_MS.length) - 1] ?? 1000,
+});
+
 export function useFamilySummary(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
+  const client = useQueryClient();
   return useQuery({
+    ...whileSettling(client),
     queryKey: familyKeys.family(familyId ?? ''),
     queryFn: ({ signal }) => queries.family(familyId as string, { signal }),
     enabled: !!familyId,
@@ -89,6 +105,7 @@ export function useMembers(familyId: string | undefined) {
   const result = useQuery({
     queryKey: familyKeys.members(familyId ?? ''),
     queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
+    ...whileSettling(client),
     enabled: !!familyId,
     staleTime: heldFresh,
   });
@@ -102,7 +119,9 @@ export function useMembers(familyId: string | undefined) {
 /** Pending invites: admins only (ListPendingInvites answers 403 to others). */
 export function usePendingInvites(familyId: string | undefined, isAdmin: boolean) {
   const { queries } = useFamilyUseCases();
+  const client = useQueryClient();
   return useQuery({
+    ...whileSettling(client),
     queryKey: familyKeys.invites(familyId ?? ''),
     queryFn: ({ signal }) => queries.pendingInvites(familyId as string, { signal }),
     enabled: !!familyId && isAdmin,
@@ -221,18 +240,32 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 /**
  * Reads the module again while the projection catches up (review of PR 141 and PR 146: no fixed waits).
  * - Without an optimistic write: one read now; while no read differs from what was on screen before the command,
- *   another after each wait. With the projection up to date it is one read.
+ *   another after each wait. After the read that shows the change comes one more, a wait later: a command changes
+ *   several read models and they do not arrive together (E2E journey 03 against dev, 2026-12-14: the context had the
+ *   new family and the reads stopped). A query in error keeps the reads going. With the projection up to date it is
+ *   two reads.
+ * - The reads stop when no screen of the module is open any more (review of PR 147); a screen opened after that,
+ *   still inside the window, tries its own refused reads again (`whileSettling`).
  * - With an optimistic write (`written`): the first read comes after the first wait. A read that still brings what
  *   was there before the command is shown with the write applied again, and the next wait follows; the first read
  *   that brings something else is the projection, and it stays. After the last wait the read stays whatever it is.
  */
 const settle = async (client: QueryClient, before: Shown, written: Shown | null): Promise<void> => {
   const read = () => client.invalidateQueries({ queryKey: familyKeys.all });
+  const queries = () => client.getQueryCache().findAll({ queryKey: familyKeys.all });
+  const failing = () => queries().some((query) => query.state.status === 'error');
+  const watched = () => queries().some((query) => query.getObserversCount() > 0);
+  settlingUntil.set(client, Date.now() + SETTLE_DELAYS_MS.reduce((sum, delay) => sum + delay, 0));
   if (!written) await read();
   void (async () => {
+    let seen = false;
     for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
-      const now = shownBy(client);
-      if (!written && [...before].some(([key, was]) => now.has(key) && now.get(key)!.json !== was.json)) return;
+      if (index > 0 && !watched()) return;
+      if (!written) {
+        if (seen && !failing()) return;
+        const now = shownBy(client);
+        seen = seen || [...before].some(([key, was]) => now.has(key) && now.get(key)!.json !== was.json);
+      }
       await wait(delay);
       await read();
       if (!written) continue;

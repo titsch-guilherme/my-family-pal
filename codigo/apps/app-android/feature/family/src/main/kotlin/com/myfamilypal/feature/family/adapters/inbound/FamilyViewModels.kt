@@ -240,6 +240,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             _busy.value = false
             when (result) {
                 is MfpResult.Success -> {
+                    commandDone()
                     onSuccess(result.value)
                     if (leavesScreen) {
                         // The screen is gone for good (left the family, member removed): reading it again would only
@@ -256,6 +257,13 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     companion object {
         /** After a command, the waits before each new read while no read has shown the change. */
         val SETTLE_DELAYS_MS = listOf(1_000L, 2_000L, 4_000L, 8_000L)
+
+        private val commands = java.util.concurrent.atomic.AtomicInteger()
+
+        /** A command of the module succeeded: a list shown again after it may still be read behind (see `refreshOnReturn`). */
+        internal fun commandDone() = commands.incrementAndGet()
+
+        internal fun commandCount() = commands.get()
     }
 }
 
@@ -296,11 +304,19 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     /**
      * The list is shown again (first time, or back from a profile). A profile may have just changed the family
      * (member removed, invite cancelled) and the projection may still hold the old list for a moment, so the list is
-     * read now and, while it still comes as it was, again after 1 and 2 s.
+     * read now and, while it still comes as it was, again after 1 and 2 s. With no command since the list was last
+     * shown there is nothing to wait for, and it is one read (review of PR 147).
      */
     fun refreshOnReturn() {
-        viewModelScope.launch { settle(shown() ?: return@launch reload(), null, SETTLE_DELAYS_MS.take(2)) }
+        val changed = commandCount() != seenCommands
+        seenCommands = commandCount()
+        viewModelScope.launch {
+            val before = shown()
+            if (before == null || !changed) reload() else settle(before, null, SETTLE_DELAYS_MS.take(2))
+        }
     }
+
+    private var seenCommands = commandCount()
 
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
