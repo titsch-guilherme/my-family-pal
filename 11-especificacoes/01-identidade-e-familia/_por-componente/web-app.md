@@ -72,7 +72,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 30 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/web-app.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | [spec](../convites/RF-IDF-CONVITE-015/web-app.md) | implementada | pronta |  |
 | 32 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/web-app.md) | a fazer | bloqueada |  |
-| 33 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/web-app.md) | a fazer | bloqueada |  |
+| 33 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/web-app.md) | a fazer | pronta |  |
 | 34 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/web-app.md) | a fazer | pronta |  |
 | 35 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/web-app.md) | a fazer | pronta |  |
 | 36 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/web-app.md) | a fazer | pronta |  |
