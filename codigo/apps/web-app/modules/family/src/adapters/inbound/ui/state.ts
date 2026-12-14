@@ -155,7 +155,7 @@ const heldFresh = (query: object): number => Math.max((held.get(query) ?? 0) - D
 
 const holdFresh = (client: QueryClient, queryKey: QueryKey): void => {
   const query = client.getQueryCache().find({ queryKey, exact: true });
-  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS[SETTLE_DELAYS_MS.length - 1]!);
+  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS.reduce((sum, ms) => sum + ms, 0));
 };
 
 /**
@@ -202,8 +202,47 @@ export interface Action<A extends unknown[], R> {
 }
 
 /** Runs a command; errors stay in `error` (the screen shows them) and in the outcome. */
-/** When the read model is refetched after a command: now, then while the projection catches up. */
-export const SETTLE_DELAYS_MS: readonly number[] = [800, 3000];
+/** After a command, the waits before each new read while no read has shown the change (DEC-372, as in the app do iOS). */
+export const SETTLE_DELAYS_MS: readonly number[] = [1000, 2000, 4000, 8000];
+
+type Shown = Map<string, { readonly key: QueryKey; readonly data: unknown; readonly json: string }>;
+
+/** What the module's queries hold, to tell a read that brought the change from one that is still behind. */
+const shownBy = (client: QueryClient): Shown =>
+  new Map(
+    client
+      .getQueriesData({ queryKey: familyKeys.all })
+      .filter(([, data]) => data !== undefined)
+      .map(([key, data]) => [JSON.stringify(key), { key, data, json: JSON.stringify(data) }]),
+  );
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Reads the module again while the projection catches up (review of PR 141 and PR 146: no fixed waits).
+ * - Without an optimistic write: one read now; while no read differs from what was on screen before the command,
+ *   another after each wait. With the projection up to date it is one read.
+ * - With an optimistic write (`written`): the first read comes after the first wait. A read that still brings what
+ *   was there before the command is shown with the write applied again, and the next wait follows; the first read
+ *   that brings something else is the projection, and it stays. After the last wait the read stays whatever it is.
+ */
+const settle = async (client: QueryClient, before: Shown, written: Shown | null): Promise<void> => {
+  const read = () => client.invalidateQueries({ queryKey: familyKeys.all });
+  if (!written) await read();
+  void (async () => {
+    for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
+      const now = shownBy(client);
+      if (!written && [...before].some(([key, was]) => now.has(key) && now.get(key)!.json !== was.json)) return;
+      await wait(delay);
+      await read();
+      if (!written) continue;
+      const got = shownBy(client);
+      const behind = [...written].filter(([key, mine]) => before.get(key)?.json !== mine.json && got.get(key)?.json === before.get(key)?.json);
+      if (behind.length === 0 || index === SETTLE_DELAYS_MS.length - 1) return;
+      for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
+    }
+  })();
+};
 
 export interface ActionOptions<A extends unknown[]> {
   /**
@@ -234,12 +273,11 @@ export function useAction<A extends unknown[], R>(
       setBusy(true);
       setError(null);
       try {
+        const before = shownBy(client);
         const result = await perform(...args);
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
-        else await client.invalidateQueries({ queryKey: familyKeys.all });
-        // With an optimistic write, only the last refetch: an early one could still bring the old projection back.
-        for (const delay of optimistic ? SETTLE_DELAYS_MS.slice(-1) : SETTLE_DELAYS_MS) setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.all }), delay);
+        await settle(client, before, optimistic ? shownBy(client) : null);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
