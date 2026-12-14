@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T03:11:59Z",
-  "commit": "47d02a0efbc739a21e0036fb02fb60ce3711893b",
+  "gerado_em": "2026-12-14T03:14:24Z",
+  "commit": "2eb9da12abe523ab0c591d8e468827ac2c9d3aa7",
   "itens": [
     {
       "grupo": "PROD",
@@ -17,7 +17,7 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          457
+          456
         ]
       ],
       "criterio": "",
@@ -38,7 +38,7 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          458
+          457
         ]
       ],
       "criterio": "",
@@ -59,34 +59,13 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          459
+          458
         ]
       ],
       "criterio": "",
       "notas": [],
       "chave": "BKL:BL-IDF-PERFIL-01",
       "hash": "10c07908c65452e8"
-    },
-    {
-      "grupo": "PROD",
-      "id": "BL-IDF-SOBRE-01",
-      "titulo": "FAQ remoto editável no backoffice, sem nova versão do app",
-      "modulo": "01-identidade-e-familia",
-      "origem": "Sugestão de IDF-P-20 (2026-12-13)",
-      "data": "2026-12-13",
-      "descricao": "**FAQ remoto** editável no backoffice, sem nova versão do app",
-      "estado": "proposto",
-      "estado_texto": "proposto; só se a rodada aceitar o FAQ dentro do app",
-      "links": [
-        [
-          "08-governanca/backlog/README.md",
-          455
-        ]
-      ],
-      "criterio": "",
-      "notas": [],
-      "chave": "BKL:BL-IDF-SOBRE-01",
-      "hash": "e34943f46975a7b5"
     },
     {
       "grupo": "PROD",
@@ -101,7 +80,7 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          456
+          455
         ]
       ],
       "criterio": "",

@@ -225,6 +225,13 @@ class FamilyScreenContentTest {
     }
 
     @Test
+    fun `(RF-IDF-MEMBRO-009) C01 editar nome abre o campo com a ajuda do catálogo`() {
+        member(World(), "m-lia1")
+        compose.onNodeWithText("Editar nome").performScrollTo().performClick()
+        exists("Aparece para toda a família. Até 60 caracteres.")
+    }
+
+    @Test
     fun `(RF-IDF-MEMBRO-004) C01 perfil sem conta explica o vínculo e oferece "Compartilhar convite de vínculo"`() {
         member(World(), "m-lia1")
         exists("Se Lia tiver uma conta Google, compartilhe um convite de vínculo", substring = true)

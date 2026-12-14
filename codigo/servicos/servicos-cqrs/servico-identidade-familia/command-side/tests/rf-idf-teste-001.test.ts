@@ -92,6 +92,20 @@ describe('RF-IDF-TESTE-001: criar conta de teste por API', () => {
   });
 });
 
+describe('RF-IDF-TESTE-002: a conta de teste é uma conta como as outras', () => {
+  it('[RF-IDF-TESTE-002] C03 Sessão igual à de qualquer conta: a conta de teste usa os mesmos comandos, com a família e o papel de qualquer conta', async () => {
+    const h = await harness();
+    const account = await h.create();
+    await h.as(account.userId, account.email, 'RegisterUserAccount', { termsVersion: TERMS });
+    const created = await h.as(account.userId, account.email, 'CreateFamily', { name: 'Família de Teste' });
+    const family = h.repo.families.get(created.familyId as string);
+    expect(family?.name).toBe('Família de Teste');
+    // Who creates the family is its administrator, test account or not.
+    expect(family?.members.map((member) => ({ id: member.memberId, role: member.role, userId: member.userId }))).toEqual([{ id: created.memberId, role: 'admin', userId: account.userId }]);
+    expect((await h.repo.getUser(account.userId))?.email).toBe(account.email);
+  });
+});
+
 describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   it('com o toggle desligado, criar e apagar respondem 403 mesmo com a chave certa (RN-IDF-TESTE-004)', async () => {
     const h = await harness({ enabled: false });

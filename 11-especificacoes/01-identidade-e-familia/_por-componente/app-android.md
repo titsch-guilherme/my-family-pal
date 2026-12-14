@@ -41,7 +41,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | [spec](../autenticacao-google/RF-IDF-AUTH-001/app-android.md) | implementada | pronta |  |
-| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-android.md) | implementada | pronta |  |
+| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-android.md) | a atualizar | pronta |  |
 | 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-android.md) | a atualizar | pronta |  |
 | 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-android.md) | a atualizar | pronta |  |
 | 5 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/app-android.md) | implementada | pronta |  |
@@ -85,5 +85,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-android.md) | a fazer | pronta |  |
 | 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-android.md) | a fazer | pronta |  |
 | 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-android.md) | a fazer | pronta |  |
-| 46 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/app-android.md) | a fazer | bloqueada |  |
-| 47 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-android.md) | a fazer | pronta |  |
+| 46 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/app-android.md) | a fazer | bloqueada |  |
+| 47 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/app-android.md) | a fazer | bloqueada |  |
+| 48 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/app-android.md) | a fazer | bloqueada |  |
+| 49 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/app-android.md) | a fazer | bloqueada |  |
+| 50 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/app-android.md) | a fazer | bloqueada |  |
+| 51 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/app-android.md) | a fazer | bloqueada |  |
+| 52 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/app-android.md) | a fazer | bloqueada |  |
+| 53 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/app-android.md) | a fazer | bloqueada |  |
+| 54 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/app-android.md) | a fazer | bloqueada |  |
+| 55 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-android.md) | a fazer | pronta |  |

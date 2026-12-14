@@ -67,12 +67,16 @@ describe('environment config (RF-IDF-TESTE-003)', () => {
     expect(() => validate({ ...configs.prod, auth: { ...configs.prod.auth, testAccounts: true } })).toThrow(/never has E2E test accounts/);
   });
 
-  it('the flag catalog deploys password sign-in on in dev and off in prod, and its lock forbids prod', () => {
+  it('(RF-IDF-SENHA-009) C04 the flag catalog deploys password sign-in on in dev and off in prod, and prod may turn it on later (ADR-0071)', () => {
     const catalog = readFlagCatalog();
-    expect(flagValues(catalog, 'dev')['auth.password-sign-in.enabled']).toBe(true);
-    expect(flagValues(catalog, 'prod')['auth.password-sign-in.enabled']).toBe(false);
-    const forced = catalog.map((flag) => ({ ...flag, environments: { ...flag.environments, prod: true } }));
-    expect(() => flagValues(forced, 'prod')).toThrow(/locked off in prod/);
+    for (const key of ['auth.password-sign-in.enabled', 'auth_password_sign_in_ui_enabled']) {
+      expect(flagValues(catalog, 'dev')[key]).toBe(true);
+      expect(flagValues(catalog, 'prod')[key]).toBe(false);
+    }
+    const turnedOn = catalog.map((flag) => ({ ...flag, environments: { ...flag.environments, prod: true } }));
+    expect(flagValues(turnedOn, 'prod')['auth.password-sign-in.enabled']).toBe(true);
+    // The lock mechanism itself still holds for other flags.
+    expect(() => flagValues([{ key: 'x', source: 'appconfig', default: false, environments: { prod: true }, locked: { prod: false } }], 'prod')).toThrow(/locked off in prod/);
   });
 });
 
@@ -105,7 +109,6 @@ describe('E2E test accounts in dev (RF-IDF-TESTE-001 to 004)', () => {
       expect(variables.TEST_ACCOUNTS).toBe('enabled');
       expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
     }
-    identity.hasResourceProperties('AWS::Cognito::UserPool', { AdminCreateUserConfig: { AllowAdminCreateUserOnly: true } });
   });
 
   it('exposes the test account commands without the JWT authorizer, with the key from Secrets Manager', () => {
@@ -139,14 +142,10 @@ describe('E2E test accounts in dev (RF-IDF-TESTE-001 to 004)', () => {
   });
 });
 
-describe('prod has no test account and no password sign-in (RF-IDF-TESTE-003)', () => {
+describe('prod has no test account (RF-IDF-TESTE-003)', () => {
   const { api, identity, service } = synth('prod');
 
-  it('keeps the app clients on Google only and the triggers closed', () => {
-    for (const client of Object.values(identity.findResources('AWS::Cognito::UserPoolClient')) as { Properties: { ExplicitAuthFlows?: string[] } }[]) {
-      expect(client.Properties.ExplicitAuthFlows ?? []).not.toContain('ALLOW_USER_PASSWORD_AUTH');
-      expect(client.Properties.ExplicitAuthFlows ?? []).not.toContain('ALLOW_USER_SRP_AUTH');
-    }
+  it('(RF-IDF-TESTE-003) C01 the triggers never accept test accounts in prod', () => {
     for (const fn of ['mfp-prod-identidade-familia-presignup', 'mfp-prod-identidade-familia-pretoken']) {
       expect(variablesOf(identity, fn).TEST_ACCOUNTS).toBeUndefined();
     }
@@ -185,6 +184,81 @@ describe('web-app token handler (RF-IDF-AUTH-006)', () => {
       expect(variables.REDIRECT_URIS).toBe(configs[name].auth.callbacks.web.join(','));
       expect(variables.REDIRECT_URIS).toContain(`${configs[name].domain.origin}/app/auth/callback`);
       expect(variables.TEST_ACCOUNTS).toBe(name === 'dev' ? 'enabled' : undefined);
+    }
+  });
+});
+
+// Product e-mail and password sign-in in both environments, held by the flag (ADR-0071).
+describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
+  const pools = { dev: synth('dev').identity, prod: synth('prod').identity };
+
+  it('(RF-IDF-SENHA-003) C01 every app client has the password flow of the API, with no SRP and managed login on Google only', () => {
+    for (const identity of Object.values(pools)) {
+      const clients = Object.values(identity.findResources('AWS::Cognito::UserPoolClient')) as { Properties: { ExplicitAuthFlows?: string[]; SupportedIdentityProviders: unknown[]; PreventUserExistenceErrors: string } }[];
+      expect(clients).toHaveLength(3);
+      for (const client of clients) {
+        expect(client.Properties.ExplicitAuthFlows).toEqual(expect.arrayContaining(['ALLOW_USER_PASSWORD_AUTH', 'ALLOW_REFRESH_TOKEN_AUTH']));
+        expect(client.Properties.ExplicitAuthFlows).not.toContain('ALLOW_USER_SRP_AUTH');
+        expect(client.Properties.SupportedIdentityProviders).toHaveLength(1);
+        // RN-IDF-SENHA-007: no error tells whether an e-mail has an account.
+        expect(client.Properties.PreventUserExistenceErrors).toBe('ENABLED');
+      }
+    }
+  });
+
+  it('(RF-IDF-SENHA-001) C02 (RF-IDF-SENHA-002) self sign-up waits for an e-mailed code; (RF-IDF-SENHA-005) C01 10+ characters, no composition rule', () => {
+    for (const identity of Object.values(pools)) {
+      identity.hasResourceProperties('AWS::Cognito::UserPool', {
+        AdminCreateUserConfig: { AllowAdminCreateUserOnly: false },
+        AutoVerifiedAttributes: ['email'],
+        VerificationMessageTemplate: Match.objectLike({ DefaultEmailOption: 'CONFIRM_WITH_CODE' }),
+        Policies: { PasswordPolicy: Match.objectLike({ MinimumLength: 10, RequireLowercase: false, RequireUppercase: false, RequireNumbers: false, RequireSymbols: false }) },
+        AccountRecoverySetting: { RecoveryMechanisms: [{ Name: 'verified_email', Priority: 1 }] },
+        // RN-IDF-SENHA-009: an e-mail change waits for its code, so the e-mail of a user is always a verified one.
+        UserAttributeUpdateSettings: { AttributesRequireVerificationBeforeUpdate: ['email'] },
+      });
+    }
+  });
+
+  it('(RF-IDF-SENHA-002) codes come from the Cognito sender in dev and from no-reply@my-family-pal.com through SES in prod', () => {
+    pools.dev.hasResourceProperties('AWS::Cognito::UserPool', { EmailConfiguration: { EmailSendingAccount: 'COGNITO_DEFAULT' } });
+    pools.prod.hasResourceProperties('AWS::Cognito::UserPool', {
+      EmailConfiguration: Match.objectLike({ EmailSendingAccount: 'DEVELOPER', From: 'My Family Pal <no-reply@my-family-pal.com>' }),
+    });
+  });
+
+  it('(RF-IDF-SENHA-009) C02 the triggers read the flag in both environments; pre sign-up verifies the service signature', () => {
+    for (const [name, identity] of Object.entries(pools)) {
+      for (const fn of [`mfp-${name}-identidade-familia-presignup`, `mfp-${name}-identidade-familia-pretoken`]) {
+        expect(variablesOf(identity, fn).FLAGS_APPCONFIG_APPLICATION).toBeDefined();
+      }
+      identity.hasResourceProperties('AWS::SecretsManager::Secret', { Name: `mfp/${name}/identity/sign-up-signing-key`, GenerateSecretString: Match.objectLike({ PasswordLength: 64 }) });
+      const variables = variablesOf(identity, `mfp-${name}-identidade-familia-presignup`);
+      expect(JSON.stringify(variables.SIGN_UP_KEY_SECRET_ID)).toContain('SignUpKey');
+      expect(variablesOf(identity, `mfp-${name}-identidade-familia-pretoken`).SIGN_UP_KEY_SECRET_ID).toBeUndefined();
+    }
+  });
+
+  it('(RF-IDF-SENHA-009) C02 pre authentication and custom message triggers hold every password path to the flag', () => {
+    for (const [name, identity] of Object.entries(pools)) {
+      identity.hasResourceProperties('AWS::Cognito::UserPool', {
+        LambdaConfig: Match.objectLike({ PreAuthentication: Match.anyValue(), CustomMessage: Match.anyValue(), PreSignUp: Match.anyValue() }),
+      });
+      for (const fn of ['preauth', 'custommessage']) {
+        expect(variablesOf(identity, `mfp-${name}-identidade-familia-${fn}`).FLAGS_APPCONFIG_APPLICATION).toBeDefined();
+      }
+    }
+  });
+
+  it('(RF-IDF-SENHA-008) C01 only pre sign-up may list, link and delete users, and only in user pools', () => {
+    for (const identity of Object.values(pools)) {
+      identity.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminLinkProviderForUser', 'cognito-idp:AdminDeleteUser'], Resource: Match.not('*') }),
+          ]),
+        },
+      });
     }
   });
 });

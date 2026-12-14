@@ -3,7 +3,7 @@ id: RN-IDF-AUTH
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
-atualizado: 2026-12-07
+atualizado: 2026-12-14
 ---
 
 # regras-de-negocio — autenticacao-google
@@ -12,8 +12,8 @@ atualizado: 2026-12-07
 
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
-| RN-IDF-AUTH-001 | O único meio de login é a conta Google. Não há e-mail/senha nem outros provedores nesta fase (e-mail e senha, vínculo e criação de senha estão no backlog, `BL-IDF-AUTH-01` a `-03`, por causa da Diretriz 4.8 da App Store; PQ-059). | pedido (iteração 1) | RF-IDF-AUTH-002, RF-IDF-AUTH-003 |
-| RN-IDF-AUTH-002 | Um usuário é identificado pela conta Google. A mesma conta Google é o mesmo usuário em todos os dispositivos e no web-app. | pedido | RF-IDF-AUTH-003, RF-IDF-AUTH-009 |
+| RN-IDF-AUTH-001 | Os meios de login são a conta Google e, quando o toggle está ligado, e-mail e senha (`RN-IDF-SENHA-011`, capacidade `autenticacao-email-senha`). Não há outros provedores nesta fase (criar senha para conta Google e Sign in with Apple seguem no backlog, `BL-IDF-AUTH-03` e `-04`; Diretriz 4.8 da App Store, PQ-059). | pedido (iteração 1); revisto em 2026-12-14 (`DEC-350`) | RF-IDF-AUTH-002, RF-IDF-AUTH-003 |
+| RN-IDF-AUTH-002 | Um usuário é identificado pela conta do app (Google ou e-mail e senha, ligadas pelo e-mail confirmado conforme `RN-IDF-SENHA-009`). A mesma conta é o mesmo usuário em todos os dispositivos e no web-app. | pedido | RF-IDF-AUTH-003, RF-IDF-AUTH-009 |
 | RN-IDF-AUTH-003 | No primeiro login, a conta do usuário é criada com nome, e-mail e foto da conta Google. O nome exibido na família pode ser alterado depois (`RN-IDF-MEMBRO-010`). | pedido | RF-IDF-AUTH-004 |
 | RN-IDF-AUTH-004 | O login não cria família. Família só é criada por ação explícita do usuário (`RF-IDF-FAMILIA-001`) ou o usuário entra em uma pelo aceite de convite. | (decidido em 2026-12-07, PQ-022) | RF-IDF-AUTH-004, RF-IDF-AUTH-005 |
 | RN-IDF-AUTH-005 | Toda tela do app, exceto a introdução, a tela de aceite de convite e as páginas legais, exige sessão válida. Usuário com sessão e sem família só acessa a tela "Criar sua família" e o próprio perfil. | pedido + (decidido em 2026-12-07, PQ-022) | RF-IDF-AUTH-005 |
