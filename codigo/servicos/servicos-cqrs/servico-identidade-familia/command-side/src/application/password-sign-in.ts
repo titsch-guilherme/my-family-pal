@@ -11,7 +11,7 @@ import {
 import { DomainError, ForbiddenError, ValidationError } from '@mfp/service-kit/errors';
 import { assertPasswordAllowed } from '../domain/password-policy.ts';
 import type { Clock } from '../ports/identity-repository.ts';
-import type { CodeRequestCounter, PasswordAccounts, PasswordSignInFlag, SignUpSigner } from '../ports/password-accounts.ts';
+import type { AccountNotices, CodeRequestCounter, PasswordAccounts, PasswordSignInFlag, SignUpSigner } from '../ports/password-accounts.ts';
 
 /** RN-IDF-SENHA-008: code requests per e-mail. */
 export const MAX_CODE_REQUESTS_PER_HOUR = 5;
@@ -21,6 +21,9 @@ export interface PasswordSignInDeps {
   readonly accounts: PasswordAccounts;
   readonly enabled: PasswordSignInFlag;
   readonly counter: CodeRequestCounter;
+  readonly notices: AccountNotices;
+  /** Where a notice that could not be sent goes (never with the address). */
+  readonly log?: (entry: Readonly<Record<string, string>>) => void;
   readonly sign: SignUpSigner;
   readonly clock: Clock;
 }
@@ -40,6 +43,8 @@ const assertNotReserved = (email: string): void => {
   }
 };
 
+const errorName = (error: unknown): string => (error instanceof Error ? error.name : 'unknown');
+
 const disabled = () => new ForbiddenError('E-mail and password sign-in is disabled in this environment.', 'password-sign-in-disabled');
 
 export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
@@ -47,12 +52,20 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
     if (!(await deps.enabled())) throw disabled();
   };
 
-  /** Counts by a keyed hash of the e-mail: the table never holds the address. */
+  /**
+   * Counts by a keyed hash of the e-mail: the table never holds the address. A sliding hour (cr01 IDF-015): the requests
+   * of the current clock hour plus the previous hour's, weighted by how much of it is still inside the last 60 minutes.
+   * A fixed hour alone let 5 requests at the end of one hour and 5 more at the start of the next go through.
+   */
   const admitCode = async (email: string) => {
     const now = deps.clock.now().getTime();
-    const windowStart = new Date(now - (now % CODE_WINDOW_MS));
+    const elapsed = now % CODE_WINDOW_MS;
+    const windowStart = new Date(now - elapsed);
+    const previousStart = new Date(windowStart.getTime() - CODE_WINDOW_MS);
     const key = await deps.sign(`mfp-code-limit:v1:${email}`);
-    if ((await deps.counter.hit(key, windowStart, CODE_WINDOW_MS)) > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
+    const [current, previous] = await Promise.all([deps.counter.hit(key, windowStart, CODE_WINDOW_MS), deps.counter.count(key, previousStart)]);
+    const estimate = current + previous * ((CODE_WINDOW_MS - elapsed) / CODE_WINDOW_MS);
+    if (estimate > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
   };
 
   /** Client metadata the custom message trigger checks before it sends a resend or reset code (DEC-353). */
@@ -89,14 +102,20 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
       await admitCode(email);
       const issuedAt = String(deps.clock.now().getTime());
       const signature = await deps.sign(signUpSignaturePayload(email, issuedAt));
-      await deps.accounts.signUp({
+      const outcome = await deps.accounts.signUp({
         email,
         password: body.password,
         displayName: body.displayName,
         locale: body.locale,
         clientMetadata: { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: signature },
       });
-      // `exists`: no hint on the screen; the "you already have an account" e-mail comes with the catalog texts.
+      // `exists`: no hint on the screen; the owner gets the "you already have an account" e-mail, which counted in the
+      // code limit above (RN-IDF-SENHA-003, -008). A failed send changes nothing in the answer.
+      if (outcome === 'exists') {
+        await deps.notices.accountExists(email, body.locale).catch((error: unknown) => {
+          (deps.log ?? ((entry) => console.warn(JSON.stringify(entry))))({ level: 'warn', msg: 'account exists e-mail not sent', reason: errorName(error) });
+        });
+      }
       return { codeSent: true };
     },
 

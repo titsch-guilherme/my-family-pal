@@ -133,14 +133,16 @@ export const confirmWaitlistEmail =
       return 'confirmed';
     });
 
+/** Re-reads the entry by the token on each attempt, so a removal racing a resend or a confirmation still succeeds (cr01 LND-008). */
 export const leaveWaitlist =
   (deps: WaitlistDeps) =>
-  async (cmd: { readonly token: string; readonly meta: EventMetadata }): Promise<LeaveOutcome> => {
-    const found = await deps.entries.findByTokenHash(deps.keys.hashToken(cmd.token));
-    if (!found || found.kind !== 'leave') return 'unknown';
-    await removeEntry(deps, found.entry, 'left', cmd.meta);
-    return 'removed';
-  };
+  (cmd: { readonly token: string; readonly meta: EventMetadata }): Promise<LeaveOutcome> =>
+    retryOnConcurrentChange(async () => {
+      const found = await deps.entries.findByTokenHash(deps.keys.hashToken(cmd.token));
+      if (!found || found.kind !== 'leave') return 'unknown';
+      await removeEntry(deps, found.entry, 'left', cmd.meta);
+      return 'removed';
+    });
 
 const removeEntry = (deps: WaitlistDeps, entry: WaitlistEntry, reason: RemovalReason, meta: EventMetadata) =>
   deps.entries.remove({ entry, events: [removed(entry, reason, deps.ids.next(), deps.clock.now())], meta });
@@ -148,9 +150,10 @@ const removeEntry = (deps: WaitlistDeps, entry: WaitlistEntry, reason: RemovalRe
 /** SES said the address is gone (permanent bounce) or the person complained: delete it (ADR-0037 §2). */
 export const removeRejectedAddress =
   (deps: WaitlistDeps) =>
-  async (cmd: { readonly email: string; readonly reason: 'bounced' | 'complained'; readonly meta: EventMetadata }): Promise<LeaveOutcome> => {
-    const entry = await deps.entries.findByEmailHash(deps.keys.hashEmail(normalizeEmail(cmd.email)));
-    if (!entry) return 'unknown';
-    await removeEntry(deps, entry, cmd.reason, cmd.meta);
-    return 'removed';
-  };
+  (cmd: { readonly email: string; readonly reason: 'bounced' | 'complained'; readonly meta: EventMetadata }): Promise<LeaveOutcome> =>
+    retryOnConcurrentChange(async () => {
+      const entry = await deps.entries.findByEmailHash(deps.keys.hashEmail(normalizeEmail(cmd.email)));
+      if (!entry) return 'unknown';
+      await removeEntry(deps, entry, cmd.reason, cmd.meta);
+      return 'removed';
+    });
