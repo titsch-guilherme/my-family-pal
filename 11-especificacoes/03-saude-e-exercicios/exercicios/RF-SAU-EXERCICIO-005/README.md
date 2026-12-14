@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-005
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)

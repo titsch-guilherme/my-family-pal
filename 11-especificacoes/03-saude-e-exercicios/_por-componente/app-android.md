@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-SAU
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-android` — 03-saude-e-exercicios
@@ -68,7 +68,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 19 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/app-android.md) | implementada | pronta |  |
 | 20 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/app-android.md) | implementada | pronta |  |
 | 21 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/app-android.md) | implementada | pronta |  |
-| 22 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/app-android.md) | implementada | pronta |  |
+| 22 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/app-android.md) | a atualizar | pronta |  |
 | 23 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/app-android.md) | implementada | pronta |  |
 | 24 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/app-android.md) | implementada | pronta |  |
 | 25 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/app-android.md) | implementada | pronta |  |
@@ -76,7 +76,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 27 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/app-android.md) | implementada | pronta |  |
 | 28 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/app-android.md) | implementada | pronta |  |
 | 29 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/app-android.md) | implementada | pronta |  |
-| 30 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/app-android.md) | implementada | pronta |  |
+| 30 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/app-android.md) | a atualizar | pronta |  |
 | 31 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | implementada | pronta |  |
 | 32 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/app-android.md) | implementada | pronta |  |
 | 33 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/app-android.md) | implementada | pronta |  |
