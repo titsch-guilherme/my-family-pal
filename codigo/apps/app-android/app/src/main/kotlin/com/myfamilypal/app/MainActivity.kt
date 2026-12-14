@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
             // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
             androidx.compose.runtime.LaunchedEffect(session?.userId) {
-                preferencesSync.onSession(session != null)
+                preferencesSync.onSession(session?.userId)
                 // What the device kept belongs to the account signed in (cr01 CMP-001); then what waited is sent.
                 sessionDataCleanup.onSession(session?.userId)
                 sessionObservers.forEach { it.onSession(session != null) }

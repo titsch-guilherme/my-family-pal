@@ -72,7 +72,7 @@ struct AboutWorld {
 
     @Test("[RF-IDF-SOBRE-001] C02 Abrir a tela Sobre o app: the route opens inside Family and back returns to it")
     func opensInsideFamily() {
-        let router = AppRouter(defaults: UserDefaults(suiteName: "about-c02")!)
+        let router = AppRouter()
         router.go(to: .familyAbout)
         #expect(router.selectedTab == .family)
         #expect(router.familyPath == [.familyAbout])
@@ -82,7 +82,7 @@ struct AboutWorld {
 
     @Test("[RF-IDF-SOBRE-001] C03 Telas grandes: About is the detail of the list-detail, with its own stack")
     func wideDetail() {
-        let router = AppRouter(defaults: UserDefaults(suiteName: "about-c03")!)
+        let router = AppRouter()
         router.go(to: .familyAboutLicense(id: "Lucide@0.468.0"))
         #expect(router.familyPath == [.familyAbout, .familyAboutLicenses, .familyAboutLicense(id: "Lucide@0.468.0")])
         #expect(router.familyPath.first == .familyAbout)

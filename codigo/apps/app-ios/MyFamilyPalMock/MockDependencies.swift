@@ -28,16 +28,20 @@ extension AppDependencies {
         let config = AppConfig.fromBundle(bundle)
         let environment = config.environment
         let persona = launchArgument("mfp.persona") ?? "admin"
+        // Estado do protótipo Inicio nos testes E2E e nas demonstrações (`mfp.inicio`, ex. `familiaNova`).
+        let homeState = launchArgument("mfp.inicio")
         // The prototypes' clock (8 Dec 2026, 8:14) so the health screens match the sample data.
         let clock = FakeWorkoutsGateway.prototypeClock()
-        return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"),
+        let sessionProvider = InMemorySessionProvider(defaultsKey: "mfp.session.user")
+        return AppDependencies(config: config, session: sessionProvider,
                                available: MFPNavigation.Tab.defaultOrder,
                                launchLink: launchArgument("mfp.link").flatMap { URL(string: $0) },
-                               offline: launchArgument("mfp.offline") == "1") { _, session, data in
+                               offline: launchArgument("mfp.offline") == "1",
+                               preferences: { _ in DeviceMemberPreferences(session: sessionProvider) }) { _, session, data in
             FeatureModules(
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
-                home: HomeModule(repository: FakeHomeRepository()),
+                home: HomeModule(gateway: FakeHomeGateway(state: homeState), clock: { FakeHomeGateway.timeOf(homeState) }),
                 foods: .fake(),
                 recipes: .fake(),
                 menu: .fake(),
@@ -57,5 +61,24 @@ extension AppDependencies {
             if bare == key, i + 1 < arguments.count { return arguments[i + 1] }
         }
         return UserDefaults.standard.string(forKey: key)
+    }
+}
+
+/// Member preferences of the Mock variant (ADR-0051): the "service" is this device's `UserDefaults`, one entry per
+/// member of the simulated session, so they survive relaunching the app in the E2E tests like the real service does.
+struct DeviceMemberPreferences: PreferencesBackend, @unchecked Sendable {
+    let session: InMemorySessionProvider
+    private var defaults: UserDefaults { .standard }
+
+    private func key() async -> String { "mfp.mock.preferences.\(await session.currentSession()?.userId ?? "none")" }
+
+    func load() async throws -> MemberPreferences {
+        guard let data = defaults.data(forKey: await key()) else { return MemberPreferences() }
+        return (try? JSONDecoder().decode(MemberPreferences.self, from: data)) ?? MemberPreferences()
+    }
+
+    func save(_ update: PreferencesUpdate) async throws {
+        let next = try await load().applying(update)
+        defaults.set(try JSONEncoder().encode(next), forKey: await key())
     }
 }

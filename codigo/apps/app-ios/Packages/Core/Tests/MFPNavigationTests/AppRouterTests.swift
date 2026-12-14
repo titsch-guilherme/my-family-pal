@@ -5,8 +5,7 @@ import Testing
 /// Main navigation state on iOS (RF-APP-NAV-001, -002, -003, -005, -007 and -010; 00-compartilhado).
 @MainActor @Suite struct AppRouterTests {
     private func router() -> AppRouter {
-        let defaults = UserDefaults(suiteName: "mfp.tests.\(UUID().uuidString)")!
-        let r = AppRouter(defaults: defaults)
+        let r = AppRouter()
         r.go(to: .home)
         return r
     }

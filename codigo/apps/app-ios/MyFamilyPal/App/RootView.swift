@@ -29,6 +29,10 @@ struct RootView: View {
             }
         }
         .task { await dependencies.launch() }
+        // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
+        .onChange(of: router.entry == nil) { _, inMainArea in
+            if inMainArea { Task { await dependencies.connectPreferences() } }
+        }
         .fullScreenCover(item: inviteBinding) { invite in
             // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão: tela de entrada do
             // protótipo, sem barra; as ações do próprio convite levam ao app.
@@ -141,7 +145,10 @@ struct RootView: View {
         switch d {
         case .home:
             NavigationStack {
-                rootScreen(title: AppText.navHome) { dependencies.home.makeRootView() }
+                // The Home draws its own TopBar (greeting, date, "Atualizar" and the avatar).
+                dependencies.home.makeRootView(model: dependencies.homeModel, navigator: router, shortcuts: router.homeShortcuts,
+                                               launched: dependencies.homeLaunched, reselections: router.reselections)
+                    .toolbar(.hidden, for: .navigationBar)
             }
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
@@ -295,17 +302,7 @@ struct RootView: View {
     private func glyph(_ d: Destination) -> String { d.glyph }
     private func module(_ d: Destination) -> MfpModule? { d.module }
 
-    private func sectionLabel(_ route: MFPNavigation.Route) -> String {
-        switch route {
-        case .menu: AppText.navMenuSection
-        case .recipes: AppText.navRecipes
-        case .diary: AppText.navDiary
-        case .foods: AppText.navFoods
-        case .workouts: AppText.navWorkoutsSection
-        case .goals: AppText.navGoals
-        default: AppText.navMeasurements
-        }
-    }
+    private func sectionLabel(_ route: MFPNavigation.Route) -> String { route.sectionLabel }
 
     private var inviteBinding: Binding<InviteItem?> {
         Binding(get: { router.pendingInviteToken.map(InviteItem.init(token:)) },
