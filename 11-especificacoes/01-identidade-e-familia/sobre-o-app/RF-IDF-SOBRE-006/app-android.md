@@ -49,6 +49,15 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| SobreApp | compact | sem navegação | 1 | — | — | o próprio |
+| SobreApp | medium | NavigationRail | 1 | — | — | o próprio |
+| SobreApp | expanded | NavigationRail | 1 | — | — | o próprio |
+| SobreApp | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -108,6 +117,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-218** (2026-12-13): **Capturas do Sobre o app no Android e no iOS.** Com a lista de exemplo igual à do protótipo, o símbolo da marca sem o ladrilho e o cartão das fontes de dados sem os 8 dp a mais do mínimo de toque do Material (o botão `Small` já garante 48 dp; a correção fica no cartão do Sobre para não mexer nas telas do 03 que usa… _(vigente (confirmada por Guilherme em 2026-12-13: protótipo SobreApp sincronizado e aprovado na r18; registro autorizado por ele em 2026-12-14 00:38 UTC))_
 - **DEC-219** (2026-12-14): **Captura do FAQ aberto no Android escuro aceita por exceção.** `and-sobre-faq-aberta-compact-escuro-nativo.png` (SobreApp `faqAberta`, compact, tema escuro) fica em 94,9%. Medidas, cores e quebras de linha batem com o protótipo aprovado na r18; a diferença é a rasterização do texto do Android no tema escuro, e a me…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 

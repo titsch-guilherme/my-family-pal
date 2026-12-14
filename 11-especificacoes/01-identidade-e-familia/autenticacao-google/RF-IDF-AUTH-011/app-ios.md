@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-011-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 6f08f756ad321347
-atualizado: 2026-12-13
+base: 2817145df0de9a53
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-AUTH-011 · app-ios — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -55,6 +55,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [Termos](../../../../05-design/telas/3-aprovado/identidade-e-familia/Termos/README.md) | `primeiroAcesso`, `novaVersao`, `recusou` | compact, medium, expanded, large | [Termos.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Termos/Termos.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Termos | compact | sem navegação | 1 | — | — | o próprio |
+| Termos | medium | sem navegação | 1 | — | — | o próprio |
+| Termos | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| Termos | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -95,6 +104,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-150** (2026-12-13): "Sobre o app" (r13 do 01, IDF-P-20 e IDF-P-21): o FAQ vai empacotado no app, no catálogo de textos (grupo `about`); a lista de licenças é gerada no build com AboutLibraries (Android), LicensePlist (iOS) e um plugin de licenças do webpack (web-app), com ADR antes do código; Termos e Política abrem a landing do mesmo…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -139,7 +149,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Primeiro acesso` | `90ff3141539beddb` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Tela | `identidade-e-familia/Termos` | `8e122878645c8ee7` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -168,3 +178,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

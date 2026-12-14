@@ -204,6 +204,11 @@ class IrmaoRegraTest(unittest.TestCase):
         res = analisar(self.head, None, irmaos=irmaos)
         self.assertNotIn("regra", checagens(res))
 
+    def test_size_rules_are_skipped_for_a_desktop_only_module(self):
+        self.head["Perfil"]["celulas"]["proprio@compact"]["nav"] = "rail"
+        res = cp.Analise({"telas": self.head}, None, {}, [], {}, regras_de_tamanho=False).tudo()
+        self.assertNotIn("regra", checagens(res))
+
     def test_dock_button_must_follow_the_size(self):
         self.head["Perfil"]["celulas"]["proprio@medium"]["dock"] = "total"
         self.assertEqual(checagens(analisar(self.head, None), True), ["regra"])

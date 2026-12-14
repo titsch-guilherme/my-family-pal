@@ -35,6 +35,15 @@ class MfpNavState(start: MfpRoute) {
     var reselections: Int by mutableIntStateOf(0)
         private set
 
+    /**
+     * The same count, per destination: what a root screen of [destination] reads (`LocalDestinationReselections`). A
+     * screen only ever sees its own destination's count, so a tap on another destination never scrolls it when it comes
+     * back (CMP-008 of cr01).
+     */
+    private val reselectionsBy = androidx.compose.runtime.mutableStateMapOf<MfpDestination, Int>()
+
+    fun reselectionsOf(destination: MfpDestination): Int = reselectionsBy[destination] ?: 0
+
     init {
         navigate(start)
     }
@@ -95,6 +104,7 @@ class MfpNavState(start: MfpRoute) {
             while (stack.lastIndex > rootIndex) stack.removeAt(stack.lastIndex)
         } else {
             reselections++
+            reselectionsBy[destination] = reselectionsOf(destination) + 1
         }
     }
 

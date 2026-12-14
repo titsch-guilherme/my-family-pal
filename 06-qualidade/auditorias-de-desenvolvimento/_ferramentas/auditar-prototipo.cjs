@@ -135,13 +135,17 @@ function classificar(texto, T) {
 }
 
 // ---------------------------------------------------------------- o que roda dentro da página
-function examinar() {
-  const sc = document.querySelector('.proto-screen');
+function examinar(janela) {
+  // Protótipo que responde à janela (FamiliaAdaptativa, landing) não tem a moldura `.proto-screen`: a tela é a página
+  // inteira, sem os controles do protótipo (`.proto-dock`), e a janela do navegador é que tem o tamanho pedido.
+  const moldura = document.querySelector('.proto-screen');
+  const sc = moldura || (janela ? document.querySelector('.proto') : null);
   if (!sc) return { semTela: true };
-  const sr = sc.getBoundingClientRect();
-  const visivel = (e) => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && c.display !== 'none'; };
+  const sr = moldura ? sc.getBoundingClientRect() : { left: 0, right: document.documentElement.clientWidth };
+  const visivel = (e) => { if (e.closest('.proto-dock')) return false; const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && c.display !== 'none'; };
   const onde = (e) => { const p = []; for (let x = e; x && x !== sc && p.length < 3; x = x.parentElement) p.unshift(x.tagName.toLowerCase() + (x.classList.length ? '.' + [...x.classList].slice(0, 2).join('.') : '')); return p.join(' > '); };
   const nativos = [...sc.querySelectorAll('input,select,progress,meter')].filter((e) => {
+    if (e.closest('.proto-dock')) return false;
     const t = (e.getAttribute('type') || 'text').toLowerCase();
     if (e.tagName === 'INPUT' && !['date', 'time', 'datetime-local', 'month', 'week', 'color', 'range', 'file', 'radio', 'checkbox'].includes(t)) return false;
     const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
@@ -161,7 +165,7 @@ function examinar() {
     if (passa > 2 && !vaza.some((v) => v.el.contains(e))) vaza.push({ el: e, txt: `${onde(e)} passa ${Math.round(passa)} px da borda` });
   }
   const classes = new Set();
-  for (const e of sc.querySelectorAll('[class]')) for (const c of e.classList) if (c.startsWith('mfp-')) classes.add(c);
+  for (const e of sc.querySelectorAll('[class]')) if (!e.closest('.proto-dock')) for (const c of e.classList) if (c.startsWith('mfp-')) classes.add(c);
   const textos = new Set();
   const tw = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
@@ -175,7 +179,8 @@ function examinar() {
     for (const a of ['placeholder', 'aria-label']) { const t = (e.getAttribute(a) || '').trim(); if (t.length > 1 && /\p{L}{2}/u.test(t)) textos.add(t); }
   }
   return { nativos: [...new Set(nativos)], tamanho: [...new Set(tamanho)], vazamento: vaza.slice(0, 4).map((v) => v.txt), classes: [...classes],
-    textos: [...textos], vazio: sc.innerText.trim().length < 3, marca: sc.innerText.replace(/\s+/g, ' ').trim().slice(0, 4000) };
+    textos: [...textos], vazio: (moldura ? sc.innerText.trim() : [...textos].join(' ')).length < 3,
+    marca: (moldura ? sc.innerText : [...textos].join(' ')).replace(/\s+/g, ' ').trim().slice(0, 4000) };
 }
 
 // ---------------------------------------------------------------- servidor de arquivos próprio
@@ -221,17 +226,21 @@ function servir() {
   const trabalhar = async () => {
     for (let item = fila.shift(); item; item = fila.shift()) {
       const { t, e, z } = item; const [w, h] = TAMANHOS[z];
-      const pg = await navegador.newPage({ viewport: { width: Math.max(w + 420, 1500), height: h + 320 } });
-      const erros = [];
-      pg.on('pageerror', (x) => erros.push(String(x.message).slice(0, 160)));
-      let r = null;
-      try {
-        await pg.goto(`http://127.0.0.1:${porta}/${t.rel}?state=${encodeURIComponent(e)}&size=${z}&theme=light`, { waitUntil: 'load', timeout: 30000 });
-        await pg.waitForSelector('.proto-screen', { timeout: 10000 }).catch(() => {});
-        await pg.waitForTimeout(450);    // a folha entra com animação de 280 ms
-        r = await pg.evaluate(examinar);
-      } catch (x) { erros.push(String(x.message).slice(0, 160)); }
-      await pg.close();
+      let erros = [];
+      const abrir = async (janela) => {
+        erros = [];
+        const pg = await navegador.newPage({ viewport: janela ? { width: w, height: h } : { width: Math.max(w + 420, 1500), height: h + 320 } });
+        pg.on('pageerror', (x) => erros.push(String(x.message).slice(0, 160)));
+        try {
+          await pg.goto(`http://127.0.0.1:${porta}/${t.rel}?state=${encodeURIComponent(e)}&size=${z}&theme=light`, { waitUntil: 'load', timeout: 30000 });
+          await pg.waitForSelector(janela ? '.proto' : '.proto-screen', { timeout: janela || t.janela ? 10000 : 3000 }).catch(() => {});
+          await pg.waitForTimeout(450);    // a folha entra com animação de 280 ms
+          return await pg.evaluate(examinar, janela);
+        } catch (x) { erros.push(String(x.message).slice(0, 160)); return null; } finally { await pg.close(); }
+      };
+      let r = t.janela ? null : await abrir(false);
+      // Sem moldura (FamiliaAdaptativa) ou com a moldura num iframe (landing): a página ocupa a janela do tamanho pedido.
+      if (t.janela || !r || r.semTela) { const er = erros; const rj = await abrir(true); if (rj && !rj.semTela) { r = rj; t.janela = true; } else erros = er; }
       const reg = saida.telas[t.nome]; reg.renderizacoes += 1;
       const acha = (checagem, detalhe) => {
         const a = aceitos.find((k) => k.tela === t.nome && k.checagem === checagem && detalhe.includes(k.contem || ''));
@@ -256,7 +265,8 @@ function servir() {
     // Estado declarado que desenha exatamente o mesmo que o primeiro estado: o protótipo não conhece esse nome.
     const m = marcas[t.nome] || {}; const z0 = tamanhos[0]; const padrao = m[`${t.estados[0]}@${z0}`];
     for (const e of t.estados.slice(1)) {
-      if (padrao && m[`${e}@${z0}`] === padrao) reg.achados.push({ checagem: 'estado', estado: e, tamanho: z0, detalhe: `desenha o mesmo que \`${t.estados[0]}\`: o protótipo não trata esse estado?` });
+      // Igual em todos os tamanhos: no celular, a lista-detalhe mostra só a lista, e o estado aparece do tablet em diante.
+      if (padrao && tamanhos.every((z) => m[`${e}@${z}`] === m[`${t.estados[0]}@${z}`])) reg.achados.push({ checagem: 'estado', estado: e, tamanho: z0, detalhe: `desenha o mesmo que \`${t.estados[0]}\`: o protótipo não trata esse estado?` });
     }
     // O mesmo achado em vários estados e tamanhos vira uma linha, com a contagem.
     const junta = (lista) => { const g = new Map(); for (const a of lista) { const k = `${a.checagem}|${a.detalhe}`; const v = g.get(k) || { ...a, onde: [] }; v.onde.push(`${a.estado}@${a.tamanho}`); g.set(k, v); }

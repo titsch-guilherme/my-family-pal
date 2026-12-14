@@ -35,7 +35,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `@mfp/web-app-resumo-do-dia` (remote) em `codigo/apps/web-app/modules/resumo-do-dia/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Módulo:** `@mfp/web-app-home` (remote) em `codigo/apps/web-app/modules/home/` (já existe na fundação).
 - **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
@@ -53,6 +53,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) | `inicio`, `avisoDispensado`, `nadaPendente`, `familiaNova`, `passoFeito`, `lancheDaNoite`, `comAtalhos`, `erroTreino`, `semConexao`, `acaoSemConexao`, `carregando` | compact, medium, expanded, large | [Inicio.dc.html](../../../../05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Inicio | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| Inicio | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -137,6 +146,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-385** (2026-12-14): **Duas alterações seguidas no mesmo treino: o serviço respondia 500 e a tela mostrava a alteração como salva.** Depois do deploy do PR 146, a jornada 05 inteira passou contra dev em 4 de 5 rodadas; na que falhou, a troca de exercício não tinha sido salva, e numa das que passaram o superset também não (log do serviço…
 - **DEC-386** (2026-12-14): **Regressão do recuo do PR 147 no web: a lista aberta logo depois de criar a família ficava em "Você não tem acesso a esta família".** Com o PR 147 em dev, a jornada 03 falhou 2 de 2: "Criar família" escreve a família no contexto da tela na hora, o recuo entendia essa escrita como a leitura que confirma e parava, e…
 - **DEC-387** (2026-12-14): **Depois de salvar ou descartar a sessão, a lista de treinos ainda dizia "Treino em andamento".** Achado pela jornada 06 no web contra dev: o comando responde antes de o modelo de leitura sair da sessão, e a lista aberta em seguida lia a sessão como ativa, com "Continuar" para um treino já salvo. Correção, com teste…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-445** (2026-12-14): **Correções do code review cr01, grupo 1 (treino nos apps e cache do Android), como a análise `99-temp/code-review-2026-12-14-cr01/analise-cr01.md` propôs.** (1) Serviço: o FinishWorkoutSession de uma sessão que só existia no aparelho, sem nenhum `completedAt`, conta todas as séries enviadas como feitas em `finished…
+- **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
+- **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -158,14 +171,14 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Refeição da janela atual | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C02 Troca de janela | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C03 Jantar até as 22h | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C04 Refeição da janela que não está no cardápio | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C07 Cardápio ainda em rascunho | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
-| C08 Semana sem cardápio | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/resumo-do-dia/tests/rf-ini-resumo-003.test.tsx` |
+| C01 Refeição da janela atual | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C02 Troca de janela | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C03 Jantar até as 22h | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C04 Refeição da janela que não está no cardápio | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C07 Cardápio ainda em rascunho | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
+| C08 Semana sem cardápio | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/home/tests/rf-ini-resumo-003.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-INI-RESUMO-003] <título do cenário>`, para `grep -r RF-INI-RESUMO-003 codigo/` achar todos.
 

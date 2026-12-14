@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
-base: ae8cf7bb4a354ccf
-atualizado: 2026-12-13
+base: f32e734ac426bcb5
+atualizado: 2026-12-14
 ---
 
 # RF-INI-RESUMO-001 · app-android — Saudação com o nome e a data
@@ -35,8 +35,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:resumo-do-dia` em `codigo/apps/app-android/feature/resumo-do-dia/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/resumo-do-dia/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:home` em `codigo/apps/app-android/feature/home/` (já existe na fundação).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/home/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -53,6 +53,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) | `inicio`, `avisoDispensado`, `nadaPendente`, `familiaNova`, `passoFeito`, `lancheDaNoite`, `comAtalhos`, `erroTreino`, `semConexao`, `acaoSemConexao`, `carregando` | compact, medium, expanded, large | [Inicio.dc.html](../../../../05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Inicio | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| Inicio | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -121,6 +130,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 - **DEC-310** (2026-12-14): Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do `Main.dc.html` arquivado e do padrão de cartões da InicioDependente (estados família nova, pilha de avisos, nada pendente, cartão com erro, sem conexão, carregando e sem atalhos; qua…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -141,14 +151,14 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Bom dia | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C02 Boa tarde | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C03 Boa noite | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C04 Madrugada ainda é noite | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C05 Vale o horário de onde o membro está | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C06 A saudação muda com o Início aberto | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C07 Data por extenso no idioma do app | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
-| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | cobre | Mockado, E2E | `codigo/apps/app-android/feature/resumo-do-dia/src/test/kotlin/com/myfamilypal/feature/resumo-do-dia/RfIniResumo001Test.kt` |
+| C01 Bom dia | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C02 Boa tarde | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C03 Boa noite | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C04 Madrugada ainda é noite | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C05 Vale o horário de onde o membro está | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C06 A saudação muda com o Início aberto | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C07 Data por extenso no idioma do app | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
+| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | cobre | Mockado, E2E | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniResumo001Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-INI-RESUMO-001] <título do cenário>`, para `grep -r RF-INI-RESUMO-001 codigo/` achar todos.
 
@@ -174,7 +184,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Madrugada ainda é noite` | `987ff06f8efd6d93` |
 | Cenário | `Vale o horário de onde o membro está` | `7146cf8ce86dc7ea` |
 | RN | `RN-INI-RESUMO-001` | `636430a29788a3d5` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -202,3 +212,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f); Tela `inicio/Inicio` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
