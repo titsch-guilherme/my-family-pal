@@ -1,6 +1,13 @@
-// Use cases of e-mail and password sign-in (ADR-0071): CMD-SignUpWithPassword, CMD-ConfirmPasswordReset and
-// CMD-ChangePassword. The pool does the rest (sign-in, codes, lockout); the triggers hold it to the same flag.
-import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, TEST_ACCOUNT_EMAIL_DOMAIN, signUpSignaturePayload } from '@mfp/contracts';
+// Use cases of e-mail and password sign-in (ADR-0071): CMD-SignUpWithPassword, CMD-ResendSignUpCode,
+// CMD-RequestPasswordCode, CMD-ConfirmPasswordReset and CMD-ChangePassword. The pool does the rest (sign-in, codes, lockout); the triggers hold it to the same flag.
+import {
+  SIGN_UP_ISSUED_AT,
+  SIGN_UP_SIGNATURE,
+  TEST_ACCOUNT_EMAIL_DOMAIN,
+  codeRequestSignaturePayload,
+  signUpSignaturePayload,
+  type CodeRequestKind,
+} from '@mfp/contracts';
 import { DomainError, ForbiddenError, ValidationError } from '@mfp/service-kit/errors';
 import { assertPasswordAllowed } from '../domain/password-policy.ts';
 import type { Clock } from '../ports/identity-repository.ts';
@@ -41,7 +48,31 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
     if ((await deps.counter.hit(key, windowStart, CODE_WINDOW_MS)) > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
   };
 
+  /** Client metadata the custom message trigger checks before it sends a resend or reset code (DEC-353). */
+  const signedRequest = async (kind: CodeRequestKind, email: string): Promise<Record<string, string>> => {
+    const issuedAt = String(deps.clock.now().getTime());
+    return { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: await deps.sign(codeRequestSignaturePayload(kind, email, issuedAt)) };
+  };
+
+  /** Same limit and same answer as the sign-up code; the reserved test domain never gets an e-mail. */
+  const requestCode = async (kind: CodeRequestKind, rawEmail: string, send: (email: string, metadata: Record<string, string>) => Promise<void>) => {
+    await requireEnabled();
+    const email = normalizeEmail(rawEmail);
+    if (email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`)) return { codeSent: true as const };
+    await admitCode(email);
+    await send(email, await signedRequest(kind, email));
+    return { codeSent: true as const };
+  };
+
   return {
+    /** RF-IDF-SENHA-002 C04: "Reenviar código"; the same answer whether or not there is an account to confirm. */
+    resendSignUpCode: (body: { email: string }): Promise<{ codeSent: true }> =>
+      requestCode('resend', body.email, (email, metadata) => deps.accounts.resendSignUpCode(email, metadata)),
+
+    /** RF-IDF-SENHA-004 C01, C02: "Esqueci minha senha"; the same answer whether or not the account exists (RN-IDF-SENHA-007). */
+    requestPasswordCode: (body: { email: string }): Promise<{ codeSent: true }> =>
+      requestCode('reset', body.email, (email, metadata) => deps.accounts.requestPasswordCode(email, metadata)),
+
     /** RF-IDF-SENHA-001: the answer is the same whether or not the e-mail has an account (RN-IDF-SENHA-003). */
     signUp: async (body: { email: string; password: string; displayName: string; locale: string }): Promise<{ codeSent: true }> => {
       await requireEnabled();

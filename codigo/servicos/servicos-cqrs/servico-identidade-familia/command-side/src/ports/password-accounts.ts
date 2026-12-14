@@ -18,6 +18,10 @@ export interface NewPasswordAccount {
 export interface PasswordAccounts {
   /** `exists` when the e-mail already has an account (the caller answers the same way, RN-IDF-SENHA-003). */
   signUp(account: NewPasswordAccount): Promise<'created' | 'exists'>;
+  /** Resends the confirmation code; nothing happens (and nothing is said) when there is no unconfirmed account. */
+  resendSignUpCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void>;
+  /** Sends the new password code; nothing happens (and nothing is said) when there is no password account. */
+  requestPasswordCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void>;
   confirmReset(email: string, code: string, password: string): Promise<void>;
   /** With the caller's own access token. */
   changePassword(accessToken: string, currentPassword: string, newPassword: string): Promise<void>;

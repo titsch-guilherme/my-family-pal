@@ -249,6 +249,9 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
       for (const fn of ['preauth', 'custommessage']) {
         expect(variablesOf(identity, `mfp-${name}-identidade-familia-${fn}`).FLAGS_APPCONFIG_APPLICATION).toBeDefined();
       }
+      // The custom message trigger checks the service's signature of resend and reset codes (DEC-353).
+      expect(JSON.stringify(variablesOf(identity, `mfp-${name}-identidade-familia-custommessage`).SIGN_UP_KEY_SECRET_ID)).toContain('SignUpKey');
+      expect(variablesOf(identity, `mfp-${name}-identidade-familia-preauth`).SIGN_UP_KEY_SECRET_ID).toBeUndefined();
     }
   });
 
@@ -272,7 +275,7 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
 
     it(`(RF-IDF-SENHA-001) ${name}: sign-up and the new password with the code are public routes; change password needs the JWT`, () => {
       const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')) as { Properties: { RouteKey: string; AuthorizationType?: string } }[];
-      for (const command of ['SignUpWithPassword', 'ConfirmPasswordReset']) {
+      for (const command of ['SignUpWithPassword', 'ConfirmPasswordReset', 'ResendSignUpCode', 'RequestPasswordCode']) {
         const route = routes.find((r) => r.Properties.RouteKey === `POST /api/family/v1/commands/${command}`);
         expect(route, command).toBeDefined();
         expect(route?.Properties.AuthorizationType ?? 'NONE').toBe('NONE');

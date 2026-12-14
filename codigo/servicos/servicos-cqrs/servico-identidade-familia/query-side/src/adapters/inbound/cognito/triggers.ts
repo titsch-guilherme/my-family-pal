@@ -56,6 +56,13 @@ export interface UserDirectory {
 /** Checks the signature the service puts in the client metadata of `SignUp` (ADR-0071, section 3). */
 export type SignUpVerifier = (email: string, clientMetadata: Readonly<Record<string, string>> | undefined) => Promise<boolean>;
 
+/** Checks the signature of a resend or reset code the service asked for (DEC-353). */
+export type CodeRequestVerifier = (
+  kind: 'resend' | 'reset',
+  email: string,
+  clientMetadata: Readonly<Record<string, string>> | undefined,
+) => Promise<boolean>;
+
 export interface PasswordSignIn {
   readonly enabled: PasswordSignInGate;
   readonly verifySignUp: SignUpVerifier;
@@ -273,6 +280,7 @@ export interface CustomMessageEvent {
   readonly request: {
     readonly userAttributes: UserAttributes;
     readonly codeParameter?: string;
+    readonly clientMetadata?: Readonly<Record<string, string>>;
   };
   response: { smsMessage?: string | null; emailMessage?: string | null; emailSubject?: string | null };
 }
@@ -304,6 +312,20 @@ const CODE_EMAILS: Readonly<Record<Locale, Readonly<Record<CodeKind, { subject: 
   },
 };
 
+/** E-mails that only go out when the service asked for them, with its signature (RN-IDF-SENHA-008, DEC-353). */
+const SIGNED_REQUEST: Readonly<Record<string, 'resend' | 'reset'>> = {
+  CustomMessage_ResendCode: 'resend',
+  CustomMessage_ForgotPassword: 'reset',
+};
+
+/** A resend or reset code that did not come through the service (and its code limit). */
+export class UnsignedCodeRequestError extends Error {
+  constructor() {
+    super('Code requests go through the identity service.');
+    this.name = 'UnsignedCodeRequestError';
+  }
+}
+
 const CODE_KIND: Readonly<Record<string, CodeKind>> = {
   CustomMessage_SignUp: 'sign-up',
   CustomMessage_ResendCode: 'sign-up',
@@ -315,16 +337,22 @@ const localeOf = (attributes: UserAttributes): Locale => ((attributes.locale ?? 
 /**
  * Custom message: the code e-mails in the user's language (`locale` attribute). It is also the only hook on
  * `ForgotPassword` and `ResendConfirmationCode`, which have no other trigger: while the flag is off it fails, so no code
- * e-mail goes out even when Cognito is called directly (RN-IDF-SENHA-011). Test accounts get no e-mail at all.
+ * e-mail goes out even when Cognito is called directly (RN-IDF-SENHA-011). Test accounts get no e-mail at all. A resend
+ * or reset code also needs the service's signature, so the code limit of RN-IDF-SENHA-008 holds for direct calls
+ * (DEC-353); the sign-up code is already signed at the pre sign-up trigger.
  */
 export const createCustomMessageHandler =
-  (passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  (passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled, verifyCodeRequest: CodeRequestVerifier = async () => false) =>
   async (event: CustomMessageEvent) => {
     const kind = CODE_KIND[event.triggerSource];
     // AdminCreateUser (test accounts, message suppressed), attribute updates and others: Cognito's default.
     if (!kind) return event;
     if (isTestAccountEmail(event.request.userAttributes.email)) throw new ReservedEmailError();
     if (!(await passwordSignIn())) throw new PasswordSignInDisabledError();
+    const signed = SIGNED_REQUEST[event.triggerSource];
+    if (signed && !(await verifyCodeRequest(signed, normalized(event.request.userAttributes.email), event.request.clientMetadata))) {
+      throw new UnsignedCodeRequestError();
+    }
     const code = event.request.codeParameter;
     if (!code) throw new Error('missing code parameter');
     const text = CODE_EMAILS[localeOf(event.request.userAttributes)][kind];

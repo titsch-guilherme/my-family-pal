@@ -8,8 +8,10 @@ import {
   ChangePasswordCommand,
   CognitoIdentityProviderClient,
   ConfirmForgotPasswordCommand,
+  ForgotPasswordCommand,
   GlobalSignOutCommand,
   ListUsersCommand,
+  ResendConfirmationCodeCommand,
   SignUpCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { DomainError } from '@mfp/service-kit/errors';
@@ -117,6 +119,27 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     return (out.Users ?? []).flatMap((user) =>
       user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus, created: user.UserCreateDate }] : [],
     );
+  }
+
+  async resendSignUpCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    await this.quietly(() => this.client.send(new ResendConfirmationCodeCommand({ ClientId: this.clientId, Username: email, ClientMetadata: { ...clientMetadata } })));
+  }
+
+  async requestPasswordCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    await this.quietly(() => this.client.send(new ForgotPasswordCommand({ ClientId: this.clientId, Username: email, ClientMetadata: { ...clientMetadata } })));
+  }
+
+  /**
+   * A code request answers the same whether or not there is an account to send it to (RN-IDF-SENHA-003, -007): no user,
+   * an account already confirmed, a Google-only user or no verified e-mail are not errors for the caller.
+   */
+  private async quietly(send: () => Promise<unknown>): Promise<void> {
+    try {
+      await send();
+    } catch (error) {
+      if (['UserNotFoundException', 'InvalidParameterException', 'NotAuthorizedException'].includes(nameOf(error))) return;
+      throw mapCognitoError(error);
+    }
   }
 
   async confirmReset(email: string, code: string, password: string): Promise<void> {
