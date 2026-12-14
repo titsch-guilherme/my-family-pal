@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-14 | `f21243c49` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-14 | `3265c5a65` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; web: family 153, goals 107 (teste unitário de `writeNewMember` acrescentado) |
 | E3 | 2026-12-14 | `45ecea59e` | Local (JVM, Gradle) | passou | PR do Android do lote 1 (branch `claude/project-thread-uf5doc`); `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture` verde; family RfAppDados006Test 4, goals RfAppDados006Test 6 |
+| E4 | 2026-12-14 | `11083db0a` | Local (JVM, Gradle) | passou | PR de privacidade da revisão do PR 230: o fim da sessão esquece os itens salvos (`SessionDataCleanupTest`, goals `RfAppDados006Test` 7, family `RfAppDados006Test` 4); `assembleMockDebug assembleDevDebug verifyArchitecture` verde |
 
 ## 3. RNF verificados junto
 
