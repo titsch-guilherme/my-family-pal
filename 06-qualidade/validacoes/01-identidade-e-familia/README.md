@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 54 de 54 RFs; a revalidar: 5.
+Registros: 54 de 54 RFs; a revalidar: 4.
 
 ### `autenticacao-google`
 
@@ -89,7 +89,7 @@ Registros: 54 de 54 RFs; a revalidar: 5.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (1 artefato(s)) | 14/14 | E4 2026-12-14 `b0c6758` Local macOS (JVM Gradle, swift test, Vitest): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado | 16/16 | E5 2026-12-14 `5e94db9` Local macOS (Roborazzi na JVM, swift-snapshot-testing no simulador, Playwright): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
 | RF-IDF-SOBRE-002 | Tela Sobre o app | automatizado | 17/17 | E4 2026-12-14 `b0c6758` Local macOS (JVM Gradle, swift test, Vitest): passou | [RF-IDF-SOBRE-002.md](sobre-o-app/RF-IDF-SOBRE-002.md) |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | automatizado | 31/31 | E4 2026-12-14 `b0c6758` Local macOS (JVM Gradle, swift test, Vitest): passou | [RF-IDF-SOBRE-003.md](sobre-o-app/RF-IDF-SOBRE-003.md) |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | automatizado | 19/19 | E4 2026-12-14 `b0c6758` Local macOS (JVM Gradle, swift test, Vitest): passou | [RF-IDF-SOBRE-004.md](sobre-o-app/RF-IDF-SOBRE-004.md) |

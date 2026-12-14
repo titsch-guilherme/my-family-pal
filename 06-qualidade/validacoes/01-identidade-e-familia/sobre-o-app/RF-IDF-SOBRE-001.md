@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Telas grandes` | `cf2993229e2fb649` | E2 |
 | Cenário | `Carregando ou sem conexão` | `d4bc001a16dfeef0` | E2 |
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` | E2 |
-| Tela | `identidade-e-familia/Familia` | `461fe61eb06bf8bc` | E2 |
+| Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` | E5 |
 | Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` | E2 |
 | Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | E2 |
 | Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` | E3 |
@@ -67,6 +67,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Carregando ou sem conexão | ios | unitário (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Carregando ou sem conexão | ios | mockado (ViewInspector, telas SwiftUI com adaptadores em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutScreenTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Carregando ou sem conexão | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Carregando ou sem conexão | and | screenshot (Roborazzi, captura `familia-carregando` do roteiro) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/capturas/FamilyScreenshotTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Carregando ou sem conexão | ios | screenshot (swift-snapshot-testing no simulador, captura `familia-carregando` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E5 | passou |
 
 ## 2. Execuções
 
@@ -78,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#94; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E3 | 2026-12-13 | `755b6091` | Local macOS (JVM Gradle, swift test, Vitest) | passou | PR titsch-guilherme/my-family-pal#94; protótipo SobreApp reaprovado na rodada 2026-12-13-r18; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E4 | 2026-12-14 | `b0c67580` | Local macOS (JVM Gradle, swift test, Vitest) | passou | PR titsch-guilherme/my-family-pal#94; camadas dos casos de teste (DEC-263): unitários novos em web, Android e iOS e mockados de tela do iOS com ViewInspector (DEC-291); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E5 | 2026-12-14 | `5e94db9b` | Local macOS (Roborazzi na JVM, swift-snapshot-testing no simulador, Playwright) | passou | PR titsch-guilherme/my-family-pal#94; protótipo Familia · carregando sincronizado com a faixa sobreposta (DEC-295, rodada 2026-12-13-r21 a aprovar); capturas `familia-carregando` 96,6% a 98,8%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -92,6 +95,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E2 |
 | V2 | 2026-12-13 | Tela `identidade-e-familia/SobreApp` e9acc76e→65fa328c | C01, C02, C03, C04 | — | E3 |
+| V3 | 2026-12-13 | Tela `identidade-e-familia/Familia` 461fe61e→c992c05b | C04 | C01: o item Sobre o app e a lista não mudaram, só a posição da barra de carregamento; C02: a tela Sobre o app não mudou; C03: a lista-detalhe (FamiliaAdaptativa) não mudou | E5 |
 
 ## 5. Critérios retirados
 
