@@ -66,6 +66,12 @@ export class DynamoItemRepository implements ItemRepository {
         if (reasons[0]?.Code === 'ConditionalCheckFailed') {
           throw new ConflictError('The item already exists.', 'item-already-exists');
         }
+        // Two transactions on the same item at the same moment: DynamoDB cancels one with `TransactionConflict` and no
+        // condition failed. It is a concurrent change, a 409 and not an unhandled 500 (DEC-335, as DEC-385). A service
+        // that updates an aggregate maps it to its concurrent-update error and retries on fresh state.
+        if (reasons.some((r) => r?.Code === 'TransactionConflict')) {
+          throw new ConflictError('Another change happened at the same time; try again.', 'concurrent-update');
+        }
       }
       throw error;
     }
