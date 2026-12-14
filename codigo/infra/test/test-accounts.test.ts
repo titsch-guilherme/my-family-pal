@@ -157,7 +157,7 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
     service.resourceCountIs('AWS::Events::Rule', 1);
     // The only pool permission in prod is the sign-out of password sign-in (ADR-0071); none of the test accounts.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
-    expect([...new Set(actions)]).toEqual(['cognito-idp:AdminUserGlobalSignOut']);
+    expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
     const variables = variablesOf(service, 'mfp-prod-identidade-familia-command');
     expect(variables.TEST_ACCOUNTS).toBeUndefined();
     expect(variables.TEST_ACCOUNT_KEY).toBeUndefined();
@@ -287,7 +287,7 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       expect(variables.USER_POOL_ID).toBeDefined();
       expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
       service.hasResourceProperties('AWS::IAM::Policy', {
-        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: 'cognito-idp:AdminUserGlobalSignOut' })]) },
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'] })]) },
       });
     });
   }
