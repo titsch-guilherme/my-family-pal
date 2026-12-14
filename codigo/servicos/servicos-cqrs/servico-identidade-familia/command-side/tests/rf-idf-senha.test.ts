@@ -255,9 +255,10 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
 
   it('(RF-IDF-SENHA-001) C04 um cadastro não confirmado do mesmo e-mail é trocado pelo novo, e a conta confirmada nunca', async () => {
     // Pre-account takeover: someone signs up with the owner's e-mail and their own password and never confirms.
-    const run = async (status: string) => {
+    const now = new Date('2026-12-14T04:00:00Z');
+    const run = async (status: string, minutesAgo = 20) => {
       const sent: [string, Record<string, unknown>][] = [];
-      let users = [{ Username: 'native-other', UserStatus: status }];
+      let users = [{ Username: 'native-other', UserStatus: status, UserCreateDate: new Date(now.getTime() - minutesAgo * 60_000) }];
       const client = {
         send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
           sent.push([command.constructor.name, command.input]);
@@ -275,7 +276,7 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
           }
         },
       };
-      const result = await new CognitoPasswordAccounts('pool', 'client', client as never).signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: {} });
+      const result = await new CognitoPasswordAccounts('pool', 'client', client as never, () => now).signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: {} });
       return { result, sent };
     };
     const unconfirmed = await run('UNCONFIRMED');
@@ -283,6 +284,10 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     expect(unconfirmed.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand', 'AdminDeleteUserCommand', 'SignUpCommand']);
     expect(unconfirmed.sent[2]?.[1]).toEqual({ UserPoolId: 'pool', Username: 'native-other' });
     expect(unconfirmed.sent[3]?.[1]).toMatchObject({ Username: 'ana@example.com', Password: GOOD });
+    // Younger than 15 minutes: kept, so a sign-up right after the owner's never replaces it.
+    const recent = await run('UNCONFIRMED', 5);
+    expect(recent.result).toBe('exists');
+    expect(recent.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);
     const confirmed = await run('CONFIRMED');
     expect(confirmed.result).toBe('exists');
     expect(confirmed.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);

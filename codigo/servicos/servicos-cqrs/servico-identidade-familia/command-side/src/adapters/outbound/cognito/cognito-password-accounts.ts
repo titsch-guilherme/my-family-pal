@@ -15,6 +15,12 @@ import {
 import { DomainError } from '@mfp/service-kit/errors';
 import type { NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
 
+/**
+ * An unconfirmed user younger than this is kept: otherwise someone who signs up right after the owner would replace
+ * the owner's sign-up, and the code the owner gets would confirm that person's password.
+ */
+export const UNCONFIRMED_REPLACE_AFTER_MS = 15 * 60 * 1000;
+
 const nameOf = (error: unknown): string => (error instanceof Error ? error.name : '');
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : '');
 
@@ -48,7 +54,15 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
   private readonly userPoolId: string;
   private readonly clientId: string;
 
-  constructor(userPoolId: string, clientId: string, client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({})) {
+  private readonly now: () => Date;
+
+  constructor(
+    userPoolId: string,
+    clientId: string,
+    client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({}),
+    now: () => Date = () => new Date(),
+  ) {
+    this.now = now;
     this.userPoolId = userPoolId;
     this.clientId = clientId;
     this.client = client;
@@ -60,8 +74,11 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     // with someone else's password: the owner's sign-up would answer `exists`, and confirming that user with a resent
     // code would hand the account to whoever created it. The new sign-up replaces it, and only the mailbox owner can
     // confirm (pre-account takeover, review of PR 129).
-    const unconfirmed = (await this.nativeUsers(account.email)).filter((user) => user.UserStatus === 'UNCONFIRMED');
-    if (unconfirmed.length === 0) return 'exists';
+    const cutoff = this.now().getTime() - UNCONFIRMED_REPLACE_AFTER_MS;
+    const natives = await this.nativeUsers(account.email);
+    const unconfirmed = natives.filter((user) => user.UserStatus === 'UNCONFIRMED');
+    // A recent unconfirmed sign-up stays (and is answered as `exists`, with no hint on the screen).
+    if (unconfirmed.length === 0 || unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'exists';
     for (const user of unconfirmed) {
       await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }
@@ -94,11 +111,11 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
   }
 
   /** Users of this e-mail with a password: a Google user (EXTERNAL_PROVIDER) of the same e-mail is a different account. */
-  private async nativeUsers(email: string): Promise<{ Username: string; UserStatus: string | undefined }[]> {
+  private async nativeUsers(email: string): Promise<{ Username: string; UserStatus: string | undefined; created: Date | undefined }[]> {
     if (/["\\]/.test(email)) throw new Error('invalid e-mail');
     const out = await this.client.send(new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: `email = "${email}"`, Limit: 10 }));
     return (out.Users ?? []).flatMap((user) =>
-      user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus }] : [],
+      user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus, created: user.UserCreateDate }] : [],
     );
   }
 
