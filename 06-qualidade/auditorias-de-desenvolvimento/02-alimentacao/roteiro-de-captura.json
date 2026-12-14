@@ -2597,6 +2597,11 @@
        "campo": "Quanto?",
        "valor": "200"
       }
+     },
+     {
+      "clicar": {
+       "texto": "200 mL = 380 kcal"
+      }
      }
     ],
     "tamanhos": [
