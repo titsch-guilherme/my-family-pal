@@ -181,12 +181,14 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     /**
      * Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta).
      * [optimistic]: the screen already shows what the command guarantees, so only the late reload runs (an immediate
-     * one could bring back the old projection and undo it).
+     * one could bring back the old projection and undo it). [leavesScreen]: the action closes the screen and what it
+     * showed no longer exists, so nothing is reloaded.
      */
     protected fun <T> act(
         block: suspend () -> MfpResult<T>,
         onFailure: (MfpError) -> Boolean = { false },
         optimistic: Boolean = false,
+        leavesScreen: Boolean = false,
         onSuccess: (T) -> Unit = {},
     ) {
         if (_busy.value || !requireOnline()) return
@@ -198,7 +200,10 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             when (result) {
                 is MfpResult.Success -> {
                     onSuccess(result.value)
-                    if (optimistic) {
+                    if (leavesScreen) {
+                        // The screen is gone for good (left the family, member removed): reading it again would only
+                        // queue a late "go to Criar sua família" that replaces whatever the person opens next.
+                    } else if (optimistic) {
                         delay(REFRESH_SETTLED_MS)
                         refresh()
                     } else {
@@ -250,6 +255,19 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
             } else if (_state.value !is Load.Ready) {
                 _state.value = Load.Failed(r.error)
             }
+        }
+    }
+
+    /**
+     * The list is shown again (first time, or back from a profile). A profile may have just changed the family
+     * (member removed, invite cancelled) and the projection may still hold the old list for a moment, so the list is
+     * read now and once more when the projection has settled.
+     */
+    fun refreshOnReturn() {
+        viewModelScope.launch {
+            reload()
+            delay(REFRESH_SETTLED_MS)
+            reload()
         }
     }
 
@@ -358,7 +376,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun remove() {
         val c = content ?: return
-        act({ useCases.removeMember(c.data.viewer.familyId, c.member.memberId) }) {
+        act({ useCases.removeMember(c.data.viewer.familyId, c.member.memberId) }, leavesScreen = true) {
             if (c.member.kind == com.myfamilypal.feature.family.domain.MemberKind.Dependent) emit(FamilyEffect.Snackbar(Message.DependentRemoved))
             emit(FamilyEffect.Back)
         }
@@ -367,7 +385,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     /** RF-IDF-FAMILIA-008: depois de sair, "Criar sua família" mostra de qual família saiu. */
     fun leave() {
         val c = content ?: return
-        act({ useCases.leaveFamily(c.data.viewer.familyId) }) {
+        act({ useCases.leaveFamily(c.data.viewer.familyId) }, leavesScreen = true) {
             LeftFamily.name = c.data.family.name
             LeftFamily.familyId = c.data.family.familyId
             emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))

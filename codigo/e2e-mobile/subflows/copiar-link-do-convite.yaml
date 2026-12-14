@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: copiar o link do convite da folha de compartilhamento
+---
+# Com a folha de compartilhamento do sistema aberta, lê o texto que o app entregou a ela, guarda o link em
+# `output.link` e fecha a folha sem escolher canal. É o que a pessoa convidada recebe: o teste não pede o link à API.
+- extendedWaitUntil:
+    visible: ".*https://[a-z.-]+/invite/.*"
+    timeout: 20000
+- copyTextFrom:
+    text: ".*https://[a-z.-]+/invite/.*"
+- evalScript: ${output.textoDoConvite = maestro.copiedText}
+- evalScript: ${output.link = maestro.copiedText.match(/https:\/\/[a-z.-]+\/invite\/[A-Za-z0-9_-]+/)[0]}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back

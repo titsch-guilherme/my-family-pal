@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: convidar um adulto e guardar o link
+---
+# A partir da lista da Família (administrador): cria o convite de NOME, lê o link na folha de compartilhamento
+# (`output.link`) e volta à lista com o pendente.
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Convite por link"
+    timeout: 15000
+- tapOn: "Como a família vai ver"
+- inputText: ${NOME}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+      - tapOn: "Compartilhar convite"
+- runFlow: copiar-link-do-convite.yaml
+- extendedWaitUntil:
+    visible: ${NOME}
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Pendente"
+    timeout: 20000
