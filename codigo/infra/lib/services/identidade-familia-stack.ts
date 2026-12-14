@@ -18,7 +18,7 @@ import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import { alarm, dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, type AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
@@ -194,10 +194,7 @@ export class IdentidadeFamiliaStack extends Stack {
       eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.UserAccountDeleted.` }] as unknown as string[] },
       targets: [new targets.SqsQueue(erasureQueue)],
     });
-    lambdaAlarms(this, props.alarms, 'AccountErasureAlarms', erasure, `${SERVICE}-account-erasure`);
     dlqAlarm(this, props.alarms, 'AccountErasureDlqAlarm', erasureDlq, `${SERVICE}-account-erasure`);
-    queueAgeAlarm(this, props.alarms, 'AccountErasureQueueAge', erasureQueue, `${SERVICE}-account-erasure`);
-    ruleAlarm(this, props.alarms, 'AccountErasureRuleAlarm', erasureRule.ruleName, props.bus.eventBusName);
 
     // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
     // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).
@@ -217,24 +214,11 @@ export class IdentidadeFamiliaStack extends Stack {
       schedule: events.Schedule.rate(Duration.hours(6)),
       targets: [new targets.LambdaFunction(inviteExpiry, { retryAttempts: 2 })],
     });
-    lambdaAlarms(this, props.alarms, 'InviteExpiryAlarms', inviteExpiry, `${SERVICE}-invite-expiry`);
 
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
-    // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
-    serviceAlarms(this, props.alarms, SERVICE, {
-      command,
-      query,
-      projector,
-      enricher,
-      queue,
-      dlq,
-      outboxDlq,
-      rules: { ProjectorRuleAlarm: projectorRule },
-      bus: props.bus,
-      writeTable: props.writeTable,
-      readTable: props.readTable,
-    });
+    // DLQ alarms of the service, in prod (ADR-0011, ADR-0073).
+    serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
     // Routes (ADR-0018 paths). GetInvitePreview is the only query without login (RN-IDF-CONVITE-015).
     const { commands, queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
@@ -252,7 +236,6 @@ export class IdentidadeFamiliaStack extends Stack {
       ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
     });
     // A failing token handler signs every web-app user out on a full page load (TRV-017).
-    lambdaAlarms(this, props.alarms, 'TokenHandlerAlarms', tokenHandler, `${SERVICE}-tokenhandler`);
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
     // `password`: the web-app's password sign-in (ADR-0071), every environment; the flag decides in the pool's
     // pre authentication trigger. `session` (importing a refresh token) stays only where test accounts exist.
@@ -286,7 +269,6 @@ export class IdentidadeFamiliaStack extends Stack {
       schedule: events.Schedule.rate(Duration.days(1)),
       targets: [new targets.LambdaFunction(unconfirmedPurge, { retryAttempts: 2 })],
     });
-    lambdaAlarms(this, props.alarms, 'UnconfirmedPurgeAlarms', unconfirmedPurge, `${SERVICE}-unconfirmed-purge`);
 
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
@@ -304,14 +286,6 @@ export class IdentidadeFamiliaStack extends Stack {
       );
       props.writeTable.grantReadWriteData(purge);
       pseudonym.grantRead(purge);
-      // Once a day, so the error rate of lambdaAlarms (5 invocations at least) never applies: any failed run alarms.
-      alarm(this, props.alarms, 'TestAccountPurgeErrors', 'medium', 'Lambda test account purge: a daily run failed.', {
-        alarmName: `lambda-${SERVICE}-testaccountpurge-errors`,
-        metric: purge.metricErrors({ period: Duration.days(1), statistic: 'Sum' }),
-        threshold: 0,
-        evaluationPeriods: 1,
-        comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
-      });
       props.key.grantEncrypt(purge);
       grantTestAccounts(purge);
       new events.Rule(this, 'TestAccountPurgeSchedule', {

@@ -47,6 +47,11 @@ export const dev: EnvConfig = {
     traceSampling: { reservoirPerSecond: 1, fixedRate: 1 },
     alarmEmail: process.env.MFP_ALARM_EMAIL_DEV ?? '',
     dataProtection: false,
+    // ADR-0073: no DLQ alarms in dev (the account-wide Lambda error alarm reports the failures); ~10x the peak hour of 2026-12.
+    dlqAlarms: false,
+    // E2E journeys and deploys fail a function now and then: e-mail only from 3 errors in 5 min (ADR-0073).
+    lambdaErrorsThreshold: 2,
+    logVolumeAlarmMbPerHour: 100,
     rumSessionSampleRate: 1,
     synthetics: false,
   },

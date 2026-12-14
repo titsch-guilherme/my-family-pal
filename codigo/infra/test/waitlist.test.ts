@@ -42,7 +42,7 @@ const build = (name: 'dev' | 'prod') => {
     bus,
     api: api.api,
     version: 'test',
-    alarms: { topic, prefix: `mfp-${name}` },
+    alarms: { topic, prefix: `mfp-${name}`, dlqAlarms: config.observability.dlqAlarms },
     ...(zone ? { zone } : {}),
   });
   Aspects.of(app).add(new ObservabilityGuard());

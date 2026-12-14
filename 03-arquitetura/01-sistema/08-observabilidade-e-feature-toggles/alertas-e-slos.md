@@ -3,7 +3,7 @@ id: ARQ-OBS-ALERTAS
 status: aprovado
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-07
+atualizado: 2026-12-14
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -31,27 +31,29 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 
 ## 2. Alertas iniciais (CloudWatch Alarms -> SNS -> e-mail/Chatbot)
 
+**Proposta do [ADR-0073](../02-decisoes-adr/0073-alarmes-agregados-por-conta.md) (aprovado em 2026-12-14):** cada métrica de alarme custa US$ 0,10 por mês, e os alarmes por recurso somavam 451 métricas em `dev` e `prod`, cerca de US$ 44 por mês. Lambda (erros e throttles) e EventBridge passam a ter um alarme por conta, nas métricas sem dimensão. DynamoDB e idade das filas ficam só no dashboard, porque o sintoma chega como erro de Lambda ou 5xx da API. As DLQs têm alarme só em `prod`. O volume de logs usa um teto fixo de 100 MB por hora. A tabela abaixo mostra como cada linha fica.
+
 | Severidade | Alerta | Condição inicial |
 |---|---|---|
 | Crítico | API 5xx elevado | 5xx > 5% por 10 min (mín. 20 requisições) |
 | Crítico | Synthetics falhando | 2 execuções consecutivas falhas em landing, `/app`, `/api/health` ou `/agent/health` |
-| Crítico | DLQ com mensagens | `ApproximateNumberOfMessagesVisible` > 0 por 5 min em qualquer DLQ |
-| Crítico | DynamoDB throttling / erros de sistema | `ThrottledRequests` ou `SystemErrors` > 0 por 5 min |
+| Crítico | DLQ com mensagens | `ApproximateNumberOfMessagesVisible` > 0 por 5 min em qualquer DLQ (um alarme por DLQ, só em `prod`; ADR-0073) |
+| Crítico | DynamoDB throttling / erros de sistema | Sem alarme próprio (ADR-0073): chega como erro de Lambda ou 5xx da API; dashboard "Mensageria e dados" |
 | Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 20/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
-| Alto | Lambda erros | `Errors` > 2% das invocações por 10 min por função |
-| Alto | Lambda throttles | `Throttles` > 0 por 5 min |
-| Alto | Idade de mensagem SQS | `ApproximateAgeOfOldestMessage` > 5 min (consumidores de projeção) |
-| Alto | EventBridge | `FailedInvocations` > 0 por 5 min |
+| Alto | Lambda erros | `Errors` > 0 em 5 min na conta em `prod`, > 2 em `dev` (métrica sem dimensão; ADR-0073); a função aparece no dashboard "Visão geral" |
+| Alto | Lambda throttles | `Throttles` > 0 por 5 min na conta (ADR-0073) |
+| Alto | Idade de mensagem SQS | Sem alarme próprio (ADR-0073): consumidor que falha ou é estrangulado aciona os alarmes de Lambda; dashboard "Mensageria e dados" |
+| Alto | EventBridge | `FailedInvocations` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Assistente: falha de ferramenta | `ToolCall outcome=error` > 10% por 15 min |
 | Alto | Assistente: custo LLM | `LlmEstimatedCostUsd` diário > limite configurado; `FamiliesOverLlmCap` > 0 (famílias que atingiram o teto de US$ 3/mês, RNF-CUSTOS-006); `AWS/Bedrock` throttling |
 | Médio | Latência | p95 de queries > 1 s por 15 min; assistente primeiro token p95 > 6 s |
-| Médio | Cognito/Auth | Pico de falhas de login ou falha de Lambda de trigger (pre-token generation) |
+| Médio | Cognito/Auth | Pico de falhas de login; falha de Lambda de trigger entra no alarme de erros de Lambda da conta (ADR-0073) |
 | Médio | WAF | Bloqueios > limite sugerido (ex.: 500/5 min) - sinal de ataque |
-| Médio | Volume de logs | `IncomingBytes` > 3x a média da semana |
+| Médio | Volume de logs | `IncomingBytes` > 100 MB numa hora (teto fixo, `observability.logVolumeAlarmMbPerHour`; ADR-0073) |
 | Informativo | Mobile | Crashlytics: alerta de regressão/novos crashes (e-mail do Firebase); crash-free < 99% |
 | Informativo | Flags | Flag `release` vencida (CI/backlog) |
 
-Ação padrão: cada alarme tem runbook em `04-componentes/<componente>/docs/runbook` e liga ao dashboard do ambiente. Alarmes de dev: apenas e-mail, severidade máxima "alto".
+Antes de criar um alarme, conte as métricas que ele soma (ADR-0073 §6). Ação padrão: cada alarme tem runbook em `04-componentes/<componente>/docs/runbook` e liga ao dashboard do ambiente. Alarmes de dev: apenas e-mail, severidade máxima "alto".
 
 ## 3. Dashboards iniciais (3 gratuitos por conta)
 
