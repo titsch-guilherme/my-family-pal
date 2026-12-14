@@ -29,6 +29,7 @@ enum T {
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
     static var nutritionDinner: String { pick("Jantar", "Dinner") }
     static var nutritionLateSnack: String { pick("Lanche da noite", "Late-night snack") }
+    static var nutritionToday: String { pick("Hoje", "Today") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
     static var navDiary: String { pick("Diário", "Diary") }
     static var menuStatusDraft: String { pick("Rascunho", "Draft") }

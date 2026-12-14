@@ -31,6 +31,7 @@
     <string name="nutrition_afternoon_snack">Lanche da tarde</string>
     <string name="nutrition_dinner">Jantar</string>
     <string name="nutrition_late_snack">Lanche da noite</string>
+    <string name="nutrition_today">Hoje</string>
     <string name="nutrition_tomorrow">Amanhã</string>
 
     <string name="nav_diary">Diário</string>

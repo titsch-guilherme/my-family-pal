@@ -10869,7 +10869,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.yesterday": {

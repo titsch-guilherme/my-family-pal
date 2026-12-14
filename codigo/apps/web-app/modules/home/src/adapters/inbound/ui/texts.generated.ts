@@ -65,6 +65,7 @@ export const PT_BR = {
     afternoonSnack: 'Lanche da tarde',
     dinner: 'Jantar',
     lateSnack: 'Lanche da noite',
+    today: 'Hoje',
     tomorrow: 'Amanhã',
   },
   menu: {
@@ -138,6 +139,7 @@ export const EN_US: Texts = {
     afternoonSnack: 'Afternoon snack',
     dinner: 'Dinner',
     lateSnack: 'Late-night snack',
+    today: 'Today',
     tomorrow: 'Tomorrow',
   },
   menu: {
