@@ -11,6 +11,6 @@ Gerado por `auditoria_dev.py auditar 07-inicio` (não edite à mão). Processo e
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-14 | `56646e923` | 0/14 | 9/51 | 140 | [2026-12-14-auditoria-dev.html](2026-12-14-auditoria-dev.html) |
+| 2026-12-14 | `579cfc303` | 0/14 | 9/51 | 140 | [2026-12-14-auditoria-dev.html](2026-12-14-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).

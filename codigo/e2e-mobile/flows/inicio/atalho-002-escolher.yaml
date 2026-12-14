@@ -17,20 +17,30 @@ tags:
     element: "Atalhos no Início"
     direction: DOWN
 - scrollUntilVisible:
-    element: "Receitas"
+    element: "Receitas.*"
     direction: DOWN
-- tapOn: "Receitas"
+- tapOn: "Receitas.*"
 - scrollUntilVisible:
-    element: "Medidas"
+    element: "Medidas.*"
     direction: DOWN
-- tapOn: "Medidas"
+- tapOn: "Medidas.*"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
 - tapOn: "Salvar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Voltar"
 - tapOn: "Início"
 - scrollUntilVisible:
     element: "Atalhos"
     direction: DOWN
-- assertVisible: "Receitas"
-- assertVisible: "Medidas"
+- assertVisible: "Receitas.*"
+- assertVisible: "Medidas.*"

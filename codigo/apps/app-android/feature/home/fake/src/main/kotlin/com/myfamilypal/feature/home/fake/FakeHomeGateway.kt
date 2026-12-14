@@ -42,7 +42,7 @@ class FakeHomeGateway(private val state: String? = null) : HomeGateway {
     }
 
     override suspend fun failedInvites(familyId: String): MfpResult<List<FailedInvite>> = MfpResult.Success(
-        if (!isNew && state !in setOf("avisoDispensado", "nadaPendente", "lancheDaNoite")) listOf(FailedInvite("I-ANA", "Ana", "M-ANA")) else emptyList(),
+        if (!isNew && state !in setOf("avisoDispensado", "nadaPendente", "lancheDaNoite")) listOf(FailedInvite("I-ANA", "Ana", "m-ana3")) else emptyList(),
     )
 
     override suspend fun workoutPlan(familyId: String, memberId: String): MfpResult<WorkoutPlanView?> {

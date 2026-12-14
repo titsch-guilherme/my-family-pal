@@ -107,7 +107,7 @@ class HomeScreenTest {
     @Test fun `RF-INI-RESUMO-002 C04 ver convite abre o membro`() {
         show()
         text("Ver convite").performClick()
-        assertEquals(listOf<MfpRoute>(MfpRoute.FamilyMember("M-ANA")), navigated)
+        assertEquals(listOf<MfpRoute>(MfpRoute.FamilyMember("m-ana3")), navigated)
     }
 
     @Test fun `RF-INI-RESUMO-003 C01 próxima refeição com o selo de rascunho abre a refeição no cardápio`() {
