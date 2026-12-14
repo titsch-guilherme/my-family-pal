@@ -128,8 +128,9 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
                     title = v.title,
                     icon = MenuIcons.Warning,
                     actions = {
-                        // One action under the other (prototype Cardapio, `avisos`).
-                        Column {
+                        // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
+                        // when they do not fit.
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (v.recipes) MfpButton(stringResource(R.string.menu_view_recipes), { vm.navigate(MfpRoute.Recipes) }, style = MfpButtonStyle.Text)
                             v.targetOf?.let { id ->
                                 val name = ctx.members.firstOrNull { it.memberId == id }?.displayName.orEmpty()

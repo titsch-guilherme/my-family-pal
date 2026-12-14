@@ -130,8 +130,9 @@ struct MenuWeekView: View {
     private func warningBanner(_ v: WarningView, _ s: MenuWeekModel.State) -> some View {
         MfpBanner(v.body, title: v.title, tone: .warning, glyph: MenuGlyph.warning, onDismiss: nil) {
             if let onLink {
-                // One action under the other (prototype Cardapio, `avisos`).
-                VStack(alignment: .leading, spacing: 0) {
+                // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
+                // when they do not fit.
+                MfpCluster(spacing: MfpSpace.s2) {
                     if v.recipes { MfpButton(T.menuViewRecipes, variant: .text, fullWidth: false) { onLink(.recipes) } }
                     if let id = v.targetOf { MfpButton(T.menuViewTargetOf(s.context.name(id)), variant: .text, fullWidth: false) { onLink(.targets(memberId: id)) } }
                     if v.setTargets { MfpButton(T.menuSetTargets, variant: .text, fullWidth: false) { onLink(.targets(memberId: s.context.memberId)) } }
