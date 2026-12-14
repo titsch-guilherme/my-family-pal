@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-13-r10",
-  "gerado_em": "2026-12-13T22:24:50",
+  "gerado_em": "2026-12-13T22:30:57",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1543,47 +1543,47 @@
       "tipo": "TELA",
       "id": "alimentacao/AdicionarAlimento",
       "titulo": "Adicionar alimento",
-      "hash": "c690642d80f89581",
+      "hash": "b75fabfbc27ad803",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r03"
+      "resolvido": ""
     },
     "TELA:alimentacao/Alimentos": {
       "tipo": "TELA",
       "id": "alimentacao/Alimentos",
       "titulo": "Alimentos",
-      "hash": "f586c877ac73d879",
+      "hash": "72ef174f5c6f9414",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r03"
+      "resolvido": ""
     },
     "TELA:alimentacao/Cardapio": {
       "tipo": "TELA",
       "id": "alimentacao/Cardapio",
       "titulo": "Cardápio",
-      "hash": "f042a916f80a77a0",
+      "hash": "50b0e982590fa029",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r09"
+      "resolvido": ""
     },
     "TELA:alimentacao/Diario": {
       "tipo": "TELA",
       "id": "alimentacao/Diario",
       "titulo": "Diário",
-      "hash": "c656e297b6f462f2",
+      "hash": "2a95cedab8a7437f",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-12-r07"
+      "resolvido": ""
     },
     "TELA:alimentacao/MetaNutricional": {
       "tipo": "TELA",
       "id": "alimentacao/MetaNutricional",
       "titulo": "Meta nutricional",
-      "hash": "16de2f9785bb3efa",
+      "hash": "1ff9a10527704543",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r09"
+      "resolvido": ""
     },
     "TELA:alimentacao/Receitas": {
       "tipo": "TELA",
       "id": "alimentacao/Receitas",
       "titulo": "Receitas",
-      "hash": "6c8003edd906ac55",
+      "hash": "adae8c469bd738ae",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1591,9 +1591,9 @@
       "tipo": "TELA",
       "id": "alimentacao/Restricoes",
       "titulo": "Dieta e alergias",
-      "hash": "777c899e45316208",
+      "hash": "fe4279c265ab12c9",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r09"
+      "resolvido": ""
     },
     "FLUXO:alimentacao/01-registrar-no-diario": {
       "tipo": "FLUXO",
