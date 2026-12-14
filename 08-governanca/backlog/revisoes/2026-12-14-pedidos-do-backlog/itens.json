@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T12:17:05Z",
-  "commit": "f6f80296c750bc1ca67ce048cd736a01e2a2d466",
+  "gerado_em": "2026-12-14T12:17:15Z",
+  "commit": "d4a3490ecbb6ebd264f03b3d26e9a21540406221",
   "itens": [
     {
       "grupo": "PROD",
@@ -363,6 +363,52 @@
     },
     {
       "grupo": "REV07",
+      "id": "EP-14.1",
+      "titulo": "Criar senha para usuário autenticado via Google",
+      "modulo": "01-identidade-e-familia",
+      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059",
+      "data": "2026-12-07",
+      "descricao": "Criar senha para usuário autenticado via Google",
+      "criterio": "",
+      "estado": "em progresso",
+      "estado_texto": "situação do épico: em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
+      "notas": [
+        "Mesmo pedido que BL-IDF-AUTH-01 (capacidade futura da autenticação)."
+      ],
+      "links": [
+        [
+          "08-governanca/backlog/README.md",
+          302
+        ]
+      ],
+      "chave": "BKL:EP-14.1",
+      "hash": "af6dead200d5c9c3"
+    },
+    {
+      "grupo": "REV07",
+      "id": "EP-14.2",
+      "titulo": "Entrar com Apple (Sign in with Apple), BL-IDF-AUTH-04",
+      "modulo": "01-identidade-e-familia",
+      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); RISCO-001; PQ-221; ADR-0071, seção 8",
+      "data": "2026-12-07",
+      "descricao": "Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04`",
+      "criterio": "",
+      "estado": "em progresso",
+      "estado_texto": "situação do épico: em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
+      "notas": [
+        "Mesmo pedido que BL-IDF-AUTH-02."
+      ],
+      "links": [
+        [
+          "08-governanca/backlog/README.md",
+          303
+        ]
+      ],
+      "chave": "BKL:EP-14.2",
+      "hash": "7c2f93b5c5c1fd16"
+    },
+    {
+      "grupo": "REV07",
       "id": "EP-15.1",
       "titulo": "Dashboard de custos AWS e LLM (no web-admin-app ou num app de infra, PQ-198)",
       "modulo": "05-backoffice e 07-devops",
@@ -700,52 +746,6 @@
       ],
       "chave": "BKL:EP-20.2",
       "hash": "91d422d6bfec1e6d"
-    },
-    {
-      "grupo": "REV07",
-      "id": "EP-14.1",
-      "titulo": "Criar senha para usuário autenticado via Google",
-      "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059",
-      "data": "2026-12-07",
-      "descricao": "Criar senha para usuário autenticado via Google",
-      "criterio": "",
-      "estado": "virou requisito",
-      "estado_texto": "situação do épico: login por e-mail e senha virou requisito e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
-      "notas": [
-        "Mesmo pedido que BL-IDF-AUTH-01 (capacidade futura da autenticação)."
-      ],
-      "links": [
-        [
-          "08-governanca/backlog/README.md",
-          302
-        ]
-      ],
-      "chave": "BKL:EP-14.1",
-      "hash": "57f188bb1a73a096"
-    },
-    {
-      "grupo": "REV07",
-      "id": "EP-14.2",
-      "titulo": "Entrar com Apple (Sign in with Apple), BL-IDF-AUTH-04",
-      "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); RISCO-001; PQ-221; ADR-0071, seção 8",
-      "data": "2026-12-07",
-      "descricao": "Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04`",
-      "criterio": "",
-      "estado": "virou requisito",
-      "estado_texto": "situação do épico: login por e-mail e senha virou requisito e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
-      "notas": [
-        "Mesmo pedido que BL-IDF-AUTH-02."
-      ],
-      "links": [
-        [
-          "08-governanca/backlog/README.md",
-          303
-        ]
-      ],
-      "chave": "BKL:EP-14.2",
-      "hash": "a78dc4b45700248e"
     },
     {
       "grupo": "REV07",

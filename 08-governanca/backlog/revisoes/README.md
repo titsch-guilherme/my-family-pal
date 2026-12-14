@@ -55,4 +55,4 @@ Além da fotografia do que está em aberto, uma revisão pode classificar **cada
 |---|---|
 | 2026-12-11 | [2026-12-11-revisao-do-backlog.md](2026-12-11-revisao-do-backlog.md) |
 | 2026-12-13 | [2026-12-13-situacao-dos-requisitos.md](2026-12-13-situacao-dos-requisitos.md) (e [HTML](2026-12-13-situacao-dos-requisitos.html)): situação de implementação de cada RF, RNF e ADR |
-| 2026-12-14 | [2026-12-14-pedidos-do-backlog/](2026-12-14-pedidos-do-backlog/revisao-standalone.html): 79 pedidos do responsável no backlog, para aprovar, rejeitar ou comentar |
+| 2026-12-14 | [2026-12-14-pedidos-do-backlog/](2026-12-14-pedidos-do-backlog/revisao-standalone.html): 76 pedidos do responsável no backlog, para aprovar, rejeitar ou comentar |
