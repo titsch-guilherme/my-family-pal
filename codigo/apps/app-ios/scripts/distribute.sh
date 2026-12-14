@@ -82,7 +82,9 @@ node ../../infra/scripts/verificar-sem-mock.ts --env "$env" "$ipa"
 if [ "$env" = prod ]; then
   check="$(mktemp -d)"
   unzip -q "$ipa" -d "$check"
-  if find "$check/Payload" -type f -perm -u+x -exec strings {} + | grep -q auth_password_sign_in_ui_enabled; then
+  # grep without -q reads to the end: with pipefail, an early exit would kill `strings` (SIGPIPE) and turn a found
+  # toggle into a failed pipeline, so the check would pass.
+  if find "$check/Payload" -type f -perm -u+x -exec strings {} + | grep -F auth_password_sign_in_ui_enabled >/dev/null; then
     rm -rf "$check"
     echo "The Prod build carries the test login toggle (auth_password_sign_in_ui_enabled): not distributed." >&2
     exit 1
