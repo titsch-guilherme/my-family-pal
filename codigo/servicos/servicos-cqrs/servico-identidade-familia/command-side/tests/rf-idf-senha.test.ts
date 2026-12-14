@@ -1,0 +1,223 @@
+// RF-IDF-SENHA-001 (criar conta), -004 (esqueci a senha), -005 (regras de senha), -007 (trocar a senha) e -009
+// (toggle no servidor): CMD-SignUpWithPassword, CMD-ConfirmPasswordReset e CMD-ChangePassword (ADR-0071).
+import { createHmac } from 'node:crypto';
+import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, signUpSignaturePayload } from '@mfp/contracts';
+import { describe, expect, it } from 'vitest';
+import { CognitoPasswordAccounts, mapCognitoError } from '../src/adapters/outbound/cognito/cognito-password-accounts.ts';
+import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
+import { MAX_CODE_REQUESTS_PER_HOUR } from '../src/application/password-sign-in.ts';
+import { passwordProblem } from '../src/domain/password-policy.ts';
+import { buildApp } from '../src/main/app.ts';
+import { loadConfig } from '../src/main/config.ts';
+import { createLocalContainer } from '../src/main/local.ts';
+import { withSigningKey } from '../src/main/secrets.ts';
+import { START, commandUrl, testConfig } from './helpers.ts';
+
+const KEY = testConfig.passwordSignIn.signingKey;
+const GOOD = 'cavalo bateria grampo';
+
+const harness = async (options: { enabled?: boolean } = {}) => {
+  const accounts = new MemoryPasswordAccounts();
+  const counter = new MemoryCodeRequestCounter();
+  let flag = options.enabled ?? true;
+  const clock = { current: new Date(START), now: () => new Date(clock.current) };
+  const container = await createLocalContainer(testConfig, { passwordAccounts: accounts, codeRequestCounter: counter, passwordSignInFlag: async () => flag, clock });
+  const app = buildApp(container);
+  const post = async (name: string, body: object, headers: Record<string, string> = {}) => {
+    const res = await app.inject({ method: 'POST', url: commandUrl(name), headers, payload: body });
+    return { status: res.statusCode, body: res.json() as { result?: Record<string, unknown>; code?: string; type?: string } , cache: res.headers['cache-control'] };
+  };
+  const signedIn = (email: string, token: string) => {
+    accounts.sessions.set(token, email);
+    return {
+      authorization: `Bearer ${token}`,
+      'x-dev-actor': JSON.stringify({ userId: 'u-ana', memberships: {}, type: 'user', email, name: 'Ana' }),
+    };
+  };
+  return { app, accounts, counter, clock, post, signedIn, setFlag: (value: boolean) => (flag = value) };
+};
+
+const codeOf = (body: { code?: string; type?: string }) => body.code ?? body.type ?? '';
+
+describe('RF-IDF-SENHA-001: criar conta com e-mail e senha', () => {
+  it('(RF-IDF-SENHA-001) C02 cria a conta no pool com o e-mail normalizado, nome, idioma e a assinatura do serviço', async () => {
+    const h = await harness();
+    const reply = await h.post('SignUpWithPassword', { email: 'Ana@Example.com', password: GOOD, displayName: 'Ana Lima', locale: 'pt-BR' });
+    expect(reply.status, JSON.stringify(reply.body)).toBe(200);
+    expect(reply.body.result).toEqual({ codeSent: true });
+    expect(reply.cache).toBe('no-store');
+    const [signUp] = h.accounts.signUps;
+    expect(signUp).toMatchObject({ email: 'ana@example.com', password: GOOD, displayName: 'Ana Lima', locale: 'pt-BR' });
+    // The pre sign-up trigger verifies exactly this HMAC (query-side/src/main/sign-up-signature.ts).
+    const issuedAt = signUp?.clientMetadata[SIGN_UP_ISSUED_AT] as string;
+    expect(issuedAt).toBe(String(START.getTime()));
+    expect(signUp?.clientMetadata[SIGN_UP_SIGNATURE]).toBe(createHmac('sha256', KEY).update(signUpSignaturePayload('ana@example.com', issuedAt)).digest('base64url'));
+  });
+
+  it('(RF-IDF-SENHA-001) C04 e-mail que já tem conta recebe a mesma resposta', async () => {
+    const h = await harness();
+    const body = { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' };
+    expect((await h.post('SignUpWithPassword', body)).body.result).toEqual({ codeSent: true });
+    const again = await h.post('SignUpWithPassword', body);
+    expect(again.status).toBe(200);
+    expect(again.body.result).toEqual({ codeSent: true });
+  });
+
+  it('(RF-IDF-SENHA-001) C10 recusa o domínio reservado das contas de teste', async () => {
+    const h = await harness();
+    const reply = await h.post('SignUpWithPassword', { email: 'e2e-0123456789abcdef@e2e.my-family-pal.test', password: GOOD, displayName: 'X', locale: 'en-US' });
+    expect(reply.status).toBe(400);
+    expect(h.accounts.signUps).toHaveLength(0);
+  });
+
+  it('(RF-IDF-SENHA-006) C05 limita a 5 pedidos de código por e-mail por hora, contando por hash do e-mail', async () => {
+    const h = await harness();
+    const body = { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' };
+    for (let i = 0; i < MAX_CODE_REQUESTS_PER_HOUR; i += 1) expect((await h.post('SignUpWithPassword', body)).status).toBe(200);
+    const refused = await h.post('SignUpWithPassword', body);
+    expect(refused.status).toBe(429);
+    expect(codeOf(refused.body)).toContain('too-many-attempts');
+    expect([...h.counter.hits.keys()].join(' ')).not.toContain('ana@example.com');
+    // Another e-mail and the next hour are counted apart.
+    expect((await h.post('SignUpWithPassword', { ...body, email: 'rui@example.com' })).status).toBe(200);
+    h.clock.current = new Date(START.getTime() + 60 * 60 * 1000);
+    expect((await h.post('SignUpWithPassword', body)).status).toBe(200);
+  });
+});
+
+describe('RF-IDF-SENHA-005: regras de senha', () => {
+  it('(RF-IDF-SENHA-005) C01 C02 C03 C04 tamanho, sem composição, igual ao e-mail e senha comum', () => {
+    expect(passwordProblem('curta1234', 'ana@example.com')).toBe('password-length');
+    expect(passwordProblem('x'.repeat(65), 'ana@example.com')).toBe('password-length');
+    // Emoji counts as one character.
+    expect(passwordProblem('🙂🙂🙂🙂🙂abcd', 'ana@example.com')).toBe('password-length');
+    expect(passwordProblem('todas minusculas e espacos', 'ana@example.com')).toBeUndefined();
+    expect(passwordProblem('Ana@Example.com', 'ana@example.com')).toBe('password-equals-email');
+    expect(passwordProblem('anapaulalima', 'anapaulalima@example.com')).toBe('password-equals-email');
+    expect(passwordProblem('1234567890', 'ana@example.com')).toBe('password-common');
+    expect(passwordProblem('Senha12345', 'ana@example.com')).toBe('password-common');
+    expect(passwordProblem('aaaaaaaaaa', 'ana@example.com')).toBe('password-common');
+    expect(passwordProblem('asdfghjkl', 'ana@example.com')).toBe('password-length');
+    expect(passwordProblem('3456789012', 'ana@example.com')).toBe('password-common');
+  });
+
+  it('(RF-IDF-SENHA-005) C06 o servidor confere as mesmas regras nos três comandos', async () => {
+    const h = await harness();
+    const signUp = await h.post('SignUpWithPassword', { email: 'ana@example.com', password: 'qwertyuiop', displayName: 'Ana', locale: 'en-US' });
+    expect(signUp.status).toBe(400);
+    expect(JSON.stringify(signUp.body)).toContain('password-common');
+    const reset = await h.post('ConfirmPasswordReset', { email: 'ana@example.com', code: '123456', password: 'ana@example.com' });
+    expect(reset.status).toBe(400);
+    expect(JSON.stringify(reset.body)).toContain('password-equals-email');
+    const change = await h.post('ChangePassword', { currentPassword: GOOD, newPassword: '1234567890' }, h.signedIn('ana@example.com', 'token-ana'));
+    expect(change.status).toBe(400);
+    expect(JSON.stringify(change.body)).toContain('password-common');
+    expect(h.accounts.signUps).toHaveLength(0);
+  });
+});
+
+describe('RF-IDF-SENHA-004: esqueci minha senha', () => {
+  it('(RF-IDF-SENHA-004) C03 define a nova senha com o código e encerra as sessões abertas', async () => {
+    const h = await harness();
+    await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' });
+    const entry = h.accounts.accounts.get('ana@example.com');
+    if (!entry) throw new Error('no account');
+    entry.resetCode = '482913';
+    const reply = await h.post('ConfirmPasswordReset', { email: 'Ana@example.com', code: '482913', password: 'outra frase bem longa' });
+    expect(reply.status, JSON.stringify(reply.body)).toBe(200);
+    expect(reply.body.result).toEqual({ passwordReset: true });
+    expect(entry.password).toBe('outra frase bem longa');
+    expect(entry.signedOut).toBe(1);
+  });
+
+  it('(RF-IDF-SENHA-004) C04 código errado, e e-mail sem conta responde igual', async () => {
+    const h = await harness();
+    const wrong = await h.post('ConfirmPasswordReset', { email: 'ninguem@example.com', code: '000000', password: GOOD });
+    expect(wrong.status).toBe(400);
+    expect(JSON.stringify(wrong.body)).toContain('code-mismatch');
+    // The contract only takes 6 digits.
+    expect((await h.post('ConfirmPasswordReset', { email: 'ana@example.com', code: '12ab56', password: GOOD })).status).toBe(400);
+  });
+});
+
+describe('RF-IDF-SENHA-007: trocar a senha no perfil', () => {
+  it('(RF-IDF-SENHA-007) C03 troca com a senha atual e encerra as outras sessões', async () => {
+    const h = await harness();
+    await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' });
+    const reply = await h.post('ChangePassword', { currentPassword: GOOD, newPassword: 'nova frase bem comprida' }, h.signedIn('ana@example.com', 'token-ana'));
+    expect(reply.status, JSON.stringify(reply.body)).toBe(200);
+    expect(reply.body.result).toEqual({ passwordChanged: true });
+    const entry = h.accounts.accounts.get('ana@example.com');
+    expect(entry?.password).toBe('nova frase bem comprida');
+    expect(entry?.signedOut).toBe(1);
+  });
+
+  it('(RF-IDF-SENHA-007) C04 senha atual errada', async () => {
+    const h = await harness();
+    await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' });
+    const reply = await h.post('ChangePassword', { currentPassword: 'não é essa senha', newPassword: 'nova frase bem comprida' }, h.signedIn('ana@example.com', 'token-ana'));
+    expect(reply.status).toBe(400);
+    expect(JSON.stringify(reply.body)).toContain('current-password-incorrect');
+  });
+
+  it('exige login e o access token da sessão', async () => {
+    const h = await harness();
+    const { authorization: _authorization, ...actorOnly } = h.signedIn('ana@example.com', 'token-ana');
+    expect((await h.post('ChangePassword', { currentPassword: GOOD, newPassword: 'nova frase bem comprida' }, actorOnly)).status).toBe(401);
+    expect((await h.post('ChangePassword', { currentPassword: GOOD, newPassword: 'nova frase bem comprida' }, { authorization: 'Bearer x' })).status).toBe(401);
+  });
+});
+
+describe('RF-IDF-SENHA-009: toggle no servidor', () => {
+  it('(RF-IDF-SENHA-009) C02 com o toggle desligado os três comandos recusam, sem chamar o pool', async () => {
+    const h = await harness({ enabled: false });
+    const replies = [
+      await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' }),
+      await h.post('ConfirmPasswordReset', { email: 'ana@example.com', code: '123456', password: GOOD }),
+      await h.post('ChangePassword', { currentPassword: GOOD, newPassword: 'nova frase bem comprida' }, h.signedIn('ana@example.com', 't')),
+    ];
+    for (const reply of replies) {
+      expect(reply.status).toBe(403);
+      expect(JSON.stringify(reply.body)).toContain('password-sign-in-disabled');
+    }
+    expect(h.accounts.signUps).toHaveLength(0);
+  });
+});
+
+describe('configuração e adaptador do pool (ADR-0071)', () => {
+  it('fora de local/test exige o pool, o client e o id do segredo de assinatura, e lê a chave na partida', async () => {
+    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'prod' };
+    expect(() => loadConfig(base)).toThrow(/SIGN_UP_KEY_SECRET_ID/);
+    const config = loadConfig({ ...base, USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' });
+    expect(config.passwordSignIn).toEqual({ accounts: 'cognito', userPoolId: 'pool', clientId: 'client', signingKey: '', signingKeySecretId: 'arn:signing' });
+    const loaded = await withSigningKey(config, async (id) => (id === 'arn:signing' ? 's'.repeat(64) : ''));
+    expect(loaded.passwordSignIn.signingKey).toBe('s'.repeat(64));
+    await expect(withSigningKey(config, async () => 'curta')).rejects.toThrow(/at least 32/);
+  });
+
+  it('traduz os erros do Cognito em códigos estáveis, sem revelar se o e-mail existe', async () => {
+    const named = (name: string, message = '') => Object.assign(new Error(message), { name });
+    expect(mapCognitoError(named('CodeMismatchException'))).toMatchObject({ code: 'code-mismatch', status: 400 });
+    expect(mapCognitoError(named('ExpiredCodeException'))).toMatchObject({ code: 'code-expired' });
+    expect(mapCognitoError(named('LimitExceededException'))).toMatchObject({ code: 'too-many-attempts', status: 429 });
+    expect(mapCognitoError(named('UserLambdaValidationException', 'PreSignUp failed with error Not invited.'))).toMatchObject({ code: 'dev-not-invited', status: 403 });
+    expect(mapCognitoError(named('UserLambdaValidationException', 'PreSignUp failed with error E-mail and password sign-in is disabled in this environment.'))).toMatchObject({ code: 'password-sign-in-disabled' });
+    const sent: { constructor: { name: string }; input: Record<string, unknown> }[] = [];
+    const fail = new Map<string, Error>([['SignUpCommand', named('UsernameExistsException')], ['ConfirmForgotPasswordCommand', named('UserNotFoundException')], ['ChangePasswordCommand', named('NotAuthorizedException')]]);
+    const client = {
+      send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+        sent.push(command);
+        const error = fail.get(command.constructor.name);
+        if (error) throw error;
+        return {};
+      },
+    };
+    const pool = new CognitoPasswordAccounts('pool', 'client', client as never);
+    expect(await pool.signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: { a: 'b' } })).toBe('exists');
+    expect(sent[0]?.input).toMatchObject({ ClientId: 'client', Username: 'ana@example.com', ClientMetadata: { a: 'b' } });
+    await expect(pool.confirmReset('ana@example.com', '123456', GOOD)).rejects.toMatchObject({ code: 'code-mismatch' });
+    await expect(pool.changePassword('t', 'x', GOOD)).rejects.toMatchObject({ code: 'current-password-incorrect' });
+    await pool.signOutEverywhere('ana@example.com');
+    expect(sent.at(-1)?.input).toEqual({ UserPoolId: 'pool', Username: 'ana@example.com' });
+  });
+});

@@ -1,0 +1,54 @@
+// In-memory user pool for local runs and tests of e-mail and password sign-in (ADR-0067: never in a Lambda bundle).
+import { DomainError } from '@mfp/service-kit/errors';
+import type { CodeRequestCounter, NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
+
+interface Account {
+  password: string;
+  readonly account: NewPasswordAccount;
+  resetCode?: string;
+  signedOut: number;
+}
+
+export class MemoryPasswordAccounts implements PasswordAccounts {
+  readonly accounts = new Map<string, Account>();
+  /** Access token -> e-mail of a signed-in password session. */
+  readonly sessions = new Map<string, string>();
+  readonly signUps: NewPasswordAccount[] = [];
+
+  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+    this.signUps.push(account);
+    if (this.accounts.has(account.email)) return 'exists';
+    this.accounts.set(account.email, { password: account.password, account, signedOut: 0 });
+    return 'created';
+  }
+
+  async confirmReset(email: string, code: string, password: string): Promise<void> {
+    const entry = this.accounts.get(email);
+    if (!entry?.resetCode || entry.resetCode !== code) throw new DomainError('code-mismatch', 'The code is not correct.', 400);
+    entry.password = password;
+    delete entry.resetCode;
+  }
+
+  async changePassword(accessToken: string, currentPassword: string, newPassword: string): Promise<void> {
+    const email = this.sessions.get(accessToken);
+    const entry = email ? this.accounts.get(email) : undefined;
+    if (!entry || entry.password !== currentPassword) throw new DomainError('current-password-incorrect', 'The current password is not correct.', 400);
+    entry.password = newPassword;
+  }
+
+  async signOutEverywhere(email: string): Promise<void> {
+    const entry = this.accounts.get(email);
+    if (entry) entry.signedOut += 1;
+  }
+}
+
+export class MemoryCodeRequestCounter implements CodeRequestCounter {
+  readonly hits = new Map<string, number>();
+
+  async hit(key: string, windowStart: Date): Promise<number> {
+    const id = `${key}#${windowStart.getTime()}`;
+    const next = (this.hits.get(id) ?? 0) + 1;
+    this.hits.set(id, next);
+    return next;
+  }
+}
