@@ -84,6 +84,9 @@ enum T {
     static var menuGenerateAction: String { pick("Gerar", "Generate") }
     static var menuGeneratingTitle: String { pick("Gerando o cardápio", "Generating the menu") }
     static func menuGeneratingBody(_ recipes: String, _ people: String, _ days: String, _ meals: String, _ restrictions: String) -> String { pick("Combinando \(recipes) receitas para \(people) pessoas, \(days) dias e \(meals) refeições, \(restrictions).", "Combining \(recipes) recipes for \(people) people, \(days) days and \(meals) meals, \(restrictions).") }
+    static func menuWithoutFor(_ what: String, _ member: String) -> String { pick("sem \(what) para \(member)", "without \(what) for \(member)") }
+    static func menuDietFor(_ diet: String, _ member: String) -> String { pick("dieta \(diet) para \(member)", "\(diet) diet for \(member)") }
+    static var menuNoRestrictionsAtTable: String { pick("sem restrições à mesa", "with no restrictions at the table") }
     static var menuGenerating: String { pick("Gerando", "Generating") }
     static var menuDraftBanner: String { pick("Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.", "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.") }
     static var menuApprove: String { pick("Aprovar", "Approve") }

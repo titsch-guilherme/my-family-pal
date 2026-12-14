@@ -14,6 +14,27 @@ enum MenuGlyph {
     static let calendar = "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"
     static let chevronLeft = "m15 18-6-6 6-6"
     static let chevronRight = "m9 18 6-6-6-6"
+    /// Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`).
+    static let warning = "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"
+    /// Clock of the past week banner (prototype Cardapio, `semanaPassada`).
+    static let clock = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"
+}
+
+/// Width of the page of a menu screen (the window less the rail). The prototype's breakpoints are by window width
+/// (600, 840); with the 80 pt rail 840 falls at 760 pt of page.
+private struct MenuViewportWidth: EnvironmentKey { static let defaultValue: CGFloat = 0 }
+extension EnvironmentValues {
+    var menuViewportWidth: CGFloat {
+        get { self[MenuViewportWidth.self] }
+        set { self[MenuViewportWidth.self] = newValue }
+    }
+}
+
+/// Reads the page width where it is drawn (inside `MenuPage`), not in the screen that builds the content.
+struct MenuViewport<Content: View>: View {
+    @Environment(\.menuViewportWidth) private var viewport
+    @ViewBuilder let content: (CGFloat) -> Content
+    var body: some View { content(viewport) }
 }
 
 /// Frame of a menu screen: large TopBar with the overline "Alimentação", optional section selector, the scrolling
@@ -24,12 +45,21 @@ struct MenuPage<Content: View, Dock: View>: View {
     var onMore: (() -> Void)?
     var sectionNav: AnyView?
     var snackbar: MfpSnackbarCenter?
+    /// Gap of the column: 16 (the page), 12 in the meal editor (`.mfp-nutri-stack`).
+    var spacing: CGFloat = MfpSpace.s4
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
+        GeometryReader { geo in
+            page(margin: margin, viewport: geo.size.width, leading: sizeClass != .regular ? 0 : geo.size.width >= 1000 ? 320 : 80)
+        }
+        .background(MfpColor.bgApp)
+    }
+
+    private func page(margin: CGFloat, viewport: CGFloat, leading: CGFloat) -> some View {
         VStack(spacing: 0) {
             Group {
                 if let onMore {
@@ -45,7 +75,7 @@ struct MenuPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: spacing) {
                     if let sectionNav { sectionNav }
                     content()
                 }
@@ -56,24 +86,33 @@ struct MenuPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
+            .environment(\.menuViewportWidth, viewport)
+            // Without a dock the Snackbar floats over the content, as proto.css `.proto-snackbar`: 84 pt from the bottom
+            // (20 above the tab bar on the phone's root screens).
+            .overlay(alignment: .bottom) {
+                if Dock.self == EmptyView.self, let snackbar {
+                    // Centred on the window, not on the page beside the rail (proto.css: left 0, right 0).
+                    Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar)
+                        .offset(x: -leading / 2)
+                        .padding(.bottom, sizeClass != .regular && onBack == nil ? 4 : 68)  // the Snackbar keeps 16 of its own below it
+                }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
-                // the FAB and the snackbar, anchored to its bottom, went up to the top of the screen.
+                // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
                 VStack(spacing: 0) { dock() }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
-                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                        if Dock.self != EmptyView.self, let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
                     }
             }
         }
-        .background(MfpColor.bgApp)
     }
 }
 
 extension MenuPage where Dock == EmptyView {
     init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
-         snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, snackbar: snackbar, content: content, dock: { EmptyView() })
+         snackbar: MfpSnackbarCenter? = nil, spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, snackbar: snackbar, spacing: spacing, content: content, dock: { EmptyView() })
     }
 }
 
@@ -94,17 +133,17 @@ struct MenuLoadError: View {
     }
 }
 
-/// Small note: 13 pt, secondary.
+/// Small note (`.mfp-nutri-note`): 13/1.4, secondary.
 struct Note: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
             .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
     }
 }
 
-/// Day group heading ("Hoje, sábado 12"): 14 pt 600, secondary.
+/// Day group heading ("SÁBADO, 12 · HOJE").
 struct GroupHeading: View {
     let text: String
     init(_ text: String) { self.text = text }
@@ -219,16 +258,20 @@ struct CoveragePanel: View {
         Panel(label: title) {
             PanelHeading(title)
             ForEach(rows) { r in
-                VStack(alignment: .leading, spacing: r.progress == nil ? 4 : 6) {
+                // Row (15/21), the bar 2 below, the macros 4 below; without a target the note follows 14 below (prototype
+                // Cardapio, `semana`).
+                VStack(alignment: .leading, spacing: 0) {
                     HStack {
-                        Text(r.name).font(MfpFont.sans(15, .body, .semibold)).foregroundStyle(MfpColor.textPrimary)
+                        Text(r.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
                         Spacer()
                         Text(r.value).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     }
-                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false) }
-                    if let m = r.macros { Note(m) }
-                    if let n = r.note { Note(n) }
+                    .frame(minHeight: 21)
+                    if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, 2) }
+                    if let m = r.macros { Note(m).padding(.top, 4) }
+                    if let n = r.note { Note(n).padding(.top, 14) }
                 }
+                .padding(.top, 1)
             }
         }
     }
@@ -239,6 +282,20 @@ struct SheetAction: View {
     let title: String
     let action: () -> Void
     var body: some View { MfpSheetRow(glyph: glyph, title: title, action: action) }
+}
+
+/// "a, b e c" in the language of the device.
+func listText(_ items: [String]) -> String { ListFormatter.localizedString(byJoining: items) }
+
+/// What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta vegetariana
+/// para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`.
+func tableRestrictionsText(_ members: [Member], _ restrictions: [MemberRestrictions]) -> String {
+    let parts = members.flatMap { m -> [String] in
+        guard let r = restrictions.first(where: { $0.memberId == m.memberId }) else { return [] }
+        return (r.excludedAllergens.isEmpty ? [] : [T.menuWithoutFor(listText(r.excludedAllergens.map(MFmt.allergenName)), m.displayName)])
+            + (r.diet.map { [T.menuDietFor(MFmt.dietName($0), m.displayName)] } ?? [])
+    }
+    return parts.isEmpty ? T.menuNoRestrictionsAtTable : listText(parts)
 }
 
 /// "Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme" (RN-ALI-RESTRICAO-006).

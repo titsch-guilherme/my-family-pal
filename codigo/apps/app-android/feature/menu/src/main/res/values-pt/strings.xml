@@ -81,6 +81,9 @@
     <string name="menu_generate_action">Gerar</string>
     <string name="menu_generating_title">Gerando o cardápio</string>
     <string name="menu_generating_body">Combinando %1$s receitas para %2$s pessoas, %3$s dias e %4$s refeições, %5$s.</string>
+    <string name="menu_without_for">sem %1$s para %2$s</string>
+    <string name="menu_diet_for">dieta %1$s para %2$s</string>
+    <string name="menu_no_restrictions_at_table">sem restrições à mesa</string>
     <string name="menu_generating">Gerando</string>
     <string name="menu_draft_banner">Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.</string>
     <string name="menu_approve">Aprovar</string>

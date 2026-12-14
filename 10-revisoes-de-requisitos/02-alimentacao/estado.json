@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T07:18:56",
+  "atualizado": "2026-12-14T09:46:25",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3597,14 +3597,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "50b0e982590fa029"
+        },
+        {
+          "rodada": "2026-12-14-r11",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7fbc12ef7ca67859"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
+      "rodada": "2026-12-14-r11",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "50b0e982590fa029",
+      "hash": "7fbc12ef7ca67859",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "910fcd6acee61dc7",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -4206,14 +4214,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0952bf9df3a75eba"
+        },
+        {
+          "rodada": "2026-12-14-r11",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1233dad2aedd6399"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
+      "rodada": "2026-12-14-r11",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0952bf9df3a75eba"
+      "hash": "1233dad2aedd6399"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -5862,6 +5878,34 @@
       "propagado": {
         "em": "2026-12-13T22:41:07",
         "confirmado_por": "Guilherme, thread do projeto, 2026-12-14 03:19 UTC: aprovado"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r11",
+      "gerada_em": "2026-12-14T07:09:56",
+      "itens": 243,
+      "registrada_em": "2026-12-14T09:46:25",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T07:13:23",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-14 12:13 UTC (\"aprovado\")"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r11",
+      "gerada_em": "2026-12-14T07:10:14",
+      "itens": 243,
+      "registrada_em": "2026-12-14T09:46:25",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T07:13:23",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-14 12:13 UTC (\"aprovado\")"
       }
     }
   ],

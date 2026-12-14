@@ -25,7 +25,7 @@ class RfAliCardapio005Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-005) C02 Edição de cardápio aprovado - ajustar uma refeição mantém o cardápio Aprovado`() {
         val s = screens()
         s.meal(LocalDate.of(2026, 12, 13), Meal.Lunch)
-        s.type("Guilherme", "2")
+        s.type("Você", "2")
         s.click("Salvar")
         assertEquals(1, s.world.navigator.backs)
         assertEquals(2.0, s.world.meal(LocalDate.of(2026, 12, 13), Meal.Lunch)!!.servings.first { it.memberId == "guilherme" }.servings)

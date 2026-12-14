@@ -4,7 +4,7 @@
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { utcDate } from '../domain/dates.ts';
+import { localDateOf } from '../domain/local-date.ts';
 import type { Meal } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
 import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
@@ -101,7 +101,7 @@ const loadMembers = async (deps: RunDeps, familyId: string): Promise<MenuMember[
 export function menuCommands(deps: RunDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
-  const today = () => utcDate(now());
+  const today = (env: CommandEnvelope) => localDateOf(now(), env.timeZone);
 
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
     const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
@@ -120,7 +120,7 @@ export function menuCommands(deps: RunDeps) {
     run(deps, env, async () => {
       const member = await adultMember(deps, env.actor, ref.familyId);
       const stored = await findMenu(ref);
-      assertNotPast(stored.data.weekStart, today());
+      assertNotPast(stored.data.weekStart, today(env));
       const members = await loadMembers(deps, ref.familyId);
       const { menu, changed } = await change(stored.data, members, member.memberId, now());
       return {
@@ -136,7 +136,7 @@ export function menuCommands(deps: RunDeps) {
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
         const weekStart = checkWeekStart(body.weekStart);
-        assertNotPast(weekStart, today());
+        assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
         const [recipes, members] = await Promise.all([listRecipes(deps.store, body.familyId), loadMembers(deps, body.familyId)]);
         const menu = newMenu({
@@ -180,7 +180,7 @@ export function menuCommands(deps: RunDeps) {
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
         const stored = await findMenu(body);
-        assertNotPast(stored.data.weekStart, today());
+        assertNotPast(stored.data.weekStart, today(env));
         const menu = approve(stored.data, await loadMembers(deps, body.familyId), member.memberId, now());
         return {
           puts: [putMenu(menu, stored.version)],
@@ -195,7 +195,7 @@ export function menuCommands(deps: RunDeps) {
         const member = await adultMember(deps, env.actor, body.familyId);
         const sourceWeek = checkWeekStart(body.sourceWeekStart);
         const targetWeek = checkWeekStart(body.targetWeekStart);
-        assertNotPast(targetWeek, today());
+        assertNotPast(targetWeek, today(env));
         if (sourceWeek === targetWeek) throw new DomainError('same-week', 'Choose another week as the destination.');
         const source = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', sourceWeek);
         if (!source) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');

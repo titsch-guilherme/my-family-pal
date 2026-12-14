@@ -34,6 +34,12 @@ object ApiPaths {
 
     /** Calls to the health service carry the device time zone ([MfpHeaders.TIME_ZONE], DEC-120). */
     fun isHealthPath(path: String): Boolean = path.startsWith("/api/${ServiceSlug.Health.slug}/")
+
+    /** Calls to the nutrition service carry it too: "today" of the diary and the menu is the device's (DEC-333). */
+    fun isNutritionPath(path: String): Boolean = path.startsWith("/api/${ServiceSlug.Nutrition.slug}/")
+
+    /** Services that compute "today" in the device time zone ([MfpHeaders.TIME_ZONE]). */
+    fun carriesTimeZone(path: String): Boolean = isHealthPath(path) || isNutritionPath(path)
 }
 
 /** Corpo de erro RFC 9457 (`application/problem+json`). */

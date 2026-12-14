@@ -66,8 +66,10 @@ import MFPTesting
         _ = try await client.sendRaw(.query(ContractPath.query(.health, "ListGoals")))
         _ = try await client.sendRaw(.command(ContractPath.command(.health, "RecordProgress"), body: Data("{}".utf8)))
         _ = try await client.sendRaw(.query(ContractPath.query(.family, "GetMyContext")))
+        // DEC-333: the nutrition service computes "today" of the diary and the menu in the device time zone too.
+        _ = try await client.sendRaw(.command(ContractPath.command(.nutrition, "LogFood"), body: Data("{}".utf8)))
         let headers = transport.requests.map { $0.value(forHTTPHeaderField: "X-Time-Zone") }
-        #expect(headers == ["America/Sao_Paulo", "America/Sao_Paulo", nil])
+        #expect(headers == ["America/Sao_Paulo", "America/Sao_Paulo", nil, "America/Sao_Paulo"])
     }
 
     @Test("B3 the standard chain sends the current IANA time zone to the health service")

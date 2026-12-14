@@ -81,6 +81,9 @@
     <string name="menu_generate_action">Generate</string>
     <string name="menu_generating_title">Generating the menu</string>
     <string name="menu_generating_body">Combining %1$s recipes for %2$s people, %3$s days and %4$s meals, %5$s.</string>
+    <string name="menu_without_for">without %1$s for %2$s</string>
+    <string name="menu_diet_for">%1$s diet for %2$s</string>
+    <string name="menu_no_restrictions_at_table">with no restrictions at the table</string>
     <string name="menu_generating">Generating</string>
     <string name="menu_draft_banner">Draft. Adjust anything you want and approve it so the family sees it as the week\'s menu.</string>
     <string name="menu_approve">Approve</string>

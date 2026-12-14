@@ -122,10 +122,13 @@ class MfpHttpClientTest {
         api.query<Ping>(ApiPaths.query(ServiceSlug.Health, 1, "ListGoals"))
         api.command<Ping, Ping>(ApiPaths.command(ServiceSlug.Health, 1, "RecordProgress"), Ping())
         api.query<Ping>(FamilyContracts.listFamilyMembersPath)
+        api.command<Ping, Ping>(ApiPaths.command(ServiceSlug.Nutrition, 1, "LogFood"), Ping())
 
         assertEquals("Asia/Tokyo", captured[0].headers[MfpHeaders.TIME_ZONE])
         assertEquals("Asia/Tokyo", captured[1].headers[MfpHeaders.TIME_ZONE])
         assertNull(captured[2].headers[MfpHeaders.TIME_ZONE])
+        // DEC-333: the nutrition service computes "today" of the diary and the menu in the device time zone too.
+        assertEquals("Asia/Tokyo", captured[3].headers[MfpHeaders.TIME_ZONE])
     }
 
     @Test

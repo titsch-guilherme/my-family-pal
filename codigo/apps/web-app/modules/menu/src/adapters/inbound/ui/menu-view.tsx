@@ -1,6 +1,7 @@
 // Pieces shared by the menu screens: the meal card of the family menu and the coverage panel (prototype Cardapio).
 
 import { MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { isMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
 import { kcalText, macroShares, mealName, memberName, servingText, servingUnit } from './format.ts';
@@ -46,14 +47,17 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
         const c = coverage.find((x) => x.memberId === m.memberId && x.date === date);
         const name = memberName(context.members, m.memberId, context.memberId);
         if (!c) {
+          // The note follows the row as its own line of the panel (prototype Cardapio, `semana`).
           return (
-            <div key={m.memberId}>
-              <div className="mfp-nutri-row">
-                <span>{name}</span>
-                <span className="mfp-nutri-note">{t.menu.noTarget}</span>
+            <Fragment key={m.memberId}>
+              <div>
+                <div className="mfp-nutri-row">
+                  <span>{name}</span>
+                  <span className="mfp-nutri-note">{t.menu.noTarget}</span>
+                </div>
               </div>
               <p className="mfp-nutri-note">{t.menu.noTargetNote(m.displayName)}</p>
-            </div>
+            </Fragment>
           );
         }
         const macros = [
@@ -68,7 +72,7 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
               <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span>
             </div>
             <ProgressBar value={Math.min(100, c.percent.kcal)} label={t.menu.memberCoverage(name, pct(c.percent.kcal))} />
-            {macros.length > 0 ? <p className="mfp-nutri-note">{macros.join(' · ')}</p> : null}
+            {macros.length > 0 ? <p className="mfp-nutri-note mfp-nutri-note--after">{macros.join(' · ')}</p> : null}
           </div>
         );
       })}

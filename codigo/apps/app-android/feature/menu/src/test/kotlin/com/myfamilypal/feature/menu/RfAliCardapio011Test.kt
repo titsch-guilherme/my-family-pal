@@ -11,8 +11,8 @@ class RfAliCardapio011Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-011) C01 Hoje - as refeições de hoje e de amanhã, com as porções de cada um`() {
         val s = screens()
         s.today()
-        s.exists("Hoje, sábado 12")
-        s.exists("Amanhã, domingo 13")
+        s.exists("HOJE, SÁBADO 12")
+        s.exists("AMANHÃ, DOMINGO 13")
         assertEquals(listOf("Pão com ovos mexidos", "Frango ao curry com arroz", "Iogurte com granola", "Omelete de legumes", "Arroz com frango grelhado"), s.mealNames())
         assertTrue(s.hasLabel("Guilherme, 1 porção"))
         s.absent("Rascunho")

@@ -18,7 +18,7 @@ describe('RF-ALI-CARDAPIO-005 Aprovar o cardápio', () => {
 
   it('[RF-ALI-CARDAPIO-005] C02 Edição de cardápio aprovado: ajustar uma refeição mantém o cardápio Aprovado', async () => {
     const h = await renderMenu(`/menu/meal?week=${WEEK}&date=2026-12-13&meal=lunch`);
-    fireEvent.change(await screen.findByLabelText('Guilherme'), { target: { value: '2' } });
+    fireEvent.change(await screen.findByLabelText('Você'), { target: { value: '2' } });
     await click('Salvar');
     await waitFor(() => expect(h.location()).toBe(`/menu?week=${WEEK}&day=2026-12-13`));
     expect(await screen.findByText('7 a 13 de dezembro · aprovado')).toBeTruthy();

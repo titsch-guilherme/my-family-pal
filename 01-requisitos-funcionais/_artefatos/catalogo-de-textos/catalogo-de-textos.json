@@ -7850,6 +7850,41 @@
         "web:menu"
       ]
     },
+    "menu.withoutFor": {
+      "en-US": "without {what} for {member}",
+      "pt-BR": "sem {what} para {member}",
+      "parametros": [
+        "what",
+        "member"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.dietFor": {
+      "en-US": "{diet} diet for {member}",
+      "pt-BR": "dieta {diet} para {member}",
+      "parametros": [
+        "diet",
+        "member"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.noRestrictionsAtTable": {
+      "en-US": "with no restrictions at the table",
+      "pt-BR": "sem restrições à mesa",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
     "menu.generating": {
       "en-US": "Generating",
       "pt-BR": "Gerando",
