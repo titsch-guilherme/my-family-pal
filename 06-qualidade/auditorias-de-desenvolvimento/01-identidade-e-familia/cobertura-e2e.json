@@ -127,7 +127,7 @@
       "cenario": "C02",
       "titulo": "Login iniciado pelo aceite de convite",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -295,7 +295,7 @@
       "cenario": "C02",
       "titulo": "Excluir conta",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -441,9 +441,8 @@
       "cenario": "C03",
       "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-002",
@@ -616,9 +615,8 @@
       "cenario": "C01",
       "titulo": "Desvincular",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-007",
@@ -643,9 +641,8 @@
       "cenario": "C01",
       "titulo": "Converter com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -670,9 +667,8 @@
       "cenario": "C01",
       "titulo": "Administrador abre perfil de adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -745,9 +741,8 @@
       "cenario": "C03",
       "titulo": "Administrador corrige nome de pendente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -772,9 +767,8 @@
       "cenario": "C01",
       "titulo": "Interface esconde ações não permitidas",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -799,9 +793,8 @@
       "cenario": "C02",
       "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -828,7 +821,7 @@
       "plataforma": "web",
       "situacao": "a-cobrir",
       "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "nota": "O pedido ao assistente entra na jornada do módulo do assistente."
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -851,7 +844,7 @@
       "cenario": "C01",
       "titulo": "Formulário de adicionar membro",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -875,7 +868,7 @@
       "cenario": "C02",
       "titulo": "Botão principal para adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -899,7 +892,7 @@
       "cenario": "C03",
       "titulo": "Botão principal para dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -923,7 +916,7 @@
       "cenario": "C04",
       "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -947,7 +940,7 @@
       "cenario": "C05",
       "titulo": "Nome obrigatório",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -971,7 +964,7 @@
       "cenario": "C06",
       "titulo": "Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1027,7 +1020,7 @@
       "cenario": "C01",
       "titulo": "Membro pendente aparece na lista",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1051,7 +1044,7 @@
       "cenario": "C02",
       "titulo": "Folha de compartilhamento fechada sem enviar",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1076,7 +1069,8 @@
       "titulo": "App não instalado em celular",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "A página do convite no celular é percorrida, mas o botão da loja só aparece com o app publicado na loja (PQ-178); dev ainda não tem."
     },
     {
       "rf": "RF-IDF-CONVITE-004",
@@ -1099,7 +1093,7 @@
       "cenario": "C04",
       "titulo": "O link funciona em qualquer ambiente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1107,7 +1101,7 @@
       "cenario": "C06",
       "titulo": "Continuar no navegador ou link aberto no computador",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1131,7 +1125,7 @@
       "cenario": "C01",
       "titulo": "Reenviar convite válido",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1155,7 +1149,7 @@
       "cenario": "C01",
       "titulo": "Cancelar convite",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1179,7 +1173,7 @@
       "cenario": "C02",
       "titulo": "Link cancelado aberto depois",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1203,7 +1197,7 @@
       "cenario": "C01",
       "titulo": "Convite válido",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1227,7 +1221,7 @@
       "cenario": "C02",
       "titulo": "Sem recusa explícita (decidido em 2026-12-08, PQ-034)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1251,7 +1245,7 @@
       "cenario": "C01",
       "titulo": "Aceite com login",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1275,7 +1269,7 @@
       "cenario": "C02",
       "titulo": "Aceite com sessão já aberta e sem família",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1299,7 +1293,7 @@
       "cenario": "C01",
       "titulo": "Convite expirado, usado, cancelado ou inexistente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1323,7 +1317,7 @@
       "cenario": "C02",
       "titulo": "Token inexistente não revela nada",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1347,7 +1341,7 @@
       "cenario": "C01",
       "titulo": "Conta já pertence à família do convite",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1371,7 +1365,7 @@
       "cenario": "C01",
       "titulo": "Conta participa de outra família",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1395,7 +1389,7 @@
       "cenario": "C02",
       "titulo": "Trocar de família",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1419,7 +1413,7 @@
       "cenario": "C03",
       "titulo": "Saída bloqueada",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1475,7 +1469,7 @@
       "cenario": "C02",
       "titulo": "Navegador sem compartilhamento do sistema",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1483,7 +1477,7 @@
       "cenario": "C03",
       "titulo": "Feedback visual ao copiar o link",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1555,7 +1549,7 @@
       "cenario": "C03",
       "titulo": "Desistir e usar um convite",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1605,9 +1599,8 @@
       "cenario": "C02",
       "titulo": "Lista vista por um membro sem papel de administrador",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-002",
@@ -1680,9 +1673,8 @@
       "cenario": "C02",
       "titulo": "Sem permissão",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1707,9 +1699,8 @@
       "cenario": "C01",
       "titulo": "Promover adulto ativo",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1734,9 +1725,8 @@
       "cenario": "C02",
       "titulo": "Alvo inválido",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1761,9 +1751,8 @@
       "cenario": "C01",
       "titulo": "Rebaixar outro administrador",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1788,9 +1777,8 @@
       "cenario": "C02",
       "titulo": "Último administrador",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1815,9 +1803,8 @@
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1866,9 +1853,8 @@
       "cenario": "C03",
       "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1893,9 +1879,8 @@
       "cenario": "C04",
       "titulo": "Membro pendente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-007",
@@ -1942,7 +1927,7 @@
       "cenario": "C01",
       "titulo": "Membro sai",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
@@ -1966,7 +1951,7 @@
       "cenario": "C02",
       "titulo": "Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
     },
     {
