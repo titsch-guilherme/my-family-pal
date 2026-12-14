@@ -1,7 +1,7 @@
 // `mfp-<env>-svc-identidade-familia`: functions and routes of the identity service (ADR-0033) and its event flow
 // (03-cqrs-e-eventos): write table Stream -> EventBridge Pipe (outbox items only, enriched into the CloudEvent) ->
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
-import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
@@ -10,15 +10,16 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
-import { pseudonymSecretName } from '../data-stack.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -63,10 +64,7 @@ export class IdentidadeFamiliaStack extends Stack {
     });
 
     // Command side: writes the aggregate and the outbox in one transaction; seals invite tokens with KMS (ADR-0041).
-    // HMAC key of actor_hash/family_hash (secret created by `mfp-<env>-data`, resolved by CloudFormation at deploy): the
-    // HTTP apps refuse to start in prod without it, and outside prod they would fall back to the development key that
-    // is published in the repository.
-    const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+    const pseudonym = pseudonymSecretAccess(this, config, props.key);
     // E2E test accounts (ADR-0066): never in prod (`validate` refuses the configuration; this is the second lock).
     const testAccounts = config.auth.testAccounts && config.name !== 'prod';
     const testAccountEnvironment: Record<string, string> = {};
@@ -111,7 +109,7 @@ export class IdentidadeFamiliaStack extends Stack {
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
       ...passwordEnvironment,
       ...testAccountEnvironment,
     });
@@ -131,6 +129,7 @@ export class IdentidadeFamiliaStack extends Stack {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
     }
     props.writeTable.grantReadWriteData(command);
+    pseudonym.grantRead(command);
     // Decrypt too: a replayed invite command rebuilds its link from the sealed token (cr01 IDF-005).
     props.key.grantEncryptDecrypt(command);
 
@@ -138,12 +137,13 @@ export class IdentidadeFamiliaStack extends Stack {
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
       ...props.flags.variables,
     });
     // QRY-GetFeatureFlags evaluates the client flags of the catalog on the server (ADR-0013).
     props.flags.grantRead(query);
     props.readTable.grantReadData(query);
+    pseudonym.grantRead(query);
     props.key.grantDecrypt(query);
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
@@ -152,14 +152,71 @@ export class IdentidadeFamiliaStack extends Stack {
       serviceDist(SERVICE, 'query-side', 'projector'),
       'index.handler',
       // The projector logs `family_hash` too, so it needs the same HMAC key (refuses to start in prod without it).
-      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym },
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables },
       30,
     );
     props.readTable.grantReadWriteData(projector);
+    pseudonym.grantRead(projector);
     props.writeTable.grantReadData(projector);
 
     const { queue, dlq } = projectorQueue(this, prefix, projector);
     const projectorRule = subscribe(this, 'FamilyEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
+
+    // Account erasure: EVT-UserAccountDeleted -> SQS (+ DLQ) -> deletes the sign-in from the user pool, so an erased
+    // account keeps no e-mail, name or photo there and its Google account or password no longer gets in
+    // (RN-IDF-AUTH-010, RN-IDF-SENHA-010; cr01 IDF-001). Its role touches no table.
+    const erasure = fn('AccountErasure', serviceDist(SERVICE, 'command-side', 'account-erasure'), 'index.handler', {
+      USER_POOL_ID: props.userPool.userPoolId,
+      ...pseudonym.variables,
+    }, 30);
+    pseudonym.grantRead(erasure);
+    erasure.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    const erasureDlq = new sqs.Queue(this, 'AccountErasureDlq', {
+      queueName: `${prefix}-account-erasure-dlq`,
+      retentionPeriod: Duration.days(14),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+    });
+    const erasureQueue = new sqs.Queue(this, 'AccountErasureQueue', {
+      queueName: `${prefix}-account-erasure`,
+      visibilityTimeout: Duration.seconds(180),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+      deadLetterQueue: { queue: erasureDlq, maxReceiveCount: 5 },
+    });
+    erasure.addEventSource(new SqsEventSource(erasureQueue, { batchSize: 10, reportBatchItemFailures: true }));
+    const erasureRule = new events.Rule(this, 'AccountDeleted', {
+      ruleName: `${prefix}-account-erasure`,
+      eventBus: props.bus,
+      eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.UserAccountDeleted.` }] as unknown as string[] },
+      targets: [new targets.SqsQueue(erasureQueue)],
+    });
+    lambdaAlarms(this, props.alarms, 'AccountErasureAlarms', erasure, `${SERVICE}-account-erasure`);
+    dlqAlarm(this, props.alarms, 'AccountErasureDlqAlarm', erasureDlq, `${SERVICE}-account-erasure`);
+    queueAgeAlarm(this, props.alarms, 'AccountErasureQueueAge', erasureQueue, `${SERVICE}-account-erasure`);
+    ruleAlarm(this, props.alarms, 'AccountErasureRuleAlarm', erasureRule.ruleName, props.bus.eventBusName);
+
+    // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
+    // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).
+    const inviteExpiry = fn(
+      'InviteExpiry',
+      serviceDist(SERVICE, 'command-side', 'invite-expiry'),
+      'index.handler',
+      // Same configuration as the command function: the sweep runs the command through the same container.
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment },
+      300,
+    );
+    props.writeTable.grantReadWriteData(inviteExpiry);
+    pseudonym.grantRead(inviteExpiry);
+    props.flags.grantRead(inviteExpiry);
+    new events.Rule(this, 'InviteExpirySchedule', {
+      ruleName: `${prefix}-invite-expiry`,
+      schedule: events.Schedule.rate(Duration.hours(6)),
+      targets: [new targets.LambdaFunction(inviteExpiry, { retryAttempts: 2 })],
+    });
+    lambdaAlarms(this, props.alarms, 'InviteExpiryAlarms', inviteExpiry, `${SERVICE}-invite-expiry`);
 
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
@@ -194,7 +251,9 @@ export class IdentidadeFamiliaStack extends Stack {
       ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
     });
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
-    for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
+    // `password`: the web-app's password sign-in (ADR-0071), every environment; the flag decides in the pool's
+    // pre authentication trigger. `session` (importing a refresh token) stays only where test accounts exist.
+    for (const action of ['token', 'refresh', 'logout', 'password', ...(testAccounts ? ['session'] : [])]) {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 
@@ -204,6 +263,27 @@ export class IdentidadeFamiliaStack extends Stack {
     for (const name of ['SignUpWithPassword', 'ConfirmPasswordReset', 'ResendSignUpCode', 'RequestPasswordCode']) {
       props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
     }
+
+    // Daily purge of password accounts that never confirmed their e-mail within 7 days (RN-IDF-SENHA-005), every
+    // environment and whatever the flag says. It lists only UNCONFIRMED users and never signs.
+    const unconfirmedPurge = fn(
+      'UnconfirmedPurge',
+      serviceDist(SERVICE, 'command-side', 'unconfirmed-purge'),
+      'index.handler',
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment },
+      300,
+    );
+    props.flags.grantRead(unconfirmedPurge);
+    pseudonym.grantRead(unconfirmedPurge);
+    unconfirmedPurge.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    new events.Rule(this, 'UnconfirmedPurgeSchedule', {
+      ruleName: `${prefix}-unconfirmed-purge`,
+      schedule: events.Schedule.rate(Duration.days(1)),
+      targets: [new targets.LambdaFunction(unconfirmedPurge, { retryAttempts: 2 })],
+    });
+    lambdaAlarms(this, props.alarms, 'UnconfirmedPurgeAlarms', unconfirmedPurge, `${SERVICE}-unconfirmed-purge`);
 
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
@@ -216,10 +296,11 @@ export class IdentidadeFamiliaStack extends Stack {
         serviceDist(SERVICE, 'command-side', 'test-account-purge'),
         'index.handler',
         // Same configuration as the command function; the purge never signs, so it does not read the signing key.
-        { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment, ...testAccountEnvironment },
+        { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment, ...testAccountEnvironment },
         300,
       );
       props.writeTable.grantReadWriteData(purge);
+      pseudonym.grantRead(purge);
       props.key.grantEncrypt(purge);
       grantTestAccounts(purge);
       new events.Rule(this, 'TestAccountPurgeSchedule', {

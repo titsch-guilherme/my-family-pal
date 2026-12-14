@@ -1,8 +1,10 @@
 // Landing settings that come from the environment config (`config.json` flags), with the launch defaults:
-// waitlist mode (the landing ships before the apps, RN-LND-ESPERA-001/-002) and no store listing (PQ-178).
+// the build's mode (`build-info.ts`, waitlist unless the build says otherwise: the landing ships before the apps,
+// RN-LND-ESPERA-001/-002) and no store listing (PQ-178).
 
 import type { RuntimeConfig } from '@mfp/web-config';
 import { createContext, useContext } from 'react';
+import { BUILD_MODE } from './build-info.ts';
 import { localAdapters } from './local-adapters.local.ts';
 import type { LandingMode, StoreListings } from '../modules/marketing/index.ts';
 
@@ -18,7 +20,7 @@ export interface LandingSettings {
   readonly consoleTelemetry: boolean;
 }
 
-export const DEFAULT_SETTINGS: LandingSettings = { mode: 'waitlist', storeListings: {}, measurementId: null, fakeAdapters: false, fakeWaitlist: false, consoleTelemetry: false };
+export const DEFAULT_SETTINGS: LandingSettings = { mode: BUILD_MODE, storeListings: {}, measurementId: null, fakeAdapters: false, fakeWaitlist: false, consoleTelemetry: false };
 
 const httpsUrl = (value: unknown): string | undefined => (typeof value === 'string' && /^https:\/\//.test(value) ? value : undefined);
 
@@ -31,7 +33,7 @@ export function settingsFromConfig(config: RuntimeConfig | null): LandingSetting
   const appStore = httpsUrl(flags['landing.store.appStore']);
   const measurementId = flags['ga4.measurementId'];
   return {
-    mode: flags['landing.mode'] === 'launch' ? 'launch' : 'waitlist',
+    mode: flags['landing.mode'] === 'launch' ? 'launch' : flags['landing.mode'] === 'waitlist' ? 'waitlist' : BUILD_MODE,
     storeListings: { ...(googlePlay ? { 'google-play': googlePlay } : {}), ...(appStore ? { 'app-store': appStore } : {}) },
     measurementId: typeof measurementId === 'string' && measurementId !== '' ? measurementId : null,
     ...(localAdapters?.flags(flags) ?? { fakeAdapters: false, fakeWaitlist: false }),

@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-07
+atualizado: 2026-12-14
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -44,7 +44,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Desligar funcionalidade por feature toggle (kill switch) | Erro funcional sem deploy |
 | Bloquear tráfego abusivo no WAF / reduzir limites do `/agent` | Ataque ou custo de LLM fora do normal |
 | Restaurar tabela DynamoDB (PITR) e objetos S3 (versionamento) | Perda/corrupção de dados |
-| Rotacionar segredos (Google OAuth, provedores de mensagem) | Vazamento ou rotina |
+| Rotacionar segredos (Google OAuth, provedores de mensagem; pseudonimização em 3.1) | Vazamento ou rotina |
 | Indisponibilidade do Google/Cognito no login | Falha de IdP |
 | Indisponibilidade ou cota do provedor de LLM (Bedrock proposto; ADR-0024 adiado) | Assistente degradado |
 | Alarme de orçamento/anomalia de custo | Gasto inesperado (consultar o dashboard de custos, 1.1; LLM acima do teto por família aciona a degradação de RNF-CUSTOS-006) |
@@ -52,6 +52,17 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
 | Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`) |
 | Renovação/erro de certificado ou DNS | Falha na borda |
+
+### 3.1 Rotacionar o segredo de pseudonimização
+
+O segredo `mfp/<env>/observability/pseudonym-secret` (criado pela `mfp-<env>-data`) é a chave HMAC de `actor_hash` e `family_hash` nos logs. As funções recebem só o nome (`PSEUDONYM_SECRET_ID`) e leem o valor no cold start (TRV-009 do code review cr01). Quem lê o valor consegue recalcular os hashes a partir de `userId` e `familyId`, então ele é trocado quando vaza, quando ficou exposto na configuração de uma função ou numa rotina.
+
+1. Confira que nenhuma função recebe o valor: `aws lambda list-functions --query "Functions[?Environment.Variables.PSEUDONYM_SECRET].FunctionName"` volta vazio.
+2. Grave um valor novo (prod só com o ok do responsável e pelo acesso de prod):
+   `aws secretsmanager put-secret-value --secret-id mfp/<env>/observability/pseudonym-secret --secret-string "$(aws secretsmanager get-random-password --password-length 48 --exclude-punctuation --query RandomPassword --output text)"`
+3. As instâncias já quentes continuam com o valor antigo até o próximo cold start. Para trocar na hora, rode o deploy do ambiente (a versão nova recria as instâncias).
+
+Efeito esperado: `actor_hash` e `family_hash` de antes e de depois da troca não se ligam. Consultas que cruzam logs atravessando a data da troca precisam levar isso em conta.
 
 ## 4. Backups e recuperação
 

@@ -33,6 +33,9 @@ export interface LanguageInput {
   readonly saved: SiteLocale | null;
   readonly browserLanguages: readonly string[];
   readonly hintDismissed: boolean;
+  /** Personal links from the emails (`/waitlist/confirm`, `/waitlist/leave`): the token lives in the fragment and
+   * the page runs its command at once, so it never moves to the other language on its own (cr01 LND-004). */
+  readonly personalLink?: boolean;
 }
 
 export type LanguageDecision = { readonly kind: 'stay'; readonly hint: boolean } | { readonly kind: 'redirect'; readonly to: string };
@@ -42,7 +45,7 @@ export type LanguageDecision = { readonly kind: 'stay'; readonly hint: boolean }
  * (pt-BR → `/pt-br/`); the browser language never moves the visitor, it only shows the suggestion strip.
  */
 export function decideLanguage(input: LanguageInput): LanguageDecision {
-  if (!input.alternates || input.locale !== DEFAULT_SITE_LOCALE) return { kind: 'stay', hint: false };
+  if (!input.alternates || input.locale !== DEFAULT_SITE_LOCALE || input.personalLink) return { kind: 'stay', hint: false };
   if (input.saved === 'pt-BR') return { kind: 'redirect', to: input.alternates['pt-BR'] };
   const wanted = preferredLocale(input.browserLanguages);
   return { kind: 'stay', hint: input.saved === null && wanted === 'pt-BR' && !input.hintDismissed };
