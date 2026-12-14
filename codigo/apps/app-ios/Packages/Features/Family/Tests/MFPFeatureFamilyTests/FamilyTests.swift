@@ -61,7 +61,7 @@ struct World {
         #expect(model.next == .home)
         let nobody = World("u-nova")
         let other = CreateFamilyModel(useCases: nobody.useCases, flash: nobody.flash, session: nobody.session)
-        other.newAccountAwaitingRead = { false }
+        other.newAccountAwaitingRead = { _ in false }
         await other.refresh()
         #expect(other.next == .terms)
     }
@@ -75,7 +75,7 @@ struct World {
         lagging.contextMisses = Misses(3)
         let model = CreateFamilyModel(useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
         var awaiting = true
-        model.newAccountAwaitingRead = { awaiting }
+        model.newAccountAwaitingRead = { user in user == "user-1" && awaiting }
         model.newAccountRead = { awaiting = false }
         model.settleSleep = { _ in }
         await model.refresh()
@@ -91,7 +91,7 @@ struct World {
         var lagging = LaggingRenameGateway(base: w.gateway)
         lagging.contextMisses = Misses(100)
         let model = CreateFamilyModel(useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
-        model.newAccountAwaitingRead = { true }
+        model.newAccountAwaitingRead = { _ in true }
         model.newAccountRead = {}
         let waits = Counter()
         model.settleSleep = { _ in await waits.add() }
@@ -99,6 +99,68 @@ struct World {
         #expect(model.next == nil)
         #expect(model.state == .failed(FamilyError(.notFound, "account-not-registered")))
         #expect(await waits.count == 4)
+    }
+
+    // Review of PR 219: the mark of the new account outlived the session.
+    @Test("[RF-IDF-AUTH-011] C01 outra pessoa que entra depois no mesmo aparelho, sem conta, vai para os termos")
+    func someoneElseGoesToTheTerms() async {
+        let w = World("u-nova")
+        let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        // The mark is of another user: the session here is "user-1".
+        model.newAccountAwaitingRead = { user in user == "someone-else" }
+        model.settleSleep = { _ in }
+        await model.refresh()
+        #expect(model.next == .terms)
+    }
+
+    // E2E journey 01 on iOS against dev (2026-12-14): CreateFamily was projected 1.25 s later; Família, opened in
+    // between, read "no family" and sent the person back to "Criar sua família".
+    @Test("[RF-IDF-FAMILIA-001] C01 família recém-criada que a leitura ainda não tem: a lista espera em vez de voltar a criar família")
+    func listWaitsForTheFamilyJustCreated() async throws {
+        let w = World("u-casey")
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.staleContext = try await w.gateway.getMyContext()
+        lagging.staleContextReads = Misses(2)
+        let useCases = FamilyUseCases(gateway: lagging)
+        let create = CreateFamilyModel(useCases: useCases, flash: w.flash, session: w.session)
+        create.name = "Família de Casey"
+        await create.create()
+        #expect(create.next == .home)
+        let list = FamilyListModel(useCases: useCases, flash: w.flash)
+        let waits = Counter()
+        list.settleSleep = { _ in await waits.add() }
+        await list.refresh()
+        #expect(!list.noFamily)
+        #expect(list.state.value?.family.name == "Família de Casey")
+        #expect(await waits.count >= 1)
+        // Once read, the next "no family" is true again (the person left on another device, for instance).
+        #expect(!w.flash.hasJustCreatedFamily())
+    }
+
+    @Test("[RF-IDF-FAMILIA-001] C01 se a família criada não aparece depois das esperas, a lista mostra a falha e não volta a criar família")
+    func listFailsInsteadOfGoingBackToCreate() async throws {
+        let w = World("u-casey")
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.staleContext = try await w.gateway.getMyContext()
+        lagging.staleContextReads = Misses(100)
+        let useCases = FamilyUseCases(gateway: lagging)
+        let create = CreateFamilyModel(useCases: useCases, flash: w.flash, session: w.session)
+        create.name = "Família de Casey"
+        await create.create()
+        let list = FamilyListModel(useCases: useCases, flash: w.flash)
+        list.settleSleep = { _ in }
+        await list.refresh()
+        #expect(!list.noFamily)
+        #expect(list.state == .failed(FamilyError(.notFound, "family-not-projected")))
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] quem cria e logo sai da família não fica esperando a família criada")
+    func leavingClearsTheFamilyJustCreated() {
+        let flash = FamilyFlash()
+        flash.familyCreated()
+        #expect(flash.hasJustCreatedFamily())
+        flash.familyLeft("f-9", name: "Família de Casey")
+        #expect(!flash.hasJustCreatedFamily())
     }
 
     @Test("[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes")
@@ -733,8 +795,12 @@ private struct LaggingRenameGateway: FamilyGateway {
     var reads: Counter?
     /// How many reads of the context still answer "no account" (an account the read model does not have yet).
     var contextMisses: Misses?
+    /// The context as it was before a command, and how many reads still answer it (a projection that is behind).
+    var staleContext: MyContext?
+    var staleContextReads: Misses?
     func getMyContext() async throws -> MyContext? {
         if let contextMisses, await contextMisses.take() { return nil }
+        if let staleContext, let staleContextReads, await staleContextReads.take() { return staleContext }
         return try await base.getMyContext()
     }
     func getFamily(_ familyId: String) async throws -> FamilySummary { try await base.getFamily(familyId) }

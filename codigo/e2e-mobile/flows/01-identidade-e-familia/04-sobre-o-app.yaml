@@ -186,10 +186,13 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-04-licencas
 
 # Bibliotecas: nome, versão e licença; as fontes e os ícones empacotados estão na lista, em ordem alfabética.
+# centerElement: a rolagem parava com "DM Sans" na borda de baixo e a linha da versão e da licença ficava cortada
+# (Android contra dev, 2026-12-14).
 - scrollUntilVisible:
     element: "DM Sans"
     direction: DOWN
     timeout: 60000
+    centerElement: true
 - assertVisible:
     text: "[0-9.]+.·.OFL-1.1"
     below: "DM Sans"

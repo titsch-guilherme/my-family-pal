@@ -1,3 +1,4 @@
+import MFPCommon
 import Foundation
 import MFPAuth
 import MFPNavigation
@@ -99,6 +100,9 @@ public final class TermsModel {
 
     public init(useCases: AccountUseCases, session: any SessionProvider) { self.useCases = useCases; self.session = session }
 
+    /// Says whose account is being created (`NewAccount.userId`; the tests replace it).
+    var newAccountOwner: @MainActor (String?) -> Void = { NewAccount.userId = $0 }
+
     public func load() async {
         if let name = await session.currentSession()?.name { firstName = AccountRules.firstName(name) }
     }
@@ -109,6 +113,7 @@ public final class TermsModel {
         error = false
         defer { busy = false }
         do {
+            newAccountOwner(await session.currentSession()?.userId)
             try await useCases.acceptTerms()
             next = .familyCreate
         } catch {

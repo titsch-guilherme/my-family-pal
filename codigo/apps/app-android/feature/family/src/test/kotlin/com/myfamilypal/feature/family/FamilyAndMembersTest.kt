@@ -61,6 +61,7 @@ class FamilyAndMembersTest {
     fun `(RF-IDF-AUTH-011) C01 conta recem-criada que a leitura ainda nao tem, criar familia espera em vez de voltar aos termos`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         com.myfamilypal.core.common.NewAccount.awaitingRead = true // the terms were accepted in this run
+        com.myfamilypal.core.common.NewAccount.userId = w.session.session.value?.userId
         var behind = 3
         val lagging = object : FamilyGateway by w.gateway {
             override suspend fun getMyContext() = if (behind-- > 0) MfpResult.Success(null) else w.gateway.getMyContext()
@@ -79,6 +80,7 @@ class FamilyAndMembersTest {
     fun `(RF-IDF-AUTH-011) C01 se a conta nao aparece depois das esperas, criar familia mostra a falha e nao volta aos termos`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         com.myfamilypal.core.common.NewAccount.awaitingRead = true // the terms were accepted in this run
+        com.myfamilypal.core.common.NewAccount.userId = w.session.session.value?.userId
         var reads = 0
         val never = object : FamilyGateway by w.gateway {
             override suspend fun getMyContext() = MfpResult.Success(null).also { reads += 1 }
@@ -89,6 +91,22 @@ class FamilyAndMembersTest {
         assertIs<Load.Failed>(vm.state.value)
         assertEquals(1 + FamilyBaseViewModel.SETTLE_DELAYS_MS.size, reads)
         assertTrue(effects.none { it == FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true) })
+    }
+
+    // Review of PR 219: the mark outlived the session, and whoever signed in next on the device saw the failed load
+    // instead of the terms.
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 outra pessoa que entra depois no mesmo aparelho, sem conta, vai para os termos`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        com.myfamilypal.core.common.NewAccount.awaitingRead = true
+        com.myfamilypal.core.common.NewAccount.userId = "someone-else"
+        val none = object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = MfpResult.Success(null)
+        }
+        val vm = CreateFamilyViewModel(FamilyUseCases(none), w.session)
+        val effects = effectsOf(vm)
+        runCurrent()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true), effects.single())
     }
 
     @Test
