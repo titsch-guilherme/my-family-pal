@@ -1,0 +1,56 @@
+{
+  "catalogo": "alimentos-base",
+  "servico": "servico-alimentacao",
+  "particao": "CATALOG#base",
+  "versao": "2026-12-14.1",
+  "fontes": [
+    {
+      "id": "usda-foundation",
+      "arquivo": "FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "versao": "2026-10-29",
+      "sha256": "dd414cc9f1a132626bad354ef6655972c78b44aff14f16114dc899708663c579",
+      "licenca": "CC0 1.0 (USDA FoodData Central)",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip"
+    },
+    {
+      "id": "usda-sr-legacy",
+      "arquivo": "FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "versao": "2018-04",
+      "sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+      "licenca": "CC0 1.0 (USDA FoodData Central)",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip"
+    }
+  ],
+  "arquivos": [
+    {
+      "nome": "alimentos-base.jsonl.gz",
+      "sha256": "e24aaf6d4aa21d647c7920c92c4f22fe707df9ea0acf6fe927ff3bac90aaafa2",
+      "sha256Conteudo": "759284ef4c22a507b00d58f789ab952ca811cea7a4c06ed3bd5832d761dedf70",
+      "itens": 8157
+    }
+  ],
+  "contagem": {
+    "itens": 8157,
+    "descartados": 60,
+    "porCategoria": {
+      "beef": 969,
+      "beverages": 369,
+      "bread-and-bakery": 523,
+      "dairy": 332,
+      "fats-and-oils": 218,
+      "fish-and-seafood": 286,
+      "fruits": 399,
+      "grains-and-cereals": 448,
+      "legumes": 315,
+      "nuts-and-seeds": 156,
+      "other": 629,
+      "pork": 522,
+      "poultry": 390,
+      "prepared-meals": 851,
+      "sauces-and-condiments": 320,
+      "snacks": 176,
+      "sweets-and-desserts": 359,
+      "vegetables": 895
+    }
+  }
+}

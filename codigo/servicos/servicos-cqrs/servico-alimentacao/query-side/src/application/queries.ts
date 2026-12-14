@@ -54,20 +54,19 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       const copied = new Set(family.flatMap((f) => (f.fromBaseFoodId ? [f.fromBaseFoodId] : [])));
       const byName = (a: { name: string }, b: { name: string }) => normalize(a.name).localeCompare(normalize(b.name));
       // The family's foods first (RN-ALI-ALIMENTO-007); a base item the family already copied shows as the copy.
-      const all = [
-        ...family.filter((f) => inCategory(f.category) && matches(f, needle)).sort(byName).map((f) => searchItem(f, 'family')),
-        ...(await base.list())
-          .filter((b) => b.active && !copied.has(b.foodId) && inCategory(b.category) && matches(b, needle))
-          .sort(byName)
-          .map((b) => searchItem(b, 'base')),
-      ];
+      const own = family.filter((f) => inCategory(f.category) && matches(f, needle)).sort(byName).map((f) => searchItem(f, 'family'));
       // The cursor carries the offset and the search it belongs to: a cursor of another text or category, or a
       // broken one, is a 400 instead of a strange page.
       const search = `${needle}|${q.category ?? ''}`;
       const offset = q.cursor ? cursorOffset(q.cursor, search) : 0;
-      const items = all.slice(offset, offset + PAGE_SIZE);
+      const fromOwn = own.slice(offset, offset + PAGE_SIZE);
+      // The base catalog is paged by its index (ADR-0074): only the slice after the family's foods is read.
+      const baseOffset = Math.max(0, offset - own.length);
+      const page = await base.search({ needle, category: q.category, exclude: copied, offset: baseOffset, limit: PAGE_SIZE - fromOwn.length });
+      const items = [...fromOwn, ...page.items.map((b) => searchItem(b, 'base'))];
       const next = offset + PAGE_SIZE;
-      return { items, nextCursor: next < all.length ? encodePageToken({ offset: next, search }) : null };
+      const total = own.length + page.total;
+      return { items, nextCursor: next < total ? encodePageToken({ offset: next, search }) : null };
     },
 
     /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */
@@ -85,7 +84,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       const me = await memberOf(views, q.actor, q.familyId);
       const family = (await views.listFamilyFoods(q.familyId)).find((f) => f.barcode === q.barcode);
       if (family) return { foodId: family.foodId, canCreate: false };
-      const item = (await base.list()).find((b) => b.active && b.barcode === q.barcode);
+      const item = await base.byBarcode(q.barcode);
       if (item) return { foodId: item.foodId, canCreate: false };
       // RF-ALI-ALIMENTO-008: unknown code leads adults to the form with the code filled in; dependents cannot create.
       return { foodId: null, canCreate: me.kind === 'adult' };

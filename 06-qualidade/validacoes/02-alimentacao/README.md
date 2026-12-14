@@ -48,7 +48,7 @@ Registros: 69 de 71 RFs; a revalidar: 0.
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-014.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md) |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-015.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md) |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-016.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md) |
-| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | em andamento | 0/6 | — | [RF-ALI-ALIMENTO-017.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md) |
+| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | em andamento | 7/7 | E1 2026-12-14 `ba6782b` Local (Vitest): passou | [RF-ALI-ALIMENTO-017.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md) |
 
 ### `catalogo-de-receitas`
 

@@ -31,12 +31,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gerar o artefato |  |  |  |  |  |  |
-| C02 Open Food Facts em partição separada |  |  |  |  |  |  |
-| C03 Carga aplicada no deploy |  |  |  |  |  |  |
-| C04 Deploy com a mesma versão do artefato |  |  |  |  |  |  |
-| C05 Versão nova do artefato |  |  |  |  |  |  |
-| C06 Item corrigido no backoffice |  |  |  |  |  |  |
+| C01 Gerar o artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Open Food Facts em partição separada | servico-alimentacao | — | N/A — o Branded Foods com GTIN e o Open Food Facts entram no segundo PR da carga (artefato grande no S3, ADR-0074 item 2; `DEC-540`) | — | — | pendente |
+| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Deploy com a mesma versão do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Versão nova do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Item corrigido no backoffice | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -44,6 +45,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-14 | `ba6782b0` | Local (Vitest) | passou | branch `claude/lote2-carga-alimentos` (PR da carga de alimentos, primeiro PR do lote 2) |
 
 ## 3. RNF verificados junto
 

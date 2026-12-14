@@ -1,22 +1,21 @@
-// Loads the synthetic base catalog (seed/base-catalog.json) into the write table, partition `CATALOG#base`
-// (ADR-0046). For the local full profile and dev only: in prod the base catalog comes from the initial load of
-// RF-ALI-ALIMENTO-017 (USDA / Open Food Facts), never from this synthetic file.
+// Applies the base food catalog artifact (codigo/ferramentas-de-carga/alimentos/artefato, ADR-0074) to the write
+// table of the local full profile, the same way the deploy does in dev and prod (Lambda `base-catalog-load`). The
+// synthetic seed (seed/base-catalog.json) stays only in the in-memory profile.
 //
 //   node scripts/load-base-catalog.ts --table mfp-local-servico-alimentacao-write --endpoint http://127.0.0.1:4566
-//   node scripts/load-base-catalog.ts --table mfp-dev-alimentacao-write            (AWS profile of dev)
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { BatchWriteCommand, DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
-import baseSeed from '../../seed/base-catalog.json' with { type: 'json' };
-import { BASE_PK } from '../src/adapters/outbound/dynamodb/dynamo-write-store.ts';
+import { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { DynamoBaseCatalogLoadStore } from '../src/adapters/outbound/dynamodb/dynamo-base-catalog-load.ts';
+import { applyBaseCatalog } from '../src/application/apply-base-catalog.ts';
+import { readBaseCatalogArtifact } from '../src/main/base-catalog-load.ts';
 
 const { values } = parseArgs({ options: { table: { type: 'string' }, endpoint: { type: 'string' } } });
-if (!values.table) throw new Error('usage: --table <write table> [--endpoint <url>]');
-if (/-prod-/.test(values.table)) throw new Error('the synthetic base catalog is never loaded in prod (RF-ALI-ALIMENTO-017).');
+if (!values.table || !values.endpoint) throw new Error('usage: --table <write table> --endpoint <local url>');
+if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(values.endpoint)) throw new Error('only the local environment: dev and prod get the load at deploy (ADR-0074).');
 
-const client = DynamoDBDocumentClient.from(new DynamoDBClient(values.endpoint ? { endpoint: values.endpoint } : {}));
-const items = baseSeed.items.map((food) => ({ PK: BASE_PK, SK: `FOOD#${food.foodId}`, entity: 'BaseFood', data: food }));
-for (let i = 0; i < items.length; i += 25) {
-  await client.send(new BatchWriteCommand({ RequestItems: { [values.table]: items.slice(i, i + 25).map((Item) => ({ PutRequest: { Item } })) } }));
-}
-console.log(`base catalog: ${items.length} item(s) written to ${values.table}`);
+const client = DynamoDBDocumentClient.from(new DynamoDBClient({ endpoint: values.endpoint }), { marshallOptions: { removeUndefinedValues: true } });
+const { version, items } = readBaseCatalogArtifact(fileURLToPath(new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url)));
+const report = await applyBaseCatalog(new DynamoBaseCatalogLoadStore(client, values.table), version, items);
+console.log(`base catalog ${version}: ${report.status}, ${report.written} written, ${report.unchanged} unchanged, ${report.deactivated} deactivated, ${report.conflicts.length} conflicts`);

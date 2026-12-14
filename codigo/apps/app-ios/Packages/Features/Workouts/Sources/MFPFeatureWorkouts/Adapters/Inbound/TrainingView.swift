@@ -240,6 +240,9 @@ public struct TrainingView: View {
                     dayDetail(d)
                 }
             }
+        } else if model.state == .loading {
+            // First load: the skeleton of the plan after 300 ms (RN-APP-DADOS-007).
+            MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
         }
     }
 

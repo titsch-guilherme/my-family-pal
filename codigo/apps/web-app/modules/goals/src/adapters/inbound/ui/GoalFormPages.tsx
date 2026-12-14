@@ -3,14 +3,15 @@
 
 import { ActionDock, Checkbox, Field, Screen, addDays, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
-import { entryKey, parseDecimal, type GoalType, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
+import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, skinfoldTitle } from './format.ts';
-import { goalListed, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
+import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
 const STEP_OF: Record<string, number> = { criarTipo: 1, criarMedida: 2, criarValores: 3 };
@@ -45,8 +46,17 @@ export function GoalCreatePage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  // The list the person goes back to is read again until it brings the goal just created (journey 06 against dev).
-  const create = useCommand(uc.createGoal, (client, created) => goalListed(client, created.goalId));
+  // The list the person goes back to shows the goal at once (RF-APP-DADOS-006, RN-APP-DADOS-008) and is read again until
+  // a read brings it (journey 06 against dev: back on the list it said "Nenhum objetivo ainda" for about a second).
+  const client = useQueryClient();
+  const create = useCommand(
+    async (goal: NewGoal) => {
+      const created = await uc.createGoal(goal);
+      rememberCreatedGoal(client, goalFromCreation(goal, created.goalId, new Date().toISOString()));
+      return created;
+    },
+    (queryClient, created) => goalReadBack(queryClient, created.goalId),
+  );
 
   const protoStep = STEP_OF[proto ?? ''] ?? null;
   const [type, setType] = useState<GoalType>(askedMeasure ? (askedMeasure === BODY_WEIGHT ? 'body_weight' : 'body_measure') : protoStep && protoStep > 1 ? 'body_measure' : 'body_weight');

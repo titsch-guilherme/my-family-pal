@@ -16,8 +16,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -54,8 +54,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -93,8 +93,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -134,8 +134,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -177,8 +177,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -220,8 +220,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -262,8 +262,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -302,8 +302,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -340,8 +340,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -380,8 +380,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -420,8 +420,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -460,8 +460,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -500,8 +500,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -1059,9 +1059,9 @@
       "tema": "claro",
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:23",
       "origem": "playwright"
     },
     {
@@ -1078,9 +1078,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:06",
       "origem": "playwright"
     },
     {
@@ -1097,9 +1097,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:08",
       "origem": "playwright"
     },
     {
@@ -1117,9 +1117,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:12",
       "origem": "playwright"
     },
     {
@@ -1138,9 +1138,9 @@
       "tema": "claro",
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:51:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:49",
       "origem": "playwright"
     },
     {
@@ -1160,9 +1160,9 @@
       "tema": "claro",
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:20",
       "origem": "playwright"
     },
     {
@@ -1181,9 +1181,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:53",
       "origem": "playwright"
     },
     {
@@ -1202,9 +1202,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:55",
       "origem": "playwright"
     },
     {
@@ -1221,9 +1221,9 @@
       "tema": "claro",
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:04",
       "origem": "playwright"
     },
     {
@@ -1240,9 +1240,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:59",
       "origem": "playwright"
     },
     {
@@ -1259,9 +1259,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:01",
       "origem": "playwright"
     },
     {
@@ -1280,9 +1280,9 @@
       "tema": "claro",
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:51:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:51",
       "origem": "playwright"
     },
     {
@@ -1299,9 +1299,9 @@
       "tema": "claro",
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:17",
       "origem": "playwright"
     },
     {
@@ -1320,9 +1320,9 @@
       "tema": "claro",
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:15",
       "origem": "playwright"
     },
     {
@@ -1339,11 +1339,11 @@
       "tema": "claro",
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:57",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-14T10:58:05"
+  "atualizado": "2026-12-14T17:43:13"
 }
