@@ -174,7 +174,13 @@ public protocol FamilyGateway: Sendable {
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink
     func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink
     func revokeInvite(_ familyId: String, inviteId: String) async throws
-    func acceptInvite(token: String) async throws
+    /// RF-IDF-CONVITE-010/-013. `leaveCurrentFamily`: leave the current family and accept in one transaction (cr01 IDF-006);
+    /// if the invite can no longer be accepted, nothing changes in the current family.
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws
     func registerUserAccount(termsVersion: String) async throws
     func deleteUserAccount() async throws
+}
+
+public extension FamilyGateway {
+    func acceptInvite(token: String) async throws { try await acceptInvite(token: token, leaveCurrentFamily: false) }
 }

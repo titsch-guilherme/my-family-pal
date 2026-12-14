@@ -162,50 +162,54 @@ export class DynamoIdentityRepository implements IdentityRepository {
     const versionIs = (version: number | undefined) =>
       version === undefined ? { expr: 'attribute_not_exists(PK)' } : { expr: 'version = :v', values: { ':v': version } };
 
-    const previous = before.family;
     // Invites are never removed from the aggregate, so a family with a long history has hundreds of invite items: the
     // transaction deletes the family (META under its version, members, accounts, outbox) and the invite items go after
     // it in batches (cr01 IDF-009). Without META nothing reaches them: GetFamily and AcceptInvite see no family.
     const afterwards: Array<Record<string, string>> = [];
-    if (change.family === null && previous) {
-      const pk = familyKey(previous.familyId);
-      del({ PK: pk, SK: 'META' }, { expr: 'version = :v', values: { ':v': previous.version } });
-      for (const member of previous.members) del({ PK: pk, SK: `MEMBER#${member.memberId}` });
-      for (const invite of previous.invites) {
-        afterwards.push({ PK: pk, SK: `INVITE#${invite.inviteId}` }, tokenKey(invite.tokenHash), inviteRefKey(invite.inviteId));
-      }
-    } else if (change.family) {
-      const family = change.family;
-      const pk = familyKey(family.familyId);
-      const { members, invites, ...metaFields } = family;
-      put({ PK: pk, SK: 'META', entity: 'Family', ...metaFields }, versionIs(previous?.version));
-      const oldMembers = new Map(previous?.members.map((m) => [m.memberId, m]));
-      for (const member of members) {
-        if (same(oldMembers.get(member.memberId), member)) continue;
-        put({
-          PK: pk,
-          SK: `MEMBER#${member.memberId}`,
-          entity: 'Member',
-          familyId: family.familyId,
-          ...member,
-          ...(member.userId ? { GSI1PK: `USER#${member.userId}`, GSI1SK: pk } : {}),
-        });
-      }
-      for (const old of previous?.members ?? []) {
-        if (!members.some((m) => m.memberId === old.memberId)) del({ PK: pk, SK: `MEMBER#${old.memberId}` });
-      }
-      const oldInvites = new Map(previous?.invites.map((i) => [i.inviteId, i]));
-      for (const invite of invites) {
-        const old = oldInvites.get(invite.inviteId);
-        if (same(old, invite)) continue;
-        put({ PK: pk, SK: `INVITE#${invite.inviteId}`, entity: 'Invite', familyId: family.familyId, ...invite });
-        if (!old) {
-          const location = { familyId: family.familyId, inviteId: invite.inviteId };
-          put({ ...tokenKey(invite.tokenHash), entity: 'InviteRef', ...location });
-          put({ ...inviteRefKey(invite.inviteId), entity: 'InviteRef', ...location });
+    const writeFamily = (previous: Family | undefined, next: Family | null | undefined) => {
+      if (next === null && previous) {
+        const pk = familyKey(previous.familyId);
+        del({ PK: pk, SK: 'META' }, { expr: 'version = :v', values: { ':v': previous.version } });
+        for (const member of previous.members) del({ PK: pk, SK: `MEMBER#${member.memberId}` });
+        for (const invite of previous.invites) {
+          afterwards.push({ PK: pk, SK: `INVITE#${invite.inviteId}` }, tokenKey(invite.tokenHash), inviteRefKey(invite.inviteId));
+        }
+      } else if (next) {
+        const family = next;
+        const pk = familyKey(family.familyId);
+        const { members, invites, ...metaFields } = family;
+        put({ PK: pk, SK: 'META', entity: 'Family', ...metaFields }, versionIs(previous?.version));
+        const oldMembers = new Map(previous?.members.map((m) => [m.memberId, m]));
+        for (const member of members) {
+          if (same(oldMembers.get(member.memberId), member)) continue;
+          put({
+            PK: pk,
+            SK: `MEMBER#${member.memberId}`,
+            entity: 'Member',
+            familyId: family.familyId,
+            ...member,
+            ...(member.userId ? { GSI1PK: `USER#${member.userId}`, GSI1SK: pk } : {}),
+          });
+        }
+        for (const old of previous?.members ?? []) {
+          if (!members.some((m) => m.memberId === old.memberId)) del({ PK: pk, SK: `MEMBER#${old.memberId}` });
+        }
+        const oldInvites = new Map(previous?.invites.map((i) => [i.inviteId, i]));
+        for (const invite of invites) {
+          const old = oldInvites.get(invite.inviteId);
+          if (same(old, invite)) continue;
+          put({ PK: pk, SK: `INVITE#${invite.inviteId}`, entity: 'Invite', familyId: family.familyId, ...invite });
+          if (!old) {
+            const location = { familyId: family.familyId, inviteId: invite.inviteId };
+            put({ ...tokenKey(invite.tokenHash), entity: 'InviteRef', ...location });
+            put({ ...inviteRefKey(invite.inviteId), entity: 'InviteRef', ...location });
+          }
         }
       }
-    }
+    };
+    // A family left in the same command goes in the same transaction (RF-IDF-CONVITE-013, cr01 IDF-006).
+    for (const other of change.otherFamilies ?? []) writeFamily(other.before, other.after);
+    writeFamily(before.family, change.family);
 
     for (const user of change.users) {
       put({ ...userKey(user.userId), entity: 'UserAccount', ...user }, versionIs(before.users.get(user.userId)?.version));

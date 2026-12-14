@@ -167,6 +167,33 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     expect(deleted.map((d) => d.DeleteRequest.Key.PK)).toContain('INVITEREF#INV0');
   });
 
+  it('[RF-IDF-CONVITE-013] the family left and the family joined go in the same transaction, each under its version (cr01 IDF-006)', async () => {
+    const member = (memberId: string, userId: string) =>
+      ({ memberId, userId, kind: 'adult', role: 'admin', status: 'active', displayName: memberId, createdAt: NOW.toISOString() }) as never;
+    const left: Family = { familyId: 'OLD', name: 'Antiga', createdBy: 'U1', createdAt: NOW.toISOString(), version: 3, members: [member('M-OLD', 'U1')], invites: [] };
+    const joined: Family = { familyId: 'NEW', name: 'Nova', createdBy: 'U2', createdAt: NOW.toISOString(), version: 5, members: [member('M-NEW', 'U2')], invites: [] };
+    const commit: Commit = {
+      ...commitOfCreateFamily(),
+      before: { family: joined, users: new Map([[user.userId, user]]), leaving: left },
+      change: {
+        family: { ...joined, version: 6, members: [...joined.members, member('M-U1', 'U1')] },
+        users: [{ ...user, familyId: 'NEW', memberId: 'M-U1', version: 2 } as UserAccount],
+        deletedUserIds: [],
+        events: [],
+        otherFamilies: [{ before: left, after: null }],
+      },
+    };
+    const { sent, client } = recorder();
+    await new DynamoIdentityRepository(client, 't', () => NOW).commit(commit);
+    expect(sent).toHaveLength(1);
+    const items = sent[0]!.input.TransactItems;
+    const oldMeta = items.find((i) => (i.Delete as { Key?: { PK: string; SK: string } } | undefined)?.Key?.PK === 'FAMILY#OLD');
+    expect(oldMeta?.Delete?.ExpressionAttributeValues).toEqual({ ':v': 3 });
+    const newMeta = items.find((i) => i.Put?.Item?.PK === 'FAMILY#NEW' && i.Put.Item.SK === 'META');
+    expect(newMeta?.Put?.ExpressionAttributeValues).toEqual({ ':v': 5 });
+    expect(items.some((i) => i.Put?.Item?.SK === 'MEMBER#M-U1')).toBe(true);
+  });
+
   it('a failed transaction deletes no invite item', async () => {
     const race = recorder(canceled(['ConditionalCheckFailed']));
     const commit = commitOfCreateFamily();

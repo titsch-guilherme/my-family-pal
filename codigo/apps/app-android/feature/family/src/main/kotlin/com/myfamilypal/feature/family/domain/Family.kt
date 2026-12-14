@@ -131,7 +131,11 @@ interface FamilyGateway {
     suspend fun renewInvite(familyId: String, memberId: String): MfpResult<InviteLink>
     suspend fun createAccountLinkInvite(familyId: String, memberId: String): MfpResult<InviteLink>
     suspend fun revokeInvite(familyId: String, inviteId: String): MfpResult<Unit>
-    suspend fun acceptInvite(token: String): MfpResult<Unit>
+    /**
+     * RF-IDF-CONVITE-010/-013. [leaveCurrentFamily]: leave the current family and accept in one transaction (cr01 IDF-006);
+     * if the invite can no longer be accepted, nothing changes in the current family.
+     */
+    suspend fun acceptInvite(token: String, leaveCurrentFamily: Boolean = false): MfpResult<Unit>
     suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit>
     suspend fun deleteUserAccount(): MfpResult<Unit>
 }

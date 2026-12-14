@@ -267,8 +267,9 @@ public actor FakeFamilyGateway: FamilyGateway {
         remove(target, from: f)
     }
 
-    public func leaveFamily(_ familyId: String) async throws {
-        let f = try family(familyId)
+    public func leaveFamily(_ familyId: String) async throws { try leave(try family(familyId)) }
+
+    private func leave(_ f: Family) throws {
         let v = try viewer(in: f)
         if v.kind == .dependent { throw FamilyError(.forbidden, "dependent-cannot-leave") }
         let onlyAdult = activeAdults(f).map(\.memberId) == [v.memberId]
@@ -349,12 +350,14 @@ public actor FakeFamilyGateway: FamilyGateway {
         if invite.type == .join && target.status == .pending { f.members.removeAll { $0 === target } }
     }
 
-    public func acceptInvite(token: String) async throws {
+    public func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws {
         let user = try me()
         guard case let (f, invite)? = find(token: token) else { throw FamilyError(.validation, "invite-unavailable") }
         if user.familyId == f.familyId { throw FamilyError(.conflict, "already-member-of-this-family") }
         if invite.status == "accepted" { throw FamilyError(.conflict, "invite-already-used") }
         if !isOpen(invite) { throw FamilyError(.validation, "invite-unavailable") }
+        // Like the service: every check on the invite passes before the current family changes (cr01 IDF-006).
+        if leaveCurrentFamily, let current = user.familyId { try leave(try family(current)) }
         if user.familyId != nil { throw FamilyError(.conflict, "already-in-family") }
         let target = try memberOf(f, invite.targetMemberId)
         target.userId = user.userId

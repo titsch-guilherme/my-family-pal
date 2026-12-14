@@ -15,6 +15,11 @@ export interface Change {
   readonly users: ReadonlyArray<UserAccount>;
   readonly deletedUserIds: ReadonlyArray<string>;
   readonly events: ReadonlyArray<AnyDomainEvent>;
+  /**
+   * Families the command finished with before moving on to `family` (leave the current family and accept an invite in
+   * the same transaction, RF-IDF-CONVITE-013, cr01 IDF-006): `after` is the new state, `null` when it was deleted.
+   */
+  readonly otherFamilies?: ReadonlyArray<{ readonly before: Family; readonly after: Family | null }>;
 }
 
 /**
@@ -23,7 +28,7 @@ export interface Change {
  */
 export class Draft {
   readonly ctx: Ctx;
-  readonly #originalFamily: Family | undefined;
+  #originalFamily: Family | undefined;
   #family: Family | null | undefined;
   #familyChanged = false;
   readonly #originalUsers: ReadonlyMap<string, UserAccount>;
@@ -31,6 +36,7 @@ export class Draft {
   readonly #changedUsers = new Set<string>();
   readonly #deletedUsers = new Set<string>();
   readonly #events: AnyDomainEvent[] = [];
+  readonly #otherFamilies: Array<{ before: Family; after: Family | null }> = [];
 
   constructor(ctx: Ctx, family: Family | undefined, users: ReadonlyMap<string, UserAccount>) {
     this.ctx = ctx;
@@ -132,23 +138,42 @@ export class Draft {
     } as AnyDomainEvent);
   }
 
+  /**
+   * Closes the work on the current family, kept for the same commit, and goes on with another one (RF-IDF-CONVITE-013):
+   * the accounts and the events carry over, so one transaction leaves a family and joins the next.
+   */
+  moveTo(family: Family | undefined): void {
+    const done = this.#familyChange();
+    if (done !== undefined && this.#originalFamily) this.#otherFamilies.push({ before: this.#originalFamily, after: done });
+    this.#originalFamily = family;
+    this.#family = family;
+    this.#familyChanged = false;
+  }
+
+  #familyChange(): Family | null | undefined {
+    if (!this.#familyChanged) return undefined;
+    return this.#family === null
+      ? this.#originalFamily
+        ? null
+        : undefined
+      : this.#family
+        ? { ...this.#family, version: (this.#originalFamily?.version ?? 0) + 1 }
+        : undefined;
+  }
+
   change(): Change {
-    let family: Family | null | undefined;
-    if (this.#familyChanged) {
-      family =
-        this.#family === null
-          ? this.#originalFamily
-            ? null
-            : undefined
-          : this.#family
-            ? { ...this.#family, version: (this.#originalFamily?.version ?? 0) + 1 }
-            : undefined;
-    }
+    const family = this.#familyChange();
     const users = [...this.#changedUsers].map((userId) => {
       const user = this.#users.get(userId) as UserAccount;
       return { ...user, version: (this.#originalUsers.get(userId)?.version ?? 0) + 1 };
     });
     const deletedUserIds = [...this.#deletedUsers].filter((userId) => this.#originalUsers.has(userId));
-    return { family, users, deletedUserIds, events: [...this.#events] };
+    return {
+      family,
+      users,
+      deletedUserIds,
+      events: [...this.#events],
+      ...(this.#otherFamilies.length > 0 ? { otherFamilies: [...this.#otherFamilies] } : {}),
+    };
   }
 }

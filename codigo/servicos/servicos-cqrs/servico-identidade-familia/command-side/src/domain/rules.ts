@@ -584,6 +584,30 @@ export const acceptInvite = (d: Draft, userId: string, inviteId: string | undefi
   return { familyId: family.familyId, memberId: target.memberId, kind: 'dependent' };
 };
 
+/**
+ * CMD-AcceptInvite with `leaveCurrentFamily` (RF-IDF-CONVITE-013, RN-IDF-FAMILIA-009, cr01 IDF-006): the draft starts on
+ * the family the account leaves, under the rules of LeaveFamily, and moves on to the invite's family. One transaction:
+ * if the invite was cancelled, used or expired, the account stays where it was and no family is deleted.
+ */
+export const switchFamilyAndAcceptInvite = (
+  d: Draft,
+  userId: string,
+  leavingFamilyId: string,
+  inviteFamily: Family | undefined,
+  inviteId: string | undefined,
+): AcceptResult => {
+  const invite = inviteFamily?.invites.find((i) => i.inviteId === inviteId);
+  // Fail before touching the current family: same answers as AcceptInvite (RN-IDF-CONVITE-014).
+  if (!inviteFamily || !invite) throw unavailable();
+  if (invite.status === 'accepted' && invite.acceptedByUserId !== userId) {
+    throw new ConflictError('This invite has already been used.', 'invite-already-used');
+  }
+  if (invite.status !== 'accepted' && !isInviteValid(invite, d.ctx.now)) throw unavailable();
+  leaveFamily(d, userId, leavingFamilyId);
+  d.moveTo(inviteFamily);
+  return acceptInvite(d, userId, inviteId);
+};
+
 /** CMD-RevokeInvite (RF-IDF-CONVITE-007, RN-IDF-CONVITE-011): admin (join) or guardian (link). */
 export const revokeInvite = (d: Draft, userId: string, familyId: string, inviteId: string): void => {
   const acting = actingIn(d, userId, familyId);

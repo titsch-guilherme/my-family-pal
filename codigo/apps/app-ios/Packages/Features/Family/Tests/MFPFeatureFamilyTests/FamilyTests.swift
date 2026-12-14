@@ -518,6 +518,31 @@ struct World {
         #expect(await w.gateway.families[created ?? ""] == nil)
     }
 
+    // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
+    @Test("[RF-IDF-CONVITE-013] C01 convite cancelado durante a troca: o único adulto continua na família atual")
+    func switchKeepsFamilyWhenInviteIsGone() async throws {
+        let w = World("u-casey")
+        let created = try await w.useCases.createFamily(name: "Família de Casey")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case .otherFamily(_, _, _, true) = model.state else { Issue.record("esperava outra família, único adulto"); return }
+        let invite = try #require(await w.gateway.families["f-1"]?.invites.first { $0.token == FakeFamilyGateway.pedroToken })
+        invite.status = "revoked"
+        await model.switchAndAccept()
+        #expect(model.state == .unavailable)
+        #expect(!model.accepted)
+        #expect(await w.gateway.families[created] != nil)
+        #expect(await w.gateway.familyId(ofUser: "u-casey") == created)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] o corpo do AcceptInvite só leva leaveCurrentFamily na troca")
+    func acceptInviteBody() throws {
+        let plain = String(data: try JSONEncoder().encode(AcceptInviteBody(inviteToken: "t", leaveCurrentFamily: nil)), encoding: .utf8)
+        #expect(plain == #"{"inviteToken":"t"}"#)
+        let switching = try JSONSerialization.jsonObject(with: JSONEncoder().encode(AcceptInviteBody(inviteToken: "t", leaveCurrentFamily: true))) as? [String: Any]
+        #expect(switching?["leaveCurrentFamily"] as? Bool == true)
+    }
+
     @Test("[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado")
     func blocked() async throws {
         let w = World()
@@ -659,7 +684,7 @@ private struct LaggingRenameGateway: FamilyGateway {
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.renewInvite(familyId, memberId: memberId) }
     func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.createAccountLinkInvite(familyId, memberId: memberId) }
     func revokeInvite(_ familyId: String, inviteId: String) async throws { try await base.revokeInvite(familyId, inviteId: inviteId) }
-    func acceptInvite(token: String) async throws { try await base.acceptInvite(token: token) }
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try await base.registerUserAccount(termsVersion: termsVersion) }
     func deleteUserAccount() async throws { try await base.deleteUserAccount() }
 }

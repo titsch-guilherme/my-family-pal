@@ -61,12 +61,11 @@ class FamilyUseCases(val gateway: FamilyGateway) {
         return gateway.acceptInvite(token)
     }
 
-    /** RF-IDF-CONVITE-013: leave the current family and accept (each account belongs to one family at a time). */
-    suspend fun switchFamilyAndAccept(currentFamilyId: String, token: String): MfpResult<Unit> =
-        when (val left = gateway.leaveFamily(currentFamilyId)) {
-            is MfpResult.Failure -> left
-            is MfpResult.Success -> gateway.acceptInvite(token)
-        }
+    /**
+     * RF-IDF-CONVITE-013: leave the current family and accept in one command (cr01 IDF-006). Two commands left the sole
+     * adult without any family when the accept failed after the leave had deleted theirs.
+     */
+    suspend fun switchFamilyAndAccept(token: String): MfpResult<Unit> = gateway.acceptInvite(token, leaveCurrentFamily = true)
 
     /** RF-IDF-AUTH-010 (pede login recente: `reauthentication-required`). */
     suspend fun deleteAccount() = gateway.deleteUserAccount()

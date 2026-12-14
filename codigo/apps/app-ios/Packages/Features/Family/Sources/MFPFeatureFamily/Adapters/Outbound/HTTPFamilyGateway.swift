@@ -172,9 +172,18 @@ public actor HTTPFamilyGateway: FamilyGateway {
     public func revokeInvite(_ familyId: String, inviteId: String) async throws {
         try await command(FamilyContracts.revokeInvite, ["familyId": familyId, "inviteId": inviteId])
     }
-    public func acceptInvite(token: String) async throws { try await command(FamilyContracts.acceptInvite, ["inviteToken": token]) }
+    public func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws {
+        let body = AcceptInviteBody(inviteToken: token, leaveCurrentFamily: leaveCurrentFamily ? true : nil)
+        _ = try await mapped { try await client.sendRaw(.command(FamilyContracts.acceptInvite, body: try encoder.encode(body))) }
+    }
     public func registerUserAccount(termsVersion: String) async throws {
         try await command(FamilyContracts.registerUserAccount, ["termsVersion": termsVersion])
     }
     public func deleteUserAccount() async throws { try await command(FamilyContracts.deleteUserAccount, [:]) }
+}
+
+/// CMD-AcceptInvite body; `leaveCurrentFamily` is left out when nil (RF-IDF-CONVITE-013, cr01 IDF-006).
+struct AcceptInviteBody: Encodable, Equatable {
+    let inviteToken: String
+    let leaveCurrentFamily: Bool?
 }

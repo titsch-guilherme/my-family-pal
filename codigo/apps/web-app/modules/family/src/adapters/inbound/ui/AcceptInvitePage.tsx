@@ -225,7 +225,7 @@ export function AcceptInvitePage() {
       );
     }
     const confirmSwitch = async () => {
-      const result = await switchFamily.run(current.familyId, token);
+      const result = await switchFamily.run(token);
       setDialog(null);
       handle(result);
     };
