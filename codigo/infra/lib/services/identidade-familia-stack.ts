@@ -187,7 +187,9 @@ export class IdentidadeFamiliaStack extends Stack {
       ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
     });
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
-    for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
+    // `password`: the web-app's password sign-in (ADR-0071), every environment; the flag decides in the pool's
+    // pre authentication trigger. `session` (importing a refresh token) stays only where test accounts exist.
+    for (const action of ['token', 'refresh', 'logout', 'password', ...(testAccounts ? ['session'] : [])]) {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 
