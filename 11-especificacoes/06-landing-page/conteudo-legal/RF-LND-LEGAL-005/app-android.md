@@ -7,8 +7,8 @@ rf: RF-LND-LEGAL-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [app-android]
-base: 913e38f62f61a20e
-atualizado: 2026-12-11
+base: b0a97393c15edc00
+atualizado: 2026-12-13
 ---
 
 # RF-LND-LEGAL-005 · app-android — Endereços legais estáveis para apps e lojas
@@ -47,8 +47,8 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [LandingExcluirConta](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/README.md) | `padrao`, `consentimento` | compact, medium, expanded, large | [LandingExcluirConta.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html) | 3-aprovado |
-| [LandingPrivacidade](../../../../05-design/telas/3-aprovado/landing-page/LandingPrivacidade/README.md) | `privacidade`, `termos`, `consentimento` | compact, medium, expanded, large | [LandingPrivacidade.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html) | 3-aprovado |
+| [LandingExcluirConta](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/README.md) | `padrao`, `consentimento`, `en-US` | compact, medium, expanded, large | [LandingExcluirConta.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingExcluirConta/LandingExcluirConta.dc.html) | 3-aprovado |
+| [LandingPrivacidade](../../../../05-design/telas/3-aprovado/landing-page/LandingPrivacidade/README.md) | `privacidade`, `termos`, `consentimento`, `en-US` | compact, medium, expanded, large | [LandingPrivacidade.dc.html](../../../../05-design/telas/3-aprovado/landing-page/LandingPrivacidade/LandingPrivacidade.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -76,7 +76,7 @@ Sem contrato próprio. Matriz: —.
 | LandingExcluirConta | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | LandingExcluirConta | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
 | LandingExcluirConta | `mfp-link` | — | `MfpLink` | falta |
-| LandingExcluirConta | `mfp-segmented` | — | `MfpSegmented` | falta |
+| LandingExcluirConta | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | LandingExcluirConta | `mfp-site-footer` | — | `MfpSiteFooter` | falta |
 | LandingExcluirConta | `mfp-site-header` | — | `MfpSiteHeader` | falta |
 | LandingPrivacidade | `mfp-accordion` | — | `MfpAccordion` | falta |
@@ -86,7 +86,7 @@ Sem contrato próprio. Matriz: —.
 | LandingPrivacidade | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | LandingPrivacidade | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
 | LandingPrivacidade | `mfp-link` | — | `MfpLink` | falta |
-| LandingPrivacidade | `mfp-segmented` | — | `MfpSegmented` | falta |
+| LandingPrivacidade | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | LandingPrivacidade | `mfp-site-footer` | — | `MfpSiteFooter` | falta |
 | LandingPrivacidade | `mfp-site-header` | — | `MfpSiteHeader` | falta |
 
@@ -163,6 +163,9 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -181,15 +184,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 7. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Endereços publicados | provável N/A | unidade + UI | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
-| C02 Endereço mudou | provável N/A | unidade + UI | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
-| C03 Indexação | provável N/A | unidade + UI | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
+| C01 Endereços publicados | provável N/A | Unitário | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
+| C02 Endereço mudou | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
+| C03 Indexação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/conteudo-legal/src/test/kotlin/com/myfamilypal/feature/conteudo-legal/RfLndLegal005Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-LND-LEGAL-005] <título do cenário>`, para `grep -r RF-LND-LEGAL-005 codigo/` achar todos.
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-LND-LEGAL-005.md](../../../../06-qualidade/validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-LEGAL-005 --componentes and,ios,web,land`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
@@ -207,7 +211,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-LEGAL-006` | `7a338e9d89ed2470` |
 | Tela | `landing-page/LandingExcluirConta` | `cae3d5e20c8bc6d8` |
 | Tela | `landing-page/LandingPrivacidade` | `ed69b8c32fcab4e1` |
-| Componente | `Accordion` | `630532d0a271b2d3` |
+| Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -234,3 +238,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingExcluirConta` (df3d19e2→617fa155); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
 | 2026-12-10 | status a atualizar → implementada |  |
 | 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingExcluirConta` (617fa155→cae3d5e2); Tela `landing-page/LandingPrivacidade` (79274577→ed69b8c3) |
+| 2026-12-13 | base alterada | Componente `Accordion` (630532d0→ceea928c) |
