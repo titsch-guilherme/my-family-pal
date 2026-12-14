@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: "[RF-INI-ATALHO-002] C01 escolher atalhos em Personalizar navegação"
+tags:
+  - inicio
+  - and
+  - ios
+---
+# The member picks "Receitas" and "Medidas" in "Atalhos no Início"; the Home shows them.
+- runFlow: ../../subflows/abrir-inicio.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Guilherme \\(você\\)"
+- scrollUntilVisible:
+    element: "Personalizar navegação"
+    direction: DOWN
+- tapOn: "Personalizar navegação"
+- scrollUntilVisible:
+    element: "Atalhos no Início"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Receitas.*"
+    direction: DOWN
+- tapOn: "Receitas.*"
+- scrollUntilVisible:
+    element: "Medidas.*"
+    direction: DOWN
+- tapOn: "Medidas.*"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Voltar"
+- tapOn: "Início"
+- scrollUntilVisible:
+    element: "Atalhos"
+    direction: DOWN
+- assertVisible: "Receitas.*"
+- assertVisible: "Medidas.*"

@@ -31,7 +31,7 @@ public struct FakeHomeGateway: HomeGateway {
 
     public func failedInvites(familyId: String) async throws -> [FailedInvite] {
         !isNew && !["avisoDispensado", "nadaPendente", "lancheDaNoite"].contains(state ?? "")
-            ? [FailedInvite(inviteId: "I-ANA", invitedName: "Ana", targetMemberId: "M-ANA")] : []
+            ? [FailedInvite(inviteId: "I-ANA", invitedName: "Ana", targetMemberId: "m-ana3")] : []
     }
 
     public func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? {

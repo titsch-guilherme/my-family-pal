@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-001] C01 saudação da manhã"
+tags:
+  - inicio
+  - and
+  - ios
+---
+# Inicio, state familiaNova (9:00).
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: familiaNova
+- assertVisible: "Bom dia, Guilherme"

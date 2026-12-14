@@ -24,7 +24,7 @@ Registros: 7 de 14 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 3/3 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 7/7 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | não iniciado | — | — | — |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | não iniciado | — | — | — |
 
@@ -32,11 +32,11 @@ Registros: 7 de 14 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | em andamento | 8/8 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-RESUMO-001.md](resumo-do-dia/RF-INI-RESUMO-001.md) |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | em andamento | 12/12 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-001.md](resumo-do-dia/RF-INI-RESUMO-001.md) |
 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | não iniciado | — | — | — |
 | RF-INI-RESUMO-003 | Próxima refeição da família | não iniciado | — | — | — |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | em andamento | 3/3 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-RESUMO-004.md](resumo-do-dia/RF-INI-RESUMO-004.md) |
-| RF-INI-RESUMO-005 | Atalho para o assistente | em andamento | 1/1 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-RESUMO-005.md](resumo-do-dia/RF-INI-RESUMO-005.md) |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | em andamento | 1/1 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-RESUMO-006.md](resumo-do-dia/RF-INI-RESUMO-006.md) |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | em andamento | 5/5 | E1 2026-12-14 `20da43f` Local (Vitest): passou | [RF-INI-RESUMO-007.md](resumo-do-dia/RF-INI-RESUMO-007.md) |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | em andamento | 2/2 | E1 2026-12-14 `448c6ca` Local (Vitest): passou | [RF-INI-RESUMO-008.md](resumo-do-dia/RF-INI-RESUMO-008.md) |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | em andamento | 5/5 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-004.md](resumo-do-dia/RF-INI-RESUMO-004.md) |
+| RF-INI-RESUMO-005 | Atalho para o assistente | em andamento | 2/2 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-005.md](resumo-do-dia/RF-INI-RESUMO-005.md) |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | em andamento | 3/3 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-006.md](resumo-do-dia/RF-INI-RESUMO-006.md) |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | em andamento | 11/11 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-007.md](resumo-do-dia/RF-INI-RESUMO-007.md) |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | em andamento | 4/4 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-008.md](resumo-do-dia/RF-INI-RESUMO-008.md) |

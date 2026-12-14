@@ -1,8 +1,8 @@
 {
   "modulo": "07-inicio",
   "titulo": "07-inicio",
-  "gerado_em": "2026-12-14T09:48:57",
-  "sha": "56646e923",
+  "gerado_em": "2026-12-14T11:08:33",
+  "sha": "579cfc303",
   "rfs": [
     {
       "id": "RF-INI-ATALHO-001",
@@ -48,6 +48,17 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-INI-ATALHO-001] C03 sem atalhos",
+            "classe": "[RF-INI-ATALHO-001] C03 sem atalhos",
+            "status": "passou",
+            "tempo": "5.915",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
           {
             "nome": "RF-INI-ATALHO-001 C01 os atalhos escolhidos aparecem e abrem a seção",
             "classe": "com.myfamilypal.feature.home.HomeScreenTest",
@@ -97,6 +108,17 @@
           }
         ],
         "app-ios": [
+          {
+            "nome": "[RF-INI-ATALHO-001] C03 sem atalhos",
+            "classe": "[RF-INI-ATALHO-001] C03 sem atalhos",
+            "status": "passou",
+            "tempo": "11.68",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
           {
             "nome": "[RF-INI-ATALHO-001] C01 os atalhos escolhidos aparecem no Início",
             "classe": "HomeSnapshotTests",
@@ -293,7 +315,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "12 teste(s) passaram"
+          "detalhe": "14 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -628,6 +650,17 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-ATALHO-002] C01 escolher atalhos em Personalizar navegação",
+            "classe": "[RF-INI-ATALHO-002] C01 escolher atalhos em Personalizar navegação",
+            "status": "passou",
+            "tempo": "21.903",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-ATALHO-002 C02 com quatro atalhos as outras opcoes ficam indisponiveis",
             "classe": "com.myfamilypal.app.ui.HomeShortcutsCustomizeTest",
             "status": "passou",
@@ -714,6 +747,17 @@
             ],
             "suite": "core",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-ATALHO-002] C01 escolher atalhos em Personalizar navegação",
+            "classe": "[RF-INI-ATALHO-002] C01 escolher atalhos em Personalizar navegação",
+            "status": "passou",
+            "tempo": "37.396",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           }
         ],
         "servico-identidade-familia": [
@@ -888,7 +932,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "17 teste(s) passaram"
+          "detalhe": "19 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1886,6 +1930,18 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-PASSOS-001] C01 C02 os quatro passos e cada um leva à tela certa",
+            "classe": "[RF-INI-PASSOS-001] C01 C02 os quatro passos e cada um leva à tela certa",
+            "status": "passou",
+            "tempo": "8.921",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos em ordem",
             "classe": "com.myfamilypal.feature.home.HomeRulesTest",
             "status": "passou",
@@ -2050,6 +2106,18 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C01 C02 os quatro passos e cada um leva à tela certa",
+            "classe": "[RF-INI-PASSOS-001] C01 C02 os quatro passos e cada um leva à tela certa",
+            "status": "passou",
+            "tempo": "11.878",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-PASSOS-001] C01 família recém-criada: os quatro passos",
@@ -2340,7 +2408,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "24 teste(s) passaram"
+          "detalhe": "26 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -2688,6 +2756,28 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-PASSOS-002] C01 o passo concluído sai da lista",
+            "classe": "[RF-INI-PASSOS-002] C01 o passo concluído sai da lista",
+            "status": "passou",
+            "tempo": "5.924",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área",
+            "classe": "[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área",
+            "status": "passou",
+            "tempo": "5.822",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-PASSOS-002 C01 o passo feito sai da lista",
             "classe": "com.myfamilypal.feature.home.HomeScreenTest",
             "status": "passou",
@@ -2728,6 +2818,28 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-002] C01 o passo concluído sai da lista",
+            "classe": "[RF-INI-PASSOS-002] C01 o passo concluído sai da lista",
+            "status": "passou",
+            "tempo": "13.765",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área",
+            "classe": "[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área",
+            "status": "passou",
+            "tempo": "10.48",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-PASSOS-002] C01 o passo feito sai da lista",
@@ -2883,7 +2995,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "8 teste(s) passaram"
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3269,6 +3381,17 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos",
+            "classe": "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos",
+            "status": "passou",
+            "tempo": "7.462",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-PASSOS-003 C01 dispensar sem conexao vale na hora e envia quando volta",
             "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
             "status": "passou",
@@ -3302,6 +3425,17 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos",
+            "classe": "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos",
+            "status": "passou",
+            "tempo": "16.585",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           }
         ],
         "servico-identidade-familia": [
@@ -3457,7 +3591,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "8 teste(s) passaram"
+          "detalhe": "10 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3770,6 +3904,51 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil",
+            "classe": "[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil",
+            "status": "passou",
+            "tempo": "8.851",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C02 saudação da tarde",
+            "classe": "[RF-INI-RESUMO-001] C02 saudação da tarde",
+            "status": "passou",
+            "tempo": "5.155",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C03 C07 saudação da noite e data por extenso",
+            "classe": "[RF-INI-RESUMO-001] C03 C07 saudação da noite e data por extenso",
+            "status": "passou",
+            "tempo": "5.421",
+            "criterios": [
+              "C03",
+              "C07"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C01 saudação da manhã",
+            "classe": "[RF-INI-RESUMO-001] C01 saudação da manhã",
+            "status": "passou",
+            "tempo": "5.771",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-001 C01 saudação por período e primeiro nome",
             "classe": "com.myfamilypal.feature.home.HomeRulesTest",
             "status": "passou",
@@ -3890,6 +4069,51 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil",
+            "classe": "[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil",
+            "status": "passou",
+            "tempo": "16.696",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C02 saudação da tarde",
+            "classe": "[RF-INI-RESUMO-001] C02 saudação da tarde",
+            "status": "passou",
+            "tempo": "10.965",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C03 C07 saudação da noite e data por extenso",
+            "classe": "[RF-INI-RESUMO-001] C03 C07 saudação da noite e data por extenso",
+            "status": "passou",
+            "tempo": "13.541",
+            "criterios": [
+              "C03",
+              "C07"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C01 saudação da manhã",
+            "classe": "[RF-INI-RESUMO-001] C01 saudação da manhã",
+            "status": "passou",
+            "tempo": "9.746",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
@@ -4447,7 +4671,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "22 teste(s) passaram"
+          "detalhe": "30 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -5211,6 +5435,41 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-002] C01 C02 C03 pilha de avisos: convite, depois o cardápio em rascunho",
+            "classe": "[RF-INI-RESUMO-002] C01 C02 C03 pilha de avisos: convite, depois o cardápio em rascunho",
+            "status": "passou",
+            "tempo": "7.927",
+            "criterios": [
+              "C01",
+              "C02",
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C06 nada pendente",
+            "classe": "[RF-INI-RESUMO-002] C06 nada pendente",
+            "status": "passou",
+            "tempo": "7.105",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C04 resolver o convite abre o membro",
+            "classe": "[RF-INI-RESUMO-002] C04 resolver o convite abre o membro",
+            "status": "passou",
+            "tempo": "8.589",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-002 C05 aviso dispensado fica dispensado e vai para o servico",
             "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
             "status": "passou",
@@ -5349,6 +5608,41 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C01 C02 C03 pilha de avisos: convite, depois o cardápio em rascunho",
+            "classe": "[RF-INI-RESUMO-002] C01 C02 C03 pilha de avisos: convite, depois o cardápio em rascunho",
+            "status": "passou",
+            "tempo": "16.665",
+            "criterios": [
+              "C01",
+              "C02",
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C06 nada pendente",
+            "classe": "[RF-INI-RESUMO-002] C06 nada pendente",
+            "status": "passou",
+            "tempo": "10.152",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C04 resolver o convite abre o membro",
+            "classe": "[RF-INI-RESUMO-002] C04 resolver o convite abre o membro",
+            "status": "passou",
+            "tempo": "13.603",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
@@ -5735,7 +6029,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "28 teste(s) passaram"
+          "detalhe": "34 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -6356,6 +6650,42 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-003] C02 C06 lanche da noite",
+            "classe": "[RF-INI-RESUMO-003] C02 C06 lanche da noite",
+            "status": "passou",
+            "tempo": "5.281",
+            "criterios": [
+              "C02",
+              "C06"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C08 semana sem cardápio",
+            "classe": "[RF-INI-RESUMO-003] C08 semana sem cardápio",
+            "status": "passou",
+            "tempo": "5.791",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C01 C03 C07 jantar da janela atual, em rascunho",
+            "classe": "[RF-INI-RESUMO-003] C01 C03 C07 jantar da janela atual, em rascunho",
+            "status": "passou",
+            "tempo": "5.798",
+            "criterios": [
+              "C01",
+              "C03",
+              "C07"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-003 C08 sem cardápio não há cartão",
             "classe": "com.myfamilypal.feature.home.HomeRulesTest",
             "status": "passou",
@@ -6556,6 +6886,42 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C02 C06 lanche da noite",
+            "classe": "[RF-INI-RESUMO-003] C02 C06 lanche da noite",
+            "status": "passou",
+            "tempo": "12.197",
+            "criterios": [
+              "C02",
+              "C06"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C08 semana sem cardápio",
+            "classe": "[RF-INI-RESUMO-003] C08 semana sem cardápio",
+            "status": "passou",
+            "tempo": "8.855",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C01 C03 C07 jantar da janela atual, em rascunho",
+            "classe": "[RF-INI-RESUMO-003] C01 C03 C07 jantar da janela atual, em rascunho",
+            "status": "passou",
+            "tempo": "9.462",
+            "criterios": [
+              "C01",
+              "C03",
+              "C07"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
@@ -7000,7 +7366,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "32 teste(s) passaram"
+          "detalhe": "38 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -7874,6 +8240,29 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-004] C02 sem plano de treino",
+            "classe": "[RF-INI-RESUMO-004] C02 sem plano de treino",
+            "status": "passou",
+            "tempo": "5.746",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-004] C01 C03 próximo treino do próprio plano",
+            "classe": "[RF-INI-RESUMO-004] C01 C03 próximo treino do próprio plano",
+            "status": "passou",
+            "tempo": "6.115",
+            "criterios": [
+              "C01",
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-004 C01 próximo treino hoje, amanhã ou na data",
             "classe": "com.myfamilypal.feature.home.HomeRulesTest",
             "status": "passou",
@@ -7961,6 +8350,29 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-004] C02 sem plano de treino",
+            "classe": "[RF-INI-RESUMO-004] C02 sem plano de treino",
+            "status": "passou",
+            "tempo": "11.091",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-004] C01 C03 próximo treino do próprio plano",
+            "classe": "[RF-INI-RESUMO-004] C01 C03 próximo treino do próprio plano",
+            "status": "passou",
+            "tempo": "17.365",
+            "criterios": [
+              "C01",
+              "C03"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
@@ -8255,7 +8667,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "14 teste(s) passaram"
+          "detalhe": "18 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -8623,6 +9035,17 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-005] C01 a entrada do assistente abre o Assistente",
+            "classe": "[RF-INI-RESUMO-005] C01 a entrada do assistente abre o Assistente",
+            "status": "passou",
+            "tempo": "7.853",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-005 C01 a entrada do assistente abre o Assistente",
             "classe": "com.myfamilypal.feature.home.HomeScreenTest",
             "status": "passou",
@@ -8635,6 +9058,17 @@
           }
         ],
         "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-005] C01 a entrada do assistente abre o Assistente",
+            "classe": "[RF-INI-RESUMO-005] C01 a entrada do assistente abre o Assistente",
+            "status": "passou",
+            "tempo": "21.053",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
           {
             "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
             "classe": "HomeSnapshotTests",
@@ -8782,7 +9216,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "4 teste(s) passaram"
+          "detalhe": "6 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -9369,6 +9803,17 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
+            "classe": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
+            "status": "passou",
+            "tempo": "5.271",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
+          },
+          {
             "nome": "RF-INI-RESUMO-007 C01 o treino que falha mostra o erro no lugar dele e o resto aparece",
             "classe": "com.myfamilypal.feature.home.HomeScreenTest",
             "status": "passou",
@@ -9483,6 +9928,17 @@
             ],
             "suite": "home",
             "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
+            "classe": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
+            "status": "passou",
+            "tempo": "8.593",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "maestro",
+            "sha": "579cfc303"
           },
           {
             "nome": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
@@ -9933,7 +10389,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "21 teste(s) passaram"
+          "detalhe": "23 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -10799,6 +11255,20 @@
   "suites": [
     {
       "componente": "app-android",
+      "nome": "maestro",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-android__maestro.xml",
+      "passou": 20,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 20,
+      "sha": "579cfc303",
+      "data": "2026-12-14T11:03:02",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/inicio --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=and --include-tags=and --format JUNIT --output /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-android__maestro.xml --test-output-dir /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-android__maestro/maestro",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-android",
       "nome": "unit-jvm",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-android__unit-jvm.xml",
       "passou": 126,
@@ -10836,6 +11306,20 @@
       "sha": "56646e923",
       "data": "2026-12-14T09:46:55",
       "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__maestro.xml",
+      "passou": 20,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 20,
+      "sha": "579cfc303",
+      "data": "2026-12-14T11:08:00",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/inicio --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=ios --include-tags=ios --format JUNIT --output /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__maestro.xml --test-output-dir /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__maestro/maestro",
       "codigo_saida": 0,
       "maquina": "Darwin"
     },

@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: erroTreino
+- assertVisible: "Não foi possível carregar o treino"
+- assertVisible: "Tentar de novo"
+- assertVisible: "Salada de grão-de-bico"

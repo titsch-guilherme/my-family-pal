@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-001] C08 o avatar leva ao próprio perfil"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow: ../../subflows/abrir-inicio.yaml
+- tapOn: "Seu perfil"
+- extendedWaitUntil:
+    visible: "Guilherme.*"
+    timeout: 10000
+- assertNotVisible: "Boa noite, Guilherme"

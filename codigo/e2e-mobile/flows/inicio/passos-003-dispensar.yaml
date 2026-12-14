@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: familiaNova
+- assertVisible: "Primeiros passos"
+- tapOn:
+    text: "Dispensar"
+    index: 0
+- extendedWaitUntil:
+    notVisible: "Primeiros passos"
+    timeout: 5000

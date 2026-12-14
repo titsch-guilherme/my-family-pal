@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-003] C08 semana sem cardápio"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: familiaNova
+- assertVisible: "Ainda não há cardápio para esta semana"
+- assertNotVisible: "Rascunho"

@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-002] C01 C02 C03 pilha de avisos: convite, depois o cardápio em rascunho"
+tags:
+  - inicio
+  - and
+  - ios
+---
+# Inicio, state inicio: Ana's invite on top ("1 de 2"); dismissing it shows the draft menu.
+- runFlow: ../../subflows/abrir-inicio.yaml
+- assertVisible: "1 DE 2|1 de 2"
+- assertVisible: "O convite para Ana não foi entregue"
+- tapOn: "Dispensar"
+- extendedWaitUntil:
+    visible: "O rascunho do cardápio está pronto para você revisar"
+    timeout: 5000
+- assertVisible: "Revisar cardápio"
+- assertNotVisible: "O convite para Ana não foi entregue"

@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-004] C02 sem plano de treino"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: familiaNova
+- assertNotVisible: "Treino A — Peito e tríceps"
