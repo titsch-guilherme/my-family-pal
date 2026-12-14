@@ -11,6 +11,6 @@ Gerado por `auditoria_dev.py auditar 02-alimentacao` (não edite à mão). Proce
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-13 | `16a20a46` | 0/71 | 182/197 | 1324 | [2026-12-13-auditoria-dev.html](2026-12-13-auditoria-dev.html) |
+| 2026-12-13 | `69d90187` | 0/71 | 182/197 | 1342 | [2026-12-13-auditoria-dev.html](2026-12-13-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).
