@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-SENHA-001 — Criar conta com e-mail e senha
@@ -17,14 +17,14 @@ Requisito: [RF-IDF-SENHA-001](../../../../01-requisitos-funcionais/01-identidade
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
-`CMD-SignUpWithPassword` (sem schema)
+`CMD-SignUpWithPassword` ([SignUpWithPassword.v1.json](../../../../codigo/contratos/family/commands/SignUpWithPassword.v1.json))
 
 ## Ordem e paralelismo
 
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-SENHA-001](../../../../01-requisitos-funcionais/01-identidade
 
 ## Design
 
-Sem tela.
+[CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md) · componentes do design system: Banner, Button, Checkbox, Field, IconButton

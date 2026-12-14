@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Observation
 
 // Estado de tela (UDF) de Treinos: plano e dia (TreinosPlano), biblioteca (BibliotecaExercicios), execução guiada
@@ -62,7 +63,11 @@ public final class WorkoutsFlow {
     public var language: AppLanguage = .ptBR
     /// Nome da sessão livre ("Treino livre"), do catálogo de textos.
     public var freeWorkoutName = ""
-    public init(memberId: String? = nil) { self.memberId = memberId }
+    /// Onde a escolha do membro é dividida com as outras seções de Saúde (RN-APP-NAV-008); `nil` fora delas.
+    public let destination: DestinationMember?
+    public init(memberId: String? = nil, destination: DestinationMember? = nil) {
+        self.memberId = memberId; self.destination = destination
+    }
 
     public var screen: WorkoutsScreen { stack.last ?? .plan }
     public func push(_ s: WorkoutsScreen) { stack.append(s) }
@@ -118,7 +123,8 @@ public final class TrainingModel {
 
     public func refresh() async {
         do {
-            let d = try await useCases.overview(memberId: flow.memberId, calendar: Fmt.calendar)
+            // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
+            let d = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
             flow.memberId = d.member.id
             state = .ready(d)
         } catch {
@@ -129,6 +135,7 @@ public final class TrainingModel {
     public func select(member: String) async {
         guard member != flow.memberId else { return }
         flow.memberId = member
+        flow.destination?.memberId = member
         tab = .overview
         await refresh()
     }

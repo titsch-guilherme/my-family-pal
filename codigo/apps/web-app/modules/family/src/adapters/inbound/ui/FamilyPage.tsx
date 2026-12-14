@@ -13,7 +13,7 @@ import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
 import { EditIcon, PeopleIcon, PlusIcon } from './icons.tsx';
-import { httpStatus, useAction, useFamilySummary, useMembers, useMyContext, usePendingInvites } from './state.ts';
+import { httpStatus, useAction, useFamilySummary, useMembers, useMyContext, usePendingInvites, useRefetchOpenProfiles } from './state.ts';
 import { t } from './texts.ts';
 
 const BADGE = {
@@ -87,6 +87,11 @@ export function FamilyPage() {
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
   const data = useDataScreen([members, summary, invites, context]);
+  const refetchOpenProfiles = useRefetchOpenProfiles(familyId);
+  const refresh = () => {
+    refetchOpenProfiles();
+    return data.refresh();
+  };
   useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
   usePrefetchLicenses();
 
@@ -126,7 +131,7 @@ export function FamilyPage() {
         wide || viewer.isAdmin ? (
           <>
             {wide ? (
-              <IconButton label={t.data.refresh} aria-disabled={data.refreshing || undefined} onClick={data.refresh}>
+              <IconButton label={t.data.refresh} aria-disabled={data.refreshing || undefined} onClick={refresh}>
                 <RefreshIcon />
               </IconButton>
             ) : null}
@@ -170,7 +175,7 @@ export function FamilyPage() {
       actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
     />
   ) : (
-    <PullToRefresh onRefresh={data.refresh} refreshing={data.refreshing} label={t.data.refreshing}>
+    <PullToRefresh onRefresh={refresh} refreshing={data.refreshing} label={t.data.refreshing}>
       <p className="mfp-text-body-sm mfp-text-secondary">
         {viewer.isAdmin ? t.family.adminHelp : viewer.isDependent ? t.family.dependentViewIntro : t.family.memberHelp}
       </p>

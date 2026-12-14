@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-IDF-SENHA-003-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-SENHA-003
 componente: servico-identidade-familia
@@ -25,10 +25,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 

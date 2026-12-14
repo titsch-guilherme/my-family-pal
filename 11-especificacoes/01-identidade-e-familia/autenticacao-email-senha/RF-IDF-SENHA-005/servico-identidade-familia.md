@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-SENHA-005-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-SENHA-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: af26225020948f37
-atualizado: 2026-12-13
+base: 806162243d1bba93
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-SENHA-005 · servico-identidade-familia — Regras de senha
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Contratos no catálogo: CMD-ChangePassword, CMD-ConfirmPasswordReset, CMD-SignUpWithPassword; Schema em codigo/contratos: Sem schema: CMD-ChangePassword, CMD-ConfirmPasswordReset, CMD-SignUpWithPassword; Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar) |
-| Schemas dos contratos em `codigo/contratos` | ⛔ | sem schema: CMD-SignUpWithPassword, CMD-ConfirmPasswordReset, CMD-ChangePassword |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -42,9 +42,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
-| `CMD-SignUpWithPassword` | trata no `command-side` (handler + agregado + outbox) | ⛔ sem schema | — |
-| `CMD-ConfirmPasswordReset` | trata no `command-side` (handler + agregado + outbox) | ⛔ sem schema | — |
-| `CMD-ChangePassword` | trata no `command-side` (handler + agregado + outbox) | ⛔ sem schema | — |
+| `CMD-SignUpWithPassword` | trata no `command-side` (handler + agregado + outbox) | [SignUpWithPassword.v1.json](../../../../codigo/contratos/family/commands/SignUpWithPassword.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `CMD-ConfirmPasswordReset` | trata no `command-side` (handler + agregado + outbox) | [ConfirmPasswordReset.v1.json](../../../../codigo/contratos/family/commands/ConfirmPasswordReset.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `CMD-ChangePassword` | trata no `command-side` (handler + agregado + outbox) | [ChangePassword.v1.json](../../../../codigo/contratos/family/commands/ChangePassword.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 
 ## 4. Regras de negócio
 
@@ -94,6 +94,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Tamanho` | `aa1e0da29ab6eeb6` |
 | RN | `RN-IDF-SENHA-004` | `36cf02e1ed7aa856` |
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
+| Contrato | `codigo/contratos/family/commands/ChangePassword.v1.json` | `f72f7049722544c7` |
+| Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a0c8b7d84e7dc4e1` |
+| Contrato | `codigo/contratos/family/commands/SignUpWithPassword.v1.json` | `9567335747e8b558` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ChangePassword.v1.json` (novo); Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (novo); Contrato `codigo/contratos/family/commands/SignUpWithPassword.v1.json` (novo) |

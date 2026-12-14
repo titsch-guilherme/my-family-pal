@@ -153,6 +153,32 @@ describe('RF-IDF-MEMBRO-009 Editar nome de exibição', () => {
   });
 });
 
+describe('RF-IDF-MEMBRO-009 Leitura atrasada depois de renomear (DEC-372 no web)', () => {
+  it('[RF-IDF-MEMBRO-009] C01 a leitura que ainda traz o nome antigo é mostrada com o nome novo, e a projeção em dia fica', async () => {
+    // Review of PR 141 and PR 146: backoff with confirmation instead of one fixed wait. The first new read (1 s) still
+    // brings the old name; the second (2 s later) brings what the service settled on.
+    let reads = 0;
+    const { state } = await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    const guilherme = member(state, 'm-guilherme')!;
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Gui' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    const seen = new MutationObserver(() => {
+      if (screen.queryByText('Guilherme (você)')) reads += 1;
+    });
+    seen.observe(document.body, { subtree: true, childList: true, characterData: true });
+    await new Promise((resolve) => setTimeout(resolve, 1400));
+    expect(reads).toBe(0);
+    expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2);
+    // The projection catches up, with the name as the service keeps it.
+    (guilherme as { displayName: string }).displayName = 'Gui T.';
+    await waitFor(() => expect(screen.getAllByText('Gui T. (você)').length).toBeGreaterThanOrEqual(2), { timeout: 4000 });
+    seen.disconnect();
+    expect(reads).toBe(0);
+  }, 10_000);
+});
+
 describe('RF-IDF-MEMBRO-010 Ações conforme papel', () => {
   it('[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não vê ações sobre outros adultos', async () => {
     await renderFamily('/family/members/m-guilherme', { as: 'u-marina' });

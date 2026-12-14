@@ -164,6 +164,37 @@ describe('RF-APP-NAV-003 Trocar de destino sem perder o lugar', () => {
     expect(where()).toBe('/family/members/m1');
   });
 
+  it('[RF-APP-NAV-003] C01 voltar a um destino retoma a posição de rolagem', async () => {
+    await renderShell('/family', 900);
+    fireEvent.click(await screen.findByRole('link', { name: 'Membros' }));
+    const main = document.getElementById('conteudo')!;
+    main.scrollTop = 240;
+    fireEvent.scroll(main);
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Assistente' }));
+    // The next screen starts at the top (the browser does it; here the test stands in for it).
+    main.scrollTop = 0;
+    fireEvent.scroll(main);
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(where()).toBe('/family/members/m1');
+    expect(main.scrollTop).toBe(240);
+    // What scrolls may be an element of the screen, of any class (the wide Family layout scrolls its own panes).
+    const inner = () => main.firstElementChild as HTMLElement;
+    inner().scrollTop = 130;
+    fireEvent.scroll(inner());
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Assistente' }));
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(inner().scrollTop).toBe(130);
+    inner().scrollTop = 0;
+    fireEvent.scroll(inner());
+    // Another screen of the same destination is ordinary navigation: nothing is put back.
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(where()).toBe('/family');
+    main.scrollTop = 0;
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Assistente' }));
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(main.scrollTop).toBe(0);
+  });
+
   it('[RF-APP-NAV-003] C01 a entrada (/account/start) não vira o último lugar de Família', async () => {
     // Teste manual de 2026-12-13 (B1): depois do login, Família levava sempre de volta ao Início.
     await renderShell('/account/start', 900);
@@ -244,6 +275,17 @@ describe('RF-APP-NAV-007 Seções dentro de um destino', () => {
     const sections = screen.getByRole('navigation', { name: 'Seções de saúde' });
     expect(within(sections).getAllByRole('link').map((a) => a.textContent)).toEqual(['Treinos', 'Objetivos', 'Medidas']);
     expect(within(sections).getByRole('link', { current: 'page' }).textContent).toBe('Treinos');
+  });
+
+  it('[RF-APP-NAV-007] C02 o membro escolhido acompanha a troca de seção', async () => {
+    await renderShell('/workouts?member=theo');
+    const sections = await screen.findByRole('navigation', { name: 'Seções de saúde' });
+    expect(within(sections).getByRole('link', { name: 'Objetivos' }).getAttribute('href')).toBe('/goals?member=theo');
+    expect(within(sections).getByRole('link', { name: 'Medidas' }).getAttribute('href')).toBe('/measurements?member=theo');
+    fireEvent.click(within(sections).getByRole('link', { name: 'Objetivos' }));
+    expect(where()).toBe('/goals');
+    // Still chosen in the next section.
+    expect(within(screen.getByRole('navigation', { name: 'Seções de saúde' })).getByRole('link', { name: 'Treinos' }).getAttribute('href')).toBe('/workouts?member=theo');
   });
 
   it('[RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino', async () => {

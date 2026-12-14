@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.CatalogMetric
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -257,13 +260,17 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
     private var started = false
 
     fun start(memberId: String?) {
-        if (started) return
+        if (started) return refreshIfUnknown(_memberId.value)
         started = true
-        _memberId.value = memberId
+        // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here.
+        if (memberId != null) MfpDestinationMember.select(memberId)
+        _memberId.value = memberId ?: MfpDestinationMember.selected.value
+        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null) _memberId.value = id } }
         refresh()
     }
 
     fun selectMember(id: String) {
+        MfpDestinationMember.select(id)
         _memberId.value = id
     }
 

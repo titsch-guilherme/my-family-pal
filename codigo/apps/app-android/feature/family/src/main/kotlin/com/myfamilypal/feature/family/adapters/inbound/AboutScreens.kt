@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.ui.layout.layout
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.runtime.CompositionLocalProvider
@@ -86,7 +87,11 @@ internal fun formatAcceptedDate(iso: String, locale: Locale = Locale.getDefault(
         DateTimeFormatter.ofPattern(pattern, locale).format(Instant.parse(iso).atZone(zone))
     }.getOrDefault("")
 
-/** Opens a page outside the app (system browser or e-mail), only with a connection (RF-APP-DADOS-004). */
+/**
+ * Opens a page without leaving the app, only with a connection (RF-APP-DADOS-004): a web page goes to the system
+ * browser as a tab inside the app (Custom Tab), and closing it comes back to this screen (RF-IDF-SOBRE-003 C02); an
+ * e-mail address goes to the e-mail app.
+ */
 @Composable
 private fun rememberExternalOpener(vm: AboutViewModel): (String) -> Unit {
     val context = LocalContext.current
@@ -94,7 +99,12 @@ private fun rememberExternalOpener(vm: AboutViewModel): (String) -> Unit {
         { url ->
             if (vm.canOpenExternal()) {
                 try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    val uri = Uri.parse(url)
+                    if (uri.scheme == "http" || uri.scheme == "https") {
+                        CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(context, uri)
+                    } else {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
                 } catch (_: ActivityNotFoundException) {
                     // No browser or e-mail app: nothing to open.
                 }

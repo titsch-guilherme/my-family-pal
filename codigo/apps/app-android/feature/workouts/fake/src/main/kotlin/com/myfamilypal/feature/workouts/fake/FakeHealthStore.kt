@@ -236,7 +236,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         }
     }
 
-    val healthMembers: HealthMembers = HealthMembers { MfpResult.Success(HealthViewer(viewerId, members.sortedBy { if (it.id == viewerId) 0 else 1 })) }
+    val healthMembers: HealthMembers = HealthMembers { _ -> MfpResult.Success(HealthViewer(viewerId, members.sortedBy { if (it.id == viewerId) 0 else 1 })) }
 
     val sessionProbe: ActiveSessionProbe = object : ActiveSessionProbe {
         override suspend fun active(memberId: String) = activeSessions[memberId]

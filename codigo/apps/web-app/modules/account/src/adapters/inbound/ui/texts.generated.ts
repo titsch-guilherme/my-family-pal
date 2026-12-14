@@ -51,6 +51,24 @@ export const PT_BR = {
   nav: {
     account: 'Conta',
   },
+  password: {
+    showPassword: 'Mostrar senha',
+    hidePassword: 'Ocultar senha',
+    passwordHelp: 'De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.',
+    passwordLength: 'Use de 10 a 64 caracteres.',
+    passwordEqualsEmail: 'Escolha uma senha diferente do seu e-mail.',
+    passwordCommon: 'Essa senha é muito comum. Escolha outra.',
+    tooMany: 'Muitas tentativas. Espere alguns minutos e tente de novo.',
+    newPassword: 'Nova senha',
+    changeTitle: 'Trocar senha',
+    changeIntro: 'Você continua conectado aqui. Saímos da sua conta nos outros aparelhos.',
+    currentPassword: 'Senha atual',
+    currentWrong: 'Senha atual incorreta.',
+    save: 'Salvar',
+    saving: 'Salvando…',
+    changed: 'Senha trocada. Saímos da sua conta nos outros aparelhos.',
+    profileItem: 'Trocar senha',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -104,5 +122,23 @@ export const EN_US: Texts = {
   },
   nav: {
     account: 'Account',
+  },
+  password: {
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    passwordHelp: '10 to 64 characters. A phrase you can remember works well.',
+    passwordLength: 'Use 10 to 64 characters.',
+    passwordEqualsEmail: 'Choose a password different from your e-mail.',
+    passwordCommon: 'This password is too common. Choose another one.',
+    tooMany: 'Too many attempts. Wait a few minutes and try again.',
+    newPassword: 'New password',
+    changeTitle: 'Change password',
+    changeIntro: 'You stay signed in here. We sign you out on your other devices.',
+    currentPassword: 'Current password',
+    currentWrong: 'Incorrect current password.',
+    save: 'Save',
+    saving: 'Saving…',
+    changed: 'Password changed. We signed you out on your other devices.',
+    profileItem: 'Change password',
   },
 };

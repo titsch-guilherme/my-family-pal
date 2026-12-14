@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r25",
+  "gerado_em": "2026-12-13T22:51:48",
+  "exportado_em": "2026-12-14T11:09:41Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 11:09 UTC (\"Aprovado\", em resposta à rodada r25 dos casos de teste do 01).",
+  "itens": {
+    "CT:RF-IDF-MEMBRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4a4cc2501e640a0f",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-002 · casos de teste",
+      "titulo": "Perfil do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6af6c7bf273074c2",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-008 · casos de teste",
+      "titulo": "Perfil de membro adulto"
+    }
+  }
+}

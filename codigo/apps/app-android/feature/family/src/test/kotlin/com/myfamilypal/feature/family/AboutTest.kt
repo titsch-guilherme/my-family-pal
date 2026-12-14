@@ -227,6 +227,9 @@ class AboutTest {
         val intent = assertNotNull(nextStarted())
         assertEquals(Intent.ACTION_VIEW, intent.action)
         assertEquals("https://dev.my-family-pal.com/pt-br/terms/", intent.dataString)
+        // E2E da jornada 04 contra dev (2026-12-14): a página abria no navegador fora do app. O caso pede a aba do
+        // navegador dentro do app (Custom Tab), de onde fechar volta à tela.
+        assertTrue(intent.hasExtra("android.support.customtabs.extra.SESSION"))
         compose.onNodeWithContentDescription("Abre no navegador", useUnmergedTree = true)
     }
 

@@ -7,7 +7,11 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
+import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.adapters.inbound.FamilyData
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel.State
 import com.myfamilypal.feature.family.adapters.inbound.Load
@@ -20,7 +24,9 @@ import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberStatus
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.test.Test
@@ -121,6 +127,27 @@ class InvitesTest {
         assertTrue(FamilyEffect.Back in effects)
         val members = (w.gateway.listMembers("f-1") as com.myfamilypal.core.common.MfpResult.Success).value
         assertTrue(members.none { it.memberId == "m-pedro2" })
+    }
+
+    // E2E da jornada 03 contra dev (2026-12-14): de volta à lista depois de remover um adulto, a leitura imediata trouxe
+    // a projeção antiga e a pessoa removida ficou na tela até uma atualização manual.
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 de volta a lista, ela e lida de novo quando a projecao assenta`() = runTest(main.dispatcher) {
+        val w = World()
+        var staleReads = 0
+        val stale = (w.gateway.listMembers("f-1") as com.myfamilypal.core.common.MfpResult.Success).value
+        w.state.families.getValue("f-1").members.removeAll { it.memberId == "m-marina1" }
+        val lagging = object : com.myfamilypal.feature.family.domain.FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) =
+                if (staleReads < 2) com.myfamilypal.core.common.MfpResult.Success(stale).also { staleReads += 1 } else w.gateway.listMembers(familyId)
+        }
+        val vm = FamilyViewModel(FamilyUseCases(lagging), w.data)
+        vm.refreshOnReturn()
+        runCurrent()
+        assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.any { it.memberId == "m-marina1" })
+        advanceTimeBy(FamilyBaseViewModel.SETTLE_DELAYS_MS.take(2).sum() + 1)
+        runCurrent()
+        assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.none { it.memberId == "m-marina1" })
     }
 
     @Test

@@ -100,6 +100,41 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     });
     expect((await screen.findByRole('alert')).textContent).toContain('não tem acesso');
   });
+
+  // E2E da jornada 03 contra dev (2026-12-14): com o serviço ocupado (503) o perfil dizia "Membro não encontrado. Ele
+  // pode ter saído da família". Só o 404 diz que o membro saiu.
+  it('[RF-IDF-FAMILIA-002] C03 perfil que falha ao carregar (503) oferece nova tentativa em vez de "Membro não encontrado"', async () => {
+    const { HttpError } = await import('@mfp/web-networking');
+    let busy = true;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    await renderFamily('/family/members/m-lia1', {
+      state,
+      gateway: {
+        getMemberProfile: (...args) =>
+          busy ? Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'c' })) : real.getMemberProfile(...args),
+      },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível carregar os membros');
+    expect(screen.queryByText('Membro não encontrado')).toBeNull();
+    busy = false;
+    fireEvent.click(await button('Tentar de novo'));
+    expect(await screen.findByText('Você controla tudo')).toBeTruthy();
+  });
+
+  it('[RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz "Membro não encontrado"', async () => {
+    await renderFamily('/family/members/m-nao-existe');
+    expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');
+  });
+  // Revisão do PR 136: o 403 (quem acabou de ser removido da família) oferecia "Tentar de novo", que nunca daria certo.
+  it('[RF-IDF-FAMILIA-002] C03 perfil que o servidor recusa (403) termina como o 404, sem "Tentar de novo"', async () => {
+    const { HttpError } = await import('@mfp/web-networking');
+    await renderFamily('/family/members/m-lia1', {
+      gateway: { getMemberProfile: () => Promise.reject(new HttpError({ kind: 'http', status: 403, correlationId: 'c' })) },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
 });
 
 describe('RF-IDF-FAMILIA-003 Nome da família', () => {

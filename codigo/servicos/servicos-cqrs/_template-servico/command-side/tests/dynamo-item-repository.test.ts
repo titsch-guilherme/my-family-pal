@@ -87,6 +87,13 @@ describe('DynamoItemRepository (client mockado)', () => {
     await expect(new DynamoItemRepository(client, 't').create(commit)).rejects.toBeInstanceOf(DuplicateRequestError);
   });
 
+  it('two transactions on the same item at once (TransactionConflict) -> ConflictError concurrent-update, not a 500', async () => {
+    const conflict = fakeClient(() => {
+      throw canceled('TransactionConflict', 'None', 'None');
+    });
+    await expect(new DynamoItemRepository(conflict, 't').create(commit)).rejects.toMatchObject({ code: 'concurrent-update', status: 409 });
+  });
+
   it('existing item -> ConflictError; other errors propagate', async () => {
     const exists = fakeClient(() => {
       throw canceled('ConditionalCheckFailed', 'None', 'None');

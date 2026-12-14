@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Introdução e login</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.pw-head { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.pw-back { align-self: flex-start; }
+.pw-center { margin: 0; text-align: center; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+        <div class="proto-entry__top">
+          <div class="pw-head">
+            <a class="mfp-icon-button mfp-icon-button--outline pw-back" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+            <div><h1 class="mfp-text-h1" style="margin:0">Trocar senha</h1><p class="mfp-text-body mfp-text-secondary" style="margin-top:10px">Você continua conectado aqui. Saímos da sua conta nos outros aparelhos.</p></div>
+          </div>
+          <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-4);margin-top:var(--mfp-space-5)">
+<sc-if value="{{changed}}"><div class="mfp-banner mfp-banner--success" role="status"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Senha trocada. Saímos da sua conta nos outros aparelhos.</p></div></div></sc-if>
+<sc-if value="{{tooMany}}"><div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Muitas tentativas. Espere alguns minutos e tente de novo.</p></div></div></sc-if>
+<div class="mfp-field {{atualClass}}"><label class="mfp-field__label" for="atual">Senha atual</label><div class="mfp-field__control"><input class="mfp-field__input" id="atual" type="password" value="{{atualValue}}" autocomplete="current-password" aria-invalid="{{atualInvalid}}" aria-describedby="atual-h"><button type="button" class="mfp-icon-button mfp-field__trailing" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><sc-if value="{{curWrong}}"><p class="mfp-field__error" id="atual-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Senha atual incorreta.</p></sc-if></div>
+<div class="mfp-field {{novaClass}}"><label class="mfp-field__label" for="nova">Nova senha</label><div class="mfp-field__control"><input class="mfp-field__input" id="nova" type="password" value="{{novaValue}}" autocomplete="new-password" aria-invalid="{{novaInvalid}}" aria-describedby="nova-h"><button type="button" class="mfp-icon-button mfp-field__trailing" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><sc-if value="{{novaHelp}}"><p class="mfp-field__help" id="nova-h">De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.</p></sc-if><sc-if value="{{pwLength}}"><p class="mfp-field__error" id="nova-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Use de 10 a 64 caracteres.</p></sc-if><sc-if value="{{pwCommon}}"><p class="mfp-field__error" id="nova-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Essa senha é muito comum. Escolha outra.</p></sc-if></div>
+          </div>
+        </div>
+        <div class="proto-entry__bottom">
+<sc-if value="{{mainBusy}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" aria-busy="true"><span class="mfp-spinner" aria-hidden="true"></span>Salvando…</button></sc-if><sc-if value="{{mainIdle}}"><a class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href="{{mainHref}}">Salvar</a></sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const defs = [["preenchido", "Padrão · preenchido"], ["salvando", "Salvando"], ["atualErrada", "Senha atual errada (RF-IDF-SENHA-007 C04)"], ["senhaCurta", "Nova senha fora do tamanho"], ["senhaComum", "Nova senha comum"], ["limite", "Muitas tentativas"], ["trocada", "Senha trocada (C03; volta ao perfil)"]];
+    const s = st.state || q.get('state') || defs[0][0];
+    const v = {
+      curWrong: s === 'atualErrada',
+      atualClass: ((s === 'atualErrada')) ? 'mfp-field--error' : '',
+      atualInvalid: String((s === 'atualErrada')),
+      atualHelp: !((s === 'atualErrada')),
+      pwLength: s === 'senhaCurta',
+      pwCommon: s === 'senhaComum',
+      novaClass: ((s === 'senhaCurta') || (s === 'senhaComum')) ? 'mfp-field--error' : '',
+      novaInvalid: String((s === 'senhaCurta') || (s === 'senhaComum')),
+      novaHelp: !((s === 'senhaCurta') || (s === 'senhaComum')),
+      changed: s === 'trocada',
+      tooMany: s === 'limite',
+      atualValue: s === 'trocada' ? '' : '••••••••••••',
+      novaValue: s === 'trocada' ? '' : (s === 'senhaCurta' ? '•••••••' : '••••••••••••'),
+      mainBusy: s === 'salvando',
+      mainIdle: !(s === 'salvando'),
+      mainHref: keep('TrocarSenha.dc.html?state=trocada'),
+    };
+    return Object.assign({
+      theme, themes, size, sizes, state: s,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: ({"preenchido": "layout de entrada ou tela do perfil"})[s] || '',
+      backHref: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin')
+    }, v);
+  }
+}
+</script>
+</body>
+</html>

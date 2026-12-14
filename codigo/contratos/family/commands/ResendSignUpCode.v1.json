@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/ResendSignUpCode.v1.json",
+  "title": "ResendSignUpCode",
+  "description": "Reenvia o código de confirmação do e-mail de uma conta criada com senha (ADR-0071, DEC-353): conta no limite de 5 códigos por e-mail por hora (RN-IDF-SENHA-008), assina o pedido e chama o Cognito `ResendConfirmationCode`. A resposta é a mesma exista ou não a conta, e esteja ela confirmada ou não (RN-IDF-SENHA-003). Só com o toggle ligado. Resposta: `{ codeSent: true }`.",
+  "x-contract": {
+    "id": "CMD-ResendSignUpCode",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/ResendSignUpCode",
+    "authorization": "sem login, sem Idempotency-Key",
+    "events": [],
+    "requirements": [
+      "RF-IDF-SENHA-002",
+      "RF-IDF-SENHA-006",
+      "RF-IDF-SENHA-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 254,
+      "format": "email",
+      "description": "E-mail da conta; guardado em minúsculas, sem espaços nas pontas (RN-IDF-SENHA-003)."
+    }
+  },
+  "required": [
+    "email"
+  ]
+}

@@ -14,6 +14,8 @@ android {
 dependencies {
     // Lê o JSON de licenças gerado no :app (ADR-0068); a tela é do design system, não a do AboutLibraries.
     implementation(libs.aboutlibraries.core)
+    // Termos, política e fontes abrem na aba do navegador dentro do app (RF-IDF-SOBRE-003 C02).
+    implementation(libs.androidx.browser)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

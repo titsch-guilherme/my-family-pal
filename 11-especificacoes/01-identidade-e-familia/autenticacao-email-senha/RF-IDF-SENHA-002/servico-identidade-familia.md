@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-SENHA-002-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-SENHA-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 40813d27e537197d
-atualizado: 2026-12-13
+base: 0f74e80ab5a32cef
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-SENHA-002 · servico-identidade-familia — Confirmar o e-mail com código
@@ -25,10 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-22, IDF-P-23 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -45,7 +46,7 @@ Sem contrato próprio. Matriz: — (Cognito).
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-SENHA-005` | A conta nasce **com o e-mail não confirmado** e não entra até confirmar. Conta não confirmada em **7 dias** é apagada por uma rotina diária, e o e-mail volta a ficar livre. |
+| `RN-IDF-SENHA-005` | A conta nasce **com o e-mail não confirmado** e não entra até confirmar. Conta não confirmada em **7 dias** é apagada por uma rotina diária, e o e-mail volta a ficar livre. Antes disso, um novo cadastro com o mesmo e-mail pode substituí-la (`RN-IDF-SENHA-003`). Ao confirmar o código, o app entra com a senha que a pessoa digitou no cadastro; se ela não entrar (o cadastro confirmado era de outra pessoa com o mesmo e-mail), o app leva direto a "Esqueci minha senha", e a dona do e-mail cria uma nova senha. |
 | `RN-IDF-SENHA-006` | Os códigos têm **6 dígitos** e chegam por e-mail, no idioma do app de quem pediu (en-US ou pt-BR). Código de confirmação vale **24 horas**; código de nova senha vale **1 hora**. Pedir um código novo invalida o anterior do mesmo tipo. "Reenviar código" fica indisponível por 60 s depois de cada envio. Os e-mails saem de `no-reply@my-family-pal.com` (prod) e `no-reply@dev.my-family-pal.com` (dev). |
 | `RN-IDF-SENHA-011` | O login por e-mail e senha aparece só quando as **duas** condições valem: (a) o toggle de servidor `auth.password-sign-in.enabled` (AWS AppConfig) está ligado no ambiente; (b) o toggle de interface está ligado: nos apps, `auth_password_sign_in_ui_enabled` do Firebase Remote Config do projeto do ambiente; no web, o próprio `auth.password-sign-in.enabled`, recebido por `QRY-GetFeatureFlags`. Falha na leitura vale como desligado. Com (a) desligado, o servidor recusa cadastro, login por senha, pedido de código e renovação de sessão de conta que só tem senha; o login com Google não muda. **Dev e prod usam a mesma regra e a mesma build**; o que muda é o valor dos toggles em cada ambiente. |
 
@@ -88,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Código errado` | `b4e1a7ecac3b57a6` |
 | Cenário | `Código vencido` | `7dd0f290141b530a` |
 | Cenário | `Reenviar o código` | `4f401561ebfcaf36` |
-| RN | `RN-IDF-SENHA-005` | `eb9c541dce32b30d` |
+| RN | `RN-IDF-SENHA-005` | `a54bfed8d80d28dc` |
 | RN | `RN-IDF-SENHA-006` | `0cb41c2b5610a81b` |
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
 <!-- gerado:fim -->
@@ -104,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | RN `RN-IDF-SENHA-005` (eb9c541d→a54bfed8) |

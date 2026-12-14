@@ -23,6 +23,20 @@ describe('RF-SAU-TREINO-013', () => {
     expect((await screen.findAllByRole('list', { name: 'Superset' })).length).toBe(2);
   });
 
+  it('[RF-SAU-TREINO-013] C01 o superset feito num treino novo é salvo com ele', async () => {
+    // E2E journey 05 against dev (2026-12-14): the workout was created without the superset made in the form.
+    const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press,barbell-bent-over-row&name=Treino%20S');
+    fireEvent.click(await button('Ações de Supino reto com barra'));
+    fireEvent.click(await button(/Fazer superset com/));
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Fazer superset com…' })).getByRole('button', { name: /Remada curvada/ }));
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => {
+      const saved = [...fake.state.library.workouts.values()].find((w) => w.name === 'Treino S');
+      expect(typeof saved?.exercises[0]!.supersetGroup).toBe('number');
+      expect(saved?.exercises[0]!.supersetGroup).toBe(saved?.exercises[1]!.supersetGroup);
+    });
+  });
+
   it('[RF-SAU-TREINO-013] C02 Desfazer superset', async () => {
     const fake = await renderWorkouts('/workouts?workout=w-legs-1');
     const order = legs(fake).map((e) => e.exerciseId);

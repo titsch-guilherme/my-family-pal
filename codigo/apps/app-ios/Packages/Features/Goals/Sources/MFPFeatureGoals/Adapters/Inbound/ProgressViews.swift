@@ -27,7 +27,7 @@ public struct MeasuresView: View {
                 if data?.canManage ?? false { GoalsDock(T.progressRecordAnyMeasure) { onRecord() } }
             }
         }
-        .task { if model.state == .loading { await model.refresh() } }
+        .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
     }
 
     private struct Group: Identifiable { let id: String; let title: String; let items: [MeasureSummary] }

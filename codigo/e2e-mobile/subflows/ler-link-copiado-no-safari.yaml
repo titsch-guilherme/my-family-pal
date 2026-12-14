@@ -1,0 +1,40 @@
+# iOS: lê o link que está na área de transferência, colando na barra de endereço do Safari, e volta ao app.
+# Saída: output.link.
+appId: ${APP_ID}
+name: ler no Safari o link copiado
+---
+- launchApp:
+    appId: com.apple.mobilesafari
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Endereço"
+    timeout: 20000
+- tapOn: "Endereço"
+# A barra pode trazer o endereço da página ou um texto antigo: a jornada limpa antes de colar e depois de ler.
+- runFlow:
+    when:
+      visible: "Limpar texto"
+    commands:
+      - tapOn: "Limpar texto"
+# Dica do teclado do iOS, que aparece uma vez por aparelho e cobre a barra.
+- runFlow:
+    when:
+      visible: "Para acelerar a digitação.*"
+    commands:
+      - tapOn:
+          text: "Continuar"
+          below: "Para acelerar a digitação.*"
+- longPressOn:
+    id: "URL"
+- tapOn: "Colar"
+- copyTextFrom:
+    id: "URL"
+- tapOn: "Limpar texto"
+- evalScript: ${output.link = maestro.copiedText.match(/https:\/\/[a-z.-]+\/invite\/[A-Za-z0-9_-]+/)[0]}
+# O app volta à frente: só então a tela é dele (o sistema mostra o atalho de volta ao Safari).
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Voltar para Safari"
+    timeout: 20000

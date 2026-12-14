@@ -22,6 +22,24 @@ describe('RF-SAU-EXERCICIO-003', () => {
     });
   });
 
+  it('[RF-SAU-EXERCICIO-003] C01 o exercício criado abre mesmo com a leitura atrasada', async () => {
+    // E2E journey 05 against dev (2026-12-14): the detail of the exercise just created said "Não foi possível carregar",
+    // because the read model did not have it yet.
+    const fake = await renderWorkouts('/workouts/exercises/new', { variant: 'criar' });
+    const read = fake.library.getExercise.bind(fake.library);
+    let misses = 2;
+    fake.library.getExercise = async (id, options) => {
+      if (fake.state.library.family.some((e) => e.exerciseId === id) && misses-- > 0) throw Object.assign(new Error('exercise-not-found'), { status: 404 });
+      return read(id, options);
+    };
+    fireEvent.change(await name(), { target: { value: 'Remada no banco' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'weight_reps' } });
+    fireEvent.click(await button('Salvar'));
+    expect(await screen.findByRole('heading', { name: 'Remada no banco' }, { timeout: 4000 })).toBeTruthy();
+    expect(screen.queryByText('Não foi possível carregar')).toBeNull();
+    expect(misses).toBeLessThanOrEqual(0);
+  });
+
   it('[RF-SAU-EXERCICIO-003] C02 Campos mínimos', async () => {
     const fake = await renderWorkouts('/workouts/exercises/new', { variant: 'criar' });
     fireEvent.change(await name(), { target: { value: '' } });
