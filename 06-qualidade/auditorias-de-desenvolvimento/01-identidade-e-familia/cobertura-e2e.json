@@ -375,7 +375,7 @@
       "cenario": "C01",
       "titulo": "Adicionar dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -399,7 +399,7 @@
       "cenario": "C02",
       "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -450,7 +450,7 @@
       "cenario": "C01",
       "titulo": "Conteúdo do perfil",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -474,7 +474,7 @@
       "cenario": "C01",
       "titulo": "Perfil sem conta",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -679,7 +679,7 @@
       "cenario": "C02",
       "titulo": "Usuário abre o próprio perfil",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -703,7 +703,7 @@
       "cenario": "C01",
       "titulo": "Adulto edita o próprio nome",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1563,7 +1563,7 @@
       "cenario": "C01",
       "titulo": "Lista vista por um administrador",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1614,7 +1614,7 @@
       "cenario": "C03",
       "titulo": "Abrir um membro",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1638,7 +1638,7 @@
       "cenario": "C01",
       "titulo": "Renomear",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1824,7 +1824,7 @@
       "cenario": "C02",
       "titulo": "Não remove a si mesmo",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1902,7 +1902,7 @@
       "cenario": "C01",
       "titulo": "Remover dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
