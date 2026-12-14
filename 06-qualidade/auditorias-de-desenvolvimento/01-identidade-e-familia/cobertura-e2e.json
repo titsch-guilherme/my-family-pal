@@ -17,6 +17,207 @@
   ],
   "linhas": [
     {
+      "rf": "RF-IDF-SENHA-001",
+      "cenario": "C01",
+      "titulo": "Entrada para criar conta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-001",
+      "cenario": "C01",
+      "titulo": "Entrada para criar conta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-001",
+      "cenario": "C01",
+      "titulo": "Entrada para criar conta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C01",
+      "titulo": "Entrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C01",
+      "titulo": "Entrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C01",
+      "titulo": "Entrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C02",
+      "titulo": "Sessão igual à do login com Google",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C02",
+      "titulo": "Sessão igual à do login com Google",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C02",
+      "titulo": "Sessão igual à do login com Google",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C03",
+      "titulo": "E-mail ou senha incorretos",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C03",
+      "titulo": "E-mail ou senha incorretos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C03",
+      "titulo": "E-mail ou senha incorretos",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C04",
+      "titulo": "Campos vazios",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C04",
+      "titulo": "Campos vazios",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C04",
+      "titulo": "Campos vazios",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C07",
+      "titulo": "Entrar a partir do convite",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C07",
+      "titulo": "Entrar a partir do convite",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-003",
+      "cenario": "C07",
+      "titulo": "Entrar a partir do convite",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C01",
+      "titulo": "Item no perfil",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C01",
+      "titulo": "Item no perfil",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C01",
+      "titulo": "Item no perfil",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C03",
+      "titulo": "Trocar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C03",
+      "titulo": "Trocar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C03",
+      "titulo": "Trocar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C04",
+      "titulo": "Senha atual errada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C04",
+      "titulo": "Senha atual errada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-SENHA-007",
+      "cenario": "C04",
+      "titulo": "Senha atual errada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-IDF-AUTH-001",
       "cenario": "C01",
       "titulo": "Abertura do app no Android ou iOS",
@@ -1996,7 +2197,7 @@
     {
       "rf": "RF-IDF-TESTE-002",
       "cenario": "C01",
-      "titulo": "Formulário visível na build de dev com o toggle ligado",
+      "titulo": "Mesmo formulário do produto",
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
@@ -2004,7 +2205,7 @@
     {
       "rf": "RF-IDF-TESTE-002",
       "cenario": "C01",
-      "titulo": "Formulário visível na build de dev com o toggle ligado",
+      "titulo": "Mesmo formulário do produto",
       "plataforma": "ios",
       "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
@@ -2012,7 +2213,7 @@
     {
       "rf": "RF-IDF-TESTE-002",
       "cenario": "C01",
-      "titulo": "Formulário visível na build de dev com o toggle ligado",
+      "titulo": "Mesmo formulário do produto",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
@@ -2037,54 +2238,6 @@
       "rf": "RF-IDF-TESTE-002",
       "cenario": "C02",
       "titulo": "Entrar com a conta de teste",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C04",
-      "titulo": "E-mail ou senha incorretos",
-      "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C04",
-      "titulo": "E-mail ou senha incorretos",
-      "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C04",
-      "titulo": "E-mail ou senha incorretos",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C05",
-      "titulo": "Campos vazios",
-      "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C05",
-      "titulo": "Campos vazios",
-      "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-TESTE-002",
-      "cenario": "C05",
-      "titulo": "Campos vazios",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
@@ -2482,5 +2635,5 @@
       "jornada": "04-navegacao-e-dados"
     }
   ],
-  "atualizado": "2026-12-13"
+  "atualizado": "2026-12-14"
 }
