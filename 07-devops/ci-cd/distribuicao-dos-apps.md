@@ -2,8 +2,8 @@
 id: DEVOPS-DISTRIBUICAO-APPS
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0057-distribuicao-e-assinatura-dos-apps.md, 03-arquitetura/01-sistema/02-decisoes-adr/0051-variantes-mock-dev-prod-dos-apps-nativos.md]
-afeta: [app-android, app-ios, .github/workflows/android-release.yml]
-atualizado: 2026-12-13
+afeta: [app-android, app-ios, .github/workflows/android-release.yml, codigo/apps/app-ios/scripts/distribute.sh]
+atualizado: 2026-12-14
 ---
 
 # Distribuição dos apps e assinatura de release
@@ -43,15 +43,43 @@ export MFP_PROD_SIGNING_STORE_PASSWORD="$(security find-generic-password -a mfp 
 ## 3. Workflow `android-release.yml`
 
 - **dev:** roda em todo merge na `main` que toca `codigo/apps/app-android/**` e por execução manual (`target: dev`, notas opcionais). Gera `devRelease` com `versionCode` = número da execução, confere a assinatura e envia ao App Distribution (grupo `dev-testers`).
-- **prod:** só manual (`target: prod`) na `main`, com aprovação do Environment `prod`. Gera o AAB `prodRelease` assinado e guarda como artefato por 30 dias. O envio à Play Console ainda é manual (EP-23).
-- Acesso ao Firebase pela Workload Identity Federation: variáveis do Environment `dev` `GCP_WIF_PROVIDER` (`projects/969619362715/locations/global/workloadIdentityPools/github/providers/my-family-pal`), `GCP_APP_DISTRIBUTION_SA` (`mfp-ci-app-distribution@my-family-pal-dev.iam.gserviceaccount.com`) e `FIREBASE_ANDROID_APP_ID`.
+- **prod:** só manual (`target: prod`) na `main`, com aprovação do Environment `prod` (DEC-455). Antes de assinar, roda `NoTestSignInInProdTest` (prod sem login de teste nem Remote Config, ADR-0066). Gera o AAB `prodRelease` (artefato por 30 dias, para a Play Console, cujo envio ainda é manual, EP-23) e o APK `prodRelease`, ambos assinados com a chave de upload de prod e conferidos pelo `verificar-sem-mock --env prod`; o APK vai ao App Distribution do projeto `my-family-pal`, grupo `prod-testers`. Quando o Play App Signing existir, quem tem esse APK desinstala antes de instalar pela Play Store (certificados diferentes).
+- Acesso ao Firebase pela Workload Identity Federation, com as mesmas variáveis em cada Environment (`GCP_WIF_PROVIDER`, `GCP_APP_DISTRIBUTION_SA`, `FIREBASE_ANDROID_APP_ID`):
+
+| | `dev` | `prod` |
+|---|---|---|
+| `GCP_WIF_PROVIDER` | `projects/969619362715/locations/global/workloadIdentityPools/github/providers/my-family-pal` | `projects/540724368760/locations/global/workloadIdentityPools/github/providers/my-family-pal` (a criar, com o sim do responsável) |
+| `GCP_APP_DISTRIBUTION_SA` | `mfp-ci-app-distribution@my-family-pal-dev.iam.gserviceaccount.com` | `mfp-ci-app-distribution@my-family-pal.iam.gserviceaccount.com` (a criar) |
+| `FIREBASE_ANDROID_APP_ID` | `1:969619362715:android:da80dc44901db89e75473e` | `1:540724368760:android:e36a18feb8d8803cbbe48d` |
+
+O provedor de prod aceita só tokens do repositório `titsch-guilherme/my-family-pal` no Environment `prod` (condição `assertion.repository == 'titsch-guilherme/my-family-pal' && assertion.environment == 'prod'`), e a conta de serviço tem só o papel `roles/firebaseappdistro.admin` no projeto.
+
+## 3a. iOS (`scripts/distribute.sh`)
+
+O iOS não tem job na CI: builds de loja rodam no Mac do responsável (ADR-0036, ADR-0044). Depende do **Apple Developer Program pago** (EP-23): o Firebase App Distribution só aceita iOS assinado ad hoc (ou de empresa), e o Personal Team gratuito da DEC-200 não assina ad hoc. Até lá o iOS de dev segue pelo `run-on-mac.sh`.
+
+Uma vez, com a conta paga:
+
+1. Entrar com o Apple ID da conta em Xcode > Settings > Accounts e anotar o Team ID.
+2. Registrar os aparelhos dos testadores em developer.apple.com > Devices (UDID). Cada testador pode mandar o seu pelo convite do App Distribution ("Registrar aparelho" no App Tester), e o console do Firebase exporta a lista para importar no portal da Apple. Um aparelho novo só instala depois de entrar no perfil, ou seja, depois de um novo envio.
+3. Nos dois projetos Firebase, conferir que os grupos `dev-testers` e `prod-testers` existem.
+
+A cada envio (precisa de `firebase login`):
+
+```bash
+MFP_DISTRIBUTION_TEAM=<team id> codigo/apps/app-ios/scripts/distribute.sh dev "notas da versão"
+MFP_DISTRIBUTION_TEAM=<team id> codigo/apps/app-ios/scripts/distribute.sh prod "notas da versão"
+```
+
+O script gera o projeto sem o overlay do Personal Team (com Associated Domains), arquiva o esquema `MyFamilyPal-Dev` ou `-Prod` com número de build `AAAAMMDDhhmm`, exporta ad hoc (`release-testing`, assinatura automática; o Xcode cria e renova o perfil), roda o `verificar-sem-mock` no `.ipa`, em prod recusa o binário que tiver a chave `auth_password_sign_in_ui_enabled` (o login de teste só compila no Dev), lista os aparelhos do perfil e envia ao grupo do ambiente. `--no-upload` para antes do envio. Para a loja, prod segue depois para o TestFlight (pendência da seção 6).
 
 ## 4. Testadores
 
-Grupo `dev-testers` no App Distribution do projeto de dev. Para convidar alguém (recebe o convite por e-mail e instala pelo app Firebase App Tester):
+Grupo `dev-testers` no App Distribution do projeto de dev e `prod-testers` no de prod. Para convidar alguém (recebe o convite por e-mail e instala pelo app Firebase App Tester no Android, ou pelo perfil do App Tester no iOS):
 
 ```bash
 firebase appdistribution:testers:add --project my-family-pal-dev --group-alias dev-testers <email>
+firebase appdistribution:testers:add --project my-family-pal --group-alias prod-testers <email>
 ```
 
 Lembrete: o login em `dev` só aceita contas Google na allowlist `/mfp/dev/auth/allowed-emails` (`07-devops/ambientes`). Quem testa precisa estar nos dois lugares.
@@ -65,4 +93,4 @@ Projeto `my-family-pal`, Google Auth Platform: nome "My Family Pal", página ini
 - Play Console: criar o app `com.myfamilypal.app`, ativar o Play App Signing com a chave de upload de prod e registrar o SHA-1/SHA-256 do certificado de app signing no Firebase de prod, num segundo cliente OAuth Android e no `assetlinks.json` de prod.
 - `assetlinks.json` de dev e prod com as impressões da tabela da seção 2 (App Links do convite, ADR-0023).
 - R8 (minify) no release, com regras e envio do mapping ao Crashlytics.
-- iOS: tudo o que depende da conta Apple Developer (EP-23).
+- iOS: tudo o que depende da conta Apple Developer (EP-23): o envio ao App Distribution da seção 3a, o TestFlight e o App Store Connect.
