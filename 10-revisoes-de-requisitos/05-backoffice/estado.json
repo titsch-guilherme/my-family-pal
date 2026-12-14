@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T19:15:41",
+  "atualizado": "2026-12-13T20:26:44",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -3389,7 +3389,7 @@
   "auditorias": [
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T14:20:01",
+      "gerado_em": "2026-12-13T20:26:43",
       "total_rf": 57,
       "prontos": 57,
       "percentual": 100.0,
@@ -3401,6 +3401,7 @@
         "RF": 57,
         "CAP": 8,
         "ART": 2,
+        "CT": 57,
         "TELA": 9,
         "FLUXO": 3,
         "COMP": 16,
