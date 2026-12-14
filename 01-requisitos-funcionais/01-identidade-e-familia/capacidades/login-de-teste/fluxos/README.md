@@ -3,7 +3,7 @@ id: FL-IDF-TESTE
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # fluxos — login-de-teste
@@ -32,14 +32,14 @@ atualizado: 2026-12-13
 - Pré-condições: FL-IDF-TESTE-01 concluído; build de dev instalada (apps) ou web-app de dev aberto; toggle de interface ligado.
 
 **Caminho feliz**
-1. O teste abre o app sem sessão e espera a tela de entrada com o formulário de teste.
+1. O teste abre o app sem sessão e espera a tela de entrada com o login por e-mail e senha do produto (`FL-IDF-SENHA-02`).
 2. Preenche "E-mail" e "Senha" e toca em "Entrar com e-mail".
 3. O app obtém os tokens no Cognito e guarda a sessão como no login com Google.
-4. O app segue para os Termos de Uso (conta vazia), como em `FL-IDF-AUTH-*`.
+4. O app segue para os Termos de Uso (conta vazia), como em `FL-IDF-AUTH-*`, sem pedir código de confirmação (a conta de teste nasce confirmada).
 
 **Erros**
 - E1 — no passo 2, credenciais recusadas: o app fica na tela de entrada com "E-mail ou senha incorretos.".
-- E2 — no passo 1, formulário não aparece em 20 s: o teste falha dizendo que o toggle de interface está desligado ou não foi lido.
+- E2 — no passo 1, o login por e-mail e senha não aparece em 20 s: o teste falha dizendo que um dos toggles está desligado ou não foi lido.
 
 ### FL-IDF-TESTE-03 — Limpeza
 
