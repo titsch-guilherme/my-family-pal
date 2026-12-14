@@ -1,0 +1,707 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "sha": "35a67d03",
+  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
+  "gerado_em": "2026-12-14T07:24:43",
+  "telas": {
+    "AceitarConvite": {
+      "hash": "2afdb0cd774a4d9c",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "CodigoEmail": {
+      "hash": "63bd435be639637d",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Compartilhar": {
+      "hash": "53a8b069af7a5003",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Convite": {
+      "hash": "e34cebc125e4a1d6",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "ConviteWeb": {
+      "hash": "e3da4d6974a6d917",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "CriarConta": {
+      "hash": "0f4b497380e82488",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "CriarFamilia": {
+      "hash": "c848188070e2cd54",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Dependente": {
+      "hash": "d54e82b53c7cd05c",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        }
+      },
+      "mudou": {}
+    },
+    "EsqueciSenha": {
+      "hash": "c99ab760850a4fdb",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Familia": {
+      "hash": "f40109da1289ed56",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        }
+      },
+      "mudou": {}
+    },
+    "FamiliaAdaptativa": {
+      "hash": "e534cb1f71418dc1",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "InicioDependente": {
+      "hash": "ff26a0437dc53e43",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 1
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Login": {
+      "hash": "c779fc9595559c67",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "LoginComSenha": {
+      "hash": "5b0af13c7987fa19",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "MembroPendente": {
+      "hash": "3cb4674d6ec93e78",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        }
+      },
+      "mudou": {}
+    },
+    "PerfilAdulto": {
+      "hash": "229b991fe99d31c4",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0,
+          "segue": "FamiliaAdaptativa"
+        }
+      },
+      "mudou": {}
+    },
+    "SobreApp": {
+      "hash": "191845bd061605be",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Termos": {
+      "hash": "d2379822873cecfa",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "TrocarSenha": {
+      "hash": "9e3cb2a8bf8cd659",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "sem",
+          "paineis": 2,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [
+    {
+      "checagem": "irmao",
+      "tela": "Dependente",
+      "detalhe": "em expanded, large a tela `semConta` segue FamiliaAdaptativa `lia` (roteiro, item `dependente`), que não mostra: \"Metas de macros, cardápio, treinos, objetivos e registros de\"; \"são editados por você, sem precisar de conta. Com uma conta \"; \"também pode alterar as próprias metas, objetivos e treinos.\"; \"(opcional)\"; \"Sem conta\"; \"Se Lia tiver uma conta Google, compartilhe um convite de vín\"",
+      "onde": [
+        "FamiliaAdaptativa:lia@expanded",
+        "FamiliaAdaptativa:lia@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": false
+    },
+    {
+      "checagem": "irmao",
+      "tela": "MembroPendente",
+      "detalhe": "em expanded, large a tela `expirado` segue FamiliaAdaptativa `ana` (roteiro, item `pendente-expirado`), que não mostra: \"O link não funciona mais. Gere um novo convite para\"; \"; não precisa cadastrar de novo.\"; \"Convite\"; \"Link\"; \"enviado no convite (por segurança, não fica guardado)\"; \"verá\" (+2)",
+      "onde": [
+        "FamiliaAdaptativa:ana@expanded",
+        "FamiliaAdaptativa:ana@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": false
+    },
+    {
+      "checagem": "irmao",
+      "tela": "MembroPendente",
+      "detalhe": "em expanded, large a tela `valido` segue FamiliaAdaptativa `pedro` (roteiro, item `pendente-valido`), que não mostra: \"Convite\"; \"verá\"; \"“Você aparecerá como\"; \"Envia o mesmo link de novo. A validade não muda.\"",
+      "onde": [
+        "FamiliaAdaptativa:pedro@expanded",
+        "FamiliaAdaptativa:pedro@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": false
+    }
+  ],
+  "aceitos": [],
+  "resumo": {
+    "telas": 19,
+    "celulas": 600,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 3,
+    "aceitos": 0
+  }
+}

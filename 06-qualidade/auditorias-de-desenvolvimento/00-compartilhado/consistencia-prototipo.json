@@ -1,0 +1,87 @@
+{
+  "modulo": "00-compartilhado",
+  "sha": "35a67d03",
+  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
+  "gerado_em": "2026-12-14T07:23:30",
+  "telas": {
+    "DadosEConexao": {
+      "hash": "9feec32fef256741",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "NavegacaoPrincipal": {
+      "hash": "a794f64a116f834c",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 5
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 3
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
+  "resumo": {
+    "telas": 2,
+    "celulas": 88,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 0,
+    "aceitos": 0
+  }
+}
