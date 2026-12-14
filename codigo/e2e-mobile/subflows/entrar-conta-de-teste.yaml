@@ -7,20 +7,28 @@ name: entrar com a conta de teste
 - scrollUntilVisible:
     element: "Entrar com e-mail"
     direction: DOWN
+# Se o e-mail já está no campo (nova tentativa depois de um erro), ele fica: o toque põe o cursor no meio de um texto
+# maior que o campo, e apagar a partir dali deixaria o resto.
 - runFlow:
     when:
-      platform: Android
+      notVisible: ${EMAIL}
     commands:
-      - tapOn:
-          text: "E-mail"
-          index: 1
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - tapOn: "E-mail"
-- eraseText
-- inputText: ${EMAIL}
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - tapOn:
+                text: "E-mail"
+                index: 1
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - tapOn: "E-mail"
+      - eraseText: 120
+      - inputText: ${EMAIL}
+      # O teclado cobre o campo da senha em telas menores.
+      - hideKeyboard
 - runFlow:
     when:
       platform: Android
@@ -33,7 +41,7 @@ name: entrar com a conta de teste
       platform: iOS
     commands:
       - tapOn: "Senha"
-- eraseText
+- eraseText: 120
 - inputText: ${SENHA}
 - hideKeyboard
 - tapOn: "Entrar com e-mail"

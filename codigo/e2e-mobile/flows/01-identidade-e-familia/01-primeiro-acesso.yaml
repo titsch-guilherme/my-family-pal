@@ -37,10 +37,10 @@ onFlowComplete:
 - assertVisible: "Tem um convite\\? Abra o link recebido."
 - assertVisible: ".*Termos de Uso.*"
 - assertVisible: "Só para contas de teste neste ambiente."
-# Campos vazios: o botão fica desabilitado.
-- assertVisible:
-    text: "Entrar com e-mail"
-    enabled: false
+# Campos vazios: o botão não faz nada (a árvore de acessibilidade não expõe o estado desabilitado no texto do botão).
+- tapOn: "Entrar com e-mail"
+- assertNotVisible: "E-mail ou senha incorretos."
+- assertVisible: "Só para contas de teste neste ambiente."
 - takeScreenshot: ${PLAT}-e2e-01-entrada
 
 # Senha errada: uma mensagem só, e o app continua na entrada.
@@ -135,9 +135,10 @@ onFlowComplete:
     visible: "Sair da conta neste dispositivo\\?"
     timeout: 10000
 - assertVisible: "Você continua na família e pode entrar de novo quando quiser."
+# O botão da confirmação fica abaixo do texto dela (com a confirmação aberta, o botão da tela pode sair da árvore).
 - tapOn:
     text: "Sair da conta"
-    index: 1
+    below: "Você continua na família e pode entrar de novo quando quiser."
 - extendedWaitUntil:
     visible: "Entrar com e-mail"
     timeout: 30000
