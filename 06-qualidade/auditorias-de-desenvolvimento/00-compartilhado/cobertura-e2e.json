@@ -539,7 +539,8 @@
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
+      "jornada": "01-navegacao-e-dados",
+      "nota": "Defeito conhecido em dev (2026-12-14, com a thread do Início): a ordem salva volta ao padrão quando a página recarrega logo depois de \"Salvar\", porque o envio da preferência não é esperado nem repetido quando o serviço falha. A jornada confere o requisito como está escrito e para nesse passo até a correção."
     },
     {
       "rf": "RF-APP-NAV-010",
