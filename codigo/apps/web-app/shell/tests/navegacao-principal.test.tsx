@@ -177,6 +177,15 @@ describe('RF-APP-NAV-003 Trocar de destino sem perder o lugar', () => {
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
     expect(where()).toBe('/family/members/m1');
     expect(main.scrollTop).toBe(240);
+    // What scrolls may be an element of the screen, of any class (the wide Family layout scrolls its own panes).
+    const inner = () => main.firstElementChild as HTMLElement;
+    inner().scrollTop = 130;
+    fireEvent.scroll(inner());
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Assistente' }));
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(inner().scrollTop).toBe(130);
+    inner().scrollTop = 0;
+    fireEvent.scroll(inner());
     // Another screen of the same destination is ordinary navigation: nothing is put back.
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
     expect(where()).toBe('/family');
