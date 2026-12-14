@@ -57,9 +57,12 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
         val casos: List<Caso<MenuScreens>> = listOf(
             semana("RF-ALI-CARDAPIO-001", "cardapio-semana") { week() },
             semana("RF-ALI-CARDAPIO-001", "cardapio-vazio") { week(NEXT_WEEK) },
-            semana("RF-ALI-CARDAPIO-002", "cardapio-gerar") {
+            // r11 (DEC-337): `gerar` is generating again over the draft, from "Mais ações".
+            semana("RF-ALI-CARDAPIO-006", "cardapio-gerar") {
+                world.withDraft()
                 week(NEXT_WEEK)
-                click("Gerar cardápio")
+                tap("Mais ações")
+                clickLast("Gerar cardápio")
             },
             semana("RF-ALI-CARDAPIO-002", "cardapio-gerando") {
                 week(NEXT_WEEK).apply { loadExtras() }.gerando()

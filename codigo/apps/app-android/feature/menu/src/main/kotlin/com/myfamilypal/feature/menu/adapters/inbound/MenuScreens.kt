@@ -231,19 +231,19 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
     val res = LocalContext.current.resources
     val dayLabel = if (s.day == s.today) stringResource(R.string.menu_day_is_today, MenuFormat.dayLong(res, s.day)) else MenuFormat.dayLong(res, s.day)
     val meals = MenuRules.mealsOf(menu, s.day)
+    val day = stringResource(R.string.menu_day)
+    // The chip keeps a 48 dp touch target around its 40 dp pill, so the rows need no extra gap (8 dp between pills).
+    FlowRow(Modifier.fillMaxWidth().trimVertical(4.dp).semantics { contentDescription = day; selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true, check = false) }
+    }
     if (s.past) {
-        // A past week is for consulting what was served: the meals, without the day chips and the coverage (prototype
-        // Cardapio, `semanaPassada`), as the web.
+        // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
+        // (prototype Cardapio, `semanaPassada`, r11 / DEC-337), as the web.
         Column(Modifier.fillMaxWidth().semantics { contentDescription = MenuFormat.dayLong(res, s.day) }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
             meals.forEach { m -> FamilyMealCard(m, s.context) }
         }
         return
-    }
-    val day = stringResource(R.string.menu_day)
-    // The chip keeps a 48 dp touch target around its 40 dp pill, so the rows need no extra gap (8 dp between pills).
-    FlowRow(Modifier.fillMaxWidth().trimVertical(4.dp).semantics { contentDescription = day; selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true, check = false) }
     }
     val relative = MenuFormat.relativeDay(res, s.day, s.today)
     val coverage: @Composable () -> Unit = { CoveragePanel(s.context, menu.coverage, s.day, if (s.day == s.today) stringResource(R.string.menu_coverage_today) else dayLabel) }
@@ -287,7 +287,8 @@ private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: Men
     val res = LocalContext.current.resources
     val extras by vm.extras.collectAsStateWithLifecycle()
     var lateSnack by rememberSaveable { mutableStateOf(menu?.includeLateSnack ?: false) }
-    var replaceIt by rememberSaveable { mutableStateOf(false) }
+    // Approved prototype r11 (DEC-337): "Substituir" starts checked; the warning plus Gerar is the simple confirmation.
+    var replaceIt by rememberSaveable { mutableStateOf(true) }
     androidx.compose.runtime.LaunchedEffect(Unit) { vm.loadExtras() }
     // RN-ALI-RESTRICAO-004: the note names the restrictions the generator respects, per member.
     val table = MenuFormat.tableRestrictionsText(res, s.context.members, extras?.restrictions.orEmpty())
