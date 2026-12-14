@@ -41,6 +41,15 @@ Cenário: Dependente sem permissão
   Então ele não tem acesso a "Adicionar" (decidido em 2026-12-07, PQ-026)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adicionar dependente | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C04 Dependente sem permissão | id-fam | and, ios, web | — | — |
+
 ### RF-IDF-MEMBRO-002 — Perfil do dependente
 
 **Como** responsável, **quero** um perfil do dependente com atalhos para tudo o que gerencio, **para** cuidar dos dados dele num só lugar.
@@ -56,6 +65,12 @@ Cenário: Conteúdo do perfil
   E vê a seção "Conta Google (opcional)" com o estado do vínculo (RF-IDF-MEMBRO-004)
   E vê as ações "Editar nome" e "Remover da família"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo do perfil | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
 
@@ -85,6 +100,15 @@ Cenário: Quem não é responsável
   Então a ação não está disponível
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Editar dados do dependente em outro módulo | agente, id-fam | id-fam | — | — |
+| C02 Autonomia mantida com conta vinculada | agente, id-fam | id-fam | — | — |
+| C03 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | agente, id-fam | id-fam | — | — |
+| C04 Quem não é responsável | agente, id-fam | id-fam | — | — |
+
 ### RF-IDF-MEMBRO-004 — Conta Google opcional do dependente
 
 **Como** responsável, **quero** poder vincular uma conta Google ao perfil do dependente quando ele tiver uma, **para** que ele use o app com a própria conta sem perder minha gestão.
@@ -106,6 +130,14 @@ Cenário: Conta vinculada
   Então a seção mostra o e-mail da conta vinculada e a ação "Desvincular" (RF-IDF-MEMBRO-006)
   E o selo continua "Dependente"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Perfil sem conta | — | and, ios | and, ios | and, ios |
+| C02 Vínculo pendente | — | and, ios | and, ios | and, ios |
+| C03 Conta vinculada | id-fam | and, ios | and, ios | and, ios |
 
 ### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
 
@@ -138,6 +170,15 @@ Cenário: Dependente não altera dados de outros membros
   Então ela não vê nem altera metas, objetivos ou treinos de outros membros
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 O que o dependente vê | agente, id-fam | — | and, ios | and, ios |
+| C02 O que o dependente faz | agente, id-fam | and, ios | — | and, ios |
+| C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | and, ios | and, ios |
+| C04 Dependente não altera dados de outros membros | agente, id-fam | — | and, ios | and, ios |
+
 ### RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente (decidido em 2026-12-08, PQ-027)
 
 **Como** responsável, **quero** desvincular a conta Google do dependente, **para** retirar o acesso dele ao app quando eu julgar necessário.
@@ -152,6 +193,12 @@ Cenário: Desvincular
   E o perfil e os dados da Lia continuam na família, gerenciados pelo responsável
   E a seção volta a "Sem conta", com a opção de novo convite de vínculo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Desvincular | id-fam | and, ios, web | — | and, ios, web |
 
 ### RF-IDF-MEMBRO-007 — Converter perfil de dependente em adulto (decidido em 2026-12-08, PQ-027)
 
@@ -177,6 +224,14 @@ Cenário: Sem transição automática
   Então nenhum perfil de dependente é convertido automaticamente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Converter com conta vinculada | id-fam | and, ios, web | — | and, ios, web |
+| C02 Sem conta vinculada | id-fam | and, ios, web | and, ios, web | — |
+| C03 Sem transição automática | id-fam | — | — | — |
+
 ## Perfil e permissões
 
 ### RF-IDF-MEMBRO-008 — Perfil de membro adulto
@@ -196,6 +251,13 @@ Cenário: Usuário abre o próprio perfil
   Dado que o usuário abre o próprio perfil
   Então vê nome, e-mail da conta Google, papel e as ações "Editar nome", "Sair da família", "Sair da conta" e "Excluir conta" (decidido em 2026-12-07, PQ-030; `RF-IDF-AUTH-010`)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Administrador abre perfil de adulto | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
+| C02 Usuário abre o próprio perfil | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição
 
@@ -219,6 +281,14 @@ Cenário: Administrador corrige nome de pendente
   Então a tela de aceite passa a mostrar "Você aparecerá como Pedro H."
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adulto edita o próprio nome | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Administrador não edita nome de outro adulto ativo | id-fam | and, ios, web | — | — |
+| C03 Administrador corrige nome de pendente | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-IDF-MEMBRO-010 — Ações conforme papel, em todos os canais
 
 **Como** membro, **quero** ver só as ações que posso fazer, e ter a mesma regra no assistente, **para** não tentar algo que vai falhar e para que ninguém faça pelo assistente o que não poderia fazer pela tela.
@@ -238,3 +308,12 @@ Cenário: Mesma regra no assistente
   Dado que o usuário pede ao assistente uma ação que a matriz não concede a ele
   Então o assistente não executa a ação e explica o motivo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Interface esconde ações não permitidas | agente, id-fam | — | and, ios, web | and, ios, web |
+| C02 Servidor recusa mesmo sem a interface | agente, id-fam | — | — | and, ios, web |
+| C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web |
+
