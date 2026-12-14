@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-14T07:18:57",
+  "atualizado": "2026-12-14T08:24:10",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -183,14 +183,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c282d0043fad2786"
+        },
+        {
+          "rodada": "2026-12-14-r08",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9e4716ed791f6c3e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "data": "2026-12-11",
+      "rodada": "2026-12-14-r08",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c282d0043fad2786"
+      "hash": "9e4716ed791f6c3e"
     },
     "RF:RF-INI-RESUMO-001": {
       "tipo": "RF",
@@ -294,14 +302,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a76d31d6775fb94c"
+        },
+        {
+          "rodada": "2026-12-14-r08",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc9b39cc28b5dca6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "data": "2026-12-11",
+      "rodada": "2026-12-14-r08",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a76d31d6775fb94c"
+      "hash": "dc9b39cc28b5dca6"
     },
     "RF:RF-INI-RESUMO-004": {
       "tipo": "RF",
@@ -1303,6 +1319,20 @@
       "propagado": {
         "em": "2026-12-14T07:15:32",
         "confirmado_por": "Guilherme, thread do Início (\"r07 aprovado\"), 2026-12-14 12:14 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r08",
+      "gerada_em": "2026-12-14T08:04:14",
+      "itens": 61,
+      "registrada_em": "2026-12-14T08:24:10",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T08:24:10",
+        "confirmado_por": "Guilherme, chat do projeto em 2026-12-14 13:23 UTC (\"Pode aprovar\")"
       }
     }
   ],

@@ -11,16 +11,21 @@ import {
 import { DomainError, ForbiddenError, ValidationError } from '@mfp/service-kit/errors';
 import { assertPasswordAllowed } from '../domain/password-policy.ts';
 import type { Clock } from '../ports/identity-repository.ts';
-import type { CodeRequestCounter, PasswordAccounts, PasswordSignInFlag, SignUpSigner } from '../ports/password-accounts.ts';
+import type { AccountNotices, CodeRequestCounter, PasswordAccounts, PasswordSignInFlag, SignUpSigner } from '../ports/password-accounts.ts';
 
 /** RN-IDF-SENHA-008: code requests per e-mail. */
 export const MAX_CODE_REQUESTS_PER_HOUR = 5;
 export const CODE_WINDOW_MS = 60 * 60 * 1000;
+/** RN-IDF-SENHA-005: an account that never confirmed its e-mail is deleted after this. */
+export const UNCONFIRMED_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface PasswordSignInDeps {
   readonly accounts: PasswordAccounts;
   readonly enabled: PasswordSignInFlag;
   readonly counter: CodeRequestCounter;
+  readonly notices: AccountNotices;
+  /** Where a notice that could not be sent goes (never with the address). */
+  readonly log?: (entry: Readonly<Record<string, string>>) => void;
   readonly sign: SignUpSigner;
   readonly clock: Clock;
 }
@@ -39,6 +44,8 @@ const assertNotReserved = (email: string): void => {
     throw new ValidationError('This e-mail domain is reserved.', [{ pointer: '/email', detail: 'reserved-domain' }]);
   }
 };
+
+const errorName = (error: unknown): string => (error instanceof Error ? error.name : 'unknown');
 
 const disabled = () => new ForbiddenError('E-mail and password sign-in is disabled in this environment.', 'password-sign-in-disabled');
 
@@ -80,6 +87,12 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
   };
 
   return {
+    /**
+     * RN-IDF-SENHA-005: the daily routine. Runs whatever the flag says, so accounts created while it was on are not kept
+     * forever after it is turned off.
+     */
+    purgeUnconfirmed: () => deps.accounts.purgeUnconfirmed(new Date(deps.clock.now().getTime() - UNCONFIRMED_TTL_MS)),
+
     /** RF-IDF-SENHA-002 C04: "Reenviar código"; the same answer whether or not there is an account to confirm. */
     resendSignUpCode: (body: { email: string }): Promise<{ codeSent: true }> =>
       requestCode('resend', body.email, (email, metadata) => deps.accounts.resendSignUpCode(email, metadata)),
@@ -97,14 +110,20 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
       await admitCode(email);
       const issuedAt = String(deps.clock.now().getTime());
       const signature = await deps.sign(signUpSignaturePayload(email, issuedAt));
-      await deps.accounts.signUp({
+      const outcome = await deps.accounts.signUp({
         email,
         password: body.password,
         displayName: body.displayName,
         locale: body.locale,
         clientMetadata: { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: signature },
       });
-      // `exists`: no hint on the screen; the "you already have an account" e-mail comes with the catalog texts.
+      // `exists`: no hint on the screen; the owner gets the "you already have an account" e-mail, which counted in the
+      // code limit above (RN-IDF-SENHA-003, -008). A failed send changes nothing in the answer.
+      if (outcome === 'exists') {
+        await deps.notices.accountExists(email, body.locale).catch((error: unknown) => {
+          (deps.log ?? ((entry) => console.warn(JSON.stringify(entry))))({ level: 'warn', msg: 'account exists e-mail not sent', reason: errorName(error) });
+        });
+      }
       return { codeSent: true };
     },
 

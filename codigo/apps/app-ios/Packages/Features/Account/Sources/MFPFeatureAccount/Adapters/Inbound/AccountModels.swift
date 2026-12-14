@@ -172,6 +172,6 @@ public final class ProfileModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.signIn()
+        _ = await session.reauthenticate()
     }
 }

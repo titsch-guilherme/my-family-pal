@@ -5,6 +5,8 @@
 export type InvitePreview =
   | {
       readonly state: 'valid';
+      /** `link`: links the person's account to a dependent's profile (RF-IDF-CONVITE-014), not a new member. */
+      readonly type: 'join' | 'link';
       readonly familyName: string;
       readonly inviterFirstName: string;
       readonly invitedName?: string;

@@ -7,8 +7,8 @@ rf: RF-IA-RECEITA-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 19f8be9f9d7c1883
-atualizado: 2026-12-13
+base: b1124a292b8bca25
+atualizado: 2026-12-14
 ---
 
 # RF-IA-RECEITA-001 · api-agente — Criar uma receita a partir de foto ou de texto
@@ -131,7 +131,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-RECEITA-007` | `03eed049f53cdf12` |
 | Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `53b24ea1ffeb9ff6` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
 | Ferramenta | `create_food` | `1a69c0f7f53fbf65` |
 | Ferramenta | `create_recipe` | `7d842e1119684520` |
@@ -153,3 +153,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f); Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` (f19becb3→53b24ea1); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-RECEITA-001` (e5dd1e49→ff4484ce) |
 | 2026-12-13 | base alterada | RF `RF-IA-RECEITA-001` (ff4484ce→4c9fd871) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

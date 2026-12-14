@@ -13,7 +13,14 @@
       "RF-BKO-API-009"
     ],
     "status": "proposto",
-    "mirrorOf": "QRY-ListBodyAssessments"
+    "mirrorOf": "QRY-ListBodyAssessments",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [

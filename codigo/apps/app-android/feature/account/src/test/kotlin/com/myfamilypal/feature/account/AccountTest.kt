@@ -21,6 +21,8 @@ import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
+import com.myfamilypal.feature.account.domain.StartDestination
+import com.myfamilypal.feature.account.domain.AccountRules
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -240,6 +242,24 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), termsNavs.single())
         // Com a versão atual aceita, a próxima abertura segue direto para o início.
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    // cr01 IDF-003: the service says which version is in force; this build's constant is only a fallback.
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 a versão em vigor vem do serviço - pede o aceite e envia a versão do serviço`() = runTest(main.dispatcher) {
+        val served = "terms-0.2+privacy-0.2"
+        val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = served))
+        assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(gateway.context))
+        assertIs<MfpResult.Success<Unit>>(AccountUseCases(gateway) {}.acceptTerms())
+        assertEquals(served, gateway.acceptedVersion)
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 sem a versão do serviço vale a deste build`() {
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(null))
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(noFamily))
+        assertEquals(StartDestination.CreateFamily, AccountRules.startDestination(noFamily.copy(termsAcceptedVersion = CURRENT_TERMS_VERSION)))
     }
 
     @Test

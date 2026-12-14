@@ -6,7 +6,8 @@ import { arrangeDestinations, isCurrentInMore, normalizeOrder, publishDestinatio
 import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useEffect } from 'react';
 import { Link, MemoryRouter, Navigate, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
@@ -263,6 +264,21 @@ describe('RF-APP-NAV-006 Selo de atenção', () => {
     expect(family.textContent).toBe('1Família, 1 convite falhou');
     act(() => publishDestinationBadge('family', null));
     expect(within(mainNav()).getByRole('link', { name: /Família/ }).textContent).toBe('Família');
+  });
+});
+
+describe('RF-APP-NAV-006 Selo publicado ao entrar (cr01 CMP-007)', () => {
+  function BadgeEffect() {
+    useEffect(() => {
+      publishDestinationBadge('family', { count: 2, label: '2 convites falharam' });
+      return () => publishDestinationBadge('family', null);
+    }, []);
+    return null;
+  }
+  it('[RF-APP-NAV-006] C01 o shell desenha os sessionEffects dos módulos: o selo aparece no Início sem abrir Família', async () => {
+    await renderShell('/home', 390, undefined, { ...modules, family: { ...modules.family!, sessionEffects: <BadgeEffect /> } });
+    await screen.findByRole('heading', { name: 'Hoje' });
+    await waitFor(() => expect(within(mainNav()).getByRole('link', { name: /Família/ }).textContent).toBe('2Família, 2 convites falharam'));
   });
 });
 

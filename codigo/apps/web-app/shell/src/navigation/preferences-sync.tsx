@@ -28,7 +28,7 @@ export function MemberPreferencesSync() {
       load: () => query<MemberPreferences>(http, { service: 'family', name: 'GetMyPreferences', params: {} }),
       save: async (update) => void (await command(http, { service: 'family', name: 'UpdateMyPreferences', body: update })),
     };
-    configureMemberPreferences(backend);
+    configureMemberPreferences(backend, { member: subject });
     const online = () => {
       void retryMemberPreferences();
       void refreshMemberPreferences().catch(() => undefined);

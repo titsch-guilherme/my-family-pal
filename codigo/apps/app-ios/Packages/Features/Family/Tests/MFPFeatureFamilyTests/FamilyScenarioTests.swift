@@ -44,7 +44,7 @@ private struct FlakyGateway: FamilyGateway {
     func renewInvite(_ f: String, memberId: String) async throws -> InviteLink { try check(); return try await base.renewInvite(f, memberId: memberId) }
     func createAccountLinkInvite(_ f: String, memberId: String) async throws -> InviteLink { try check(); return try await base.createAccountLinkInvite(f, memberId: memberId) }
     func revokeInvite(_ f: String, inviteId: String) async throws { try check(); try await base.revokeInvite(f, inviteId: inviteId) }
-    func acceptInvite(token: String) async throws { try check(); try await base.acceptInvite(token: token) }
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try check(); try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try check(); try await base.registerUserAccount(termsVersion: termsVersion) }
     func deleteUserAccount() async throws { try check(); try await base.deleteUserAccount() }
 }

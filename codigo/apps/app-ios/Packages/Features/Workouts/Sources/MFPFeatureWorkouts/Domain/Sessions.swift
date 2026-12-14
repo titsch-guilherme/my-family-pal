@@ -9,8 +9,10 @@ public struct SessionSet: Sendable, Equatable, Hashable, Codable {
     public var value: LoggedSet
     public var done: Bool
     public var record: Bool
-    public init(target: SetTarget, value: LoggedSet, done: Bool = false, record: Bool = false) {
-        self.target = target; self.value = value; self.done = done; self.record = record
+    /// Quando foi registrada: o FinishWorkoutSession só conta as séries que a trazem (cr01 SAU-001).
+    public var completedAt: Date?
+    public init(target: SetTarget, value: LoggedSet, done: Bool = false, record: Bool = false, completedAt: Date? = nil) {
+        self.target = target; self.value = value; self.done = done; self.record = record; self.completedAt = completedAt
     }
 }
 
@@ -138,6 +140,7 @@ public enum SessionRules {
         guard s.exercises.indices.contains(e), s.exercises[e].sets.indices.contains(i) else { return false }
         if let value { s.exercises[e].sets[i].value = value }
         s.exercises[e].sets[i].done = true
+        s.exercises[e].sets[i].completedAt = s.exercises[e].sets[i].completedAt ?? now
         recomputeRecords(&s, exercise: e)
         s.lastActivityAt = now
         let group = group(of: e, in: s)

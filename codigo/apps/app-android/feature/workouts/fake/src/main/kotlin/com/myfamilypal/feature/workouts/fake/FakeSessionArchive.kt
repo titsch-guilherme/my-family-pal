@@ -5,6 +5,8 @@ import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.SaveReceipt
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
+import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import com.myfamilypal.feature.workouts.domain.Workout
 import java.time.ZoneOffset
 
 /**
@@ -37,10 +39,30 @@ class FakeSessionArchive(private val store: FakeHealthStore) : SessionArchive {
     private fun send(session: CompletedSession) {
         if (saved.containsKey(session.id)) return
         saved[session.id] = session
-        session.exercises.forEach { e ->
+        applyToWorkouts(session)
+        session.exercises.filter { e -> e.sets.any { it.done } }.forEach { e ->
             val list = store.history.getOrPut(session.memberId to e.item.exerciseId) { mutableListOf() }
-            list += ExerciseSession(session.id, session.date, session.workoutName, e.sets.map { it.logged() }, e.note)
+            list += ExerciseSession(session.id, session.date, session.workoutName, e.sets.filter { it.done }.map { it.logged() }, e.note)
             store.lastUsed.getOrPut(session.memberId) { mutableMapOf() }[e.item.exerciseId] = session.date.atTime(12, 0).toInstant(ZoneOffset.UTC)
+        }
+    }
+
+    /**
+     * What FinishWorkoutSession does to the workouts (RN-SAU-EXECUCAO-006, RN-SAU-TREINO-010): "feito hoje", the plan on
+     * the next day, the options of the summary and "Salvar como treino novo".
+     */
+    private fun applyToWorkouts(session: CompletedSession) {
+        val options = session.options
+        val workout = session.workoutId?.let { store.workouts[it] }
+        if (workout != null) {
+            store.workouts[workout.id] = workout.copy(exercises = SessionRules.updatedExercises(session.exercises, workout.exercises, options), lastSessionOn = session.date)
+            val plan = store.plans[session.memberId]
+            val position = plan?.cycle?.indexOf(workout.id)?.takeIf { it >= 0 }
+            if (plan != null && position != null) store.plans[session.memberId] = plan.copy(lastDonePosition = position)
+        } else if (session.workoutId == null) {
+            val name = options.saveAsNewWorkout?.trim()?.takeIf { it.isNotEmpty() } ?: return
+            val id = "w-${session.id}"
+            store.workouts[id] = Workout(id, session.memberId, name, session.exercises.filter { e -> e.sets.any { it.done } }.map { it.item }, lastSessionOn = session.date)
         }
     }
 }

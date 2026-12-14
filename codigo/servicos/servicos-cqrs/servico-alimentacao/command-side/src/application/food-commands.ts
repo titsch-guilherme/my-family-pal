@@ -19,7 +19,7 @@ import {
 } from '../domain/food.ts';
 import type { BaseCatalog, StoredRecord } from '../ports/write-store.ts';
 import { usesFood } from '../domain/recipe.ts';
-import { listRecipes, recipesAfterFoodChange } from './recipe-commands.ts';
+import { listRecipes, recipeSetGuard, recipesAfterFoodChange } from './recipe-commands.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface FoodDeps extends RunDeps {
@@ -127,7 +127,12 @@ export function foodCommands(deps: FoodDeps) {
   /** The food and the recipes that use it, recomputed in the same transaction (RN-ALI-RECEITA-005). */
   const updatedPlan = async (food: FamilyFood, expectedVersion: number) => {
     const recipes = await recipesAfterFoodChange(deps, food);
-    return { puts: [put(food, expectedVersion), ...recipes.puts], events: [changed(deps, food, 'FoodUpdated'), ...recipes.events], aggregateId: food.foodId };
+    return {
+      puts: [put(food, expectedVersion), ...recipes.puts],
+      events: [changed(deps, food, 'FoodUpdated'), ...recipes.events],
+      aggregateId: food.foodId,
+      ...(recipes.followUp ? { followUp: recipes.followUp } : {}),
+    };
   };
   return {
     /** CMD-CreateFood. */
@@ -171,6 +176,8 @@ export function foodCommands(deps: FoodDeps) {
         await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = updateFamilyFood(found.data, body, deps.clock.now(), nextId);
+        // Nothing to change: only the idempotency record is written, no event, no recipe recomputed (cr01 ALI-004).
+        if (food === found.data) return { events: [], aggregateId: food.foodId };
         // The barcode and the base item never change after creation (CMD-UpdateFood has neither), so the guards stay.
         return updatedPlan(food, found.version);
       });
@@ -194,6 +201,8 @@ export function foodCommands(deps: FoodDeps) {
           );
         }
         return {
+          // The recipe set guard: a recipe created or edited meanwhile makes this deletion read again (cr01 ALI-006).
+          puts: [await recipeSetGuard(deps.store, body.familyId)],
           deletes: [
             { familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version },
             ...(await deleteGuards(deps, body.familyId, guardsOf(found.data))),

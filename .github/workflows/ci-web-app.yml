@@ -1,0 +1,120 @@
+# Web app checks (ADR-0036, 07-devops/ci-cd; code review cr01, TRV-011). Linux runner, no secret.
+# Matrix: the shell, every remote and the shared web packages. Typecheck, tests, the architecture rules (lint, where the
+# package has them) and the build. Also called by deploy-dev (workflow_call), which deploys only after it passes.
+name: ci-web-app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # github.workflow is the caller's name under workflow_call, so the run deploy-dev starts never cancels this one.
+  group: ${{ github.workflow }}-ci-web-app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: filter
+        name: Paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "web=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          if echo "$changed" | grep -qE '^(codigo/apps/web-app/|codigo/pacotes/(ui-web|design-tokens|web-[a-z-]+)/|codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-web-app\.yml$|\.github/actions/node-setup/)'; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    name: verify (${{ matrix.package }})
+    needs: [changes]
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - apps/web-app/shell
+          - apps/web-app/modules/account
+          - apps/web-app/modules/assistant
+          - apps/web-app/modules/family
+          - apps/web-app/modules/foods
+          - apps/web-app/modules/goals
+          - apps/web-app/modules/home
+          - apps/web-app/modules/menu
+          - apps/web-app/modules/recipes
+          - apps/web-app/modules/workouts
+          - pacotes/ui-web
+          - pacotes/web-auth
+          - pacotes/web-config
+          - pacotes/web-consent
+          - pacotes/web-navigation
+          - pacotes/web-networking
+          - pacotes/web-runtime
+          - pacotes/web-telemetry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/node-setup
+      - name: Typecheck
+        working-directory: codigo/${{ matrix.package }}
+        run: pnpm run typecheck
+      - name: Tests
+        if: always()
+        working-directory: codigo/${{ matrix.package }}
+        run: pnpm run test
+      - name: Architecture rules
+        if: always()
+        working-directory: codigo/${{ matrix.package }}
+        run: pnpm run --if-present lint
+      - name: Build
+        if: always()
+        working-directory: codigo/${{ matrix.package }}
+        run: pnpm run --if-present build
+
+  # A new remote or web package must join the matrix: this fails when one is missing from it.
+  matrix-complete:
+    name: matrix complete
+    needs: [changes]
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Every remote and web package is in the matrix
+        run: |
+          missing=0
+          for pkg in codigo/apps/web-app/modules/*/package.json codigo/pacotes/ui-web/package.json codigo/pacotes/web-*/package.json; do
+            dir="${pkg#codigo/}"; dir="${dir%/package.json}"
+            if ! grep -qE "^          - ${dir}$" .github/workflows/ci-web-app.yml; then echo "::error::${dir} is not in the ci-web-app matrix."; missing=1; fi
+          done
+          exit "$missing"
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [changes, verify, matrix-complete]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}, matrix: ${{ needs.matrix-complete.result }}"
+          test "${{ needs.changes.result }}" = "success"
+          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac
+          case "${{ needs.matrix-complete.result }}" in success|skipped) ;; *) exit 1 ;; esac
