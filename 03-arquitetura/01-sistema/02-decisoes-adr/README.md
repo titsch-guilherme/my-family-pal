@@ -176,6 +176,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR | Título | Status |
 |---|---|---|
 | [ADR-0067](0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md) | Nenhum código simulado em artefatos de dev e prod: exclusão no build (serviços, web, apps) e checagem do que foi gerado antes de publicar | `aprovado` |
+| [ADR-0069](0069-catalogo-administrativo-unico-funcoes-do-backoffice-e-espelho-gerado.md) | Catálogo administrativo único, funções próprias do backoffice (`/api/backoffice/v1`) e espelho administrativo gerado (complementa o ADR-0061) | `aprovado` (2026-12-14, no chat do projeto) |
 
 ## Relações importantes entre ADRs
 
@@ -210,6 +211,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0067**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0070**; o ADR-0045 segue reservado, o ADR-0068 está em uso numa frente ainda não mesclada, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.
