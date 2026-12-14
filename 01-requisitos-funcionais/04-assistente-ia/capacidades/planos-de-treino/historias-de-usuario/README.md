@@ -83,3 +83,23 @@ Cenário: Só a pedido
   Dado uma conversa em que ninguém pediu um plano
   Então o assistente não oferece nem monta plano de treino por conta própria
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pedido com o que falta perguntado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Cartão de proposta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Só exercícios da biblioteca | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Ajustar por conversa | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Ajustar pelo botão | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C06 Salvar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Tudo ou nada | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C08 Descartar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C09 Proposta expira | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C10 Cargas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C11 Dor ou lesão | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C12 Para o dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C13 Sem permissão | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C14 Só a pedido | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
