@@ -26,6 +26,7 @@ export interface Harness {
   readonly signOut: () => Promise<void>;
   readonly session: ReturnType<typeof createWebRuntime>['session'];
   readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
+  readonly runtime: ReturnType<typeof createWebRuntime>;
 }
 
 export async function renderFamily(
@@ -40,15 +41,18 @@ export async function renderFamily(
     readonly modules?: ReadonlyArray<string>;
     /** Keep the app's own retries of a failed read (default: no retries, so a failure shows at once). */
     readonly appRetries?: boolean;
+    /** The runtime of an earlier render: the same tab coming back to the screen, with what it kept in memory. */
+    readonly runtime?: ReturnType<typeof createWebRuntime>;
   } = {},
 ): Promise<Harness> {
   const state = options.state ?? createFakeState(() => NOW);
   if (options.as) state.currentUserId = options.as;
   const gateway = { ...createFakeFamilyGateway(state), ...options.gateway };
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
-  const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
-  if (!options.appRetries) runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
-  if (options.signedIn !== false) await runtime.session.initialize();
+  const reused = !!options.runtime;
+  const runtime = options.runtime ?? createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
+  if (!options.appRetries && !reused) runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  if (options.signedIn !== false && !reused) await runtime.session.initialize();
   render(
     <WebRuntimeProvider runtime={runtime}>
       <FamilyDependenciesProvider gateway={gateway}>
@@ -67,7 +71,7 @@ export async function renderFamily(
       </FamilyDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, signOut: () => runtime.session.signOut(), session: runtime.session, queryClient: runtime.queryClient };
+  return { state, gateway, signOut: () => runtime.session.signOut(), session: runtime.session, queryClient: runtime.queryClient, runtime };
 }
 
 export const family = (state: FakeState) => state.families.get('f-1')!;

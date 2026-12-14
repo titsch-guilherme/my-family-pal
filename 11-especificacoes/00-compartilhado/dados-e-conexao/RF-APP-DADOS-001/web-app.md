@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-DADOS-001-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread lote 1 web (PR 228)
 rf: RF-APP-DADOS-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: eb9ae8b5823f9d1d
-atualizado: 2026-12-12
+base: c98d95634e3aba45
+atualizado: 2026-12-14
 ---
 
 # RF-APP-DADOS-001 · web-app — Abrir com o que está guardado e atualizar sozinho
@@ -24,10 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r11 (2026-12-14) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | DadosEConexao |
-| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 
 **Pronta.**
 
@@ -46,7 +46,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) | `guardado`, `atualizando`, `primeiraVez`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` | compact, medium, expanded, large | [DadosEConexao.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html) | 3-aprovado |
+| [DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) | `guardado`, `atualizando`, `primeiraVez`, `voltouDaCriacao`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` | compact, medium, expanded, large | [DadosEConexao.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -56,6 +56,8 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+
+- DadosEConexao: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -70,6 +72,7 @@ Sem contrato próprio. Matriz: —.
 | ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
+| Skeleton | [Skeleton/web-app.md](../../../00-design-system/Skeleton/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
@@ -87,6 +90,7 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | `mfp-list-item` | — | `ListItem` | ✓ |
 | DadosEConexao | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | DadosEConexao | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| DadosEConexao | `mfp-skeleton` | — | `Skeleton` | ✓ |
 | DadosEConexao | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | DadosEConexao | `mfp-spinner` | — | `Spinner` | ✓ |
 | DadosEConexao | `mfp-tab-bar` | — | `TabBar` | ✓ |
@@ -99,8 +103,6 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - DadosEConexao: `.data-pull`: padding 4px 0 0
 - DadosEConexao: `.data-pull__puck`: width 40px · height 40px · border-radius 999px
 - DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
-- DadosEConexao: `.data-skeleton`: gap 12px
-- DadosEConexao: `.data-skeleton__row`: height 56px · border-radius 12px
 - DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
@@ -123,6 +125,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-244** (2026-12-13): A flag `dev.fakeAdapters` só existe dentro do build local (escolhe entre os perfis memória e completo do `pnpm local:up`): a leitura dela fica no arquivo `*.local` (gancho `useLocalAdapters`), para que o nome nem entre nos bundles. O `@mfp/web-config` recusa `auth.mode "dev"` e qualquer flag `dev.*` em dev e prod. _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-370** (2026-12-14): (Faixa DEC-370 a DEC-389 para o E2E caixa preta; a DEC-220 a DEC-239 está cheia.) **Jornada 03 do iOS com o aceite pelo web.** O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que pede o `apple-app-site-association` publicado e o Team ID de uma conta paga da Apple (PQ-182, P…
 - **DEC-374** (2026-12-14): **Web: voltar a um destino retoma a rolagem (RF-APP-NAV-003 C01).** O shell guarda a posição de rolagem por destino e endereço e a devolve quando o destino é retomado, tentando por até 2 s enquanto o conteúdo carrega. Antes a tela voltava ao topo
 - **DEC-376** (2026-12-14): **Jornada do módulo 00 (navegação e dados): o que ela não promete.** (1) Os apps de dev não têm os cinco destinos; a jornada confere a ordem dos que existem e a matriz marca `modulo-escondido` nos casos de Alimentação. (2) No celular a barra some nas telas internas: retomar destino e tocar no destino atual (RF-APP-N…
@@ -150,6 +153,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-APP-DADOS-001` | **Offline first para exibir:** toda tela com dados do usuário ou da família abre com o que está guardado no aparelho e atualiza em segundo plano. A atualização substitui o conteúdo sem tirar a rolagem do lugar. |
 | `RN-APP-DADOS-002` | No `web-app`, os dados ficam só na memória da aba (nada de saúde guardado no navegador); voltar a uma tela na mesma aba usa esses dados, e recarregar busca de novo. |
+| `RN-APP-DADOS-007` | **Esqueleto com brilho no primeiro carregamento:** quando a tela não tem nada guardado, ela desenha o esqueleto do próprio conteúdo (componente Skeleton), com o layout real em cada tamanho de tela, no lugar do indicador genérico. O esqueleto só aparece se os dados demoram mais de 300 ms, nunca cobre dados já mostrados (atualizar continua com o ProgressBar no topo), fica parado com "reduzir movimento" e anuncia ao leitor de tela, uma vez, o que está carregando. Se a busca falha, sai e entra o estado de erro. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md).
 
@@ -165,7 +169,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Abrir com o que está guardado | cobre | Unitário, Mockado, E2E | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
 | C02 Primeira vez no aparelho | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
-| C03 Navegador | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+| C03 Primeira vez com movimento reduzido | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+| C04 Carga rápida não pisca | cobre | Unitário | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+| C05 Navegador | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-001] <título do cenário>`, para `grep -r RF-APP-DADOS-001 codigo/` achar todos.
 
@@ -181,13 +187,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-APP-DADOS-001` | `33dfdbdd9d30a6c8` |
+| RF | `RF-APP-DADOS-001` | `09e1c5cfac94c8a0` |
 | Cenário | `Abrir com o que está guardado` | `cc8139db5424ad86` |
+| Cenário | `Carga rápida não pisca` | `a05590a583541f88` |
 | Cenário | `Navegador` | `ac0053ed22ef10bb` |
-| Cenário | `Primeira vez no aparelho` | `9ad3a79e3102bb82` |
+| Cenário | `Primeira vez com movimento reduzido` | `ba1ff0088b745f69` |
+| Cenário | `Primeira vez no aparelho` | `4a249b71b46a019a` |
 | RN | `RN-APP-DADOS-001` | `6e5e995beb3f6350` |
 | RN | `RN-APP-DADOS-002` | `a60f50837ce2ae90` |
-| Tela | `compartilhado/DadosEConexao` | `bfce812c5a2aa5a8` |
+| RN | `RN-APP-DADOS-007` | `04628a49f685a97d` |
+| Tela | `compartilhado/DadosEConexao` | `814a2beba54266dc` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -197,6 +206,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `Skeleton` | `c8647067f71a50b5` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -216,3 +226,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `ProgressBar` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/DadosEConexao` (novo) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Tela `compartilhado/DadosEConexao` (400ab36f→bfce812c) |
+| 2026-12-14 | base alterada | Cenário `Carga rápida não pisca` (novo); Cenário `Primeira vez com movimento reduzido` (novo); Cenário `Primeira vez no aparelho` (9ad3a79e→4a249b71); Componente `Skeleton` (novo); RF `RF-APP-DADOS-001` (33dfdbdd→09e1c5cf); RN `RN-APP-DADOS-007` (novo); Tela `compartilhado/DadosEConexao` (bfce812c→814a2beb) |
+| 2026-12-14 | status a atualizar → em implementação | thread lote 1 web (PR 228) |
