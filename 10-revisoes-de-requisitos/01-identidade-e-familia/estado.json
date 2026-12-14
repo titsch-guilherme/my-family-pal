@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T21:32:35",
+  "atualizado": "2026-12-13T22:19:53",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -6109,6 +6109,12 @@
         "em": "2026-12-13T21:30:39",
         "confirmado_por": "Guilherme, thread do Sobre o app, 2026-12-14 02:30 UTC (\"aprovado r21\")"
       }
+    },
+    {
+      "rodada": "2026-12-13-r24",
+      "gerada_em": "2026-12-13T22:19:52",
+      "itens": 213,
+      "registrada_em": null
     }
   ],
   "auditorias": [
