@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-14T10:11:30",
-  "sha": "21e9fb8fd",
+  "gerado_em": "2026-12-14T10:16:18",
+  "sha": "61137fd1f",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -74,7 +74,7 @@
             "tempo": "0.264",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-001) another account never sees the family of the previous one",
@@ -83,7 +83,7 @@
             "tempo": "0.028",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-001) signing out deletes the reads and keeps the workouts waiting to be sent",
@@ -92,7 +92,7 @@
             "tempo": "0.001",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-001) C02 primeira vez sem nada guardado mostra o carregamento",
@@ -103,7 +103,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-001) C03 refreshing keeps the list and shows only the subtle indicator",
@@ -114,7 +114,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-001) C01 opens with what is stored and stores what arrived",
@@ -125,60 +125,60 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network (opensWithSaved)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.185527875",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.125179917",
-            "criterios": [],
-            "suite": "family",
-            "sha": "21e9fb8fd"
-          },
-          {
             "nome": "[RF-APP-DADOS-001] C03 the refresh replaces the content without going through loading (refreshKeepsContent)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.162189083",
+            "tempo": "0.15261525",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network (opensWithSaved)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.177233125",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 first time with nothing stored and no network shows the error, not an empty list (firstTimeOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.124217375",
+            "tempo": "0.111662334",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.151729958",
+            "criterios": [],
+            "suite": "family",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-001] dados-guardado",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.350",
+            "tempo": "4.316",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -624,7 +624,7 @@
             "tempo": "0.178",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-002) C05 pulling offline warns with the data time and keeps the list",
@@ -635,7 +635,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-002) a refresh in progress does not start another one",
@@ -644,7 +644,7 @@
             "tempo": "0.046",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-002) C04 a refresh that fails keeps the list, shows the notice and is not announced as done",
@@ -655,7 +655,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-002) C04 ao terminar anuncia \"Atualizado\"",
@@ -666,7 +666,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-002) C01 and C03 refreshing (gesture or the \"Atualizar\" accessibility action) fetches again",
@@ -678,7 +678,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
@@ -686,45 +686,45 @@
             "nome": "[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch (pullOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.162068542",
+            "tempo": "0.152598458",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-002] C04 a refresh that fails keeps the list, shows the notice and is not announced as done (failedRefresh)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.199509833",
+            "tempo": "0.188313958",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-002] C01 and C04 pulling fetches again; C03 the VoiceOver Atualizar action uses the same path and reports the end for the \\\"Atualizado\\\" announcement (pullRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.199400125",
+            "tempo": "0.188161709",
             "criterios": [
               "C01",
               "C04",
               "C03"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-002] dados-atualizado",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.158",
+            "tempo": "2.162",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -1377,7 +1377,7 @@
             "tempo": "0.198",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-003) C02 the connection comes back, refreshes on its own and the notice goes away",
@@ -1388,7 +1388,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-003) C03 online there is no stale data notice",
@@ -1399,7 +1399,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-003) C01 offline the screen stays readable, with the notice and the time",
@@ -1410,7 +1410,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-003) the stored profile stays readable offline",
@@ -1419,61 +1419,61 @@
             "tempo": "0.062",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-003] the stored profile stays readable offline (profileOffline)",
+            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.186088416",
-            "criterios": [],
+            "tempo": "0.002875417",
+            "criterios": [
+              "C02"
+            ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-003] C01 offline shows the notice with the time; C03 online, no notice (offlineBanner)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.126204166",
+            "tempo": "0.114893709",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-003] C02 the connection comes back: refreshes on its own and the notice goes away (reconnectRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.646312875",
+            "tempo": "0.75524375",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
-            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
+            "nome": "[RF-APP-DADOS-003] the stored profile stays readable offline (profileOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.014981333",
-            "criterios": [
-              "C02"
-            ],
+            "tempo": "0.177587",
+            "criterios": [],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.318",
+            "tempo": "4.350",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -1911,7 +1911,7 @@
             "tempo": "0.198",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-004) C01 and C02 \"Adicionar membro\" unavailable offline, with the notice, and nothing happens",
@@ -1923,7 +1923,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-004) C03 the action comes back with the connection, without leaving the screen",
@@ -1934,7 +1934,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-DADOS-004) C02 a family action offline is neither sent nor queued",
@@ -1945,7 +1945,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
@@ -1953,33 +1953,33 @@
             "nome": "[RF-APP-DADOS-004] C03 the action comes back with the connection (actionBack)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.161525416",
+            "tempo": "0.15207425",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-004] C01 and C02 a family action offline warns and is neither sent nor queued (actionOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.16169725",
+            "tempo": "0.152148125",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.318",
+            "tempo": "4.350",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -2814,7 +2814,7 @@
             "tempo": "4.478",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
@@ -2823,7 +2823,7 @@
             "tempo": "0.221",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
@@ -2832,7 +2832,7 @@
             "tempo": "0.213",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
@@ -2841,7 +2841,7 @@
             "tempo": "0.275",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-001 C01 ordem padrao",
@@ -2852,7 +2852,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-001 C03 a module that does not exist yet does not show",
@@ -2863,7 +2863,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-001 C02 mesma ordem em todas as formas",
@@ -2874,7 +2874,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-001 C04 a new module goes at the end of the saved order",
@@ -2885,80 +2885,80 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
+            "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.002280375",
+            "tempo": "0.0003565",
             "criterios": [
-              "C02"
+              "C01"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001] C04 a new destination goes at the end of the order saved by the member (newModuleAtTheEnd)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002272958",
+            "tempo": "0.001533333",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001] C03 a module that does not exist yet does not show, not even disabled (unreleasedModuleHidden)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002211042",
+            "tempo": "0.001426291",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
-            "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
-            "classe": "MFPNavigationTests.DestinationsTests",
+            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
+            "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.000461584",
+            "tempo": "0.001327584",
             "criterios": [
-              "C01"
+              "C02"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.324",
+            "tempo": "2.257",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.257",
+            "tempo": "2.176",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.531",
+            "tempo": "4.493",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -3533,7 +3533,7 @@
             "tempo": "4.478",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
@@ -3542,7 +3542,7 @@
             "tempo": "0.221",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
@@ -3551,7 +3551,7 @@
             "tempo": "0.213",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
@@ -3560,7 +3560,7 @@
             "tempo": "0.275",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C02 foldable aberto mostra o rail",
@@ -3571,7 +3571,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C04 the width decides - tablet in split screen with compact width uses the bar",
@@ -3582,7 +3582,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C02 celular em paisagem mostra o rail",
@@ -3593,7 +3593,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C01 celular em retrato mostra a barra",
@@ -3604,7 +3604,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos",
@@ -3615,7 +3615,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-002 C05 mudar a largura nao perde o lugar",
@@ -3626,71 +3626,71 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form (widthChangeKeepsPlace)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002245333",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-002] C04 the width decides: tablet in split screen with compact width uses the bar (splitViewUsesBar)",
-            "classe": "MFPNavigationTests.DestinationsTests",
-            "status": "passou",
-            "tempo": "0.000455375",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
             "nome": "[RF-APP-NAV-002] C01 phone in portrait: bar; C02 foldable, tablet or phone in landscape: rail; C03 wide screen: drawer (formByWidth)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000390666",
+            "tempo": "0.000418",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-002] C04 the width decides: tablet in split screen with compact width uses the bar (splitViewUsesBar)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.000192667",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form (widthChangeKeepsPlace)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001325375",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.324",
+            "tempo": "2.257",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.257",
+            "tempo": "2.176",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.531",
+            "tempo": "4.493",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -4323,7 +4323,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-003 C04 the scroll-to-top count is per destination",
@@ -4334,7 +4334,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-003 C03 and C04 tapping the current destination goes back to the root and at the root scrolls to the top",
@@ -4346,7 +4346,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-003 C02 a draft is not lost when switching destination",
@@ -4357,7 +4357,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-003) C04 a new tap on the current destination scrolls the root to the top",
@@ -4368,7 +4368,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
@@ -4376,34 +4376,56 @@
             "nome": "[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left (returnKeepsPlace)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002216625",
+            "tempo": "0.001483459",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
-            "nome": "[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root (reselectGoesToRoot)",
+            "nome": "[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root (reselectInnerHealthScreen)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002201917",
+            "tempo": "0.001506834",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-003] C04 tapping the current destination already at the root scrolls to the top (reselectAtRootScrolls)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002159917",
+            "tempo": "0.001469792",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root (reselectGoesToRoot)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.00132275",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-003] C02 switching destinations keeps the Alimentação screen opened by another section (switchingKeepsNutritionEntry)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001387458",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -4596,7 +4618,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Web"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Web"
         },
         {
           "chave": "visual",
@@ -4966,7 +4988,7 @@
             "tempo": "4.478",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
@@ -4975,7 +4997,7 @@
             "tempo": "0.221",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
@@ -4984,7 +5006,7 @@
             "tempo": "0.213",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
@@ -4993,7 +5015,7 @@
             "tempo": "0.275",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-004 C01 destino atual destacado e C02 anunciado como aba selecionada",
@@ -5005,7 +5027,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-004 C04 fonte grande mostra todos os rótulos",
@@ -5016,69 +5038,69 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-004] C01 current destination highlighted with the module color and the label in bold (currentHighlighted)",
+            "nome": "[RF-APP-NAV-004] C02 screen reader: the current destination is announced as selected (announcedSelected)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000106458",
+            "tempo": "7.1542e-05",
             "criterios": [
-              "C01"
+              "C02"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-004] C04 large font: 12 pt label on one line, without shrinking, and enlarged on long press (largeFont)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000104167",
+            "tempo": "9.225e-05",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
-            "nome": "[RF-APP-NAV-004] C02 screen reader: the current destination is announced as selected (announcedSelected)",
+            "nome": "[RF-APP-NAV-004] C01 current destination highlighted with the module color and the label in bold (currentHighlighted)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000159791",
+            "tempo": "6.7459e-05",
             "criterios": [
-              "C02"
+              "C01"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.324",
+            "tempo": "2.257",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.257",
+            "tempo": "2.176",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.531",
+            "tempo": "4.493",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -5603,7 +5625,7 @@
             "tempo": "0.215",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-005 C05 a tela guarda o que lembra quando o teclado esconde a barra",
@@ -5614,7 +5636,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-005 C01 entry flows stay on top without app navigation",
@@ -5625,7 +5647,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-005 C05 teclado aberto esconde a barra",
@@ -5636,7 +5658,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-005 C02 root screens with navigation C03 inner screen on the phone without the bar",
@@ -5648,7 +5670,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-005 C04 tela interna em tela larga mantem rail e gaveta",
@@ -5659,63 +5681,63 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-005] C01 entry screens without navigation (entryHidesNavigation)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.00216925",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002268542",
-            "criterios": [
-              "C02",
-              "C03"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
             "nome": "[RF-APP-NAV-005] C04 inner screen on a wide screen: rail and drawer stay visible (wideKeepsRail)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002235584",
+            "tempo": "0.0014765",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-005] C01 entry screens without navigation (entryHidesNavigation)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001441209",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-005] C05 teclado aberto esconde a barra (keyboardHidesBar)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002398",
+            "tempo": "0.001508584",
             "criterios": [
               "C05"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001532917",
+            "criterios": [
+              "C02",
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-005] nav-tela-interna",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.297",
+            "tempo": "2.231",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -6304,7 +6326,7 @@
             "tempo": "0.21",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-006 C01 badge with number and text for the screen reader",
@@ -6315,7 +6337,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-006 C02 sem falha nenhum destino leva selo",
@@ -6326,7 +6348,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-006 C01 falha que exige ação publica o selo com número e texto",
@@ -6337,7 +6359,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-006 C03 selo some quando resolvido",
@@ -6348,7 +6370,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-006 C02 a common update (zero count) gets no badge",
@@ -6359,7 +6381,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-006) C02 an open invite and a non-admin get no badge",
@@ -6370,7 +6392,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-006) C01 an expired invite lights up the Family badge with the number and the screen reader text",
@@ -6381,7 +6403,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-006) C01 entering the app lights the Family badge without opening Family, and signing out clears it",
@@ -6392,7 +6414,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-006) C03 the badge goes away when the invite is resolved",
@@ -6403,7 +6425,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
@@ -6411,56 +6433,89 @@
             "nome": "[RF-APP-NAV-006] C01 a failure that needs action publishes the badge; C02 zero count gets no badge; C03 goes away when resolved (badges)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.001783417",
+            "tempo": "0.000700958",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge (noBadgeForOpenOrNonAdmin)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.015750041",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-006] C01 an expired invite lights up the Family badge with the number and the screen reader text (expiredInviteLightsBadge)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.015783917",
+            "tempo": "0.016154791",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C02 a non-admin gets no badge at session start (noBadgeAtSessionStartForNonAdmin)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.016140125",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge (noBadgeForOpenOrNonAdmin)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.016282583",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007) (badgeAtSessionStart)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.016240083",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved (badgeClearsWhenResolved)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.124281291",
+            "tempo": "0.111286125",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C03 the Família list keeps the badge of the session start up to date (listUpdatesSessionBadge)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.188442166",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-006] nav-selo",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.124",
+            "tempo": "2.165",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -6633,7 +6688,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: Web"
+          "detalhe": "18 teste(s) passaram; sem resultado de: Web"
         },
         {
           "chave": "visual",
@@ -6905,7 +6960,7 @@
             "tempo": "0.234",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-007 C03 section remembered when coming back to the destination",
@@ -6916,7 +6971,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-007 C01 Health sections C06 Android back goes to the previous section C08 on the first section the main back applies",
@@ -6929,7 +6984,7 @@
               "C08"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-007 C09 trocar pelo seletor tambem empilha",
@@ -6940,7 +6995,7 @@
               "C09"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-007 C04 sections in the drawer open the destination on the section C05 Food sections",
@@ -6952,42 +7007,42 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it (sectionRemembered)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002278458",
-            "criterios": [
-              "C03",
-              "C04"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
             "nome": "[RF-APP-NAV-007] C01 Health sections; C05 Food sections (sectionsAndOwners)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000464625",
+            "tempo": "0.000351375",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it (sectionRemembered)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001561667",
+            "criterios": [
+              "C03",
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-007] nav-secoes",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.212",
+            "tempo": "2.145",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -7892,7 +7947,7 @@
             "tempo": "0.153",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-008 C01 dependente vê os mesmos destinos, na mesma ordem",
@@ -7903,7 +7958,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes",
@@ -7914,7 +7969,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
@@ -7922,32 +7977,32 @@
             "nome": "[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem (dependentSameDestinations)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000419334",
+            "tempo": "0.000380125",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes (dependentSeesNamesOnly)",
             "classe": "MFPFeatureFamilyTests.MemberScenarioTests",
             "status": "passou",
-            "tempo": "0.000108834",
+            "tempo": "0.000120875",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-008] nav-dependente",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.171",
+            "tempo": "2.183",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -8286,7 +8341,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-009 C04 voltar do Android numa tela interna volta dentro do destino",
@@ -8297,7 +8352,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -8693,7 +8748,7 @@
             "tempo": "0.248",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "capture[[RF-APP-NAV-010] nav-mais-personalizar compact]",
@@ -8702,7 +8757,7 @@
             "tempo": "0.214",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C01 a ordem salva sobrevive a fechar o app antes do serviço responder",
@@ -8713,7 +8768,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C08 a leitura da conta anterior não cai na sessão da nova",
@@ -8724,7 +8779,7 @@
               "C08"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C01 outro membro não herda e sair da conta apaga o que não foi enviado",
@@ -8735,7 +8790,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C01 reorder C02 Home fixed C03 More above five C04 five or fewer C06 drawer shows all",
@@ -8750,7 +8805,7 @@
               "C06"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C08 the order belongs to each member",
@@ -8761,7 +8816,7 @@
               "C08"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C07 restaurar a ordem padrao",
@@ -8772,7 +8827,7 @@
               "C07"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "RF-APP-NAV-010 C05 destino atual dentro de Mais marca Mais",
@@ -8783,151 +8838,151 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-010] C05 current destination inside More: More shows as current (currentInsideMore)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
+            "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.002253792",
+            "tempo": "0.000302333",
             "criterios": [
-              "C05"
+              "C01",
+              "C02"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002181708",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's (orderPerMember)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.00222625",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 falha do serviço é reenviada sozinha, esperando mais a cada vez (retriesWithBackoff)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.083882625",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.002305292",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.002329834",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.002687708",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 a ordem de outro aparelho vem do serviço (readsTheService)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.002110084",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 fechar o app antes do serviço responder mantém a nova ordem e a reenvia (survivesClosing)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.002718917",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-010] C03 more than five destinations go to More; C04 five or fewer without More; C06 drawer shows all (barWithMoreAboveFive)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000540959",
+            "tempo": "0.00048125",
             "criterios": [
               "C03",
               "C04",
               "C06"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
-            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
-            "classe": "MFPNavigationTests.DestinationsTests",
+            "nome": "[RF-APP-NAV-010] C05 current destination inside More: More shows as current (currentInsideMore)",
+            "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.000453375",
+            "tempo": "0.001390458",
             "criterios": [
-              "C01",
-              "C02"
+              "C05"
             ],
             "suite": "core",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's (orderPerMember)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001421208",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.001440375",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.00172225",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 a ordem de outro aparelho vem do serviço (readsTheService)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.001544625",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.002307083",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 fechar o app antes do serviço responder mantém a nova ordem e a reenvia (survivesClosing)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.002090458",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.001721",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 falha do serviço é reenviada sozinha, esperando mais a cada vez (retriesWithBackoff)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.07556775",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-010] nav-mais-personalizar",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.145",
+            "tempo": "2.156",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           },
           {
             "nome": "[RF-APP-NAV-010] nav-personalizar",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "2.228",
+            "tempo": "2.213",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "21e9fb8fd"
+            "sha": "61137fd1f"
           }
         ]
       },
@@ -9851,8 +9906,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 379,
-      "sha": "21e9fb8fd",
-      "data": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "data": "2026-12-14T10:15:36",
       "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -9861,12 +9916,12 @@
       "componente": "app-ios",
       "nome": "core",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__core.xml",
-      "passou": 80,
+      "passou": 82,
       "falhou": 0,
       "pulou": 0,
-      "total": 80,
-      "sha": "21e9fb8fd",
-      "data": "2026-12-14T10:10:44",
+      "total": 82,
+      "sha": "61137fd1f",
+      "data": "2026-12-14T10:14:17",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -9875,12 +9930,12 @@
       "componente": "app-ios",
       "nome": "family",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__family.xml",
-      "passou": 146,
+      "passou": 149,
       "falhou": 0,
       "pulou": 0,
-      "total": 146,
-      "sha": "21e9fb8fd",
-      "data": "2026-12-14T10:08:15",
+      "total": 149,
+      "sha": "61137fd1f",
+      "data": "2026-12-14T10:14:12",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -9893,8 +9948,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 12,
-      "sha": "21e9fb8fd",
-      "data": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "data": "2026-12-14T10:13:59",
       "comando": "MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/keen-poincare-5b31b8/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/keen-poincare-5b31b8/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -9916,8 +9971,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -9954,8 +10009,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -9993,8 +10048,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10034,8 +10089,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10077,8 +10132,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10120,8 +10175,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10162,8 +10217,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10202,8 +10257,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10240,8 +10295,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10280,8 +10335,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10320,8 +10375,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10360,8 +10415,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10400,8 +10455,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:05:27",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:15:36",
       "origem": "roborazzi"
     },
     {
@@ -10438,8 +10493,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:13:59",
       "origem": "xctest-render"
     },
     {
@@ -10476,8 +10531,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10515,8 +10570,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10556,8 +10611,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10599,8 +10654,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10642,8 +10697,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10684,8 +10739,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10724,8 +10779,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10762,8 +10817,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:57",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10802,8 +10857,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:58",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10842,8 +10897,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:58",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10882,8 +10937,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:58",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -10922,8 +10977,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "21e9fb8fd",
-      "capturado_em": "2026-12-14T10:07:58",
+      "sha": "61137fd1f",
+      "capturado_em": "2026-12-14T10:14:00",
       "origem": "xctest-render"
     },
     {
@@ -11250,7 +11305,7 @@
     "modulo": "00-compartilhado",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-14T15:11:16",
+    "atualizado": "2026-12-14T15:16:16",
     "comparacoes": [
       {
         "arquivo": "and-dados-atualizado-compact-nativo.png",
@@ -11281,8 +11336,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:46",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:46",
         "excecao": "DEC-468"
       },
       {
@@ -11314,8 +11369,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:47",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:47",
         "excecao": "DEC-468"
       },
       {
@@ -11347,8 +11402,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:48",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:48",
         "excecao": "DEC-468"
       },
       {
@@ -11380,8 +11435,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:50",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:49",
         "excecao": "DEC-468"
       },
       {
@@ -11413,8 +11468,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:51",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:51",
         "excecao": "DEC-468"
       },
       {
@@ -11446,8 +11501,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:52",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:52",
         "excecao": "DEC-468"
       },
       {
@@ -11479,8 +11534,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:53",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:53",
         "excecao": "DEC-468"
       },
       {
@@ -11503,8 +11558,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:54"
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:54"
       },
       {
         "arquivo": "and-nav-personalizar-compact-nativo.png",
@@ -11526,8 +11581,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:56",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:55",
         "excecao": "DEC-468"
       },
       {
@@ -11559,8 +11614,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:57",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:57",
         "excecao": "DEC-468"
       },
       {
@@ -11600,8 +11655,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:58",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:58",
         "excecao": "DEC-468"
       },
       {
@@ -11633,8 +11688,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:10:59",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:15:59",
         "excecao": "DEC-468"
       },
       {
@@ -11657,8 +11712,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:00"
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:00"
       },
       {
         "arquivo": "ios-dados-atualizado-compact-nativo.png",
@@ -11689,8 +11744,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:02",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:01",
         "excecao": "DEC-468"
       },
       {
@@ -11722,8 +11777,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:03",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:03",
         "excecao": "DEC-468"
       },
       {
@@ -11737,11 +11792,11 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-ios.png",
         "diff_img": "diff-ios-dados-sem-conexao-compact-nativo.png",
-        "ssim": 0.7323,
+        "ssim": 0.7312,
         "layout": 0.9352,
         "cor": 0.9447,
         "conteudo": 0.8435,
-        "aderencia": 0.8357,
+        "aderencia": 0.8351,
         "deslocamento": -4,
         "regioes": [
           {
@@ -11763,8 +11818,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:04",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:04",
         "excecao": "DEC-468"
       },
       {
@@ -11796,8 +11851,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:05",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:05",
         "excecao": "DEC-468"
       },
       {
@@ -11829,8 +11884,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:06",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:06",
         "excecao": "DEC-468"
       },
       {
@@ -11862,8 +11917,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:08",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:07",
         "excecao": "DEC-468"
       },
       {
@@ -11886,8 +11941,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:09"
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:09"
       },
       {
         "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
@@ -11909,8 +11964,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:10"
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:10"
       },
       {
         "arquivo": "ios-nav-personalizar-compact-nativo.png",
@@ -11932,8 +11987,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:11",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:11",
         "excecao": "DEC-468"
       },
       {
@@ -11965,8 +12020,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:13",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:12",
         "excecao": "DEC-468"
       },
       {
@@ -11980,11 +12035,11 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
         "prototipo_img": "proto-NavegacaoPrincipal-secoes-compact-light-ios.png",
         "diff_img": "diff-ios-nav-secoes-compact-nativo.png",
-        "ssim": 0.4528,
-        "layout": 0.7255,
-        "cor": 0.9162,
-        "conteudo": 0.9247,
-        "aderencia": 0.6273,
+        "ssim": 0.4493,
+        "layout": 0.7257,
+        "cor": 0.9152,
+        "conteudo": 0.9253,
+        "aderencia": 0.6254,
         "deslocamento": 0,
         "regioes": [
           {
@@ -11998,8 +12053,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:14",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:14",
         "excecao": "DEC-468"
       },
       {
@@ -12031,8 +12086,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:15",
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:15",
         "excecao": "DEC-468"
       },
       {
@@ -12055,8 +12110,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "21e9fb8fd",
-        "comparado_em": "2026-12-14T15:11:16"
+        "sha": "61137fd1f",
+        "comparado_em": "2026-12-14T15:16:16"
       },
       {
         "arquivo": "web-dados-atualizado-compact.png",
