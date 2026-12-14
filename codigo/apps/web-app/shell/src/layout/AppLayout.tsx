@@ -80,21 +80,22 @@ function useDestinationScroll(current: Destination | null, place: string): void 
   now.current = current ? { id: current.id, place } : null;
   const id = current?.id;
 
+  // Registered once (cr01 CMP-011): the handler reads the destination by ref and looks up the content host on each
+  // event, so it keeps working when the host is drawn again (entry screens use their own `#conteudo`).
   useEffect(() => {
-    const main = document.getElementById('conteudo');
-    if (!main) return;
     const onScroll = (event: Event) => {
       const at = now.current;
+      const main = document.getElementById('conteudo');
       const el = event.target instanceof Element ? event.target : null;
-      const path = el && main.contains(el) ? pathUnder(main, el) : null;
+      const path = main && el && main.contains(el) ? pathUnder(main, el) : null;
       if (!at || !el || path === null) return;
       const before = saved.current[at.id];
       const tops = before?.place === at.place ? before.tops : {};
       saved.current = { ...saved.current, [at.id]: { place: at.place, tops: { ...tops, [path]: el.scrollTop } } };
     };
-    main.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    return () => main.removeEventListener('scroll', onScroll, { capture: true });
-  });
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', onScroll, { capture: true });
+  }, []);
 
   useLayoutEffect(() => {
     const main = document.getElementById('conteudo');
