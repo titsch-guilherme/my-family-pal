@@ -140,18 +140,10 @@
         <p class="sobre-license">{{licenseText}}</p>
       </sc-if>
     </main>
-    <nav class="mfp-tab-bar" aria-label="Navegação principal">
-      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
-        <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
-          <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-          <span>{{t.label}}</span>
-        </a>
-      </sc-for>
-    </nav>
     </div>
    </div>
     <sc-if value="{{isOffline}}">
-      <div class="proto-snackbar">
+      <div class="proto-snackbar proto-snackbar--no-tabbar">
         <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Sem conexão. Esta página abre quando a internet voltar.</p></div>
       </div>
     </sc-if>

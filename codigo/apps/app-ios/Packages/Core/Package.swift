@@ -30,7 +30,7 @@ let package = Package(
         .target(name: "MFPNetworking", dependencies: ["MFPCommon", "MFPContracts", "MFPAuth"]),
         .target(name: "MFPNavigation"),
         // Brand fonts (ADR-0029), registered at first use by MfpFont.
-        .target(name: "MFPDesignSystem", resources: [.copy("Resources/Fonts")]),
+        .target(name: "MFPDesignSystem", resources: [.copy("Resources/Fonts"), .copy("Resources/Licenses")]),
         .target(name: "MFPStorage", dependencies: ["MFPCommon"]),
         .target(name: "MFPTelemetry"),
         // Avisos locais (ADR-0039): fim do descanso do treino guiado.

@@ -26,6 +26,7 @@ object AppModule {
         baseUrl = BuildConfig.API_BASE_URL,
         versionName = BuildConfig.VERSION_NAME,
         debug = BuildConfig.DEBUG,
+        buildNumber = BuildConfig.VERSION_CODE.toString(),
     )
 
     /** Flags de produto (ADR-0013). Nenhuma flag escolhe adaptador: quem escolhe é a variante. */

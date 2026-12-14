@@ -1,8 +1,8 @@
 ---
 id: ESP-DS-Accordion-app-ios
-status: obsoleta   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar Sobre o app
 componente_ds: Accordion
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Accordion]
@@ -56,7 +56,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Não se aplica ao iOS: o README aprovado (Mapeamento) diz "Android / iOS: Não previsto". Se um dia houver ajuda no app, usar a lista expansível nativa. Status `obsoleta` para tirar da fila.
+Implementado em `MFPDesignSystem/Accordion.swift` sobre o `DisclosureGroup` nativo, com estilo próprio nas medidas do aprovado, para as perguntas frequentes do SobreApp (DEC-217): o README aprovado ainda diz "não previsto" nos apps e o mapeamento vai para `/sincronizar-prototipo` com o SobreApp.
 <!-- manual:fim -->
 
 ## Histórico
@@ -66,3 +66,4 @@ Não se aplica ao iOS: o README aprovado (Mapeamento) diz "Android / iOS: Não p
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → obsoleta |  |
 | 2026-12-13 | base alterada | Componente `Accordion` (630532d0→ceea928c) |
+| 2026-12-13 | status obsoleta → em implementação | Implementar Sobre o app |

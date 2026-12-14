@@ -4,6 +4,7 @@
 // As dependências de build (webpack, plugins, loaders) são declaradas em cada pacote consumidor e
 // resolvidas a partir dele (createRequire), porque esta pasta não é um pacote do workspace.
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -17,11 +18,32 @@ import {
   containerName,
   remoteBasePath,
 } from './web-app.mjs';
+import { LicensesPlugin } from './licenses-plugin.mjs';
 
 const TOOLING_DIR = import.meta.dirname;
 /** config.json de dev servido em /app/config.json pelo shell e pelos remotes standalone. */
 const DEV_PUBLIC_DIR = path.resolve(TOOLING_DIR, '../shell/public');
 const HTML_TEMPLATE = path.join(TOOLING_DIR, 'index.html');
+
+/** Bundled fonts and icons of @mfp/ui, added to the shell's license list (ADR-0068 item 2). */
+const BUNDLED_ASSETS = path.resolve(TOOLING_DIR, '../../../pacotes/ui-web/src/licenses/bundled-assets.json');
+
+/**
+ * Version and build of the published web-app (RN-IDF-SOBRE-002): the shell's package version and the CI build number
+ * (`MFP_BUILD_NUMBER`), else the short commit. Every build defines it; About the app shows the shell's.
+ */
+function webAppBuild() {
+  const version = JSON.parse(readFileSync(path.resolve(TOOLING_DIR, '../shell/package.json'), 'utf8')).version;
+  let build = globalThis.process?.env?.MFP_BUILD_NUMBER ?? '';
+  if (!build) {
+    try {
+      build = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: TOOLING_DIR, encoding: 'utf8' }).trim();
+    } catch {
+      build = 'local';
+    }
+  }
+  return { version, build };
+}
 
 function toolsFor(dir) {
   const require = createRequire(path.join(dir, 'package.json'));
@@ -31,6 +53,7 @@ function toolsFor(dir) {
     HtmlWebpackPlugin: require('html-webpack-plugin'),
     ModuleFederationPlugin: require('@module-federation/enhanced/webpack').ModuleFederationPlugin,
     pkg: JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8')),
+    DefinePlugin: require('webpack').DefinePlugin,
   };
 }
 
@@ -132,6 +155,8 @@ export function createShellConfig({ dir, mode }) {
         experiments: { provideExternalRuntime: true },
       }),
       new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal' }),
+      new tools.DefinePlugin({ __MFP_WEB_APP_BUILD__: JSON.stringify(webAppBuild()) }),
+      new LicensesPlugin({ bundledAssetsFile: BUNDLED_ASSETS }),
       ...releasePlugins(tools, mode !== 'production'),
     ],
     devServer: {
@@ -192,6 +217,8 @@ export function createRemoteConfig({ dir, id, mode }) {
         ...(dev ? {} : { experiments: { externalRuntime: true } }),
       }),
       ...(dev ? [new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: `My Family Pal — ${id} (standalone)`, chunks: ['main'] })] : []),
+      new tools.DefinePlugin({ __MFP_WEB_APP_BUILD__: JSON.stringify(webAppBuild()) }),
+      new LicensesPlugin(),
       ...releasePlugins(tools, dev),
     ],
     devServer: {

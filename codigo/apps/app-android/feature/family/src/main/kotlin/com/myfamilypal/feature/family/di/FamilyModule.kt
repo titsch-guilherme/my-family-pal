@@ -2,15 +2,23 @@ package com.myfamilypal.feature.family.di
 
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.feature.family.adapters.inbound.AboutFaqRoute
+import com.myfamilypal.feature.family.adapters.inbound.AboutLicenseRoute
+import com.myfamilypal.feature.family.adapters.inbound.AboutLicensesRoute
+import com.myfamilypal.feature.family.adapters.inbound.AboutRoute
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
+import com.myfamilypal.feature.family.adapters.outbound.AboutLibrariesLicenseSource
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilySnapshots
+import com.myfamilypal.feature.family.domain.LicenseSource
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,6 +39,11 @@ object FamilyModule {
     @Provides
     fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)
 
+    /** Licenças desta build (ADR-0068): o JSON do AboutLibraries e as fontes e ícones empacotados, em todas as variantes. */
+    @Provides
+    @Singleton
+    fun provideLicenseSource(@ApplicationContext context: Context): LicenseSource = AboutLibrariesLicenseSource(context)
+
     /** Registra as telas deste módulo na navegação do app (multibinding). */
     @Provides
     @IntoSet
@@ -40,5 +53,9 @@ object FamilyModule {
         scope.entry<MfpRoute.FamilyAdd> { AddMemberRoute() }
         scope.entry<MfpRoute.FamilyMember> { MemberRoute(it.memberId) }
         scope.entry<MfpRoute.Invite> { InviteRoute(it.token) }
+        scope.entry<MfpRoute.FamilyAbout> { AboutRoute() }
+        scope.entry<MfpRoute.FamilyAboutFaq> { AboutFaqRoute() }
+        scope.entry<MfpRoute.FamilyAboutLicenses> { AboutLicensesRoute() }
+        scope.entry<MfpRoute.FamilyAboutLicense> { AboutLicenseRoute(it.licenseId) }
     }
 }

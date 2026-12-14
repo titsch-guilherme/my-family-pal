@@ -24,6 +24,11 @@ export const routes = {
     member: (memberId: string) => `/family/members/${seg(memberId)}`,
     create: () => '/family/create',
     add: () => '/family/add',
+    /** About the app (RF-IDF-SOBRE-002): FAQ, terms, licenses; opens in the detail pane from `expanded`. */
+    about: () => '/family/about',
+    aboutFaq: () => '/family/about/faq',
+    aboutLicenses: () => '/family/about/licenses',
+    aboutLicense: (licenseId: string) => `/family/about/licenses/${seg(licenseId)}`,
     /** Link de convite aberto na web (ADR-0023): `/app/invite/{token}`. */
     acceptInvite: (token: string) => `/invite/${seg(token)}`,
   },
@@ -68,6 +73,7 @@ export const routes = {
 export const ROUTE_TEMPLATES: readonly string[] = [
   '/invite/:token',
   '/family/members/:memberId',
+  '/family/about/licenses/:licenseId',
   '/foods/:foodId',
   '/recipes/:recipeId',
   '/workouts/:workoutId',

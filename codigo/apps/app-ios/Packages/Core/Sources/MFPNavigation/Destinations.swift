@@ -42,7 +42,8 @@ extension Tab {
         case .menu, .recipes, .foods: .nutrition
         case .workouts, .goals, .measurements: .health
         case .assistant: .assistant
-        case .family, .familyAdd, .familyMember, .account, .navigationSettings: .family
+        case .family, .familyAdd, .familyMember, .account, .navigationSettings,
+             .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense: .family
         default: nil
         }
     }

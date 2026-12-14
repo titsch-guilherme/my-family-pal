@@ -4,11 +4,13 @@ import { SnackbarProvider } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
+import { AboutFaqPage, AboutLicensePage, AboutLicensesPage, AboutPage } from './adapters/inbound/ui/AboutPage.tsx';
 import { AcceptInvitePage } from './adapters/inbound/ui/AcceptInvitePage.tsx';
 import { AddMemberPage } from './adapters/inbound/ui/AddMemberPage.tsx';
 import { CreateFamilyPage } from './adapters/inbound/ui/CreateFamilyPage.tsx';
 import { FamilyPage } from './adapters/inbound/ui/FamilyPage.tsx';
 import { MemberPage } from './adapters/inbound/ui/MemberPage.tsx';
+import { AboutDependenciesProvider } from './di/about-dependencies.tsx';
 import { FamilyDependenciesProvider } from './di/family-dependencies.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 
@@ -16,9 +18,11 @@ import { t } from './adapters/inbound/ui/texts.ts';
 function Layout() {
   return (
     <FamilyDependenciesProvider>
-      <SnackbarProvider closeLabel={t.common.close}>
-        <Outlet />
-      </SnackbarProvider>
+      <AboutDependenciesProvider>
+        <SnackbarProvider closeLabel={t.common.close}>
+          <Outlet />
+        </SnackbarProvider>
+      </AboutDependenciesProvider>
     </FamilyDependenciesProvider>
   );
 }
@@ -42,6 +46,11 @@ const familyModule: FeatureModule<'family'> = {
             { index: true, element: null },
             { path: 'members/:memberId', element: <MemberPage /> },
             { path: 'add', element: <AddMemberPage /> },
+            // About the app (RF-IDF-SOBRE-002 to -006): in the detail pane from `expanded` (DEC-213).
+            { path: 'about', element: <AboutPage /> },
+            { path: 'about/faq', element: <AboutFaqPage /> },
+            { path: 'about/licenses', element: <AboutLicensesPage /> },
+            { path: 'about/licenses/:licenseId', element: <AboutLicensePage /> },
           ],
         },
       ],

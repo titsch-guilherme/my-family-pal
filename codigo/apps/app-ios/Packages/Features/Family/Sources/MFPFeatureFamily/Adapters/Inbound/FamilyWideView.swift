@@ -11,6 +11,16 @@ struct FamilyRootView: View {
     @Binding var path: [Route]
     let navigator: any Navigator
     @State private var wide = false
+    /// One About model for the hub and its screens while they are open (the license list is read once).
+    @State private var about = AboutCache()
+    final class AboutCache { var model: AboutModel? }
+
+    private func aboutModel() -> AboutModel {
+        if let model = about.model { return model }
+        let model = module.aboutModel()
+        about.model = model
+        return model
+    }
 
     /// Content width from which the list-detail shows (840 pt of window minus the 80 rail).
     static let wideWidth: CGFloat = 760
@@ -19,7 +29,7 @@ struct FamilyRootView: View {
         Group {
             if wide {
                 FamilyWideView(list: module.listModel(), path: $path, makeMember: module.memberModel, makeAdd: module.addModel,
-                               legal: module.legal, navigator: navigator)
+                               makeAbout: module.aboutModel, legal: module.legal, navigator: navigator)
             } else {
                 NavigationStack(path: $path) {
                     FamilyListView(model: module.listModel(), navigator: navigator)
@@ -29,6 +39,8 @@ struct FamilyRootView: View {
                                 MemberView(model: module.memberModel(id), navigator: navigator).id(id)
                             case .familyAdd:
                                 AddMemberView(model: module.addModel(), legal: module.legal) { id in path = [.familyMember(id: id)] }
+                            case .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
+                                aboutDestination(route, model: aboutModel(), navigator: navigator)
                             default:
                                 EmptyView()
                             }
@@ -37,6 +49,7 @@ struct FamilyRootView: View {
             }
         }
         .onGeometryChange(for: Bool.self, of: { $0.size.width >= Self.wideWidth }) { wide = $0 }
+        .onChange(of: path.contains(.familyAbout)) { _, open in if !open { about.model = nil } }
     }
 }
 
@@ -48,22 +61,26 @@ struct FamilyWideView: View {
     @Binding var path: [Route]
     let makeMember: (String) -> MemberModel
     let makeAdd: () -> AddMemberModel
+    var makeAbout: (() -> AboutModel)? = nil
     let legal: LegalLinks
     let navigator: any Navigator
     /// Models already loaded (capture tests); in the app they are created on selection.
     var member: MemberModel? = nil
     var add: AddMemberModel? = nil
+    var about: AboutModel? = nil
     /// "Nome da família" dialog open (capture tests can open it already open).
     @State var renaming = false
     /// Model of the open member and of the form in use (one at a time; the form starts over at each "Adicionar membro").
     @State private var cache = Models()
-    final class Models { var member: MemberModel?; var add: AddMemberModel? }
+    final class Models { var member: MemberModel?; var add: AddMemberModel?; var about: AboutModel? }
 
     private var selected: String? {
         if case .familyMember(let id) = path.last { return id }
         return nil
     }
     private var isAdding: Bool { path.last == .familyAdd }
+    /// "Sobre o app" open on the right, with the item selected in the list (RF-IDF-SOBRE-001 C03).
+    private var isAbout: Bool { path.first == .familyAbout }
 
     var body: some View {
         Group {
@@ -77,6 +94,7 @@ struct FamilyWideView: View {
         // An action on the profile (role, name, invite) changes the list beside it.
         .onChange(of: selected.flatMap { _ in cache.member?.state }) { _, _ in Task { await list.refresh() } }
         .onChange(of: isAdding) { _, now in if !now { cache.add = nil } }
+        .onChange(of: isAbout) { _, now in if !now { cache.about = nil } }
     }
 
     // MARK: List and profile
@@ -94,7 +112,12 @@ struct FamilyWideView: View {
             .frame(width: 360)
             .accessibilityLabel(T.familyListLabel)
             Group {
-                if let id = selected {
+                if isAbout, let model = aboutModel() {
+                    NavigationStack(path: Binding(get: { Array(path.dropFirst()) }, set: { path = [.familyAbout] + $0 })) {
+                        AboutView(model: model, pane: true)
+                            .navigationDestination(for: Route.self) { aboutDestination($0, model: model, navigator: navigator) }
+                    }
+                } else if let id = selected {
                     MemberView(model: memberModel(id), navigator: navigator, pane: true) { path = [] }.id(id)
                 } else {
                     MfpEmptyState(T.familyChooseMember, message: T.familyChooseMemberBodyWide, glyph: MfpGlyph.family)
@@ -173,6 +196,11 @@ struct FamilyWideView: View {
                         row
                     }
                 }
+                if !newMember {
+                    // 12 below the last member (FamiliaAdaptativa): the 8 of the stack plus 4.
+                    Button { path = [.familyAbout] } label: { AboutEntry(selected: isAbout) }.buttonStyle(.plain)
+                        .padding(.top, MfpSpace.s1)
+                }
                 if newMember {
                     MfpListItem(T.addNewMember, meta: T.addNewMemberMeta, selected: true) {
                         MfpAvatar(T.addNewMember, placeholder: true).symbol("+")
@@ -191,6 +219,13 @@ struct FamilyWideView: View {
         if let m = cache.member, m.memberId == id { return m }
         let model = member?.memberId == id ? member! : makeMember(id)
         cache.member = model
+        return model
+    }
+
+    private func aboutModel() -> AboutModel? {
+        if let a = cache.about { return a }
+        guard let model = about ?? makeAbout?() else { return nil }
+        cache.about = model
         return model
     }
 

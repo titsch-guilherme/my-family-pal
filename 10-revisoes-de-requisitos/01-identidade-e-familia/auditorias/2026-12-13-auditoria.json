@@ -3,7 +3,7 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T20:21:27",
+  "gerado_em": "2026-12-13T21:32:35",
   "total_rf": 54,
   "prontos": 53,
   "percentual": 98.1,
@@ -7064,12 +7064,12 @@
       "rev_aprovado": 18
     },
     "ADR": {
-      "total": 18,
-      "aprovado": 18,
+      "total": 19,
+      "aprovado": 19,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 14
+      "rev_aprovado": 15
     }
   },
   "falhas_por_check": {
@@ -7236,7 +7236,7 @@
     "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
     "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r17",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r18",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13",
     "CT:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-13-r19",
     "CT:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-13-r19",
@@ -7298,13 +7298,13 @@
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
-    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
     "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
     "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-12-r11",
-    "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r18",
     "TELA:identidade-e-familia/Termos": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/01-entrada": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": "aprovado na rodada 2026-12-12-r11",
@@ -7345,6 +7345,7 @@
     "ADR:ADR-0044": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao",
     "ADR:ADR-0051": "aprovado (status `aprovado` no documento)",
-    "ADR:ADR-0066": "aprovado na rodada 2026-12-13-r17"
+    "ADR:ADR-0066": "aprovado na rodada 2026-12-13-r17",
+    "ADR:ADR-0068": "aprovado na rodada 2026-12-13-r18"
   }
 }

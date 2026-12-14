@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r21",
+  "gerado_em": "2026-12-13T21:01:05",
+  "exportado_em": "2026-12-14T02:30:24.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto: \"aprovado r21\" (Guilherme, 2026-12-14 02:30 UTC), na thread do Sobre o app. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "TELA:identidade-e-familia/Familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c992c05b7a94ade2",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros"
+    }
+  }
+}

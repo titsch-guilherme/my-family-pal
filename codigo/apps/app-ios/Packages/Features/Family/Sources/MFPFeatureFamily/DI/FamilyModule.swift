@@ -14,13 +14,21 @@ public final class FamilyModule {
     let legal: LegalLinks
     /// Conexão e o último estado guardado no aparelho (RF-APP-DADOS-001 a -004).
     let data: FamilyDataEnvironment
+    let environment: AppEnvironment
+    /// "Sobre o app" (RF-IDF-SOBRE-002, -004): the license list of the build and the installed version.
+    let licenses: any LicenseSource
+    let appVersion: AppVersion
 
     public init(gateway: any FamilyGateway, session: any SessionProvider, environment: AppEnvironment,
-                data: FamilyDataEnvironment? = nil) {
+                data: FamilyDataEnvironment? = nil, licenses: any LicenseSource = BundleLicenseSource(),
+                appVersion: AppVersion = .of()) {
         self.useCases = FamilyUseCases(gateway: gateway)
         self.session = session
+        self.environment = environment
         legal = LegalLinks(environment: environment)
         self.data = data ?? FamilyDataEnvironment(connectivity: FixedConnectivity(), cache: InMemoryCacheStore())
+        self.licenses = licenses
+        self.appVersion = appVersion
     }
 
     public convenience init(client: APIClient, session: any SessionProvider, environment: AppEnvironment, data: FamilyDataEnvironment? = nil) {
@@ -36,6 +44,9 @@ public final class FamilyModule {
     func listModel() -> FamilyListModel { FamilyListModel(useCases: useCases, flash: flash, env: data) }
     func memberModel(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session, env: data) }
     func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
+    func aboutModel() -> AboutModel {
+        AboutModel(useCases: useCases, flash: flash, env: data, licenses: licenses, appVersion: appVersion, environment: environment)
+    }
 
     /// "Criar sua família", tela de entrada sem a navegação do app.
     public func makeCreateFamilyView(navigator: any Navigator) -> some View {
