@@ -34,7 +34,8 @@ class CognitoSessionProvider(
 
     override val session: StateFlow<Session?> = state.asStateFlow()
 
-    fun authorizeUrl(challenge: String, stateValue: String): String {
+    /** [reauthenticate] adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session. */
+    fun authorizeUrl(challenge: String, stateValue: String, reauthenticate: Boolean = false): String {
         val params = linkedMapOf(
             "response_type" to "code",
             "client_id" to config.clientId,
@@ -45,14 +46,19 @@ class CognitoSessionProvider(
             "code_challenge_method" to "S256",
             "state" to stateValue,
         )
+        if (reauthenticate) params["prompt"] = "login"
         return "${config.domain}/oauth2/authorize?" + params.entries.joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8").replace("+", "%20")}" }
     }
 
-    override suspend fun signIn(): SignInOutcome {
+    override suspend fun signIn(): SignInOutcome = authorize(reauthenticate = false)
+
+    override suspend fun reauthenticate(): SignInOutcome = authorize(reauthenticate = true)
+
+    private suspend fun authorize(reauthenticate: Boolean): SignInOutcome {
         val verifier = Pkce.verifier()
         val expectedState = Pkce.state()
         val redirect = AuthRedirects.begin()
-        browser.open(authorizeUrl(Pkce.challenge(verifier), expectedState))
+        browser.open(authorizeUrl(Pkce.challenge(verifier), expectedState, reauthenticate))
         val url = redirect.await() ?: return SignInOutcome.Cancelled
         val query = parseQuery(url)
         if (query["state"] != expectedState) return SignInOutcome.Failed

@@ -36,6 +36,10 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var preferencesSync: com.myfamilypal.app.preferences.MemberPreferencesSync
 
+    @Inject lateinit var sessionDataCleanup: com.myfamilypal.app.session.SessionDataCleanup
+
+    @Inject lateinit var pendingWork: com.myfamilypal.app.session.PendingWorkSync
+
     /** Destinos da variante (ADR-0051). */
     @Inject lateinit var availableDestinations: AvailableDestinations
 
@@ -55,7 +59,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
             // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
-            androidx.compose.runtime.LaunchedEffect(session?.userId) { preferencesSync.onSession(session != null) }
+            androidx.compose.runtime.LaunchedEffect(session?.userId) {
+                preferencesSync.onSession(session != null)
+                // What the device kept belongs to the account signed in (cr01 CMP-001); then what waited is sent.
+                sessionDataCleanup.onSession(session?.userId)
+                if (session != null) pendingWork.poke()
+            }
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
@@ -70,6 +79,12 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Back in front: send the workouts saved without a connection (cr01 SAU-003).
+        if (sessionProvider.session.value != null) pendingWork.poke()
     }
 
     override fun onNewIntent(intent: Intent) {

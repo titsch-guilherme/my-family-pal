@@ -191,20 +191,33 @@ public class FamilyActionModel {
     public private(set) var refreshing = false
     /// Hora dos dados na tela (RN-APP-DADOS-004).
     public internal(set) var savedAt: Date?
-    /// Conta as atualizações pedidas que terminaram: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04).
+    /// Conta as atualizações pedidas que terminaram: a tela anuncia "Atualizado", ou a falha (RF-APP-DADOS-002 C04).
     public private(set) var refreshedCount = 0
+    /// A última leitura falhou (servidor fora, 5xx, rede sem internet) e a tela continua com os dados que tinha: o
+    /// aviso com a hora deles (APP-P-10, DEC-415). Some na próxima leitura que der certo (CMP-003 do cr01).
+    public internal(set) var refreshFailed = false
+    /// Registration of the reconnect refresh: dropped with the model, so screens that closed stop refreshing (CMP-006).
+    @ObservationIgnored private var reconnect: ReconnectRegistration?
 
     init(useCases: FamilyUseCases, flash: FamilyFlash, env: FamilyDataEnvironment? = nil) {
         self.useCases = useCases; self.flash = flash; self.env = env
         // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha.
-        env?.connectivity.onReconnect { [weak self] in Task { await self?.refresh() } }
+        reconnect = env?.connectivity.onReconnect { [weak self] in Task { await self?.refresh() } }
     }
 
     /// Há conexão (RF-APP-DADOS-003/-004); sem ambiente, sempre.
     public var isOnline: Bool { env?.connectivity.isOnline ?? true }
 
     /// "Sem conexão, mostrando dados de 14:32" com dados na tela e sem rede; `nil` com conexão.
-    public func offlineText(hasData: Bool) -> String? { !isOnline && hasData ? T.dataOfflineShowing(dataTime(savedAt)) : nil }
+    /// "Não foi possível atualizar, mostrando dados de 14:32" quando a última leitura falhou com dados na tela.
+    public func offlineText(hasData: Bool) -> String? {
+        guard hasData else { return nil }
+        if !isOnline { return T.dataOfflineShowing(dataTime(savedAt)) }
+        return refreshFailed ? T.dataRefreshFailedShowing(dataTime(savedAt)) : nil
+    }
+
+    /// What the screen reader hears when a refresh the person asked for ends.
+    public var refreshedAnnouncement: String { refreshFailed ? T.dataRefreshFailedShowing(dataTime(savedAt)) : T.dataRefreshed }
 
     func refresh() async {}
 
@@ -232,6 +245,13 @@ public class FamilyActionModel {
     /// projection costs one read, and longer after, so a slow one (dev under load) is still caught.
     var settleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
 
+    /// How a wait between reloads passes. The tests replace it, so they follow the waits without depending on real
+    /// time (a test that slept and counted was flaky on a busy machine).
+    var settleSleep: @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) }
+
+    /// The reloads that follow the last write. It ends when a read shows the write or after the last wait.
+    private(set) var settling: Task<Void, Never>?
+
     /// Counts the reads that brought something different from what was on screen: a read that changed after a write
     /// is the read model catching up.
     var readChanges = 0
@@ -251,12 +271,13 @@ public class FamilyActionModel {
             let mark = readChanges
             if let optimistic { optimistic() } else { await refresh() }
             let waited = optimistic != nil
-            Task { [weak self] in
+            let sleep = settleSleep
+            settling = Task { [weak self] in
                 for delay in self?.settleDelays ?? [] {
                     // Optimistic: done once no change is waiting for the read model. Otherwise: once a read differs
                     // from what the screen had before the write.
                     guard let self, waited ? self.flash.awaitingChanges : self.readChanges == mark else { return }
-                    try? await Task.sleep(for: delay)
+                    await sleep(delay)
                     await self.refresh()
                 }
             }
@@ -308,6 +329,7 @@ public final class FamilyListModel: FamilyActionModel {
                 let data = flash.withChanges(listed)
                 if state != .ready(data) { readChanges += 1 }
                 state = .ready(data)
+                refreshFailed = false
                 if let env { savedAt = await env.write(data) }
                 if shown.hiding {
                     // The read model has not caught up: ask again once it has had time to.
@@ -319,7 +341,7 @@ public final class FamilyListModel: FamilyActionModel {
                 }
             } else { noFamily = true }
         } catch {
-            if state.value == nil { state = .failed(asFamilyError(error)) }
+            if state.value == nil { state = .failed(asFamilyError(error)) } else { refreshFailed = true }
         }
     }
 
@@ -382,11 +404,12 @@ public final class MemberModel: FamilyActionModel {
             let content = Content(data: flash.withChanges(data), profile: flash.withChanges(read))
             if state != .ready(content) { readChanges += 1 }
             state = .ready(content)
+            refreshFailed = false
             if let env { savedAt = await env.write(content.data, profile: content.profile) }
         } catch {
             // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
             let e = asFamilyError(error)
-            if state.value == nil || e.kind != .network { state = .failed(e) }
+            if state.value == nil || e.kind != .network { state = .failed(e) } else { refreshFailed = true }
         }
     }
 
@@ -724,8 +747,8 @@ public final class InviteModel: FamilyActionModel {
     }
 
     public func switchAndAccept() async {
-        guard case let .otherFamily(_, data, _, _) = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(currentFamilyId: data.viewer.familyId, token: token) }, handle: handle) != nil {
+        guard case .otherFamily = state else { return }
+        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil {
             accepted = true
         }
     }

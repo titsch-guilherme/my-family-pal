@@ -25,6 +25,9 @@ interface CacheDao {
 
     @Query("DELETE FROM cache_entry")
     suspend fun clear()
+
+    @Query("DELETE FROM cache_entry WHERE `key` NOT IN (:keep)")
+    suspend fun clearExcept(keep: List<String>)
 }
 
 @Database(entities = [CacheEntryEntity::class], version = 1, exportSchema = false)

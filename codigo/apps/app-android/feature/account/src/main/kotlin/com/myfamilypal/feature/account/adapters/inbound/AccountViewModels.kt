@@ -228,7 +228,7 @@ class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases
 
     fun reauthenticate() {
         _needsReauth.value = false
-        viewModelScope.launch { session.signIn() }
+        viewModelScope.launch { session.reauthenticate() }
     }
 
     fun dismissReauth() {

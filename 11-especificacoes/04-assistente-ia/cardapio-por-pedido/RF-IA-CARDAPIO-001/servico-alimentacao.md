@@ -7,7 +7,7 @@ rf: RF-IA-CARDAPIO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-alimentacao]
-base: 8a21cbac95faf8d4
+base: b24e0b0209960bc3
 atualizado: 2026-12-14
 ---
 
@@ -105,7 +105,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-CARDAPIO-003` | `fa476d2d790bf867` |
 | RN | `RN-IA-CARDAPIO-004` | `44d0d2598c48c901` |
 | RN | `RN-IA-CARDAPIO-005` | `6c21af7fd68e9e5e` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
 <!-- gerado:fim -->
 
@@ -123,4 +123,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CARDAPIO-001` (2920c2b6→de2dc3b9) |
 | 2026-12-13 | base alterada | RF `RF-IA-CARDAPIO-001` (de2dc3b9→37cf9325) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |

@@ -42,7 +42,12 @@ jobs:
           python3 -I 05-design/_ferramentas/test_navigation_map.py
       - name: Administrative contracts (Admin* mirrors and catalog match the public contracts, ADR-0069)
         if: always()
-        run: python3 -I codigo/contratos/_ferramentas/admin_contracts.py check
+        run: |
+          python3 -I codigo/contratos/_ferramentas/admin_contracts.py check
+          python3 -I codigo/contratos/_ferramentas/test_admin_contracts.py
+      - name: Assistant tool catalog (generated tables match the contracts, RN-IA-FERRAMENTAS-006)
+        if: always()
+        run: python3 -I 06-qualidade/avaliacao-do-assistente/_ferramentas/avaliacao.py verificar
       - name: Development audit tools (scenario citations in captures)
         if: always()
         run: |

@@ -66,6 +66,26 @@ struct DataWorld {
         #expect(T.dataRefreshed == "Atualizado" || T.dataRefreshed == "Updated")
     }
 
+    // cr01 CMP-003 (APP-P-10, DEC-415): online, a refresh that fails keeps the data with the notice and the time, and
+    // is announced as a failure, never as "Atualizado"; the next one that works clears it.
+    @Test("[RF-APP-DADOS-002] C04 a refresh that fails keeps the list, shows the notice and is not announced as done")
+    func failedRefresh() async {
+        let d = DataWorld()
+        let model = d.list()
+        await model.load()
+        await d.w.gateway.setNetworkDown(true)
+        await model.userRefresh()
+        #expect(model.state.value != nil)
+        #expect(model.refreshFailed)
+        #expect(model.offlineText(hasData: true) == T.dataRefreshFailedShowing(dataTime(World.now)))
+        #expect(model.refreshedAnnouncement == T.dataRefreshFailedShowing(dataTime(World.now)))
+        await d.w.gateway.setNetworkDown(false)
+        await model.userRefresh()
+        #expect(!model.refreshFailed)
+        #expect(model.offlineText(hasData: true) == nil)
+        #expect(model.refreshedAnnouncement == T.dataRefreshed)
+    }
+
     @Test("[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch")
     func pullOffline() async {
         let d = DataWorld()
@@ -102,6 +122,17 @@ struct DataWorld {
         for _ in 0..<50 where await d.w.gateway.contextReads == before { try await Task.sleep(for: .milliseconds(10)) }
         #expect(await d.w.gateway.contextReads > before)
         #expect(model.offlineText(hasData: true) == nil)
+    }
+
+    // cr01 CMP-006: each model used to leave its reconnect closure registered for good.
+    @Test("[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect")
+    func reconnectReleased() async {
+        let d = DataWorld()
+        var model: FamilyListModel? = d.list()
+        #expect(d.connectivity.reconnectActions == 1)
+        model = nil
+        #expect(model == nil)
+        #expect(d.connectivity.reconnectActions == 0)
     }
 
     @Test("[RF-APP-DADOS-003] the stored profile stays readable offline")

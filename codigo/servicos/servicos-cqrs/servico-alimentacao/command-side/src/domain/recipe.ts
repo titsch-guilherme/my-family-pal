@@ -157,8 +157,10 @@ const derived = (ingredients: ReadonlyArray<Ingredient>, servings: number, foods
   notForDiets: [...new Set(ingredients.flatMap((i) => foods.get(i.foodId)?.notForDiets ?? []))].sort(),
 });
 
-const buildIngredients = (inputs: ReadonlyArray<IngredientInput>, foods: ReadonlyMap<string, IngredientFood>): Ingredient[] => {
-  checkIngredientInputs(inputs);
+const buildIngredients = (inputs: ReadonlyArray<IngredientInput>, foods: ReadonlyMap<string, IngredientFood>, automatic = false): Ingredient[] => {
+  // A recomputation the service does on its own (RN-ALI-RECEITA-005) keeps what the recipe already had: a measure that
+  // left the food becomes its grams or milliliters, which may pass the limit typed by a person (DEC-338, cr01 ALI-007).
+  if (!automatic) checkIngredientInputs(inputs);
   return inputs.map((input) => {
     const food = foods.get(input.foodId);
     if (!food) return fail('food-not-found', 'An ingredient is not in the catalogs.');
@@ -198,10 +200,10 @@ export function newRecipe(input: {
  * RF-ALI-RECEITA-004: changes what was sent and recomputes the values from the current foods (RN-ALI-RECEITA-005).
  * `foods` holds the food of every ingredient of the result.
  */
-export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: ReadonlyMap<string, IngredientFood>, now: Date): Recipe {
+export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: ReadonlyMap<string, IngredientFood>, now: Date, automatic = false): Recipe {
   const servings = changes.servings === undefined ? recipe.servings : checkServings(changes.servings);
   const inputs = changes.ingredients ?? recipe.ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity }));
-  const ingredients = buildIngredients(inputs, foods);
+  const ingredients = buildIngredients(inputs, foods, automatic);
   return {
     ...recipe,
     name: changes.name === undefined ? recipe.name : checkName(changes.name),
@@ -227,7 +229,7 @@ export function recomputeWithFood(recipe: Recipe, food: IngredientFood, others: 
       ? { foodId, measureId: baseUnit === 'mL' ? 'milliliter' : 'gram', quantity: baseAmount }
       : { foodId, measureId, quantity },
   );
-  return updateRecipe(recipe, { ingredients }, foods, now);
+  return updateRecipe(recipe, { ingredients }, foods, now, true);
 }
 
 export const usesFood = (recipe: Recipe, foodId: string) => recipe.ingredients.some((i) => i.foodId === foodId);

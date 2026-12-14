@@ -94,7 +94,7 @@ export function PlanPage() {
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
   const ongoing = useQuery({ queryKey: [...keys.plan(memberId), 'session'], queryFn: ({ signal }) => sessions.getActiveSession(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[] } | null>(null);
+  const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[]; readonly since: string } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const save = useCommand(uc.saveExercises);
   const sending = useRef<Promise<unknown>>(Promise.resolve());
@@ -125,8 +125,14 @@ export function PlanPage() {
   // eventual, and a read that is still behind would otherwise bring the old exercises back and the next change would
   // be built on them, undoing the previous one (E2E journey 05 against dev, 2026-12-14). After a while it goes anyway,
   // so that a change made elsewhere shows.
+  // The read that shows the same only counts when it is newer than the one this screen had when the changes began
+  // (`since`, the service's stamp of the workout): a change undone right away saves what the old read already showed,
+  // and that old read would pass for the confirmation while the change in between was still on its way to the read
+  // (superset made and undone, E2E journey 05 against dev, 2026-12-14).
   useEffect(() => {
-    if (draft && (!workout || draft.workoutId !== workout.workoutId || sameExercises(workout.exercises, draft.exercises))) setDraft(null);
+    if (!draft) return;
+    if (!workout || draft.workoutId !== workout.workoutId) setDraft(null);
+    else if (workout.updatedAt !== draft.since && sameExercises(workout.exercises, draft.exercises)) setDraft(null);
   }, [workout, draft]);
   useEffect(() => {
     if (!draft) return undefined;
@@ -137,7 +143,7 @@ export function PlanPage() {
   const commit = async (next: WorkoutExercise[]) => {
     if (!workout) return;
     const target = workout;
-    setDraft({ workoutId: target.workoutId, exercises: next });
+    setDraft((shown) => ({ workoutId: target.workoutId, exercises: next, since: shown && shown.workoutId === target.workoutId ? shown.since : target.updatedAt }));
     // One command at a time: two changes in a row to the same workout reached the service together and one of them
     // failed (E2E journey 05 against dev, 2026-12-14). A change that was not saved does not stay on screen.
     const sent = sending.current.then(() => save.mutateAsync([target, next]));

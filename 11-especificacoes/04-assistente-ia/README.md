@@ -3,7 +3,7 @@ id: ESP-IA
 status: gerado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Specs de implementação — 04-assistente-ia

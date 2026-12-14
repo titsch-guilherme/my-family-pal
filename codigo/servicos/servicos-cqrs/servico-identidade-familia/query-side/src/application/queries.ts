@@ -58,6 +58,8 @@ export interface MyContext {
   readonly guardianOf: ReadonlyArray<string>;
   readonly termsAcceptedVersion: string | null;
   readonly termsAcceptedAt: string | null;
+  /** Version in force (RN-IDF-AUTH-011): a different termsAcceptedVersion asks for a new acceptance, and the app sends it. */
+  readonly currentTermsVersion: string;
 }
 
 export interface MemberItem {
@@ -86,7 +88,7 @@ export interface ShareLinks {
   readonly opener: InviteTokenOpener;
 }
 
-export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks) => ({
+export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks, currentTermsVersion: string) => ({
   /**
    * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
    * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
@@ -109,6 +111,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
           : [],
       termsAcceptedVersion: user.termsAcceptedVersion,
       termsAcceptedAt: user.termsAcceptedAt ?? null,
+      currentTermsVersion,
     };
   },
 

@@ -13,7 +13,14 @@
       "RF-BKO-ACAO-007",
       "RF-BKO-MCP-006"
     ],
-    "status": "proposto"
+    "status": "proposto",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [

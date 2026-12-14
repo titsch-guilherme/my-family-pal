@@ -332,6 +332,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       run(deps, env, {
         familyId: body.familyId,
         load: async (r) => [
+          await r.get(body.familyId, 'ACTIVE', body.memberId),
           ...(await r.list(body.familyId, 'SESSION', body.memberId)),
           ...(await memberWorkoutState(r, body.familyId, body.memberId)),
           ...(await customs(r, body.familyId)),
@@ -376,6 +377,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         // Every session of the member: the summary answers the records this session set (RF-SAU-EXECUCAO-007).
         load: async (r) => [
           await r.get(body.familyId, 'SESSION', body.sessionId),
+          await r.get(body.familyId, 'ACTIVE', body.memberId),
           ...(await r.list(body.familyId, 'SESSION', body.memberId)),
           ...(await memberWorkoutState(r, body.familyId, body.memberId)),
           ...(await customs(r, body.familyId)),
@@ -392,7 +394,10 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     discardWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string }) =>
       run(deps, env, {
         familyId: body.familyId,
-        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
+        load: async (r) => {
+          const session = await r.get(body.familyId, 'SESSION', body.sessionId);
+          return session ? [session, await r.get(body.familyId, 'ACTIVE', session.memberId)] : [];
+        },
         apply: (work, dir, actor) => sessions.discardSession(work, dir, actor, body.sessionId),
         aggregateId: (r) => r.sessionId,
         result: none,

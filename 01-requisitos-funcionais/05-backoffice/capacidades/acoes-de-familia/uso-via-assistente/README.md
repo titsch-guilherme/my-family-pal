@@ -3,7 +3,7 @@ id: UA-BKO-ACAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia, 01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # uso-via-assistente — acoes-de-familia
@@ -18,7 +18,7 @@ atualizado: 2026-12-13
 | `block_family` / `unblock_family` | `CMD-AdminBlockFamily` / `CMD-AdminUnblockFamily` | Suporte, Admin | duas etapas |
 | `end_user_sessions` | `CMD-AdminEndUserSessions` | Suporte, Admin | duas etapas |
 | `cancel_invite` | `CMD-AdminRevokeInvite` (espelho de `CMD-RevokeInvite`) | Suporte, Admin | duas etapas |
-| `promote_member` | `CMD-AdminPromoteMember` (espelho de `CMD-PromoteMember`) | Suporte, Admin | duas etapas |
+| `promote_member` / `demote_member` | `CMD-AdminPromoteMember` / `CMD-AdminDemoteMember` (espelhos de `CMD-ChangeMemberRole`, com o papel fixo) | Suporte, Admin | duas etapas |
 | `remove_member` | `CMD-AdminRemoveMember` (espelho de `CMD-RemoveMember`) | Suporte, Admin | duas etapas + passkey |
 | `export_user_data` | `CMD-AdminExportUserData` | Admin da plataforma | duas etapas |
 | `delete_user_account` | `CMD-AdminDeleteUserAccount` (espelho de `CMD-DeleteUserAccount`) | Admin da plataforma | duas etapas + passkey |
