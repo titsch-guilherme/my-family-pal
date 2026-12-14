@@ -303,7 +303,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       };
       state.families.set(family.familyId, family);
       user.familyId = family.familyId;
-      return { familyId: family.familyId };
+      return { familyId: family.familyId, memberId: family.members[0]!.memberId };
     },
     async renameFamily(familyId, rawName) {
       await wait();
