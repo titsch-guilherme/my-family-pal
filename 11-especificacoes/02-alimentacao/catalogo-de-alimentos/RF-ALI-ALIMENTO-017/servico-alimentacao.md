@@ -56,7 +56,7 @@ Nenhuma regra de negócio cita este RF.
 |---|---|---|---|
 | C01 Gerar o artefato | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
 | C02 Open Food Facts em partição separada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
-| C03 Carga no serviço | provável N/A | Unitário, Mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
+| C03 Carga no serviço | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
 | C04 Depois da carga inicial | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-ALIMENTO-017] <título do cenário>`, para `grep -r RF-ALI-ALIMENTO-017 codigo/` achar todos.
