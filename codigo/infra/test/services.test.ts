@@ -130,6 +130,18 @@ describe('mfp-<env>-svc-saude', () => {
     synth(prod).svc.allResourcesProperties('AWS::Logs::LogGroup', { RetentionInDays: 30 });
   });
 
+  it('keeps the log groups when a prod stack is deleted or replaced, and drops them in dev (TRV-008)', () => {
+    for (const group of Object.values(synth(prod).svc.findResources('AWS::Logs::LogGroup'))) expect(group).toMatchObject({ DeletionPolicy: 'Retain' });
+    for (const group of Object.values(t.findResources('AWS::Logs::LogGroup'))) expect(group).toMatchObject({ DeletionPolicy: 'Delete' });
+  });
+
+  it('refuses access without TLS to the projector queue and its DLQ (TRV-016)', () => {
+    const policies = Object.values(t.findResources('AWS::SQS::QueuePolicy')).map((p) => JSON.stringify(p.Properties));
+    for (const queue of ['ProjectorQueue', 'ProjectorDlq']) {
+      expect(policies.some((p) => p.includes(queue) && p.includes('"aws:SecureTransport":"false"'))).toBe(true);
+    }
+  });
+
   it('routes /api/health commands and queries through the JWT authorizer only', () => {
     const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')).map((r) => r.Properties as { RouteKey: string; AuthorizationType: string });
     expect(routes.map((r) => r.RouteKey).sort()).toEqual(['GET /api/health/v1/queries/{name}', 'POST /api/health/v1/commands/{name}']);

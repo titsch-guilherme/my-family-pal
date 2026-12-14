@@ -3,7 +3,7 @@ id: DEVOPS-OPERACAO
 status: aprovado
 deriva_de: [03-arquitetura/01-sistema/07-infraestrutura, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [api-agente, servicos-cqrs, landing-page, web-app, web-admin-app, app-android, app-ios, codigo/infra]
-atualizado: 2026-12-07
+atualizado: 2026-12-14
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -51,6 +51,7 @@ Um "app de infra" separado não é criado agora (motivos no mesmo documento, §4
 | Incluir/remover testador do `dev` | Mudança na allowlist de e-mails (parâmetro SSM `/mfp/dev/auth/allowed-emails`; PQ-073) |
 | Reprocessar mensagens de DLQ | Falha de consumidor de eventos |
 | Reenviar eventos do arquivo do barramento a um assinante novo (`pnpm --filter @mfp/infra replay-to-subscriber`, DEC-190) | Serviço que passou a ouvir eventos de outro depois que eles aconteceram (ex.: `servico-saude` sem a família, `not-a-family-member`) |
+| Recriar o pipe do outbox (`mfp-<env>-<serviço>-outbox`): os pipes começam em `LATEST`, então um registro gravado no Stream entre a remoção do pipe antigo e a criação do novo nunca chega ao barramento, e por isso também não está no arquivo dele (TRV-007). Antes de uma mudança que substitui o pipe, anote a hora; depois, ache na tabela `-write` os itens `Event` do outbox gravados nessa janela e publique cada CloudEvent no barramento do ambiente (mesmo `source` e `detail-type` que o pipe usa). Os consumidores são idempotentes por estado. `TRIM_HORIZON` não foi adotado porque um pipe novo reenviaria 24 h de eventos | Mudança que substitui o pipe, ou pipe recriado após falha |
 | Renovação/erro de certificado ou DNS | Falha na borda |
 
 ## 4. Backups e recuperação

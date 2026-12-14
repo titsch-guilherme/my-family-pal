@@ -1,7 +1,7 @@
 // `mfp-<env>-svc-alimentacao`: functions and routes of the nutrition service (ADR-0033, module 02) and its event flow
 // (03-cqrs-e-eventos), the same shape as the identity service: write table Stream -> EventBridge Pipe (outbox items
 // only, enriched into the CloudEvent) -> environment bus -> rule `mfp.nutrition.*` -> SQS (+ DLQ) -> projector -> read table.
-import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
@@ -21,6 +21,7 @@ import { pseudonymSecretName } from '../data-stack.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
+import { retainInProd } from '../removal.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -64,7 +65,7 @@ export class AlimentacaoStack extends Stack {
         logGroup: new logs.LogGroup(this, `${name}Logs`, {
           logGroupName: `/aws/lambda/${prefix}-${name.toLowerCase()}`,
           retention: config.observability.logRetentionDays,
-          removalPolicy: RemovalPolicy.DESTROY,
+          removalPolicy: retainInProd(config),
         }),
       });
 
@@ -107,11 +108,13 @@ export class AlimentacaoStack extends Stack {
       queueName: `${prefix}-projector-dlq`,
       retentionPeriod: Duration.days(14),
       encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
     });
     const queue = new sqs.Queue(this, 'ProjectorQueue', {
       queueName: `${prefix}-projector`,
       visibilityTimeout: Duration.seconds(180),
       encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
       deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
     });
     projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
@@ -136,7 +139,7 @@ export class AlimentacaoStack extends Stack {
       logGroup: new logs.LogGroup(this, 'OutboxEnricherLogs', {
         logGroupName: `/aws/lambda/${prefix}-outbox-enricher`,
         retention: config.observability.logRetentionDays,
-        removalPolicy: RemovalPolicy.DESTROY,
+        removalPolicy: retainInProd(config),
       }),
     });
     // Records the Pipe still cannot deliver after its retries land here instead of being dropped: a lost outbox record

@@ -3,7 +3,7 @@
 // EventBridge Pipe -> bus) and the command/query routes (ADR-0018). Every resource is created directly in the given
 // stack, under the construct ids the identity stack always used, so moving code here changes no logical id. Every
 // function has X-Ray active tracing and every service gets the same minimum alarms (ADR-0011, alertas-e-slos §2).
-import { Duration, RemovalPolicy, type Stack } from 'aws-cdk-lib';
+import { Duration, type Stack } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
@@ -20,6 +20,7 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
+import { retainInProd } from '../removal.ts';
 
 /** `source` of the events a service publishes on the bus (the Pipe sets it; the CloudEvent carries the same value). */
 export const eventSource = (service: string): string => `mfp/servico-${service}`;
@@ -52,7 +53,7 @@ export const serviceFunctions =
       logGroup: new logs.LogGroup(scope, `${name}Logs`, {
         logGroupName: `/aws/lambda/${prefix}-${name.toLowerCase()}`,
         retention: config.observability.logRetentionDays,
-        removalPolicy: RemovalPolicy.DESTROY,
+        removalPolicy: retainInProd(config),
       }),
     });
 
@@ -62,11 +63,13 @@ export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.F
     queueName: `${prefix}-projector-dlq`,
     retentionPeriod: Duration.days(14),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
   });
   const queue = new sqs.Queue(scope, 'ProjectorQueue', {
     queueName: `${prefix}-projector`,
     visibilityTimeout: Duration.seconds(180),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
     deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
   });
   projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
@@ -108,7 +111,7 @@ export const outboxRelay = (
     logGroup: new logs.LogGroup(scope, 'OutboxEnricherLogs', {
       logGroupName: `/aws/lambda/${prefix}-outbox-enricher`,
       retention: config.observability.logRetentionDays,
-      removalPolicy: RemovalPolicy.DESTROY,
+      removalPolicy: retainInProd(config),
     }),
   });
   // Records the Pipe still cannot deliver after its retries land here instead of being dropped: a lost outbox record
@@ -133,6 +136,8 @@ export const outboxRelay = (
     source: streamArn,
     sourceParameters: {
       dynamoDbStreamParameters: {
+        // A replaced pipe skips what was written while it did not exist (TRV-007): see the outbox runbook in
+        // 07-devops/operacao. TRIM_HORIZON would resend 24 h of events instead.
         startingPosition: 'LATEST',
         batchSize: 10,
         maximumRetryAttempts: 10,
