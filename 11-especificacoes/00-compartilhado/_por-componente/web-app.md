@@ -43,7 +43,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 3 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | [spec](../dados-e-conexao/RF-APP-DADOS-003/web-app.md) | a atualizar | pronta |  |
 | 4 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | [spec](../dados-e-conexao/RF-APP-DADOS-004/web-app.md) | a atualizar | pronta |  |
 | 5 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | [spec](../dados-e-conexao/RF-APP-DADOS-005/web-app.md) | a fazer | bloqueada |  |
-| 6 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | [spec](../dados-e-conexao/RF-APP-DADOS-006/web-app.md) | a fazer | bloqueada | thread lote 1 web (PR 228) |
+| 6 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | [spec](../dados-e-conexao/RF-APP-DADOS-006/web-app.md) | implementada | pronta | thread lote 1 web (PR 228) |
 | 7 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/web-app.md) | a atualizar | pronta |  |
 | 8 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/web-app.md) | a atualizar | pronta |  |
 | 9 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/web-app.md) | a atualizar | pronta |  |
