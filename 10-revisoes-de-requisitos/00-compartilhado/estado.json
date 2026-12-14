@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-14T06:11:40",
+  "atualizado": "2026-12-14T06:16:58",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1295,7 +1295,7 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:11:40",
+      "gerado_em": "2026-12-14T06:16:58",
       "total_rf": 15,
       "prontos": 14,
       "percentual": 93.3,

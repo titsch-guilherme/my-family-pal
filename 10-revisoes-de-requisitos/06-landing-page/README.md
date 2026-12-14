@@ -3,7 +3,7 @@ id: REV-LND
 status: ativo
 deriva_de: [01-requisitos-funcionais/06-landing-page, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/06-landing-page, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Revisões — 06-landing-page (`06-landing-page`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T19:15:44. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T06:16:59. Não edite à mão._
 
-## Prontidão atual (2026-12-13)
+## Prontidão atual (2026-12-14)
 
 **37 de 42 RFs prontos para desenvolvimento (88.1%)**; 1 artefatos bloqueando.
 
@@ -39,6 +39,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-14 | 37 / 42 | 88.1% | 1 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-11 | 42 / 42 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
 | 2026-12-09 | 42 / 42 | 100.0% | 0 | [2026-12-09-auditoria.html](auditorias/2026-12-09-auditoria.html) |
 | 2026-12-08 | 0 / 42 | 0.0% | 65 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |

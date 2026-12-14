@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-14T06:15:13",
+  "atualizado": "2026-12-14T06:16:58",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4321,6 +4321,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7aec572f511c1b0b"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-334: só destinos novos em chaves já aprovadas",
+          "divergencias": [
+            "DIV-152"
+          ],
+          "hash": "451a91a9213e27fb",
+          "hash_anterior": "7aec572f511c1b0b",
+          "feedback": "correção mecânica (DEC-334: só destinos novos em chaves já aprovadas); DIV-152"
         }
       ],
       "decisao": "aprovado",
@@ -4328,7 +4342,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7aec572f511c1b0b"
+      "hash": "451a91a9213e27fb"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -7383,7 +7397,7 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:15:13",
+      "gerado_em": "2026-12-14T06:16:58",
       "total_rf": 63,
       "prontos": 63,
       "percentual": 100.0,
@@ -7394,7 +7408,7 @@
         "PQ": 24,
         "RF": 63,
         "CAP": 7,
-        "ART": 1,
+        "ART": 2,
         "CT": 63,
         "TELA": 19,
         "FLUXO": 4,

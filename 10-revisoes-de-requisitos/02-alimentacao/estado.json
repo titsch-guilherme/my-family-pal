@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T06:11:40",
+  "atualizado": "2026-12-14T06:16:59",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -5888,7 +5888,7 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:11:40",
+      "gerado_em": "2026-12-14T06:16:59",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,
