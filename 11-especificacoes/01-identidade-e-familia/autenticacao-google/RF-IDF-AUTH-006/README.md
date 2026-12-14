@@ -3,7 +3,7 @@ id: ESP-RF-IDF-AUTH-006
 status: gerado
 rf: RF-IDF-AUTH-006
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
-afeta: [app-android, app-ios]
+afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 atualizado: 2026-12-13
 ---
 
@@ -11,22 +11,24 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-AUTH-006](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario/README.md#rf-idf-auth-006--sessão-mantida-entre-aberturas) · capacidade `autenticacao-google` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-006.md`
+Requisito: [RF-IDF-AUTH-006](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario/README.md#rf-idf-auth-006--sessão-mantida-entre-aberturas) · capacidade `autenticacao-google` · revisão: aprovado em 2026-12-13-r20 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-006.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | implementada | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
-— (refresh do Cognito)
+— (refresh do Cognito; web: token handler `/api/auth/v1/*`, DEC-300)
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`app-android`, `app-ios`) são independentes entre si.
+Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 

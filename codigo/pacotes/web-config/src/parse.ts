@@ -112,6 +112,10 @@ function parseAuth(raw: unknown, prod: boolean, deployed: boolean, env: string, 
   const scopes = raw['scopes'];
   if (!Array.isArray(scopes) || !scopes.every((s) => typeof s === 'string')) issues.push('auth.scopes must be a list of strings');
   const identityProvider = raw['identityProvider'];
+  const tokenHandlerPath = raw['tokenHandlerPath'];
+  if (tokenHandlerPath !== undefined && (typeof tokenHandlerPath !== 'string' || !tokenHandlerPath.startsWith('/'))) {
+    issues.push('auth.tokenHandlerPath must be a path starting with /');
+  }
   return {
     mode: 'cognito',
     domain,
@@ -120,6 +124,7 @@ function parseAuth(raw: unknown, prod: boolean, deployed: boolean, env: string, 
     logoutPath: str('logoutPath'),
     scopes: Array.isArray(scopes) ? (scopes as string[]) : [],
     ...(typeof identityProvider === 'string' ? { identityProvider } : {}),
+    ...(typeof tokenHandlerPath === 'string' && tokenHandlerPath.startsWith('/') ? { tokenHandlerPath } : {}),
   };
 }
 

@@ -155,7 +155,8 @@ Cenário: Usuário sem família e sem convite
 
 **Como** usuário, **quero** continuar conectado ao reabrir o app, **para** não precisar entrar toda vez.
 
-- Origem: protótipo (fluxo "Splash → Início"). Regras: `RN-IDF-AUTH-006`. Fluxo: `FL-IDF-AUTH-02`.
+- Origem: protótipo (fluxo "Splash → Início"); cenário web acrescentado em 2026-12-14 (PQ-062, DEC-300, aprovado pelo Guilherme na thread). Regras: `RN-IDF-AUTH-006`. Fluxo: `FL-IDF-AUTH-02`.
+- No web-app, "reabrir o app" é qualquer carga completa da página: abrir um link, uma aba nova ou recarregar.
 
 ```gherkin
 Cenário: Reabrir o app com sessão válida
@@ -169,14 +170,21 @@ Cenário: Sessão expirada ou revogada
   Quando ele reabre o app ou faz uma ação
   Então o app mostra a tela de introdução
   E, após novo login, volta ao Início da família
+
+Cenário: Abrir um endereço do web-app com sessão válida
+  Dado que o usuário entrou no web-app e não saiu da conta
+  E a sessão continua válida
+  Quando ele abre direto um endereço de {domínio do ambiente}/app (link, aba nova ou recarga)
+  Então ele vê a tela desse endereço, sem passar pelo login
 ```
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Reabrir o app com sessão válida | — | and, ios | — | and, ios |
-| C02 Sessão expirada ou revogada | and, ios | and, ios | — | — |
+| C01 Reabrir o app com sessão válida | web, id-fam | and, ios | — | and, ios, web |
+| C02 Sessão expirada ou revogada | and, ios, web, id-fam | and, ios | — | — |
+| C03 Abrir um endereço do web-app com sessão válida | web | — | — | web |
 
 ### RF-IDF-AUTH-007 — Login cancelado ou com falha
 

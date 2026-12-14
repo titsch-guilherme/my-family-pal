@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 01-identidade-e-familia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**174 specs** em 54 RFs, **170 prontas** para implementar (11 a atualizar, 29 a fazer, 134 implementada).
+**176 specs** em 54 RFs, **172 prontas** para implementar (11 a atualizar, 29 a fazer, 136 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -23,7 +23,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IDF-AUTH-003](autenticacao-google/RF-IDF-AUTH-003/README.md) | Entrar com conta Google | [OK](autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | [OK](autenticacao-google/RF-IDF-AUTH-003/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-003/app-ios.md) |  |  |
 | [RF-IDF-AUTH-004](autenticacao-google/RF-IDF-AUTH-004/README.md) | Criação da conta no primeiro acesso | [OK](autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) |  |  |  |  |
 | [RF-IDF-AUTH-005](autenticacao-google/RF-IDF-AUTH-005/README.md) | Destino após o login | [OK](autenticacao-google/RF-IDF-AUTH-005/servico-identidade-familia.md) | [OK](autenticacao-google/RF-IDF-AUTH-005/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-005/app-ios.md) | [OK](autenticacao-google/RF-IDF-AUTH-005/web-app.md) |  |
-| [RF-IDF-AUTH-006](autenticacao-google/RF-IDF-AUTH-006/README.md) | Sessão mantida entre aberturas |  | [OK](autenticacao-google/RF-IDF-AUTH-006/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-006/app-ios.md) |  |  |
+| [RF-IDF-AUTH-006](autenticacao-google/RF-IDF-AUTH-006/README.md) | Sessão mantida entre aberturas | [OK](autenticacao-google/RF-IDF-AUTH-006/servico-identidade-familia.md) | [OK](autenticacao-google/RF-IDF-AUTH-006/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-006/app-ios.md) | [OK](autenticacao-google/RF-IDF-AUTH-006/web-app.md) |  |
 | [RF-IDF-AUTH-007](autenticacao-google/RF-IDF-AUTH-007/README.md) | Login cancelado ou com falha |  | [OK](autenticacao-google/RF-IDF-AUTH-007/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-007/app-ios.md) |  |  |
 | [RF-IDF-AUTH-008](autenticacao-google/RF-IDF-AUTH-008/README.md) | Sair da conta |  | [OK](autenticacao-google/RF-IDF-AUTH-008/app-android.md) | [OK](autenticacao-google/RF-IDF-AUTH-008/app-ios.md) | [OK](autenticacao-google/RF-IDF-AUTH-008/web-app.md) |  |
 | [RF-IDF-AUTH-009](autenticacao-google/RF-IDF-AUTH-009/README.md) | Login no web-app |  |  |  | [OK](autenticacao-google/RF-IDF-AUTH-009/web-app.md) |  |

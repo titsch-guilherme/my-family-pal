@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r20",
+  "gerado_em": "2026-12-14T01:20:00",
+  "exportado_em": "2026-12-14T01:20:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread \"Manter sessão do web-app ao abrir link\" em 2026-12-14 01:13 UTC (\"Aceito as sugestões\"): cenário web e casos de teste do RF-IDF-AUTH-006, PQ-062 (token handler).",
+  "itens": {
+    "RF:RF-IDF-AUTH-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ebf057f2fbe53d2b",
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-006",
+      "titulo": "Sessão mantida entre aberturas"
+    },
+    "CT:RF-IDF-AUTH-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5891720696ce16e0",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-006 · casos de teste",
+      "titulo": "Sessão mantida entre aberturas"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: abrir o próprio perfil pela aba Família
+---
+# NOME: nome da conta (o perfil próprio aparece como "<nome> (você)").
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 20000
+- tapOn: "${NOME} \\(você\\)"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
