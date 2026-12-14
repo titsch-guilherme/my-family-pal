@@ -3,17 +3,22 @@
 // its owning module and loads or fails on its own (RN-INI-RESUMO-007, -009).
 
 import {
+  ASSISTIVE_ONLY,
   Avatar,
   Badge,
   Banner,
   Button,
   DataStatus,
+  EmptyState,
   formatDataTime,
   IconButton,
+  isWaitingForNetwork,
+  refetchSucceeded,
   TopBar,
   useOnlineStatus,
   useScreenRefresh,
   useSnackbar,
+  useWindowSizeClass,
 } from '@mfp/ui';
 import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
@@ -183,14 +188,16 @@ export function HomePage() {
   const data = useHomeData(now, launched);
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
+  // "Atualizar" shows from medium (the prototype's TopBar); on the phone it stays for screen readers and the keyboard.
+  const wide = useWindowSizeClass() !== 'compact';
 
   const cardQueries = [data.context, data.queries.menus, data.queries.plan, data.queries.invites, data.queries.steps] as readonly UseQueryResult<unknown>[];
   const loaded = cardQueries.filter((q) => q.data !== undefined);
   const savedAt = loaded.length ? Math.max(...loaded.map((q) => q.dataUpdatedAt)) : 0;
   const time = savedAt ? formatDataTime(savedAt) : '';
-  const refetch = useCallback(() => Promise.all(cardQueries.map((q) => (q.isEnabled === false ? undefined : q.refetch()))), [cardQueries]);
+  const refetch = useCallback(async () => refetchSucceeded(await Promise.all(cardQueries.map((q) => (q.isEnabled === false ? undefined : q.refetch())))), [cardQueries]);
   const onOffline = useCallback(() => snackbar({ text: t.data.offlinePull(time) }), [snackbar, time]);
-  const { refresh, refreshing, announcement } = useScreenRefresh({ refetch, online, onOffline, doneText: t.data.refreshed });
+  const { refresh, refreshing, announcement, failed } = useScreenRefresh({ refetch, online, onOffline, doneText: t.data.refreshed, failedText: t.data.refreshFailedShowing(time) });
   const offlineAction = useCallback(() => snackbar({ text: t.data.offlineAction }), [snackbar]);
 
   // While GetMyContext loads, the name the session already has (the greeting shows from the first frame, as in the
@@ -199,7 +206,12 @@ export function HomePage() {
   const name = firstName(data.context.data?.displayName ?? session.session?.user.name ?? '');
   const period = greetingPeriod(now);
   const greeting = name ? (period === 'morning' ? t.home.greetingMorning(name) : period === 'afternoon' ? t.home.greetingAfternoon(name) : t.home.greetingEvening(name)) : '';
-  const firstLoad = data.context.isPending;
+  // Opened or reloaded offline: nothing is kept between reloads (RN-APP-DADOS-002), so the first read waits for the
+  // network; the screen says so instead of loading forever (RN-APP-DADOS-004, CMP-005 of cr01).
+  // A refresh that fails keeps the cards it had, with the banner (CMP-003 of cr01): cards show their error only when the
+  // first read failed (`isLoadingError`, not `isError`).
+  const waitingForNetwork = isWaitingForNetwork(data.context);
+  const firstLoad = data.context.isPending && !waitingForNetwork;
   const background = cardQueries.some((q) => q.isFetching && q.data !== undefined);
   const shortcuts = navigation?.shortcuts ?? [];
   const { menus, plan, invites, steps } = data.queries;
@@ -212,7 +224,7 @@ export function HomePage() {
         title={greeting || t.nav.home}
         actions={
           <>
-            <IconButton label={t.data.refresh} className="ini-only-wide" onClick={() => void refresh()}>
+            <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refresh()}>
               <Glyph d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />
             </IconButton>
             {name ? (
@@ -226,7 +238,7 @@ export function HomePage() {
       <div className="mfp-screen__body ini-body">
         <DataStatus
           refreshing={refreshing || background}
-          offlineText={!online && savedAt ? t.data.offlineShowing(time) : undefined}
+          offlineText={!savedAt ? undefined : !online ? t.data.offlineShowing(time) : failed ? t.data.refreshFailedShowing(time) : undefined}
           refreshingLabel={t.data.refreshing}
           announcement={announcement}
         />
@@ -239,12 +251,14 @@ export function HomePage() {
               <Placeholder kind="entry" />
             </div>
           </div>
-        ) : data.context.isError ? (
+        ) : waitingForNetwork ? (
+          <EmptyState role="status" title={t.data.offlineAction} />
+        ) : data.context.isLoadingError ? (
           <CardError text={t.common.loadError} query={data.context} />
         ) : (
           <div className="ini-grid">
             {/* RF-INI-PASSOS-001 to -003 */}
-            {steps.isError ? (
+            {steps.isLoadingError ? (
               <CardError text={t.home.stepsLoadError} query={steps} />
             ) : data.steps === undefined && steps.isFetching ? (
               <Placeholder kind="row" />
@@ -280,8 +294,8 @@ export function HomePage() {
             ) : null}
 
             {/* RF-INI-RESUMO-002 */}
-            {menus.isError || invites.isError ? (
-              <CardError text={t.home.noticesLoadError} query={menus.isError ? menus : invites} />
+            {menus.isLoadingError || invites.isLoadingError ? (
+              <CardError text={t.home.noticesLoadError} query={menus.isLoadingError ? menus : invites} />
             ) : data.notices === undefined ? (
               data.familyId ? <Placeholder kind="stack" /> : null
             ) : data.notices.length ? (
@@ -289,7 +303,7 @@ export function HomePage() {
             ) : null}
 
             {/* RF-INI-RESUMO-003 */}
-            {menus.isError ? (
+            {menus.isLoadingError ? (
               <CardError text={t.home.mealLoadError} query={menus} />
             ) : data.meal === undefined ? (
               data.familyId ? <Placeholder kind="row" /> : null
@@ -309,7 +323,7 @@ export function HomePage() {
             ) : null}
 
             {/* RF-INI-RESUMO-004 */}
-            {plan.isError ? (
+            {plan.isLoadingError ? (
               <CardError text={t.home.workoutLoadError} query={plan} />
             ) : data.workout === undefined ? (
               data.familyId ? <Placeholder kind="row" /> : null
