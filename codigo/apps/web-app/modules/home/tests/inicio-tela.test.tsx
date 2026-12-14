@@ -195,6 +195,27 @@ describe('RF-INI-RESUMO-007 Carregamento, erro e sem conexão', () => {
     );
     expect(screen.getByLabelText('Carregando o Início').getAttribute('aria-busy')).toBe('true');
   });
+  // cr01 CMP-003: a refresh that fails is not "Atualizado"; the summary stays with the banner and the time.
+  it('[RF-APP-DADOS-002] C03 Atualizar que falha mantém o resumo, avisa e não anuncia "Atualizado"', async () => {
+    let fail = false;
+    const real = createFakeHomeGateway(0);
+    await renderHome({ gateway: { myContext: async (...args: Parameters<typeof real.myContext>) => {
+      if (fail) throw new Error('503');
+      return real.myContext(...args);
+    } } });
+    await screen.findByText('Treino A — Peito e tríceps');
+    fail = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    expect(await screen.findAllByText(/^Não foi possível atualizar, mostrando dados de \d{2}:\d{2}$/)).toBeTruthy();
+    expect(screen.queryByText('Atualizado')).toBeNull();
+    expect(screen.getByText('Salada de grão-de-bico')).toBeTruthy();
+  });
+  // cr01 CMP-004: on the phone the button stays for screen readers and the keyboard, hidden on screen.
+  it('[RF-APP-DADOS-002] C03 no celular "Atualizar" fica para leitor de tela e teclado', async () => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+    await renderHome();
+    expect(screen.getByRole('button', { name: 'Atualizar' }).classList.contains('mfp-assistive-only')).toBe(true);
+  });
   it('[RF-INI-RESUMO-007] C04 Ação sem conexão: "Gerar cardápio" não abre e avisa', async () => {
     await renderHome({ gateway: { weekMenu: async () => null, failedInvites: async () => [] } });
     const action = await screen.findByRole('link', { name: 'Gerar cardápio' });

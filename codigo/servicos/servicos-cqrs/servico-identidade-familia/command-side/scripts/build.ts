@@ -12,6 +12,8 @@ const functions = {
   // Deletes the sign-in of an erased account from the user pool (EVT-UserAccountDeleted, cr01 IDF-001).
   'account-erasure': 'src/main/account-erasure-lambda.ts',
   'unconfirmed-purge': 'src/main/unconfirmed-purge-lambda.ts',
+  // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
+  'invite-expiry': 'src/main/invite-expiry-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.

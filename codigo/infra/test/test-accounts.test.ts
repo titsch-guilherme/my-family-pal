@@ -334,3 +334,13 @@ describe('account erasure (RF-IDF-AUTH-010, cr01 IDF-001)', () => {
     }
   });
 });
+
+describe('invite expiry (RF-IDF-CONVITE-005, cr01 IDF-007)', () => {
+  it('in every environment, a schedule runs the sweep every 6 hours', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-inviteexpiry`)).toHaveProperty('TABLE_NAME');
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-invite-expiry`, ScheduleExpression: 'rate(6 hours)' });
+    }
+  });
+});

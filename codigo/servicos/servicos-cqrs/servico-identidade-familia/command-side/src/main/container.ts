@@ -4,6 +4,7 @@ import { flagsFromEnvironment } from '@mfp/service-kit/flags';
 import { createCommandHandlers, type CommandEnvelope, type CommandHandlers } from '../application/commands.ts';
 import { replayingInviteLinks } from '../application/invite-link-replay.ts';
 import { createHmac } from 'node:crypto';
+import { createInviteExpirySweep, type SweepResult } from '../application/invite-expiry.ts';
 import { createPasswordSignInHandlers, type PasswordSignInHandlers } from '../application/password-sign-in.ts';
 import { createTestAccountHandlers, type TestAccountHandlers } from '../application/test-accounts.ts';
 import type { AccountNotices, CodeRequestCounter, PasswordAccounts, PasswordSignInFlag } from '../ports/password-accounts.ts';
@@ -24,6 +25,8 @@ export interface Container {
   readonly testAccounts: TestAccountHandlers | undefined;
   /** E-mail and password sign-in (ADR-0071): every environment, held to the AppConfig flag. */
   readonly passwordSignIn: PasswordSignInHandlers;
+  /** Expires the open invites past their validity (CMD-ExpireInvite, scheduled; cr01 IDF-007). */
+  readonly expireOverdueInvites: () => Promise<SweepResult>;
 }
 
 export interface Overrides {
@@ -94,26 +97,32 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     handlers,
     testAccounts: await testAccounts(config, overrides, { repo, clock, ids, handlers }),
     passwordSignIn: await passwordSignIn(config, overrides, clock, codeRequestCounter),
+    expireOverdueInvites: createInviteExpirySweep({
+      repo,
+      clock,
+      expire: (inviteId) => handlers.expireInvite(systemEnvelope('ExpireInvite', inviteId, INVITE_SCHEDULER), { inviteId }),
+    }),
   };
 };
 
 const SYSTEM_ACTOR = { userId: 'system-test-accounts', familyId: undefined, roles: [], memberships: {}, type: 'system' } as const;
+const INVITE_SCHEDULER = { ...SYSTEM_ACTOR, userId: 'system-invite-expiry' } as const;
 
 /** Envelope of a command the service runs for itself: its own correlation and a fresh idempotency key. */
-const systemEnvelope = (operation: string, subject: string): CommandEnvelope => {
+const systemEnvelope = (operation: string, subject: string, actor: typeof SYSTEM_ACTOR | typeof INVITE_SCHEDULER = SYSTEM_ACTOR): CommandEnvelope => {
   const key = ulid();
   const fingerprint = `${operation}:${subject}`;
   return {
-    actor: SYSTEM_ACTOR,
+    actor,
     correlationId: uuid(),
     traceparent: formatTraceparent(newTraceId(), newSpanId()),
     idempotency: {
       key,
-      scope: SYSTEM_ACTOR.userId,
+      scope: actor.userId,
       operation,
       fingerprint,
       recordFor: (output) => ({
-        scope: SYSTEM_ACTOR.userId,
+        scope: actor.userId,
         key,
         operation,
         fingerprint,
