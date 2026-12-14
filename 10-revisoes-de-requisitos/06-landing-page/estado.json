@@ -1,6 +1,6 @@
 {
   "modulo": "06-landing-page",
-  "atualizado": "2026-12-13T19:10:21",
+  "atualizado": "2026-12-13T19:15:44",
   "itens": {
     "MOD:06-landing-page": {
       "tipo": "MOD",
@@ -3723,6 +3723,888 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "4cda9dd3e3a660f2"
+    },
+    "CT:RF-LND-COOKIES-001": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-001 · casos de teste",
+      "titulo": "Aviso de cookies na primeira visita",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bb5bb9425895cbdc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bb5bb9425895cbdc"
+    },
+    "CT:RF-LND-COOKIES-002": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-002 · casos de teste",
+      "titulo": "Aceitar ou recusar com o mesmo esforço",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66180016db9f8f27"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "66180016db9f8f27"
+    },
+    "CT:RF-LND-COOKIES-003": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-003 · casos de teste",
+      "titulo": "Medição só depois do consentimento",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5b367e3a62eca19f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5b367e3a62eca19f"
+    },
+    "CT:RF-LND-COOKIES-004": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-004 · casos de teste",
+      "titulo": "Rever a escolha pelo rodapé",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2fbe6e45f691e6ff"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2fbe6e45f691e6ff"
+    },
+    "CT:RF-LND-COOKIES-005": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-005 · casos de teste",
+      "titulo": "Escolha lembrada e renovada",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d8cc6312e85ea38d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d8cc6312e85ea38d"
+    },
+    "CT:RF-LND-COOKIES-006": {
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-006 · casos de teste",
+      "titulo": "Landing completa sem consentimento",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8d22a4027ed2139c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8d22a4027ed2139c"
+    },
+    "CT:RF-LND-LEGAL-001": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-001 · casos de teste",
+      "titulo": "Política de privacidade pública",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "84b613732d2177e3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "84b613732d2177e3"
+    },
+    "CT:RF-LND-LEGAL-002": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-002 · casos de teste",
+      "titulo": "Termos de uso públicos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c808458c771da478"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c808458c771da478"
+    },
+    "CT:RF-LND-LEGAL-003": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-003 · casos de teste",
+      "titulo": "Versão e data de vigência dos textos legais",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8302e5f52898e12d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8302e5f52898e12d"
+    },
+    "CT:RF-LND-LEGAL-004": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-004 · casos de teste",
+      "titulo": "Página pública de exclusão de conta",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "17f542f75bd90623"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "17f542f75bd90623"
+    },
+    "CT:RF-LND-LEGAL-005": {
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-005 · casos de teste",
+      "titulo": "Endereços legais estáveis para apps e lojas",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8b6bdc82a2feb54b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8b6bdc82a2feb54b"
+    },
+    "CT:RF-LND-IDIOMA-001": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-001 · casos de teste",
+      "titulo": "Todo o conteúdo em en-US e pt-BR",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7b1bdfe0450a41fb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7b1bdfe0450a41fb"
+    },
+    "CT:RF-LND-IDIOMA-002": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-002 · casos de teste",
+      "titulo": "Idioma da primeira visita",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dcad778cf2756df4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dcad778cf2756df4"
+    },
+    "CT:RF-LND-IDIOMA-003": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-003 · casos de teste",
+      "titulo": "Trocar o idioma na mesma página",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9963aec64f0360a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9963aec64f0360a9"
+    },
+    "CT:RF-LND-IDIOMA-004": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-004 · casos de teste",
+      "titulo": "Endereço por idioma e indicação aos buscadores",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cc9398155beac01f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cc9398155beac01f"
+    },
+    "CT:RF-LND-IDIOMA-005": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-005 · casos de teste",
+      "titulo": "Idioma levado ao app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00744ed1d7989672"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "00744ed1d7989672"
+    },
+    "CT:RF-LND-IDIOMA-006": {
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-006 · casos de teste",
+      "titulo": "Selos das lojas e formatos por idioma",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55a87d48d91c5fe2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "55a87d48d91c5fe2"
+    },
+    "CT:RF-LND-ESPERA-001": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-001 · casos de teste",
+      "titulo": "Modo lista de espera no lugar dos selos das lojas",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4d7e1d9014688943"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4d7e1d9014688943"
+    },
+    "CT:RF-LND-ESPERA-002": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-002 · casos de teste",
+      "titulo": "Inscrever o e-mail",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cec70474228f4dce"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cec70474228f4dce"
+    },
+    "CT:RF-LND-ESPERA-003": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-003 · casos de teste",
+      "titulo": "Informar o uso do e-mail e registrar o consentimento",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7bd56b7cb536c3af"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7bd56b7cb536c3af"
+    },
+    "CT:RF-LND-ESPERA-004": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-004 · casos de teste",
+      "titulo": "Confirmar o e-mail",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d45c836b1022e850"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d45c836b1022e850"
+    },
+    "CT:RF-LND-ESPERA-005": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-005 · casos de teste",
+      "titulo": "Sair da lista",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2671436499b8a94c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2671436499b8a94c"
+    },
+    "CT:RF-LND-ESPERA-006": {
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-006 · casos de teste",
+      "titulo": "Fim do modo lista de espera e retenção da inscrição",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0318ae80f47d6b8e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0318ae80f47d6b8e"
+    },
+    "CT:RF-LND-INICIO-001": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-001 · casos de teste",
+      "titulo": "Cabeçalho: logotipo, navegação, idioma e \"Entrar\"",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bd730fdfa40fbe2e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bd730fdfa40fbe2e"
+    },
+    "CT:RF-LND-INICIO-002": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-002 · casos de teste",
+      "titulo": "Proposta de valor e chamada principal (hero)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d95213f24d69ea2e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d95213f24d69ea2e"
+    },
+    "CT:RF-LND-INICIO-003": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-003 · casos de teste",
+      "titulo": "Obter o app conforme o dispositivo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8523d273251b4c68"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8523d273251b4c68"
+    },
+    "CT:RF-LND-INICIO-004": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-004 · casos de teste",
+      "titulo": "Como funciona em 3 passos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a646d2dbbadabdff"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a646d2dbbadabdff"
+    },
+    "CT:RF-LND-INICIO-005": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-005 · casos de teste",
+      "titulo": "Módulos do produto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3244d3c8ad25a7c1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3244d3c8ad25a7c1"
+    },
+    "CT:RF-LND-INICIO-006": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-006 · casos de teste",
+      "titulo": "Destaque do assistente AI Native",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "93613f4f98a598d1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "93613f4f98a598d1"
+    },
+    "CT:RF-LND-INICIO-007": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-007 · casos de teste",
+      "titulo": "Privacidade e dependentes",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "275a742e6e2052a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "275a742e6e2052a9"
+    },
+    "CT:RF-LND-INICIO-008": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-008 · casos de teste",
+      "titulo": "Em breve: módulos futuros",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "962ab08d0f95e596"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "962ab08d0f95e596"
+    },
+    "CT:RF-LND-INICIO-009": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-009 · casos de teste",
+      "titulo": "Perguntas frequentes",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e4f80f029ef88b75"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e4f80f029ef88b75"
+    },
+    "CT:RF-LND-INICIO-010": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-010 · casos de teste",
+      "titulo": "Chamada final",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bd7bf915431b8b59"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bd7bf915431b8b59"
+    },
+    "CT:RF-LND-INICIO-011": {
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-011 · casos de teste",
+      "titulo": "Rodapé",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db10c99a78aac352"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "db10c99a78aac352"
+    },
+    "CT:RF-LND-INEXISTENTE-001": {
+      "tipo": "CT",
+      "id": "RF-LND-INEXISTENTE-001 · casos de teste",
+      "titulo": "Página 404 própria com caminhos de volta",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fc08862145e6801d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fc08862145e6801d"
+    },
+    "CT:RF-LND-INEXISTENTE-002": {
+      "tipo": "CT",
+      "id": "RF-LND-INEXISTENTE-002 · casos de teste",
+      "titulo": "Endereços reservados não usam o 404 da landing",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a39c35d45f0f926c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a39c35d45f0f926c"
+    },
+    "CT:RF-LND-RECURSOS-001": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-001 · casos de teste",
+      "titulo": "Página de recursos com seções por módulo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bc89c024153f9030"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bc89c024153f9030"
+    },
+    "CT:RF-LND-RECURSOS-002": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-002 · casos de teste",
+      "titulo": "Seção Família e convites",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e286a686cbda9ffa"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e286a686cbda9ffa"
+    },
+    "CT:RF-LND-RECURSOS-003": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-003 · casos de teste",
+      "titulo": "Seção Alimentação",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7c4cadf1ba8a24e4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7c4cadf1ba8a24e4"
+    },
+    "CT:RF-LND-RECURSOS-004": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-004 · casos de teste",
+      "titulo": "Seção Saúde e exercícios",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "51408f92a6b0f9c1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "51408f92a6b0f9c1"
+    },
+    "CT:RF-LND-RECURSOS-005": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-005 · casos de teste",
+      "titulo": "Seção Assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "91db0479b6508916"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "91db0479b6508916"
+    },
+    "CT:RF-LND-RECURSOS-006": {
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-006 · casos de teste",
+      "titulo": "Chamada para obter o app no fim da página",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r04",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fa53bb5bbde94dda"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r04",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fa53bb5bbde94dda"
     }
   },
   "rodadas": [
@@ -3760,7 +4642,11 @@
       "rodada": "2026-12-13-r04",
       "gerada_em": "2026-12-13T19:10:20",
       "itens": 150,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T19:15:44",
+      "revisor": "Guilherme",
+      "aprovados": 42,
+      "rejeitados": 0,
+      "pendentes": 1
     }
   ],
   "auditorias": [
