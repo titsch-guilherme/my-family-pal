@@ -3,7 +3,7 @@ id: REV-INI
 status: ativo
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/07-inicio, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Revisões — 07-inicio (`07-inicio`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T11:48:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T19:11:27. Não edite à mão._
 
-## Prontidão atual (2026-12-11)
+## Prontidão atual (2026-12-13)
 
 **0 de 14 RFs prontos para desenvolvimento (0.0%)**; 4 artefatos bloqueando.
 
@@ -45,6 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r05](revisoes/2026-12-13-r05/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 5 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
 | [2026-12-10-r02](revisoes/2026-12-10-r02/) | 2026-12-10 | 2026-12-10 | Guilherme | 18 | 2 | 0 |
