@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:34:42. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:41:07. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**5 de 71 RFs prontos para desenvolvimento (7.0%)**; 7 artefatos bloqueando.
+**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,18 +28,11 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:34:42. Não edite �
 | Pergunta em aberto | 36 | 36 | 0 |
 | ADR | 13 | 12 | 0 |
 | Componente | 28 | 28 | 0 |
-| Tela | 7 | 0 | 0 |
+| Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Tela AdicionarAlimento — alterada depois da aprovação (16 RF)
-- Tela Alimentos — alterada depois da aprovação (14 RF)
-- Tela Cardapio — alterada depois da aprovação (12 RF)
-- Tela Diario — alterada depois da aprovação (12 RF)
-- Tela MetaNutricional — alterada depois da aprovação (10 RF)
-- Tela Receitas — alterada depois da aprovação (8 RF)
-- Tela Restricoes — alterada depois da aprovação (3 RF)
 
 ## Auditorias
 
@@ -51,7 +44,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r10](revisoes/2026-12-13-r10/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r10](revisoes/2026-12-13-r10/) | 2026-12-13 | 2026-12-13 | Guilherme | 8 | 0 | 0 |
 | [2026-12-13-r09](revisoes/2026-12-13-r09/) | 2026-12-13 | 2026-12-13 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r08](revisoes/2026-12-13-r08/) | 2026-12-13 | 2026-12-13 | Guilherme | 71 | 0 | 0 |
 | [2026-12-12-r07](revisoes/2026-12-12-r07/) | 2026-12-12 | 2026-12-12 | Guilherme | 19 | 0 | 1 |
