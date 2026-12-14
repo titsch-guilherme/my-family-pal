@@ -2,9 +2,9 @@
 """Matriz de cobertura E2E por RF, cenário e plataforma (ADR-0066, decisão 7; RNF-MANUT-016).
 
 Cada módulo tem `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json`: uma linha por
-cenário Gherkin de cada RF do módulo e por plataforma, no formato que a auditoria de desenvolvimento lê (DEC-263):
-`rf`, `cenario` (`C01`, a posição do cenário na história do RF), `titulo` (o título do cenário, para leitura e para
-acusar quando a ordem muda), `plataforma` (`and`, `ios`, `web`) e `situacao`:
+célula E2E da tabela **Casos de teste** de cada RF do módulo (caso × plataforma escrita na coluna E2E), no formato
+que a auditoria de desenvolvimento lê (DEC-263): `rf`, `cenario` (o ID do caso, `C01`), `titulo` (o título do caso,
+para leitura e para acusar quando a tabela muda), `plataforma` (`and`, `ios`, `web`) e `situacao`:
 
 - `coberto`: a jornada E2E que percorre o cenário (`jornada`, o nome do arquivo sem extensão);
 - `nao-coberto`: um `motivo` da lista fechada e uma `nota` de uma frase;
@@ -51,7 +51,7 @@ MOTIVOS = (
 )
 SITUACOES = ("coberto", "nao-coberto", "a-cobrir")
 RE_RF = re.compile(r"^### (RF-[A-Z]+-[A-Z]+-\d{3})\b")
-RE_CENARIO = re.compile(r"^(?:Esquema do )?Cenário:\s*(.+?)\s*$")
+RE_CASO = re.compile(r"^\**`?([CT]\d{2})`?\**\s*[—–:-]?\s*(.*)$")
 
 
 def modulos() -> list[str]:
@@ -66,20 +66,31 @@ def resolver(nome: str) -> str:
     return achados[0]
 
 
-def cenarios(modulo: str) -> list[tuple[str, str, str]]:
-    """(RF, código do cenário, título) de todas as histórias do módulo, na ordem dos documentos.
+def celulas(linha: str) -> list[str]:
+    return [c.strip() for c in linha.strip().strip("|").split("|")]
 
-    O código é a posição do cenário na história do RF (`C01`, `C02`...), como na tabela de casos de teste.
+
+def cenarios(modulo: str) -> list[tuple[str, str, str, tuple[str, ...]]]:
+    """(RF, caso, título, plataformas) de cada caso com camada E2E na tabela **Casos de teste** do RF (DEC-263).
+
+    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`); caso sem E2E não tem linha na matriz.
     """
-    saida: list[tuple[str, str, str]] = []
+    saida: list[tuple[str, str, str, tuple[str, ...]]] = []
     for historia in sorted((PASTA_RF / modulo / "capacidades").glob("*/historias-de-usuario/README.md")):
-        rf, n = None, 0
+        rf, coluna = None, None
         for linha in historia.read_text(encoding="utf-8").splitlines():
             if m := RE_RF.match(linha):
-                rf, n = m.group(1), 0
-            elif rf and (m := RE_CENARIO.match(linha)):
-                n += 1
-                saida.append((rf, f"C{n:02d}", m.group(1)))
+                rf, coluna = m.group(1), None
+            elif rf and linha.startswith("|"):
+                cel = celulas(linha)
+                if cel and cel[0].lower() == "caso de teste":
+                    coluna = next((k for k, c in enumerate(cel) if c.upper() == "E2E"), None)
+                elif coluna is not None and (m := RE_CASO.match(cel[0])) and coluna < len(cel):
+                    plats = tuple(p for p in PLATAFORMAS if p in re.split(r"[,;\s]+", cel[coluna].replace("`", "").lower()))
+                    if plats:
+                        saida.append((rf, m.group(1), m.group(2).strip(), plats))
+            elif coluna is not None and linha.strip() and not linha.startswith("|"):
+                coluna = None
     return saida
 
 
@@ -122,7 +133,8 @@ def conferir(modulo: str, estrito: bool) -> tuple[list[str], list[str], dict]:
     linhas = dados.get("linhas", [])
     vistas = set()
     resumo = {p: {"coberto": 0, "nao-coberto": 0, "a-cobrir": 0, "fora": 0} for p in PLATAFORMAS}
-    titulos = {(rf, codigo): titulo for rf, codigo, titulo in atuais}
+    titulos = {(rf, codigo): titulo for rf, codigo, titulo, _ in atuais}
+    esperadas = {(rf, codigo, p) for rf, codigo, _, plats in atuais for p in plats}
     for linha in linhas:
         rf, codigo, p = linha.get("rf"), linha.get("cenario"), linha.get("plataforma")
         chave = (rf, codigo, p)
@@ -133,11 +145,11 @@ def conferir(modulo: str, estrito: bool) -> tuple[list[str], list[str], dict]:
         if p not in PLATAFORMAS:
             erros.append(f"{rotulo}: plataforma fora de {', '.join(PLATAFORMAS)}")
             continue
-        if (rf, codigo) not in titulos:
-            erros.append(f"{rotulo}: linha órfã (o cenário não existe mais na história)")
+        if chave not in esperadas:
+            erros.append(f"{rotulo}: linha órfã (a tabela de casos de teste do RF não tem E2E para este caso e plataforma)")
             continue
         if linha.get("titulo") != titulos[(rf, codigo)]:
-            erros.append(f"{rotulo}: o cenário {codigo} da história agora é \"{titulos[(rf, codigo)]}\", e a linha diz \"{linha.get('titulo')}\" (a ordem mudou: confira a linha)")
+            erros.append(f"{rotulo}: o caso {codigo} da tabela agora é \"{titulos[(rf, codigo)]}\", e a linha diz \"{linha.get('titulo')}\" (a ordem mudou: confira a linha)")
             continue
         situacao = linha.get("situacao")
         if situacao not in SITUACOES:
@@ -162,10 +174,10 @@ def conferir(modulo: str, estrito: bool) -> tuple[list[str], list[str], dict]:
         else:
             (erros if estrito else avisos).append(f"{rotulo}: a cobrir" + (f" pela jornada `{linha['jornada']}`" if linha.get("jornada") else ""))
             resumo[p]["a-cobrir"] += 1
-    for rf, codigo, titulo in atuais:
-        for p in PLATAFORMAS:
+    for rf, codigo, titulo, plats in atuais:
+        for p in plats:
             if (rf, codigo, p) not in vistas:
-                erros.append(f"{modulo}: {rf} {codigo} [{p}] · {titulo}: cenário sem linha na matriz (rode `gerar {modulo}`)")
+                erros.append(f"{modulo}: {rf} {codigo} [{p}] · {titulo}: caso E2E sem linha na matriz (rode `gerar {modulo}`)")
     return erros, avisos, resumo
 
 
@@ -180,8 +192,8 @@ def cmd_gerar(a: argparse.Namespace) -> int:
     existentes = {(linha["rf"], linha["cenario"], linha["plataforma"]): linha for linha in dados["linhas"]}
     novas = 0
     linhas = []
-    for rf, codigo, titulo in cenarios(modulo):
-        for p in PLATAFORMAS:
+    for rf, codigo, titulo, plats in cenarios(modulo):
+        for p in plats:
             linha = existentes.pop((rf, codigo, p), None)
             if linha is None:
                 linha = {"rf": rf, "cenario": codigo, "titulo": titulo, "plataforma": p, "situacao": "a-cobrir"}

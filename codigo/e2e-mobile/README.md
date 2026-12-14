@@ -24,6 +24,9 @@ e2e-mobile/
 - **Seletores:** textos do catálogo em pt-BR. Campo de texto pelo rótulo acessível; no Android o rótulo visível e o campo têm o mesmo texto e o campo é o segundo (`index: 1`).
 - **Chave de teste:** `MFP_E2E_TEST_KEY` vem do ambiente ou do `.env` da raiz (nunca versionado); o `rodar.sh` a repassa ao Maestro.
 - **Pré-requisitos em dev:** toggle `auth.password-sign-in.enabled` (AppConfig) e parâmetro `auth_password_sign_in_ui_enabled` (Remote Config do projeto Firebase de dev) ligados; app `dev` instalado (`./gradlew :app:installDevDebug`; iOS: esquema `MyFamilyPal-Dev`).
+- **Firebase na build:** o formulário de conta de teste só aparece se o app foi compilado com a configuração do Firebase de dev. Antes de compilar, rode `codigo/apps/scripts/firebase-config.sh dev` (os arquivos gerados não são versionados). iOS: `xcodebuild -scheme MyFamilyPal-Dev -configuration Dev`.
+- **O que aprendemos rodando contra dev:** no iOS, `abrir-app` limpa as chaves do simulador (a sessão sobrevive a `clearState`), o teclado fecha com a tecla de retorno (o `hideKeyboard` toca na tela) e o sistema oferece guardar a senha depois do login; no Android, o campo de e-mail maior que a tela é mantido numa nova tentativa, porque o toque põe o cursor no meio do texto. Botão de uma confirmação: ache por `below:` o texto dela.
+- **Aparelho dividido:** antes de rodar, confira se outra thread está com o Maestro no emulador ou no simulador (`ps aux | grep maestro.cli`); duas execuções no mesmo aparelho derrubam o driver.
 
 ```bash
 cd codigo/e2e-mobile
