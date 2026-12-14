@@ -16,7 +16,7 @@ Decisão em [ADR-0013](../02-decisoes-adr/0013-feature-toggles.md). Comparativo 
 | Tipo | Vida | Exemplo | Quem muda |
 |---|---|---|---|
 | **Release** (liberação gradual) | Dias a semanas; **remover após 100%** | Novo cardápio semanal para 10% das famílias | Engenharia |
-| **Kill switch / operacional** | Longa (permanente, poucas) | Desligar uma ferramenta do assistente (ex.: `generate_weekly_menu`); limite de tokens; desligar o GA4 no `web-app`/`web-admin-app` (`telemetria.ga4.enabled`; na landing, ID de medição vazio na configuração de build) | Engenharia/operação |
+| **Kill switch / operacional** | Longa (permanente, poucas) | Desligar uma ferramenta do assistente (ex.: `generate_weekly_menu`); limite de tokens; pausar o assistente de uma pessoa ou família e exigir confirmação a mais numa ferramenta, só para cima (perfil `agent-controls`, ADR-0072, proposto); desligar o GA4 no `web-app`/`web-admin-app` (`telemetria.ga4.enabled`; na landing, ID de medição vazio na configuração de build) | Engenharia/operação |
 | **Experimento** | Semanas | Variante de onboarding | Produto |
 | **Permissão/plano** | Permanente | Recurso disponível por plano | **Não é flag**: é regra de negócio (autorização/entitlements nos serviços) |
 | **Config de build** (estática) | Por deploy | Landing page | Variável de ambiente/SSM |

@@ -3,7 +3,7 @@ id: HU-BKO-USOIA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app, mcp-backoffice, api-agente]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # historias-de-usuario — uso-do-assistente
@@ -187,4 +187,90 @@ Cenário: Voltar ao valor anterior
 |---|---|---|---|---|
 | C01 Histórico | — | admin | admin | admin |
 | C02 Voltar ao valor anterior | agente, mcp | admin | — | admin |
+
+### RF-BKO-USOIA-007 — Pausar e retomar o assistente de uma pessoa ou de uma família
+
+**Como** administrador da plataforma, **quero** pausar o assistente de uma pessoa ou de uma família, com motivo e prazo, **para** conter abuso, custo fora da curva ou um incidente sem desligar o assistente de todo mundo.
+
+- Origem: pedido do responsável (2026-12-14, DEC-500); ADR-0072 §2 e §4; `RNF-AGENTE-SEG-017`, `-018`. Regras: `RN-BKO-USOIA-002`, `-005`, `-009`. O que a pessoa vê: `RF-IA-CONVERSA-018`.
+
+```gherkin
+Cenário: Pausar uma família com prazo
+  Dado que "Rafa" está na ficha da "Família de Guilherme"
+  Quando escolhe "Assistente" > "Pausar", marca "Toda a família", informa até "20/12" e o motivo "caso 4907: pedidos em série recusados pelo serviço"
+  E confirma com a passkey
+  Então a ficha mostra "Assistente pausado até 20/12"
+  E em até 1 minuto os membros da família veem o aviso de pausa
+
+Cenário: Pausar só uma pessoa
+  Quando "Rafa" pausa o assistente só de "Guilherme", sem data final
+  Então só "Guilherme" fica sem assistente
+  E a pausa aparece na lista "Pausas sem data" para revisão semanal
+
+Cenário: Retomar antes do prazo
+  Quando "Rafa" escolhe "Retomar" com motivo
+  Então o assistente volta na hora para quem estava pausado
+
+Cenário: Fim do prazo
+  Quando a data final passa
+  Então a pausa acaba sozinha
+  E a trilha registra o fim como ação do sistema
+
+Cenário: Vindo de um alerta
+  Dado um alerta de segurança do assistente sobre uma pessoa (sinal SIN-IA-17)
+  Quando "Rafa" abre o alerta
+  Então vê as contagens que dispararam o alerta, sem conteúdo de conversa, e o atalho "Pausar esta pessoa"
+
+Cenário: Suporte não pausa
+  Dado que "Bia" é do Suporte
+  Então vê se há pausa, até quando e o motivo, sem os botões de pausar e retomar
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Pausar uma família com prazo | agente, mcp | admin | admin | admin |
+| C02 Pausar só uma pessoa | agente, mcp | admin | — | admin |
+| C03 Retomar antes do prazo | agente, mcp | admin | — | admin |
+| C04 Fim do prazo | agente | — | — | — |
+| C05 Vindo de um alerta | — | admin | admin | — |
+| C06 Suporte não pausa | — | admin | admin | admin |
+
+### RF-BKO-USOIA-008 — Exigir confirmação a mais numa ferramenta do assistente
+
+**Como** administrador da plataforma, **quero** passar a exigir confirmação, ou uma confirmação mais forte, numa ferramenta do assistente, **para** reagir rápido a um risco nela sem desligá-la e sem esperar um deploy.
+
+- Origem: pedido do responsável (2026-12-14, DEC-500); ADR-0072 §3; `RNF-AGENTE-SEG-019`. Regras: `RN-BKO-USOIA-002`, `-005`, `-010`. Níveis: `RF-IA-LIMITES-004`.
+
+```gherkin
+Cenário: Subir o nível
+  Dado que a ferramenta "log_food" não pede confirmação no contrato
+  Quando "Rafa" escolhe "Exigir confirmação simples" até "31/12", com motivo, e confirma com a passkey
+  Então em até 1 minuto o assistente passa a mostrar o cartão de confirmação antes de registrar
+  E a lista de ferramentas mostra "log_food: confirmação simples (exigida pela equipe até 31/12; contrato: nenhuma)"
+
+Cenário: Não dá para baixar
+  Dado que "remove_member" exige confirmação reforçada no contrato
+  Então a tela não oferece nível abaixo de "reforçada" para essa ferramenta
+
+Cenário: Fim da exigência
+  Quando "Rafa" retira a exigência, ou a data final passa
+  Então a ferramenta volta ao nível do contrato
+  E a trilha registra a volta
+
+Cenário: Cartões que viraram rotina
+  Quando "Rafa" abre "Assistente" > "Confirmações"
+  Então vê, por ferramenta, a proporção de cartões confirmados em 30 dias (sinal SIN-IA-03)
+  E as ferramentas com mais de 95% confirmados aparecem marcadas para revisão
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Subir o nível | agente, mcp | admin | admin | admin |
+| C02 Não dá para baixar | agente, mcp | admin | admin | — |
+| C03 Fim da exigência | agente, mcp | admin | — | — |
+| C04 Cartões que viraram rotina | — | admin | admin | — |
 

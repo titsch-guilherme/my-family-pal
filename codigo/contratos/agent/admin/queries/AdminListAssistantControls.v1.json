@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/queries/AdminListAssistantControls.v1.json",
+  "title": "AdminListAssistantControls",
+  "description": "Pausas do assistente e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).",
+  "x-contract": {
+    "id": "QRY-AdminListAssistantControls",
+    "service": "agent",
+    "route": "GET /api/agent/v1/queries/AdminListAssistantControls",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura",
+    "requirements": [
+      "RF-BKO-USOIA-007",
+      "RF-BKO-USOIA-008"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "list_assistant_controls",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pauses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "family"
+                ]
+              },
+              "userId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "familyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "until": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reasonCategory": {
+                "type": "string",
+                "enum": [
+                  "support",
+                  "privacy",
+                  "abuse",
+                  "data-correction",
+                  "other"
+                ],
+                "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+              },
+              "setBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "setAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "scope",
+              "userId",
+              "familyId",
+              "until",
+              "setBy",
+              "setAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "confirmationOverrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tool": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "contractLevel": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "simple",
+                  "reinforced",
+                  "conditional"
+                ]
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "simple",
+                  "reinforced"
+                ]
+              },
+              "until": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "setBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "setAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "confirmedShare30d": {
+                "oneOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cards30d": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "tool",
+              "contractLevel",
+              "level",
+              "until",
+              "setBy",
+              "setAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 200
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tool": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "contractLevel": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "simple",
+                  "reinforced",
+                  "conditional"
+                ]
+              },
+              "cards30d": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "confirmedShare30d": {
+                "oneOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "flaggedForReview": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "tool",
+              "contractLevel",
+              "cards30d",
+              "confirmedShare30d",
+              "flaggedForReview"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 200
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pauses",
+        "confirmationOverrides",
+        "tools",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

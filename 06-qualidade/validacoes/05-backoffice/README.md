@@ -3,14 +3,14 @@ id: VAL-MOD-BKO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Validações — 05-backoffice
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 57 RFs; a revalidar: 0.
+Registros: 0 de 59 RFs; a revalidar: 0.
 
 ### `acesso-de-operadores`
 
@@ -97,6 +97,8 @@ Registros: 0 de 57 RFs; a revalidar: 0.
 | RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | não iniciado | — | — | — |
 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | não iniciado | — | — | — |
 | RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | não iniciado | — | — | — |
+| RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | não iniciado | — | — | — |
+| RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | não iniciado | — | — | — |
 
 ### `visao-do-usuario-e-da-familia`
 

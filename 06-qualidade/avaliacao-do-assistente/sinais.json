@@ -111,9 +111,9 @@
    "id": "SIN-IA-03",
    "nome": "confirmacao",
    "titulo": "Cartões de confirmação: confirmados, cancelados e expirados",
-   "o_que_mostra": "Muito cancelamento indica que o assistente entendeu errado o pedido; muita expiração indica cartão que a pessoa não percebeu.",
+   "o_que_mostra": "Muito cancelamento indica que o assistente entendeu errado o pedido; muita expiração indica cartão que a pessoa não percebeu. Ferramenta com 20 ou mais cartões em 30 dias e mais de 95% confirmados é candidata a ruído (fadiga de confirmação, RNF-AGENTE-QUAL-005, ADR-0072 §5).",
    "eventos": "pending_action.resolved (kind=confirmation, state)",
-   "leitura": "proporção por estado e por ferramenta",
+   "leitura": "proporção por estado e por ferramenta; proporção de confirmados por ferramenta em 30 dias, marcando as acima de 95% com 20 ou mais cartões",
    "rf": [
     "RF-IA-CARDAPIO-001:C08",
     "RF-IA-CONVERSA-002:C01",
@@ -490,6 +490,18 @@
    "rf": [
     "RF-IA-TREINO-001:C01",
     "RF-IA-TREINO-001:C06"
+   ]
+  },
+  {
+   "id": "SIN-IA-17",
+   "nome": "deteccao_de_seguranca",
+   "titulo": "Detecções de segurança por pessoa",
+   "o_que_mostra": "Padrões de uma mesma pessoa que pedem olhar humano: recusas do serviço em série, bloqueios do executor em série, corte por limite de passos em série e família no teto mensal antes do dia 10. Cada detecção tem uma resposta no runbook do agente; nesta fase alerta e um operador decide se pausa o assistente (ADR-0072 §4, RNF-AGENTE-SEG-018, PQ-349).",
+   "eventos": "tool.failed (status=403|404); tool.blocked (reason); turn.limited; turn.refused (reason=suspended); assistant.control.changed",
+   "leitura": "contagem por pessoa (pseudonimizada em prod) numa janela de 10 min ou de um dia; todo alerta é olhado",
+   "rf": [
+    "RF-IA-CONVERSA-018:C01",
+    "RF-IA-CONVERSA-018:C04"
    ]
   }
  ]
