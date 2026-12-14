@@ -4,7 +4,6 @@
 // Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-APP-NAV-001 · C03 Módulo que ainda não existe não aparece
 //   RF-APP-NAV-003 · C01 Voltar a um destino retoma onde parou; C03 Tocar no destino atual volta à raiz
 //   RF-APP-NAV-004 · C03 Teclado no navegador
 //   RF-APP-NAV-005 · C01 Telas de entrada sem navegação; C02 Telas raiz com navegação
@@ -12,22 +11,23 @@
 //                    voltar ao destino; C07 Voltar do navegador leva à seção anterior
 //   RF-APP-NAV-008 · C01 Mesmos destinos; C02 O conteúdo segue as permissões do módulo
 //   RF-APP-NAV-009 · C01 Endereço de cada destino; C02 Recarregar mantém o lugar; C03 Voltar e avançar do navegador
-//   RF-APP-NAV-010 · C01 Reordenar os destinos; C04 Cinco destinos ou menos; C07 Restaurar a ordem padrão; C08 A ordem
+//   RF-APP-NAV-010 · C01 Reordenar os destinos (the same order on the member's other device, ADR-0070); C04 Cinco destinos ou menos; C07 Restaurar a ordem padrão; C08 A ordem
 //                    é de cada membro
 //   RF-APP-DADOS-001 · C01 Abrir com o que está guardado
 //   RF-APP-DADOS-002 · C04 Computador
 //   RF-APP-DADOS-003 · C03 Com conexão, sem aviso de dado antigo
-// The dev environment has the food module switched off: "Alimentação" is not a destination there. The journey checks
-// that it is absent and the order of the four that exist; the cases that need it are not covered, with the reason
-// in the matrix.
+// The journey does not depend on "Assistente": its module is being hidden in the dev web-app (PR 174), so the
+// journey neither opens it nor counts it in the order. The cases that need the five destinations, or a module that
+// is not there, are not covered, with the reason in the matrix.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const ADMIN = 'Ana Teste';
-const DEFAULT = ['Início', 'Saúde', 'Assistente', 'Família'];
+const DEFAULT = ['Início', 'Alimentação', 'Saúde', 'Família'];
+const NOT_DESTINATIONS = ['Treinos', 'Objetivos', 'Medidas', 'Cardápio', 'Diário', 'Receitas', 'Alimentos', 'Assistente'];
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const dest = (page, name) => nav(page).getByRole('link', { name, exact: true });
-/** The destinations of the main navigation, in the order shown (the sections of the open destination are not destinations). */
-const destinations = async (page) => (await nav(page).getByRole('link').allInnerTexts()).map((t) => t.trim()).filter((t) => !['Treinos', 'Objetivos', 'Medidas'].includes(t));
+/** The destinations of the main navigation, in the order shown, without the sections of the open destination and without "Assistente" (see above). */
+const destinations = async (page) => (await nav(page).getByRole('link').allInnerTexts()).map((t) => t.trim()).filter((t) => !NOT_DESTINATIONS.includes(t));
 const sections = (page) => page.getByRole('navigation', { name: 'Seções de saúde' });
 const whose = (page) => page.getByRole('group', { name: /^De quem são/ });
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
@@ -55,17 +55,21 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
   });
 
   await test.step('tela raiz: a navegação aparece com os destinos que existem, na ordem padrão, sem módulo não lançado e sem "Mais"', async () => {
-    await expect(page.getByRole('heading', { name: 'Início', level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(`${env.appUrl}home`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(nav(page)).toBeVisible();
     expect(await destinations(page)).toEqual(DEFAULT);
-    await expect(nav(page).getByText('Alimentação')).toHaveCount(0);
     await expect(nav(page).getByText('Mais', { exact: true })).toHaveCount(0);
   });
 
   await test.step('cada destino tem o seu endereço', async () => {
-    for (const [name, url] of [['Saúde', 'workouts'], ['Assistente', 'assistant'], ['Família', 'family'], ['Início', 'home']]) {
+    // The cookie banner sits over the foot of the rail, where "Família" goes when "Alimentação" opens its four
+    // sections: the person answers it first.
+    await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
+    await expect(page.getByRole('region', { name: 'Consentimento de cookies' })).toHaveCount(0);
+    for (const [name, url] of [['Alimentação', 'menu'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
       await dest(page, name).click();
-      await expect(page).toHaveURL(`${env.appUrl}${url}`);
+      await expect(page).toHaveURL(new RegExp(`${app}${url}$`));
       await expect(nav(page)).toBeVisible();
     }
   });
@@ -112,7 +116,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await sections(page).getByRole('link', { name: 'Medidas' }).click();
     await expect(page.getByRole('heading', { name: 'Medidas', level: 1 })).toBeVisible();
     await dest(page, 'Início').click();
-    await expect(page.getByRole('heading', { name: 'Início', level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(`${env.appUrl}home`);
     await dest(page, 'Saúde').click();
     await expect(page.getByRole('heading', { name: 'Medidas', level: 1 })).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`${app}measurements`));
@@ -138,8 +142,8 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     const lucide = page.getByRole('list', { name: 'Bibliotecas de código aberto' }).getByRole('link').filter({ hasText: 'Lucide' });
     await lucide.scrollIntoViewIfNeeded();
     await expect(lucide).toBeInViewport();
-    await dest(page, 'Assistente').click();
-    await expect(page.getByRole('heading', { name: 'Assistente', level: 1 })).toBeVisible();
+    await dest(page, 'Alimentação').click();
+    await expect(page).toHaveURL(new RegExp(`${app}menu`));
     await dest(page, 'Família').click();
     await expect(page).toHaveURL(/\/family\/about\/licenses$/);
     await expect(lucide).toBeInViewport();
@@ -150,7 +154,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
 
   await test.step('só com o teclado: cada destino recebe foco visível e abre com Enter', async () => {
     await dest(page, 'Início').focus();
-    for (const [name, url] of [['Saúde', 'measurements'], ['Assistente', 'assistant'], ['Família', 'family']]) {
+    for (const [name, url] of [['Alimentação', 'menu'], ['Saúde', 'measurements'], ['Família', 'family']]) {
       // Tab goes to the next destination (the sections of the open destination come in between).
       await expect(async () => {
         await page.keyboard.press('Tab');
@@ -194,27 +198,30 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
 
   await test.step('abrir Família de novo: a lista guardada aparece na hora', async () => {
     await dest(page, 'Início').click();
-    await expect(page.getByRole('heading', { name: 'Início', level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(`${env.appUrl}home`);
     await dest(page, 'Família').click();
     await expect(members(page)).toHaveCount(3, { timeout: 1_000 });
     await expect(page.getByRole('main').getByRole('progressbar', { name: 'Carregando…' })).toHaveCount(0);
   });
 
-  await test.step('personalizar a navegação: Assistente em segundo, salvar; a ordem fica ao recarregar', async () => {
+  await test.step('personalizar a navegação: Saúde em segundo, salvar; a ordem fica ao recarregar e vale no outro aparelho da pessoa', async () => {
     await members(page).filter({ hasText: `${ADMIN} (você)` }).click();
     await page.getByRole('link', { name: 'Personalizar navegação' }).click();
     await expect(page).toHaveURL(`${env.appUrl}settings/navigation`);
     await expect(page.getByText('Arraste para mudar a ordem. O Início fica sempre em primeiro.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled();
-    await page.getByRole('button', { name: 'Mover Assistente para cima' }).click();
+    await page.getByRole('button', { name: 'Mover Saúde para cima' }).click();
     await page.getByRole('button', { name: 'Salvar' }).click();
-    const custom = ['Início', 'Assistente', 'Saúde', 'Família'];
+    const custom = ['Início', 'Saúde', 'Alimentação', 'Família'];
     await expect.poll(() => destinations(page)).toEqual(custom);
-    // It stays after a reload. The other half of the case (the same order on the member's other devices) has no
-    // service behind it yet: the order is kept in the browser, so the journey does not claim it (see the matrix).
     await page.reload();
     await expect(nav(page)).toBeVisible();
     await expect.poll(() => destinations(page)).toEqual(custom);
+    // The order is kept with the account (ADR-0070): the other device where the same person is signed in shows it
+    // the next time it opens.
+    await other.reload();
+    await expect(nav(other)).toBeVisible();
+    await expect.poll(() => destinations(other)).toEqual(custom);
   });
 
   const linkUrl = await test.step('a responsável compartilha o convite de vínculo do dependente', async () => {
