@@ -38,7 +38,7 @@ import revisao_requisitos as rr  # noqa: E402
 
 BACKLOG = "08-governanca/backlog/README.md"
 PASTA_RF = "01-requisitos-funcionais"
-REPO_WEB = "https://github.com/titsch-guilherme/my-family-pal/blob/main/"
+REPO_WEB = "https://github.com/titsch-guilherme/my-family-pal/blob/"  # + SHA da geração, para a linha citada não andar
 
 # Épicos que vieram inteiros de pedidos ou decisões do responsável.
 EPICOS_INTEIROS = {"EP-14", "EP-15", "EP-16", "EP-17", "EP-18", "EP-19", "EP-20", "EP-21", "EP-22"}
@@ -140,6 +140,15 @@ def secoes_epico(linhas: list[str]):
             yield m.group(1), m.group(2).strip(), i, marcas[k + 1] if k + 1 < len(marcas) else len(linhas)
 
 
+def detalhe(linhas: list[str], titulo: str) -> str:
+    """Texto da seção que começa em `titulo` até o próximo título, onde quer que ela esteja no arquivo."""
+    i = next((k for k, l in enumerate(linhas) if l.startswith(titulo)), None)
+    if i is None:
+        return ""
+    fim = next((k for k in range(i + 1, len(linhas)) if re.match(r"^#{1,4} ", linhas[k])), len(linhas))
+    return "\n".join(linhas[i + 1:fim])
+
+
 def pronto_quando(t: str) -> tuple[str, str]:
     m = re.search(r"\s*Pronto quando\s*:?\s*(.+)$", t)
     return (t[:m.start()].strip(), m.group(1).strip()) if m else (t, "")
@@ -174,8 +183,6 @@ def coletar() -> list[dict]:
 
     # 2. Linhas de épico: pedidos explícitos e épicos inteiros do responsável
     for ep, tit_ep, ini, fim in secoes_epico(linhas):
-        if ep == "EP-21":
-            det = "\n".join(linhas[ini:fim])
         k = 0
         for cab, corpo in tabelas_com_linha(linhas, ini, fim):
             if not cab or cab[0] != "Item":
@@ -203,7 +210,7 @@ def coletar() -> list[dict]:
                 if iid in NOTAS:
                     notas.append(NOTAS[iid])
                 if iid == "BKL-001":
-                    bloco = det.split("#### BKL-001", 1)[1]
+                    bloco = detalhe(linhas, "#### BKL-001")
                     pq = re.search(r"\*\*Pronto quando\.\*\*\s*(.+)", bloco)
                     crit = pq.group(1).strip() if pq else crit
                     est_txt = "parcial: só artefatos JSON mostram “O que mudou” (diff_json_html em revisao_requisitos.py); RF, tela e ADR ainda não"
@@ -254,7 +261,7 @@ def anc(chave: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]+", "-", chave)
 
 
-def html(itens: list[dict], rodada: str, gerado_em: str) -> str:
+def html(itens: list[dict], rodada: str, gerado_em: str, sha: str) -> str:
     nav = ['<h1>Revisão do backlog</h1><div class="small muted">Pedidos do responsável<br>Rodada ' + rr.esc(rodada) + "</div>"]
     conteudo = []
     for g, rot in GRUPOS:
@@ -266,7 +273,7 @@ def html(itens: list[dict], rodada: str, gerado_em: str) -> str:
         for x in gi:
             a = anc(x["chave"])
             nav.append(f'<a href="#{a}"><span>{rr.esc(x["id"])} <span class="muted small">{rr.esc(x["titulo"][:30])}</span></span><span class="d"></span></a>')
-            links = "".join(f'<a class="pill na" href="{REPO_WEB}{rr.esc(p)}#L{n}" target="_blank" rel="noopener">{rr.esc(p)}:{n}</a> ' for p, n in x["links"])
+            links = "".join(f'<a class="pill na" href="{REPO_WEB}{sha}/{rr.esc(p)}#L{n}" target="_blank" rel="noopener">{rr.esc(p)}:{n}</a> ' for p, n in x["links"])
             crit = f'<p><strong>Critério de pronto:</strong> {md_inline(x["criterio"])}</p>' if x["criterio"] else '<p class="small muted">Sem critério de pronto escrito no backlog.</p>'
             notas = "".join(f'<p class="small muted">{md_inline(t)}</p>' for t in x["notas"])
             corpo = (f'<table><tr><th style="width:140px">Módulo</th><td>{rr.esc(x["modulo"])}</td></tr>'
@@ -339,12 +346,13 @@ def main() -> None:
     saida = a.saida or f"08-governanca/backlog/revisoes/{a.rodada}-do-backlog"
     os.makedirs(os.path.join(R, saida), exist_ok=True)
     itens = coletar()
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True, cwd=R).stdout.strip()
     gerado = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(R, saida, "itens.json"), "w", encoding="utf-8") as f:
-        json.dump({"formato": "mfp-revisao-backlog/1", "rodada": a.rodada, "gerado_em": gerado, "itens": itens}, f, ensure_ascii=False, indent=2)
+        json.dump({"formato": "mfp-revisao-backlog/1", "rodada": a.rodada, "gerado_em": gerado, "commit": sha, "itens": itens}, f, ensure_ascii=False, indent=2)
         f.write("\n")
     with open(os.path.join(R, saida, "revisao.html"), "w", encoding="utf-8") as f:
-        f.write(html(itens, a.rodada, gerado))
+        f.write(html(itens, a.rodada, gerado, sha))
     por = {}
     for x in itens:
         por[x["grupo"]] = por.get(x["grupo"], 0) + 1
