@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-004][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-009][RF-IDF-CONVITE-010][RF-IDF-CONVITE-011][RF-IDF-CONVITE-012][RF-IDF-CONVITE-013][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas"
+name: "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-004][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-009][RF-IDF-CONVITE-010][RF-IDF-CONVITE-011][RF-IDF-CONVITE-013][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas"
 tags:
   - 01-identidade-e-familia
   - and
@@ -33,7 +33,8 @@ onFlowComplete:
 #   RF-IDF-CONVITE-009 · C01 Convite válido; C02 Sem recusa explícita
 #   RF-IDF-CONVITE-010 · C02 Aceite com sessão já aberta e sem família
 #   RF-IDF-CONVITE-011 · C01 Convite expirado, usado, cancelado ou inexistente; C02 Token inexistente não revela nada
-#   RF-IDF-CONVITE-012 · C01 Conta já pertence à família do convite
+#   (RF-IDF-CONVITE-012 C01 não conta: a jornada passa pelo caso, mas o app mostra "Aceitar convite" antes da
+#   mensagem, e o requisito pede a mensagem ao abrir o link. Defeito conhecido, a corrigir no próximo PR.)
 #   RF-IDF-CONVITE-013 · C01 Conta participa de outra família; C02 Trocar de família; C03 Saída bloqueada
 #   RF-IDF-CONVITE-014 · C01 Criar convite de vínculo; C02 Aceitar convite de vínculo; C03 Conta já participa de família
 #   RF-IDF-FAMILIA-001 · C03 Desistir e usar um convite

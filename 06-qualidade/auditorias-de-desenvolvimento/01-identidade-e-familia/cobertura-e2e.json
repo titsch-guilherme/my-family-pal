@@ -1318,8 +1318,9 @@
       "cenario": "C01",
       "titulo": "Conta já pertence à família do convite",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Defeito conhecido dos apps: quem já é membro vê \"Aceitar convite\" e a mensagem \"Você já faz parte desta família\" só depois do toque; o requisito pede a mensagem ao abrir o link. A jornada 03 passa pelo toque e não conta como cobertura; a correção, com teste, vem no próximo PR."
     },
     {
       "rf": "RF-IDF-CONVITE-012",
@@ -1334,8 +1335,9 @@
       "cenario": "C01",
       "titulo": "Conta já pertence à família do convite",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Defeito conhecido dos apps: quem já é membro vê \"Aceitar convite\" e a mensagem \"Você já faz parte desta família\" só depois do toque; o requisito pede a mensagem ao abrir o link. A jornada 03 passa pelo toque e não conta como cobertura; a correção, com teste, vem no próximo PR."
     },
     {
       "rf": "RF-IDF-CONVITE-013",

@@ -23,7 +23,8 @@
 //   RF-IDF-CONVITE-009 · C01 Convite válido; C02 Sem recusa explícita
 //   RF-IDF-CONVITE-010 · C01 Aceite com login; C02 Aceite com sessão já aberta e sem família
 //   RF-IDF-CONVITE-011 · C01 Convite expirado, usado, cancelado ou inexistente; C02 Token inexistente não revela nada
-//   RF-IDF-CONVITE-012 · C01 Conta já pertence à família do convite
+//   (RF-IDF-CONVITE-012 C01 não conta: a jornada passa pelo caso, mas o app mostra "Aceitar convite" antes da
+//   mensagem, e o requisito pede a mensagem ao abrir o link. Defeito conhecido, a corrigir no próximo PR.)
 //   RF-IDF-CONVITE-013 · C01 Conta participa de outra família; C02 Trocar de família; C03 Saída bloqueada
 //   RF-IDF-CONVITE-015 · C02 Navegador sem compartilhamento do sistema; C03 Feedback visual ao copiar o link
 //   RF-IDF-FAMILIA-001 · C03 Desistir e usar um convite
@@ -78,7 +79,7 @@ const invite = async (page, name) => {
   return url;
 };
 
-test('[RF-IDF-AUTH-005][RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-003][RF-IDF-CONVITE-004][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-009][RF-IDF-CONVITE-010][RF-IDF-CONVITE-011][RF-IDF-CONVITE-012][RF-IDF-CONVITE-013][RF-IDF-CONVITE-015][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas', async ({ page, env, accounts, browser }) => {
+test('[RF-IDF-AUTH-005][RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-003][RF-IDF-CONVITE-004][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-009][RF-IDF-CONVITE-010][RF-IDF-CONVITE-011][RF-IDF-CONVITE-013][RF-IDF-CONVITE-015][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas', async ({ page, env, accounts, browser }) => {
   test.setTimeout(600_000);
   // Copying the link uses the clipboard of the browser, which the person allows once.
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
