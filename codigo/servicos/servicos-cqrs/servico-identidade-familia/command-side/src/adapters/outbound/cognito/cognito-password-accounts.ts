@@ -1,7 +1,9 @@
 // User pool adapter of e-mail and password sign-in (ADR-0071). The public calls (`SignUp`, `ConfirmForgotPassword`,
-// `ChangePassword`) use the web-app client (no secret); `AdminUserGlobalSignOut` needs the function's role. Cognito
+// `ChangePassword`) use the web-app client (no secret); `ListUsers`, `AdminDeleteUser` and `AdminUserGlobalSignOut` need
+// the function's role. Cognito
 // errors become the stable codes of `PasswordAccounts`; nothing here logs a password or a code.
 import {
+  AdminDeleteUserCommand,
   AdminUserGlobalSignOutCommand,
   ChangePasswordCommand,
   CognitoIdentityProviderClient,
@@ -53,6 +55,21 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
   }
 
   async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+    if (await this.trySignUp(account)) return 'created';
+    // An unconfirmed user of this e-mail never proved it owns the mailbox. Left in place, it would keep the e-mail
+    // with someone else's password: the owner's sign-up would answer `exists`, and confirming that user with a resent
+    // code would hand the account to whoever created it. The new sign-up replaces it, and only the mailbox owner can
+    // confirm (pre-account takeover, review of PR 129).
+    const unconfirmed = (await this.nativeUsers(account.email)).filter((user) => user.UserStatus === 'UNCONFIRMED');
+    if (unconfirmed.length === 0) return 'exists';
+    for (const user of unconfirmed) {
+      await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
+    }
+    return (await this.trySignUp(account)) ? 'created' : 'exists';
+  }
+
+  /** `false` when the e-mail already has a user (or the pre sign-up trigger says it has an account). */
+  private async trySignUp(account: NewPasswordAccount): Promise<boolean> {
     try {
       await this.client.send(
         new SignUpCommand({
@@ -67,13 +84,22 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
           ClientMetadata: { ...account.clientMetadata },
         }),
       );
-      return 'created';
+      return true;
     } catch (error) {
-      if (nameOf(error) === 'UsernameExistsException') return 'exists';
+      if (nameOf(error) === 'UsernameExistsException') return false;
       // The pre sign-up trigger refuses a second user for an e-mail with an account (RN-IDF-SENHA-010).
-      if (nameOf(error) === 'UserLambdaValidationException' && /account exists/i.test(messageOf(error))) return 'exists';
+      if (nameOf(error) === 'UserLambdaValidationException' && /account exists/i.test(messageOf(error))) return false;
       throw mapCognitoError(error);
     }
+  }
+
+  /** Users of this e-mail with a password: a Google user (EXTERNAL_PROVIDER) of the same e-mail is a different account. */
+  private async nativeUsers(email: string): Promise<{ Username: string; UserStatus: string | undefined }[]> {
+    if (/["\\]/.test(email)) throw new Error('invalid e-mail');
+    const out = await this.client.send(new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: `email = "${email}"`, Limit: 10 }));
+    return (out.Users ?? []).flatMap((user) =>
+      user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus }] : [],
+    );
   }
 
   async confirmReset(email: string, code: string, password: string): Promise<void> {
@@ -96,11 +122,7 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
   }
 
   async signOutEverywhere(email: string): Promise<void> {
-    if (/["\\]/.test(email)) throw new Error('invalid e-mail');
-    const out = await this.client.send(new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: `email = "${email}"`, Limit: 10 }));
-    // Only users with a password: a Google user (EXTERNAL_PROVIDER) of the same e-mail is a different account.
-    const natives = (out.Users ?? []).filter((user) => user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER');
-    for (const user of natives) {
+    for (const user of await this.nativeUsers(email)) {
       await this.client.send(new AdminUserGlobalSignOutCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }
   }
