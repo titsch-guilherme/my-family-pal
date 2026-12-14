@@ -163,7 +163,8 @@ export function useMemberProfile(familyId: string | undefined, memberId: string)
     queryKey: familyKeys.profile(familyId ?? '', memberId),
     queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
     enabled: !!familyId,
-    retry: false,
+    // No `retry` here: the profile follows the app's rule for a failed read (twice more, never for a refusal such
+    // as 403 or 404), like the other reads.
     staleTime: heldFresh,
   });
   const { data, dataUpdatedAt } = result;

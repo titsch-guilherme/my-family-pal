@@ -232,6 +232,13 @@ public class FamilyActionModel {
     /// projection costs one read, and longer after, so a slow one (dev under load) is still caught.
     var settleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
 
+    /// How a wait between reloads passes. The tests replace it, so they follow the waits without depending on real
+    /// time (a test that slept and counted was flaky on a busy machine).
+    var settleSleep: @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) }
+
+    /// The reloads that follow the last write. It ends when a read shows the write or after the last wait.
+    private(set) var settling: Task<Void, Never>?
+
     /// Counts the reads that brought something different from what was on screen: a read that changed after a write
     /// is the read model catching up.
     var readChanges = 0
@@ -251,12 +258,13 @@ public class FamilyActionModel {
             let mark = readChanges
             if let optimistic { optimistic() } else { await refresh() }
             let waited = optimistic != nil
-            Task { [weak self] in
+            let sleep = settleSleep
+            settling = Task { [weak self] in
                 for delay in self?.settleDelays ?? [] {
                     // Optimistic: done once no change is waiting for the read model. Otherwise: once a read differs
                     // from what the screen had before the write.
                     guard let self, waited ? self.flash.awaitingChanges : self.readChanges == mark else { return }
-                    try? await Task.sleep(for: delay)
+                    await sleep(delay)
                     await self.refresh()
                 }
             }
