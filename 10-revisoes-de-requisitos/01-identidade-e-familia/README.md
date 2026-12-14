@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:23:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:27:17. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**53 de 63 RFs prontos para desenvolvimento (84.1%)**; 11 artefatos bloqueando.
+**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,22 +33,19 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:23:57. Não edite �
 
 Principais bloqueios:
 
-- Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (9 RF)
-- RF-IDF-SENHA-001: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-002: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-003: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-004: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-005: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-006: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-007: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-008: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-IDF-SENHA-009: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (8 RF)
+- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (4 RF)
+- CMD-ChangePassword (fora do catálogo) — ausente (2 RF)
+- CMD-ConfirmPasswordReset (fora do catálogo) — ausente (2 RF)
+- CMD-SignUpWithPassword (fora do catálogo) — ausente (2 RF)
+- Casos de teste de RF-IDF-SENHA-006 — incoerentes com os cenários (1 RF)
+- Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-13 | 53 / 54 | 98.1% | 1 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
+| 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 | 2026-12-07 | 0 / 44 | 0.0% | 52 | [2026-12-07-auditoria.html](auditorias/2026-12-07-auditoria.html) |
 

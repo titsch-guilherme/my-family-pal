@@ -52,8 +52,8 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
 | [sobre-o-app](capacidades/sobre-o-app/README.md) | Link "Sobre o app" na tela Família: perguntas frequentes, Termos de Uso e Política de Privacidade, licenças de código aberto e atribuições de dados, versão do app | `RF-IDF-SOBRE-001` a `RF-IDF-SOBRE-006` (propostos em 2026-12-13) |
-| [autenticacao-email-senha](capacidades/autenticacao-email-senha/README.md) | Atrás de toggle, em dev e prod: criar conta com e-mail e senha, confirmar o e-mail por código, entrar, esqueci a senha, trocar senha, regras de senha, bloqueio por tentativas, mesmo e-mail com Google (ADR-0071) | `RF-IDF-SENHA-001` a `RF-IDF-SENHA-009` (aprovados na r24, 2026-12-14) |
-| [login-de-teste](capacidades/login-de-teste/README.md) | Só em dev, atrás de toggle: conta de teste criada por API (já confirmada), que entra pelo login de e-mail e senha do produto, recusa no servidor e limpeza (ADR-0066, ADR-0071) | `RF-IDF-TESTE-001` a `RF-IDF-TESTE-004` (002 e 003 revistos e aprovados na r24) |
+| [autenticacao-email-senha](capacidades/autenticacao-email-senha/README.md) | Atrás de toggle, em dev e prod: criar conta com e-mail e senha, confirmar o e-mail por código, entrar, esqueci a senha, trocar senha, regras de senha, bloqueio por tentativas, mesmo e-mail com Google (ADR-0071) | `RF-IDF-SENHA-001` a `RF-IDF-SENHA-009` (propostos em 2026-12-14) |
+| [login-de-teste](capacidades/login-de-teste/README.md) | Só em dev, atrás de toggle: conta de teste criada por API (já confirmada), que entra pelo login de e-mail e senha do produto, recusa no servidor e limpeza (ADR-0066, ADR-0071) | `RF-IDF-TESTE-001` a `RF-IDF-TESTE-004` (002 e 003 revistos em 2026-12-14) |
 
 ## Estados e termos do módulo
 

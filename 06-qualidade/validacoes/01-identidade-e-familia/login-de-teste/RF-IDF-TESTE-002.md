@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-d
 afeta: []
 rf: RF-IDF-TESTE-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Validação — RF-IDF-TESTE-002 Entrar com e-mail e senha na build de dev
@@ -38,38 +38,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Formulário visível na build de dev com o toggle ligado | and | unidade (ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/TestSignInTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Formulário visível na build de dev com o toggle ligado | and | unidade (fiação da variante dev) | `codigo/apps/app-android/app/src/testDev/kotlin/com/myfamilypal/app/VariantWiringTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Formulário visível na build de dev com o toggle ligado | ios | unidade (modelo) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Mesmo formulário do produto | e2e | E2E caixa preta (Maestro e Playwright) | N/A — a jornada E2E troca o formulário de teste pelo do produto no PR de interface (ADR-0071, seção 7) | — | — | pendente |
 | C02 Entrar com a conta de teste | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Entrar com a conta de teste | web | unidade (adaptador de sessão) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Entrar com a conta de teste | and | unidade (ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/TestSignInTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Entrar com a conta de teste | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Entrar com a conta de teste | ios | unidade (modelo) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E1 | passou |
 | C02 Entrar com a conta de teste | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C03 Sessão igual à do login com Google | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Sessão igual à do login com Google | web | unidade (adaptador de sessão) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Sessão igual à do login com Google | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Sessão igual à do login com Google | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C03 Sessão igual à do login com Google | dev | — | N/A — só se prova ponta a ponta contra dev; entra na jornada E2E do módulo depois da publicação (ADR-0066, seção Transição) | — | — | pendente |
-| C04 E-mail ou senha incorretos | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 E-mail ou senha incorretos | web | unidade (adaptador de sessão) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E1 | passou |
-| C04 E-mail ou senha incorretos | and | unidade (ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/TestSignInTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C04 E-mail ou senha incorretos | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C04 E-mail ou senha incorretos | ios | unidade (modelo) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C04 E-mail ou senha incorretos | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C05 Campos vazios | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Campos vazios | and | unidade (ViewModel) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/TestSignInTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C05 Campos vazios | ios | unidade (modelo) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C06 Toggle desligado | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Toggle desligado | id-fam | HTTP (consulta de flags) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/http.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Toggle desligado | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C06 Toggle desligado | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C07 Build de prod | web | componente (React Testing Library) | `codigo/apps/web-app/shell/tests/rf-idf-teste-002.test.tsx` | Local (Vitest) | E1 | passou |
-| C07 Build de prod | and | unidade (fiação da variante prod) | `codigo/apps/app-android/app/src/testProd/kotlin/com/myfamilypal/app/NoTestSignInInProdTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C07 Build de prod | infra | síntese do CDK (dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest) | E1 | passou |
-| C07 Build de prod | ios | — | N/A — o código só compila na configuração Dev (condição `MFP_TEST_SIGN_IN` no `project.yml`); conferido no build de Prod, sem teste automatizado | — | — | pendente |
+| C03 Sessão igual à de qualquer conta | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Sessão igual à de qualquer conta | web | unidade (adaptador de sessão) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Sessão igual à de qualquer conta | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Sessão igual à de qualquer conta | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Sessão igual à de qualquer conta | dev | — | N/A — só se prova ponta a ponta contra dev; entra na jornada E2E do módulo depois da publicação (ADR-0066, seção Transição) | — | — | pendente |
 
 ## 2. Execuções
 
@@ -99,6 +79,11 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| Formulário visível na build de dev com o toggle ligado | 2026-12-14 | r24 do módulo 01 (DEC-350, ADR-0071): coberto agora por `RF-IDF-SENHA-*` | E1 | passou |
+| E-mail ou senha incorretos | 2026-12-14 | r24 do módulo 01 (DEC-350, ADR-0071): coberto agora por `RF-IDF-SENHA-*` | E1 | passou |
+| Campos vazios | 2026-12-14 | r24 do módulo 01 (DEC-350, ADR-0071): coberto agora por `RF-IDF-SENHA-*` | E1 | passou |
+| Toggle desligado | 2026-12-14 | r24 do módulo 01 (DEC-350, ADR-0071): coberto agora por `RF-IDF-SENHA-*` | E1 | passou |
+| Build de prod | 2026-12-14 | r24 do módulo 01 (DEC-350, ADR-0071): coberto agora por `RF-IDF-SENHA-*` | E1 | passou |
 
 ## 6. Desvios e observações
 
