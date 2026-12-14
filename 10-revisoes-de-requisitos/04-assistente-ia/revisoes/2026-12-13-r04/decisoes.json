@@ -1,0 +1,411 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-13-r04",
+  "gerado_em": "2026-12-13T19:07:56",
+  "exportado_em": "2026-12-14T00:12:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 00:12 UTC (\"Aprovado\", em resposta às rodadas de casos de teste dos módulos 00 a 07).",
+  "itens": {
+    "CT:RF-IA-TREINO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3cf581cd5eb3e836",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-001 · casos de teste",
+      "titulo": "Entrar e sair do modo treino"
+    },
+    "CT:RF-IA-TREINO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba116230c2006427",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-002 · casos de teste",
+      "titulo": "Painel do treino em andamento"
+    },
+    "CT:RF-IA-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4984512163dddea7",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-003 · casos de teste",
+      "titulo": "Registrar a série por toque, por fala ou por texto"
+    },
+    "CT:RF-IA-TREINO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "090912f4545f173d",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-004 · casos de teste",
+      "titulo": "Descanso entre séries"
+    },
+    "CT:RF-IA-TREINO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bca1c8424d07100c",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-005 · casos de teste",
+      "titulo": "Tirar dúvida do exercício"
+    },
+    "CT:RF-IA-TREINO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8beba8d4d765ace3",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-006 · casos de teste",
+      "titulo": "Andamento do treino e troca de exercício"
+    },
+    "CT:RF-IA-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c01039648d6b1ef2",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-007 · casos de teste",
+      "titulo": "Concluir ou descartar o treino"
+    },
+    "CT:RF-IA-TREINO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5cc862f7ed83af3e",
+      "tipo": "CT",
+      "id": "RF-IA-TREINO-008 · casos de teste",
+      "titulo": "Modo treino sem conexão e retomada"
+    },
+    "CT:RF-IA-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d57eae807d392ab7",
+      "tipo": "CT",
+      "id": "RF-IA-CARDAPIO-001 · casos de teste",
+      "titulo": "Gerar o cardápio da semana com pedidos"
+    },
+    "CT:RF-IA-FERRAMENTAS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "273e0c1679f658f8",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-001 · casos de teste",
+      "titulo": "Cobertura total das funcionalidades"
+    },
+    "CT:RF-IA-FERRAMENTAS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b2fab14a1d19a1ba",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-002 · casos de teste",
+      "titulo": "Ficha obrigatória de cada ferramenta"
+    },
+    "CT:RF-IA-FERRAMENTAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0fd671d7f5847a8",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-003 · casos de teste",
+      "titulo": "Ferramentas espelham commands e queries"
+    },
+    "CT:RF-IA-FERRAMENTAS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0df11a66bcd8d1a1",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-004 · casos de teste",
+      "titulo": "Ferramentas visíveis conforme o papel do usuário"
+    },
+    "CT:RF-IA-FERRAMENTAS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3ca92115f0023e9b",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-005 · casos de teste",
+      "titulo": "Membro-alvo nas ferramentas"
+    },
+    "CT:RF-IA-FERRAMENTAS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "52c601062f717e7d",
+      "tipo": "CT",
+      "id": "RF-IA-FERRAMENTAS-006 · casos de teste",
+      "titulo": "Catálogo atualizado junto com a capacidade"
+    },
+    "CT:RF-IA-LIMITES-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "989fbe9fa75c388f",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-001 · casos de teste",
+      "titulo": "Agir com as capacidades do usuário autenticado"
+    },
+    "CT:RF-IA-LIMITES-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e2d2584d880161b9",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-002 · casos de teste",
+      "titulo": "Paridade com a interface"
+    },
+    "CT:RF-IA-LIMITES-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9cc456d42e1eae1d",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-003 · casos de teste",
+      "titulo": "Autorização final pelo serviço de destino"
+    },
+    "CT:RF-IA-LIMITES-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e817f4a87f5d22fa",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-004 · casos de teste",
+      "titulo": "Níveis de confirmação"
+    },
+    "CT:RF-IA-LIMITES-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9852376370ee95f",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-005 · casos de teste",
+      "titulo": "Como a confirmação acontece"
+    },
+    "CT:RF-IA-LIMITES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c6b84a5ab8be350",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-006 · casos de teste",
+      "titulo": "Ações em nome de dependente só pelo responsável"
+    },
+    "CT:RF-IA-LIMITES-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "34b7512cfb9587b1",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-007 · casos de teste",
+      "titulo": "Dados de outro adulto (sem restrição entre adultos)"
+    },
+    "CT:RF-IA-LIMITES-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "623317dedc5e9dc1",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-008 · casos de teste",
+      "titulo": "Auditoria das ações do assistente"
+    },
+    "CT:RF-IA-LIMITES-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b942501f35144853",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-009 · casos de teste",
+      "titulo": "Conteúdo não é instrução"
+    },
+    "CT:RF-IA-LIMITES-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7e4a5cdf977daa90",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-010 · casos de teste",
+      "titulo": "Permissões atuais a cada pedido"
+    },
+    "CT:RF-IA-LIMITES-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0275a0c1d04f1eb9",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-011 · casos de teste",
+      "titulo": "Pedidos em lote"
+    },
+    "CT:RF-IA-LIMITES-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "123bf7a87abbf381",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-012 · casos de teste",
+      "titulo": "Não revelar o que o usuário não pode ver"
+    },
+    "CT:RF-IA-LIMITES-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c879452c24ce677",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-013 · casos de teste",
+      "titulo": "Tela \"Ações do assistente\""
+    },
+    "CT:RF-IA-LIMITES-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b73779e136b7ed8",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-014 · casos de teste",
+      "titulo": "Limites em temas de saúde"
+    },
+    "CT:RF-IA-LIMITES-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "771ddd2c70a925a1",
+      "tipo": "CT",
+      "id": "RF-IA-LIMITES-015 · casos de teste",
+      "titulo": "Limite de tentativas por pedido"
+    },
+    "CT:RF-IA-CONVERSA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "88a2095dfb3e514e",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-001 · casos de teste",
+      "titulo": "Acesso ao assistente"
+    },
+    "CT:RF-IA-CONVERSA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f9d947026cf25b70",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-002 · casos de teste",
+      "titulo": "Pedido em linguagem natural"
+    },
+    "CT:RF-IA-CONVERSA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8ff75ffdf2673753",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-003 · casos de teste",
+      "titulo": "O assistente sabe quem é o usuário"
+    },
+    "CT:RF-IA-CONVERSA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "51182e075e0c0281",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-004 · casos de teste",
+      "titulo": "Referência a membros por nome e desambiguação"
+    },
+    "CT:RF-IA-CONVERSA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d336e25d7784b749",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-005 · casos de teste",
+      "titulo": "Resultado da ação com cartão e atalho"
+    },
+    "CT:RF-IA-CONVERSA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb82e0ed6189a580",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-006 · casos de teste",
+      "titulo": "Sugestões iniciais conforme permissões"
+    },
+    "CT:RF-IA-CONVERSA-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c30df1c67f8c36f",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-007 · casos de teste",
+      "titulo": "Pedido fora do que o app faz ou não permitido"
+    },
+    "CT:RF-IA-CONVERSA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0b962db14ef44906",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-008 · casos de teste",
+      "titulo": "Falha ao executar"
+    },
+    "CT:RF-IA-CONVERSA-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90ae0dd295dafe18",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-009 · casos de teste",
+      "titulo": "Histórico de conversas"
+    },
+    "CT:RF-IA-CONVERSA-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1107bfbf5ba35b7e",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-010 · casos de teste",
+      "titulo": "Ações que dependem do dispositivo"
+    },
+    "CT:RF-IA-CONVERSA-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b42c7015772efb4",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-011 · casos de teste",
+      "titulo": "Resposta em tempo real, com opção de parar"
+    },
+    "CT:RF-IA-CONVERSA-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8775acfb6cb48812",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-012 · casos de teste",
+      "titulo": "Limite de uso atingido e assistente indisponível"
+    },
+    "CT:RF-IA-CONVERSA-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "36d5f2a7d9a9c3ff",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-013 · casos de teste",
+      "titulo": "Sem conexão"
+    },
+    "CT:RF-IA-CONVERSA-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5d54406e390f05fe",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-014 · casos de teste",
+      "titulo": "Foto na conversa"
+    },
+    "CT:RF-IA-CONVERSA-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "feca3280fcc6cfa4",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-015 · casos de teste",
+      "titulo": "Ditado por voz"
+    },
+    "CT:RF-IA-CONVERSA-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e95daa907320a7d5",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-016 · casos de teste",
+      "titulo": "Cartões de visualização"
+    },
+    "CT:RF-IA-CONVERSA-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50c6731dcc83ba5a",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-017 · casos de teste",
+      "titulo": "Avaliar a resposta"
+    },
+    "CT:RF-IA-PLANOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c02eb61c4b02392",
+      "tipo": "CT",
+      "id": "RF-IA-PLANOS-001 · casos de teste",
+      "titulo": "Sugerir e montar um plano de treino"
+    },
+    "CT:RF-IA-RECEITA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "289f0b51fda2cc40",
+      "tipo": "CT",
+      "id": "RF-IA-RECEITA-001 · casos de teste",
+      "titulo": "Criar uma receita a partir de foto ou de texto"
+    },
+    "CT:RF-IA-REGISTRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f8e3877b2071e490",
+      "tipo": "CT",
+      "id": "RF-IA-REGISTRO-001 · casos de teste",
+      "titulo": "Registrar uma refeição a partir de uma descrição livre"
+    }
+  }
+}

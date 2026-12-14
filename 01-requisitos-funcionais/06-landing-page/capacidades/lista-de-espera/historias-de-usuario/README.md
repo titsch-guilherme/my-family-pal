@@ -37,6 +37,14 @@ Cenário: Troca de modo sem mudar o conteúdo
   E as demais seções continuam iguais
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Hero no modo lista de espera | — | land | land | — |
+| C02 Entrar continua disponível | — | land | land | land |
+| C03 Troca de modo sem mudar o conteúdo | — | land | land | land |
+
 ### RF-LND-ESPERA-002 — Inscrever o e-mail
 
 **Como** visitante interessado, **quero** deixar só o meu e-mail, **para** ser avisado do lançamento sem preencher cadastro.
@@ -76,6 +84,16 @@ Cenário: Funciona sem consentimento de cookies
   Então a inscrição funciona normalmente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Inscrição enviada | — | espera, land | land | land |
+| C02 E-mail inválido | espera | land | land | land |
+| C03 E-mail já inscrito | — | espera, land | land | land |
+| C04 Falha ao enviar | — | land | land | — |
+| C05 Funciona sem consentimento de cookies | — | land | — | land |
+
 ### RF-LND-ESPERA-003 — Informar o uso do e-mail e registrar o consentimento
 
 **Como** visitante, **quero** saber para que o meu e-mail será usado antes de enviá-lo, **para** decidir com informação.
@@ -100,6 +118,14 @@ Cenário: Registro do consentimento
   Quando a inscrição é confirmada (RF-LND-ESPERA-004)
   Então ficam registrados a data, o idioma e a versão do texto exibido
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Texto junto ao campo | — | land | land | land |
+| C02 Público adulto | — | land | land | land |
+| C03 Registro do consentimento | espera | espera | — | — |
 
 ### RF-LND-ESPERA-004 — Confirmar o e-mail
 
@@ -129,6 +155,14 @@ Cenário: Sem confirmação
   Então ela não recebe o aviso de lançamento
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Confirmar pelo link | — | espera, land | land | — | o link chega por e-mail, fora do E2E |
+| C02 Link vencido | — | espera, land | land | — | — |
+| C03 Sem confirmação | espera | — | — | — | — |
+
 ### RF-LND-ESPERA-005 — Sair da lista
 
 **Como** pessoa na lista, **quero** sair com um toque, **para** não receber o aviso e ter o meu e-mail apagado.
@@ -151,6 +185,13 @@ Cenário: Link usado de novo
   Quando ela abre o link de saída de novo
   Então a landing mostra a mesma mensagem, sem erro
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Sair pelo link | espera | espera, land | land | — | o link chega por e-mail, fora do E2E |
+| C02 Link usado de novo | — | espera, land | land | — | — |
 
 ### RF-LND-ESPERA-006 — Fim do modo lista de espera e retenção da inscrição
 
@@ -182,3 +223,13 @@ Cenário: Inscrição depois do lançamento
   Dado que a landing está no modo lançamento
   Então a inscrição por e-mail não aparece mais
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Inscrição confirmada sem data de vencimento | espera | — | — | — | — |
+| C02 Aviso de lançamento fora deste requisito | espera | land | land | — | — |
+| C03 Lista preservada na troca de modo | espera | — | — | — | — |
+| C04 Inscrição depois do lançamento | — | land | land | — | o E2E roda no modo em vigor no ambiente |
+

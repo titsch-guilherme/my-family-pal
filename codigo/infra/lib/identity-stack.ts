@@ -11,12 +11,15 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
+import type { FlagsAccess } from './flags-stack.ts';
 import { serviceDist } from './paths.ts';
 
 export interface IdentityStackProps extends StackProps {
   readonly key: kms.IKey;
   readonly readTable: dynamodb.ITableV2;
   readonly writeTable: dynamodb.ITableV2;
+  /** Feature flags of the environment; read by the triggers only where test accounts exist (ADR-0066). */
+  readonly flags: FlagsAccess;
 }
 
 export type AppClientName = 'web-app' | 'android' | 'ios';
@@ -29,6 +32,8 @@ export class IdentityStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: IdentityStackProps) {
     super(scope, id, props);
     const retain = config.data.retainOnDelete;
+    // E2E test accounts (ADR-0066): the only users with a password. `validate` keeps this off in prod.
+    const testAccounts = config.auth.testAccounts && config.name !== 'prod';
 
     const triggerFunction = (name: string, handler: string) => {
       const fn = new lambda.Function(this, name, {
@@ -49,6 +54,8 @@ export class IdentityStack extends Stack {
           TOKEN_CIPHER: 'kms',
           INVITE_TOKEN_KMS_KEY_ID: props.key.keyArn,
           ...(config.auth.restrictToAllowlist ? { ALLOWLIST_PARAMETER: config.auth.allowlistParameter } : {}),
+          // The triggers refuse test accounts unless this is set, and then they follow the AppConfig flag.
+          ...(testAccounts ? { TEST_ACCOUNTS: 'enabled', ...props.flags.variables } : {}),
         },
         logGroup: new logs.LogGroup(this, `${name}Logs`, {
           retention: config.observability.logRetentionDays,
@@ -56,6 +63,7 @@ export class IdentityStack extends Stack {
         }),
       });
       props.readTable.grantReadData(fn);
+      if (testAccounts) props.flags.grantRead(fn);
       if (config.auth.restrictToAllowlist) {
         // The value (personal data) is set outside the code; the parameter is only referenced (PQ-073).
         ssm.StringListParameter.fromStringListParameterName(this, `${name}Allowlist`, config.auth.allowlistParameter).grantRead(fn);
@@ -107,7 +115,9 @@ export class IdentityStack extends Stack {
       const appClient = this.userPool.addClient(name, {
         userPoolClientName: name,
         generateSecret: false,
-        authFlows: {},
+        // Google only; where test accounts exist, also the password flow of the API (`InitiateAuth`), which the
+        // triggers restrict to the reserved test domain and to the AppConfig flag. Managed login stays Google only.
+        authFlows: testAccounts ? { userPassword: true } : {},
         oAuth: {
           flows: { authorizationCodeGrant: true },
           scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL, cognito.OAuthScope.PROFILE],

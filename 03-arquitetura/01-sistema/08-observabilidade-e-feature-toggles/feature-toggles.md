@@ -44,7 +44,9 @@ Para uma flag que precisa afetar app e backend, a origem é AppConfig e o app re
 
 ## 3. Catálogo e ciclo de vida
 
-Catálogo em `codigo/contratos/flags/flags.yaml` (um arquivo, versionado, revisado em PR); o IaC/CI sincroniza com AppConfig e Remote Config conforme o campo `source`. Campos:
+Catálogo em `codigo/contratos/flags/flags.json` (um arquivo, versionado, revisado em PR); o IaC/CI sincroniza com AppConfig e Remote Config conforme o campo `source`. Campos:
+
+Implementado na primeira flag (ADR-0066, 2026-12-13): a pilha `flags` do CDK (`codigo/infra/lib/flags-stack.ts`) publica o catálogo como perfil `AWS.AppConfig.FeatureFlags` em `mfp-<env>-flags`; os serviços leem pelo `@mfp/service-kit/flags`; o `/api/flags` deste documento é a consulta pública `QRY-GetFeatureFlags` do `servico-identidade-familia` (`GET /api/family/v1/queries/GetFeatureFlags`), que só devolve as flags marcadas para clientes. Flag com `lockedOffIn` não pode ser publicada ligada naquele ambiente: o `cdk synth` falha.
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|

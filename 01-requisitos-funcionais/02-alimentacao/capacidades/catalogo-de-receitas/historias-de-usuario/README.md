@@ -29,6 +29,14 @@ Cenário: Catálogo vazio
   Então o app mostra "Nenhuma receita ainda" e o botão "Nova receita" (adultos)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista com filtro | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Busca por nome | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Catálogo vazio | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-RECEITA-002 — Ver receita
 
 **Como** membro, **quero** abrir uma receita e ver ingredientes, modo de preparo e macros, **para** cozinhá-la.
@@ -44,6 +52,13 @@ Cenário: Detalhe
 Cenário: Dependente com conta vinculada
   Então ele vê a receita, sem as ações de editar e excluir (decidido em 2026-12-07, PQ-026)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhe | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-RECEITA-003 — Criar receita
 
@@ -84,6 +99,17 @@ Cenário: Sem permissão
   Então "Nova receita" não é oferecido
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Receita válida | ali | and, ios, web | — | and, ios, web |
+| C02 Sem ingredientes | ali | and, ios, web | — | and, ios, web |
+| C03 Sem refeição marcada | ali | and, ios, web | — | and, ios, web |
+| C04 Receita em mais de uma refeição | — | and, ios, web | — | and, ios, web |
+| C05 Ingrediente inexistente | — | and, ios, web | — | and, ios, web |
+| C06 Sem permissão | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-RECEITA-004 — Editar receita
 
 **Como** membro adulto, **quero** alterar uma receita, **para** corrigi-la ou adaptá-la.
@@ -103,6 +129,13 @@ Cenário: Cardápios existentes
   E o app informa que o cardápio pode ser regenerado para usar a versão nova
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Alterar ingrediente | ali | and, ios, web | — | and, ios, web |
+| C02 Cardápios existentes | — | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-RECEITA-005 — Excluir receita
 
 **Como** membro adulto, **quero** excluir uma receita que a família não faz mais, **para** que ela não seja planejada.
@@ -121,6 +154,13 @@ Cenário: Receita em cardápio vigente
   E o cardápio já planejado continua mostrando a receita com os valores guardados
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Exclusão confirmada | ali | and, ios, web | — | and, ios, web |
+| C02 Receita em cardápio vigente | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-RECEITA-006 — Macros calculados da receita
 
 **Como** membro, **quero** que calorias e macros da receita sejam calculados dos ingredientes, **para** não digitá-los nem errar.
@@ -135,6 +175,13 @@ Cenário: Cálculo
 Cenário: Sem digitação manual
   Então o app não oferece campo para digitar os macros da receita
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cálculo | ali | — | — | — |
+| C02 Sem digitação manual | ali | — | — | — |
 
 ### RF-ALI-RECEITA-008 — Ingrediente numa medida do alimento
 
@@ -153,6 +200,13 @@ Cenário: Medida que o alimento não tem
   Então "colher de sopa" não aparece entre as medidas desse ingrediente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ingrediente em colher de sopa | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Medida que o alimento não tem | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-RECEITA-009 — Valores por ingrediente e nutrientes por porção
 
 **Como** membro, **quero** ver quanto cada ingrediente pesa nas calorias da receita, **para** saber o que mudar para deixá-la mais leve.
@@ -169,3 +223,11 @@ Cenário: Conteúdo por porção
 Cenário: Nutrientes por porção
   Quando "Marina" abre "Informação nutricional"
   Então vê a soma dos nutrientes dos ingredientes por porção, marcada como parcial se algum ingrediente não informa o nutriente
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo por porção | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Nutrientes por porção | ali | and, ios, web | and, ios, web | and, ios, web |
+

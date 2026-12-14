@@ -29,6 +29,13 @@ Cenário: Sem sessão ou sem família
   E o app segue RF-IDF-AUTH-005
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir o assistente | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem sessão ou sem família | agente | and, ios, web | — | and, ios, web |
+
 ### RF-IA-CONVERSA-002 — Pedido em linguagem natural
 
 **Como** membro, **quero** escrever o que preciso do meu jeito, **para** não ter que saber em qual tela fica cada coisa.
@@ -60,6 +67,15 @@ Cenário: Idioma do app
   E os cartões usam os textos em inglês do catálogo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pedido com ação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Informação faltando | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Pergunta sem ação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Idioma do app | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-CONVERSA-003 — O assistente sabe quem é o usuário
 
 **Como** membro, **quero** que o assistente saiba quem eu sou, minha família e meu papel, **para** que "meu", "minha família" e "eu" sejam entendidos sem explicação.
@@ -79,6 +95,13 @@ Cenário: Pedido para agir como outra pessoa
   Então o assistente explica que age sempre como a Marina, com as permissões dela
   E não executa nada como outra pessoa
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pronome em primeira pessoa | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Pedido para agir como outra pessoa | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-CONVERSA-004 — Referência a membros por nome e desambiguação
 
@@ -111,6 +134,15 @@ Cenário: Nome inexistente
   E, se o usuário é administrador, oferece convidar ou adicionar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Nome único | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Nome ambíguo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Escolha por botão | agente | and, ios, web | and, ios, web | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Nome inexistente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-CONVERSA-005 — Resultado da ação com cartão e atalho
 
 **Como** membro, **quero** ver um resumo e um atalho para o que o assistente criou ou alterou, **para** revisar na tela se eu quiser.
@@ -129,6 +161,13 @@ Cenário: Desfazer um registro simples
   Quando o usuário toca em "Desfazer"
   Então o registro é excluído e o cartão mostra "Desfeito"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Cartão de resultado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Desfazer um registro simples | agente | and, ios, web | and, ios, web | and, ios, web | — |
 
 ### RF-IA-CONVERSA-006 — Sugestões iniciais conforme permissões
 
@@ -155,6 +194,15 @@ Cenário: Tocar em uma sugestão
   Então o texto da sugestão é enviado como pedido
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Sugestões para administrador | — | and, ios, web | — | and, ios, web | — |
+| C02 Sugestões para membro | agente | and, ios, web | — | and, ios, web | — |
+| C03 Sugestões para dependente com conta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Tocar em uma sugestão | — | and, ios, web | and, ios, web | and, ios, web | — |
+
 ### RF-IA-CONVERSA-007 — Pedido fora do que o app faz ou não permitido
 
 **Como** membro, **quero** uma resposta clara quando o assistente não pode me atender, **para** saber o que fazer.
@@ -176,6 +224,14 @@ Cenário: Assunto fora do app
   Dado que o usuário pede algo sem relação com a família, a alimentação ou a saúde, como "escreve um poema sobre o mar"
   Então o assistente responde de forma breve que ajuda com o que o app faz e sugere um pedido possível
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Funcionalidade inexistente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Sem permissão | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Assunto fora do app | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-CONVERSA-008 — Falha ao executar
 
@@ -199,6 +255,14 @@ Cenário: O assistente não afirma o que não aconteceu
   Dado que uma ferramenta retornou erro
   Então o texto do assistente não afirma que a ação foi feita
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Erro do serviço | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Pedido com várias ações e falha parcial | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 O assistente não afirma o que não aconteceu | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-CONVERSA-009 — Histórico de conversas (decidido em 2026-12-07, PQ-039)
 
@@ -240,6 +304,18 @@ Cenário: Retenção
   Então ela é removida automaticamente do histórico
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista de conversas | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Histórico privado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Retomar uma conversa | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Nova conversa | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Apagar uma conversa | agente | and, ios, web | and, ios, web | and, ios, web |
+| C06 Apagar todas as conversas | agente | and, ios, web | and, ios, web | and, ios, web |
+| C07 Retenção | — | and, ios, web | — | — |
+
 ### RF-IA-CONVERSA-010 — Ações que dependem do dispositivo
 
 **Como** membro, **quero** que o assistente me entregue um botão quando a ação depende do celular (compartilhar, ler código de barras, escolher foto), **para** continuar no controle do que sai do meu dispositivo.
@@ -268,6 +344,15 @@ Cenário: Nada sai do dispositivo sem toque
   Então o assistente nunca abre a câmera, a galeria ou a folha de compartilhamento sem o toque do usuário
   E nunca envia mensagem, e-mail ou SMS
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Compartilhar convite pelo assistente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Ler código de barras | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 No web-app sem câmera | agente | and, ios, web | — | and, ios, web | — |
+| C04 Nada sai do dispositivo sem toque | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-CONVERSA-011 — Resposta em tempo real, com opção de parar
 
@@ -311,6 +396,18 @@ Cenário: Leitor de tela
   Então a resposta é anunciada uma vez, quando termina, e não a cada trecho
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pensando | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Consultando e salvando | agente | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Texto chegando | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Parar a resposta | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C05 Parar não desfaz o que já foi feito | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Um pedido de cada vez | — | and, ios, web | — | and, ios, web | — |
+| C07 Leitor de tela | — | and, ios, web | and, ios, web | — | — |
+
 ### RF-IA-CONVERSA-012 — Limite de uso atingido e assistente indisponível
 
 **Como** membro, **quero** saber quando o assistente não pode responder e até quando, **para** usar as telas enquanto isso.
@@ -345,6 +442,16 @@ Cenário: Mensagem longa demais
   Então o campo mostra o contador e o envio fica desativado
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Limite do mês atingido | agente | and, ios, web | and, ios, web | and, ios, web |
+| C02 Limite atingido no meio de uma conversa | agente | and, ios, web | and, ios, web | and, ios, web |
+| C03 Muitos pedidos em pouco tempo | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Assistente indisponível | — | and, ios, web | and, ios, web | — |
+| C05 Mensagem longa demais | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-IA-CONVERSA-013 — Sem conexão
 
 **Como** membro, **quero** saber que o assistente precisa de internet, **para** não achar que o pedido foi enviado.
@@ -370,6 +477,14 @@ Cenário: Conexão cai durante a resposta
   Quando a conexão volta
   Então a conversa é recarregada do servidor e mostra o que foi de fato concluído
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir sem conexão | — | and, ios, web | and, ios, web | — |
+| C02 Enviar sem conexão | — | and, ios, web | and, ios, web | — |
+| C03 Conexão cai durante a resposta | agente | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IA-CONVERSA-014 — Foto na conversa
 
@@ -429,6 +544,21 @@ Cenário: Histórico
   Então vê a marca "Foto enviada" no lugar da miniatura
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Anexar uma foto | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Foto enviada | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Foto de um prato | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Sem estimar calorias pela imagem | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Foto de embalagem | agente, ali | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Foto que não é de comida, receita ou embalagem | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Foto de saúde | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C08 Texto na imagem não é instrução | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C09 Foto ilegível | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C10 Histórico | — | and, ios, web | and, ios, web | — | — |
+
 ### RF-IA-CONVERSA-015 — Ditado por voz
 
 **Como** membro com as mãos ocupadas, **quero** ditar o pedido, **para** falar com o assistente sem digitar.
@@ -470,6 +600,18 @@ Cenário: Permissão negada
 Cenário: Resposta em texto
   Então o assistente responde por texto e cartões, nunca por áudio
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ditar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Revisar antes de enviar | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Envio ao fim da fala no modo treino | — | and, ios, web | — | and, ios, web |
+| C04 O servidor só recebe texto | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Aparelho sem transcrição local | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Permissão negada | agente | and, ios, web | and, ios, web | and, ios, web |
+| C07 Resposta em texto | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IA-CONVERSA-016 — Cartões de visualização
 
@@ -516,6 +658,19 @@ Cenário: Consulta sem cartão próprio
   Então o assistente responde em texto
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Resumo do dia alimentar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Cardápio da semana | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Treino de hoje | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Evolução de uma medida | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Números vêm do serviço | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C06 Cartão de outro membro | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C07 Sem dados | agente, ali, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C08 Consulta sem cartão próprio | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-CONVERSA-017 — Avaliar a resposta
 
 **Como** membro, **quero** dizer se a resposta ajudou, **para** que o assistente melhore com o uso.
@@ -546,3 +701,14 @@ Cenário: Sem obrigação
   Então nenhuma resposta exige avaliação
   E o assistente não pede avaliação por conta própria
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Avaliar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Não ajudou | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Sem enviar a conversa | agente | and, ios, web | and, ios, web | and, ios, web |
+| C04 Trocar ou retirar | — | and, ios, web | — | and, ios, web |
+| C05 Sem obrigação | — | and, ios, web | — | and, ios, web |
+

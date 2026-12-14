@@ -34,6 +34,19 @@ export interface CognitoSessionProviderOptions {
   readonly now?: () => number;
   /** Refreshes when less than this remains before expiry. Default 60 s. */
   readonly refreshSkewMs?: number;
+  /**
+   * Region of the user pool, for the password sign-in of E2E test accounts (ADR-0066). Default: read from a Cognito
+   * prefix domain (`<prefix>.auth.<region>.amazoncognito.com`); without a region the password sign-in is not offered.
+   */
+  readonly region?: string;
+}
+
+/** `AuthenticationResult` of the Cognito API (`InitiateAuth`). */
+interface ApiAuthenticationResult {
+  readonly AccessToken?: string;
+  readonly IdToken?: string;
+  readonly RefreshToken?: string;
+  readonly ExpiresIn?: number;
 }
 
 interface PendingLogin {
@@ -52,7 +65,7 @@ interface TokenResponse {
 const PENDING_KEY = 'mfp.auth.pending';
 
 export class AuthError extends Error {
-  readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error';
+  readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error' | 'invalid-credentials';
 
   constructor(code: AuthError['code'], message: string) {
     super(message);
@@ -69,7 +82,28 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   const now = options.now ?? Date.now;
   const skew = options.refreshSkewMs ?? 60_000;
   let refreshToken: string | null = null;
+  // Tokens of the password sign-in come from the Cognito API and are refreshed through it, not through /oauth2/token.
+  let refreshThroughApi = false;
   let refreshing: Promise<string | null> | null = null;
+  const region = options.region ?? /\.auth\.([a-z0-9-]+)\.amazoncognito\.com$/.exec(new URL(options.domain).hostname)?.[1];
+
+  /** `InitiateAuth` of the Cognito API: public, no AWS credentials, allowed to browsers (CORS). */
+  const initiateAuth = async (flow: 'USER_PASSWORD_AUTH' | 'REFRESH_TOKEN_AUTH', parameters: Record<string, string>): Promise<TokenResponse> => {
+    const response = await doFetch(`https://cognito-idp.${region}.amazonaws.com/`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-amz-json-1.1', 'x-amz-target': 'AWSCognitoIdentityProviderService.InitiateAuth' },
+      body: JSON.stringify({ AuthFlow: flow, ClientId: options.clientId, AuthParameters: parameters }),
+    });
+    const result = response.ok ? ((await response.json()) as { AuthenticationResult?: ApiAuthenticationResult }).AuthenticationResult : undefined;
+    // A challenge (new password, MFA) is not a session either: test accounts have none.
+    if (!result?.AccessToken) throw new AuthError('invalid-credentials', 'The sign-in was refused.');
+    return {
+      access_token: result.AccessToken,
+      expires_in: result.ExpiresIn ?? 3600,
+      ...(result.IdToken ? { id_token: result.IdToken } : {}),
+      ...(result.RefreshToken ? { refresh_token: result.RefreshToken } : {}),
+    };
+  };
 
   const tokenRequest = async (body: Record<string, string>): Promise<TokenResponse> => {
     const response = await doFetch(new URL('/oauth2/token', options.domain), {
@@ -98,7 +132,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return null;
     }
     try {
-      const tokens = await tokenRequest({ grant_type: 'refresh_token', refresh_token: refreshToken });
+      const tokens = refreshThroughApi
+        ? await initiateAuth('REFRESH_TOKEN_AUTH', { REFRESH_TOKEN: refreshToken })
+        : await tokenRequest({ grant_type: 'refresh_token', refresh_token: refreshToken });
       return applyTokens(tokens, store.getSnapshot().session).accessToken;
     } catch {
       refreshToken = null;
@@ -157,9 +193,20 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
         redirect_uri: options.redirectUri,
         code_verifier: pending.verifier,
       });
+      refreshThroughApi = false;
       applyTokens(tokens, null);
       return { returnTo: pending.returnTo };
     },
+
+    ...(region
+      ? {
+          async signInWithPassword(email: string, password: string) {
+            const tokens = await initiateAuth('USER_PASSWORD_AUTH', { USERNAME: email.trim(), PASSWORD: password });
+            refreshThroughApi = true;
+            applyTokens(tokens, null);
+          },
+        }
+      : {}),
 
     async signOut() {
       refreshToken = null;

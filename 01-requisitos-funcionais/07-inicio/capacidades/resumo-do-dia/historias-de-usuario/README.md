@@ -59,6 +59,19 @@ Cenário: Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)
   Então o app abre o próprio perfil em Família
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Bom dia | and, ios, web | and, ios, web | and, ios, web | — | depende da hora do aparelho, fora do E2E |
+| C02 Boa tarde | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C03 Boa noite | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C04 Madrugada ainda é noite | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C05 Vale o horário de onde o membro está | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C06 A saudação muda com o Início aberto | — | and, ios, web | and, ios, web | — | — |
+| C07 Data por extenso no idioma do app | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | — | and, ios, web | — | and, ios, web | — |
+
 ### RF-INI-RESUMO-002 — Pilha de avisos que pedem ação
 
 **Como** membro, **quero** ver em destaque o que está esperando uma decisão minha, um de cada vez, e poder passar para o próximo, **para** resolver sem procurar em cada área nem ver uma lista longa.
@@ -102,6 +115,17 @@ Cenário: Nada pendente
   Dado que não há nada esperando decisão de quem está usando
   Então o Início não mostra a pilha de avisos
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cardápio da semana em rascunho | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Pilha com mais de um aviso | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Dispensar mostra o próximo | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Resolver mostra o próximo | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Aviso dispensado não volta enquanto o item for o mesmo (decidido em 2026-12-10, INI-P-07) | — | and, ios, web | and, ios, web | — |
+| C06 Nada pendente | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-INI-RESUMO-003 — Próxima refeição da família
 
@@ -151,6 +175,19 @@ Cenário: Semana sem cardápio
   Então o cartão da próxima refeição não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Refeição da janela atual | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C02 Troca de janela | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C03 Jantar até as 22h | and, ios, web | and, ios, web | and, ios, web | — | depende da hora do aparelho, fora do E2E |
+| C04 Refeição da janela que não está no cardápio | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C07 Cardápio ainda em rascunho | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C08 Semana sem cardápio | — | and, ios, web | and, ios, web | and, ios, web | — |
+
 ### RF-INI-RESUMO-004 — Próximo treino de quem está usando
 
 **Como** membro com plano de treino, **quero** ver meu próximo treino, **para** me organizar para ele.
@@ -177,6 +214,14 @@ Cenário: Só o próprio treino
   Então ele não vê o treino da Jessica no Início
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Próximo treino | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem plano de treino | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Só o próprio treino | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-RESUMO-005 — Atalho para o assistente
 
 **Como** membro, **quero** pedir algo ao assistente direto do Início, **para** não ter de trocar de destino antes de começar.
@@ -194,6 +239,12 @@ Cenário: Abrir o assistente pelo Início
   E a navegação marca Assistente como destino atual
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir o assistente pelo Início | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-INI-RESUMO-006 — Sem módulos "em breve" no app (decidido em 2026-12-10, INI-P-04)
 
 **Como** membro, **quero** que o Início mostre só o que eu posso usar, **para** não tocar em algo que ainda não existe.
@@ -209,6 +260,12 @@ Cenário: Módulos futuros não aparecem
   Dado que calendário e tarefas ainda não foram lançados
   Então o Início não mostra cartões nem atalhos para eles
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Módulos futuros não aparecem | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-INI-RESUMO-007 — Carregamento, erro e sem conexão (decidido em 2026-12-10, INI-P-05)
 
@@ -251,6 +308,16 @@ Cenário: Carregando pela primeira vez
   Então cada cartão mostra um espaço reservado, sem pular de lugar quando o conteúdo chega
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Um cartão falha, os outros continuam | — | and, ios, web | and, ios, web | — |
+| C02 Sem conexão | — | and, ios, web | and, ios, web | — |
+| C03 Abrir já mostra o que estava guardado | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Ação sem conexão | — | and, ios, web | and, ios, web | — |
+| C05 Carregando pela primeira vez | — | and, ios, web | and, ios, web | — |
+
 ### RF-INI-RESUMO-008 — Layout por tamanho de tela
 
 **Como** membro que usa o app no celular, no tablet ou no computador, **quero** que o Início aproveite o espaço da tela, **para** ver mais de uma vez.
@@ -271,3 +338,11 @@ Cenário: Tablet e computador
   Dado que a janela tem a largura expanded ou maior
   Então os cartões ficam em duas colunas, mantendo a mesma ordem de leitura
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Celular | — | and, ios, web | and, ios, web | — |
+| C02 Tablet e computador | — | and, ios, web | and, ios, web | — |
+

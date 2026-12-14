@@ -23,6 +23,7 @@ export const testConfig: Config = {
   tokenCipher: 'local',
   inviteTokenKmsKeyId: undefined,
   inviteTokenLocalKey: undefined,
+  testAccounts: undefined,
 };
 
 export interface Persona {

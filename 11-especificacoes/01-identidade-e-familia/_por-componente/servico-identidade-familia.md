@@ -52,4 +52,8 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 31 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | implementada | pronta |  |
 | 33 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | implementada | pronta |  |
-| 34 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 34 | RF-IDF-TESTE-001 | Criar conta de teste por API | [spec](../login-de-teste/RF-IDF-TESTE-001/servico-identidade-familia.md) | a fazer | pronta |  |
+| 35 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 36 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 37 | RF-IDF-TESTE-004 | Apagar contas de teste | [spec](../login-de-teste/RF-IDF-TESTE-004/servico-identidade-familia.md) | a fazer | pronta |  |
+| 38 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | a fazer | pronta |  |

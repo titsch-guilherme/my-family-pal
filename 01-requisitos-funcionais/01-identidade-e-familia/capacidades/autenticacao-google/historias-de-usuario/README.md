@@ -33,6 +33,14 @@ Cenário: Fim da splash com sessão
   Então o app mostra o destino definido em RF-IDF-AUTH-005, sem passar pela introdução
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Abertura do app no Android ou iOS | — | — | — | and, ios | splash do sistema, fora das capturas de componente |
+| C02 Fim da splash sem sessão | — | and, ios | — | and, ios | — |
+| C03 Fim da splash com sessão | — | and, ios | — | and, ios | — |
+
 ### RF-IDF-AUTH-002 — Tela de introdução
 
 **Como** visitante, **quero** uma tela de introdução simples, com um único jeito de entrar, **para** começar sem precisar decidir nada.
@@ -53,6 +61,13 @@ Cenário: Não há outros meios de entrada
   Dado que o visitante está na tela de introdução
   Então não há campos de e-mail e senha, nem botões de outros provedores, nem opção de cadastro separada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da introdução | — | and, ios | and, ios | and, ios |
+| C02 Não há outros meios de entrada | — | and, ios | and, ios | — |
 
 ### RF-IDF-AUTH-003 — Entrar com conta Google
 
@@ -75,6 +90,13 @@ Cenário: Mesma conta em outro dispositivo
   Então ele é reconhecido como o mesmo usuário e vê a mesma família e os mesmos dados
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Login bem-sucedido | — | and, ios | and, ios | — | tela do Google fora do E2E (ADR-0066) |
+| C02 Mesma conta em outro dispositivo | id-fam | id-fam | — | — | — |
+
 ### RF-IDF-AUTH-004 — Criação da conta no primeiro acesso
 
 **Como** visitante que entra pela primeira vez, **quero** que minha conta seja criada com os dados da conta Google, **para** não preencher cadastro.
@@ -89,6 +111,12 @@ Cenário: Primeiro login de uma conta Google
   E nenhum formulário adicional de cadastro é exibido
   E nenhuma família é criada automaticamente
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Primeiro login de uma conta Google | id-fam | id-fam | — | — |
 
 ### RF-IDF-AUTH-005 — Destino após o login (decidido em 2026-12-07, PQ-022)
 
@@ -115,6 +143,14 @@ Cenário: Usuário sem família e sem convite
   Então o app mostra a tela "Criar sua família" (RF-IDF-FAMILIA-001)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Usuário que já participa de uma família | and, ios, web, id-fam | — | — | and, ios, web |
+| C02 Login iniciado pelo aceite de convite | — | and, ios, web | — | and, ios, web |
+| C03 Usuário sem família e sem convite | and, ios, web | — | and, ios, web | and, ios, web |
+
 ### RF-IDF-AUTH-006 — Sessão mantida entre aberturas
 
 **Como** usuário, **quero** continuar conectado ao reabrir o app, **para** não precisar entrar toda vez.
@@ -134,6 +170,13 @@ Cenário: Sessão expirada ou revogada
   Então o app mostra a tela de introdução
   E, após novo login, volta ao Início da família
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Reabrir o app com sessão válida | — | and, ios | — | and, ios |
+| C02 Sessão expirada ou revogada | and, ios | and, ios | — | — |
 
 ### RF-IDF-AUTH-007 — Login cancelado ou com falha
 
@@ -155,6 +198,13 @@ Cenário: Falha de rede ou do provedor
   E nenhuma conta parcial é criada
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Usuário cancela a tela do Google | — | and, ios | — | — | tela do Google fora do E2E (ADR-0066) |
+| C02 Falha de rede ou do provedor | — | and, ios | and, ios | — | — |
+
 ### RF-IDF-AUTH-008 — Sair da conta
 
 **Como** usuário, **quero** sair da minha conta no dispositivo, **para** proteger meus dados ou trocar de conta.
@@ -174,6 +224,13 @@ Cenário: Sair da conta não é sair da família
   Quando ele entra de novo com a mesma conta Google
   Então ele continua membro da mesma família, com o mesmo papel
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Sair da conta | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sair da conta não é sair da família | — | and, ios, web | — | and, ios, web |
 
 ### RF-IDF-AUTH-009 — Login no web-app
 
@@ -204,6 +261,14 @@ Cenário: Mesma regra de destino
   Dado que o visitante entrou com Google no web-app
   Então o destino segue RF-IDF-AUTH-005
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Acesso ao web-app sem sessão em qualquer ambiente | — | web | web | web |
+| C02 Conta não convidada no ambiente dev | — | web | web | — |
+| C03 Mesma regra de destino | web | — | — | web |
 
 ### RF-IDF-AUTH-010 — Excluir conta
 
@@ -237,6 +302,15 @@ Cenário: Dependente com conta vinculada
   Então a opção "Excluir conta" não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Itens no perfil | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Excluir conta | id-fam | and, ios, web, id-fam | and, ios, web | and, ios, web |
+| C03 Único administrador ou único adulto ativo | id-fam | and, ios, web, id-fam | and, ios, web | and, ios, web |
+| C04 Dependente com conta vinculada | id-fam | and, ios, web | — | — |
+
 ### RF-IDF-AUTH-011 — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
 
 **Como** produto, **quero** que o usuário aceite os Termos de Uso e a Política de Privacidade no primeiro acesso, **para** ter o consentimento registrado antes de tratar dados.
@@ -260,3 +334,12 @@ Cenário: Nova versão dos termos
   Quando o usuário abre o app
   Então ele precisa aceitar a nova versão para continuar
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Primeiro acesso | id-fam | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Não aceita | — | and, ios, web | — | and, ios, web | — |
+| C03 Nova versão dos termos | id-fam | and, ios, web | — | — | exige publicar outra versão dos termos, fora do E2E |
+

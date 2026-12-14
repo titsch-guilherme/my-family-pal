@@ -109,7 +109,7 @@ Padrão de apresentação: estado do servidor no TanStack Query (o "ViewModel" �
 | `/api/<servico>/v1/commands/<Nome>` | `command()` → `POST` com `Authorization: Bearer`, `Idempotency-Key`, `X-Correlation-Id`, `traceparent`; mesmo domínio (sem CORS) |
 | `/api/<servico>/v1/queries/<Nome>` | `query()` → `GET` com parâmetros em query string |
 | `/agent/v1/...` | cliente `agent` (timeout 60 s); streaming (SSE ou chunked, ADR-0007) a implementar no remote `assistant` |
-| `/api/flags` | Flags avaliadas (ADR-0013); o `config.json` só traz valores iniciais |
+| `/api/family/v1/queries/GetFeatureFlags` | Flags avaliadas (ADR-0013, `QRY-GetFeatureFlags`; o `/api/flags` provisório); o `config.json` só traz valores iniciais |
 
 Erros RFC 9457 viram `HttpError` (`kind`, `status`, `problem`, `correlationId`).
 

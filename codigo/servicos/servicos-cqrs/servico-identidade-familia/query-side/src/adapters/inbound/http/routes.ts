@@ -1,3 +1,4 @@
+import FLAG_CATALOG from '@mfp/contracts/flags/flags.json' with { type: 'json' };
 import GetFamily from '@mfp/contracts/family/queries/GetFamily.v1.json' with { type: 'json' };
 import GetInviteShareLink from '@mfp/contracts/family/queries/GetInviteShareLink.v1.json' with { type: 'json' };
 import GetInvitePreview from '@mfp/contracts/family/queries/GetInvitePreview.v1.json' with { type: 'json' };
@@ -6,6 +7,7 @@ import GetMyContext from '@mfp/contracts/family/queries/GetMyContext.v1.json' wi
 import ListFamilyMembers from '@mfp/contracts/family/queries/ListFamilyMembers.v1.json' with { type: 'json' };
 import ListPendingInvites from '@mfp/contracts/family/queries/ListPendingInvites.v1.json' with { type: 'json' };
 import { queryRoutePath, registerQuery, type Actor, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
+import { clientFlags, type CatalogFlag, type FlagClient } from '@mfp/service-kit/flags';
 import type { QueryHandlers } from '../../../application/queries.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 
@@ -13,7 +15,7 @@ import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 const paramsSchema = (contract: { properties: { params: object } }): JsonSchema => contract.properties.params as JsonSchema;
 
 /** HTTP input adapter: one route per contract in `codigo/contratos/family/queries`. No business rule here. */
-export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): void => {
+export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers, flags: FlagClient): void => {
   const query = <P>(name: string, contract: { properties: { params: object } }, handle: (actor: Actor, params: P) => Promise<unknown>) =>
     registerQuery<P, unknown>(app, {
       slug: SERVICE_SLUG,
@@ -44,6 +46,21 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     handler: async (request, reply) => {
       const result = await handlers.getInvitePreview(request.query as { inviteToken: string });
       return reply.status(200).header('cache-control', 'no-store').send(result);
+    },
+  });
+
+  // QRY-GetFeatureFlags (ADR-0013, ADR-0066): public, no personal data. Only the catalog flags marked for clients,
+  // evaluated here; a flag the server cannot read answers with its default. Clients may cache it for a minute.
+  app.route({
+    method: 'GET',
+    url: queryRoutePath({ slug: SERVICE_SLUG, major: API_MAJOR, name: 'GetFeatureFlags' }),
+    onRequest: (request, _reply, done) => {
+      request.operation = 'GetFeatureFlags';
+      done();
+    },
+    handler: async (_request, reply) => {
+      const result = { flags: await clientFlags(FLAG_CATALOG.flags as readonly CatalogFlag[], flags) };
+      return reply.status(200).header('cache-control', 'public, max-age=60').send(result);
     },
   });
 };

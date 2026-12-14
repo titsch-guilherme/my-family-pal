@@ -4,6 +4,7 @@ import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.remember
@@ -288,7 +289,8 @@ fun MfpEmptyState(
 // ---------------------------------------------------------------------------------------------- Field
 
 /** Tipos de entrada do Field. Números usam teclado numérico e a unidade aparece dentro do campo. */
-enum class MfpFieldKind { Text, Integer, Decimal, Email, Search, LongText }
+/** `Password`: hidden characters and the password keyboard (sign-in of E2E test accounts in the dev build, ADR-0066). */
+enum class MfpFieldKind { Text, Integer, Decimal, Email, Search, LongText, Password }
 
 /** Field error glyph of the approved Field: circle with `M12 8v5M12 16h.01`. */
 private val FieldErrorGlyph: ImageVector by lazy { mfpStrokeIcon("FieldError", "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM12 8v5M12 16h.01") }
@@ -371,7 +373,9 @@ fun MfpField(
             singleLine = singleLine,
             minLines = if (singleLine) 1 else 3,
             interactionSource = interaction,
+            visualTransformation = if (kind == MfpFieldKind.Password) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = when (kind) {
+                MfpFieldKind.Password -> KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false)
                 MfpFieldKind.Integer -> KeyboardOptions(keyboardType = KeyboardType.Number)
                 MfpFieldKind.Decimal -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 MfpFieldKind.Email -> KeyboardOptions(keyboardType = KeyboardType.Email)

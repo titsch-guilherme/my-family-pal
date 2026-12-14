@@ -19,6 +19,21 @@ export interface Config {
   readonly tokenCipher: 'kms' | 'local';
   readonly inviteTokenKmsKeyId: string | undefined;
   readonly inviteTokenLocalKey: string | undefined;
+  /** E2E test accounts (ADR-0066): `undefined` where the capability does not exist (always in prod). */
+  readonly testAccounts: TestAccountsConfig | undefined;
+}
+
+export interface TestAccountsConfig {
+  /**
+   * Secret compared with the `x-mfp-test-key` header (RN-IDF-TESTE-003). Empty while `keySecretId` is still to be
+   * read: `withTestAccountKey` (main/secrets.ts) fills it at the cold start.
+   */
+  readonly key: string;
+  /** Secrets Manager id of the key: the only source outside local/test, so the value is never a Lambda variable. */
+  readonly keySecretId?: string;
+  /** `cognito`: the environment's user pool; `memory`: local/test only. */
+  readonly directory: 'cognito' | 'memory';
+  readonly userPoolId: string | undefined;
 }
 
 /** Placeholder version until the texts exist (PQ-051); the clients send the version they showed. */
@@ -41,6 +56,32 @@ const tokenCipherConfig = (vars: Readonly<Record<string, string | undefined>>, l
   return { tokenCipher, inviteTokenKmsKeyId: vars.INVITE_TOKEN_KMS_KEY_ID, inviteTokenLocalKey: vars.INVITE_TOKEN_LOCAL_KEY };
 };
 
+export const MIN_TEST_KEY_LENGTH = 32;
+
+/**
+ * E2E test accounts exist only with `TEST_ACCOUNTS=enabled`, which prod refuses to start with (RN-IDF-TESTE-004):
+ * the infrastructure never sets it there, and this is the second lock.
+ */
+const testAccountsConfig = (vars: Readonly<Record<string, string | undefined>>, env: string, local: boolean): TestAccountsConfig | undefined => {
+  if (vars.TEST_ACCOUNTS === undefined || vars.TEST_ACCOUNTS === 'disabled') return undefined;
+  if (vars.TEST_ACCOUNTS !== 'enabled') throw new Error(`Invalid TEST_ACCOUNTS: ${vars.TEST_ACCOUNTS}`);
+  if (env === 'prod') throw new Error('TEST_ACCOUNTS=enabled is refused in prod (ADR-0066).');
+  const userPoolId = vars.USER_POOL_ID;
+  if (!userPoolId && !local) throw new Error('USER_POOL_ID is required with TEST_ACCOUNTS=enabled.');
+  const directory = userPoolId ? 'cognito' : 'memory';
+  const keySecretId = vars.TEST_ACCOUNT_KEY_SECRET_ID;
+  if (!local) {
+    // In AWS the key is read from Secrets Manager at the cold start; a key in a variable would show in the console.
+    if (vars.TEST_ACCOUNT_KEY !== undefined) throw new Error('TEST_ACCOUNT_KEY is only allowed in local/test; use TEST_ACCOUNT_KEY_SECRET_ID.');
+    if (!keySecretId) throw new Error('TEST_ACCOUNT_KEY_SECRET_ID is required with TEST_ACCOUNTS=enabled.');
+    return { key: '', keySecretId, directory, userPoolId };
+  }
+  if (keySecretId) return { key: '', keySecretId, directory, userPoolId };
+  const key = vars.TEST_ACCOUNT_KEY ?? '';
+  if (key.length < MIN_TEST_KEY_LENGTH) throw new Error(`TEST_ACCOUNT_KEY needs at least ${MIN_TEST_KEY_LENGTH} characters with TEST_ACCOUNTS=enabled.`);
+  return { key, directory, userPoolId };
+};
+
 /** Reads the environment configuration (Lambda variables set in IaC) and validates dangerous combinations. */
 export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
   const env = vars.SERVICE_ENV ?? 'local';
@@ -61,5 +102,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     termsVersion: vars.TERMS_VERSION ?? DEFAULT_TERMS_VERSION,
     inviteBaseUrl: vars.INVITE_BASE_URL ?? INVITE_ORIGINS[env] ?? INVITE_ORIGINS.dev ?? '',
     ...tokenCipherConfig(vars, local),
+    testAccounts: testAccountsConfig(vars, env, local),
   };
 };

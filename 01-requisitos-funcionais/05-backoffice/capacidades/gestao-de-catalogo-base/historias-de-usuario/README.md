@@ -30,6 +30,14 @@ Cenário: Exportar o resultado
   Então recebe um arquivo no mesmo formato aceito pelos lotes
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Busca por código de barras | — | admin, ali | admin | admin |
+| C02 Filtros | — | admin | admin | admin |
+| C03 Exportar o resultado | — | admin, ali, mcp | — | admin |
+
 ### RF-BKO-CATBASE-002 — Enviar um lote e ver a prévia
 
 **Como** curador, **quero** enviar milhares de alterações de uma vez e ver o efeito antes, **para** atualizar o catálogo sem medo de estragar.
@@ -55,6 +63,16 @@ Cenário: Fora do modelo
   Quando o arquivo não segue o modelo (coluna obrigatória ausente)
   Então o lote é recusado com o nome da coluna que falta
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Prévia | ali, mcp | admin | — | admin |
+| C02 Antes e depois | — | admin | admin | admin |
+| C03 Nada muda na prévia | — | admin | — | admin |
+| C04 Arquivo grande demais | ali, mcp | admin | — | admin |
+| C05 Fora do modelo | ali, mcp | admin | — | admin |
 
 ### RF-BKO-CATBASE-003 — Aplicar o lote e acompanhar o processamento
 
@@ -86,6 +104,16 @@ Cenário: Aplicar de novo
   Então a segunda vez responde com o lote já aplicado, sem repetir nada
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Aplicar | — | admin | admin | admin |
+| C02 Relatório | ali, mcp | admin | — | admin |
+| C03 Prévia vencida | — | admin | admin | — |
+| C04 Catálogo mudou desde a prévia | ali, mcp | admin | — | admin |
+| C05 Aplicar de novo | — | admin | — | admin |
+
 ### RF-BKO-CATBASE-004 — Desativar, reativar e verificar itens em lote
 
 **Como** curador, **quero** desativar, reativar ou marcar como verificados muitos itens de uma vez, **para** limpar o catálogo e conferir os rótulos em volume.
@@ -105,6 +133,14 @@ Cenário: Verificar em lote
 Cenário: Sem exclusão
   Então nenhum lote apaga um item definitivamente
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Desativar em lote | — | admin | — | admin |
+| C02 Verificar em lote | — | admin | admin | admin |
+| C03 Sem exclusão | ali, mcp | admin | — | admin |
 
 ### RF-BKO-CATBASE-005 — Corrigir um item pela tela
 
@@ -127,6 +163,14 @@ Cenário: Selo cai ao editar valores
   Quando "Caio" muda um valor nutricional sem marcar "Conferido no rótulo"
   Então o item perde o selo "Verificado"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Corrigir | ali, mcp | admin | admin | admin |
+| C02 Alimento já copiado pela família | — | admin | — | admin |
+| C03 Selo cai ao editar valores | — | admin | admin | admin |
 
 ### RF-BKO-CATBASE-006 — Revisar sugestões de produtos das famílias
 
@@ -152,6 +196,15 @@ Cenário: Em lote
   Então elas passam por prévia e aplicação como um lote
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Aprovar | ali | admin, ali | — | admin |
+| C02 Duplicata | — | admin | — | admin |
+| C03 Sem identificação | — | admin | admin | admin |
+| C04 Em lote | — | mcp, ali | — | — |
+
 ### RF-BKO-CATBASE-007 — Desfazer um lote aplicado
 
 **Como** curador, **quero** desfazer um lote que saiu errado, **para** voltar o catálogo ao que era sem corrigir item por item.
@@ -174,6 +227,14 @@ Cenário: Prazo
   Então a opção de desfazer não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Desfazer | ali | admin, ali, mcp | — | admin |
+| C02 Item mudou depois do lote | — | admin | admin | admin |
+| C03 Prazo | — | admin | admin | — |
+
 ### RF-BKO-CATBASE-008 — Histórico do item e dos lotes
 
 **Como** curador, **quero** ver quem mudou o quê em cada item e em cada lote, **para** rastrear correções.
@@ -189,3 +250,11 @@ Cenário: Lista de lotes
   Quando abre "Lotes"
   Então vê cada lote com quem enviou, quando, canal, estado (em prévia, aplicado, desfeito, vencido) e o resumo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Histórico do item | — | admin, ali | admin | admin |
+| C02 Lista de lotes | — | admin, ali, mcp | admin | admin |
+

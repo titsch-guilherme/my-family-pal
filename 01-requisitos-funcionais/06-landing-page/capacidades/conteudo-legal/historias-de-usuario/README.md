@@ -47,6 +47,16 @@ Cenário: Texto provisório identificado
   E o lançamento em prod exige a versão aprovada (RN-LND-LEGAL-002)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Página pública | — | land | land | land |
+| C02 Seção sobre dependentes | — | and, ios, land, web | land | and, ios, web |
+| C03 Idiomas | land | land | — | land |
+| C04 Mesmo comportamento em todos os ambientes | — | land | — | land |
+| C05 Texto provisório identificado | — | land | land | land |
+
 ### RF-LND-LEGAL-002 — Termos de uso públicos
 
 **Como** visitante ou usuário, **quero** ler os Termos de uso numa página pública, **para** saber as regras de uso antes de aceitá-las no primeiro acesso.
@@ -69,6 +79,13 @@ Cenário: Link do aceite no primeiro acesso
   Quando ele toca em "Termos de uso"
   Então a página pública dos Termos de uso abre na versão que ele está aceitando
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Página pública | — | land | land | land |
+| C02 Link do aceite no primeiro acesso | — | and, ios, web | land | and, ios, web |
 
 ### RF-LND-LEGAL-003 — Versão e data de vigência dos textos legais
 
@@ -93,6 +110,14 @@ Cenário: Resumo das mudanças
   Dado que existe uma versão anterior
   Então a página mostra um resumo do que mudou em relação a ela
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Versão visível | — | land | land | land |
+| C02 Mesma versão nos canais | id-fam | land | — | land |
+| C03 Resumo das mudanças | — | land | land | land |
 
 ### RF-LND-LEGAL-004 — Página pública de exclusão de conta
 
@@ -131,6 +156,16 @@ Cenário: Sem acesso à conta Google
   Então a página mostra o contato público support@my-family-pal.com para pedir a exclusão
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da página | land, web | land, web | land, web | land, web |
+| C02 Excluir pelo navegador | — | land, web | — | land, web |
+| C03 A página não exclui nada | land, web | land, web | — | land, web |
+| C04 Perfil de dependente | land, web | land, web | land, web | land, web |
+| C05 Sem acesso à conta Google | land, web | land, web | land, web | land, web |
+
 ### RF-LND-LEGAL-005 — Endereços legais estáveis para apps e lojas
 
 **Como** equipe do produto, **quero** endereços fixos para privacidade, termos e exclusão de conta, **para** informá-los nas fichas das lojas e nos apps sem que quebrem a cada versão.
@@ -154,3 +189,12 @@ Cenário: Endereço mudou
 Cenário: Indexação
   Então as páginas legais de prod podem ser indexadas por buscadores e aparecem no sitemap
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Endereços publicados | and, ios, land, web | — | — | — |
+| C02 Endereço mudou | — | land | — | land |
+| C03 Indexação | land | — | — | land |
+

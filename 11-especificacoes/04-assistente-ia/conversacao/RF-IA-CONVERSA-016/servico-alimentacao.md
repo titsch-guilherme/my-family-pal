@@ -59,20 +59,21 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Resumo do dia alimentar | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C02 Cardápio da semana | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C03 Treino de hoje | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C04 Evolução de uma medida | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C05 Números vêm do serviço | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C06 Cartão de outro membro | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C07 Sem dados | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
-| C08 Consulta sem cartão próprio | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C01 Resumo do dia alimentar | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C02 Cardápio da semana | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C03 Treino de hoje | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C04 Evolução de uma medida | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C05 Números vêm do serviço | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C06 Cartão de outro membro | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C07 Sem dados | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
+| C08 Consulta sem cartão próprio | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ia-conversa-016.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-CONVERSA-016] <título do cenário>`, para `grep -r RF-IA-CONVERSA-016 codigo/` achar todos.
 
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-016.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CONVERSA-016 --componentes ali,sau,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.

@@ -7,11 +7,12 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { NoLocalModeGuard } from '../aspects/no-local-mode-guard.ts';
 import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
-import { validate, type EnvConfig } from '../envs/_schema.ts';
+import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
+import { FlagsStack } from '../lib/flags-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
@@ -70,8 +71,10 @@ const observability = stack('observability', 'observability', 'platform', 'inter
 const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
   new IdentidadeFamiliaDataStack(app, id, config, data.key, { env }),
 );
+// Operational feature flags (ADR-0013): AWS AppConfig, with the values of `codigo/contratos/flags/flags.json`.
+const flags = stack('flags', 'service', 'platform', 'internal', (id) => new FlagsStack(app, id, config, { env }));
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
-  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable }),
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -87,6 +90,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    flags,
+    userPool: identity.userPool,
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -156,7 +161,8 @@ const monitoring = stack('monitoring', 'observability', 'platform', 'internal', 
 );
 monitoring.addDependency(api);
 
-const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+// Hidden modules (envs/<env>.ts `webApp.hiddenModules`, ADR-0051) are neither in config.json nor published.
+const remotes = launchedWebAppModules(config);
 const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '' };
 // CloudWatch RUM (ADR-0012): the app monitor of each web app; public PutRumEvents (resource policy), no identity pool.
 type RumIds = Readonly<Record<RumApp, string>>;
@@ -215,12 +221,12 @@ const previewAuth = (scope: import('constructs').Construct) => ({
 
 const previewRum = (scope: import('constructs').Construct): RumIds => ({
   'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
-  // prod's preview serves no web-app: no parameter that nothing would read.
+  // A preview without the web-app reads no parameter that nothing would use.
   'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
 });
 
 // Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification), in the pipeline of both
-// environments: dev with the web-app, prod with the landing only, on the apex (approved 2026-12-13).
+// environments, with the landing and the web-app: dev on its own zone, prod on the apex (approved 2026-12-13, DEC-166).
 if (config.preview && (config.preview.inPipeline || flag('preview'))) {
   const host = new URL(config.domain.origin).hostname;
   const preview = stack('preview', 'edge', 'platform', 'public', (id) =>

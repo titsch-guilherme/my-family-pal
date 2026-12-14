@@ -33,6 +33,14 @@ Cenário: Nome e logotipo
   Então o nome "My Family Pal" e o logotipo são os mesmos nos dois idiomas
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Páginas nos dois idiomas | land | land | land | land |
+| C02 Atributo de idioma | — | land | — | land |
+| C03 Nome e logotipo | — | land | — | land |
+
 ### RF-LND-IDIOMA-002 — Idioma da primeira visita
 
 **Como** visitante que prefere português, **quero** ser avisado de que há versão em português, **para** não ter de procurar a troca de idioma.
@@ -70,6 +78,16 @@ Cenário: Outro idioma no navegador
   Então a página abre em en-US, sem sugestão
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Endereço sem idioma, navegador em inglês | — | land | — | land |
+| C02 Endereço sem idioma, navegador em português | — | land | land | land |
+| C03 Escolha anterior | — | land | — | land |
+| C04 Endereço com idioma explícito | — | land | — | land |
+| C05 Outro idioma no navegador | — | land | — | land |
+
 ### RF-LND-IDIOMA-003 — Trocar o idioma na mesma página
 
 **Como** visitante, **quero** trocar o idioma sem perder o ponto em que estou, **para** continuar a leitura no outro idioma.
@@ -94,6 +112,14 @@ Cenário: Escolha lembrada
   Quando ele volta à landing outro dia no mesmo navegador
   Então a escolha pt-BR é respeitada (RN-LND-IDIOMA-005)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Trocar na página de recursos | — | land | — | land |
+| C02 Nome dos idiomas | — | land | land | land |
+| C03 Escolha lembrada | — | land | — | land |
 
 ### RF-LND-IDIOMA-004 — Endereço por idioma e indicação aos buscadores
 
@@ -122,6 +148,15 @@ Cenário: Sitemap
   Então o sitemap lista as duas versões de cada página
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Um endereço por idioma | — | land | — | land |
+| C02 Indicação das versões | — | land | — | land |
+| C03 Endereços que não têm idioma | land | land | — | land |
+| C04 Sitemap | — | land | land | land |
+
 ### RF-LND-IDIOMA-005 — Idioma levado ao app
 
 **Como** visitante que leu a landing em português, **quero** que o app no navegador comece em português, **para** não trocar o idioma de novo.
@@ -139,6 +174,12 @@ Cenário: Usar no navegador em pt-BR
   Então o web-app abre com pt-BR como idioma inicial
   E, depois do login, vale o idioma do perfil do usuário, se ele já tiver um
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Usar no navegador em pt-BR | — | land, web | — | land, web |
 
 ### RF-LND-IDIOMA-006 — Selos das lojas e formatos por idioma
 
@@ -160,3 +201,11 @@ Cenário: Data de vigência
   Então a versão en-US mostra "January 15, 2027" ou "01/15/2027"
   E a versão pt-BR mostra "15 de janeiro de 2027" ou "15/01/2027"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Selos localizados | — | land | — | — |
+| C02 Data de vigência | — | land | land | land |
+

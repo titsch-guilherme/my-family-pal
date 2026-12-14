@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/DeleteTestAccount.v1.json",
+  "title": "DeleteTestAccount",
+  "description": "Apaga uma conta de teste E2E: os dados da conta no serviço (regra de DeleteUserAccount, sem a janela de reautenticação) e o usuário no pool. Idempotente. Mesmas condições de CreateTestAccount.",
+  "x-contract": {
+    "id": "CMD-DeleteTestAccount",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/DeleteTestAccount",
+    "authorization": "chave de teste no cabeçalho x-mfp-test-key (sem login, sem Idempotency-Key)",
+    "events": [
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted",
+      "EVT-UserAccountDeleted"
+    ],
+    "requirements": [
+      "RF-IDF-TESTE-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "type": "string",
+      "pattern": "^e2e-[a-z0-9]{10,40}@e2e\\.my-family-pal\\.test$",
+      "description": "E-mail devolvido por CreateTestAccount. Só o domínio de teste é aceito."
+    }
+  },
+  "required": [
+    "email"
+  ]
+}

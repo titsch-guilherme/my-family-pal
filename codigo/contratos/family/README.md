@@ -14,7 +14,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.family.<Nome>.v1`).
 - Termo do domínio: **dependente** (`kind=dependent`), renomeado de "menor" na revisão r01 do módulo 01 (2026-12-08).
-- Validação: os 42 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`. Gerar tipos a partir deles é pendência do ADR-0018.
+- Validação: os 45 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`. Gerar tipos a partir deles é pendência do ADR-0018.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -24,7 +24,9 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-ConvertDependentToAdult`](commands/ConvertDependentToAdult.v1.json) | Converte o perfil de dependente com conta vinculada em adulto (irreversível). | convert_dependent_to_adult | RF-IDF-MEMBRO-007 |
 | [`CMD-CreateAccountLinkInvite`](commands/CreateAccountLinkInvite.v1.json) | Cria o convite de vínculo de conta Google para um dependente sem conta. | create_dependent_link_invite | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
 | [`CMD-CreateFamily`](commands/CreateFamily.v1.json) | Cria a primeira família do usuário. | não exposto | RF-IDF-FAMILIA-001 |
+| [`CMD-CreateTestAccount`](commands/CreateTestAccount.v1.json) | Cria uma conta de teste E2E com senha (só onde a infraestrutura liga, nunca em prod; chave de teste). | não exposto | RF-IDF-TESTE-001, RF-IDF-TESTE-003 |
 | [`CMD-CreateInvite`](commands/CreateInvite.v1.json) | Cria o convite de adulto e o membro pendente; devolve o link para o compartilhamento nativo. | create_invite | RF-IDF-CONVITE-001, RF-IDF-CONVITE-002, RF-IDF-CONVITE-003, RF-IDF-CONVITE-015 |
+| [`CMD-DeleteTestAccount`](commands/DeleteTestAccount.v1.json) | Apaga uma conta de teste E2E e os dados dela (idempotente; chave de teste). | não exposto | RF-IDF-TESTE-004 |
 | [`CMD-DeleteUserAccount`](commands/DeleteUserAccount.v1.json) | Exclui a conta do próprio usuário (exige reautenticação recente). | não exposto | RF-IDF-AUTH-010 |
 | [`CMD-ExpireInvite`](commands/ExpireInvite.v1.json) | Marca um convite como expirado (agendador). | não exposto | RF-IDF-CONVITE-005 |
 | [`CMD-LeaveFamily`](commands/LeaveFamily.v1.json) | O próprio adulto sai da família (exclui a família se for o único adulto ativo). | leave_family | RF-IDF-FAMILIA-008, RF-IDF-CONVITE-013 |
@@ -36,6 +38,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-UnlinkAccountFromMember`](commands/UnlinkAccountFromMember.v1.json) | Desfaz o vínculo da conta Google de um dependente. | unlink_dependent_account | RF-IDF-MEMBRO-006 |
 | [`CMD-UpdateMemberProfile`](commands/UpdateMemberProfile.v1.json) | Altera o nome de exibição de um membro. | update_member_name | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 |
 | [`QRY-GetFamily`](queries/GetFamily.v1.json) | Nome, administradores e contagem de membros. | get_family | RF-IDF-FAMILIA-002 |
+| [`QRY-GetFeatureFlags`](queries/GetFeatureFlags.v1.json) | Flags do catálogo marcadas para clientes, avaliadas no servidor (pública). | não exposto | RF-IDF-TESTE-002 |
 | [`QRY-GetInvitePreview`](queries/GetInvitePreview.v1.json) | Resumo público do convite; a mesma resposta para expirado, usado, cancelado ou inexistente. | não exposto | RF-IDF-CONVITE-004, RF-IDF-CONVITE-009, RF-IDF-CONVITE-011 |
 | [`QRY-GetInviteShareLink`](queries/GetInviteShareLink.v1.json) | Link vigente de um convite válido, para compartilhar de novo sem mudar a validade. | share_invite_again | RF-IDF-CONVITE-006 |
 | [`QRY-GetMemberProfile`](queries/GetMemberProfile.v1.json) | Perfil de um membro (sem dados de saúde). | get_member_profile | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 |

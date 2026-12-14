@@ -63,15 +63,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 7. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Preferência sem conexão | cobre | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
-| C02 Conflito de preferência entre aparelhos | cobre | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
-| C03 Trabalho em andamento previsto em requisito | provável N/A | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
+| C01 Preferência sem conexão | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
+| C02 Conflito de preferência entre aparelhos | cobre | Unitário | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
+| C03 Trabalho em andamento previsto em requisito | provável N/A | Unitário | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-005.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-005] <título do cenário>`, para `grep -r RF-APP-DADOS-005 codigo/` achar todos.
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-APP-DADOS-005.md](../../../../06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-APP-DADOS-005 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 00-compartilhado --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.

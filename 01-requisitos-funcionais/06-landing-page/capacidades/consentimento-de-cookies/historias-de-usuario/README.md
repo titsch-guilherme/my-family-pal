@@ -39,6 +39,14 @@ Cenário: Visita com escolha já feita
   Então o aviso não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Primeira visita | — | land | land | land |
+| C02 Aviso não bloqueia a página | — | land | land | land |
+| C03 Visita com escolha já feita | — | land | land | land |
+
 ### RF-LND-COOKIES-002 — Aceitar ou recusar com o mesmo esforço
 
 **Como** visitante, **quero** recusar a medição com um toque, como faria para aceitar, **para** não ser empurrado a aceitar.
@@ -71,6 +79,15 @@ Cenário: Fechar sem escolher
   Então vale como recusa nesta visita e o aviso volta na próxima visita
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Opções do aviso | land | land | land | land |
+| C02 Recusar | land | land | land | land |
+| C03 Aceitar | — | land | land | land |
+| C04 Fechar sem escolher | land | land | land | land |
+
 ### RF-LND-COOKIES-003 — Medição só depois do consentimento
 
 **Como** visitante, **quero** que nenhum rastreador rode antes de eu aceitar, **para** que a minha recusa ou silêncio seja respeitado de fato.
@@ -97,6 +114,14 @@ Cenário: Página de convite
   Dado que o visitante aceitou e abriu https://my-family-pal.com/invite/{token}
   Então a medição registra a rota como /invite/:token, sem o token (ADR-0023)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Antes da escolha | land | land | — | land |
+| C02 Depois de aceitar | land | land | — | land |
+| C03 Página de convite | land | land | — | land |
 
 ### RF-LND-COOKIES-004 — Rever a escolha pelo rodapé
 
@@ -126,6 +151,14 @@ Cenário: Dar o consentimento depois
   Então a medição passa a ser carregada
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir as preferências | — | land | — | land |
+| C02 Retirar o consentimento | land | land | — | land |
+| C03 Dar o consentimento depois | land | land | — | land |
+
 ### RF-LND-COOKIES-005 — Escolha lembrada e renovada
 
 **Como** visitante, **quero** que a minha escolha seja lembrada, **para** não responder a cada visita.
@@ -152,6 +185,14 @@ Cenário: Mesma escolha no web-app
   Então o web-app respeita a mesma escolha sem perguntar de novo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Escolha lembrada | — | land, web | — | land, web | — |
+| C02 Renovação | — | land, web | land, web | — | depende do prazo de renovação, fora do E2E |
+| C03 Mesma escolha no web-app | — | land, web | — | land, web | — |
+
 ### RF-LND-COOKIES-006 — Landing completa sem consentimento
 
 **Como** visitante que recusou, **quero** usar a landing inteira, **para** não ser punido por recusar.
@@ -168,3 +209,10 @@ Cenário: Tudo funciona após recusar
   Então ele consegue ler todas as páginas, trocar o idioma, abrir as perguntas frequentes, ir às lojas, ao web-app e à página de convite
   E consegue se inscrever na lista de espera, quando esse modo estiver ativo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tudo funciona após recusar | land | land | land | — |
+

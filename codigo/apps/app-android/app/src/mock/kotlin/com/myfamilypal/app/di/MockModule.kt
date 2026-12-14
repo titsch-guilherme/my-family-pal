@@ -1,6 +1,8 @@
 package com.myfamilypal.app.di
 
+import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.auth.fake.InMemorySessionProvider
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.feature.account.domain.AccountGateway
@@ -53,6 +55,10 @@ object MockModule {
     @Provides
     @Singleton
     fun provideSessionProvider(session: InMemorySessionProvider): SessionProvider = session
+
+    /** O simulado não tem login por senha (ADR-0066): o formulário de conta de teste é só da variante dev. */
+    @Provides
+    fun provideTestSignIn(): TestSignIn = NoTestSignIn
 
     @Provides
     @Singleton

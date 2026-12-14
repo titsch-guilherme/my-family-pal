@@ -29,6 +29,13 @@ Cenário: Leitura não pode alterar
   Então os valores aparecem sem o botão "Alterar"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tela de parâmetros | agente, mcp | admin | admin | admin |
+| C02 Leitura não pode alterar | agente, mcp | admin | admin | admin |
+
 ### RF-BKO-USOIA-002 — Alterar o teto mensal padrão por família
 
 **Como** administrador da plataforma, **quero** mudar o teto mensal padrão sem depender de deploy, **para** ajustar o custo do assistente ao que as famílias realmente usam.
@@ -55,6 +62,15 @@ Cenário: A família não vê valor em dinheiro
   Dado que o teto foi alterado
   Então o app da família continua mostrando só o aviso do RF-IA-CONVERSA-012, sem valor nem moeda
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Aumentar o teto | agente, mcp | admin | admin | — |
+| C02 Reduzir o teto | — | admin | admin | admin |
+| C03 Fora da faixa | — | admin | admin | admin |
+| C04 A família não vê valor em dinheiro | — | admin | admin | admin |
 
 ### RF-BKO-USOIA-003 — Definir uma exceção de teto para uma família
 
@@ -83,6 +99,15 @@ Cenário: Suporte não define exceção
   Então vê o teto e a exceção da família, sem os botões de alterar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Exceção com prazo | agente, mcp | admin | admin | admin |
+| C02 Fim da exceção | agente, mcp | admin | — | admin |
+| C03 Remover antes do prazo | — | admin | — | admin |
+| C04 Suporte não define exceção | — | admin | admin | admin |
+
 ### RF-BKO-USOIA-004 — Alterar os limites por pedido do agente
 
 **Como** administrador da plataforma, **quero** ajustar os limites de tentativas e de passos por pedido, **para** calibrar o corte do agente pelo sinal de cortes, sem deploy.
@@ -102,6 +127,14 @@ Cenário: Faixa permitida
 Cenário: Erro de permissão continua sem repetição
   Então a tela não oferece repetição para erro de permissão, validação, não encontrado ou conflito, porque o ADR-0063 fixa zero para esses casos
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ajustar um limite | agente, mcp | admin | admin | — |
+| C02 Faixa permitida | agente, mcp | admin | admin | admin |
+| C03 Erro de permissão continua sem repetição | agente, mcp | admin | admin | admin |
 
 ### RF-BKO-USOIA-005 — Ver o consumo do assistente por família
 
@@ -124,6 +157,14 @@ Cenário: Sem conteúdo de conversa
   Então nenhuma tela de consumo mostra mensagens, fotos ou respostas do assistente, só contagens, tokens e custo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Na ficha da família | agente, mcp | admin | admin | admin |
+| C02 Famílias perto do teto | agente, mcp | admin | admin | admin |
+| C03 Sem conteúdo de conversa | agente, mcp | admin | admin | admin |
+
 ### RF-BKO-USOIA-006 — Histórico das mudanças de parâmetro e volta ao valor anterior
 
 **Como** administrador da plataforma, **quero** ver quem mudou cada parâmetro e voltar a um valor anterior, **para** desfazer uma calibração ruim.
@@ -139,3 +180,11 @@ Cenário: Voltar ao valor anterior
   Quando "Rafa" escolhe "Voltar a este valor" numa linha do histórico, com motivo
   Então o fluxo é o mesmo de uma alteração: prévia, passkey e novo registro na trilha
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Histórico | — | admin | admin | admin |
+| C02 Voltar ao valor anterior | agente, mcp | admin | — | admin |
+

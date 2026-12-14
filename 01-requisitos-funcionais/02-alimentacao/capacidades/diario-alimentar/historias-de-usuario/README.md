@@ -42,6 +42,15 @@ Cenário: Dia vazio
   Então cada refeição mostra "Adicionar" e o total do dia é 0 kcal
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Dia com registros e meta completa | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Acima da meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Membro sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C04 Dia vazio | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-002 — Navegar entre dias
 
 **Como** membro, **quero** voltar a dias anteriores e ver os próximos, **para** registrar o que esqueci, conferir o que comi e saber quanto vou comer se seguir o cardápio.
@@ -75,6 +84,16 @@ Cenário: Dia futuro sem cardápio
   Quando "Marina" abre um dia da semana que vem
   Então vê "Ainda não há cardápio para este dia." com o atalho para o cardápio
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Dia anterior pelas setas | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Escolher a data no calendário | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Dia futuro mostra o planejado | ali | and, ios, web | and, ios, web | and, ios, web |
+| C04 Planejado não conta como consumido | ali | and, ios, web | — | and, ios, web |
+| C05 Dia futuro sem cardápio | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-003 — Registrar um alimento numa refeição
 
@@ -116,6 +135,17 @@ Cenário: Alimento com restrição do membro
   E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registro com a medida do alimento | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Trocar a medida | ali | and, ios, web | — | and, ios, web |
+| C03 Escolher outra refeição | ali | and, ios, web | — | and, ios, web |
+| C04 Cadastrar a partir da busca | ali | and, ios, web | and, ios, web | and, ios, web |
+| C05 Quantidade inválida | ali | and, ios, web | — | and, ios, web |
+| C06 Alimento com restrição do membro | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
 
 **Como** membro, **quero** ler o código da embalagem a partir do diário, **para** registrar um produto sem digitar o nome.
@@ -149,6 +179,16 @@ Cenário: Dependente com conta
   E, se o produto não existe, explica que só um adulto cadastra alimentos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Produto encontrado | ali | — | — | — | câmera fora do E2E; o código digitado (C03) cobre o registro |
+| C02 Pouca luz | — | and, ios | — | — | câmera e luz fora do E2E |
+| C03 Digitar o código | — | and, ios | — | and, ios | — |
+| C04 Produto não encontrado | ali | and, ios | — | and, ios | — |
+| C05 Dependente com conta | ali | and, ios | — | and, ios | — |
+
 ### RF-ALI-DIARIO-005 — Registrar uma receita da família
 
 **Como** membro, **quero** registrar uma receita da família pelo número de porções, **para** não registrar ingrediente por ingrediente.
@@ -173,6 +213,14 @@ Cenário: A receita muda depois
   Quando alguém edita a receita hoje
   Então o registro de ontem mantém os valores do momento em que foi feito (RN-ALI-DIARIO-001)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registrar porções de uma receita | ali | and, ios, web | — | and, ios, web |
+| C02 Receita na lista de busca, com adição rápida | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 A receita muda depois | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-006 — Registrar a refeição planejada no cardápio ("Comi o planejado")
 
@@ -201,6 +249,15 @@ Cenário: Membro sem meta
   Então o registro usa 1 porção (RN-ALI-MACRO-005)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Comi o planejado | ali | and, ios, web | — | and, ios, web |
+| C02 Comi diferente | ali | and, ios, web | — | and, ios, web |
+| C03 Sem cardápio para a refeição | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Membro sem meta | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
 **Como** membro, **quero** registrar só as calorias de algo que comi fora, **para** não deixar o dia incompleto quando não acho o alimento.
@@ -220,6 +277,14 @@ Cenário: Valor fora do limite
   Quando informa 0 kcal ou mais de 5.000 kcal
   Então o app não registra e indica o limite
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Calorias rápidas | ali | and, ios, web | — | and, ios, web |
+| C02 Com macros | ali | and, ios, web | — | and, ios, web |
+| C03 Valor fora do limite | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-008 — Editar e remover um registro
 
@@ -241,6 +306,14 @@ Cenário: Remover
   Quando "Marina" remove o item
   Então o item some sem pedir confirmação e o app oferece "Desfazer" por alguns segundos
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Editar a quantidade | ali | and, ios, web | — | and, ios, web |
+| C02 Mover para outra refeição | ali | and, ios, web | — | and, ios, web |
+| C03 Remover | — | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-009 — Favoritos e recentes
 
@@ -264,6 +337,14 @@ Cenário: Favoritos são de cada membro
   Então o iogurte não aparece nos favoritos de "Guilherme"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar favorito | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Recentes | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Favoritos são de cada membro | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-010 — Copiar uma refeição de outro dia
 
 **Como** membro, **quero** repetir o café da manhã de ontem, **para** não registrar tudo de novo.
@@ -281,6 +362,13 @@ Cenário: Refeição de destino já tem itens
   Quando copia o de ontem
   Então os itens copiados se somam aos que já estavam
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Copiar o café da manhã de ontem | ali | and, ios, web | — | and, ios, web |
+| C02 Refeição de destino já tem itens | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-011 — Diário de outro membro (adulto e dependente)
 
@@ -309,6 +397,15 @@ Cenário: Outro adulto da família
   Então "Lia" aparece no seletor de membro do diário dela, porque todo adulto é responsável pelos dependentes (decidido em 2026-12-12, revisão r01 do 02)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável registra para o dependente | ali | and, ios, web | — | and, ios, web |
+| C02 Adulto vê o diário de outro adulto | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Dependente com conta vê só o próprio | ali | and, ios, web | and, ios, web | and, ios, web |
+| C04 Outro adulto da família | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-012 — Nutrientes do dia
 
 **Como** membro, **quero** ver fibras, açúcares e sódio do que comi no dia, **para** acompanhar mais do que calorias.
@@ -325,6 +422,13 @@ Cenário: Nutriente com dado parcial
   Dado que um dos itens de hoje não informa sódio
   Então o sódio aparece com a nota "* Parcial: 1 item sem este dado"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Nutrientes somados | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Nutriente com dado parcial | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-013 — Faixa recomendada de calorias por refeição
 
@@ -347,6 +451,14 @@ Cenário: Sem meta de calorias
   Dado que "Lia" não tem meta completa
   Então nenhuma refeição mostra faixa recomendada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Faixa no jantar | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Lanche da noite desligado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Sem meta de calorias | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-014 — Resumo do dia: consumido, restante e por macro
 
@@ -381,6 +493,16 @@ Cenário: Resumo compacto ao adicionar
   E a lista de alimentos aparece logo abaixo, sem precisar rolar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Resumo com meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Ajustar a meta pelo resumo | ali | and, ios, web | — | and, ios, web |
+| C03 Acima da meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C04 Sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C05 Resumo compacto ao adicionar | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição
 
 **Como** membro, **quero** um botão de adicionar sempre à mão no diário, **para** registrar sem procurar a refeição na lista.
@@ -404,6 +526,14 @@ Cenário: Exercício
   Quando "Marina" escolhe "Exercício"
   Então o app abre o registro rápido de treino do módulo de saúde (RF-SAU-TREINO-007) para ela, na data do diário
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Escolher a refeição | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Lanche da noite desligado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Exercício | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-DIARIO-016 — Detalhe da refeição registrada
 
@@ -429,6 +559,14 @@ Cenário: Sem meta de calorias
   Então o detalhe mostra o total e os nutrientes, sem faixa e sem situação
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Refeição abaixo da faixa | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Ajustar a refeição | — | and, ios, web | — | and, ios, web |
+| C03 Sem meta de calorias | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-DIARIO-017 — Adicionar vários alimentos de uma vez
 
 **Como** membro, **quero** escolher vários alimentos e registrar todos juntos, **para** montar uma refeição com menos toques.
@@ -448,3 +586,11 @@ Cenário: Desistir
   Quando "Marina" volta ao diário sem registrar
   Então o app pergunta "Descartar 2 itens escolhidos?"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Juntar e registrar | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Desistir | ali | and, ios, web | — | and, ios, web |
+

@@ -100,6 +100,10 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-SOBRE-004 | Licenças de código aberto | and, ios, web | — | — | ADR-0029; ADR a criar (IDF-P-21) | 14 `licencas`, `licencaDetalhe` | — |
 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | and, ios, web | — | — | ADR-0046 | 14 `licencas` | — |
 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `faq`, `faqAberta` | — |
+| RF-IDF-TESTE-001 | Criar conta de teste por API | id-fam, infra | CMD-CreateTestAccount | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0013 | — (sem tela) | EA 8/8 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-001.md)) |
+| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | and, ios, web, id-fam | QRY-GetFeatureFlags | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0013, ADR-0015 | 11 Login (sem estado no protótipo, `DEC-229`) | EA 32/32 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md)) |
+| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | id-fam, infra, and, ios, web | CMD-CreateTestAccount, QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0066, ADR-0013 | — (sem tela) | EA 8/8 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-003.md)) |
+| RF-IDF-TESTE-004 | Apagar contas de teste | id-fam, infra | CMD-DeleteTestAccount | RNF-SEG-019 | ADR-0066 | — (sem tela) | EA 6/6 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-004.md)) |
 
 #### Cadastro de membros (`cadastro-de-membros`)
 

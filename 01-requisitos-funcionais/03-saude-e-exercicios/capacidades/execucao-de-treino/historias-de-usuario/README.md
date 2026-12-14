@@ -37,6 +37,15 @@ Cenário: Já há uma sessão em andamento
   Então o app oferece "Continuar a sessão" ou "Descartar e começar outra"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Iniciar o próximo dia do plano | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Iniciar outro treino | — | and, ios, web | — | and, ios, web |
+| C03 Treino livre | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Já há uma sessão em andamento | agente, sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-EXECUCAO-002 — Registrar série
 
 **Como** membro, **quero** confirmar cada série com a carga e as repetições que fiz, **para** registrar o treino real com poucos toques.
@@ -76,6 +85,18 @@ Cenário: Corrigir série já registrada
   Então a série é atualizada e o volume e os recordes da sessão são recalculados
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Valores sugeridos | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Registrar com um toque | agente, sau | and, ios, web | — | and, ios, web |
+| C03 Ajustar antes de registrar | sau | and, ios, web | — | and, ios, web |
+| C04 Registrar pela tecla de envio do teclado | sau | and, ios, web | and, ios, web | and, ios, web |
+| C05 Registrar pelo check da linha | sau | and, ios, web | — | and, ios, web |
+| C06 Peso corporal | sau | and, ios, web | and, ios, web | and, ios, web |
+| C07 Corrigir série já registrada | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-EXECUCAO-003 — Ajustar séries durante a sessão
 
 **Como** membro, **quero** acrescentar ou tirar séries na hora, **para** acompanhar como me sinto no dia.
@@ -94,6 +115,14 @@ Cenário: Remover série
 Cenário: O treino não muda sozinho
   Então acrescentar ou remover séries vale só para esta sessão, até o usuário escolher atualizar o treino ao salvar (RF-SAU-EXECUCAO-008)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Acrescentar série | — | and, ios, web | — | and, ios, web |
+| C02 Remover série | — | and, ios, web | — | and, ios, web |
+| C03 O treino não muda sozinho | agente, sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-004 — Timer de descanso
 
@@ -146,6 +175,19 @@ Cenário: Movimento reduzido
   Então o contador muda sem animação e o fim do descanso é anunciado ao leitor de tela
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Descanso automático | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Ajustar e pular | — | and, ios, web | — | and, ios, web | — |
+| C03 Fim do descanso com o app em segundo plano | — | and, ios | and, ios | — | segundo plano e aviso do sistema fora do E2E |
+| C04 Treino visível fora do app (apps mobile) | — | and, ios | and, ios | — | Live Activity e notificação fixa fora do E2E |
+| C05 Web sem segundo plano | — | web | web | web | — |
+| C06 Superset | sau | and, ios, web | — | and, ios, web | — |
+| C07 Som nos últimos 3 segundos | — | and, ios, web | — | — | som fora do E2E |
+| C08 Movimento reduzido | — | and, ios, web | and, ios, web | — | — |
+
 ### RF-SAU-EXECUCAO-005 — Navegar, trocar, adicionar e pular exercícios durante a sessão
 
 **Como** membro, **quero** mudar a ordem, trocar um exercício quando o aparelho está ocupado ou acrescentar um que não estava no plano, **para** seguir treinando sem perder o registro.
@@ -171,6 +213,15 @@ Cenário: Pular exercício
   Então o segmento fica marcado como pulado e o app vai para o próximo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ir para outro exercício | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Trocar na hora | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Adicionar exercício na hora | — | and, ios, web | — | and, ios, web |
+| C04 Pular exercício | — | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
 **Como** membro, **quero** anotar algo sobre um exercício ou o treino, **para** lembrar na próxima vez (ex.: "banco no furo 3", "ombro incomodou").
@@ -187,6 +238,13 @@ Cenário: Nota geral
   Quando o usuário escreve uma nota no resumo
   Então ela fica guardada com a sessão
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Nota do exercício | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Nota geral | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXECUCAO-007 — Resumo do treino concluído
 
@@ -215,6 +273,15 @@ Cenário: Volume com halteres
   Dado 3 séries de 14 kg × 12 por halter no "Pullover com halter" (par)
   Então o volume desse exercício é 14 × 12 × 2 × 3 = 1.008 kg
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Resumo | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Recordes em destaque | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Séries não feitas | — | and, ios, web | — | and, ios, web |
+| C04 Volume com halteres | agente, sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino
 
@@ -245,6 +312,16 @@ Cenário: Sem séries
   Então "Salvar treino" fica indisponível e o app oferece só "Descartar"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Salvar | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Atualizar o treino com as mudanças | sau | and, ios, web | — | and, ios, web |
+| C03 Atualizar as cargas alvo | sau | and, ios, web | — | and, ios, web |
+| C04 Descartar | sau | and, ios, web | — | and, ios, web |
+| C05 Sem séries | sau | and, ios, web | — | — |
+
 ### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida
 
 **Como** membro, **quero** que a sessão continue de onde parei se o app fechar ou a rede cair, **para** não perder séries registradas.
@@ -267,6 +344,14 @@ Cenário: Sessão esquecida
   Quando o usuário abre o app
   Então o app pergunta "Concluir com o que foi registrado" ou "Descartar"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 App fechado | agente, sau | and, ios, web | — | and, ios, web | — |
+| C02 Sem rede | sau | and, ios, web | — | — | sem rede fora do E2E |
+| C03 Sessão esquecida | sau | and, ios, web | — | — | depende do tempo passar, fora do E2E |
 
 ### RF-SAU-EXECUCAO-010 — Sessão guiada de um dependente
 
@@ -291,3 +376,12 @@ Cenário: Sessões simultâneas na família
   Quando Marina inicia a dela no próprio celular
   Então as duas sessões seguem independentes
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Responsável conduz | agente, sau | and, ios, web | — | and, ios, web | — |
+| C02 Dependente com conta | sau | and, ios, web | — | and, ios, web | — |
+| C03 Sessões simultâneas na família | sau | and, ios, web | — | — | dois aparelhos ao mesmo tempo, fora do E2E |
+

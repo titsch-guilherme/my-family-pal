@@ -38,6 +38,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 - **Todos os estados e tamanhos** da tela (`?state=`, `?size=` compact, medium, expanded, large), claro e escuro.
 - **Textos só do catálogo** (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`): falta chave → acrescente no JSON e rode `catalogo_de_textos.py gerar` e `verificar`. Nunca texto fixo no código; nunca edite arquivo gerado.
 - **Dados de exemplo** iguais aos do protótipo (família semente, "hoje" = 8 de dezembro), nos fakes, snapshots e fluxos Maestro.
+- **Cada caso de teste na camada declarada:** a tabela **Casos de teste** do RF (coluna "Camada" da spec) diz se o cenário é provado em unitário, mockado, screenshot ou E2E em cada componente. Escreva o teste nessa camada, e no registro a coluna `Nível` começa pelo nome dela (`mockado (Compose + gateway em memória)`). Se a camada declarada não der, não troque por conta própria: leve a mudança da tabela ao responsável (é item de revisão).
 - **Testes citam o RF e o cenário** no nome (`[RF-IDF-CONVITE-001] C01 <cenário>`), um por critério de aceite da spec, **em cada componente do RF** (app, serviço, landing). É o `Cnn` no nome que deixa a ferramenta ligar o teste ao cenário no registro; cenário que não é daquele componente entra no registro como `N/A — motivo`.
 
 ### Por plataforma

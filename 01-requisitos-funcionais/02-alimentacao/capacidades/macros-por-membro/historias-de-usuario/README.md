@@ -33,6 +33,14 @@ Cenário: Valor inválido
   Então o app não salva e indica o erro
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Meta completa | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Meta parcial | ali | and, ios, web | — | and, ios, web |
+| C03 Valor inválido | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-MACRO-002 — Definir a meta de macros de um dependente
 
 **Como** responsável, **quero** definir e gerenciar a meta de um dependente, **para** que ele esteja no planejamento do cardápio.
@@ -56,6 +64,14 @@ Cenário: Dependente com conta vinculada
   Então a meta é salva e o responsável vê a alteração com autor e data (revisto em 2026-12-08, revisão r01)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável define a meta | ali | and, ios, web | — | and, ios, web |
+| C02 Outro adulto da família | ali | and, ios, web | — | and, ios, web |
+| C03 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-MACRO-003 — Ver meta de macros
 
 **Como** membro, **quero** ver a minha meta (ou, sendo responsável, a do dependente), **para** conferir o que está configurado.
@@ -73,6 +89,13 @@ Cenário: Sem meta
   Então vê "Você ainda não tem meta" e a explicação de que o cardápio o considera com 1 porção padrão e sem cálculo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ver a própria meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-MACRO-004 — Alterar meta de macros
 
 **Como** dono da meta (ou responsável), **quero** alterar os valores, **para** acompanhar a evolução dos objetivos.
@@ -88,6 +111,12 @@ Cenário: Alteração
   E o cardápio já aprovado mantém a cobertura calculada na aprovação (RN-ALI-MACRO-009)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Alteração | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-MACRO-005 — Remover meta de macros
 
 **Como** dono da meta (ou responsável), **quero** remover a meta, **para** que o membro deixe de ser considerado no planejamento.
@@ -102,6 +131,12 @@ Cenário: Remoção
   E cardápios aprovados não mudam
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Remoção | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)
 
 **Como** adulto, **quero** ver e editar a meta de macros de outro adulto da família, **para** planejar a dieta do meu cônjuge sem pedir permissão.
@@ -115,6 +150,12 @@ Cenário: Adulto edita a meta de outro adulto
   Então a alteração é aceita sem consentimento ou delegação
   E fica registrada como feita por "Guilherme" no histórico (RF-ALI-MACRO-008)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adulto edita a meta de outro adulto | ali | ali | — | — |
 
 ### RF-ALI-MACRO-007 — Visibilidade da meta entre membros
 
@@ -134,6 +175,13 @@ Cenário: Dependente
   E "Marina", adulta sem papel de administrador, também vê e edita a meta da Lia (decidido em 2026-12-12, revisão r01 do 02)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adulto vê a meta de outro adulto | ali | ali | — | — |
+| C02 Dependente | ali | ali | — | — |
+
 ### RF-ALI-MACRO-008 — Histórico de alterações da meta (decidido em 2026-12-12, ALI-P-16)
 
 **Como** dono da meta (ou responsável), **quero** ver como minha meta mudou ao longo do tempo, **para** relacioná-la ao meu progresso.
@@ -146,6 +194,12 @@ Cenário: Histórico
   Quando o dono abre o histórico
   Então vê cada versão com data, valores e quem alterou
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Histórico | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-009 — Definir a meta por calorias e distribuição em %
 
@@ -175,6 +229,15 @@ Cenário: Trocar de modo
   Quando ela troca para o modo "Gramas"
   Então a tela mostra os gramas atuais da meta, editáveis um a um
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Meta por calorias | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Soma diferente de 100% | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Mudar só as calorias | ali | and, ios, web | — | and, ios, web |
+| C04 Trocar de modo | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-010 — Calcular uma meta sugerida a partir do objetivo de peso
 
@@ -231,6 +294,20 @@ Cenário: Dependente
   Então "Calcular meta" não aparece (RN-ALI-MACRO-004)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Perder peso | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Usar a sugestão | ali | and, ios, web | — | and, ios, web |
+| C03 Objetivo de peso já existe | ali | and, ios, web | — | and, ios, web |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | and, ios, web | — | and, ios, web |
+| C05 Ritmos aceitos | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Manter o peso | ali | and, ios, web | — | and, ios, web |
+| C07 Piso de segurança | ali | and, ios, web | — | and, ios, web |
+| C08 Falta altura, sexo ou idade | ali | and, ios, web | — | and, ios, web |
+| C09 Dependente | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-MACRO-011 — Restaurar a distribuição padrão
 
 **Como** membro, **quero** voltar à distribuição padrão depois de mexer nos %, **para** desfazer ajustes sem lembrar os números.
@@ -249,6 +326,13 @@ Cenário: Meta calculada
   Então as calorias voltam ao valor da última sugestão calculada
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Restaurar | ali | and, ios, web | — | and, ios, web |
+| C02 Meta calculada | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
 
 **Como** membro com meta calculada, **quero** saber quando meu peso mudou o bastante para refazer a conta, **para** a meta acompanhar o meu progresso.
@@ -266,3 +350,11 @@ Cenário: Meta manual
   Dado que a meta de "Guilherme" foi definida à mão
   Então nenhum aviso de recálculo aparece
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Peso mudou | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Meta manual | ali | and, ios, web | and, ios, web | and, ios, web |
+

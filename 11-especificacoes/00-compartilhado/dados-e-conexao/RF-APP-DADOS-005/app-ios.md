@@ -63,15 +63,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 7. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Preferência sem conexão | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
-| C02 Conflito de preferência entre aparelhos | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
-| C03 Trabalho em andamento previsto em requisito | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
+| C01 Preferência sem conexão | cobre | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
+| C02 Conflito de preferência entre aparelhos | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
+| C03 Trabalho em andamento previsto em requisito | provável N/A | Unitário | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados005Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-005] <título do cenário>`, para `grep -r RF-APP-DADOS-005 codigo/` achar todos.
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-APP-DADOS-005.md](../../../../06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-APP-DADOS-005 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 00-compartilhado --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.

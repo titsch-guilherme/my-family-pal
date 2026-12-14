@@ -36,6 +36,15 @@ Cenário: Página de login de outro pool
   Então a página de login do backoffice nunca oferece "Entrar com Google" das famílias
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Entrar com passkey | — | admin | — | admin |
+| C02 Passkey sem verificação do usuário | mcp | admin | — | admin |
+| C03 Sem passkey no aparelho | — | admin | — | admin |
+| C04 Página de login de outro pool | — | admin | — | — |
+
 ### RF-BKO-ACESSO-002 — Primeiro acesso: cadastrar passkey e método de reserva
 
 **Como** operador novo, **quero** configurar meu acesso no primeiro login, **para** que minha conta já nasça protegida.
@@ -57,6 +66,14 @@ Cenário: Convite vencido
   Quando "Bia" tenta usá-lo
   Então vê "Convite vencido. Peça um novo ao administrador da plataforma"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Configuração obrigatória | mcp | admin | admin | admin |
+| C02 Desistir no meio | — | admin | — | admin |
+| C03 Convite vencido | — | admin | admin | admin |
 
 ### RF-BKO-ACESSO-003 — Um login para o frontend, a API e o MCP
 
@@ -84,6 +101,15 @@ Cenário: Sair de tudo
   Então os tokens do frontend, dos scripts e dos clientes MCP dela deixam de valer
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 MCP com a sessão já aberta | mcp | admin | — | admin |
+| C02 API por um script | mcp | admin | — | admin |
+| C03 Sessão vencida em todos os canais | — | admin | — | admin |
+| C04 Sair de tudo | mcp | admin | — | admin |
+
 ### RF-BKO-ACESSO-004 — Reautenticar antes de ação irreversível
 
 **Como** administrador da plataforma, **quero** que ações irreversíveis peçam a passkey de novo, **para** que uma sessão esquecida aberta não permita estragos.
@@ -110,6 +136,15 @@ Cenário: Pelo MCP
   Então a confirmação abre no navegador e pede a passkey de "Rafa"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Excluir conta pede a passkey | mcp | admin | — | admin |
+| C02 Reautenticação recente | — | admin | — | admin |
+| C03 Ação reversível | — | admin | — | admin |
+| C04 Pelo MCP | — | admin | — | admin |
+
 ### RF-BKO-ACESSO-005 — Sessão com prazo e saída
 
 **Como** operador, **quero** que minha sessão expire sozinha, **para** não deixar acesso aberto.
@@ -129,6 +164,14 @@ Cenário: Sair
   Quando "Bia" escolhe "Sair"
   Então a sessão do frontend termina e volta à página de login
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ociosidade | — | admin | admin | admin |
+| C02 Prazo máximo | mcp | admin | — | admin |
+| C03 Sair | — | admin | — | admin |
 
 ### RF-BKO-ACESSO-006 — Gerir operadores
 
@@ -160,6 +203,16 @@ Cenário: Sem permissão
   Então a área "Operadores" não aparece para ela
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Convidar operador | — | admin | — | admin |
+| C02 Mudar papel | mcp | admin | — | admin |
+| C03 Desativar operador | mcp | admin | — | admin |
+| C04 Último administrador | mcp | admin | — | admin |
+| C05 Sem permissão | mcp | admin | admin | admin |
+
 ### RF-BKO-ACESSO-007 — Papel limita o que aparece e o que executa
 
 **Como** administrador da plataforma, **quero** que cada operador só veja e faça o que o papel permite, nos três canais, **para** dar a cada um o mínimo necessário.
@@ -179,6 +232,14 @@ Cenário: MCP lista só as ferramentas do papel
   Quando o cliente MCP de "Bia" lista as ferramentas
   Então as ferramentas de lote do catálogo e de operadores não aparecem
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Frontend esconde o que o papel não permite | — | admin | admin | admin |
+| C02 API recusa mesmo sem a tela | mcp | admin | admin | admin |
+| C03 MCP lista só as ferramentas do papel | — | admin | admin | admin |
 
 ### RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
 
@@ -200,3 +261,12 @@ Cenário: Perdeu os dois métodos
 Cenário: Sem autoatendimento
   Então não existe "Esqueci minha senha" nem recuperação por e-mail sem um administrador
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Entrar com o método de reserva e trocar a passkey | — | admin, mcp | — | admin |
+| C02 Perdeu os dois métodos | — | admin | — | admin |
+| C03 Sem autoatendimento | — | admin | — | admin |
+

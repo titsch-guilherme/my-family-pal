@@ -1,12 +1,33 @@
 // Cognito triggers of the identity service (ADR-0015):
 // - pre sign-up: in `dev`, only invited Google accounts get in (PQ-073);
+// - E2E test accounts (ADR-0066, RF-IDF-TESTE-003): the only users with a password. They are created by the server
+//   (`AdminCreateUser`) in the reserved e-mail domain and only while the environment allows them; the same check
+//   runs on every token, so turning the flag off ends their sessions. They skip the allowlist of Google accounts;
 // - pre token generation v2: adds `mfp:uid`, `mfp:memberships` and `mfp:guardian_of` (plus the Google profile the
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
+import { isTestAccountEmail } from '@mfp/contracts';
 import type { FamilyView, UserView } from '../../../domain/views.ts';
 import type { ReadModelRepository } from '../../../ports/read-model.ts';
 
 /** Invited e-mails (lower case), or `undefined` when the environment is open to any Google account. */
 export type AllowlistSource = () => Promise<ReadonlySet<string> | undefined>;
+
+/**
+ * Whether E2E test accounts are accepted right now: never in prod, only where the infrastructure turned them on, and
+ * only while the feature flag `auth.password-sign-in.enabled` is on (read with a short cache; unreadable = refused).
+ */
+export type TestAccountGate = () => Promise<boolean>;
+export const noTestAccounts: TestAccountGate = async () => false;
+
+export class TestAccountsDisabledError extends Error {
+  constructor() {
+    super('Test accounts are disabled in this environment.');
+    this.name = 'TestAccountsDisabledError';
+  }
+}
+
+/** A test account has the reserved e-mail and no federated identity (a Google user always has `identities`). */
+const isTestAccount = (attributes: UserAttributes): boolean => isTestAccountEmail(attributes.email) && !attributes.identities;
 
 export class NotInvitedError extends Error {
   constructor() {
@@ -49,7 +70,14 @@ const allowed = async (allowlist: AllowlistSource, email: string | undefined): P
   return email !== undefined && list.has(email.trim().toLowerCase());
 };
 
-export const createPreSignUpHandler = (allowlist: AllowlistSource) => async (event: PreSignUpEvent) => {
+export const createPreSignUpHandler =
+  (allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  async (event: PreSignUpEvent) => {
+  // E2E test account: created by the server only, in the reserved domain, while the environment allows it.
+  if (event.triggerSource === 'PreSignUp_AdminCreateUser' && isTestAccount(event.request.userAttributes)) {
+    if (!(await testAccounts())) throw new TestAccountsDisabledError();
+    return event;
+  }
   // Only Google: accounts with an own password or created by an admin are refused (ADR-0015).
   if (event.triggerSource !== 'PreSignUp_ExternalProvider') throw new Error('Only Google sign-in is accepted.');
   if (!(await allowed(allowlist, event.request.userAttributes.email))) throw new NotInvitedError();
@@ -68,12 +96,19 @@ export const familyClaims = (user: UserView | undefined, family: FamilyView | un
   return { memberships: `${family.familyId}:${role}`, guardianOf: guardianOf.join(' ') };
 };
 
-export const createPreTokenHandler = (views: ReadModelRepository, allowlist: AllowlistSource) => async (event: PreTokenEvent) => {
+export const createPreTokenHandler =
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
   if (!userId) throw new Error('missing sub');
-  // Revalidated on every token (refresh included): removing an e-mail from the allowlist ends access (ADR-0015).
-  if (!(await allowed(allowlist, attributes.email))) throw new NotInvitedError();
+  if (isTestAccount(attributes)) {
+    // Checked on every token (refresh included): turning the flag off ends the test sessions (RN-IDF-TESTE-009).
+    if (!(await testAccounts())) throw new TestAccountsDisabledError();
+  } else if (!(await allowed(allowlist, attributes.email))) {
+    // Revalidated on every token (refresh included): removing an e-mail from the allowlist ends access (ADR-0015).
+    throw new NotInvitedError();
+  }
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
   const { memberships, guardianOf } = familyClaims(user, family);

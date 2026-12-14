@@ -63,3 +63,14 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 - O `mfp-dev-preview` passou para o deploy-dev (`inPipeline: true`) e o `infra-setup` agora constrói o web-app junto com a landing (cerca de 40 s).
 - O `cdk diff` contra o dev mostrou só a troca do conteúdo (deploy dos arquivos e publicação), sem recriar o app do Amplify.
 - O web-admin ainda não tem hospedagem em nenhum ambiente.
+
+## Web-app em prod (DEC-166)
+
+- O `mfp-prod-preview` passou a servir o web-app em `/app/` junto com a landing (`webApp: true` em `envs/prod.ts`). Vai no mesmo deploy-prod, com a aprovação do responsável; o gatilho continua manual (SHA que passou pelo deploy-dev).
+- O app fica aberto a qualquer conta Google (sem lista de permissão em prod), aceito pelo responsável. Só entra na main depois do PR 91 (ADR-0067), que tira os fakes do bundle e confere o artefato de prod antes do deploy.
+
+## Módulos escondidos no web-app de prod (DEC-167)
+
+- `webApp.hiddenModules` no `envs/<env>.ts`: em prod, `foods`, `recipes`, `menu` e `assistant` ficam fora dos `remotes` do `config.json` e não são publicados. Dev continua com todos.
+- Teste `test/web-app-modules.test.ts` confere a lista contra o `MODULE_IDS` do `@mfp/web-navigation`, o que vai para cada ambiente e a validação.
+- Backlog: controlar essa visibilidade pelo AppConfig, sem deploy (EP-10).
