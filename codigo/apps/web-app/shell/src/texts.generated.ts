@@ -65,10 +65,12 @@ export const PT_BR = {
     moved: (name: string, position: string) => `${name}, posição ${position}`,
     restore: 'Restaurar padrão',
     restoreTitle: 'Restaurar a ordem padrão?',
-    restoreBody: 'A navegação volta para Início, Alimentação, Saúde, Assistente e Família.',
+    restoreBody: 'A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.',
     restoreConfirm: 'Restaurar',
     saved: 'Ordem da navegação salva',
     dragHandle: (name: string) => `Arrastar ${name}`,
+    homeShortcutsTitle: 'Atalhos no Início',
+    homeShortcutsLimit: 'Até 4 atalhos',
   },
 };
 
@@ -138,9 +140,11 @@ export const EN_US: Texts = {
     moved: (name: string, position: string) => `${name}, position ${position}`,
     restore: 'Restore default',
     restoreTitle: 'Restore the default order?',
-    restoreBody: 'The navigation goes back to Home, Food, Health, Assistant and Family.',
+    restoreBody: 'The navigation goes back to Home, Food, Health, Assistant and Family, and the shortcuts on Home go back to the default.',
     restoreConfirm: 'Restore',
     saved: 'Navigation order saved',
     dragHandle: (name: string) => `Drag ${name}`,
+    homeShortcutsTitle: 'Shortcuts on Home',
+    homeShortcutsLimit: 'Up to 4 shortcuts',
   },
 };

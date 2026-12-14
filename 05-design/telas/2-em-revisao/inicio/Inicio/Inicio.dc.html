@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+/* RN-INI-RESUMO-008: uma coluna em compact e medium; duas de expanded (840) em diante, mesma ordem de leitura */
+.ini-grid { display: grid; gap: var(--mfp-space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container proto (min-width: 840px) { .ini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ini-full { grid-column: 1 / -1; }
+/* O Composer --entry tem margem lateral de barra fixa; dentro da grade ele segue a largura dos cartões */
+.ini-grid .mfp-composer { padding-inline: 0; }
+.mfp-top-bar__actions a.mfp-avatar { text-decoration: none; }
+.ini-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-3); }
+/* Dispensar sobre o cartão de marca: o Button text não tem variante sobre bg-brand (ponto a confirmar no README) */
+.ini-on-brand { --_fg: var(--mfp-text-on-brand); }
+.ini-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mfp-space-3); margin-top: var(--mfp-space-3); }
+@container proto (min-width: 600px) { .ini-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ini-shortcut { display: flex; flex-direction: column; gap: 8px; padding: var(--mfp-space-3); }
+/* RN-INI-RESUMO-007: espaço reservado do tamanho do cartão, sem pular de lugar quando o conteúdo chega */
+.ini-skeleton { border-radius: var(--mfp-radius-xl); background: var(--mfp-bg-subtle); }
+.ini-skeleton--stack { height: 168px; }
+.ini-skeleton--row { height: 76px; }
+.ini-skeleton--entry { height: 52px; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <!-- RF-INI-RESUMO-001: data por extenso, saudação pelo horário local e avatar que leva ao próprio perfil -->
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <div class="mfp-top-bar__titles">
+          <p class="mfp-top-bar__overline">{{date}}</p>
+          <h1 class="mfp-top-bar__title">{{greeting}}</h1>
+        </div>
+        <div class="mfp-top-bar__actions">
+          <sc-if value="{{showRefresh}}">
+            <button type="button" class="mfp-icon-button proto-only-wide" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+          </sc-if>
+          <a class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" href="{{profileHref}}" aria-label="Seu perfil">G</a>
+        </div>
+      </header>
+
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{offline}}">
+          <section class="mfp-banner mfp-banner--warning" role="status">
+            <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 9.5-2.4M8.5 15.5a5 5 0 0 1 4-1.4M12 19h.01M3 3l18 18"></path></svg>
+            <div class="mfp-banner__content"><p class="mfp-banner__body">Sem conexão, mostrando dados de 18:42</p></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{loading}}">
+          <div class="ini-grid" aria-busy="true" aria-label="Carregando o Início">
+            <div class="ini-skeleton ini-skeleton--stack" aria-hidden="true"></div>
+            <div class="ini-skeleton ini-skeleton--row" aria-hidden="true"></div>
+            <div class="ini-skeleton ini-skeleton--row" aria-hidden="true"></div>
+            <div class="ini-skeleton ini-skeleton--entry ini-full" aria-hidden="true"></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{loaded}}">
+          <div class="ini-grid">
+            <!-- RF-INI-PASSOS-001..003 -->
+            <sc-if value="{{hasSteps}}">
+              <section class="mfp-card" aria-labelledby="passos-t">
+                <div class="ini-card-head">
+                  <h2 class="mfp-card__title mfp-card__title--display" id="passos-t">Primeiros passos</h2>
+                  <a class="mfp-button mfp-button--text mfp-button--sm" href="{{dismissStepsHref}}">Dispensar</a>
+                </div>
+                <ul class="mfp-list mfp-list--divided" style="margin-top:8px">
+                  <sc-for list="{{steps}}" as="s">
+                    <li><a class="mfp-list-item mfp-list-item--compact" href="{{s.href}}">
+                      <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{s.label}}</span></span>
+                      <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+                    </a></li>
+                  </sc-for>
+                </ul>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-002: pilha de avisos (mostra o do topo e quantos há) -->
+            <sc-if value="{{hasNotice}}">
+              <section class="mfp-card mfp-card--brand" aria-labelledby="aviso-t" aria-roledescription="Avisos">
+                <p class="mfp-card__overline">{{notice.overline}}</p>
+                <p class="mfp-card__title mfp-card__title--display" id="aviso-t">{{notice.title}}</p>
+                <div class="mfp-card__actions">
+                  <a class="mfp-button mfp-button--secondary" href="{{notice.href}}">{{notice.action}}</a>
+                  <a class="mfp-button mfp-button--text ini-on-brand" href="{{notice.dismissHref}}">Dispensar</a>
+                </div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-003: próxima refeição (nome da refeição, sem horário; selo Rascunho) -->
+            <sc-if value="{{hasMeal}}">
+              <a class="mfp-card" href="{{mealHref}}">
+                <div class="mfp-card__header">
+                  <span class="mfp-list-item__icon mfp-list-item__icon--alimentacao" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"></path></svg></span>
+                  <div style="flex:1;min-width:0"><p class="mfp-card__overline">{{meal.overline}}</p><p class="mfp-card__title">{{meal.name}}</p></div>
+                  <sc-if value="{{meal.draft}}"><span class="mfp-badge mfp-badge--warning">Rascunho</span></sc-if>
+                </div>
+              </a>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-004: próximo treino de quem está usando -->
+            <sc-if value="{{hasWorkout}}">
+              <a class="mfp-card" href="{{workoutHref}}">
+                <div class="mfp-card__header">
+                  <span class="mfp-list-item__icon mfp-list-item__icon--saude" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span>
+                  <div><p class="mfp-card__overline">Próximo treino · Amanhã 18:00</p><p class="mfp-card__title">Treino A — Peito e tríceps</p></div>
+                </div>
+              </a>
+            </sc-if>
+            <!-- RF-INI-RESUMO-007: o cartão que falha mostra o erro no lugar dele; os outros continuam -->
+            <sc-if value="{{workoutError}}">
+              <section class="mfp-banner mfp-banner--danger" role="alert">
+                <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+                <div class="mfp-banner__content">
+                  <p class="mfp-banner__body">Não foi possível carregar o treino</p>
+                  <div class="mfp-banner__actions"><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></div>
+                </div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-ATALHO-001: até quatro atalhos, na ordem do membro -->
+            <sc-if value="{{hasShortcuts}}">
+              <section class="ini-full" aria-labelledby="atalhos-t">
+                <h2 class="mfp-text-title" id="atalhos-t" style="margin:0">Atalhos</h2>
+                <div class="ini-shortcuts">
+                  <sc-for list="{{shortcuts}}" as="a">
+                    <a class="mfp-card ini-shortcut" href="{{a.href}}">
+                      <span class="{{a.iconClass}}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.icon}}"></path></svg></span>
+                      <span class="mfp-card__title">{{a.label}}</span>
+                    </a>
+                  </sc-for>
+                </div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-005: atalho do assistente (Composer --entry), sempre o último -->
+            <div class="mfp-composer mfp-composer--entry ini-full">
+              <a class="mfp-composer__bar" href="{{assistantHref}}">
+                <svg class="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+                <span class="mfp-composer__placeholder">Peça algo ao assistente…</span>
+                <span class="mfp-icon-button mfp-icon-button--filled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+              </a>
+            </div>
+          </div>
+        </sc-if>
+      </main>
+
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+            <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+          </a>
+        </sc-for>
+      </nav>
+    </div>
+   </div>
+    <sc-if value="{{snackbar}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snackbar}}</p></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'inicio';
+    // Dados de exemplo canônicos: hoje é terça-feira, 8 de dezembro de 2026; Guilherme é administrador;
+    // o convite da Ana expirou (o mesmo item do selo de Família, DEC-036); semana de 7 a 13 de dezembro.
+    const defs = [
+      ['inicio', '19:30 · dois avisos: convite que falhou no topo, cardápio em Rascunho depois'],
+      ['avisoDispensado', 'Depois de dispensar o convite: o aviso do cardápio sobe'],
+      ['nadaPendente', '12:30 · nada pendente, cardápio aprovado'],
+      ['familiaNova', '9:00 · família recém-criada: primeiros passos e semana sem cardápio'],
+      ['passoFeito', 'Primeira receita cadastrada: o passo sai da lista'],
+      ['lancheDaNoite', '23:00 · lanche da noite no cardápio'],
+      ['comAtalhos', 'Atalhos escolhidos: Receitas e Medidas'],
+      ['erroTreino', 'O serviço de saúde não responde: só o cartão do treino falha'],
+      ['semConexao', 'Sem conexão: resumo guardado com a hora'],
+      ['acaoSemConexao', 'Sem conexão: tocar em "Gerar cardápio"'],
+      ['carregando', 'Primeira abertura neste aparelho: espaços reservados']
+    ];
+    const self = (s) => keep('Inicio.dc.html?state=' + s);
+    const nav = '../../../3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html';
+    const food = '../../../3-aprovado/alimentacao/';
+    const health = '../../../3-aprovado/saude-e-exercicios/';
+    const family = '../../../3-aprovado/identidade-e-familia/';
+    const icons = {
+      home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+      food: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
+      health: 'M3 12h4l2-6 4 12 2-6h6',
+      ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+      family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+      addMember: 'M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19 8v6M16 11h6',
+      measure: 'M4 17 17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2'
+    };
+    const isNew = state === 'familiaNova' || state === 'passoFeito' || state === 'acaoSemConexao';
+    const offline = state === 'semConexao' || state === 'acaoSemConexao';
+    // Selo de Família enquanto o convite da Ana estiver pendente (RN-APP-NAV-007), como na NavegacaoPrincipal
+    const badgeOn = !isNew && state !== 'nadaPendente';
+    const tabs = [
+      { id: 'home', label: 'Início', href: self('inicio'), module: '' },
+      { id: 'food', label: 'Alimentação', href: food + 'Cardapio/Cardapio.dc.html', module: 'alimentacao' },
+      { id: 'health', label: 'Saúde', href: health + 'TreinosPlano/TreinosPlano.dc.html', module: 'saude' },
+      { id: 'ai', label: 'Assistente', href: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html', module: 'assistente' },
+      { id: 'family', label: 'Família', href: family + 'Familia/Familia.dc.html', module: '' }
+    ].map((t) => ({
+      ...t, icon: icons[t.id], current: t.id === 'home' ? 'page' : 'false',
+      badge: badgeOn && t.id === 'family' ? '1' : '', badgeText: badgeOn && t.id === 'family' ? '1 convite falhou' : ''
+    }));
+
+    // RN-INI-RESUMO-001: Bom dia 5h00–11h59, Boa tarde 12h00–17h59, Boa noite 18h00–4h59
+    const hour = { familiaNova: 9, passoFeito: 9, acaoSemConexao: 9, nadaPendente: 12, lancheDaNoite: 23 }[state] || 19;
+    const greeting = (hour >= 5 && hour < 12 ? 'Bom dia' : (hour >= 12 && hour < 18 ? 'Boa tarde' : 'Boa noite')) + ', Guilherme';
+
+    // RN-INI-PASSOS-001/002: Adicionar membros só para administradores; cada passo some quando é feito
+    const allSteps = [
+      { id: 'members', label: 'Adicionar membros', href: family + 'Familia/Familia.dc.html', icon: icons.addMember, iconClass: 'mfp-list-item__icon' },
+      { id: 'recipe', label: 'Cadastrar a primeira receita', href: food + 'Receitas/Receitas.dc.html', icon: icons.food, iconClass: 'mfp-list-item__icon mfp-list-item__icon--alimentacao' },
+      { id: 'workout', label: 'Cadastrar o primeiro treino', href: health + 'TreinosPlano/TreinosPlano.dc.html', icon: icons.health, iconClass: 'mfp-list-item__icon mfp-list-item__icon--saude' },
+      { id: 'assistant', label: 'Falar com o assistente', href: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html', icon: icons.ai, iconClass: 'mfp-list-item__icon mfp-list-item__icon--assistente' }
+    ];
+    const steps = state === 'passoFeito' ? allSteps.filter((s) => s.id !== 'recipe') : allSteps;
+
+    // RN-INI-RESUMO-002: ordem da pilha: convite que falhou, cardápio em Rascunho, semana sem cardápio
+    const invite = { overline: '1 de 2', title: 'O convite para Ana não foi entregue', action: 'Ver convite', href: family + 'Familia/Familia.dc.html', dismissHref: self('avisoDispensado') };
+    const draft = { overline: 'Semana de 7 a 13 de dezembro', title: 'O rascunho do cardápio está pronto para você revisar', action: 'Revisar cardápio', href: food + 'Cardapio/Cardapio.dc.html', dismissHref: self('nadaPendente') };
+    const noMenu = { overline: 'Semana de 7 a 13 de dezembro', title: 'Ainda não há cardápio para esta semana', action: 'Gerar cardápio', href: self('acaoSemConexao'), dismissHref: self(state) };
+    let notice = null;
+    if (['inicio', 'erroTreino', 'semConexao', 'comAtalhos'].includes(state)) notice = invite;
+    if (state === 'avisoDispensado' || state === 'lancheDaNoite') notice = draft;
+    if (isNew) notice = noMenu;
+
+    // RN-INI-RESUMO-003: próxima refeição pela janela local; sem horário; selo Rascunho com o cardápio em rascunho
+    const mealByState = {
+      nadaPendente: { overline: 'Próxima refeição · Almoço', name: 'Frango ao curry com arroz', draft: '' },
+      lancheDaNoite: { overline: 'Próxima refeição · Lanche da noite', name: 'Iogurte com granola', draft: 'true' }
+    };
+    const meal = mealByState[state] || { overline: 'Próxima refeição · Jantar', name: 'Salada de grão-de-bico', draft: 'true' };
+
+    // RN-INI-ATALHO-001: até quatro, na ordem escolhida; seção abre o destino nessa seção
+    const shortcuts = [
+      { label: 'Receitas', href: food + 'Receitas/Receitas.dc.html', icon: icons.food, iconClass: 'mfp-list-item__icon mfp-list-item__icon--alimentacao' },
+      { label: 'Medidas', href: health + 'AvaliacaoCorporal/AvaliacaoCorporal.dc.html', icon: icons.measure, iconClass: 'mfp-list-item__icon mfp-list-item__icon--saude' }
+    ];
+
+    const snackbar = state === 'acaoSemConexao' ? 'Sem conexão. Tente quando estiver online' : '';
+    const loading = state === 'carregando';
+    return {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: '',
+      date: 'Terça-feira, 8 de dezembro',
+      greeting,
+      profileHref: family + 'PerfilAdulto/PerfilAdulto.dc.html',
+      showRefresh: !loading,
+      offline, loading, loaded: !loading,
+      hasSteps: isNew, steps, dismissStepsHref: self('nadaPendente'),
+      hasNotice: !!notice, notice: notice || {},
+      hasMeal: !isNew, meal, mealHref: food + 'Cardapio/Cardapio.dc.html',
+      hasWorkout: !isNew && state !== 'erroTreino', workoutError: state === 'erroTreino',
+      workoutHref: health + 'TreinosPlano/TreinosPlano.dc.html',
+      hasShortcuts: state === 'comAtalhos', shortcuts,
+      assistantHref: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html',
+      snackbar
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -34,8 +34,10 @@
     <string name="navigation_moved">%1$s, position %2$s</string>
     <string name="navigation_restore">Restore default</string>
     <string name="navigation_restore_title">Restore the default order?</string>
-    <string name="navigation_restore_body">The navigation goes back to Home, Food, Health, Assistant and Family.</string>
+    <string name="navigation_restore_body">The navigation goes back to Home, Food, Health, Assistant and Family, and the shortcuts on Home go back to the default.</string>
     <string name="navigation_restore_confirm">Restore</string>
     <string name="navigation_saved">Navigation order saved</string>
     <string name="navigation_drag_handle">Drag %1$s</string>
+    <string name="navigation_home_shortcuts_title">Shortcuts on Home</string>
+    <string name="navigation_home_shortcuts_limit">Up to 4 shortcuts</string>
 </resources>

@@ -39,8 +39,10 @@ enum AppText {
     static func navigationMoved(_ name: String, _ position: String) -> String { pick("\(name), posição \(position)", "\(name), position \(position)") }
     static var navigationRestore: String { pick("Restaurar padrão", "Restore default") }
     static var navigationRestoreTitle: String { pick("Restaurar a ordem padrão?", "Restore the default order?") }
-    static var navigationRestoreBody: String { pick("A navegação volta para Início, Alimentação, Saúde, Assistente e Família.", "The navigation goes back to Home, Food, Health, Assistant and Family.") }
+    static var navigationRestoreBody: String { pick("A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.", "The navigation goes back to Home, Food, Health, Assistant and Family, and the shortcuts on Home go back to the default.") }
     static var navigationRestoreConfirm: String { pick("Restaurar", "Restore") }
     static var navigationSaved: String { pick("Ordem da navegação salva", "Navigation order saved") }
     static func navigationDragHandle(_ name: String) -> String { pick("Arrastar \(name)", "Drag \(name)") }
+    static var navigationHomeShortcutsTitle: String { pick("Atalhos no Início", "Shortcuts on Home") }
+    static var navigationHomeShortcutsLimit: String { pick("Até 4 atalhos", "Up to 4 shortcuts") }
 }

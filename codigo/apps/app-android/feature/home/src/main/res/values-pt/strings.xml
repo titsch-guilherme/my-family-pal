@@ -1,13 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
+    <string name="common_retry">Tentar de novo</string>
     <string name="home_error">Não foi possível carregar. Tente de novo em instantes.</string>
 
     <string name="home_title">Início</string>
+    <string name="nav_assistant">Assistente</string>
+    <string name="nav_family">Família</string>
     <string name="home_account">Conta</string>
     <string name="home_foods">Alimentos</string>
     <string name="home_recipes">Receitas</string>
     <string name="home_goals">Objetivos</string>
 
+    <string name="profile_title">Seu perfil</string>
+
     <string name="home_explore">Explorar</string>
+
+    <string name="workouts_next_workout">Próximo treino · %1$s</string>
+
+    <string name="nav_workouts_section">Treinos</string>
+    <string name="nav_measurements">Medidas</string>
+    <string name="nav_menu_section">Cardápio</string>
+
+    <string name="data_refresh">Atualizar</string>
+    <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
+    <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
+
+    <string name="nutrition_breakfast">Café da manhã</string>
+    <string name="nutrition_lunch">Almoço</string>
+    <string name="nutrition_afternoon_snack">Lanche da tarde</string>
+    <string name="nutrition_dinner">Jantar</string>
+    <string name="nutrition_late_snack">Lanche da noite</string>
+    <string name="nutrition_tomorrow">Amanhã</string>
+
+    <string name="nav_diary">Diário</string>
+
+    <string name="menu_status_draft">Rascunho</string>
+
+    <string name="home_greeting_morning">Bom dia, %1$s</string>
+    <string name="home_greeting_afternoon">Boa tarde, %1$s</string>
+    <string name="home_greeting_evening">Boa noite, %1$s</string>
+    <string name="home_loading">Carregando o Início</string>
+    <string name="home_steps_title">Primeiros passos</string>
+    <string name="home_step_add_members">Adicionar membros</string>
+    <string name="home_step_first_recipe">Cadastrar a primeira receita</string>
+    <string name="home_step_first_workout">Cadastrar o primeiro treino</string>
+    <string name="home_step_talk_to_assistant">Falar com o assistente</string>
+    <string name="home_dismiss">Dispensar</string>
+    <string name="home_notice_position">%1$s de %2$s</string>
+    <string name="home_notice_menu_week">Semana de %1$s</string>
+    <string name="home_notice_draft_menu">O rascunho do cardápio está pronto para você revisar</string>
+    <string name="home_notice_draft_menu_action">Revisar cardápio</string>
+    <string name="home_notice_no_menu">Ainda não há cardápio para esta semana</string>
+    <string name="home_notice_no_menu_action">Gerar cardápio</string>
+    <string name="home_notice_failed_invite">O convite para %1$s não foi entregue</string>
+    <string name="home_notice_failed_invite_action">Ver convite</string>
+    <string name="home_next_meal">Próxima refeição · %1$s</string>
+    <string name="home_meal_load_error">Não foi possível carregar a refeição</string>
+    <string name="home_workout_load_error">Não foi possível carregar o treino</string>
+    <string name="home_notices_load_error">Não foi possível carregar os avisos</string>
+    <string name="home_steps_load_error">Não foi possível carregar os primeiros passos</string>
+    <string name="home_shortcuts_title">Atalhos</string>
+    <string name="home_assistant_entry">Peça algo ao assistente…</string>
 </resources>
