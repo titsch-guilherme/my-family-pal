@@ -58,7 +58,9 @@
         "equipment": { "enum": ["barbell", "dumbbell_pair", "dumbbell_single", "machine", "cable", "kettlebell", "band", "bodyweight", "other"] },
         "logType": { "enum": ["weight_reps", "reps", "duration", "distance_duration"] },
         "steps": { "$ref": "#/$defs/localizedList" },
-        "illustration": { "type": ["string", "null"], "description": "Path of the product's own static illustration; null until drawn" }
+        "illustration": { "type": ["string", "null"], "description": "Path of the product's own static illustration; null until drawn" },
+        "translation": { "enum": ["machine"], "description": "pt-BR text from machine translation, until a person reviews it (PQ-355)" },
+        "source": { "type": "string", "pattern": "^free-exercise-db:", "description": "Item of the free-exercise-db the generator mapped (ADR-0074 item 7)" }
       }
     }
   }

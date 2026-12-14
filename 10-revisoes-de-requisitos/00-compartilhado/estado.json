@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-14T17:01:40",
+  "atualizado": "2026-12-14T18:39:58",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -797,14 +797,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4caa3fbec3816e94"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "89436302932d65ac"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4caa3fbec3816e94"
+      "hash": "89436302932d65ac"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -843,19 +851,37 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "814a2beba54266dc"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "6e40de8fe6813090",
+          "confirmado_por": "Guilherme, thread do projeto, \"aprovado\" (r12 do 00), 2026-12-14 23:39 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-14-r11 (814a2beb → 6e40de8f)"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6e40de8fe6813090"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "814a2beba54266dc",
+      "hash": "6e40de8fe6813090",
       "rfs_hash": {
         "RF-APP-DADOS-001": "f8d657a55b036ada",
         "RF-APP-DADOS-002": "443f9b4de2d3856d",
         "RF-APP-DADOS-003": "326ab0a489740e6d",
-        "RF-APP-DADOS-004": "f05e0727c32ab673"
+        "RF-APP-DADOS-004": "f05e0727c32ab673",
+        "RF-APP-DADOS-006": "e6cab35f5602f6cd"
       }
     },
     "TELA:compartilhado/NavegacaoPrincipal": {
@@ -1462,6 +1488,20 @@
       "propagado": {
         "em": "2026-12-14T17:01:40",
         "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r12",
+      "gerada_em": "2026-12-14T18:27:35",
+      "itens": 70,
+      "registrada_em": "2026-12-14T18:39:58",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T18:39:58",
+        "confirmado_por": "Guilherme, thread do projeto, \"aprovado\" (r12 do 00), 2026-12-14 23:39 UTC"
       }
     }
   ],

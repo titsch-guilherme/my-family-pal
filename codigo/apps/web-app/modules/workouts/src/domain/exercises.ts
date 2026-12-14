@@ -20,6 +20,10 @@ export interface CatalogExercise {
   readonly logType: string;
   readonly steps: Readonly<Record<Locale, ReadonlyArray<string>>>;
   readonly illustration: string | null;
+  /** How the pt-BR text was made (`machine`: translated by the load, DEC-550); absent in the hand-written items. */
+  readonly translation?: string;
+  /** Where the item came from (`free-exercise-db:<id>`); absent in the hand-written items. */
+  readonly source?: string;
 }
 
 export interface ExerciseCatalog {

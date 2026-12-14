@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T17:02:32",
+  "atualizado": "2026-12-14T18:22:29",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4264,14 +4264,23 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8373b41d3d2440dd"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "89436302932d65ac",
+          "confirmado_por": "Guilherme, thread do projeto, \"Aprovado o r19\", 2026-12-14 23:22 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-14-r14 (8373b41d → 89436302)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-14-r14",
       "data": "2026-12-14",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "8373b41d3d2440dd"
+      "feedback": "aprovação de 2026-12-14-r14 invalidada por alteração",
+      "hash": "89436302932d65ac"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
