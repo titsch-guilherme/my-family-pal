@@ -43,6 +43,15 @@ Cenário: Carregando ou sem conexão
   Então o item "Sobre o app" continua visível e funciona
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Link visto por qualquer membro | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Abrir a tela Sobre o app | — | — | and, ios, web | and, ios, web |
+| C03 Telas grandes | — | — | and, ios, web | — |
+| C04 Carregando ou sem conexão | — | and, ios, web | and, ios, web | — |
+
 ### RF-IDF-SOBRE-002 — Tela Sobre o app
 
 **Como** membro da família, **quero** uma tela que reúna o que é do app, **para** consultar ajuda, termos, licenças e a versão instalada num só lugar.
@@ -72,6 +81,15 @@ Cenário: Sem conexão
   Então a tela abre normalmente
   E "Perguntas frequentes" e "Licenças e atribuições" funcionam, porque o conteúdo vem com o app
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da tela | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Versão no web-app | web | — | — | web |
+| C03 Idioma | and, ios, web | — | and, ios, web | — |
+| C04 Sem conexão | — | and, ios, web | and, ios, web | — |
 
 ### RF-IDF-SOBRE-003 — Termos de Uso e Política de Privacidade a partir do app
 
@@ -117,6 +135,17 @@ Cenário: Nova versão ainda não aceita
   E a tela Sobre o app só mostra versões já aceitas
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Versão aceita visível | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
+| C02 Abrir os Termos de Uso | — | — | and, ios, web | and, ios, web |
+| C03 Abrir a Política de Privacidade no idioma primário | and, ios, web | — | — | and, ios, web |
+| C04 Mesmo ambiente | and, ios, web | — | — | and, ios, web |
+| C05 Sem conexão | — | and, ios, web | and, ios, web | — |
+| C06 Nova versão ainda não aceita | — | and, ios, web | and, ios, web | — |
+
 ### RF-IDF-SOBRE-004 — Licenças de código aberto
 
 **Como** usuário (e como equipe do produto, para cumprir as licenças), **quero** ver os componentes de código aberto que o app usa e a licença de cada um, **para** saber de onde vem o software e ler os termos que acompanham cada componente.
@@ -152,6 +181,16 @@ Cenário: Sem conexão
   Então a lista e os textos completos das licenças abrem normalmente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Lista de bibliotecas | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Fontes e ícones empacotados | — | — | and, ios, web | and, ios, web | — |
+| C03 Texto completo da licença | — | — | and, ios, web | and, ios, web | — |
+| C04 Lista fiel ao que foi instalado | and, ios, web | — | — | — | teste da geração da lista no build |
+| C05 Sem conexão | — | and, ios, web | and, ios, web | — | — |
+
 ### RF-IDF-SOBRE-005 — Atribuições de dados e conteúdo
 
 **Como** usuário, **quero** saber de onde vêm os dados nutricionais do catálogo, **para** confiar na informação; **como** equipe do produto, **quero** cumprir as atribuições exigidas pelas fontes.
@@ -186,6 +225,16 @@ Cenário: Nova fonte de dados
   Dado que o catálogo passou a ter itens de uma fonte nova (ex.: TACO no Brasil)
   Então a fonte ganha um item na seção "Dados e conteúdo" antes de os itens chegarem a prod
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Seção de dados acima das bibliotecas | — | — | and, ios, web | and, ios, web |
+| C02 Open Food Facts | — | — | and, ios, web | and, ios, web |
+| C03 USDA FoodData Central | — | — | and, ios, web | and, ios, web |
+| C04 Links externos | — | and, ios, web | and, ios, web | — |
+| C05 Nova fonte de dados | and, ios, web | — | — | — |
 
 ### RF-IDF-SOBRE-006 — Perguntas frequentes sobre as funcionalidades
 
@@ -223,3 +272,14 @@ Cenário: Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)
   Então vê "Não encontrou o que procurava?" com o botão "Pergunte ao assistente", que abre o Assistente
   E vê o contato "Escreva para support@my-family-pal.com", que abre o app de e-mail
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Perguntas agrupadas por assunto | — | — | and, ios, web | and, ios, web |
+| C02 Abrir uma resposta | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Só o que existe na versão | and, ios, web | — | — | — |
+| C04 Idioma e sem conexão | — | and, ios, web | — | — |
+| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | — | — | and, ios, web | and, ios, web |
+

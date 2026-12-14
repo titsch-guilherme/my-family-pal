@@ -1,0 +1,443 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r19",
+  "gerado_em": "2026-12-13T19:03:38",
+  "exportado_em": "2026-12-14T00:12:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 00:12 UTC (\"Aprovado\", em resposta às rodadas de casos de teste dos módulos 00 a 07).",
+  "itens": {
+    "CT:RF-IDF-AUTH-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1a2a55403f7a623c",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-001 · casos de teste",
+      "titulo": "Splash padrão do sistema operacional"
+    },
+    "CT:RF-IDF-AUTH-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33a2a6fd08ff572a",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-002 · casos de teste",
+      "titulo": "Tela de introdução"
+    },
+    "CT:RF-IDF-AUTH-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "be0b80fa000c7da1",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-003 · casos de teste",
+      "titulo": "Entrar com conta Google"
+    },
+    "CT:RF-IDF-AUTH-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e8cb6ccb682fd73a",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-004 · casos de teste",
+      "titulo": "Criação da conta no primeiro acesso"
+    },
+    "CT:RF-IDF-AUTH-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2bbbc724d2395395",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-005 · casos de teste",
+      "titulo": "Destino após o login"
+    },
+    "CT:RF-IDF-AUTH-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ce8940d7f3d0943e",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-006 · casos de teste",
+      "titulo": "Sessão mantida entre aberturas"
+    },
+    "CT:RF-IDF-AUTH-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "615189e83230cc5e",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-007 · casos de teste",
+      "titulo": "Login cancelado ou com falha"
+    },
+    "CT:RF-IDF-AUTH-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b7a8d1a5b1fdcc7f",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-008 · casos de teste",
+      "titulo": "Sair da conta"
+    },
+    "CT:RF-IDF-AUTH-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b86ee2446a4c2c71",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-009 · casos de teste",
+      "titulo": "Login no web-app"
+    },
+    "CT:RF-IDF-AUTH-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "92e919fc1d30d93d",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-010 · casos de teste",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)"
+    },
+    "CT:RF-IDF-AUTH-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6ac2a7a37e9d2f0",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-011 · casos de teste",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso"
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c46190fa198bf836",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-001 · casos de teste",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)"
+    },
+    "CT:RF-IDF-MEMBRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16570b5ed2e7fbda",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-002 · casos de teste",
+      "titulo": "Perfil do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e44abfcddeac403",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-003 · casos de teste",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6fd977648a8efd8b",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-004 · casos de teste",
+      "titulo": "Conta Google opcional do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d8086d911fea89b",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-005 · casos de teste",
+      "titulo": "Uso do app pelo dependente com conta vinculada"
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b8e06b420caee781",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-006 · casos de teste",
+      "titulo": "Desvincular conta Google do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8112af38cc2b686f",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-007 · casos de teste",
+      "titulo": "Converter perfil de dependente em adulto"
+    },
+    "CT:RF-IDF-MEMBRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "03062fd2df2e1d0e",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-008 · casos de teste",
+      "titulo": "Perfil de membro adulto"
+    },
+    "CT:RF-IDF-MEMBRO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a34126a9b730d146",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-009 · casos de teste",
+      "titulo": "Editar nome de exibição"
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "169c89f8e3f6a9a7",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-010 · casos de teste",
+      "titulo": "Ações conforme papel, em todos os canais"
+    },
+    "CT:RF-IDF-CONVITE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9fd4d13147bb9b9d",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-001 · casos de teste",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)"
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff972dac00c2b675",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-002 · casos de teste",
+      "titulo": "Compartilhar convite pela folha nativa"
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e7096e409a5046c6",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-003 · casos de teste",
+      "titulo": "Membro pendente após compartilhar"
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f31b6858bc072fed",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-004 · casos de teste",
+      "titulo": "Abertura do link (app instalado ou não)"
+    },
+    "CT:RF-IDF-CONVITE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b6468ae849217c24",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-005 · casos de teste",
+      "titulo": "Validade e uso único do convite"
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6b2de21f0cefe16",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-006 · casos de teste",
+      "titulo": "Compartilhar de novo um convite pendente"
+    },
+    "CT:RF-IDF-CONVITE-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33d8a5b1bb186e16",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-007 · casos de teste",
+      "titulo": "Cancelar convite pendente"
+    },
+    "CT:RF-IDF-CONVITE-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "94a74af1d410c3be",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-008 · casos de teste",
+      "titulo": "Gerar novo convite após expirar"
+    },
+    "CT:RF-IDF-CONVITE-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "059303733547b5b6",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-009 · casos de teste",
+      "titulo": "Tela de aceite: convite válido"
+    },
+    "CT:RF-IDF-CONVITE-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cbeb6446f990bb05",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-010 · casos de teste",
+      "titulo": "Aceitar convite"
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e27c58889581909",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-011 · casos de teste",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)"
+    },
+    "CT:RF-IDF-CONVITE-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aae2dfc03468f076",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-012 · casos de teste",
+      "titulo": "Convidado já é membro desta família"
+    },
+    "CT:RF-IDF-CONVITE-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fca570c02e18b1e6",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-013 · casos de teste",
+      "titulo": "Convidado já é membro de outra família"
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d2b8b464d1d23ada",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-014 · casos de teste",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente"
+    },
+    "CT:RF-IDF-CONVITE-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "256fdbe8a6c874f3",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-015 · casos de teste",
+      "titulo": "Compartilhar convite no web-app"
+    },
+    "CT:RF-IDF-FAMILIA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4cfd6ecee7f2f860",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-001 · casos de teste",
+      "titulo": "Criar a primeira família"
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dc1b40c922333d14",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-002 · casos de teste",
+      "titulo": "Tela Família (gerenciar membros)"
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fdd60cca14f537c2",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-003 · casos de teste",
+      "titulo": "Nome da família"
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8cffa70972cc7b44",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-004 · casos de teste",
+      "titulo": "Promover membro a administrador"
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d388211e959ecd70",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-005 · casos de teste",
+      "titulo": "Deixar de ser administrador (rebaixar)"
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a8589515591c6945",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-006 · casos de teste",
+      "titulo": "Remover membro adulto"
+    },
+    "CT:RF-IDF-FAMILIA-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d9e012149851baa1",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-007 · casos de teste",
+      "titulo": "Remover perfil de dependente"
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4018644c2a048c6c",
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-008 · casos de teste",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)"
+    },
+    "CT:RF-IDF-TESTE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7a0d8cde2e797d10",
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-001 · casos de teste",
+      "titulo": "Criar conta de teste por API"
+    },
+    "CT:RF-IDF-TESTE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7e205076d2a24e25",
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-002 · casos de teste",
+      "titulo": "Entrar com e-mail e senha na build de dev"
+    },
+    "CT:RF-IDF-TESTE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "927891c2872f945f",
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-003 · casos de teste",
+      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado"
+    },
+    "CT:RF-IDF-TESTE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "398534801d5d2610",
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-004 · casos de teste",
+      "titulo": "Apagar contas de teste"
+    },
+    "CT:RF-IDF-SOBRE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c3bbacd4fe488de4",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-001 · casos de teste",
+      "titulo": "Link \"Sobre o app\" na tela Família"
+    },
+    "CT:RF-IDF-SOBRE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "26f08ef5e3998199",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-002 · casos de teste",
+      "titulo": "Tela Sobre o app"
+    },
+    "CT:RF-IDF-SOBRE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ea266d81b8114e76",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-003 · casos de teste",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app"
+    },
+    "CT:RF-IDF-SOBRE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b455494f1046051c",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-004 · casos de teste",
+      "titulo": "Licenças de código aberto"
+    },
+    "CT:RF-IDF-SOBRE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "59b0f124c84cc3fc",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-005 · casos de teste",
+      "titulo": "Atribuições de dados e conteúdo"
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a63ea309433d32d2",
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "titulo": "Perguntas frequentes sobre as funcionalidades"
+    }
+  }
+}
