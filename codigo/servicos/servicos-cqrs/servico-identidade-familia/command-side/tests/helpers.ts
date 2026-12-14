@@ -131,7 +131,7 @@ export const makeHarness = async () => {
   const member = (familyId: string, memberId: string) => family(familyId)?.members.find((m) => m.memberId === memberId);
   const eventTypes = () => repo.outbox.map((event) => event.type.replace(/^mfp\.family\.|\.v1$/g, ''));
 
-  return { app, repo, clock, issued, send, ok, register, tokenOf, familyWithMembers, family, member, eventTypes };
+  return { app, container, repo, clock, issued, send, ok, register, tokenOf, familyWithMembers, family, member, eventTypes };
 };
 
 export type Harness = Awaited<ReturnType<typeof makeHarness>>;

@@ -27,7 +27,7 @@ Rotas, slugs, identificadores e nomes de arquivos do código são em inglês (re
 
 Idioma no cliente (`src/app/language.ts`, `decideLanguage`): o prefixo explícito sempre vale; um endereço sem prefixo só vai para `/pt-br/` se a pessoa já escolheu pt-BR à mão (cookie essencial `mfp_lang`, lido também pelo web-app); navegador em português só mostra a faixa "Ver em português?" (dispensa lembrada em `mfp_lang_hint`). A troca de idioma mantém a âncora. Links para o web-app levam `?lang=` (`webAppEntry`).
 
-Modo da landing (`src/app/settings.ts`, flags do `config.json`): `landing.mode` = `waitlist` (padrão, usado no HTML pré-renderizado) ou `launch`; `landing.store.googlePlay` / `landing.store.appStore` = URLs das fichas (sem elas, nenhum selo aparece); `ga4.measurementId` = id do GA4 (sem ele, nada é medido).
+Modo da landing (`src/app/settings.ts`, flags do `config.json`): `landing.mode` = `waitlist` ou `launch` (sem a flag, vale o modo do build); o HTML pré-renderizado e o primeiro render usam o modo do build, `VITE_LANDING_MODE` (`waitlist` por padrão), então o build de um ambiente que passa a `launch` também define `VITE_LANDING_MODE=launch` (cr01 LND-007). A versão enviada ao CloudWatch RUM é `LANDING_VERSION` ou, na CI, os 12 primeiros caracteres do `GITHUB_SHA` (`local` fora dela); `landing.store.googlePlay` / `landing.store.appStore` = URLs das fichas (sem elas, nenhum selo aparece); `ga4.measurementId` = id do GA4 (sem ele, nada é medido).
 
 ## Pré-renderização: por que um script próprio
 

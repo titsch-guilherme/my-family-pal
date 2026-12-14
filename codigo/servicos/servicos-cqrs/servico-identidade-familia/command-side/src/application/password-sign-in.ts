@@ -16,6 +16,8 @@ import type { AccountNotices, CodeRequestCounter, PasswordAccounts, PasswordSign
 /** RN-IDF-SENHA-008: code requests per e-mail. */
 export const MAX_CODE_REQUESTS_PER_HOUR = 5;
 export const CODE_WINDOW_MS = 60 * 60 * 1000;
+/** RN-IDF-SENHA-005: an account that never confirmed its e-mail is deleted after this. */
+export const UNCONFIRMED_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface PasswordSignInDeps {
   readonly accounts: PasswordAccounts;
@@ -85,6 +87,12 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
   };
 
   return {
+    /**
+     * RN-IDF-SENHA-005: the daily routine. Runs whatever the flag says, so accounts created while it was on are not kept
+     * forever after it is turned off.
+     */
+    purgeUnconfirmed: () => deps.accounts.purgeUnconfirmed(new Date(deps.clock.now().getTime() - UNCONFIRMED_TTL_MS)),
+
     /** RF-IDF-SENHA-002 C04: "Reenviar código"; the same answer whether or not there is an account to confirm. */
     resendSignUpCode: (body: { email: string }): Promise<{ codeSent: true }> =>
       requestCode('resend', body.email, (email, metadata) => deps.accounts.resendSignUpCode(email, metadata)),

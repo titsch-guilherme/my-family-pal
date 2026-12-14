@@ -11,13 +11,15 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import { alarm, lambdaAlarms, type AlarmTarget } from '../observability/alarms.ts';
+import { alarm, dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
@@ -162,6 +164,60 @@ export class IdentidadeFamiliaStack extends Stack {
     const { queue, dlq } = projectorQueue(this, prefix, projector);
     const projectorRule = subscribe(this, 'FamilyEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
 
+    // Account erasure: EVT-UserAccountDeleted -> SQS (+ DLQ) -> deletes the sign-in from the user pool, so an erased
+    // account keeps no e-mail, name or photo there and its Google account or password no longer gets in
+    // (RN-IDF-AUTH-010, RN-IDF-SENHA-010; cr01 IDF-001). Its role touches no table.
+    const erasure = fn('AccountErasure', serviceDist(SERVICE, 'command-side', 'account-erasure'), 'index.handler', {
+      USER_POOL_ID: props.userPool.userPoolId,
+      ...pseudonym,
+    }, 30);
+    erasure.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    const erasureDlq = new sqs.Queue(this, 'AccountErasureDlq', {
+      queueName: `${prefix}-account-erasure-dlq`,
+      retentionPeriod: Duration.days(14),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+    });
+    const erasureQueue = new sqs.Queue(this, 'AccountErasureQueue', {
+      queueName: `${prefix}-account-erasure`,
+      visibilityTimeout: Duration.seconds(180),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+      deadLetterQueue: { queue: erasureDlq, maxReceiveCount: 5 },
+    });
+    erasure.addEventSource(new SqsEventSource(erasureQueue, { batchSize: 10, reportBatchItemFailures: true }));
+    const erasureRule = new events.Rule(this, 'AccountDeleted', {
+      ruleName: `${prefix}-account-erasure`,
+      eventBus: props.bus,
+      eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.UserAccountDeleted.` }] as unknown as string[] },
+      targets: [new targets.SqsQueue(erasureQueue)],
+    });
+    lambdaAlarms(this, props.alarms, 'AccountErasureAlarms', erasure, `${SERVICE}-account-erasure`);
+    dlqAlarm(this, props.alarms, 'AccountErasureDlqAlarm', erasureDlq, `${SERVICE}-account-erasure`);
+    queueAgeAlarm(this, props.alarms, 'AccountErasureQueueAge', erasureQueue, `${SERVICE}-account-erasure`);
+    ruleAlarm(this, props.alarms, 'AccountErasureRuleAlarm', erasureRule.ruleName, props.bus.eventBusName);
+
+    // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
+    // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).
+    const inviteExpiry = fn(
+      'InviteExpiry',
+      serviceDist(SERVICE, 'command-side', 'invite-expiry'),
+      'index.handler',
+      // Same configuration as the command function: the sweep runs the command through the same container.
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      300,
+    );
+    props.writeTable.grantReadWriteData(inviteExpiry);
+    props.flags.grantRead(inviteExpiry);
+    new events.Rule(this, 'InviteExpirySchedule', {
+      ruleName: `${prefix}-invite-expiry`,
+      schedule: events.Schedule.rate(Duration.hours(6)),
+      targets: [new targets.LambdaFunction(inviteExpiry, { retryAttempts: 2 })],
+    });
+    lambdaAlarms(this, props.alarms, 'InviteExpiryAlarms', inviteExpiry, `${SERVICE}-invite-expiry`);
+
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
@@ -197,7 +253,9 @@ export class IdentidadeFamiliaStack extends Stack {
     // A failing token handler signs every web-app user out on a full page load (TRV-017).
     lambdaAlarms(this, props.alarms, 'TokenHandlerAlarms', tokenHandler, `${SERVICE}-tokenhandler`);
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
-    for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
+    // `password`: the web-app's password sign-in (ADR-0071), every environment; the flag decides in the pool's
+    // pre authentication trigger. `session` (importing a refresh token) stays only where test accounts exist.
+    for (const action of ['token', 'refresh', 'logout', 'password', ...(testAccounts ? ['session'] : [])]) {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 
@@ -207,6 +265,26 @@ export class IdentidadeFamiliaStack extends Stack {
     for (const name of ['SignUpWithPassword', 'ConfirmPasswordReset', 'ResendSignUpCode', 'RequestPasswordCode']) {
       props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
     }
+
+    // Daily purge of password accounts that never confirmed their e-mail within 7 days (RN-IDF-SENHA-005), every
+    // environment and whatever the flag says. It lists only UNCONFIRMED users and never signs.
+    const unconfirmedPurge = fn(
+      'UnconfirmedPurge',
+      serviceDist(SERVICE, 'command-side', 'unconfirmed-purge'),
+      'index.handler',
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      300,
+    );
+    props.flags.grantRead(unconfirmedPurge);
+    unconfirmedPurge.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    new events.Rule(this, 'UnconfirmedPurgeSchedule', {
+      ruleName: `${prefix}-unconfirmed-purge`,
+      schedule: events.Schedule.rate(Duration.days(1)),
+      targets: [new targets.LambdaFunction(unconfirmedPurge, { retryAttempts: 2 })],
+    });
+    lambdaAlarms(this, props.alarms, 'UnconfirmedPurgeAlarms', unconfirmedPurge, `${SERVICE}-unconfirmed-purge`);
 
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.

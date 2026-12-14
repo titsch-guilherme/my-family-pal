@@ -2,7 +2,7 @@
 // new or an existing email; the typed email stays in the field on failure; works without cookie consent.
 
 import { Banner } from '@mfp/ui';
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useWaitlist } from '../../../di/waitlist-context.tsx';
 import { WAITLIST_TEXTS } from '../../../domain/texts.ts';
 import type { Locale } from '../../../domain/waitlist.ts';
@@ -31,6 +31,12 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const helpId = useId();
+  // The form (and the focused button) is replaced by the answer: focus moves to its title, so keyboard and
+  // screen reader users hear "Check your email" instead of losing their place (cr01 LND-009).
+  const answer = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (status.kind === 'sent' || status.kind === 'closed') answer.current?.focus();
+  }, [status.kind]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,14 +49,14 @@ export function WaitlistSignup({ locale, policyHref, idPrefix, ariaLabel, onJoin
 
   if (status.kind === 'sent') {
     return (
-      <Banner tone="success" title={t.sentTitle} className="lp-waitlist">
+      <Banner tone="success" title={<span ref={answer} tabIndex={-1}>{t.sentTitle}</span>} className="lp-waitlist">
         {t.sentBody.replace('{email}', status.email)}
       </Banner>
     );
   }
   if (status.kind === 'closed') {
     return (
-      <Banner tone="info" title={t.launched.title} className="lp-waitlist">
+      <Banner tone="info" title={<span ref={answer} tabIndex={-1}>{t.launched.title}</span>} className="lp-waitlist">
         {t.launched.lead}
       </Banner>
     );
