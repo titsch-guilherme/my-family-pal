@@ -26,6 +26,7 @@ class HealthAdaptersVariantTest {
         override suspend fun get(key: String): String? = null
         override suspend fun put(key: String, json: String) = Unit
         override suspend fun clear() = Unit
+        override suspend fun clearExcept(keep: Set<String>) = Unit
     }
 
     private fun isFake(o: Any): Boolean {
@@ -44,7 +45,7 @@ class HealthAdaptersVariantTest {
             LiveModule.provideExerciseRepository(store),
             LiveModule.provideWorkoutRepository(store),
             LiveModule.provideHealthMembers(store),
-            LiveModule.provideSessionArchive(store, cache),
+            LiveModule.provideSessionArchive(store, cache, FakeSessionProvider()),
         )
         ports.forEach { assertFalse("the live wiring resolved ${it.javaClass.name}", isFake(it)) }
         assertTrue(ports[0] is HttpHealthGateway)

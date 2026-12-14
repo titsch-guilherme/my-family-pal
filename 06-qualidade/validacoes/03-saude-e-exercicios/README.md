@@ -3,7 +3,7 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Validações — 03-saude-e-exercicios
@@ -16,7 +16,7 @@ Registros: 47 de 47 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | automatizado | 17/17 | E3 2026-12-14 `ff405aa` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
 | RF-SAU-EXECUCAO-002 | Registrar série | automatizado | 28/28 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
 | RF-SAU-EXECUCAO-004 | Timer de descanso | automatizado | 36/36 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
@@ -24,7 +24,7 @@ Registros: 47 de 47 RFs; a revalidar: 0.
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local: passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado | 18/18 | E3 2026-12-14 `ff405aa` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 
 ### `exercicios`

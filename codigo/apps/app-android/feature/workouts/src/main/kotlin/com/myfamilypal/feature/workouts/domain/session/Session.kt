@@ -21,6 +21,8 @@ data class SessionSet(
     val done: Boolean = false,
     /** The set beat one of the member's records when it was logged (RN-SAU-EXERCICIO-007). */
     val record: Boolean = false,
+    /** When it was logged: FinishWorkoutSession counts only the sets that carry it (cr01 SAU-001). */
+    val completedAt: Instant? = null,
 ) {
     fun logged() = LoggedSet(reps = reps, loadKg = loadKg, durationSeconds = durationSeconds)
 }
@@ -124,6 +126,8 @@ data class CompletedSession(
     /** When the session was started and saved (FinishWorkoutSession `startedAt`/`finishedAt`). */
     val startedAt: Instant? = null,
     val finishedAt: Instant? = null,
+    /** The options of the summary, applied by the service in the same FinishWorkoutSession (cr01 SAU-005). */
+    val options: SaveOptions = SaveOptions(),
 )
 
 /** RN-SAU-EXECUCAO-001 to -010: the rules of the guided session. Pure. */
@@ -182,7 +186,7 @@ object SessionRules {
      * of the group's rests. The session then moves to the next set to do.
      */
     fun log(s: WorkoutSession, exercise: Int, set: Int, now: Instant, previous: List<ExerciseSession> = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession {
-        val logged = updateSet(s, exercise, set, now) { it.copy(done = true) }
+        val logged = updateSet(s, exercise, set, now) { it.copy(done = true, completedAt = it.completedAt ?: now) }
         val withRecords = markRecords(logged, exercise, previous, now)
         val block = blockOf(withRecords, exercise)
         val inSuperset = block.size > 1
@@ -208,7 +212,7 @@ object SessionRules {
     /** "Adicionar série": a new set with the values of the last one (RN-SAU-EXECUCAO-003). */
     fun addSet(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
         val base = e.sets.lastOrNull() ?: SessionSet(reps = 12)
-        e.copy(sets = e.sets + base.copy(done = false, record = false))
+        e.copy(sets = e.sets + base.copy(done = false, record = false, completedAt = null))
     }
 
     /** Removes a set not done yet (RN-SAU-EXECUCAO-003); a logged one stays. */
@@ -285,16 +289,21 @@ object SessionRules {
         )
     }
 
-    /** The finished session (only the done sets count); null when nothing was logged (RN-SAU-EXECUCAO-008). */
-    fun complete(s: WorkoutSession, date: LocalDate, now: Instant): CompletedSession? {
+    /**
+     * The finished session; null when nothing was logged (RN-SAU-EXECUCAO-008). Every exercise and set goes, in place:
+     * only the done sets are sent, with their own position (cr01 SAU-010). It ends at the last activity, not when it is
+     * saved, so a session forgotten open does not count the hours it sat (cr01 SAU-006).
+     */
+    fun complete(s: WorkoutSession, date: LocalDate, now: Instant, options: SaveOptions = SaveOptions()): CompletedSession? {
         if (s.doneSets == 0) return null
         return CompletedSession(
             id = s.id, memberId = s.memberId, loggedBy = s.loggedBy, workoutId = s.workoutId, workoutName = s.workoutName,
             date = date, durationMinutes = durationMinutes(s),
-            exercises = s.exercises.filter { it.doneSets > 0 }.map { it.copy(sets = it.sets.filter { set -> set.done }) },
+            exercises = s.exercises,
             note = s.note,
             startedAt = s.startedAt,
-            finishedAt = now,
+            finishedAt = minOf(s.lastActivityAt, now),
+            options = options,
         )
     }
 
@@ -302,13 +311,17 @@ object SessionRules {
      * The workout after saving with the options (RN-SAU-EXECUCAO-006): swaps, added exercises and sets with
      * "Atualizar o treino"; the loads logged today as targets with "Usar as cargas de hoje como alvo".
      */
-    fun updatedExercises(s: WorkoutSession, original: List<WorkoutExercise>, options: SaveOptions): List<WorkoutExercise> {
+    fun updatedExercises(s: WorkoutSession, original: List<WorkoutExercise>, options: SaveOptions): List<WorkoutExercise> =
+        updatedExercises(s.exercises, original, options)
+
+    /** The same, from the exercises of a finished session (the service applies it; the in-memory service too). */
+    fun updatedExercises(exercises: List<SessionExercise>, original: List<WorkoutExercise>, options: SaveOptions): List<WorkoutExercise> {
         val base = if (options.updateWorkout) {
-            s.exercises.map { e -> e.item.copy(sets = e.sets.mapIndexed { i, set -> e.item.sets.getOrNull(i) ?: SetTarget(reps = set.reps, durationSeconds = set.durationSeconds, loadKg = set.loadKg) }) }
+            exercises.map { e -> e.item.copy(sets = e.sets.mapIndexed { i, set -> e.item.sets.getOrNull(i) ?: SetTarget(reps = set.reps, durationSeconds = set.durationSeconds, loadKg = set.loadKg) }) }
         } else original
         if (!options.useTodayLoads) return base
         return base.map { item ->
-            val today = s.exercises.firstOrNull { it.item.id == item.id && it.item.exerciseId == item.exerciseId } ?: return@map item
+            val today = exercises.firstOrNull { it.item.id == item.id && it.item.exerciseId == item.exerciseId } ?: return@map item
             item.copy(sets = item.sets.mapIndexed { i, t -> today.sets.getOrNull(i)?.takeIf { it.done && it.loadKg != null }?.let { t.copy(loadKg = it.loadKg) } ?: t })
         }
     }
