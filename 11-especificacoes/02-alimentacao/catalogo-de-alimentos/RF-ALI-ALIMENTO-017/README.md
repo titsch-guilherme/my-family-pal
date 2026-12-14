@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-017
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos (carga única)

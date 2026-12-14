@@ -38,6 +38,9 @@ export const dev: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
   // Prod keeps it hidden until each capability passes its own G0.
+  // The api-agente is not deployed in dev: the Assistant would show only its skeleton (code review cr01, AST-002), unlike
+  // the Android and iOS apps, which leave it out of their destinations. Remove the id once the api-agente is up in dev.
+  webApp: { hiddenModules: ['assistant'] },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

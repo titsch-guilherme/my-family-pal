@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:atalhos` em `codigo/apps/app-android/feature/atalhos/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/atalhos/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:home` em `codigo/apps/app-android/feature/home/` (já existe na fundação).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/home/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -71,9 +71,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Escolher atalhos | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/atalhos/src/test/kotlin/com/myfamilypal/feature/atalhos/RfIniAtalho002Test.kt` |
-| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-android/feature/atalhos/src/test/kotlin/com/myfamilypal/feature/atalhos/RfIniAtalho002Test.kt` |
-| C03 Atalhos valem em todos os aparelhos do membro | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/atalhos/src/test/kotlin/com/myfamilypal/feature/atalhos/RfIniAtalho002Test.kt` |
+| C01 Escolher atalhos | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniAtalho002Test.kt` |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniAtalho002Test.kt` |
+| C03 Atalhos valem em todos os aparelhos do membro | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/RfIniAtalho002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-INI-ATALHO-002] <título do cenário>`, para `grep -r RF-INI-ATALHO-002 codigo/` achar todos.
 

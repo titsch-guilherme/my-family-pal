@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -45,6 +44,7 @@ import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -335,7 +335,7 @@ internal fun HealthFrame(
                 Modifier
                     .widthIn(max = maxWidth + margin * 2)
                     .fillMaxWidth()
-                    .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                    .then(if (scroll) Modifier.verticalScroll(rememberDestinationScrollState()) else Modifier)
                     .padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(gap),
                 content = content,

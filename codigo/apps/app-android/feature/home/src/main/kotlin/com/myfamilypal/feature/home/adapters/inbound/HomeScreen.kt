@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -80,7 +79,7 @@ import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalAvailableDestinations
-import com.myfamilypal.core.navigation.LocalDestinationReselections
+import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.core.navigation.LocalHomeShortcuts
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpDestination
@@ -284,9 +283,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
         Unit
     }
     // Tapping the Home tab at the root scrolls to the top (RN-APP-NAV-005).
-    val scroll = rememberScrollState()
-    val reselections = LocalDestinationReselections.current
-    LaunchedEffect(reselections) { if (reselections > 0) scroll.animateScrollTo(0) }
+    val scroll = rememberDestinationScrollState()
 
     // From expanded (840 dp) the Home is a centered 720 dp column, bar and body together, with "Atualizar" in the bar
     // (prototype Inicio; below that, pull to refresh only).
@@ -314,10 +311,14 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize()) {
+                val failedText = stringResource(R.string.data_refresh_failed_showing, dataTime(context, state.savedAt))
                 if (!state.online && state.savedAt != null) {
                     MfpBanner(stringResource(R.string.data_offline_showing, dataTime(context, state.savedAt)), Modifier.padding(horizontal = side, vertical = 8.dp), tone = MfpTone.Warning, icon = MfpGlyphs.WifiOff)
+                } else if (state.refreshFailed && state.savedAt != null) {
+                    // A refresh that failed keeps the cards with the time of their data (APP-P-10, DEC-415).
+                    MfpBanner(failedText, Modifier.padding(horizontal = side, vertical = 8.dp), tone = MfpTone.Warning)
                 }
-                if (announce) Text(stringResource(R.string.data_refreshed), Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
+                if (announce) Text(if (state.refreshFailed) failedText else stringResource(R.string.data_refreshed), Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
                 PullToRefreshBox(
                     isRefreshing = state.refreshing,
                     onRefresh = onRefresh,

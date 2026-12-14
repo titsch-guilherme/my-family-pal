@@ -16,7 +16,11 @@ import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.PendingInvite
+import com.myfamilypal.feature.family.adapters.inbound.FamilyBadgePublisher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import org.junit.Before
+import org.robolectric.RuntimeEnvironment
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,6 +54,21 @@ class DestinationBadgeTest {
         open(World())
         assertEquals(DestinationBadge(1, "1 convite falhou"), MfpDestinationBadges.badges.value[MfpDestination.Family])
         assertEquals(2, FamilyRules.failedInviteCount(listOf(invite(InviteState.Expired), invite(InviteState.Expired), invite(InviteState.Open)), isAdmin = true))
+    }
+
+    // cr01 CMP-007: the badge must not wait for the visit to Family that it is there to save.
+    @Test
+    fun `(RF-APP-NAV-006) C01 entering the app lights the Family badge without opening Family, and signing out clears it`() {
+        val scope = CoroutineScope(Dispatchers.Unconfined)
+        val w = World()
+        val publisher = FamilyBadgePublisher(w.gateway, RuntimeEnvironment.getApplication(), scope)
+        publisher.onSession(signedIn = true)
+        assertEquals(DestinationBadge(1, "1 convite falhou"), MfpDestinationBadges.badges.value[MfpDestination.Family])
+        publisher.onSession(signedIn = false)
+        assertNull(MfpDestinationBadges.badges.value[MfpDestination.Family])
+        // A member without the admin role gets no badge.
+        FamilyBadgePublisher(World("u-marina").gateway, RuntimeEnvironment.getApplication(), scope).onSession(signedIn = true)
+        assertNull(MfpDestinationBadges.badges.value[MfpDestination.Family])
     }
 
     @Test

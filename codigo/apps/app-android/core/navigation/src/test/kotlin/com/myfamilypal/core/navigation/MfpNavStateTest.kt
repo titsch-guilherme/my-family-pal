@@ -59,6 +59,21 @@ class MfpNavStateTest {
         assertEquals(1, nav.reselections)
     }
 
+    // cr01 CMP-008: each destination counts its own taps, so a root screen never scrolls for a tap on another one.
+    @Test
+    fun `RF-APP-NAV-003 C04 the scroll-to-top count is per destination`() {
+        val nav = app()
+        nav.select(Family)
+        nav.select(Family)
+        nav.select(Family)
+        assertEquals(2, nav.reselectionsOf(Family))
+        nav.select(Health)
+        assertEquals(0, nav.reselectionsOf(Health))
+        nav.select(Health)
+        assertEquals(1, nav.reselectionsOf(Health))
+        assertEquals(2, nav.reselectionsOf(Family))
+    }
+
     @Test
     fun `RF-APP-NAV-007 C01 Health sections C06 Android back goes to the previous section C08 on the first section the main back applies`() {
         val nav = app()

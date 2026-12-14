@@ -30,6 +30,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var sessionProvider: SessionProvider
 
+    /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
+    @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
+
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
     @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -63,6 +66,7 @@ class MainActivity : ComponentActivity() {
                 preferencesSync.onSession(session != null)
                 // What the device kept belongs to the account signed in (cr01 CMP-001); then what waited is sent.
                 sessionDataCleanup.onSession(session?.userId)
+                sessionObservers.forEach { it.onSession(session != null) }
                 if (session != null) pendingWork.poke()
             }
             MfpTheme {
