@@ -3,7 +3,7 @@ id: CAP-APP-DADOS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-14
 aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 ---
 
@@ -21,12 +21,12 @@ Membro adulto e dependente com conta vinculada.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | INI-P-05 (r01 do `07-inicio`); ADR-0042; `RNF-DISP-007`; esqueleto com brilho (`BL-APP-DADOS-01`, revisto em 2026-12-14) | proposto |
+| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | INI-P-05 (r01 do `07-inicio`); ADR-0042; `RNF-DISP-007`; esqueleto com brilho (`BL-APP-DADOS-01`, revisto em 2026-12-14) | aprovado |
 | RF-APP-DADOS-002 | Puxar para atualizar | revisão r02 do `00-compartilhado` (ADR-0042); (decidido em 2026-12-10, APP-P-09) | aprovado |
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | INI-P-05; ADR-0042; (decidido em 2026-12-10, APP-P-10) | aprovado |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | INI-P-05; ADR-0042 | aprovado |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | ADR-0042; ADR-0038 (PR 14) | aprovado |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | `BL-APP-DADOS-02` (pedido do responsável, 2026-12-14); `DEC-520` | proposto |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | `BL-APP-DADOS-02` (pedido do responsável, 2026-12-14); `DEC-520` | aprovado |
 
 ## Documentos
 
@@ -55,5 +55,5 @@ Telas sem dados do usuário (Login, Termos, CriarFamilia, AceitarConvite, Convit
 
 - Arquitetura: [ADR-0042](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md); ADR-0038 (armazenamento local, PR 14).
 - RNF: `RNF-DISP-007` ([disponibilidade e resiliência](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md)), `RNF-USAB-011`, `RNF-USAB-006` (anúncio do estado de atualização).
-- Design: o gesto e o indicador de atualização, e o aviso de "sem conexão" (Banner), precisam de definição no design system. O primeiro carregamento usa o componente [Skeleton](../../../../05-design/design-system/componentes/2-em-revisao/Skeleton/README.md) (em revisão, 2026-12-14).
+- Design: o gesto e o indicador de atualização, e o aviso de "sem conexão" (Banner), precisam de definição no design system. O primeiro carregamento usa o componente [Skeleton](../../../../05-design/design-system/componentes/3-aprovado/Skeleton/README.md) (em revisão, 2026-12-14).
 - Validação: `06-qualidade/validacoes/00-compartilhado/dados-e-conexao/`.

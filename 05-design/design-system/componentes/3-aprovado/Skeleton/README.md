@@ -1,9 +1,10 @@
 ---
 id: DS-COMP-SKELETON
-status: proposto
+status: aprovado
 deriva_de: [08-governanca/backlog/README.md (BL-APP-DADOS-01), 01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao (RF-APP-DADOS-001, RN-APP-DADOS-007), 05-design/design-system/componentes/3-aprovado/ProgressBar]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-14
+aprovado_em: 2026-12-14
 ---
 
 # Skeleton (esqueleto com brilho)

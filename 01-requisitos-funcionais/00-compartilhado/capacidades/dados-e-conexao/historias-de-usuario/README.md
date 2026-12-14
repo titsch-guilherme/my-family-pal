@@ -17,7 +17,7 @@ Valem para **toda tela que mostra dados do usuário ou da família**, em qualque
 - Origem: INI-P-05 (revisão r01 do `07-inicio`); ADR-0042; `RNF-DISP-007`.
 - Regras: `RN-APP-DADOS-001`, `RN-APP-DADOS-002`, `RN-APP-DADOS-007` (esqueleto com brilho, `BL-APP-DADOS-01`, revisto em 2026-12-14).
 - Fluxo: `FL-APP-DADOS-01`.
-- Design: componente [Skeleton](../../../../../05-design/design-system/componentes/2-em-revisao/Skeleton/README.md).
+- Design: componente [Skeleton](../../../../../05-design/design-system/componentes/3-aprovado/Skeleton/README.md).
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**

@@ -16,29 +16,23 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T16:54:47. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T17:01:58. Não edite à mão._
 
 ## Prontidão atual (2026-12-14)
 
-**10 de 16 RFs prontos para desenvolvimento (62.5%)**; 8 artefatos bloqueando.
+**14 de 16 RFs prontos para desenvolvimento (87.5%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 16 | 14 | 0 |
+| Requisito | 16 | 16 | 0 |
 | Pergunta em aberto | 10 | 3 | 0 |
 | ADR | 6 | 6 | 0 |
-| Componente | 16 | 15 | 0 |
-| Tela | 2 | 1 | 0 |
+| Componente | 16 | 16 | 0 |
+| Tela | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Componente Skeleton — em revisão (4 RF)
-- Tela DadosEConexao — alterada depois da aprovação (4 RF)
 - Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (2 RF)
-- Aprovação dos RFs da capacidade dados-e-conexao — não aprovados (1 RF)
-- RF-APP-DADOS-001 — Abrir com o que está guardado e atualizar sozinho — alterado depois da aprovação (1 RF)
-- Aprovação dos casos de teste da capacidade dados-e-conexao — não aprovados (1 RF)
-- Casos de teste de RF-APP-DADOS-001 — alterados depois da aprovação (1 RF)
 - RF-APP-DADOS-006: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
@@ -52,9 +46,9 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | — | — | — | — | — |
-| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | — | — | — | — | — |
-| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | — | — | — | — | — |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
 | [2026-12-13-r09](revisoes/2026-12-13-r09/) | 2026-12-13 | 2026-12-13 | Guilherme | 15 | 0 | 0 |
 | [2026-12-12-r08](revisoes/2026-12-12-r08/) | 2026-12-12 | 2026-12-12 | Guilherme | 3 | 0 | 0 |
 | [2026-12-12-r07](revisoes/2026-12-12-r07/) | 2026-12-12 | 2026-12-12 | Guilherme | 2 | 0 | 0 |

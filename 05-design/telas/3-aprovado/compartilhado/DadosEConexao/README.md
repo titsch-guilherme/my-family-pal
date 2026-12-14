@@ -6,7 +6,7 @@ componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, 
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-14
-aprovado_em: 2026-12-11
+aprovado_em: 2026-12-14
 ---
 
 # Dados e conexão
@@ -20,7 +20,7 @@ Mostra, sobre a lista de Família (aprovada em [`Familia`](../../identidade-e-fa
 | Estados (`?state=`) | `guardado`, `atualizando`, `primeiraVez`, `voltouDaCriacao`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` |
 | Tamanhos de tela | `compact` e `medium` (gesto de puxar); `expanded` e `large` (botão "Atualizar" na TopBar do `web-app`, APP-P-09) |
 | Requisitos | RF-APP-DADOS-001 a RF-APP-DADOS-004 |
-| Componentes do design system | [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Skeleton](../../../../design-system/componentes/2-em-revisao/Skeleton/README.md) |
+| Componentes do design system | [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Skeleton](../../../../design-system/componentes/3-aprovado/Skeleton/README.md) |
 
 ## Estado por requisito
 
