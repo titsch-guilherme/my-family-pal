@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:49:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T06:10:00. Não edite à mão._
 
-## Prontidão atual (2026-12-13)
+## Prontidão atual (2026-12-14)
 
-**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 7 artefatos bloqueando.
+**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 3 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -34,10 +34,6 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:49:13. Não edite �
 Principais bloqueios:
 
 - Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (8 RF)
-- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (4 RF)
-- CMD-ChangePassword (fora do catálogo) — ausente (2 RF)
-- CMD-ConfirmPasswordReset (fora do catálogo) — ausente (2 RF)
-- CMD-SignUpWithPassword (fora do catálogo) — ausente (2 RF)
 - Casos de teste de RF-IDF-SENHA-006 — incoerentes com os cenários (1 RF)
 - Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
@@ -45,6 +41,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-14 | 54 / 63 | 85.7% | 3 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 | 2026-12-07 | 0 / 44 | 0.0% | 52 | [2026-12-07-auditoria.html](auditorias/2026-12-07-auditoria.html) |
@@ -53,6 +50,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
