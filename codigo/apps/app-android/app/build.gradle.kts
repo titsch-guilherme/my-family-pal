@@ -7,6 +7,9 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
     // Licenças de terceiros por variante, em res/raw/aboutlibraries.json (ADR-0068, RF-IDF-SOBRE-004)
     alias(libs.plugins.aboutlibraries.android)
+    // Testes de captura nativos da navegação (ADR-0044, 00-compartilhado): `-Proborazzi.test.record=true` grava em
+    // build/outputs/roborazzi
+    alias(libs.plugins.roborazzi)
 }
 
 /** App client Android do Cognito de prod (pilha mfp-prod-identity, saída androidClientId). Ids públicos, sem segredo. */
@@ -198,6 +201,8 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
 }
 
 // Lista de licenças do "Sobre o app" (ADR-0068 item 3): sem rede no build (o POM de cada artefato basta) e modo

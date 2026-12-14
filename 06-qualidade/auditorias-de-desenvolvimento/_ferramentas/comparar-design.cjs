@@ -41,6 +41,10 @@ const APARELHOS = {
   '1170x2532': { nome: 'iPhone 12 a 14', escala: 3, largura: 390, altura: 844, topo: 47, base: 34 },
   '1080x2424': { nome: 'Pixel 9 (420 dpi; emulador sdk_gphone64, barras medidas no dumpsys)', escala: 2.625, largura: 411, altura: 923, topo: 54, base: 24 },
 };
+// O que um fluxo de ponta a ponta capturou (Maestro, jornadas do Playwright) prova a execução, não o desenho: a
+// comparação usa só capturas de estado (ADR-0066, DEC-225). Enquanto um estado ainda não tem captura de estado numa
+// plataforma, a do fluxo antigo segue comparada, para ele não ficar sem comparação. Mesma lista no auditoria_dev.py.
+const ORIGENS_DE_EXECUCAO = new Set(['maestro', 'playwright-e2e']);
 function tamanhoPng(arq) { const b = fs.readFileSync(arq); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
 
@@ -209,8 +213,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
   await calc.goto('about:blank');
   const cacheProto = new Map();
   let n = 0;
+  const comEstado = new Set(man.filter((c) => c.tipo === 'imagem' && c.roteiro && !ORIGENS_DE_EXECUCAO.has(c.origem)).map((c) => `${c.roteiro}|${c.plataforma}`));
   for (const c of man) {
     if (c.tipo !== 'imagem' || !c.roteiro) continue;
+    if (ORIGENS_DE_EXECUCAO.has(c.origem) && comEstado.has(`${c.roteiro}|${c.plataforma}`)) { resultado.delete(c.arquivo); continue; }
     if (so && !so.has(c.roteiro)) continue;
     if (o.plataforma && c.plataforma !== o.plataforma) continue;
     const item = rot.find((r) => r.id === c.roteiro);
@@ -303,7 +309,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       // encurtaria só a captura (9%) e desalinharia o que é ancorado embaixo. Só capturas do aparelho têm barras
       // (decisão do responsável em 2026-12-11: nativas do iOS medidas como as do Android, sem corte).
       // Capturas do aparelho (Maestro): corta as barras do sistema pela geometria real (APARELHOS).
-      corte: md.corte || (c.origem === 'roborazzi' || c.origem === 'swift-snapshot-testing' ? [0, 0]
+      corte: md.corte || (['roborazzi', 'swift-snapshot-testing', 'xctest-render'].includes(c.origem) ? [0, 0]
         : c.plataforma === 'and' ? [0.052, 0.022] : c.plataforma === 'ios' ? [0.056, 0.035] : [0, 0]),
       esquerda: nav ? [nav.prototipo, nav.implementacao] : [0, 0],
     });
