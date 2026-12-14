@@ -270,10 +270,11 @@ export class IdentidadeFamiliaStack extends Stack {
       'UnconfirmedPurge',
       serviceDist(SERVICE, 'command-side', 'unconfirmed-purge'),
       'index.handler',
-      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment },
       300,
     );
     props.flags.grantRead(unconfirmedPurge);
+    pseudonym.grantRead(unconfirmedPurge);
     unconfirmedPurge.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
     );
