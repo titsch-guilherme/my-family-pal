@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T09:21:58",
+  "atualizado": "2026-12-14T09:31:58",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4243,14 +4243,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "edb9d566b56c8f40"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2fae0a975d5f381"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "edb9d566b56c8f40"
+      "hash": "f2fae0a975d5f381"
     },
     "CT:RF-ALI-CARDAPIO-002": {
       "tipo": "CT",
@@ -4264,14 +4272,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "57b9468f2553547b"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e086521686d3e11f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "57b9468f2553547b"
+      "hash": "e086521686d3e11f"
     },
     "CT:RF-ALI-CARDAPIO-003": {
       "tipo": "CT",
@@ -4285,14 +4301,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4fa433d8896eeb81"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d4a9460bb47ea112"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4fa433d8896eeb81"
+      "hash": "d4a9460bb47ea112"
     },
     "CT:RF-ALI-CARDAPIO-004": {
       "tipo": "CT",
@@ -4306,14 +4330,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4dce877230e8eab9"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7f64db7e7523a609"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4dce877230e8eab9"
+      "hash": "7f64db7e7523a609"
     },
     "CT:RF-ALI-CARDAPIO-005": {
       "tipo": "CT",
@@ -4327,14 +4359,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d65d712d48f7aba8"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9e05cb0fa8ca4c21"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d65d712d48f7aba8"
+      "hash": "9e05cb0fa8ca4c21"
     },
     "CT:RF-ALI-CARDAPIO-006": {
       "tipo": "CT",
@@ -4348,14 +4388,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a684e16b1c51d776"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b4726c7dbf5508b6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a684e16b1c51d776"
+      "hash": "b4726c7dbf5508b6"
     },
     "CT:RF-ALI-CARDAPIO-008": {
       "tipo": "CT",
@@ -4369,14 +4417,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7be58395b9dfc66f"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2019d2fac720200e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7be58395b9dfc66f"
+      "hash": "2019d2fac720200e"
     },
     "CT:RF-ALI-CARDAPIO-009": {
       "tipo": "CT",
@@ -4390,14 +4446,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9652fd63f2774326"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81319b171ddf096d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9652fd63f2774326"
+      "hash": "81319b171ddf096d"
     },
     "CT:RF-ALI-CARDAPIO-010": {
       "tipo": "CT",
@@ -4411,14 +4475,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bfe2ab02b8751c86"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b74768687dc17341"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bfe2ab02b8751c86"
+      "hash": "b74768687dc17341"
     },
     "CT:RF-ALI-CARDAPIO-012": {
       "tipo": "CT",
@@ -4432,14 +4504,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2db294e4046501a2"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d81a053116948fe0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2db294e4046501a2"
+      "hash": "d81a053116948fe0"
     },
     "CT:RF-ALI-CARDAPIO-011": {
       "tipo": "CT",
@@ -4453,14 +4533,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0ea546f5dad22cbb"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69f4f6dc81c5fcbb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0ea546f5dad22cbb"
+      "hash": "69f4f6dc81c5fcbb"
     },
     "CT:RF-ALI-ALIMENTO-001": {
       "tipo": "CT",
@@ -4474,14 +4562,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c0350ff821a5246"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3a62cefaa5cb8b6a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c0350ff821a5246"
+      "hash": "3a62cefaa5cb8b6a"
     },
     "CT:RF-ALI-ALIMENTO-002": {
       "tipo": "CT",
@@ -4495,14 +4591,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c274e09efcb4efa"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5041a361826cd6c1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c274e09efcb4efa"
+      "hash": "5041a361826cd6c1"
     },
     "CT:RF-ALI-ALIMENTO-003": {
       "tipo": "CT",
@@ -4516,14 +4620,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2bf96600ccc5d592"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ebb7a783d819b409"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2bf96600ccc5d592"
+      "hash": "ebb7a783d819b409"
     },
     "CT:RF-ALI-ALIMENTO-004": {
       "tipo": "CT",
@@ -4537,14 +4649,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c5571254413c1256"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d19ddafda16ba7a8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c5571254413c1256"
+      "hash": "d19ddafda16ba7a8"
     },
     "CT:RF-ALI-ALIMENTO-005": {
       "tipo": "CT",
@@ -4558,14 +4678,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fb3c981884df62eb"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f77d454b6cc76d8c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fb3c981884df62eb"
+      "hash": "f77d454b6cc76d8c"
     },
     "CT:RF-ALI-ALIMENTO-006": {
       "tipo": "CT",
@@ -4579,14 +4707,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9875df3cc1d2d505"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8243d86479da8373"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9875df3cc1d2d505"
+      "hash": "8243d86479da8373"
     },
     "CT:RF-ALI-ALIMENTO-007": {
       "tipo": "CT",
@@ -4600,14 +4736,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3e0830a35e6d86aa"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f27b1e130c075392"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3e0830a35e6d86aa"
+      "hash": "f27b1e130c075392"
     },
     "CT:RF-ALI-ALIMENTO-008": {
       "tipo": "CT",
@@ -4621,14 +4765,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "495e51ae8605fc0a"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "deb1001d5e8b4125"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "495e51ae8605fc0a"
+      "hash": "deb1001d5e8b4125"
     },
     "CT:RF-ALI-ALIMENTO-009": {
       "tipo": "CT",
@@ -4642,14 +4794,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "57abed2ff69bb312"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2919bfb8486ea817"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "57abed2ff69bb312"
+      "hash": "2919bfb8486ea817"
     },
     "CT:RF-ALI-ALIMENTO-010": {
       "tipo": "CT",
@@ -4663,14 +4823,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "23932b2438558874"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f452179c4cec8ec0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "23932b2438558874"
+      "hash": "f452179c4cec8ec0"
     },
     "CT:RF-ALI-ALIMENTO-011": {
       "tipo": "CT",
@@ -4684,14 +4852,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b09196bf0314d9c1"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "47660e0769a4fa78"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b09196bf0314d9c1"
+      "hash": "47660e0769a4fa78"
     },
     "CT:RF-ALI-ALIMENTO-012": {
       "tipo": "CT",
@@ -4705,14 +4881,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "629bd76545d65d4f"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "348eeed67e72b4af"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "629bd76545d65d4f"
+      "hash": "348eeed67e72b4af"
     },
     "CT:RF-ALI-ALIMENTO-013": {
       "tipo": "CT",
@@ -4726,14 +4910,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0c31ccd557f41831"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fc33d068b9c7b0f9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0c31ccd557f41831"
+      "hash": "fc33d068b9c7b0f9"
     },
     "CT:RF-ALI-ALIMENTO-014": {
       "tipo": "CT",
@@ -4747,14 +4939,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6a7fe73b28650d8e"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7d5de009b387b29a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6a7fe73b28650d8e"
+      "hash": "7d5de009b387b29a"
     },
     "CT:RF-ALI-ALIMENTO-015": {
       "tipo": "CT",
@@ -4768,14 +4968,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d9ec639837a834c0"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d6a511df5fe1790f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d9ec639837a834c0"
+      "hash": "d6a511df5fe1790f"
     },
     "CT:RF-ALI-ALIMENTO-016": {
       "tipo": "CT",
@@ -4789,14 +4997,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ab26c668830c683d"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "15d4564462e2247b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ab26c668830c683d"
+      "hash": "15d4564462e2247b"
     },
     "CT:RF-ALI-ALIMENTO-017": {
       "tipo": "CT",
@@ -4810,14 +5026,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0dabcecef13f4e06"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c4847770fd200621"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0dabcecef13f4e06"
+      "hash": "c4847770fd200621"
     },
     "CT:RF-ALI-RECEITA-001": {
       "tipo": "CT",
@@ -4831,14 +5055,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "726eba220305635d"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f3067f5b88c767ac"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "726eba220305635d"
+      "hash": "f3067f5b88c767ac"
     },
     "CT:RF-ALI-RECEITA-002": {
       "tipo": "CT",
@@ -4852,14 +5084,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b22a419240613f2a"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5d29d66b4031a0b5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b22a419240613f2a"
+      "hash": "5d29d66b4031a0b5"
     },
     "CT:RF-ALI-RECEITA-003": {
       "tipo": "CT",
@@ -4873,14 +5113,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b38b2c3c211e245f"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bb553333b04a4d90"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b38b2c3c211e245f"
+      "hash": "bb553333b04a4d90"
     },
     "CT:RF-ALI-RECEITA-004": {
       "tipo": "CT",
@@ -4894,14 +5142,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd9369c43d919e94"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b2056d7716881ea0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dd9369c43d919e94"
+      "hash": "b2056d7716881ea0"
     },
     "CT:RF-ALI-RECEITA-005": {
       "tipo": "CT",
@@ -4915,14 +5171,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5c62b836cc7497dc"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "87a5fd27d5d475f0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5c62b836cc7497dc"
+      "hash": "87a5fd27d5d475f0"
     },
     "CT:RF-ALI-RECEITA-006": {
       "tipo": "CT",
@@ -4957,14 +5221,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3a416df1576e070c"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72169373b1775143"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3a416df1576e070c"
+      "hash": "72169373b1775143"
     },
     "CT:RF-ALI-RECEITA-009": {
       "tipo": "CT",
@@ -4978,14 +5250,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b06667e64effd2a"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1cdca223d1dc14f2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b06667e64effd2a"
+      "hash": "1cdca223d1dc14f2"
     },
     "CT:RF-ALI-DIARIO-001": {
       "tipo": "CT",
@@ -4999,14 +5279,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3bc999ce97391555"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "71eb5654e8a33c94"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3bc999ce97391555"
+      "hash": "71eb5654e8a33c94"
     },
     "CT:RF-ALI-DIARIO-002": {
       "tipo": "CT",
@@ -5020,14 +5308,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a605107cb885a156"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c40f552eed3c6f18"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a605107cb885a156"
+      "hash": "c40f552eed3c6f18"
     },
     "CT:RF-ALI-DIARIO-003": {
       "tipo": "CT",
@@ -5041,14 +5337,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c42da4fe8b2e3b9"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c7750c87c6526814"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c42da4fe8b2e3b9"
+      "hash": "c7750c87c6526814"
     },
     "CT:RF-ALI-DIARIO-004": {
       "tipo": "CT",
@@ -5062,14 +5366,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "033ba9d9510ff5bd"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2847b608ce1115fc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "033ba9d9510ff5bd"
+      "hash": "2847b608ce1115fc"
     },
     "CT:RF-ALI-DIARIO-005": {
       "tipo": "CT",
@@ -5083,14 +5395,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ab0f349301a7ddda"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "144e269cfe935cee"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ab0f349301a7ddda"
+      "hash": "144e269cfe935cee"
     },
     "CT:RF-ALI-DIARIO-006": {
       "tipo": "CT",
@@ -5104,14 +5424,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d172a31720d223a3"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "35f8e7865beab169"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d172a31720d223a3"
+      "hash": "35f8e7865beab169"
     },
     "CT:RF-ALI-DIARIO-007": {
       "tipo": "CT",
@@ -5125,14 +5453,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2149269095fc6d08"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9ab062b5e3f40847"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2149269095fc6d08"
+      "hash": "9ab062b5e3f40847"
     },
     "CT:RF-ALI-DIARIO-008": {
       "tipo": "CT",
@@ -5146,14 +5482,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6f632dc3dd03d234"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4dcffcbda52c9198"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6f632dc3dd03d234"
+      "hash": "4dcffcbda52c9198"
     },
     "CT:RF-ALI-DIARIO-009": {
       "tipo": "CT",
@@ -5167,14 +5511,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7af03115757043fc"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a9069cd0ab5887de"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7af03115757043fc"
+      "hash": "a9069cd0ab5887de"
     },
     "CT:RF-ALI-DIARIO-010": {
       "tipo": "CT",
@@ -5188,14 +5540,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "98177fea2c7f9b99"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7152c3c3e68418d5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "98177fea2c7f9b99"
+      "hash": "7152c3c3e68418d5"
     },
     "CT:RF-ALI-DIARIO-011": {
       "tipo": "CT",
@@ -5209,14 +5569,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0728183893c29dda"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f9be6112d90ce30b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0728183893c29dda"
+      "hash": "f9be6112d90ce30b"
     },
     "CT:RF-ALI-DIARIO-012": {
       "tipo": "CT",
@@ -5230,14 +5598,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9d6f98bfee1e5827"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1489f79f507a154a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9d6f98bfee1e5827"
+      "hash": "1489f79f507a154a"
     },
     "CT:RF-ALI-DIARIO-013": {
       "tipo": "CT",
@@ -5251,14 +5627,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "19f4fdb3b11261a1"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "94f685142446ece3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "19f4fdb3b11261a1"
+      "hash": "94f685142446ece3"
     },
     "CT:RF-ALI-DIARIO-014": {
       "tipo": "CT",
@@ -5272,14 +5656,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f9265970296763d5"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "818283f95673e426"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f9265970296763d5"
+      "hash": "818283f95673e426"
     },
     "CT:RF-ALI-DIARIO-015": {
       "tipo": "CT",
@@ -5293,14 +5685,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5ac7c5548cc5505a"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f927abeaa0fb365a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5ac7c5548cc5505a"
+      "hash": "f927abeaa0fb365a"
     },
     "CT:RF-ALI-DIARIO-016": {
       "tipo": "CT",
@@ -5314,14 +5714,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dcb88ef50cdfcd99"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "add229f570fa3984"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dcb88ef50cdfcd99"
+      "hash": "add229f570fa3984"
     },
     "CT:RF-ALI-DIARIO-017": {
       "tipo": "CT",
@@ -5335,14 +5743,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9ba1d781759d4d9f"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cadde9ef5042dfad"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9ba1d781759d4d9f"
+      "hash": "cadde9ef5042dfad"
     },
     "CT:RF-ALI-MACRO-001": {
       "tipo": "CT",
@@ -5356,14 +5772,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5d6554b75c7205ab"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "80210c67a19a9e7f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d6554b75c7205ab"
+      "hash": "80210c67a19a9e7f"
     },
     "CT:RF-ALI-MACRO-002": {
       "tipo": "CT",
@@ -5377,14 +5801,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "88428d56da56e4db"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a990f53013bcab7b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "88428d56da56e4db"
+      "hash": "a990f53013bcab7b"
     },
     "CT:RF-ALI-MACRO-003": {
       "tipo": "CT",
@@ -5398,14 +5830,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe261a6866b9c897"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2343a8edd3963b64"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fe261a6866b9c897"
+      "hash": "2343a8edd3963b64"
     },
     "CT:RF-ALI-MACRO-004": {
       "tipo": "CT",
@@ -5419,14 +5859,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "42608cf10c6302c1"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "74d4ef6568336eb8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "42608cf10c6302c1"
+      "hash": "74d4ef6568336eb8"
     },
     "CT:RF-ALI-MACRO-005": {
       "tipo": "CT",
@@ -5440,14 +5888,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "56a210afceb52097"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0bcb09b32111b7c6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "56a210afceb52097"
+      "hash": "0bcb09b32111b7c6"
     },
     "CT:RF-ALI-MACRO-006": {
       "tipo": "CT",
@@ -5461,14 +5917,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e027fd491d6159f2"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4543a859969dde3e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e027fd491d6159f2"
+      "hash": "4543a859969dde3e"
     },
     "CT:RF-ALI-MACRO-007": {
       "tipo": "CT",
@@ -5482,14 +5946,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c4fa430842d2c65b"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c07c2f5b5d65d09"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c4fa430842d2c65b"
+      "hash": "1c07c2f5b5d65d09"
     },
     "CT:RF-ALI-MACRO-008": {
       "tipo": "CT",
@@ -5503,14 +5975,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e53459d1243594a6"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ce82e0b4af9dbde4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e53459d1243594a6"
+      "hash": "ce82e0b4af9dbde4"
     },
     "CT:RF-ALI-MACRO-009": {
       "tipo": "CT",
@@ -5524,14 +6004,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d257bbfbbaff7c62"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d7a05db6988e9118"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d257bbfbbaff7c62"
+      "hash": "d7a05db6988e9118"
     },
     "CT:RF-ALI-MACRO-010": {
       "tipo": "CT",
@@ -5545,14 +6033,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dbfcb31b6bf72130"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "49eb26bb3e00bcff"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dbfcb31b6bf72130"
+      "hash": "49eb26bb3e00bcff"
     },
     "CT:RF-ALI-MACRO-011": {
       "tipo": "CT",
@@ -5566,14 +6062,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "87d5e6f0e5ad4e23"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2ac80f81f741443d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "87d5e6f0e5ad4e23"
+      "hash": "2ac80f81f741443d"
     },
     "CT:RF-ALI-MACRO-012": {
       "tipo": "CT",
@@ -5587,14 +6091,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b97fd9e9dde85742"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d29d153c3d125b93"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b97fd9e9dde85742"
+      "hash": "d29d153c3d125b93"
     },
     "CT:RF-ALI-RESTRICAO-001": {
       "tipo": "CT",
@@ -5608,14 +6120,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "543a578080609ff0"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "37ab984df994414c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "543a578080609ff0"
+      "hash": "37ab984df994414c"
     },
     "CT:RF-ALI-RESTRICAO-002": {
       "tipo": "CT",
@@ -5629,14 +6149,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ef5e399412db29b3"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5b69c37d10d75cd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ef5e399412db29b3"
+      "hash": "d5b69c37d10d75cd"
     },
     "CT:RF-ALI-RESTRICAO-003": {
       "tipo": "CT",
@@ -5650,14 +6178,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "386447d5dae7fcd4"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "85c7536167db6fec"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "386447d5dae7fcd4"
+      "hash": "85c7536167db6fec"
     },
     "CT:RF-ALI-RESTRICAO-004": {
       "tipo": "CT",
@@ -5671,14 +6207,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d83fb64f47ff6ba3"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "705ede2e127cf0bf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d83fb64f47ff6ba3"
+      "hash": "705ede2e127cf0bf"
     },
     "CT:RF-ALI-RESTRICAO-005": {
       "tipo": "CT",
@@ -5692,14 +6236,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e2c4fe0e45f6aa41"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "83aeadf77e0e86cb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e2c4fe0e45f6aa41"
+      "hash": "83aeadf77e0e86cb"
     },
     "CT:RF-ALI-RESTRICAO-006": {
       "tipo": "CT",
@@ -5713,14 +6265,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9b09df0e28593a11"
+        },
+        {
+          "rodada": "2026-12-14-r12",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d7f16059c69f621c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r08",
+      "rodada": "2026-12-14-r12",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9b09df0e28593a11"
+      "hash": "d7f16059c69f621c"
     }
   },
   "rodadas": [
@@ -5912,7 +6472,15 @@
       "rodada": "2026-12-14-r12",
       "gerada_em": "2026-12-14T09:21:57",
       "itens": 243,
-      "registrada_em": null
+      "registrada_em": "2026-12-14T09:31:58",
+      "revisor": "Guilherme",
+      "aprovados": 70,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T09:31:58",
+        "confirmado_por": "Guilherme, thread do projeto, 'aprovado' em 2026-12-14 14:28 UTC"
+      }
     }
   ],
   "auditorias": [

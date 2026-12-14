@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T09:21:58. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T09:31:58. Não edite à mão._
 
 ## Prontidão atual (2026-12-14)
 
-**1 de 71 RFs prontos para desenvolvimento (1.4%)**; 70 artefatos bloqueando.
+**69 de 71 RFs prontos para desenvolvimento (97.2%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,16 +33,8 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-14T09:21:58. Não edite �
 
 Principais bloqueios:
 
-- Casos de teste de RF-ALI-ALIMENTO-001 — alterados depois da aprovação (1 RF)
 - Casos de teste de RF-ALI-ALIMENTO-002 — incoerentes com os cenários (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-003 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-004 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-005 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-006 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-007 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-008 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-009 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-ALI-ALIMENTO-010 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-ALI-DIARIO-004 — incoerentes com os cenários (1 RF)
 
 ## Auditorias
 
@@ -55,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-14-r12](revisoes/2026-12-14-r12/) | 2026-12-14 | — | — | — | — | — |
+| [2026-12-14-r12](revisoes/2026-12-14-r12/) | 2026-12-14 | 2026-12-14 | Guilherme | 70 | 0 | 0 |
 | [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r10](revisoes/2026-12-13-r10/) | 2026-12-13 | 2026-12-13 | Guilherme | 8 | 0 | 0 |
