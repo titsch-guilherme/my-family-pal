@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios na biblioteca.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { catalogExercises, searchLibrary } from '../src/domain/exercises.ts';
 import { button, renderWorkouts } from './harness.tsx';
@@ -28,6 +28,19 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await waitFor(() => expect(list.getByText('Pullover com halter')).toBeTruthy());
     expect(list.queryByText('Remada curvada com barra')).toBeNull();
     for (const meta of list.getAllByText(/Costas/)) expect(meta.textContent).toMatch(/halter/);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C02 um filtro escolhido logo depois de outro não desfaz o primeiro', async () => {
+    // E2E journey 05 against dev (2026-12-14): the second change was built from the address as it was before the first.
+    await renderWorkouts('/workouts/exercises');
+    const groups = within(await screen.findByRole('group', { name: 'Filtrar por grupo muscular' }));
+    const equipment = within(screen.getByRole('group', { name: 'Filtrar por equipamento' }));
+    act(() => {
+      groups.getByRole('button', { name: /Costas/ }).click();
+      equipment.getByRole('button', { name: /Halteres/ }).click();
+    });
+    await waitFor(() => expect(equipment.getByRole('button', { name: /Halteres/ }).getAttribute('aria-pressed')).toBe('true'));
+    expect(groups.getByRole('button', { name: /Costas/ }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app', () => {

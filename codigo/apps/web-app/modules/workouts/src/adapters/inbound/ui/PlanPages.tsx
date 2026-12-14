@@ -64,8 +64,19 @@ export function weeklyWhen(n: NonNullable<ReturnType<typeof nextInWeek>>): strin
   return (n.inDays === 0 ? t.workouts.todayAt(time) : n.inDays === 1 ? t.workouts.tomorrowAt(time) : t.workouts.weekdayAt(weekdayName(n.day.weekday), time)).trim();
 }
 
+/** How long the day view trusts what it saved over what it reads (the settle delays of the module, and a margin). */
+const DRAFT_HOLD_MS = 6000;
+const sameExercises = (a: ReadonlyArray<WorkoutExercise>, b: ReadonlyArray<WorkoutExercise>): boolean => {
+  const key = (list: ReadonlyArray<WorkoutExercise>) => JSON.stringify(list.map((e) => [e.exerciseId, e.sets.map((x) => [x.reps ?? null, x.durationSeconds ?? null, x.loadKg ?? null]), e.restSeconds, e.supersetGroup ?? null]));
+  return key(a) === key(b);
+};
+
 export function PlanPage() {
   const uc = useLibraryUseCases();
+  // Back at the root of Treinos, the workout that was being created is over (saved or given up).
+  useEffect(() => {
+    newWorkoutDraft = [];
+  }, []);
   const sessions = useSessionUseCases();
   const proto = useProtoState();
   const household = useHousehold();
@@ -106,7 +117,18 @@ export function PlanPage() {
   const dayLabel = position !== null ? t.workouts.dayN(position + 1) : (workout?.name ?? '');
   const session = ongoing.data ?? null;
 
-  useEffect(() => setDraft(null), [workout]);
+  // The draft is what the last command of this screen saved. It stays until the read shows the same: the read model is
+  // eventual, and a read that is still behind would otherwise bring the old exercises back and the next change would
+  // be built on them, undoing the previous one (E2E journey 05 against dev, 2026-12-14). After a while it goes anyway,
+  // so that a change made elsewhere shows.
+  useEffect(() => {
+    if (draft && (!workout || draft.workoutId !== workout.workoutId || sameExercises(workout.exercises, draft.exercises))) setDraft(null);
+  }, [workout, draft]);
+  useEffect(() => {
+    if (!draft) return undefined;
+    const timer = setTimeout(() => setDraft(null), DRAFT_HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [draft]);
 
   const commit = async (next: WorkoutExercise[]) => {
     if (!workout) return;
@@ -864,6 +886,13 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
 /* --------------------------------------------------------------------------------- workout form */
 
 /** Novo treino (RF-SAU-TREINO-003) and Editar treino (RF-SAU-TREINO-004): name, exercises with their sets, at least one. */
+/**
+ * The exercises of the workout being created, as the editor last had them. Adding an exercise leaves the editor for the
+ * library and comes back with only the ids in the address; without this, the sets and supersets already set were lost
+ * (E2E journey 05 against dev, 2026-12-14). In memory only: it is a draft of this visit.
+ */
+let newWorkoutDraft: ReadonlyArray<WorkoutExercise> = [];
+
 export function WorkoutEditPage() {
   const uc = useLibraryUseCases();
   const { workoutId } = useParams();
@@ -894,8 +923,19 @@ export function WorkoutEditPage() {
     }
   }, [editing.data, exercises]);
   useEffect(() => {
-    if (!workoutId && exercises === null && (chosenIds.length === 0 || chosen.data)) setExercises((chosen.data ?? []).map((e) => newWorkoutExercise(e as ExerciseSummary)));
+    if (!workoutId && exercises === null && (chosenIds.length === 0 || chosen.data)) {
+      // Coming back from the library: what was already set in the exercises of the workout being created stays.
+      const kept = [...newWorkoutDraft];
+      const take = (id: string) => {
+        const i = kept.findIndex((x) => x.exerciseId === id);
+        return i < 0 ? undefined : kept.splice(i, 1)[0];
+      };
+      setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary)));
+    }
   }, [workoutId, chosen.data, chosenIds.length, exercises]);
+  useEffect(() => {
+    if (!workoutId && exercises !== null) newWorkoutDraft = exercises;
+  }, [workoutId, exercises]);
 
   if (!hh || !member || exercises === null) return <LoadState error={household.error ?? editing.error ?? chosen.error} />;
   const keep = memberParam(hh, member);
@@ -909,7 +949,7 @@ export function WorkoutEditPage() {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
       navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
-      const r = await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds })) }]);
+      const r = await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }]);
       navigate(withParams(ROOT, { ...keep, workout: r.workoutId }));
     }
   };
@@ -953,7 +993,7 @@ export function WorkoutEditPage() {
           </p>
         ) : null}
         {errors.exercises && list_.length === 0 ? (
-          <p className="mfp-field__error" role="alert" style={{ margin: 0 }}>
+          <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: 0 }}>
             {t.workouts.needOneExercise}
           </p>
         ) : null}
