@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-INI-PASSOS-002-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
-responsavel: 
+prontidao: bloqueada   # gerado
+responsavel: Claude, thread Implementar os reqs de início
 rf: RF-INI-PASSOS-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
@@ -29,9 +29,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Telas em `3-aprovado` | ✅ | Inicio |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-01 |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-10 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -192,3 +192,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/ListConversations.v1.json` (novo); Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (novo); Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (novo) |
+| 2026-12-13 | status a fazer → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | status em implementação → a fazer |  |

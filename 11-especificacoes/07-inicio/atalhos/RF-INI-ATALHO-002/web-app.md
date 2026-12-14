@@ -2,12 +2,12 @@
 id: ESP-RF-INI-ATALHO-002-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
-responsavel: 
+responsavel: Claude, thread Implementar os reqs de início
 rf: RF-INI-ATALHO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [web-app]
-base: 4a6b960352135f26
+base: 3b70679b88581528
 atualizado: 2026-12-13
 ---
 
@@ -94,8 +94,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Escolher atalhos` | `255f6aeb40b650b8` |
 | Cenário | `Limite de atalhos (decidido em 2026-12-10, INI-P-09)` | `e8f479c4f9ffb1c3` |
 | RN | `RN-INI-ATALHO-002` | `5d0e6c0755a48835` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `56712c7e86886163` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `06830e86815635ac` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `90f17324bd02ff5d` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -110,3 +110,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (novo) |
+| 2026-12-13 | status a fazer → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (56712c7e→90f17324); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (06830e86→8326bd9e) |
+| 2026-12-13 | status a atualizar → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | status em implementação → a fazer |  |

@@ -19,7 +19,7 @@ Requisito: [RF-INI-RESUMO-006](../../../../01-requisitos-funcionais/07-inicio/ca
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

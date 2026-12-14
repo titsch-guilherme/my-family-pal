@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-RESUMO-003-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-INI-RESUMO-003
 componente: app-android
@@ -29,9 +29,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Telas em `3-aprovado` | ✅ | Inicio |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-03, INI-P-08 |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-11 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 

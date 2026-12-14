@@ -7,7 +7,7 @@ rf: RF-INI-ATALHO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
-base: 0ab8641458c3a132
+base: 223d79fa23d1407e
 atualizado: 2026-12-13
 ---
 
@@ -157,7 +157,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem atalhos` | `3b53da264f2016ea` |
 | RN | `RN-INI-ATALHO-001` | `058be37c22d4c653` |
 | RN | `RN-INI-ATALHO-004` | `92cf52d3a5b3b45d` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `06830e86815635ac` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -186,3 +186,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (novo) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (06830e86→8326bd9e) |

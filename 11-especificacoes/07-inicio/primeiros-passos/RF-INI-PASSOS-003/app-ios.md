@@ -7,7 +7,7 @@ rf: RF-INI-PASSOS-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: 13f0623f9f13ae6b
+base: 05927aab7722bd29
 atualizado: 2026-12-13
 ---
 
@@ -153,8 +153,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dispensar` | `517ea38dc4932bf6` |
 | Cenário | `Dispensar vale só para quem dispensou` | `62db86849bcdc0e7` |
 | RN | `RN-INI-PASSOS-003` | `21381497cb0b05b4` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `56712c7e86886163` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `06830e86815635ac` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `90f17324bd02ff5d` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -183,3 +183,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (novo) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (56712c7e→90f17324); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (06830e86→8326bd9e) |

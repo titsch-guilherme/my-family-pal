@@ -2,12 +2,12 @@
 id: ESP-RF-INI-RESUMO-002-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
-responsavel: 
+responsavel: Claude, thread Implementar os reqs de início
 rf: RF-INI-RESUMO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [web-app]
-base: 7d491007eb3ea162
+base: dbd8e653df77f331
 atualizado: 2026-12-13
 ---
 
@@ -170,8 +170,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-INI-RESUMO-002` | `c5d26302a745d934` |
 | RN | `RN-INI-RESUMO-009` | `6473a19073948800` |
 | RN | `RN-INI-RESUMO-010` | `822c7fe43ff2ed99` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `56712c7e86886163` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `06830e86815635ac` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `90f17324bd02ff5d` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `f70e0f035a50ea9a` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
@@ -202,3 +202,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (novo); Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (novo) |
+| 2026-12-13 | status a fazer → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (56712c7e→90f17324); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (06830e86→8326bd9e) |
+| 2026-12-13 | status a atualizar → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | status em implementação → a fazer |  |

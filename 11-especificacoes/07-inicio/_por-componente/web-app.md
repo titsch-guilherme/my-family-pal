@@ -34,17 +34,17 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-INI-ATALHO-001 | Atalhos no Início | [spec](../atalhos/RF-INI-ATALHO-001/web-app.md) | a fazer | bloqueada |  |
-| 2 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | [spec](../atalhos/RF-INI-ATALHO-002/web-app.md) | a fazer | bloqueada |  |
-| 3 | RF-INI-ATALHO-003 | Atalhos padrão | [spec](../atalhos/RF-INI-ATALHO-003/web-app.md) | a fazer | bloqueada |  |
-| 4 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | [spec](../primeiros-passos/RF-INI-PASSOS-001/web-app.md) | a fazer | pronta |  |
-| 5 | RF-INI-PASSOS-002 | Passo feito some da lista | [spec](../primeiros-passos/RF-INI-PASSOS-002/web-app.md) | a fazer | pronta |  |
-| 6 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | [spec](../primeiros-passos/RF-INI-PASSOS-003/web-app.md) | a fazer | bloqueada |  |
-| 7 | RF-INI-RESUMO-001 | Saudação com o nome e a data | [spec](../resumo-do-dia/RF-INI-RESUMO-001/web-app.md) | a fazer | pronta |  |
-| 8 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | [spec](../resumo-do-dia/RF-INI-RESUMO-002/web-app.md) | a fazer | bloqueada |  |
-| 9 | RF-INI-RESUMO-003 | Próxima refeição da família | [spec](../resumo-do-dia/RF-INI-RESUMO-003/web-app.md) | a fazer | pronta |  |
-| 10 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | [spec](../resumo-do-dia/RF-INI-RESUMO-004/web-app.md) | a fazer | pronta |  |
-| 11 | RF-INI-RESUMO-005 | Atalho para o assistente | [spec](../resumo-do-dia/RF-INI-RESUMO-005/web-app.md) | a fazer | pronta |  |
-| 12 | RF-INI-RESUMO-006 | Sem módulos "em breve" no app | [spec](../resumo-do-dia/RF-INI-RESUMO-006/web-app.md) | a fazer | pronta |  |
-| 13 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | [spec](../resumo-do-dia/RF-INI-RESUMO-007/web-app.md) | a fazer | pronta |  |
-| 14 | RF-INI-RESUMO-008 | Layout por tamanho de tela | [spec](../resumo-do-dia/RF-INI-RESUMO-008/web-app.md) | a fazer | pronta |  |
+| 1 | RF-INI-ATALHO-001 | Atalhos no Início | [spec](../atalhos/RF-INI-ATALHO-001/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 2 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | [spec](../atalhos/RF-INI-ATALHO-002/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 3 | RF-INI-ATALHO-003 | Atalhos padrão | [spec](../atalhos/RF-INI-ATALHO-003/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 4 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | [spec](../primeiros-passos/RF-INI-PASSOS-001/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 5 | RF-INI-PASSOS-002 | Passo feito some da lista | [spec](../primeiros-passos/RF-INI-PASSOS-002/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 6 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | [spec](../primeiros-passos/RF-INI-PASSOS-003/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 7 | RF-INI-RESUMO-001 | Saudação com o nome e a data | [spec](../resumo-do-dia/RF-INI-RESUMO-001/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 8 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | [spec](../resumo-do-dia/RF-INI-RESUMO-002/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 9 | RF-INI-RESUMO-003 | Próxima refeição da família | [spec](../resumo-do-dia/RF-INI-RESUMO-003/web-app.md) | a fazer | bloqueada | Claude, thread Implementar os reqs de início |
+| 10 | RF-INI-RESUMO-004 | Próximo treino de quem está usando | [spec](../resumo-do-dia/RF-INI-RESUMO-004/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 11 | RF-INI-RESUMO-005 | Atalho para o assistente | [spec](../resumo-do-dia/RF-INI-RESUMO-005/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 12 | RF-INI-RESUMO-006 | Sem módulos "em breve" no app | [spec](../resumo-do-dia/RF-INI-RESUMO-006/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 13 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | [spec](../resumo-do-dia/RF-INI-RESUMO-007/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |
+| 14 | RF-INI-RESUMO-008 | Layout por tamanho de tela | [spec](../resumo-do-dia/RF-INI-RESUMO-008/web-app.md) | em implementação | pronta | Claude, thread Implementar os reqs de início |

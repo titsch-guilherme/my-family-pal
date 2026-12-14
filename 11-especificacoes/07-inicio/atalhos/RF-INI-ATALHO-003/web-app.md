@@ -2,12 +2,12 @@
 id: ESP-RF-INI-ATALHO-003-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
-responsavel: 
+responsavel: Claude, thread Implementar os reqs de início
 rf: RF-INI-ATALHO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [web-app]
-base: 49fb1db8d12124f8
+base: e716102491ec522a
 atualizado: 2026-12-13
 ---
 
@@ -157,8 +157,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Destinos em "Mais" viram atalhos` | `e4a7c33dad21e6dc` |
 | Cenário | `Restaurar padrão` | `7858771b762516d9` |
 | RN | `RN-INI-ATALHO-003` | `0dd1c7ce863ff6ee` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `56712c7e86886163` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `06830e86815635ac` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `90f17324bd02ff5d` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -187,3 +187,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (novo) |
+| 2026-12-13 | status a fazer → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (56712c7e→90f17324); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (06830e86→8326bd9e) |
+| 2026-12-13 | status a atualizar → em implementação | Claude, thread Implementar os reqs de início |
+| 2026-12-13 | status em implementação → a fazer |  |
