@@ -447,11 +447,11 @@ Cenário: Nome da porção obrigatório na porção personalizada
 | C02 Etapas | — | — | — | and, ios, web |
 | C03 Nome da porção obrigatório na porção personalizada | ali | — | — | and, ios, web |
 
-### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos (carga única)
+### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
 
 **Como** equipe do produto, **quero** gerar uma vez um artefato com o catálogo inicial de alimentos, **para** que a primeira versão do app já tenha alimentos para buscar e ler pelo código de barras, sem depender do backoffice pronto.
 
-- Origem: (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046): "Fazer um requisito 1-off para gerar um artefato com o catálogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice". Regras: `RN-ALI-ALIMENTO-019`, `-001`, `-017`.
+- Origem: (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046): "Fazer um requisito 1-off para gerar um artefato com o catálogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice". Regras: `RN-ALI-ALIMENTO-019`, `-001`, `-017`. Revisto em 2026-12-14 (primeiro round de melhorias, `BL-ALI-CARGA-01`, ADR-0074): a carga é um artefato aplicado pelo deploy, e versões novas podem ser aplicadas enquanto o backoffice não existe.
 
 ```gherkin
 Cenário: Gerar o artefato
@@ -466,16 +466,27 @@ Cenário: Open Food Facts em partição separada
   Então os itens do Open Food Facts ficam na partição "open-food-facts", com a atribuição da ODbL
   E nenhum item mistura campos das duas fontes
 
-Cenário: Carga no serviço
-  Dado o artefato gerado e conferido
-  Quando o serviço de alimentação sobe pela primeira vez num ambiente
-  Então o catálogo base é carregado a partir do artefato
+Cenário: Carga aplicada no deploy
+  Dado o artefato gerado e conferido, com o manifesto no repositório
+  Quando o deploy do serviço de alimentação roda num ambiente (dev no merge; prod com a aprovação do responsável)
+  Então o catálogo base é carregado a partir do artefato, depois de conferido o hash do manifesto
   E a busca por "banana" e a leitura de um GTIN do Branded Foods encontram itens
 
-Cenário: Depois da carga inicial
-  Dado que o catálogo base já foi carregado
-  Quando é preciso importar ou corrigir itens
-  Então isso é feito no backoffice (RF-BKO-CATBASE-*), e o script de carga inicial não roda de novo
+Cenário: Deploy com a mesma versão do artefato
+  Dado que a versão do artefato já foi aplicada no ambiente
+  Quando o deploy roda de novo
+  Então nenhum item do catálogo base é gravado
+
+Cenário: Versão nova do artefato
+  Dado que um item do catálogo base saiu da versão nova do artefato
+  Quando o deploy aplica a versão nova
+  Então o item fica inativo e sai da busca, sem ser apagado
+  E os registros do diário e as receitas que apontam para ele continuam como estão
+
+Cenário: Item corrigido no backoffice
+  Dado que um item do catálogo base foi corrigido no backoffice (RF-BKO-CATBASE-*)
+  Quando o deploy aplica uma versão nova do artefato que também muda esse item
+  Então a correção do backoffice é mantida e o conflito vai para o relatório da carga
 ```
 
 **Casos de teste**
@@ -484,6 +495,8 @@ Cenário: Depois da carga inicial
 |---|---|---|---|---|
 | C01 Gerar o artefato | ali | — | — | — |
 | C02 Open Food Facts em partição separada | ali | — | — | — |
-| C03 Carga no serviço | ali | — | — | — |
-| C04 Depois da carga inicial | ali | — | — | — |
+| C03 Carga aplicada no deploy | ali | — | — | — |
+| C04 Deploy com a mesma versão do artefato | ali | — | — | — |
+| C05 Versão nova do artefato | ali | — | — | — |
+| C06 Item corrigido no backoffice | ali | — | — | — |
 

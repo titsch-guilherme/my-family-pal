@@ -36,7 +36,7 @@ Administrador, membro adulto (cadastram e editam), dependente com conta vinculad
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | referência Lifesum (anéis de carboidrato, proteína e gordura em %) | aprovado |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | referência Lifesum ("Verified by …"); (decidido em 2026-12-12, ALI-P-32) | aprovado |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | referência Lifesum ("Create food" em etapas: informações básicas, porção, valores); (decidido em 2026-12-12, ALI-P-28) | aprovado |
-| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046) | aprovado |
+| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046; revisto em 2026-12-14, ADR-0074) | proposto |
 
 ## Documentos
 
