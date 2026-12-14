@@ -25,6 +25,7 @@ enum FoodGlyph {
 /// 560 in forms), the dock at the bottom, the floating action and the Snackbar above the dock.
 struct FoodsPage<Content: View, Dock: View>: View {
     let title: String
+    var overline: String?
     var large = false
     var onBack: (() -> Void)?
     var onMore: (() -> Void)?
@@ -42,13 +43,13 @@ struct FoodsPage<Content: View, Dock: View>: View {
         VStack(spacing: 0) {
             Group {
                 if let onMore {
-                    MfpTopBar(title, overline: large ? T.navNutrition : nil, large: large, backLabel: T.commonBack, onBack: onBack) {
+                    MfpTopBar(title, overline: overline ?? (large ? T.navNutrition : nil), large: large, backLabel: T.commonBack, onBack: onBack) {
                         Button(action: onMore) { MfpStrokeIcon(FoodGlyph.more, size: 24, lineWidth: 2.5) }
                             .buttonStyle(.mfpIcon())
                             .accessibilityLabel(T.nutritionMoreActions)
                     }
                 } else {
-                    MfpTopBar(title, overline: large ? T.navNutrition : nil, large: large, backLabel: T.commonBack, onBack: onBack)
+                    MfpTopBar(title, overline: overline ?? (large ? T.navNutrition : nil), large: large, backLabel: T.commonBack, onBack: onBack)
                 }
             }
             .frame(maxWidth: 720 + 2 * margin)

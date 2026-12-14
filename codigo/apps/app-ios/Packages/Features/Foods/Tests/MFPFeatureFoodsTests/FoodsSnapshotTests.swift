@@ -193,21 +193,21 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-detalhe")
     func adicionarDetalhe() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         let c = try await open(m, "iogurte", "Iogurte natural integral")
         try await adicionar("adicionar-alimento-detalhe", m, sheet: .detail(c, confirm: false))
     }
 
     @Test("[RF-ALI-ALIMENTO-011] adicionar-alimento-liquido")
     func adicionarLiquido() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         let c = try await open(m, "suco", "Suco de laranja")
         try await adicionar("adicionar-alimento-liquido", m, sheet: .detail(c, confirm: false))
     }
 
     @Test("[RF-ALI-DIARIO-005] adicionar-alimento-receita")
     func adicionarReceita() async throws {
-        let m = await FoodsWorld().add(meal: .lunch, recipe: "receita-frango-ao-curry-com-arroz")
+        let m = await FoodsWorld().add(meal: .afternoonSnack, recipe: "receita-frango-ao-curry-com-arroz")
         let c = try #require(m.opening)
         m.opening = nil
         try await adicionar("adicionar-alimento-receita", m, sheet: .detail(c, confirm: false))

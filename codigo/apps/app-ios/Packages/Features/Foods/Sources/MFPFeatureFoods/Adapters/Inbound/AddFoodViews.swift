@@ -39,8 +39,31 @@ struct AddFoodView: View {
     var body: some View {
         let s = model.current
         let chosenCount = s?.chosen.count ?? 0
+        Group {
+            // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
+            if let item = detail, let s, s.scan == nil {
+                HowMuchPage(model: model, s: s, item: s.current(item), confirm: confirmFirst, snackbar: snackbar,
+                            close: { detail = nil; model.clearError() })
+            } else {
+                listPage(s, chosenCount)
+            }
+        }
+        .mfpDialog(isPresented: $discardOpen) {
+            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), danger: true, actions: [
+                MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
+                MfpDialogAction(T.addFoodDiscard, variant: .danger) { discardOpen = false; onBack() },
+            ], onDismiss: { discardOpen = false }) {
+                MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
+            }
+        }
+        .task { await model.load() }
+        .onChange(of: model.done) { _, done in if done { onBack() } }
+        .onChange(of: model.opening) { _, c in if let c { model.opening = nil; detail = c } }
+    }
+
+    private func listPage(_ s: AddFoodModel.State?, _ chosenCount: Int) -> some View {
         let scan = s?.scan
-        FoodsPage(title: title(scan), onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
+        return FoodsPage(title: title(scan), onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -60,17 +83,6 @@ struct AddFoodView: View {
             }
         }
         .overlay { if let s { sheets(s) } }
-        .mfpDialog(isPresented: $discardOpen) {
-            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), danger: true, actions: [
-                MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
-                MfpDialogAction(T.addFoodDiscard, variant: .danger) { discardOpen = false; onBack() },
-            ], onDismiss: { discardOpen = false }) {
-                MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
-            }
-        }
-        .task { await model.load() }
-        .onChange(of: model.done) { _, done in if done { onBack() } }
-        .onChange(of: model.opening) { _, c in if let c { model.opening = nil; detail = c } }
     }
 
     private func title(_ scan: Scan?) -> String {
@@ -98,9 +110,7 @@ struct AddFoodView: View {
     }
 
     @ViewBuilder private func sheets(_ s: AddFoodModel.State) -> some View {
-        if let item = detail {
-            HowMuchSheet(model: model, s: s, item: s.current(item), confirm: confirmFirst, close: { detail = nil; model.clearError() })
-        } else if createOpen {
+        if createOpen {
             MfpContainedSheet(T.addFoodCreateWhat, closeLabel: T.commonClose, onDismiss: { createOpen = false }) {
                 VStack(spacing: 4) {
                     TapRow(title: T.addFoodNewFood, meta: T.addFoodNewFoodHint) { createOpen = false; onNavigate(.create(barcode: nil)) }
@@ -259,19 +269,21 @@ private struct CompactSummary: View {
     }
 }
 
-/// "Quanto?" of one item: quantity, measure, the heart, the restriction warning, "Escolher" and "Registrar".
-private struct HowMuchSheet: View {
+/// "Quanto?" of one item, a screen of its own as the prototype AdicionarAlimento (detalhe, liquido, receita): the meal above
+/// the name, the heart, quantity and measure, the calories with the split and, for a food, its nutrition facts.
+private struct HowMuchPage: View {
     let model: AddFoodModel
     let s: AddFoodModel.State
     let item: Chosen
+    let snackbar: MfpSnackbarCenter
     let close: () -> Void
     @State private var measureId = ""
     @State private var quantity: String
     @State private var confirm = false
     @State private var picking = false
 
-    init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, close: @escaping () -> Void) {
-        self.model = model; self.s = s; self.item = item; self.close = close
+    init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
+        self.model = model; self.s = s; self.item = item; self.snackbar = snackbar; self.close = close
         _quantity = State(initialValue: Fmt.num(item.quantity, 2))
         _confirm = State(initialValue: confirm)
     }
@@ -283,61 +295,68 @@ private struct HowMuchSheet: View {
         let conflictNames = Fmt.lower(Fmt.joinNames(conflicts.map(Fmt.allergenName)))
         let favorite = s.isFavorite(item.id)
         let foundCode = s.found.flatMap { $0.foodId == item.itemId && item.kind == .food ? $0.code : nil }
-        let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
+        let liquid = food?.liquid ?? false
+        let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: liquid)) }
+        let note = food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
         func next() -> Chosen { h.chosen }
-        return Group {
+        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), onBack: close, snackbar: snackbar) {
+            HStack(spacing: 6) {
+                Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
+                Spacer(minLength: MfpSpace.s2)
+                Button { Task { await model.setFavorite(item, !favorite) } } label: {
+                    ZStack {
+                        if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
+                        MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
+                    }
+                    .foregroundStyle(favorite ? MfpColor.dangerFg : MfpColor.textPrimary)
+                }
+                .buttonStyle(.mfpIcon())
+                .accessibilityLabel(favorite ? T.nutritionUnmarkFavorite : T.nutritionMarkFavorite)
+                .accessibilityAddTraits(favorite ? .isSelected : [])
+            }
+            // RF-ALI-ALIMENTO-002 C01: "Produto encontrado · código …", announced when it opens (ScannerFrame README).
+            if let foundCode {
+                Text("\(T.addFoodProductFound) · \(T.addFoodCodeLabel(foundCode))")
+                    .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                    .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
+            }
+            if !conflicts.isEmpty { MfpBanner(T.diaryAllergyWarning(conflictNames, s.memberName), tone: .warning) }
+            HStack(alignment: .top, spacing: MfpSpace.s3) {
+                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                    .frame(width: 120)
+                if !measures.isEmpty {
+                    PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options) { picking = true }
+                } else {
+                    PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))]) {}
+                }
+            }
+            HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
+                            line: measures.first { $0.measureId == chosenMeasureId }.map { m in
+                                T.foodsMeasureWithAmount(T.foodsMeasureLine(Fmt.num(q ?? 0, 2), Fmt.measureName(m)), Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)))
+                            } ?? T.foodsMeasureLine(Fmt.num(q ?? item.quantity, 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
+            if let f = food {
+                Panel {
+                    PanelHeading(T.nutritionFactsPer(Fmt.amount(100, Fmt.unit(f.liquid))))
+                    MfpNutritionFacts(factsRows(f), note: f.source == .base ? (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase) : nil)
+                }
+            }
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: {
+            MfpActionDock {
+                HStack(spacing: 10) {
+                    MfpButton(T.addFoodChooseOne, variant: .outline, large: true, fullWidth: false) { model.choose(next()); close() }
+                        .disabled(q == nil)
+                    MfpButton(T.nutritionLog, busy: model.busy, large: true) {
+                        if conflicts.isEmpty { Task { await model.log([next()]) } } else { confirm = true }
+                    }
+                    .disabled(q == nil)
+                }
+            }
+        }
+        .overlay {
             if picking {
                 PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
-            } else {
-                MfpContainedSheet(T.addFoodHowMuch, closeLabel: T.commonClose, onDismiss: close) {
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        HStack {
-                            Text(item.name).font(MfpFont.sans(16, .callout, .bold)).foregroundStyle(MfpColor.textPrimary)
-                            Spacer(minLength: MfpSpace.s2)
-                            Button { Task { await model.setFavorite(item, !favorite) } } label: {
-                                ZStack {
-                                    if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
-                                    MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
-                                }
-                                .foregroundStyle(favorite ? MfpColor.dangerFg : MfpColor.textPrimary)
-                            }
-                            .buttonStyle(.mfpIcon())
-                            .accessibilityLabel(favorite ? T.nutritionUnmarkFavorite : T.nutritionMarkFavorite)
-                            .accessibilityAddTraits(favorite ? .isSelected : [])
-                        }
-                        // RF-ALI-ALIMENTO-002 C01: "Produto encontrado · código …", announced when it opens (ScannerFrame README).
-                        if let foundCode {
-                            Text("\(T.addFoodProductFound) · \(T.addFoodCodeLabel(foundCode))")
-                                .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                                .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
-                        }
-                        if !conflicts.isEmpty { MfpBanner(T.diaryAllergyWarning(conflictNames, s.memberName), tone: .warning) }
-                        MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
-                        if !measures.isEmpty {
-                            PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options) { picking = true }
-                        } else {
-                            MfpField(T.nutritionMeasure, text: .constant(DiaryFmt.measureLabel(item.measureName, item.quantity)), readOnly: true)
-                        }
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                                Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                            }
-                            Note(macrosOf(values).map(\.text).joined(separator: " · "))
-                        }
-                        .accessibilityElement(children: .combine)
-                        if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-                        HStack(spacing: MfpSpace.s2) {
-                            MfpButton(T.addFoodChooseOne, variant: .outline) { model.choose(next()); close() }
-                                .disabled(q == nil)
-                            MfpButton(T.nutritionLog, busy: model.busy) {
-                                if conflicts.isEmpty { Task { await model.log([next()]) } } else { confirm = true }
-                            }
-                            .disabled(q == nil)
-                        }
-                    }
-                    .padding(.horizontal, MfpSpace.s4)
-                }
             }
         }
         .mfpDialog(isPresented: $confirm) {
@@ -346,6 +365,34 @@ private struct HowMuchSheet: View {
                 MfpDialogAction(T.nutritionLog) { confirm = false; Task { await model.log([next()]) } },
             ], onDismiss: { confirm = false }) { EmptyView() }
         }
+    }
+}
+
+/// The calories of the chosen amount, its line and the split (prototype AdicionarAlimento, `sx-panel` of "Quanto?").
+private struct HowMuchCalories: View {
+    let values: Macros
+    let split: Split
+    let line: String
+    var body: some View {
+        Panel {
+            HStack(alignment: .lastTextBaseline) {
+                HStack(alignment: .lastTextBaseline, spacing: 4) {
+                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                }
+                Spacer(minLength: MfpSpace.s2)
+                Text(line).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+            }
+            if split.any {
+                MfpMacroSplit([
+                    MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: split.carbs, percentText: Fmt.percent(split.carbs), amount: "\(Fmt.grams(values.carbsG)) g"),
+                    MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: split.protein, percentText: Fmt.percent(split.protein), amount: "\(Fmt.grams(values.proteinG)) g"),
+                    MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: split.fat, percentText: Fmt.percent(split.fat), amount: "\(Fmt.grams(values.fatG)) g"),
+                ], label: T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.nutritionCalories)
     }
 }
 
