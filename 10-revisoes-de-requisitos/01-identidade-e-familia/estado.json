@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T19:20:51",
+  "atualizado": "2026-12-13T19:38:22",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4211,6 +4211,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "13f97b8aead9aff0"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-265: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)",
+          "divergencias": [
+            "DIV-151"
+          ],
+          "hash": "01f121e06b1edd44",
+          "hash_anterior": "13f97b8aead9aff0",
+          "feedback": "correção mecânica (DEC-265: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)); DIV-151"
         }
       ],
       "decisao": "aprovado",
@@ -4218,7 +4232,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13f97b8aead9aff0"
+      "hash": "01f121e06b1edd44"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
