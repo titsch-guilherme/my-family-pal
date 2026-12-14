@@ -41,6 +41,16 @@ Cenário: Alvo atingido
   Então o app avisa e oferece concluir o objetivo (RF-SAU-OBJETIVO-005)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registro válido | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Data futura | sau | and, ios, web | — | and, ios, web |
+| C03 Valor inválido | sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 Registro em data anterior | sau | and, ios, web | — | and, ios, web |
+| C05 Alvo atingido | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-PROGRESSO-002 — Ver histórico e gráfico de progresso
 
 **Como** dono do objetivo, **quero** ver a evolução ao longo do tempo, **para** entender se estou no caminho.
@@ -62,6 +72,14 @@ Cenário: Poucos dados
   Então o gráfico mostra um ponto e a mensagem "Registre mais valores para ver a evolução"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Gráfico | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Lista | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Poucos dados | sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-PROGRESSO-003 — Editar registro
 
 **Como** dono do objetivo, **quero** corrigir um registro, **para** consertar um erro de digitação.
@@ -79,6 +97,13 @@ Cenário: Dependente com conta vinculada
   Então ele não edita registros; o responsável edita (decidido em 2026-12-07, PQ-026)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Correção | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-PROGRESSO-004 — Excluir registro
 
 **Como** dono do objetivo, **quero** excluir um registro, **para** remover algo registrado por engano.
@@ -94,6 +119,13 @@ Cenário: Registro inicial
   Quando o dono tenta excluir o registro inicial do objetivo
   Então o app recusa e orienta a editar o registro ou excluir o objetivo (RF-SAU-OBJETIVO-006)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Exclusão confirmada | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Registro inicial | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-PROGRESSO-005 — Registrar medida sem objetivo
 
@@ -121,6 +153,14 @@ Cenário: Com objetivo ativo da mesma medida
   Então o registro conta para os dois objetivos, sem perguntar em qual
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registro só no histórico | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Objetivo criado depois | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Com objetivo ativo da mesma medida | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta
 
 **Como** responsável, **quero** registrar o progresso do dependente, e **como** dependente com conta vinculada, **quero** registrar o meu próprio, **para** acompanhar sem depender de ninguém.
@@ -147,6 +187,15 @@ Cenário: Quem não é da família
   Quando tenta registrar progresso para o Pedro
   Então o acesso é negado
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável registra | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Dependente com conta registra o próprio | sau | and, ios, web | — | and, ios, web |
+| C03 Dependente não registra de outro | sau | and, ios, web | — | and, ios, web |
+| C04 Quem não é da família | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-PROGRESSO-007 — Registrar uma avaliação corporal
 
@@ -185,6 +234,17 @@ Cenário: Conta para os objetivos
   Então o andamento do objetivo é recalculado com 92 cm
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Avaliação de 3 dobras | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Avaliação de 7 dobras | — | and, ios, web | — | and, ios, web |
+| C03 Circunferências | — | and, ios, web | — | and, ios, web |
+| C04 Protocolo incompleto | sau | and, ios, web | — | and, ios, web |
+| C05 Medida fora do limite | sau | and, ios, web | — | and, ios, web |
+| C06 Conta para os objetivos | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras
 
 **Como** membro adulto, **quero** ver a estimativa da minha gordura corporal a partir das dobras, **para** não depender de outra ferramenta para fazer a conta.
@@ -217,3 +277,14 @@ Cenário: Dependente
 Cenário: Sempre estimado
   Então todo valor calculado aparece com a palavra "estimado" e sem interpretação de saúde
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Estimativa a partir de 3 dobras | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Falta sexo ou data de nascimento | sau | and, ios, web | — | and, ios, web |
+| C03 Perfil de saúde já preenchido | sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 Dependente | sau | and, ios, web | — | and, ios, web |
+| C05 Sempre estimado | sau | and, ios, web | and, ios, web | and, ios, web |
+
