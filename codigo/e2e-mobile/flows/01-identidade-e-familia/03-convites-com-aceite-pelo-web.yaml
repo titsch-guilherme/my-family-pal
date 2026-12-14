@@ -1,0 +1,559 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web"
+tags:
+  - 01-identidade-e-familia
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 03 no iOS — Convites e papéis entre contas (módulo 01). Caixa preta contra dev (ADR-0066): duas contas de
+# teste vazias. App `dev`, API e Cognito de dev; nada simulado.
+#
+# O app do iOS de dev ainda não recebe o link do convite: ele só chega ao app como link universal, que pede o
+# arquivo de associação publicado e a conta paga da Apple (PQ-182). Sem isso o link abre no Safari, que é o que
+# acontece hoje com quem recebe um convite no iPhone. Por isso quem aceita o faz pelo web-app no Safari do mesmo
+# aparelho, e o app fica com tudo o que é de quem administra e de quem já entrou na família. As telas do convite
+# no app do iOS (abrir o link, aceitar, trocar de família, link indisponível) ficam sem cobertura no iOS, com o
+# motivo na matriz; o Android e o web as cobrem.
+#
+# O link é o que a folha de compartilhamento do sistema entrega: a jornada toca em "Copiar" e o cola no Safari.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-AUTH-010 · C02 Excluir conta
+#   RF-IDF-MEMBRO-001 · C03 Membro adulto adiciona dependente
+#   RF-IDF-MEMBRO-004 · C02 Vínculo pendente; C03 Conta vinculada
+#   RF-IDF-MEMBRO-005 · C01 O que o dependente vê
+#   RF-IDF-MEMBRO-006 · C01 Desvincular
+#   RF-IDF-MEMBRO-007 · C01 Converter com conta vinculada
+#   RF-IDF-MEMBRO-008 · C01 Administrador abre perfil de adulto
+#   RF-IDF-MEMBRO-009 · C03 Administrador corrige nome de pendente
+#   RF-IDF-MEMBRO-010 · C01 Interface esconde ações não permitidas
+#   RF-IDF-CONVITE-001 · C01 Formulário de adicionar membro; C02 Botão principal para adulto; C03 Botão principal para dependente; C04 Aviso ao marcar "É dependente"; C05 Nome obrigatório; C06 Membro adiciona só dependente
+#   RF-IDF-CONVITE-002 · C01 Abrir a folha de compartilhamento; C02 O app não escolhe canal
+#   RF-IDF-CONVITE-003 · C01 Membro pendente aparece na lista; C02 Folha de compartilhamento fechada sem enviar
+#   RF-IDF-CONVITE-006 · C01 Reenviar convite válido
+#   RF-IDF-CONVITE-007 · C01 Cancelar convite
+#   RF-IDF-CONVITE-014 · C01 Criar convite de vínculo
+#   RF-IDF-FAMILIA-002 · C02 Lista vista por um membro sem papel de administrador
+#   RF-IDF-FAMILIA-003 · C02 Sem permissão
+#   RF-IDF-FAMILIA-004 · C01 Promover adulto ativo; C02 Alvo inválido
+#   RF-IDF-FAMILIA-005 · C01 Rebaixar outro administrador; C02 Último administrador
+#   RF-IDF-FAMILIA-006 · C01 Remover adulto ativo; C03 Remover administrador mantendo ao menos um; C04 Membro pendente
+#   RF-IDF-FAMILIA-008 · C01 Membro sai; C02 Último administrador com outros adultos
+
+# Pré-voo: duas contas de teste vazias. O Safari começa fechado.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+      CONTA: ana
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+      CONTA: rui
+- stopApp: com.apple.mobilesafari
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+
+
+# Adicionar membro adulto: formulário, nome obrigatório e a folha de compartilhamento do sistema.
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Compartilhar convite"
+    timeout: 15000
+- assertVisible: "Convite por link"
+- assertVisible: "É dependente.*"
+- tapOn: "Compartilhar convite"
+- assertNotVisible: "Copy|Copiar"
+- assertVisible: "Compartilhar convite"
+- tapOn: "Como a família vai ver"
+- inputText: "Rui"
+- pressKey: Enter
+# A folha do sistema: o app não escolhe o canal. Fechada sem enviar, o convite fica pendente do mesmo jeito.
+- extendedWaitUntil:
+    visible: "Copy|Copiar"
+    timeout: 20000
+- assertVisible: "Convite para a família de Ana.·.vale por 7 dias"
+- takeScreenshot: ${PLAT}-e2e-03-folha-do-sistema
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: "Pendente"
+    timeout: 20000
+- assertVisible: "Convite compartilhado.· aguardando"
+- takeScreenshot: ${PLAT}-e2e-03-pendente
+
+# Perfil do pendente.
+- tapOn: "Rui"
+- extendedWaitUntil:
+    visible: "Corrigir nome"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-03-perfil-pendente
+- assertVisible: "Vale até .*"
+- assertVisible: "enviado no convite \\(por segurança, não fica guardado\\)"
+- assertVisible: "“Você aparecerá como Rui”"
+- assertVisible: "Envia o mesmo link de novo. A validade não muda."
+- assertNotVisible: "Tornar administrador"
+- assertNotVisible: "Remover da família"
+
+# Compartilhar pelo perfil do pendente: a folha entrega o link.
+- tapOn: "Compartilhar convite"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkCancelado = output.link}
+
+# Corrigir o nome do pendente: o convite passa a mostrar o novo nome.
+- tapOn: "Corrigir nome"
+- extendedWaitUntil:
+    visible: "O convite passa a mostrar.*"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/trocar-texto.yaml
+    env:
+      ATUAL: "Rui"
+      NOVO: "Rui Lima"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "“Você aparecerá como Rui Lima”"
+    timeout: 20000
+
+# Compartilhar de novo: a folha do sistema recebe o mesmo link.
+- tapOn: "Compartilhar convite"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- assertTrue: ${output.link == output.linkCancelado}
+
+# Cancelar o convite: manter não muda nada; cancelar tira o pendente da lista.
+- tapOn: "Cancelar convite"
+- extendedWaitUntil:
+    visible: "Cancelar o convite de Rui Lima\\?"
+    timeout: 10000
+- assertVisible: "O link deixa de funcionar e Rui Lima sai da lista."
+- tapOn: "Manter convite"
+- assertVisible: "Corrigir nome"
+- tapOn: "Cancelar convite"
+- extendedWaitUntil:
+    visible: "Manter convite"
+    timeout: 10000
+- tapOn:
+    text: "Cancelar convite"
+    below: "O link deixa de funcionar e Rui Lima sai da lista."
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 20000
+- assertNotVisible: "Rui Lima"
+
+# Novo convite para Rui.
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+- evalScript: ${output.linkRui = output.link}
+- assertTrue: ${output.linkRui != output.linkCancelado}
+
+# Rui entra no web-app pelo Safari, aceita os termos e, sem família, usa o convite.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste-no-safari.yaml
+    env:
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/aceitar-convite-no-safari.yaml
+    env:
+      LINK: ${output.linkRui}
+      BOTAO: "Aceitar convite"
+
+# No app, Rui entra com a própria conta e vê a família como Membro.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Rui \\(você\\)"
+    timeout: 30000
+
+# Visão do membro: gerencia só dependentes, não renomeia a família nem convida adultos.
+- assertVisible: "Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google."
+- assertVisible: "Conta Google.· Membro"
+- assertVisible: "Ana Teste"
+- assertVisible: "Conta Google.· Administrador"
+- assertVisible: "Família de Ana"
+- assertNotVisible: "Renomear a família"
+- assertNotVisible: "Adicionar membro"
+- takeScreenshot: ${PLAT}-e2e-03-familia-membro
+
+# O membro adiciona só dependente.
+- tapOn: "Adicionar dependente"
+- extendedWaitUntil:
+    visible: "Para convidar um adulto, peça a um administrador."
+    timeout: 15000
+- assertNotVisible: "Compartilhar convite"
+- assertVisible: "Dados de dependentes"
+- tapOn: "Como a família vai ver"
+- inputText: "Leo"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Adicionar à família"
+          direction: DOWN
+      - tapOn: "Adicionar à família"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 30000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar dependente"
+    timeout: 15000
+- assertVisible: "Leo"
+
+# Perfil da administradora visto pelo membro: sem ações de papel nem de remoção.
+- tapOn: "Ana Teste"
+- extendedWaitUntil:
+    visible: "Os adultos da família veem e editam as informações uns dos outros.*"
+    timeout: 15000
+- assertNotVisible: "Remover papel de administrador"
+- assertNotVisible: "Remover da família"
+- assertNotVisible: "Tornar administrador"
+- takeScreenshot: ${PLAT}-e2e-03-perfil-admin-visto-pelo-membro
+- runFlow: ../../subflows/voltar.yaml
+
+# A administradora volta: vê o adulto ativo e o dependente; abre o perfil do adulto, promove e rebaixa.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Rui"
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- runFlow: ../../subflows/abrir-familia.yaml
+- assertVisible: "Rui"
+- assertVisible: "Conta Google.· Membro"
+- assertVisible: "Leo"
+- assertVisible: "Dependente"
+- tapOn: "Rui"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 15000
+- assertVisible: "Os adultos da família veem e editam as informações uns dos outros.*"
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    visible: "Tornar Rui administrador\\?"
+    timeout: 10000
+- assertVisible: "Rui poderá convidar e remover adultos, mudar papéis e renomear a família."
+- takeScreenshot: ${PLAT}-e2e-03-promover
+- tapOn:
+    text: "Tornar administrador"
+    below: "Rui poderá convidar e remover adultos, mudar papéis e renomear a família."
+- extendedWaitUntil:
+    visible: "Remover papel de administrador"
+    timeout: 30000
+- tapOn: "Remover papel de administrador"
+- extendedWaitUntil:
+    visible: "Remover o papel de administrador de Rui\\?"
+    timeout: 10000
+- assertVisible: "Rui continua na família como Membro."
+- tapOn: "Remover papel"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 30000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# Única administradora com outro adulto: não deixa o papel e não sai sem escolher outro administrador.
+- tapOn: "Ana Teste \\(você\\)"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Você é o único administrador. A família precisa de pelo menos um.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Sair da família"
+    direction: DOWN
+- assertNotVisible: "Remover meu papel de administrador"
+- tapOn: "Sair da família"
+- extendedWaitUntil:
+    visible: "Antes de sair, escolha outro administrador"
+    timeout: 10000
+- assertVisible: "Você é o único administrador. Torne outro adulto administrador antes de sair."
+- takeScreenshot: ${PLAT}-e2e-03-sair-bloqueado
+- tapOn: "Agora não"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# Dependente: não vira administrador; convite de vínculo criado e pendente.
+- tapOn: "Leo"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- assertVisible: "Sem conta"
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkLeo = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- assertVisible: "Convite de vínculo válido até .*"
+- takeScreenshot: ${PLAT}-e2e-03-vinculo-pendente
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# Remover adulto ativo e convidar de novo.
+- tapOn: "Rui"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
+- tapOn: "Remover da família"
+- extendedWaitUntil:
+    visible: "Remover Rui da família\\?"
+    timeout: 10000
+- assertVisible: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
+- takeScreenshot: ${PLAT}-e2e-03-remover-adulto
+- tapOn:
+    text: "Remover da família"
+    below: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible: "Rui"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+- evalScript: ${output.linkRui2 = output.link}
+- runFlow:
+    file: ../../subflows/aceitar-convite-no-safari.yaml
+    env:
+      LINK: ${output.linkRui2}
+      BOTAO: "Aceitar convite"
+
+# De volta à família, Rui vira administrador e é removido por outra administradora.
+- launchApp:
+    appId: ${APP_ID}
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Rui"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 15000
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    visible: "Tornar Rui administrador\\?"
+    timeout: 10000
+- tapOn:
+    text: "Tornar administrador"
+    below: "Rui poderá convidar e remover adultos, mudar papéis e renomear a família."
+- extendedWaitUntil:
+    visible: "Remover papel de administrador"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
+- tapOn: "Remover da família"
+- extendedWaitUntil:
+    visible: "Remover Rui da família\\?"
+    timeout: 10000
+- tapOn:
+    text: "Remover da família"
+    below: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible: "Rui"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+- evalScript: ${output.linkRui3 = output.link}
+- runFlow:
+    file: ../../subflows/aceitar-convite-no-safari.yaml
+    env:
+      LINK: ${output.linkRui3}
+      BOTAO: "Aceitar convite"
+
+# Rui, de novo na família, sai sozinho.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Rui"
+- scrollUntilVisible:
+    element: "Sair da família"
+    direction: DOWN
+- tapOn: "Sair da família"
+- extendedWaitUntil:
+    visible: "Sair da Família de Ana\\?"
+    timeout: 10000
+- assertVisible: "Você perde o acesso ao cardápio, às metas e aos registros da família."
+- takeScreenshot: ${PLAT}-e2e-03-sair-da-familia
+- tapOn:
+    text: "Sair da família"
+    below: "Você perde o acesso ao cardápio, às metas e aos registros da família."
+- extendedWaitUntil:
+    visible: "Você não faz mais parte da família Família de Ana."
+    timeout: 30000
+- assertVisible: "Criar família"
+
+# Sem família, Rui aceita no Safari o convite de vínculo: a conta passa a ser a do dependente.
+- runFlow:
+    file: ../../subflows/aceitar-convite-no-safari.yaml
+    env:
+      LINK: ${output.linkLeo}
+      BOTAO: "Vincular conta"
+- launchApp:
+    appId: ${APP_ID}
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- assertVisible: "Início"
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Leo \\(você\\)"
+    timeout: 30000
+- assertVisible: "Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros."
+- assertVisible: "Dependente.· conta vinculada"
+- assertVisible: "Administrador.· seu responsável"
+- assertNotVisible: "Adicionar membro"
+- assertNotVisible: "Adicionar dependente"
+- assertNotVisible: "Renomear a família"
+- takeScreenshot: ${PLAT}-e2e-03-familia-dependente
+# O próprio perfil do dependente: sai da conta, mas não sai da família nem administra nada.
+- tapOn: "Leo \\(você\\)"
+- extendedWaitUntil:
+    visible: "Sair da conta"
+    timeout: 15000
+- assertVisible: "Menor de idade"
+- assertNotVisible: "Sair da família"
+- assertNotVisible: "Remover da família"
+- assertNotVisible: "Compartilhar convite de vínculo"
+- takeScreenshot: ${PLAT}-e2e-03-perfil-do-dependente
+- runFlow: ../../subflows/voltar.yaml
+
+# A administradora vê a conta vinculada e desvincula; cria outro convite de vínculo.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Leo"
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Leo"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Desvincular"
+    direction: DOWN
+- assertVisible: "Vinculada"
+- takeScreenshot: ${PLAT}-e2e-03-conta-vinculada
+- tapOn: "Desvincular"
+- extendedWaitUntil:
+    visible: "Desvincular a conta de Leo\\?"
+    timeout: 10000
+- assertVisible: "Leo deixa de entrar no app com a própria conta. O perfil e os dados continuam na família, gerenciados por você."
+- tapOn:
+    text: "Desvincular"
+    below: "Leo deixa de entrar no app com a própria conta. O perfil e os dados continuam na família, gerenciados por você."
+- extendedWaitUntil:
+    visible: "Compartilhar convite de vínculo"
+    timeout: 30000
+- assertVisible: "Sem conta"
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkLeo2 = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# A conta desvinculada vincula de novo com o novo convite.
+- runFlow:
+    file: ../../subflows/aceitar-convite-no-safari.yaml
+    env:
+      LINK: ${output.linkLeo2}
+      BOTAO: "Vincular conta"
+
+# Converter o dependente com conta vinculada em adulto.
+- launchApp:
+    appId: ${APP_ID}
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Leo"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Converter em perfil adulto"
+    direction: DOWN
+- tapOn: "Converter em perfil adulto"
+- extendedWaitUntil:
+    visible: "Converter Leo em perfil adulto\\?"
+    timeout: 10000
+- assertVisible: "Leo passa a ser membro adulto ativo, com papel Membro, e controla os próprios dados."
+- takeScreenshot: ${PLAT}-e2e-03-converter
+- tapOn: "Converter em adulto"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 30000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- assertVisible: "Conta Google.· Membro"
+
+# O adulto exclui a própria conta: o app volta à entrada.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Leo"
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- tapOn: "Excluir conta"
+- extendedWaitUntil:
+    visible: "Excluir sua conta\\?"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-03-excluir-conta
+- tapOn: "Excluir minha conta"
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000

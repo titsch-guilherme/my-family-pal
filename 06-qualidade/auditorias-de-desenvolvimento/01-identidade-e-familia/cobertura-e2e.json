@@ -321,8 +321,9 @@
       "cenario": "C02",
       "titulo": "Login iniciado pelo aceite de convite",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "login-google",
+      "nota": "A tela do convite sem sessão só oferece o botão do Google; a conta de teste entra pela tela de entrada e abre o convite com a sessão aberta."
     },
     {
       "rf": "RF-IDF-AUTH-005",
@@ -489,8 +490,8 @@
       "cenario": "C02",
       "titulo": "Excluir conta",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-AUTH-010",
@@ -633,9 +634,8 @@
       "cenario": "C03",
       "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-001",
@@ -698,9 +698,8 @@
       "cenario": "C02",
       "titulo": "Vínculo pendente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-004",
@@ -715,9 +714,8 @@
       "cenario": "C03",
       "titulo": "Conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -732,9 +730,8 @@
       "cenario": "C01",
       "titulo": "O que o dependente vê",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -751,7 +748,7 @@
       "titulo": "O que o dependente faz",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
+      "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
@@ -769,7 +766,7 @@
       "titulo": "Responsável e dependente alteram o mesmo dado",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
+      "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
@@ -787,7 +784,7 @@
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
+      "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
@@ -803,9 +800,8 @@
       "cenario": "C01",
       "titulo": "Desvincular",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-006",
@@ -828,9 +824,8 @@
       "cenario": "C01",
       "titulo": "Converter com conta vinculada",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-007",
@@ -853,9 +848,8 @@
       "cenario": "C01",
       "titulo": "Administrador abre perfil de adulto",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -926,9 +920,8 @@
       "cenario": "C03",
       "titulo": "Administrador corrige nome de pendente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-009",
@@ -951,9 +944,8 @@
       "cenario": "C01",
       "titulo": "Interface esconde ações não permitidas",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -977,9 +969,9 @@
       "cenario": "C02",
       "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "nao-coberto",
+      "nota": "Pede a tela de quem perdeu o papel ainda aberta enquanto outra conta age; num aparelho só, trocar de conta recarrega a tela. Coberto no web.",
+      "motivo": "segundo-aparelho"
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -1004,7 +996,7 @@
       "titulo": "Mesma regra no assistente",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
+      "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
@@ -1029,8 +1021,8 @@
       "cenario": "C01",
       "titulo": "Formulário de adicionar membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1053,8 +1045,8 @@
       "cenario": "C02",
       "titulo": "Botão principal para adulto",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1077,8 +1069,8 @@
       "cenario": "C03",
       "titulo": "Botão principal para dependente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1101,8 +1093,8 @@
       "cenario": "C04",
       "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1125,8 +1117,8 @@
       "cenario": "C05",
       "titulo": "Nome obrigatório",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1149,8 +1141,8 @@
       "cenario": "C06",
       "titulo": "Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1173,8 +1165,8 @@
       "cenario": "C01",
       "titulo": "Abrir a folha de compartilhamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-002",
@@ -1189,8 +1181,8 @@
       "cenario": "C02",
       "titulo": "O app não escolhe canal",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-003",
@@ -1205,8 +1197,8 @@
       "cenario": "C01",
       "titulo": "Membro pendente aparece na lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-003",
@@ -1229,8 +1221,8 @@
       "cenario": "C02",
       "titulo": "Folha de compartilhamento fechada sem enviar",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-003",
@@ -1253,8 +1245,9 @@
       "cenario": "C01",
       "titulo": "App instalado",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-004",
@@ -1278,8 +1271,9 @@
       "cenario": "C04",
       "titulo": "O link funciona em qualquer ambiente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-004",
@@ -1310,8 +1304,9 @@
       "cenario": "C01",
       "titulo": "Reenviar convite válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web",
+      "nota": "O link vem da folha do sistema: a jornada toca em \"Copiar\" e o cola no Safari, e compara os dois."
     },
     {
       "rf": "RF-IDF-CONVITE-006",
@@ -1334,8 +1329,8 @@
       "cenario": "C01",
       "titulo": "Cancelar convite",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-007",
@@ -1358,8 +1353,9 @@
       "cenario": "C02",
       "titulo": "Link cancelado aberto depois",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-007",
@@ -1382,8 +1378,9 @@
       "cenario": "C01",
       "titulo": "Convite válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-009",
@@ -1406,8 +1403,9 @@
       "cenario": "C02",
       "titulo": "Sem recusa explícita (decidido em 2026-12-08, PQ-034)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-009",
@@ -1431,8 +1429,9 @@
       "cenario": "C01",
       "titulo": "Aceite com login",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "login-google",
+      "nota": "A tela do convite sem sessão só oferece o botão do Google; o aceite com sessão aberta é o caso C02."
     },
     {
       "rf": "RF-IDF-CONVITE-010",
@@ -1455,8 +1454,9 @@
       "cenario": "C02",
       "titulo": "Aceite com sessão já aberta e sem família",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-010",
@@ -1479,8 +1479,9 @@
       "cenario": "C01",
       "titulo": "Convite expirado, usado, cancelado ou inexistente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-011",
@@ -1503,8 +1504,9 @@
       "cenario": "C02",
       "titulo": "Token inexistente não revela nada",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-011",
@@ -1553,8 +1555,9 @@
       "cenario": "C01",
       "titulo": "Conta participa de outra família",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-013",
@@ -1577,8 +1580,9 @@
       "cenario": "C02",
       "titulo": "Trocar de família",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-013",
@@ -1601,8 +1605,9 @@
       "cenario": "C03",
       "titulo": "Saída bloqueada",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-013",
@@ -1625,8 +1630,8 @@
       "cenario": "C01",
       "titulo": "Criar convite de vínculo",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-CONVITE-014",
@@ -1641,8 +1646,9 @@
       "cenario": "C02",
       "titulo": "Aceitar convite de vínculo",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-014",
@@ -1657,8 +1663,9 @@
       "cenario": "C03",
       "titulo": "Conta já participa de família",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-015",
@@ -1737,8 +1744,9 @@
       "cenario": "C03",
       "titulo": "Desistir e usar um convite",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-FAMILIA-001",
@@ -1785,9 +1793,8 @@
       "cenario": "C02",
       "titulo": "Lista vista por um membro sem papel de administrador",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-002",
@@ -1858,9 +1865,8 @@
       "cenario": "C02",
       "titulo": "Sem permissão",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-003",
@@ -1883,9 +1889,8 @@
       "cenario": "C01",
       "titulo": "Promover adulto ativo",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1908,9 +1913,8 @@
       "cenario": "C02",
       "titulo": "Alvo inválido",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1933,9 +1937,8 @@
       "cenario": "C01",
       "titulo": "Rebaixar outro administrador",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1958,9 +1961,8 @@
       "cenario": "C02",
       "titulo": "Último administrador",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1983,9 +1985,8 @@
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -2032,9 +2033,8 @@
       "cenario": "C03",
       "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -2057,9 +2057,8 @@
       "cenario": "C04",
       "titulo": "Membro pendente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -2106,8 +2105,8 @@
       "cenario": "C01",
       "titulo": "Membro sai",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-008",
@@ -2130,8 +2129,8 @@
       "cenario": "C02",
       "titulo": "Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-008",
