@@ -3,7 +3,7 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T14:20:01",
+  "gerado_em": "2026-12-13T20:26:43",
   "total_rf": 57,
   "prontos": 57,
   "percentual": 100.0,
@@ -40,6 +40,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -165,6 +172,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -284,6 +298,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 4, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -409,6 +430,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -528,6 +556,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -653,6 +688,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 4, Mockado 5, Screenshot 1, E2E 5"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -772,6 +814,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -897,6 +946,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1016,6 +1072,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, Screenshot 2, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -1141,6 +1204,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1260,6 +1330,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1385,6 +1462,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 2, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1504,6 +1588,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1629,6 +1720,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1748,6 +1846,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1873,6 +1978,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1992,6 +2104,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 6, Screenshot 3, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -2117,6 +2236,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2239,6 +2365,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 4; componente(s) do RF sem nenhum caso: admin, mcp"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2323,7 +2456,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2358,6 +2491,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 4; componente(s) do RF sem nenhum caso: admin, id-fam, mcp, sau"
         },
         {
           "grupo": "Requisito",
@@ -2445,7 +2585,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2480,6 +2620,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin, id-fam, mcp, sau"
         },
         {
           "grupo": "Requisito",
@@ -2567,7 +2714,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2602,6 +2749,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin, id-fam, mcp, sau"
         },
         {
           "grupo": "Requisito",
@@ -2689,7 +2843,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2724,6 +2878,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 2; componente(s) do RF sem nenhum caso: admin, ali, sau"
         },
         {
           "grupo": "Requisito",
@@ -2811,7 +2972,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2846,6 +3007,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2971,6 +3139,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin, mcp"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3055,7 +3230,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -3090,6 +3265,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 3; componente(s) do RF sem nenhum caso: admin, ali, id-fam, mcp"
         },
         {
           "grupo": "Requisito",
@@ -3177,7 +3359,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -3212,6 +3394,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 3, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -3337,6 +3526,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 5, Screenshot 1, E2E 5"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3456,6 +3652,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 5, Screenshot 2, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -3581,6 +3784,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3700,6 +3910,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -3825,6 +4042,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3944,6 +4168,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4069,6 +4300,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Mockado 2, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4188,6 +4426,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 4, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -4313,6 +4558,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 1; componente(s) do RF sem nenhum caso: admin"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4397,7 +4649,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -4432,6 +4684,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin"
         },
         {
           "grupo": "Requisito",
@@ -4519,7 +4778,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -4554,6 +4813,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -4679,6 +4945,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4763,7 +5036,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -4798,6 +5071,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3; componente(s) do RF sem nenhum caso: admin"
         },
         {
           "grupo": "Requisito",
@@ -4885,7 +5165,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -4920,6 +5200,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5045,6 +5332,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 3; componente(s) do RF sem nenhum caso: admin"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5129,7 +5423,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -5164,6 +5458,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5289,6 +5590,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 2, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5411,6 +5719,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2; componente(s) do RF sem nenhum caso: admin"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5495,7 +5810,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 2,
+      "avisos": 3,
       "pronto": true
     },
     {
@@ -5530,6 +5845,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5655,6 +5977,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 4, Screenshot 4, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5774,6 +6103,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 4, Screenshot 2, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -5899,6 +6235,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 3, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6018,6 +6361,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 3, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -6143,6 +6493,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 2, Screenshot 1, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6262,6 +6619,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 5, Screenshot 3, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -6387,6 +6751,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6506,6 +6877,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 3, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -6631,6 +7009,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 1, Mockado 5, Screenshot 4, E2E 5"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6753,6 +7138,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 2, Mockado 4, Screenshot 1, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6872,6 +7264,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r03; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -7004,6 +7403,14 @@
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 2
+    },
+    "CT": {
+      "total": 57,
+      "aprovado": 57,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 57
     },
     "TELA": {
       "total": 9,
@@ -7147,8 +7554,65 @@
     "RF:RF-BKO-VISAO-005": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-VISAO-006": "aprovado na rodada 2026-12-13-r01",
     "CAP:visao-do-usuario-e-da-familia": "aprovado na rodada 2026-12-13-r01",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r17 de 01-identidade-e-familia",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13 de 01-identidade-e-familia",
+    "CT:RF-BKO-ACESSO-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-007": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-ACAO-009": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-007": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-API-009": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-007": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-CATBASE-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-007": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCP-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-AUDIT-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-AUDIT-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-AUDIT-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-USOIA-006": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-001": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-002": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-003": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-004": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-005": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-VISAO-006": "aprovado na rodada 2026-12-13-r03",
     "TELA:backoffice/Busca": "aprovado na rodada 2026-12-13-r02",
     "TELA:backoffice/Catalogo": "aprovado na rodada 2026-12-13-r02",
     "TELA:backoffice/Entrar": "aprovado na rodada 2026-12-13-r02",
