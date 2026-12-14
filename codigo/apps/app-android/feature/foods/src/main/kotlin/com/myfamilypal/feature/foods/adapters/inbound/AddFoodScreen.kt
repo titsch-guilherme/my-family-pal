@@ -1,10 +1,16 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -18,8 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -43,14 +47,18 @@ import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
 import com.myfamilypal.core.designsystem.components.MfpEnergySummaryCompact
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpFoodItem
 import com.myfamilypal.core.designsystem.components.MfpFoodMacro
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.designsystem.components.MfpMacroSplit
+import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
+import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
 import com.myfamilypal.core.designsystem.components.MfpScannerFrame
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.MfpSheet
@@ -61,6 +69,8 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodRules
+import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
@@ -107,6 +117,37 @@ internal fun AddFoodScreen(
     val back = { if (scan != null) scanBack() else if (chosenCount > 0) discardOpen = true else navigator.back() }
     BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
 
+    // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
+    val open = detail
+    if (s != null && open != null && scan == null) {
+        val item = s.current(open)
+        val closeDetail = {
+            detail = null
+            vm.clearError()
+        }
+        BackHandler { closeDetail() }
+        HowMuchScreen(
+            item = item,
+            food = detailFood?.takeIf { item.kind == ItemKind.Food && it.foodId == item.id },
+            mealName = DiaryFormat.mealName(res, s.meal),
+            memberName = s.memberName,
+            foundCode = s.found?.takeIf { it.first == item.id && item.kind == ItemKind.Food }?.second,
+            excluded = s.excluded,
+            favorite = s.isFavorite(item.key),
+            busy = busy,
+            error = error,
+            snackbar = snackbar,
+            onFavorite = { vm.setFavorite(item, it) },
+            onChoose = {
+                vm.choose(it)
+                detail = null
+            },
+            onLog = { vm.log(listOf(it)) },
+            onClose = closeDetail,
+        )
+        return
+    }
+
     FoodsFrame(
         title = when (scan) {
             null -> stringResource(R.string.add_food_title)
@@ -136,28 +177,6 @@ internal fun AddFoodScreen(
     }
     if (s == null) return
 
-    detail?.let { item ->
-        HowMuchSheet(
-            item = s.current(item),
-            food = detailFood?.takeIf { item.kind == ItemKind.Food && it.foodId == item.id },
-            memberName = s.memberName,
-            foundCode = s.found?.takeIf { it.first == item.id && item.kind == ItemKind.Food }?.second,
-            excluded = s.excluded,
-            favorite = s.isFavorite(item.key),
-            busy = busy,
-            error = error,
-            onFavorite = { vm.setFavorite(item, it) },
-            onChoose = {
-                vm.choose(it)
-                detail = null
-            },
-            onLog = { vm.log(listOf(it)) },
-            onClose = {
-                detail = null
-                vm.clearError()
-            },
-        )
-    }
     if (createOpen) {
         MfpSheet(onDismiss = { createOpen = false }, title = stringResource(R.string.add_food_create_what), closeLabel = stringResource(R.string.common_close)) {
             MfpListItem(title = stringResource(R.string.add_food_new_food), meta = stringResource(R.string.add_food_new_food_hint), onClick = {
@@ -359,17 +378,22 @@ private fun CompactSummary(s: AddFoodViewModel.State) {
     )
 }
 
-/** "Quanto?" of one item: quantity, measure, the heart, the restriction warning, "Escolher" and "Registrar". */
+/**
+ * "Quanto?" of one item, a screen of its own as the prototype AdicionarAlimento (detalhe, liquido, receita): the meal above
+ * the name, the heart, quantity and measure, the calories with the split and, for a food, its nutrition facts.
+ */
 @Composable
-private fun HowMuchSheet(
+private fun HowMuchScreen(
     item: Chosen,
     food: FoodDetail?,
+    mealName: String,
     memberName: String,
     excluded: List<String>,
     foundCode: String? = null,
     favorite: Boolean,
     busy: Boolean,
     error: ActionError?,
+    snackbar: SnackbarHostState,
     onFavorite: (Boolean) -> Unit,
     onChoose: (Chosen) -> Unit,
     onLog: (Chosen) -> Unit,
@@ -392,15 +416,42 @@ private fun HowMuchSheet(
     val values = Chosen.scale(unitValues, q ?: 0.0)
     val conflicts = (food?.allergens ?: item.allergens).filter { it in excluded }
     val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
+    val liquid = food?.liquid ?: false
     fun next() = item.copy(
         unitValues = unitValues,
         quantity = q ?: item.quantity,
         measureId = measure?.measureId ?: item.measureId,
         measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
     )
-    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_how_much), closeLabel = stringResource(R.string.common_close)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(item.name, Modifier.weight(1f), color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    val note = food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
+    val line = if (measure != null) {
+        stringResource(
+            R.string.foods_measure_with_amount,
+            stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: 0.0, 2), FoodsFormat.measureName(measure)),
+            FoodsFormat.amount(measure.baseAmount * (q ?: 0.0), FoodsFormat.unit(liquid)),
+        )
+    } else {
+        stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: item.quantity, 2), DiaryFormat.measureLabel(res, item.measureName, q ?: item.quantity))
+    }
+    val split = food?.split?.takeIf { it.any } ?: FoodRules.calorieSplit(values)
+    FoodsFrame(
+        title = item.name,
+        overline = mealName,
+        snackbar = snackbar,
+        onBack = onClose,
+        dock = {
+            MfpActionDock {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, enabled = q != null)
+                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
+                }
+            }
+        },
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+            if (food?.verified == true) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+            Spacer(Modifier.weight(1f))
             MfpIconButton(
                 if (favorite) FoodIcons.HeartFilled else FoodIcons.Heart,
                 stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite),
@@ -422,39 +473,67 @@ private fun HowMuchSheet(
             )
         }
         if (conflicts.isNotEmpty()) MfpBanner(stringResource(R.string.diary_allergy_warning, conflictNames, memberName), tone = MfpTone.Warning)
-        MfpField(
-            label = stringResource(R.string.diary_quantity),
-            value = quantity,
-            onValueChange = { quantity = it },
-            kind = MfpFieldKind.Decimal,
-            error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
-        )
-        if (measures.isNotEmpty()) {
-            PickerField(
-                label = stringResource(R.string.nutrition_measure),
-                value = chosenMeasureId,
-                options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, food!!.liquid) },
-                onPick = { measureId = it },
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            MfpField(
+                label = stringResource(R.string.add_food_how_much),
+                value = quantity,
+                onValueChange = { quantity = it },
+                modifier = Modifier.width(120.dp),
+                kind = MfpFieldKind.Decimal,
+                error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-        } else {
-            MfpField(label = stringResource(R.string.nutrition_measure), value = DiaryFormat.measureLabel(res, item.measureName, item.quantity), onValueChange = {}, readOnly = true)
+            Box(Modifier.weight(1f)) {
+                if (measures.isNotEmpty()) {
+                    PickerField(
+                        label = stringResource(R.string.nutrition_measure),
+                        value = chosenMeasureId,
+                        options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, liquid) },
+                        onPick = { measureId = it },
+                    )
+                } else {
+                    PickerField(
+                        label = stringResource(R.string.nutrition_measure),
+                        value = "one",
+                        options = listOf("one" to DiaryFormat.measureLabel(res, item.measureName, 1.0)),
+                        onPick = {},
+                    )
+                }
+            }
         }
-        Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
-            Text(DiaryFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-            Text("kcal", color = MfpTheme.colors.textSecondary, fontSize = 15.sp)
+        val caloriesLabel = stringResource(R.string.nutrition_calories)
+        Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
+            Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(DiaryFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
+                    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+            }
+            if (split.any) {
+                MfpMacroSplit(
+                    label = stringResource(R.string.nutrition_split_label, split.carbs.toString(), split.protein.toString(), split.fat.toString()),
+                    rows = listOf(
+                        MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), split.carbs, FoodsFormat.percent(split.carbs), "${FoodsFormat.grams(values.carbsG)} g"),
+                        MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), split.protein, FoodsFormat.percent(split.protein), "${FoodsFormat.grams(values.proteinG)} g"),
+                        MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), split.fat, FoodsFormat.percent(split.fat), "${FoodsFormat.grams(values.fatG)} g"),
+                    ),
+                )
+            }
         }
-        Note(
-            listOf(
-                stringResource(R.string.foods_carbs_short, FoodsFormat.num(values.carbsG, 0)),
-                stringResource(R.string.foods_protein_short, FoodsFormat.num(values.proteinG, 0)),
-                stringResource(R.string.foods_fat_short, FoodsFormat.num(values.fatG, 0)),
-            ).joinToString(" · "),
-        )
+        if (food != null) {
+            Panel {
+                PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(food.liquid))))
+                MfpNutritionFacts(
+                    factsRows(food),
+                    note = when {
+                        food.source != FoodSource.Base -> null
+                        food.verified -> stringResource(R.string.foods_source_base_verified)
+                        else -> stringResource(R.string.foods_source_base)
+                    },
+                )
+            }
+        }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, Modifier.weight(1f), style = MfpButtonStyle.Outline, enabled = q != null)
-            MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
-        }
     }
     if (confirm) {
         MfpDialog(

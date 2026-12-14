@@ -14,7 +14,7 @@ class RfAliDiario009Test : FoodsScreenTest() {
         s.openFood("banana", "Banana")
         s.tap("Marcar como favorito")
         assertTrue(s.world.state.diary.favorites["guilherme"].orEmpty().any { it.itemId == "alimento-banana" })
-        s.tap("Fechar")
+        s.tap("Voltar")
         s.type("Buscar alimento ou receita", "")
         s.click("Favoritos")
         s.exists("Banana")

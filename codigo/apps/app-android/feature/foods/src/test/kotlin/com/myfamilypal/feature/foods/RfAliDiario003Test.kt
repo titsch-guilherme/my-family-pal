@@ -14,7 +14,7 @@ class RfAliDiario003Test : FoodsScreenTest() {
         s.add()
         s.exists("Café da manhã")
         s.openFood("pão it", "Pão italiano")
-        s.type("Quantidade", "2")
+        s.type("Quanto?", "2")
         s.exists("228")
         s.clickLast("Registrar")
         val entry = s.logged().last()
@@ -31,7 +31,7 @@ class RfAliDiario003Test : FoodsScreenTest() {
         s.openFood("pão it", "Pão italiano")
         s.click("Medida")
         s.clickLast("grama", substring = true)
-        s.type("Quantidade", "80")
+        s.type("Quanto?", "80")
         s.exists("182")
     }
 
@@ -60,10 +60,10 @@ class RfAliDiario003Test : FoodsScreenTest() {
         s.add()
         s.openFood("banana", "Banana")
         val count = s.before
-        s.type("Quantidade", "0")
+        s.type("Quanto?", "0")
         s.exists("Informe uma quantidade maior que 0.")
         s.clickLast("Registrar")
-        s.type("Quantidade", "")
+        s.type("Quanto?", "")
         s.clickLast("Registrar")
         assertEquals(count, s.before)
     }

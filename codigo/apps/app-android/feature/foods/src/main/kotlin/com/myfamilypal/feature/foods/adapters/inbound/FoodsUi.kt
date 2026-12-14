@@ -99,6 +99,7 @@ internal fun FoodsFrame(
     title: String,
     snackbar: SnackbarHostState,
     modifier: Modifier = Modifier,
+    overline: String? = null,
     back: Boolean = true,
     onBack: (() -> Unit)? = null,
     large: Boolean = false,
@@ -116,6 +117,7 @@ internal fun FoodsFrame(
         topBar = {
             MfpTopBar(
                 title = title,
+                overline = overline,
                 large = large,
                 onBack = if (back) onBack ?: navigator::back else null,
                 backLabel = stringResource(R.string.common_back),

@@ -9,7 +9,7 @@ class RfAliAlimento010Test : FoodsScreenTest() {
         // "Quanto?" opens on the food's own measure (fatia); two slices are computed from its grams.
         s.add()
         s.openFood("pão it", "Pão italiano")
-        s.type("Quantidade", "2")
+        s.type("Quanto?", "2")
         s.exists("228")
         s.click("Medida")
         s.exists("grama", substring = true)
@@ -27,7 +27,7 @@ class RfAliAlimento010Test : FoodsScreenTest() {
         s.openFood("suco", "Suco de laranja")
         s.click("Medida")
         s.clickLast("colher de sopa (15 mL)", substring = true)
-        s.type("Quantidade", "2")
+        s.type("Quanto?", "2")
         s.clickLast("Registrar")
         val entry = s.logged().last()
         assertEquals("tablespoon", entry.measureName)

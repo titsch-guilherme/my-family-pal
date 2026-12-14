@@ -12,7 +12,7 @@ class RfAliDiario005Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-005) C01 Registrar porções de uma receita`() {
         s.add(meal = "lunch")
         s.openFood("frango", "Frango ao curry com arroz")
-        s.type("Quantidade", "1,5")
+        s.type("Quanto?", "1,5")
         s.exists("930")
         s.clickLast("Registrar")
         // Guilherme avoids lactose: the recipe asks for confirmation first (RF-ALI-RESTRICAO-005).
@@ -28,7 +28,7 @@ class RfAliDiario005Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-005) C01 Registrar porções de uma receita a partir do detalhe da receita`() {
         s.add(member = "", date = "", recipe = "receita-frango-ao-curry-com-arroz")
         s.exists("620")
-        s.type("Quantidade", "2")
+        s.type("Quanto?", "2")
         s.exists("1.240")
         s.clickLast("Registrar")
         s.clickLast("Registrar")

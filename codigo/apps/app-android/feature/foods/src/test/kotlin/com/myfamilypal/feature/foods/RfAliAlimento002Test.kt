@@ -17,7 +17,7 @@ class RfAliAlimento002Test : FoodsScreenTest() {
         s.exists("Produto encontrado · código $YOGURT_CODE")
         s.exists("Iogurte natural integral")
         // Values per 100 g of the label: 61 kcal.
-        assertEquals("100", s.valueOf("Quantidade"))
+        assertEquals("100", s.valueOf("Quanto?"))
         s.exists("61")
     }
 
@@ -29,7 +29,7 @@ class RfAliAlimento002Test : FoodsScreenTest() {
         s.type("Código de barras", YOGURT_CODE)
         s.click("Buscar")
         s.exists("Produto encontrado · código $YOGURT_CODE")
-        assertEquals("100", s.valueOf("Quantidade"))
+        assertEquals("100", s.valueOf("Quanto?"))
     }
 
     @Test
