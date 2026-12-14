@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T03:00:40Z",
-  "commit": "7c73800e07107c886a225bc31d02424b85b46188",
+  "gerado_em": "2026-12-14T03:11:59Z",
+  "commit": "47d02a0efbc739a21e0036fb02fb60ce3711893b",
   "itens": [
     {
       "grupo": "PROD",
@@ -45,6 +45,27 @@
       "notas": [],
       "chave": "BKL:BL-IDF-UNIDADES-01",
       "hash": "47b47112d4b6370d"
+    },
+    {
+      "grupo": "PROD",
+      "id": "BL-IDF-PERFIL-01",
+      "titulo": "Área \"zona de perigo\" (danger zone) no perfil do membro",
+      "modulo": "01-identidade-e-familia (capacidades autenticacao-google e gestao-de-familia, tela PerfilAdulto)",
+      "origem": "Pedido do responsável (2026-12-14, project chat)",
+      "data": "2026-12-14",
+      "descricao": "**Área \"zona de perigo\" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram \"Excluir conta\" (`RF-IDF-AUTH-010`) e \"Sair da família\" (`RF-IDF-FAMILIA-008`). O pedido cita \"excluir família\", que hoje não existe como ação própria: a família só some quando o último administrador exclui a conta (estado `ExcluirContaUltimoAdmin`). A rodada decide se a zona ganha também uma ação \"Excluir família\" para o administrador. Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual",
+      "estado": "proposto",
+      "estado_texto": "proposto; entra na próxima rodada do módulo 01",
+      "links": [
+        [
+          "08-governanca/backlog/README.md",
+          459
+        ]
+      ],
+      "criterio": "",
+      "notas": [],
+      "chave": "BKL:BL-IDF-PERFIL-01",
+      "hash": "10c07908c65452e8"
     },
     {
       "grupo": "PROD",
