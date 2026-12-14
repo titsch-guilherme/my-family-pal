@@ -1134,22 +1134,7 @@
       "clicar": "Gerar cardápio"
      },
      {
-      "clicar": {
-       "texto": "Gerar",
-       "exato": true
-      }
-     },
-     {
-      "esperar": "Rascunho. Ajuste o que quiser"
-     },
-     {
-      "clicar": "Mais ações"
-     },
-     {
-      "clicar": "Gerar cardápio"
-     },
-     {
-      "esperar": "Substituir o rascunho atual"
+      "esperar": "Incluir o lanche da noite"
      }
     ],
     "tamanhos": [
@@ -1447,6 +1432,9 @@
     "passos": [
      {
       "clicar": "Repetir em outros dias"
+     },
+     {
+      "clicar": "Quinta, 10"
      }
     ],
     "tamanhos": [

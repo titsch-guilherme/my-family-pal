@@ -143,12 +143,13 @@ body,
 .mfp-nutri-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
 .mfp-nutri-panel h2, .mfp-nutri-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
 .mfp-nutri-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-nutri-note--after { margin-top: 4px; }
 .mfp-nutri-note--inline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .mfp-nutri-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
 .mfp-nutri-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
 .mfp-nutri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 /* The category filter marks the chosen chip by its fill only (prototype Alimentos, no check glyph). */
-.mfp-nutri-chips .mfp-chip__check { display: none; }
+.mfp-nutri-chips .mfp-chip .mfp-chip__check { display: none; }
 .mfp-nutri-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
 .mfp-nutri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
@@ -164,6 +165,8 @@ body,
 /* Group of checkboxes in its own column (prototype Receitas `sx-fieldset`): 8 px between options, legend 4 px above. */
 .mfp-nutri-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .mfp-nutri-fieldset > legend { padding: 0; margin-bottom: 4px; }
+/* A sheet whose choices and button share one inset column (prototype Cardapio, `duplicarRefeicao`). */
+.mfp-nutri-sheet-body { display: flex; flex-direction: column; gap: 8px; padding: 0 var(--mfp-space-4) var(--mfp-space-4); }
 /* Filter chips that keep the Chip check when selected (prototype Receitas). */
 .mfp-nutri-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .mfp-nutri-checks > legend { padding: 0; float: none; width: auto; }

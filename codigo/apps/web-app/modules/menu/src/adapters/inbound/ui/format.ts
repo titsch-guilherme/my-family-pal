@@ -87,6 +87,26 @@ export function restrictionCodeName(code: string): string {
 
 export const allergenName = (id: string) => nameIn(ALLERGENS, id).toLocaleLowerCase(lang());
 export const dietName = (id: string) => nameIn(DIETS, id).toLocaleLowerCase(lang());
+
+/** "e" / "and" list of the locale. */
+export const listText = (items: ReadonlyArray<string>) => new Intl.ListFormat(lang(), { type: 'conjunction' }).format(items);
+
+/** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
+ * vegetariana para Marina e sem amendoim para Lia". */
+export const tableRestrictionsText = (
+  members: ReadonlyArray<Member>,
+  restrictions: ReadonlyArray<{ readonly memberId: string; readonly diet: string | null; readonly excludedAllergens: ReadonlyArray<string> }>,
+) => {
+  const parts = members.flatMap((m) => {
+    const r = restrictions.find((x) => x.memberId === m.memberId);
+    if (!r) return [];
+    return [
+      ...(r.excludedAllergens.length ? [t.menu.withoutFor(listText(r.excludedAllergens.map(allergenName)), m.displayName)] : []),
+      ...(r.diet ? [t.menu.dietFor(dietName(r.diet), m.displayName)] : []),
+    ];
+  });
+  return parts.length ? listText(parts) : t.menu.noRestrictionsAtTable;
+};
 export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id).toLocaleLowerCase(lang());
 
 export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string) =>
