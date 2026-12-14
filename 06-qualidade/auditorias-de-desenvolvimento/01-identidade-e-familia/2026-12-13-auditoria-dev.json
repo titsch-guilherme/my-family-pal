@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-13T18:54:38",
-  "sha": "83b1a992",
+  "gerado_em": "2026-12-13T19:15:44",
+  "sha": "b0079fc2",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -24544,8 +24544,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 97% em 20 comparação(ões); reprovadas: and-sobre-faq-aberta-compact-escuro-nativo.png 95%"
+          "status": "ok",
+          "detalhe": "média 97% em 20 comparação(ões)"
         }
       ],
       "sem_linha": [],
@@ -24635,9 +24635,9 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 44,
+        "ok": 45,
         "aviso": 0,
-        "falha": 1,
+        "falha": 0,
         "na": 3,
         "adiado": 2
       }
@@ -36674,9 +36674,10 @@
         "deslocamento": 4,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "b9e9d673",
-        "comparado_em": "2026-12-13T23:50:33"
+        "comparado_em": "2026-12-13T23:50:33",
+        "excecao": "DEC-219"
       },
       {
         "arquivo": "and-sobre-faq-aberta-compact-nativo.png",

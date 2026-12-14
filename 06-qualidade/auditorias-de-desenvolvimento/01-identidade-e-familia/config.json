@@ -235,6 +235,18 @@
       "decisao": "DEC-170",
       "prototipo_hash": "e34cebc125e4a1d6",
       "regioes": []
+    },
+    {
+      "arquivo": "and-sobre-faq-aberta-compact-escuro-nativo.png",
+      "decisao": "DEC-219",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "191845bd061605be",
+      "aderencia": 0.9488,
+      "regioes": [],
+      "regra": "rasterização do texto do Android no tema escuro (medidas, cores e quebras de linha iguais ao protótipo; o tema claro fica em 95,7%)"
     }
   ],
   "telas_por_plataforma": [
