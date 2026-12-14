@@ -2,7 +2,9 @@
 """Matriz de cobertura E2E por RF, cenário e plataforma (ADR-0066, decisão 7; RNF-MANUT-016).
 
 Cada módulo tem `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json`: uma linha por
-cenário Gherkin de cada RF do módulo, e em cada linha uma célula por plataforma (`and`, `ios`, `web`):
+cenário Gherkin de cada RF do módulo e por plataforma, no formato que a auditoria de desenvolvimento lê (DEC-263):
+`rf`, `cenario` (`C01`, a posição do cenário na história do RF), `titulo` (o título do cenário, para leitura e para
+acusar quando a ordem muda), `plataforma` (`and`, `ios`, `web`) e `situacao`:
 
 - `coberto`: a jornada E2E que percorre o cenário (`jornada`, o nome do arquivo sem extensão);
 - `nao-coberto`: um `motivo` da lista fechada e uma `nota` de uma frase;
@@ -64,16 +66,20 @@ def resolver(nome: str) -> str:
     return achados[0]
 
 
-def cenarios(modulo: str) -> list[tuple[str, str]]:
-    """(RF, título do cenário) de todas as histórias do módulo, na ordem dos documentos."""
-    saida: list[tuple[str, str]] = []
+def cenarios(modulo: str) -> list[tuple[str, str, str]]:
+    """(RF, código do cenário, título) de todas as histórias do módulo, na ordem dos documentos.
+
+    O código é a posição do cenário na história do RF (`C01`, `C02`...), como na tabela de casos de teste.
+    """
+    saida: list[tuple[str, str, str]] = []
     for historia in sorted((PASTA_RF / modulo / "capacidades").glob("*/historias-de-usuario/README.md")):
-        rf = None
+        rf, n = None, 0
         for linha in historia.read_text(encoding="utf-8").splitlines():
             if m := RE_RF.match(linha):
-                rf = m.group(1)
+                rf, n = m.group(1), 0
             elif rf and (m := RE_CENARIO.match(linha)):
-                saida.append((rf, m.group(1)))
+                n += 1
+                saida.append((rf, f"C{n:02d}", m.group(1)))
     return saida
 
 
@@ -116,45 +122,50 @@ def conferir(modulo: str, estrito: bool) -> tuple[list[str], list[str], dict]:
     linhas = dados.get("linhas", [])
     vistas = set()
     resumo = {p: {"coberto": 0, "nao-coberto": 0, "a-cobrir": 0, "fora": 0} for p in PLATAFORMAS}
-    conhecidos = set(atuais)
+    titulos = {(rf, codigo): titulo for rf, codigo, titulo in atuais}
     for linha in linhas:
-        chave = (linha.get("rf"), linha.get("cenario"))
-        rotulo = f"{modulo}: {chave[0]} · {chave[1]}"
+        rf, codigo, p = linha.get("rf"), linha.get("cenario"), linha.get("plataforma")
+        chave = (rf, codigo, p)
+        rotulo = f"{modulo}: {rf} {codigo} [{p}]"
         if chave in vistas:
             erros.append(f"{rotulo}: linha repetida")
         vistas.add(chave)
-        if chave not in conhecidos:
+        if p not in PLATAFORMAS:
+            erros.append(f"{rotulo}: plataforma fora de {', '.join(PLATAFORMAS)}")
+            continue
+        if (rf, codigo) not in titulos:
             erros.append(f"{rotulo}: linha órfã (o cenário não existe mais na história)")
             continue
+        if linha.get("titulo") != titulos[(rf, codigo)]:
+            erros.append(f"{rotulo}: o cenário {codigo} da história agora é \"{titulos[(rf, codigo)]}\", e a linha diz \"{linha.get('titulo')}\" (a ordem mudou: confira a linha)")
+            continue
+        situacao = linha.get("situacao")
+        if situacao not in SITUACOES:
+            erros.append(f"{rotulo}: situação ausente ou inválida")
+        elif situacao == "coberto":
+            jornada = linha.get("jornada") or ""
+            arquivo = arquivo_da_jornada(modulo, p, jornada)
+            if not jornada or not arquivo.exists():
+                erros.append(f"{rotulo}: jornada `{jornada}` não existe ({arquivo.relative_to(RAIZ)})")
+            elif not cita_rf(arquivo, rf):
+                erros.append(f"{rotulo}: a jornada `{jornada}` não cita [{rf}] no nome")
+            elif not plataformas_da_jornada(arquivo, p):
+                erros.append(f"{rotulo}: a jornada `{jornada}` não tem a tag `{p}`")
+            resumo[p]["coberto"] += 1
+        elif situacao == "nao-coberto":
+            motivo = linha.get("motivo")
+            if motivo not in MOTIVOS:
+                erros.append(f"{rotulo}: motivo `{motivo}` fora da lista fechada")
+            if not (linha.get("nota") or "").strip():
+                erros.append(f"{rotulo}: `nao-coberto` sem nota")
+            resumo[p]["fora" if motivo == "plataforma" else "nao-coberto"] += 1
+        else:
+            (erros if estrito else avisos).append(f"{rotulo}: a cobrir" + (f" pela jornada `{linha['jornada']}`" if linha.get("jornada") else ""))
+            resumo[p]["a-cobrir"] += 1
+    for rf, codigo, titulo in atuais:
         for p in PLATAFORMAS:
-            celula = linha.get(p)
-            if not isinstance(celula, dict) or celula.get("situacao") not in SITUACOES:
-                erros.append(f"{rotulo} [{p}]: situação ausente ou inválida")
-                continue
-            situacao = celula["situacao"]
-            if situacao == "coberto":
-                jornada = celula.get("jornada") or ""
-                arquivo = arquivo_da_jornada(modulo, p, jornada)
-                if not jornada or not arquivo.exists():
-                    erros.append(f"{rotulo} [{p}]: jornada `{jornada}` não existe ({arquivo.relative_to(RAIZ)})")
-                elif not cita_rf(arquivo, chave[0]):
-                    erros.append(f"{rotulo} [{p}]: a jornada `{jornada}` não cita [{chave[0]}] no nome")
-                elif not plataformas_da_jornada(arquivo, p):
-                    erros.append(f"{rotulo} [{p}]: a jornada `{jornada}` não tem a tag `{p}`")
-                resumo[p]["coberto"] += 1
-            elif situacao == "nao-coberto":
-                motivo = celula.get("motivo")
-                if motivo not in MOTIVOS:
-                    erros.append(f"{rotulo} [{p}]: motivo `{motivo}` fora da lista fechada")
-                if not (celula.get("nota") or "").strip():
-                    erros.append(f"{rotulo} [{p}]: `nao-coberto` sem nota")
-                resumo[p]["fora" if motivo == "plataforma" else "nao-coberto"] += 1
-            else:
-                (erros if estrito else avisos).append(f"{rotulo} [{p}]: a cobrir" + (f" pela jornada `{celula['jornada']}`" if celula.get("jornada") else ""))
-                resumo[p]["a-cobrir"] += 1
-    for rf, titulo in atuais:
-        if (rf, titulo) not in vistas:
-            erros.append(f"{modulo}: {rf} · {titulo}: cenário sem linha na matriz (rode `gerar {modulo}`)")
+            if (rf, codigo, p) not in vistas:
+                erros.append(f"{modulo}: {rf} {codigo} [{p}] · {titulo}: cenário sem linha na matriz (rode `gerar {modulo}`)")
     return erros, avisos, resumo
 
 
@@ -166,17 +177,16 @@ def percentual(r: dict) -> str:
 def cmd_gerar(a: argparse.Namespace) -> int:
     modulo = resolver(a.modulo)
     dados = ler(modulo) or {"modulo": modulo, "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": []}
-    existentes = {(linha["rf"], linha["cenario"]): linha for linha in dados["linhas"]}
+    existentes = {(linha["rf"], linha["cenario"], linha["plataforma"]): linha for linha in dados["linhas"]}
     novas = 0
     linhas = []
-    for rf, titulo in cenarios(modulo):
-        linha = existentes.pop((rf, titulo), None)
-        if linha is None:
-            linha = {"rf": rf, "cenario": titulo}
-            novas += 1
+    for rf, codigo, titulo in cenarios(modulo):
         for p in PLATAFORMAS:
-            linha.setdefault(p, {"situacao": "a-cobrir"})
-        linhas.append(linha)
+            linha = existentes.pop((rf, codigo, p), None)
+            if linha is None:
+                linha = {"rf": rf, "cenario": codigo, "titulo": titulo, "plataforma": p, "situacao": "a-cobrir"}
+                novas += 1
+            linhas.append(linha)
     # Linhas de cenários que sumiram ficam no fim, para o `verificar` apontar e alguém decidir.
     linhas.extend(existentes.values())
     dados.update({"modulo": modulo, "atualizado": date.today().isoformat(), "plataformas": list(PLATAFORMAS), "motivos": list(MOTIVOS), "linhas": linhas})
