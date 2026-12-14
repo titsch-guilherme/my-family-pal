@@ -214,6 +214,8 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
         VerificationMessageTemplate: Match.objectLike({ DefaultEmailOption: 'CONFIRM_WITH_CODE' }),
         Policies: { PasswordPolicy: Match.objectLike({ MinimumLength: 10, RequireLowercase: false, RequireUppercase: false, RequireNumbers: false, RequireSymbols: false }) },
         AccountRecoverySetting: { RecoveryMechanisms: [{ Name: 'verified_email', Priority: 1 }] },
+        // RN-IDF-SENHA-009: an e-mail change waits for its code, so the e-mail of a user is always a verified one.
+        UserAttributeUpdateSettings: { AttributesRequireVerificationBeforeUpdate: ['email'] },
       });
     }
   });

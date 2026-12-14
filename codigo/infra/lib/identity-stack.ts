@@ -120,6 +120,9 @@ export class IdentityStack extends Stack {
       selfSignUpEnabled: true,
       signInAliases: { email: true },
       autoVerify: { email: true },
+      // A new e-mail only replaces the verified one after its code is confirmed: an unverified e-mail never stands in
+      // the token nor makes a native user look like the owner of someone else's Google account (RN-IDF-SENHA-009).
+      keepOriginal: { email: true },
       userVerification: { emailStyle: cognito.VerificationEmailStyle.CODE },
       // RN-IDF-SENHA-004: 10+ characters, no composition rule; the service adds the common-password and e-mail checks.
       passwordPolicy: { minLength: 10, requireLowercase: false, requireUppercase: false, requireDigits: false, requireSymbols: false },

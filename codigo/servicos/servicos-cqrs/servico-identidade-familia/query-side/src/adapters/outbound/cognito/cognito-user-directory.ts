@@ -25,7 +25,10 @@ export class CognitoUserDirectory implements UserDirectory {
     const out = await this.client.send(new ListUsersCommand({ UserPoolId: userPoolId, Filter: emailFilter(email), Limit: 10 }));
     const native = (out.Users ?? []).find((user) => user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER');
     if (!native?.Username) return undefined;
-    return { username: native.Username, confirmed: native.UserStatus === 'CONFIRMED' };
+    if (native.UserStatus !== 'CONFIRMED') return { username: native.Username, confirmed: false };
+    // A confirmed user whose e-mail is not verified (changed after sign-up) does not own it: never linked, never deleted.
+    const verified = native.Attributes?.some((attribute) => attribute.Name === 'email_verified' && attribute.Value === 'true');
+    return verified ? { username: native.Username, confirmed: true } : undefined;
   }
 
   async linkGoogle(userPoolId: string, nativeUsername: string, googleSubject: string): Promise<void> {
