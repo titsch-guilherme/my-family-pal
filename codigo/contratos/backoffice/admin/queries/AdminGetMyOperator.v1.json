@@ -88,7 +88,8 @@
                 "description": "Papel do operador (RN-BKO-ACESSO-007)."
               },
               "minItems": 1,
-              "maxItems": 4
+              "maxItems": 4,
+              "uniqueItems": true
             },
             "status": {
               "type": "string",
