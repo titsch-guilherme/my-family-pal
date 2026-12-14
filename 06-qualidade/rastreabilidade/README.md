@@ -268,7 +268,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 8/8 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md)) |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 8/8 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md)) |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 12/12 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md)) |
-| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | EA 0/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md)) |
+| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | EA 0/6 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md)) |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 

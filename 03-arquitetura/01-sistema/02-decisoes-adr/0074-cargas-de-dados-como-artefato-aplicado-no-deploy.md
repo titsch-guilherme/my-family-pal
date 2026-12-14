@@ -1,9 +1,10 @@
 ---
 id: ADR-0074
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-14-022-primeiro-round-de-melhorias.md, 08-governanca/backlog/README.md (BL-APP-CARGA-01, BL-ALI-CARGA-01, BL-SAU-CARGA-01, BL-ALI-CARGA-02), ADR-0046, ADR-0047, ADR-0067, ADR-0009, ADR-0020, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos (RF-ALI-ALIMENTO-017, RN-ALI-ALIMENTO-019), 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios]
 afeta: [servico-alimentacao, servico-saude, codigo/infra, codigo/ferramentas-de-carga, app-android, app-ios, web-app, 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios, 07-devops/ci-cd]
 atualizado: 2026-12-14
+aprovado_em: 2026-12-14   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0074 — Cargas de dados como artefato versionado aplicado no deploy
