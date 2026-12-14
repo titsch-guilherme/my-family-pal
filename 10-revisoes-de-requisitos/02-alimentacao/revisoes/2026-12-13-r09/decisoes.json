@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-13-r09",
+  "gerado_em": "2026-12-13T19:47:17",
+  "exportado_em": "2026-12-14T01:21:34Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 01:21 UTC (\"Aprovado\", em resposta à versão standalone da r09 publicada como artefato).",
+  "itens": {
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f042a916f80a77a0",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16de2f9785bb3efa",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "777c899e45316208",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d1e2f2d56fabab3e",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}
