@@ -88,4 +88,9 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     const race = recorder(canceled(['ConditionalCheckFailed']));
     await expect(new DynamoIdentityRepository(race.client, 't').commit(commit)).rejects.toBeInstanceOf(ConcurrentUpdateError);
   });
+
+  it('two transactions on the same item at once (TransactionConflict) are a concurrent change, not an internal error', async () => {
+    const conflict = recorder(canceled(['TransactionConflict']));
+    await expect(new DynamoIdentityRepository(conflict.client, 't').commit(commitOfCreateFamily())).rejects.toBeInstanceOf(ConcurrentUpdateError);
+  });
 });

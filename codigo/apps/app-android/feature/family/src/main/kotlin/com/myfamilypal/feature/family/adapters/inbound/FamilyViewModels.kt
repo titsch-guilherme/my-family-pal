@@ -178,11 +178,51 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         _actionError.value = null
     }
 
+    /** What the screen shows, to tell a read that brought the change from one that is still behind; `null` when it keeps none. */
+    protected open fun shown(): Any? = null
+
+    /** Puts back what the screen showed: an optimistic write over a read that is still behind. */
+    protected open fun show(value: Any) = Unit
+
     /**
-     * Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta).
-     * [optimistic]: the screen already shows what the command guarantees, so only the late reload runs (an immediate
-     * one could bring back the old projection and undo it). [leavesScreen]: the action closes the screen and what it
-     * showed no longer exists, so nothing is reloaded.
+     * Reads again while the projection catches up (DEC-372 of the app do iOS, brought here on the review of PR 141 and
+     * PR 146; no fixed waits). [before] is what the screen showed before the command.
+     * - No optimistic write ([written] null): one read now; while the screen still shows [before], another after each
+     *   wait. With the projection up to date it is one read.
+     * - Optimistic write: the first read comes after the first wait. A read that still brings [before] is shown with
+     *   the write applied again and the next wait follows; the first read that brings something else is the
+     *   projection, and it stays. After the last wait the read stays whatever it is.
+     * A screen that keeps no state ([before] null) is read now and once more after the first wait.
+     */
+    protected suspend fun settle(before: Any?, written: Any?, delays: List<Long> = SETTLE_DELAYS_MS) {
+        if (before == null) {
+            refresh()
+            delay(delays.first())
+            refresh()
+            return
+        }
+        if (written == null) {
+            reload()
+            for (wait in delays) {
+                if (shown() != before) return
+                delay(wait)
+                reload()
+            }
+            return
+        }
+        for ((index, wait) in delays.withIndex()) {
+            delay(wait)
+            reload()
+            if (shown() != before || written == before || index == delays.lastIndex) return
+            show(written)
+        }
+    }
+
+    /**
+     * Roda um command; sucesso → [onSuccess] e novas leituras ([settle]); falha → [actionError] (e o resultado volta).
+     * [optimistic]: the screen already shows what the command guarantees, so a read that is still behind does not
+     * undo it. [leavesScreen]: the action closes the screen and what it showed no longer exists, so nothing is
+     * reloaded.
      */
     protected fun <T> act(
         block: suspend () -> MfpResult<T>,
@@ -195,6 +235,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         viewModelScope.launch {
             _busy.value = true
             _actionError.value = null
+            val before = shown()
             val result = block()
             _busy.value = false
             when (result) {
@@ -203,13 +244,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
                     if (leavesScreen) {
                         // The screen is gone for good (left the family, member removed): reading it again would only
                         // queue a late "go to Criar sua família" that replaces whatever the person opens next.
-                    } else if (optimistic) {
-                        delay(REFRESH_SETTLED_MS)
-                        refresh()
                     } else {
-                        refresh()
-                        delay(REFRESH_AGAIN_MS)
-                        refresh()
+                        settle(before, if (optimistic) shown() else null)
                     }
                 }
                 is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
@@ -218,9 +254,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     }
 
     companion object {
-        const val REFRESH_AGAIN_MS = 1_000L
-        /** Reload after an optimistic write, once the projection has caught up. */
-        const val REFRESH_SETTLED_MS = 3_000L
+        /** After a command, the waits before each new read while no read has shown the change. */
+        val SETTLE_DELAYS_MS = listOf(1_000L, 2_000L, 4_000L, 8_000L)
     }
 }
 
@@ -261,15 +296,13 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     /**
      * The list is shown again (first time, or back from a profile). A profile may have just changed the family
      * (member removed, invite cancelled) and the projection may still hold the old list for a moment, so the list is
-     * read now and once more when the projection has settled.
+     * read now and, while it still comes as it was, again after 1 and 2 s.
      */
     fun refreshOnReturn() {
-        viewModelScope.launch {
-            reload()
-            delay(REFRESH_SETTLED_MS)
-            reload()
-        }
+        viewModelScope.launch { settle(shown() ?: return@launch reload(), null, SETTLE_DELAYS_MS.take(2)) }
     }
+
+    override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
     fun rename(name: String, onDone: () -> Unit) {
         val familyId = (state.value as? Load.Ready)?.value?.viewer?.familyId ?: return
@@ -345,6 +378,12 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     private val content get() = (state.value as? Load.Ready)?.value
     private val familyId get() = content?.data?.viewer?.familyId
+
+    override fun shown(): Any? = content
+
+    override fun show(value: Any) {
+        if (value is Content) _state.value = Load.Ready(value)
+    }
 
     fun rename(name: String, onDone: () -> Unit) {
         val c = content ?: return

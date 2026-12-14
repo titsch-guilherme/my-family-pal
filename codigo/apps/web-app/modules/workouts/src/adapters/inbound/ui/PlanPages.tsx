@@ -64,8 +64,11 @@ export function weeklyWhen(n: NonNullable<ReturnType<typeof nextInWeek>>): strin
   return (n.inDays === 0 ? t.workouts.todayAt(time) : n.inDays === 1 ? t.workouts.tomorrowAt(time) : t.workouts.weekdayAt(weekdayName(n.day.weekday), time)).trim();
 }
 
-/** How long the day view trusts what it saved over what it reads (the settle delays of the module, and a margin). */
-const DRAFT_HOLD_MS = 6000;
+/**
+ * For how long the day view shows what it saved over a read that does not bring it yet (DEC-372: the same 30 s window
+ * of the app do iOS). The read that confirms it ends the window at once.
+ */
+const DRAFT_HOLD_MS = 30_000;
 const sameExercises = (a: ReadonlyArray<WorkoutExercise>, b: ReadonlyArray<WorkoutExercise>): boolean => {
   const key = (list: ReadonlyArray<WorkoutExercise>) => JSON.stringify(list.map((e) => [e.exerciseId, e.sets.map((x) => [x.reps ?? null, x.durationSeconds ?? null, x.loadKg ?? null]), e.restSeconds, e.supersetGroup ?? null]));
   return key(a) === key(b);
@@ -75,7 +78,7 @@ export function PlanPage() {
   const uc = useLibraryUseCases();
   // Back at the root of Treinos, the workout that was being created is over (saved or given up).
   useEffect(() => {
-    newWorkoutDraft = [];
+    newWorkoutDraft = null;
   }, []);
   const sessions = useSessionUseCases();
   const proto = useProtoState();
@@ -94,6 +97,7 @@ export function PlanPage() {
   const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[] } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const save = useCommand(uc.saveExercises);
+  const sending = useRef<Promise<unknown>>(Promise.resolve());
   const setPlan = useCommand(uc.setPlan);
   const copy = useCommand(uc.copy);
   const remove = useCommand(uc.deleteWorkout);
@@ -132,8 +136,17 @@ export function PlanPage() {
 
   const commit = async (next: WorkoutExercise[]) => {
     if (!workout) return;
-    setDraft({ workoutId: workout.workoutId, exercises: next });
-    await save.mutateAsync([workout, next]);
+    const target = workout;
+    setDraft({ workoutId: target.workoutId, exercises: next });
+    // One command at a time: two changes in a row to the same workout reached the service together and one of them
+    // failed (E2E journey 05 against dev, 2026-12-14). A change that was not saved does not stay on screen.
+    const sent = sending.current.then(() => save.mutateAsync([target, next]));
+    sending.current = sent.catch(() => undefined);
+    try {
+      await sent;
+    } catch {
+      setDraft((shown) => (shown && shown.exercises === next ? null : shown));
+    }
   };
   const removeAt = async (index: number, keepShown = false) => {
     if (!workout) return;
@@ -889,9 +902,10 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
 /**
  * The exercises of the workout being created, as the editor last had them. Adding an exercise leaves the editor for the
  * library and comes back with only the ids in the address; without this, the sets and supersets already set were lost
- * (E2E journey 05 against dev, 2026-12-14). In memory only: it is a draft of this visit.
+ * (E2E journey 05 against dev, 2026-12-14). In memory only: it is a draft of this visit, and of one member: it is never
+ * used for another member (or another account in the same tab), whose new workout starts clean.
  */
-let newWorkoutDraft: ReadonlyArray<WorkoutExercise> = [];
+let newWorkoutDraft: { readonly memberId: string; readonly exercises: ReadonlyArray<WorkoutExercise> } | null = null;
 
 export function WorkoutEditPage() {
   const uc = useLibraryUseCases();
@@ -923,19 +937,25 @@ export function WorkoutEditPage() {
     }
   }, [editing.data, exercises]);
   useEffect(() => {
-    if (!workoutId && exercises === null && (chosenIds.length === 0 || chosen.data)) {
+    if (!workoutId && exercises === null && member && (chosenIds.length === 0 || chosen.data)) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
-      const kept = [...newWorkoutDraft];
+      const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
       };
       setExercises((chosen.data ?? []).map((e) => take(e.exerciseId) ?? newWorkoutExercise(e as ExerciseSummary)));
     }
-  }, [workoutId, chosen.data, chosenIds.length, exercises]);
+  }, [workoutId, chosen.data, chosenIds.length, exercises, member]);
   useEffect(() => {
-    if (!workoutId && exercises !== null) newWorkoutDraft = exercises;
-  }, [workoutId, exercises]);
+    if (!workoutId && exercises !== null && member) newWorkoutDraft = { memberId: member.memberId, exercises };
+  }, [workoutId, exercises, member]);
+  // Another member in the same editor (the address changed): his workout is built again from the address.
+  const draftOf = useRef(member?.memberId);
+  useEffect(() => {
+    if (draftOf.current !== undefined && member && draftOf.current !== member.memberId && !workoutId) setExercises(null);
+    if (member) draftOf.current = member.memberId;
+  }, [member, workoutId]);
 
   if (!hh || !member || exercises === null) return <LoadState error={household.error ?? editing.error ?? chosen.error} />;
   const keep = memberParam(hh, member);
