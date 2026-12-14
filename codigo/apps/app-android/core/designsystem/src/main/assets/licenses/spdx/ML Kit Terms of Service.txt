@@ -1,0 +1,5 @@
+ML Kit Terms of Service
+
+This component (ML Kit barcode scanning, used by the barcode reader of the food diary) is distributed by Google under the ML Kit Terms of Service. The terms are published by Google and are not distributed as a separate text file with the component:
+
+https://developers.google.com/ml-kit/terms
