@@ -44,6 +44,15 @@ struct World {
         await #expect(throws: FamilyError.invalidName) { _ = try await w.useCases.createFamily(name: "   ") }
     }
 
+    @Test("[RF-IDF-FAMILIA-001] o limite de 60 conta unidades UTF-16, como o serviço (cr01 IDF-011)")
+    func nameLimitCountsUTF16() {
+        let family = "👨‍👩‍👧"  // 1 grapheme, 8 UTF-16 units
+        #expect(FamilyRules.isValidName(String(repeating: "a", count: 60)))
+        #expect(!FamilyRules.isValidName(String(repeating: "a", count: 61)))
+        #expect(!FamilyRules.isValidName(String(repeating: "a", count: 53) + family))
+        #expect(FamilyRules.isValidName(String(repeating: "a", count: 52) + family))
+    }
+
     @Test("[RF-IDF-FAMILIA-001] quem já tem família vai para o início; sem conta, para os termos")
     func createRedirects() async {
         let w = World()

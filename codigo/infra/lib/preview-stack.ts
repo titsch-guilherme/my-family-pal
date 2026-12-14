@@ -16,6 +16,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
 import { infraFunction, webDist } from './paths.ts';
+import { retainInProd } from './removal.ts';
 import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts';
 
 export interface PreviewStackProps extends StackProps {
@@ -124,6 +125,17 @@ export class PreviewStack extends Stack {
     if (props.webApp) {
       site('Shell', webDist('web-app/shell'), 'app/', runtimeConfig.webApp);
       for (const remote of props.remotes) site(`Remote${remote}`, webDist(`web-app/modules/${remote}`), `app/remotes/${remote}/`);
+      // The deployments above keep old files (prune: false), so a page still open can load the chunks it knows. A module
+      // hidden after it was published would stay reachable that way (DEC-167, TRV-006): this deployment prunes every
+      // folder under `app/remotes/` but the published ones.
+      deployments.push(new s3deploy.BucketDeployment(this, 'RemotesPrune', {
+        destinationBucket: bucket,
+        destinationKeyPrefix: 'site/app/remotes/',
+        sources: [s3deploy.Source.jsonData('published.json', props.remotes)],
+        prune: true,
+        exclude: props.remotes.map((remote) => `${remote}/*`),
+        memoryLimit: 512,
+      }));
     }
 
     const start = {
@@ -173,7 +185,7 @@ export class PreviewStack extends Stack {
         logGroup: new logs.LogGroup(this, `${id}Logs`, {
           logGroupName: `/aws/lambda/${name}-${entry.toLowerCase()}`,
           retention: config.observability.logRetentionDays,
-          removalPolicy: RemovalPolicy.DESTROY,
+          removalPolicy: retainInProd(config),
         }),
       });
     const onEvent = handler('DomainOnEvent', 'onEvent');
@@ -193,7 +205,7 @@ export class PreviewStack extends Stack {
       isCompleteHandler: isComplete,
       queryInterval: Duration.minutes(1),
       totalTimeout: Duration.hours(2),
-      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: RemovalPolicy.DESTROY }),
+      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: retainInProd(config) }),
     });
     const domain = new CustomResource(this, 'ApexDomain', {
       serviceToken: provider.serviceToken,
