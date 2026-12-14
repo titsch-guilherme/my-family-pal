@@ -16,7 +16,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { lambdaAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
@@ -153,6 +153,25 @@ export class IdentidadeFamiliaStack extends Stack {
 
     const { queue, dlq } = projectorQueue(this, prefix, projector);
     const projectorRule = subscribe(this, 'FamilyEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
+
+    // Invite expiry sweep (CMD-ExpireInvite, RF-IDF-CONVITE-005): every 6 hours, expires the open invites past their
+    // validity, so EVT-InviteExpired goes out and a dependent's pending link goes back to none (cr01 IDF-007).
+    const inviteExpiry = fn(
+      'InviteExpiry',
+      serviceDist(SERVICE, 'command-side', 'invite-expiry'),
+      'index.handler',
+      // Same configuration as the command function: the sweep runs the command through the same container.
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      300,
+    );
+    props.writeTable.grantReadWriteData(inviteExpiry);
+    props.flags.grantRead(inviteExpiry);
+    new events.Rule(this, 'InviteExpirySchedule', {
+      ruleName: `${prefix}-invite-expiry`,
+      schedule: events.Schedule.rate(Duration.hours(6)),
+      targets: [new targets.LambdaFunction(inviteExpiry, { retryAttempts: 2 })],
+    });
+    lambdaAlarms(this, props.alarms, 'InviteExpiryAlarms', inviteExpiry, `${SERVICE}-invite-expiry`);
 
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 

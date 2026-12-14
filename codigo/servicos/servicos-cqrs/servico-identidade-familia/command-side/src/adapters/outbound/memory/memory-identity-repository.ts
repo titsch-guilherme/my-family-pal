@@ -34,6 +34,16 @@ export class MemoryIdentityRepository implements IdentityRepository {
     return Promise.resolve(this.invites.get(inviteId));
   }
 
+  listOverdueInvites(now: Date): Promise<InviteLocation[]> {
+    return Promise.resolve(
+      [...this.families.values()].flatMap((family) =>
+        family.invites
+          .filter((invite) => invite.status === 'open' && new Date(invite.expiresAt).getTime() <= now.getTime())
+          .map((invite) => ({ familyId: family.familyId, inviteId: invite.inviteId })),
+      ),
+    );
+  }
+
   commit({ before, change, meta }: Commit): Promise<void> {
     const hook = this.beforeNextCommit;
     this.beforeNextCommit = undefined;

@@ -75,4 +75,6 @@ Os schemas das rotas são os JSON publicados em `codigo/contratos/family/command
 
 Um arquivo por RF (`rf-idf-<cap>-<nnn>.test.ts`, testes nomeados `[RF-IDF-...] <cenário>`) pelo `app.inject()` sobre o adaptador em memória, com relógio e tokens controlados (`tests/helpers.ts`), mais `http.test.ts` (idempotência, 400/401/403), `lambda.test.ts` (claims do autorizador JWT), `dynamo-identity-repository.test.ts` (transação e mapeamento de conflitos com client mockado) e `architecture.test.ts`.
 
-Pendente: o agendador que chama `ExpireInvite` (EventBridge Scheduler, IaC) e o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).
+Varredura de convites vencidos (`src/main/invite-expiry-lambda.ts`): a cada 6 horas acha os convites abertos com a validade vencida e roda `ExpireInvite` em cada um, com retentativa de concorrência (RF-IDF-CONVITE-005, RN-IDF-CONVITE-012).
+
+Pendente: o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).

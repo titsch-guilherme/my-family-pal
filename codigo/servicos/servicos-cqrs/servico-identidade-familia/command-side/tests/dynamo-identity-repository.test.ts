@@ -93,4 +93,21 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     const conflict = recorder(canceled(['TransactionConflict']));
     await expect(new DynamoIdentityRepository(conflict.client, 't').commit(commitOfCreateFamily())).rejects.toBeInstanceOf(ConcurrentUpdateError);
   });
+
+  it('lists the overdue open invites with a filtered, paginated scan (cr01 IDF-007)', async () => {
+    const pages = [
+      { Items: [{ familyId: 'F1', inviteId: 'I1' }], LastEvaluatedKey: { PK: 'x' } },
+      { Items: [{ familyId: 'F2', inviteId: 'I2' }] },
+    ];
+    const sent: Array<{ input: Record<string, unknown> }> = [];
+    const client = { send: (command: unknown) => (sent.push(command as never), Promise.resolve(pages[sent.length - 1])) };
+    const found = await new DynamoIdentityRepository(client, 't').listOverdueInvites(NOW);
+    expect(found).toEqual([{ familyId: 'F1', inviteId: 'I1' }, { familyId: 'F2', inviteId: 'I2' }]);
+    expect(sent[0]?.input).toMatchObject({
+      FilterExpression: '#entity = :invite AND #status = :open AND #expiresAt <= :now',
+      ExpressionAttributeValues: { ':invite': 'Invite', ':open': 'open', ':now': NOW.toISOString() },
+    });
+    expect(sent[1]?.input.ExclusiveStartKey).toEqual({ PK: 'x' });
+  });
 });
+

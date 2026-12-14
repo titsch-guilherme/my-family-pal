@@ -8,6 +8,8 @@ import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 const functions = {
   lambda: 'src/main/lambda.ts',
   'test-account-purge': 'src/main/test-account-purge-lambda.ts',
+  // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
+  'invite-expiry': 'src/main/invite-expiry-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.

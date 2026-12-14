@@ -154,7 +154,9 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
   it('has no test account route, key, pool permission or purge', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
-    service.resourceCountIs('AWS::Events::Rule', 1);
+    // No purge schedule; the other rules of the service exist in every environment.
+    const ruleNames = Object.values(service.findResources('AWS::Events::Rule')).map((rule) => (rule as { Properties: { Name: string } }).Properties.Name);
+    expect(ruleNames).not.toContain('mfp-prod-identidade-familia-test-account-purge');
     // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
     expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
@@ -294,4 +296,14 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       });
     });
   }
+});
+
+describe('invite expiry (RF-IDF-CONVITE-005, cr01 IDF-007)', () => {
+  it('in every environment, a schedule runs the sweep every 6 hours', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-inviteexpiry`)).toHaveProperty('TABLE_NAME');
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-invite-expiry`, ScheduleExpression: 'rate(6 hours)' });
+    }
+  });
 });
