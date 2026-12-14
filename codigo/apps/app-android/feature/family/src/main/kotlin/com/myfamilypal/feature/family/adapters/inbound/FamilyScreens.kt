@@ -197,6 +197,9 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
                 }
             }
         }
+        // Sobre o app after the list for everyone who sees the screen, also while loading or offline (RF-IDF-SOBRE-001).
+        // margin-top 12 on top of the 12 of the stack: 24 below the last member (Familia).
+        if (!wide) Column(Modifier.padding(top = 12.dp)) { AboutEntry() }
     }
     if (renaming && ready != null) {
         val renameHelp = stringResource(R.string.family_rename_help)
@@ -468,7 +471,7 @@ internal fun ChooseMemberWide(modifier: Modifier = Modifier) = Box(modifier.fill
 
 /** Family list of the list-detail (≥ 840 dp): admin help, then every member; [selected] is the open profile. */
 @Composable
-internal fun FamilyListPane(data: FamilyData, selected: String?) {
+internal fun FamilyListPane(data: FamilyData, selected: String?, aboutSelected: Boolean = false) {
     val navigator = LocalMfpNavigator.current
     FamilyHelp(data.viewer)
     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -484,6 +487,8 @@ internal fun FamilyListPane(data: FamilyData, selected: String?) {
             )
         }
     }
+    // Sobre o app after the list, 12 dp below it (FamiliaAdaptativa, RF-IDF-SOBRE-001 C03).
+    Column(Modifier.padding(top = 12.dp)) { AboutEntry(selected = aboutSelected) }
 }
 
 /** Expanded window (≥ 840 dp): Família and the profiles are a list-detail (FamiliaAdaptativa). */

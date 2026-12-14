@@ -28,7 +28,7 @@ const make = (cognito = fakeCognito(), allowSessionImport = false) =>
   createTokenHandler({ cognito, redirectUris: [REDIRECT], allowSessionImport });
 
 describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)', () => {
-  it('[RF-IDF-AUTH-006] exchanges the code and keeps the refresh token only in an HttpOnly cookie', async () => {
+  it('[RF-IDF-AUTH-006] C01 exchanges the code and keeps the refresh token only in an HttpOnly cookie', async () => {
     const cognito = fakeCognito();
     const result = await make(cognito)(event('token', { body: { code: 'c', codeVerifier: 'v', redirectUri: REDIRECT } }));
     expect(result.statusCode).toBe(200);
@@ -38,7 +38,7 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(cognito.exchangeCode).toHaveBeenCalledWith({ code: 'c', codeVerifier: 'v', redirectUri: REDIRECT });
   });
 
-  it('[RF-IDF-AUTH-006] Reabrir o app com sessão válida: the cookie gives new tokens on a full page load', async () => {
+  it('[RF-IDF-AUTH-006] C01 C03 Reabrir o app com sessão válida e abrir um endereço do web-app: the cookie gives new tokens on a full page load', async () => {
     const result = await make()(event('refresh', { cookies: [`${COOKIE_NAME}=rt-1`] }));
     expect(result.statusCode).toBe(200);
     expect(JSON.parse(result.body)).toEqual({ accessToken: 'at-2', idToken: 'id-2', expiresIn: 3600 });
@@ -47,7 +47,7 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(viaHeader.statusCode).toBe(200);
   });
 
-  it('[RF-IDF-AUTH-006] Sessão expirada ou revogada: refresh refused clears the cookie', async () => {
+  it('[RF-IDF-AUTH-006] C02 Sessão expirada ou revogada: refresh refused clears the cookie', async () => {
     const result = await make()(event('refresh', { cookies: [`${COOKIE_NAME}=revoked`] }));
     expect(result.statusCode).toBe(401);
     expect(result.cookies?.[0]).toContain('Max-Age=0');

@@ -8,13 +8,16 @@
       "rfs": [
         "RF-IDF-FAMILIA-002",
         "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-005"
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
       ],
       "criterios": [
         "RF-IDF-CONVITE-003:C01",
-        "RF-IDF-FAMILIA-002:C01"
+        "RF-IDF-FAMILIA-002:C01",
+        "RF-IDF-SOBRE-001:C01",
+        "RF-IDF-SOBRE-001:C03"
       ],
-      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "plataformas": [
         "web",
         "and",
@@ -44,6 +47,23 @@
           }
         }
       }
+    },
+    {
+      "id": "familia-carregando",
+      "tela": "Familia",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-SOBRE-001"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C04"
+      ],
+      "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web fica pendente (DEC-294)"
     },
     {
       "id": "familia-renomear",
@@ -87,6 +107,258 @@
       "criterios": [
         "RF-IDF-FAMILIA-003:C01"
       ]
+    },
+    {
+      "id": "sobre-inicio",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "passos": [
+          {
+            "clicar": "Sobre o app"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app (fim da lista)"
+    },
+    {
+      "id": "sobre-faq",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about",
+        "passos": [
+          {
+            "clicar": "Perguntas frequentes"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app → Perguntas frequentes"
+    },
+    {
+      "id": "sobre-faq-aberta",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about/faq",
+        "passos": [
+          {
+            "clicar": "De onde vêm os dados nutricionais?"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app → Perguntas frequentes → toque em \"De onde vêm os dados nutricionais?\""
+    },
+    {
+      "id": "sobre-licencas",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about",
+        "passos": [
+          {
+            "clicar": "Licenças e atribuições"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app → Licenças e atribuições"
+    },
+    {
+      "id": "sobre-licenca-detalhe",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about/licenses",
+        "passos": [
+          {
+            "clicar": "Lucide"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app → Licenças e atribuições → Lucide"
+    },
+    {
+      "id": "sobre-sem-conexao",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-002:C04",
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about",
+        "passos": [
+          {
+            "offline": true
+          },
+          {
+            "clicar": "Termos de Uso"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app, modo avião, toque em Termos de Uso"
+    },
+    {
+      "id": "sobre-licencas-sem-conexao",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C05"
+      ],
+      "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about",
+        "passos": [
+          {
+            "offline": true
+          },
+          {
+            "clicar": "Licenças e atribuições"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app, modo avião, Licenças e atribuições"
     },
     {
       "id": "adicionar-membro",
@@ -198,7 +470,8 @@
       "so_evidencia": [
         "and",
         "ios"
-      ]
+      ],
+      "criterios": []
     },
     {
       "id": "membro-adulto",
@@ -346,7 +619,8 @@
             "implementacao": 320
           }
         }
-      }
+      },
+      "criterios": []
     },
     {
       "id": "pendente-cancelar",

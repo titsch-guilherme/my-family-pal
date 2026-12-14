@@ -154,4 +154,6 @@ internal fun MyContextDto.toDomain() = MyContext(
     displayName = displayName,
     family = family?.let { ContextFamily(it.familyId, it.name, it.memberId, kindOf(it.kind), roleOf(it.role)) },
     guardianOf = guardianOf,
+    termsAcceptedVersion = termsAcceptedVersion,
+    termsAcceptedAt = termsAcceptedAt,
 )

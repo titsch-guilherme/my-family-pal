@@ -32,6 +32,19 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("familia-admin", moldura: .destino, largo: largo, seloEm: Set(Captura.Tamanho.allCases)) { FamilyListView(model: model, navigator: navigator()) }
     }
 
+    /// Familia · carregando (RF-IDF-SOBRE-001 C04): the list on screen while a refresh is in progress, "Sobre o app" still there.
+    @Test("[RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: familia-carregando")
+    func familiaCarregando() async throws {
+        let w = World()
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await model.refresh()
+        await w.gateway.setContextHangs(true)
+        let refresh = Task { await model.userRefresh() }
+        defer { refresh.cancel() }
+        while !model.refreshing { await Task.yield() }
+        try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
+    }
+
     /// "Nome da família" dialog (the app's Dialog, drawn over the screen): column in compact/medium, list-detail in
     /// expanded (FamiliaAdaptativa `renomear`, with Marina open).
     @Test("[RF-IDF-FAMILIA-003] familia-renomear")
@@ -121,6 +134,70 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("criar-familia", moldura: .nenhuma) { CreateFamilyView(model: model, navigator: navigator()) }
     }
 
+    // MARK: Sobre o app (SobreApp; internal screens of Family, no TabBar on the phone: RF-APP-NAV-005, DEC-215)
+
+    /// The SobreApp prototype draws only the full screen; from 840 pt About is the list-detail detail (DEC-213).
+    private let sobreTamanhos: [Captura.Tamanho] = [.compact, .medium]
+
+    /// Prototype's version and the sample license list (the app reads the build's one).
+    private func sobreModel(_ a: AboutWorld) async -> AboutModel {
+        let model = a.model(version: AppVersion(version: "1.0.0", build: "42"))
+        await model.load()
+        return model
+    }
+
+    @Test("[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003] sobre-inicio")
+    func sobreInicio() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        try await Captura.gravar("sobre-inicio", tamanhos: sobreTamanhos) { AboutView(model: model) }
+    }
+
+    @Test("[RF-IDF-SOBRE-006] sobre-faq")
+    func sobreFaq() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        try await Captura.gravar("sobre-faq", tamanhos: sobreTamanhos) { AboutFaqView(model: model, navigator: navigator()) }
+    }
+
+    @Test("[RF-IDF-SOBRE-006] C02 Abrir uma resposta: sobre-faq-aberta")
+    func sobreFaqAberta() async throws {
+        let model = await sobreModel(AboutWorld())
+        // "De onde vêm os dados nutricionais?" open, below its question.
+        try await Captura.gravar("sobre-faq-aberta", tamanhos: sobreTamanhos) { AboutFaqView(model: model, navigator: navigator(), expanded: ["food-2"]) }
+    }
+
+    @Test("[RF-IDF-SOBRE-004][RF-IDF-SOBRE-005] sobre-licencas")
+    func sobreLicencas() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        try await Captura.gravar("sobre-licencas", tamanhos: sobreTamanhos) { AboutLicensesView(model: model) }
+    }
+
+    @Test("[RF-IDF-SOBRE-004] sobre-licenca-detalhe")
+    func sobreLicencaDetalhe() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        try await Captura.gravar("sobre-licenca-detalhe", tamanhos: sobreTamanhos) { AboutLicenseView(model: model, licenseId: "Lucide@0.468.0") }
+    }
+
+    @Test("[RF-IDF-SOBRE-003][RF-IDF-SOBRE-005] sobre-sem-conexao")
+    func sobreSemConexao() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        a.connectivity.set(false)
+        model.open(model.legalURL(.terms))
+        try await Captura.gravar("sobre-sem-conexao", tamanhos: sobreTamanhos) { AboutView(model: model) }
+    }
+
+    @Test("[RF-IDF-SOBRE-004] C05 Sem conexão: sobre-licencas-sem-conexao")
+    func sobreLicencasSemConexao() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        a.connectivity.set(false)
+        try await Captura.gravar("sobre-licencas-sem-conexao", tamanhos: sobreTamanhos) { AboutLicensesView(model: model) }
+    }
+
     private func membro(_ id: String, _ caso: String, largo usaLargo: Bool = true) async throws {
         let w = World()
         let model = await w.loaded(id)
@@ -188,10 +265,11 @@ enum Captura {
     /// `seloEm`: tamanhos em que a navegação mostra o selo "1" de Família (RF-APP-NAV-006, DEC-036), como no app depois
     /// que a lista do administrador carrega (o convite da Ana expirou); os protótipos Familia e FamiliaAdaptativa o mostram.
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
-                                seloEm: Set<Tamanho> = [], @ViewBuilder _ tela: () -> V) async throws {
+                                seloEm: Set<Tamanho> = [], tamanhos: [Tamanho] = Tamanho.allCases,
+                                @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
-        for tamanho in Tamanho.allCases {
+        for tamanho in tamanhos {
             for escuro in [false, true] {
                 let traits = UITraitCollection { t in
                     t.horizontalSizeClass = tamanho == .compact ? .compact : .regular

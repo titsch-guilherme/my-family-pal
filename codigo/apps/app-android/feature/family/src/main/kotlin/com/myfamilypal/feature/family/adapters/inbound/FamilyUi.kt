@@ -86,6 +86,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
         Message.DependentRemoved to R.string.dependent_removed,
         Message.InviteCancelled to R.string.pending_cancelled,
         Message.OfflineAction to R.string.data_offline_action,
+        Message.AboutOffline to R.string.about_offline,
     ).mapValues { stringResource(it.value, messageArg()) }
     val chooser = stringResource(R.string.share_chooser)
     LaunchedEffect(effects) {
@@ -128,6 +129,8 @@ internal fun FamilyFrame(
     side: (@Composable ColumnScope.() -> Unit)? = null,
     /** Data and connection (RF-APP-DADOS-001 to -003): pull to refresh, subtle indicator and offline notice. */
     data: FamilyDataUi? = null,
+    /** Space under the snackbar: 24 on the screens without the tab bar (proto-snackbar--no-tabbar). */
+    snackbarBottom: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -145,7 +148,7 @@ internal fun FamilyFrame(
             )
         },
         bottomBar = { dock?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = snackbarBottom)) },
     ) { padding ->
         DataFrame(data, Modifier.fillMaxSize().padding(padding)) {
         BoxWithConstraints(Modifier.fillMaxSize()) {

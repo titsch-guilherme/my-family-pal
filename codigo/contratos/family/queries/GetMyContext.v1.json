@@ -121,6 +121,14 @@
             "string",
             "null"
           ]
+        },
+        "termsAcceptedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Quando a pessoa aceitou a versão de termsAcceptedVersion (RN-IDF-AUTH-011); mostrado em Sobre o app (RN-IDF-SOBRE-004). Nulo em contas projetadas antes deste campo."
         }
       },
       "required": [

@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-13-r22 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-14T02:18:48Z · registrado em 2026-12-13T21:19:04
+Revisor: **Guilherme** · exportado em 2026-12-14T02:18:48Z · registrado em 2026-12-13T21:37:15
 
 Resultado: **46 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 46 itens.
 
@@ -64,4 +64,14 @@ Resultado: **46 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 4
 | Casos de teste | RF-IDF-FAMILIA-008 · casos de teste | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | — |
 | Casos de teste | RF-IDF-TESTE-002 · casos de teste | Entrar com e-mail e senha na build de dev | — |
 | Casos de teste | RF-IDF-TESTE-003 · casos de teste | Recusa no servidor fora de dev ou com o toggle desligado | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- CT:RF-IDF-AUTH-005
+- CT:RF-IDF-AUTH-006
+- CT:RF-IDF-AUTH-009
+- CT:RF-IDF-CONVITE-004
+- CT:RF-IDF-CONVITE-011
 

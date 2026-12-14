@@ -52,7 +52,7 @@ sealed interface FamilyEffect {
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction }
+enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction, AboutOffline }
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(

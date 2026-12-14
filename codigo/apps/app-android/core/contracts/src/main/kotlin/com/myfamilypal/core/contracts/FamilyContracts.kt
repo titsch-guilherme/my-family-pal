@@ -23,6 +23,8 @@ data class MyContextDto(
     val family: MyContextFamilyDto? = null,
     val guardianOf: List<String> = emptyList(),
     val termsAcceptedVersion: String? = null,
+    /** When the accepted version was accepted (ISO 8601), for About the app (RF-IDF-SOBRE-003). */
+    val termsAcceptedAt: String? = null,
 )
 
 @Serializable

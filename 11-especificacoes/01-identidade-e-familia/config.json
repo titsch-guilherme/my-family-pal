@@ -4,13 +4,15 @@
     "autenticacao-google",
     "gestao-de-familia",
     "cadastro-de-membros",
-    "convites"
+    "convites",
+    "sobre-o-app"
   ],
   "modulo_por_capacidade": {
     "autenticacao-google": "account",
     "gestao-de-familia": "family",
     "cadastro-de-membros": "family",
-    "convites": "family"
+    "convites": "family",
+    "sobre-o-app": "family"
   },
   "modulo_por_rf": {
     "RF-IDF-MEMBRO-008": "account",

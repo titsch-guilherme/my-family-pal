@@ -13,7 +13,15 @@ enum class InviteState { Open, Expired }
 
 data class ContextFamily(val familyId: String, val name: String, val memberId: String, val kind: MemberKind, val role: MemberRole?)
 
-data class MyContext(val userId: String, val displayName: String, val family: ContextFamily?, val guardianOf: List<String> = emptyList())
+data class MyContext(
+    val userId: String,
+    val displayName: String,
+    val family: ContextFamily?,
+    val guardianOf: List<String> = emptyList(),
+    /** `terms-X+privacy-Y` and when it was accepted (RF-IDF-SOBRE-003). */
+    val termsAcceptedVersion: String? = null,
+    val termsAcceptedAt: String? = null,
+)
 
 data class FamilySummary(val familyId: String, val name: String, val adminMemberIds: List<String>, val activeMemberCount: Int)
 

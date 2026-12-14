@@ -63,8 +63,15 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
     }
 
     @Serializable
-    private data class StoredContext(val userId: String, val displayName: String, val family: StoredContextFamily?, val guardianOf: List<String>) {
-        fun toDomain() = MyContext(userId, displayName, family?.let { ContextFamily(it.familyId, it.name, it.memberId, it.kind, it.role) }, guardianOf)
+    private data class StoredContext(
+        val userId: String,
+        val displayName: String,
+        val family: StoredContextFamily?,
+        val guardianOf: List<String>,
+        val termsAcceptedVersion: String? = null,
+        val termsAcceptedAt: String? = null,
+    ) {
+        fun toDomain() = MyContext(userId, displayName, family?.let { ContextFamily(it.familyId, it.name, it.memberId, it.kind, it.role) }, guardianOf, termsAcceptedVersion, termsAcceptedAt)
 
         companion object {
             fun of(c: MyContext) = StoredContext(
@@ -72,6 +79,8 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
                 c.displayName,
                 c.family?.let { StoredContextFamily(it.familyId, it.name, it.memberId, it.kind, it.role) },
                 c.guardianOf,
+                c.termsAcceptedVersion,
+                c.termsAcceptedAt,
             )
         }
     }

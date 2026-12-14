@@ -146,16 +146,30 @@ private final class InviteItem: NSObject, UIActivityItemSource {
 /// Quick notice (Snackbar) at the bottom, goes away on its own.
 struct ToastOverlay: ViewModifier {
     @Bindable var flash: FamilyFlash
+    /// Internal screens without the TabBar (About): the `.mfp-snackbar` box, 16 pt from the sides and 24 pt from the
+    /// bottom, filling the width once the text wraps (SobreApp `semConexao`, RF-APP-DADOS-004).
+    var internalScreen = false
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let toast = flash.toast {
-                Text(toast)
-                    .font(MfpFont.bodySm)
-                    .foregroundStyle(MfpColor.bgApp)
-                    .padding(MfpSpace.s3)
-                    .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
-                    .padding(MfpSpace.s4)
+                Group {
+                    if internalScreen {
+                        ViewThatFits(in: .horizontal) {
+                            bubble(Text(toast).fixedSize())
+                            bubble(Text(toast).frame(maxWidth: 560, alignment: .leading))
+                        }
+                        .padding(.horizontal, MfpSpace.s4)
+                        .padding(.bottom, MfpSpace.s6)
+                    } else {
+                        Text(toast)
+                            .font(MfpFont.bodySm)
+                            .foregroundStyle(MfpColor.bgApp)
+                            .padding(MfpSpace.s3)
+                            .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
+                            .padding(MfpSpace.s4)
+                    }
+                }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .task(id: toast) {
                         try? await Task.sleep(for: .seconds(4))
@@ -165,6 +179,15 @@ struct ToastOverlay: ViewModifier {
             }
         }
         .animation(.default, value: flash.toast)
+    }
+
+    private func bubble(_ text: some View) -> some View {
+        text
+            .font(MfpFont.bodySm)
+            .foregroundStyle(MfpColor.bgApp)
+            .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, MfpSpace.s3)
+            .frame(minHeight: 48)
+            .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
     }
 }
 
