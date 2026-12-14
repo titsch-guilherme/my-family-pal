@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-003-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-003
@@ -119,7 +119,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Login bem-sucedido | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth003Tests.swift` |
+| C01 Login bem-sucedido | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth003Tests.swift` |
 | C02 Mesma conta em outro dispositivo | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth003Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-003] <título do cenário>`, para `grep -r RF-IDF-AUTH-003 codigo/` achar todos.
@@ -171,3 +171,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | base alterada | RN `RN-IDF-AUTH-001` (bd6e07f9→495e82f7); RN `RN-IDF-AUTH-002` (ed5e6982→b4e5951d) |
+| 2026-12-13 | status a atualizar → implementada |  |

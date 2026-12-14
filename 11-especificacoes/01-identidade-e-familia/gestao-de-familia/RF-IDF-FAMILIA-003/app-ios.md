@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-FAMILIA-003-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-003
@@ -140,7 +140,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Renomear | provável N/A | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfFamilia003Tests.swift` |
-| C02 Sem permissão | provável N/A | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfFamilia003Tests.swift` |
+| C02 Sem permissão | provável N/A | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfFamilia003Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-FAMILIA-003] <título do cenário>`, para `grep -r RF-IDF-FAMILIA-003 codigo/` achar todos.
 
@@ -200,3 +200,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/Familia` (1c3c3b7d→461fe61e) |
 | 2026-12-13 | base alterada | Tela `identidade-e-familia/Familia` (461fe61e→c992c05b) |
+| 2026-12-13 | status a atualizar → implementada |  |

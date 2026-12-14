@@ -140,6 +140,8 @@ export const PT_BR = {
     remove: 'Remover',
   },
   menu: {
+    rangeSameMonth: (start: string, end: string, month: string) => `${start} a ${end} de ${month}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
     rangeShortSameMonth: (start: string, end: string, month: string) => `${start} a ${end} ${month}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} ${startMonth} a ${end} ${endMonth}`,
   },
@@ -286,6 +288,8 @@ export const EN_US: Texts = {
     remove: 'Remove',
   },
   menu: {
+    rangeSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
     rangeShortSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
   },

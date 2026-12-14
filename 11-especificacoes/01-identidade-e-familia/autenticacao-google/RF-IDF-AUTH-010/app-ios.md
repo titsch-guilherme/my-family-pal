@@ -127,10 +127,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Itens no perfil | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
-| C02 Excluir conta | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
-| C03 Único administrador ou único adulto ativo | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
-| C04 Dependente com conta vinculada | provável N/A | Mockado | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
+| C01 Itens no perfil | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
+| C02 Excluir conta | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
+| C03 Único administrador ou único adulto ativo | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
+| C04 Dependente com conta vinculada | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth010Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-010] <título do cenário>`, para `grep -r RF-IDF-AUTH-010 codigo/` achar todos.
 

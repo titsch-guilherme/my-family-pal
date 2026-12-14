@@ -7,6 +7,7 @@ import {
   createPreAuthenticationHandler,
   PasswordSignInDisabledError,
   ReservedEmailError,
+  AccountExistsError,
   TestAccountsDisabledError,
   UnsignedSignUpError,
   type NativeUser,
@@ -188,6 +189,10 @@ describe('Cognito triggers: e-mail and password sign-in (RF-IDF-SENHA-001, -008,
       this.deleted.push(username);
       this.users.delete(username);
     }
+    readonly googleEmails = new Set<string>();
+    async hasAccount(_pool: string, email: string) {
+      return this.googleEmails.has(email) || [...this.users.values()].some((u) => u.email === email);
+    }
   }
 
   const password = (enabled = on, directory: UserDirectory = new FakeDirectory()): PasswordSignIn => ({
@@ -355,5 +360,52 @@ describe('Cognito triggers: the flag closes every password path (RF-IDF-SENHA-00
     const admin = message('CustomMessage_AdminCreateUser', TEST_EMAIL);
     await expect(createCustomMessageHandler(off)(admin)).resolves.toEqual(admin);
     await expect(createCustomMessageHandler(on)(message('CustomMessage_ForgotPassword', TEST_EMAIL))).rejects.toBeInstanceOf(ReservedEmailError);
+  });
+});
+
+// Review of PR 128 (RN-IDF-SENHA-010): no second user for an e-mail that already has an account.
+describe('Cognito triggers: one account per e-mail (RF-IDF-SENHA-001, RF-IDF-SENHA-008)', () => {
+  const KEY = 'k'.repeat(64);
+  const NOW = new Date('2026-12-14T03:00:00Z');
+  const directory = (seed: { google?: string[]; native?: { email: string; confirmed: boolean }[] } = {}): UserDirectory & { has: string[] } => {
+    const has: string[] = [];
+    return {
+      has,
+      findNativeByEmail: async () => undefined,
+      linkGoogle: async () => undefined,
+      deleteUser: async () => undefined,
+      hasAccount: async (pool: string, email: string) => {
+        has.push(`${pool}:${email}`);
+        return (seed.google ?? []).includes(email) || (seed.native ?? []).some((u) => u.email === email);
+      },
+    };
+  };
+  const signUp = (email: string, userPoolId: string | null = 'us-east-1_pool'): PreSignUpEvent => ({
+    triggerSource: 'PreSignUp_SignUp',
+    ...(userPoolId ? { userPoolId } : {}),
+    userName: 'b1f2c3d4-0000-4000-8000-000000000001',
+    request: { userAttributes: { email }, clientMetadata: signSignUp(KEY, email, NOW) },
+    response: {},
+  });
+  const handler = (dir: UserDirectory) =>
+    createPreSignUpHandler(open, async () => false, {
+      enabled: async () => true,
+      verifySignUp: async (email, metadata) => verifySignUpSignature(KEY, email, metadata, NOW),
+      directory: dir,
+    });
+
+  it('(RF-IDF-SENHA-008) C03 an e-mail that already signs in with Google gets no password user', async () => {
+    const dir = directory({ google: ['ana@example.com'] });
+    await expect(handler(dir)(signUp('ana@example.com'))).rejects.toBeInstanceOf(AccountExistsError);
+    expect(dir.has).toEqual(['us-east-1_pool:ana@example.com']);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 an e-mail with a password user, confirmed or not, gets no second one', async () => {
+    await expect(handler(directory({ native: [{ email: 'ana@example.com', confirmed: false }] }))(signUp('ana@example.com'))).rejects.toBeInstanceOf(AccountExistsError);
+  });
+
+  it('a new e-mail goes on; without the pool id nothing is created', async () => {
+    await expect(handler(directory())(signUp('rui@example.com'))).resolves.toBeTruthy();
+    await expect(handler(directory())(signUp('rui@example.com', null))).rejects.toBeInstanceOf(AccountExistsError);
   });
 });

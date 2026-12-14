@@ -164,9 +164,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Abrir a folha de compartilhamento | cobre | Mockado, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfConvite002Test.kt` |
+| C01 Abrir a folha de compartilhamento | cobre | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfConvite002Test.kt` |
 | C02 O app não escolhe canal | cobre | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfConvite002Test.kt` |
-| C03 Falha ao criar o convite | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfConvite002Test.kt` |
+| C03 Falha ao criar o convite | cobre | Mockado | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfConvite002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-002] <título do cenário>`, para `grep -r RF-IDF-CONVITE-002 codigo/` achar todos.
 

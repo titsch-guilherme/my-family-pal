@@ -130,6 +130,13 @@ public struct MfpEmptyState<Actions: View>: View {
         self.glyph = glyph
     }
 
+    /// Same, with a stroke glyph of the prototype in the module's colours (`mfp-empty-state--<module>`).
+    public init(_ title: String, message: String? = nil, glyph: String, module: MfpModule,
+                @ViewBuilder actions: () -> Actions = { EmptyView() }) {
+        self.init(title, message: message, systemImage: nil, module: module, actions: actions)
+        self.glyph = glyph
+    }
+
     public init(_ title: String, message: String? = nil, systemImage: String? = nil, module: MfpModule,
                 @ViewBuilder actions: () -> Actions = { EmptyView() }) {
         self.title = title; self.message = message; self.systemImage = systemImage

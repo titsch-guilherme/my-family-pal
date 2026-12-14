@@ -33,7 +33,7 @@ const food = (foodId: string, name: string, per100: Macros, extra: Partial<FakeF
 export const FAKE_FOODS: FakeFood[] = [
   food('alimento-peito-de-frango', 'Peito de frango', { kcal: 165, proteinG: 31, carbsG: 0, fatG: 3.8 }, { nutrientsPer100: { fiber: 0, 'saturated-fat': 1, sodium: 74 } }),
   food('alimento-arroz-branco-cru', 'Arroz branco cru', { kcal: 362, proteinG: 7, carbsG: 78, fatG: 0.6 }, { nutrientsPer100: { fiber: 1.6, 'saturated-fat': 0.2, sodium: 5 }, measures: [{ measureId: 'medida-xicara-arroz', kind: 'custom', name: 'xícara', baseAmount: 185 }] }),
-  food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 1, carbsG: 3, fatG: 10 }, { state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
+  food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 2, carbsG: 3, fatG: 19 }, { state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
   food('alimento-creme-de-leite', 'Creme de leite', { kcal: 200, proteinG: 1, carbsG: 4, fatG: 12 }, { source: 'family', verified: false, allergens: ['milk'], nutrientsPer100: { fiber: 0, 'saturated-fat': 7.5, sodium: 40 }, measures: [{ measureId: 'medida-caixinha', kind: 'custom', name: 'caixinha', baseAmount: 200 }] }),
   food('alimento-cebola', 'Cebola', { kcal: 40, proteinG: 1.1, carbsG: 9, fatG: 0.1 }, { nutrientsPer100: { fiber: 1.7, 'saturated-fat': 0, sodium: 4 }, measures: [{ measureId: 'medida-cebola-grande', kind: 'large', baseAmount: 175 }] }),
   food('alimento-curry-em-po', 'Curry em pó', { kcal: 333, proteinG: 13, carbsG: 50, fatG: 14 }, { measures: [{ measureId: 'medida-colher-curry', kind: 'custom', name: 'colher de sopa', baseAmount: 6 }] }),
@@ -77,7 +77,7 @@ const CURRY: RecipeDetail = {
   ingredients: [
     ing('alimento-peito-de-frango', 'gram', 500, 500, kcal(825, 155, 0, 18)),
     ing('alimento-arroz-branco-cru', 'medida-xicara-arroz', 1, 185, kcal(670, 13, 230, 1)),
-    ing('alimento-leite-de-coco', 'milliliter', 200, 200, kcal(380, 2, 6, 20)),
+    ing('alimento-leite-de-coco', 'milliliter', 200, 200, kcal(380, 4, 6, 38)),
     ing('alimento-creme-de-leite', 'medida-caixinha', 1, 200, kcal(400, 2, 8, 24)),
     ing('alimento-cebola', 'medida-cebola-grande', 1, 175, kcal(70, 2, 16, 0)),
     ing('alimento-curry-em-po', 'medida-colher-curry', 1, 6, kcal(20, 1, 3, 1)),

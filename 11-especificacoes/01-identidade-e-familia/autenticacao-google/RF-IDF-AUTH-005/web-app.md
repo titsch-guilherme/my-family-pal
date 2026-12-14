@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-005-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-005
@@ -134,9 +134,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Usuário que já participa de uma família | cobre | Unitário, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
+| C01 Usuário que já participa de uma família | cobre | Mockado, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
 | C02 Login iniciado pelo aceite de convite | cobre | Mockado, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
-| C03 Usuário sem família e sem convite | cobre | Unitário, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
+| C03 Usuário sem família e sem convite | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-005] <título do cenário>`, para `grep -r RF-IDF-AUTH-005 codigo/` achar todos.
 
@@ -190,3 +190,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `Sheet` (893ee580→d93df143) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
+| 2026-12-13 | status a atualizar → implementada |  |

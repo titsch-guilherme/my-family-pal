@@ -60,8 +60,8 @@ Cenário: Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)
 | C02 Botão principal para adulto | — | — | and, ios, web | and, ios, web |
 | C03 Botão principal para dependente | — | — | and, ios, web | and, ios, web |
 | C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | — | and, ios, web | and, ios, web |
-| C05 Nome obrigatório | — | and, ios, web | — | and, ios, web |
-| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | — | — | and, ios, web | and, ios, web |
+| C05 Nome obrigatório | — | web | — | and, ios, web |
+| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | — | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa
 
@@ -91,11 +91,11 @@ Cenário: Falha ao criar o convite
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Abrir a folha de compartilhamento | id-fam | and, ios | — | and, ios |
-| C02 O app não escolhe canal | — | — | — | and, ios |
-| C03 Falha ao criar o convite | — | and, ios | and, ios | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Abrir a folha de compartilhamento | id-fam | — | — | and, ios | — |
+| C02 O app não escolhe canal | — | — | — | and, ios | — |
+| C03 Falha ao criar o convite | — | and | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-CONVITE-003 — Membro pendente após compartilhar
 
@@ -121,8 +121,8 @@ Cenário: Folha de compartilhamento fechada sem enviar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Membro pendente aparece na lista | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Folha de compartilhamento fechada sem enviar | — | — | and, ios, web | and, ios, web |
+| C01 Membro pendente aparece na lista | id-fam | web | and, ios, web | and, ios, web |
+| C02 Folha de compartilhamento fechada sem enviar | — | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-004 — Abertura do link (decidido em 2026-12-07, PQ-021)
 
@@ -175,12 +175,12 @@ Cenário: Continuar no navegador ou link aberto no computador
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 App instalado | id-fam | and, ios | — | and, ios | — |
+| C01 App instalado | id-fam | and | — | and, ios | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 | C02 App não instalado em celular | — | — | land | land | — |
-| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | — | and, ios | — | — | depende de instalar o app, fora do E2E |
-| C04 O link funciona em qualquer ambiente | and, ios, land | — | — | and, ios, land | — |
-| C05 App de outro ambiente instalado | and, ios, land | — | land | — | — |
-| C06 Continuar no navegador ou link aberto no computador | — | — | land | land | — |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | — | and | — | — | depende de instalar o app, fora do E2E; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C04 O link funciona em qualquer ambiente | and, ios | — | — | and, ios, land | — |
+| C05 App de outro ambiente instalado | and, ios | — | — | — | — |
+| C06 Continuar no navegador ou link aberto no computador | — | — | — | land | — |
 
 ### RF-IDF-CONVITE-005 — Validade e uso único do convite (decidido em 2026-12-07, PQ-020)
 
@@ -207,11 +207,11 @@ Cenário: Uso único
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Validade exibida ao compartilhar | id-fam | id-fam | — | — |
-| C02 Convite expira | id-fam | id-fam | — | — |
-| C03 Uso único | id-fam | id-fam | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Validade exibida ao compartilhar | id-fam | — | — | — | — |
+| C02 Convite expira | id-fam | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C03 Uso único | id-fam | — | — | — | — |
 
 ### RF-IDF-CONVITE-006 — Compartilhar de novo um convite pendente
 
@@ -231,7 +231,7 @@ Cenário: Reenviar convite válido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Reenviar convite válido | — | and, ios, web | — | and, ios, web |
+| C01 Reenviar convite válido | — | web | — | and, ios, web |
 
 ### RF-IDF-CONVITE-007 — Cancelar convite pendente
 
@@ -256,8 +256,8 @@ Cenário: Link cancelado aberto depois
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Cancelar convite | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Link cancelado aberto depois | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Cancelar convite | id-fam | web | and, ios, web | and, ios, web |
+| C02 Link cancelado aberto depois | — | and, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-CONVITE-008 — Gerar novo convite após expirar
 
@@ -278,7 +278,7 @@ Cenário: Gerar novo convite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Gerar novo convite | id-fam | and, ios, web | and, ios, web | — |
+| C01 Gerar novo convite | id-fam | web | and, ios, web | — |
 
 ## Aceite
 
@@ -306,7 +306,7 @@ Cenário: Sem recusa explícita (decidido em 2026-12-08, PQ-034)
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Convite válido | — | and, ios, land, web | and, ios, land, web | and, ios, land, web |
+| C01 Convite válido | — | land, web | and, ios, land, web | and, ios, land, web |
 | C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | — | — | and, ios, land, web | and, ios, land, web |
 
 ### RF-IDF-CONVITE-010 — Aceitar convite
@@ -339,11 +339,11 @@ Cenário: Convite expira entre a abertura e o aceite
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Aceite com login | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Aceite com sessão já aberta e sem família | — | and, ios, web | — | and, ios, web |
-| C03 Convite expira entre a abertura e o aceite | id-fam | and, ios, web | and, ios, web | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Aceite com login | id-fam | web | — | and, ios, web | — |
+| C02 Aceite com sessão já aberta e sem família | — | web | — | and, ios, web | — |
+| C03 Convite expira entre a abertura e o aceite | id-fam | and, web | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-CONVITE-011 — Convite indisponível
 
@@ -369,8 +369,8 @@ Cenário: Token inexistente não revela nada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Convite expirado, usado, cancelado ou inexistente | — | and, ios, land, web | and, ios, land, web | and, ios, land, web |
-| C02 Token inexistente não revela nada | and, ios, land, web | — | and, ios, land, web | and, ios, land, web |
+| C01 Convite expirado, usado, cancelado ou inexistente | — | land, web | and, ios, land, web | and, ios, land, web |
+| C02 Token inexistente não revela nada | and, ios | land, web | and, ios, land, web | and, ios, land, web |
 
 ### RF-IDF-CONVITE-012 — Convidado já é membro desta família
 
@@ -390,7 +390,7 @@ Cenário: Conta já pertence à família do convite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conta já pertence à família do convite | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C01 Conta já pertence à família do convite | id-fam | web | and, ios, web | and, ios, web |
 
 ### RF-IDF-CONVITE-013 — Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)
 
@@ -421,8 +421,8 @@ Cenário: Saída bloqueada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conta participa de outra família | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Trocar de família | id-fam | — | and, ios, web | and, ios, web |
+| C01 Conta participa de outra família | — | web | — | and, ios, web |
+| C02 Trocar de família | id-fam | — | — | and, ios, web |
 | C03 Saída bloqueada | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente
@@ -456,9 +456,9 @@ Cenário: Conta já participa de família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Criar convite de vínculo | id-fam | and, ios | and, ios | and, ios |
-| C02 Aceitar convite de vínculo | id-fam | — | and, ios | and, ios |
-| C03 Conta já participa de família | — | — | and, ios | and, ios |
+| C01 Criar convite de vínculo | id-fam | and | — | and, ios |
+| C02 Aceitar convite de vínculo | id-fam | — | — | and, ios |
+| C03 Conta já participa de família | — | — | — | and, ios |
 
 ### RF-IDF-CONVITE-015 — Compartilhar convite no web-app (decidido em 2026-12-08, PQ-035)
 
@@ -496,8 +496,8 @@ Cenário: Falha ao copiar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Navegador com compartilhamento do sistema | — | web | web | — | folha do sistema fora do Playwright |
-| C02 Navegador sem compartilhamento do sistema | — | web | web | web | — |
-| C03 Feedback visual ao copiar o link | — | web | web | web | — |
-| C04 Falha ao copiar | — | web | web | — | — |
+| C01 Navegador com compartilhamento do sistema | — | web | — | — | folha do sistema fora do Playwright |
+| C02 Navegador sem compartilhamento do sistema | — | web | — | web | — |
+| C03 Feedback visual ao copiar o link | — | web | — | web | — |
+| C04 Falha ao copiar | — | web | — | — | — |
 

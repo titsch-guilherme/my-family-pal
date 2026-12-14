@@ -2,7 +2,10 @@ import { FLAG_PASSWORD_SIGN_IN } from '@mfp/contracts';
 import { IDEMPOTENCY_TTL_SECONDS, formatTraceparent, newSpanId, newTraceId, ulid, uuid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
 import { flagsFromEnvironment } from '@mfp/service-kit/flags';
 import { createCommandHandlers, type CommandEnvelope, type CommandHandlers } from '../application/commands.ts';
+import { createHmac } from 'node:crypto';
+import { createPasswordSignInHandlers, type PasswordSignInHandlers } from '../application/password-sign-in.ts';
 import { createTestAccountHandlers, type TestAccountHandlers } from '../application/test-accounts.ts';
+import type { CodeRequestCounter, PasswordAccounts, PasswordSignInFlag } from '../ports/password-accounts.ts';
 import type { TestAccountDirectory, TestAccountFlag } from '../ports/test-accounts.ts';
 import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
@@ -18,6 +21,8 @@ export interface Container {
   readonly handlers: CommandHandlers;
   /** E2E test accounts (ADR-0066); `undefined` where the capability does not exist (always in prod). */
   readonly testAccounts: TestAccountHandlers | undefined;
+  /** E-mail and password sign-in (ADR-0071): every environment, held to the AppConfig flag. */
+  readonly passwordSignIn: PasswordSignInHandlers;
 }
 
 export interface Overrides {
@@ -30,6 +35,9 @@ export interface Overrides {
   readonly sealer?: InviteTokenSealer;
   readonly testAccountDirectory?: TestAccountDirectory;
   readonly testAccountFlag?: TestAccountFlag;
+  readonly passwordAccounts?: PasswordAccounts;
+  readonly codeRequestCounter?: CodeRequestCounter;
+  readonly passwordSignInFlag?: PasswordSignInFlag;
 }
 
 const AWS = 'the AWS composition only builds DynamoDB and Cognito adapters; the in-memory ones live in main/local.ts (ADR-0067)';
@@ -45,16 +53,19 @@ const ulidGenerator: IdGenerator = { next: () => ulid() };
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   let repo = overrides.repo;
   let idempotencyStore = overrides.idempotencyStore;
+  let codeRequestCounter = overrides.codeRequestCounter;
 
-  if (!repo || !idempotencyStore) {
+  if (!repo || !idempotencyStore || !codeRequestCounter) {
     if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
     const tableName = config.tableName as string;
     const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
     const { DynamoIdentityRepository } = await import('../adapters/outbound/dynamodb/dynamo-identity-repository.ts');
     const { DynamoIdempotencyStore } = await import('../adapters/outbound/dynamodb/dynamo-idempotency-store.ts');
     const client = createDocumentClient();
+    const { DynamoCodeRequestCounter } = await import('../adapters/outbound/dynamodb/dynamo-code-request-counter.ts');
     repo ??= new DynamoIdentityRepository(client, tableName);
     idempotencyStore ??= new DynamoIdempotencyStore(client, tableName);
+    codeRequestCounter ??= new DynamoCodeRequestCounter(client, tableName);
   }
 
   const sealer =
@@ -80,6 +91,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     idempotencyStore,
     handlers,
     testAccounts: await testAccounts(config, overrides, { repo, clock, ids, handlers }),
+    passwordSignIn: await passwordSignIn(config, overrides, clock, codeRequestCounter),
   };
 };
 
@@ -140,6 +152,36 @@ const testAccounts = async (
       if (!(await core.repo.getUser(userId))) return false;
       await core.handlers.deleteTestAccountData(systemEnvelope('DeleteTestAccount', userId), userId);
       return true;
+    },
+  });
+};
+
+const flagsOf = () =>
+  flagsFromEnvironment(process.env, (error) => console.error(JSON.stringify({ level: 'error', msg: 'feature flags unreadable', error: String(error) })));
+
+/** E-mail and password sign-in (ADR-0071): the user pool in AWS; the memory pool and flag come from `local.ts`. */
+const passwordSignIn = async (config: Config, overrides: Overrides, clock: Clock, counter: CodeRequestCounter): Promise<PasswordSignInHandlers> => {
+  let accounts = overrides.passwordAccounts;
+  if (!accounts) {
+    if (config.passwordSignIn.accounts !== 'cognito') throw new Error(`Password accounts ${config.passwordSignIn.accounts}: ${AWS}`);
+    const { CognitoPasswordAccounts } = await import('../adapters/outbound/cognito/cognito-password-accounts.ts');
+    accounts = new CognitoPasswordAccounts(config.passwordSignIn.userPoolId as string, config.passwordSignIn.clientId as string);
+  }
+  let enabled = overrides.passwordSignInFlag;
+  if (!enabled) {
+    const flags = flagsOf();
+    enabled = () => flags.isEnabled(FLAG_PASSWORD_SIGN_IN, false);
+  }
+  const key = config.passwordSignIn.signingKey;
+  return createPasswordSignInHandlers({
+    accounts,
+    enabled,
+    counter,
+    clock,
+    sign: async (payload) => {
+      // Functions that never sign (the test account purge) do not read the key; an unread key never signs.
+      if (!key) throw new Error('The sign-up signing key was not loaded.');
+      return createHmac('sha256', key).update(payload).digest('base64url');
     },
   });
 };

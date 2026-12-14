@@ -94,6 +94,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `pendente-valido` | MembroPendente `valido` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
 | `pendente-cancelar` | MembroPendente `cancelar` | compact | — |
+| `convite-indisponivel` | AceitarConvite `indisponivel` | compact | — |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
@@ -127,8 +128,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Cancelar convite | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite007Tests.swift` |
-| C02 Link cancelado aberto depois | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite007Tests.swift` |
+| C01 Cancelar convite | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite007Tests.swift` |
+| C02 Link cancelado aberto depois | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite007Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-007] <título do cenário>`, para `grep -r RF-IDF-CONVITE-007 codigo/` achar todos.
 

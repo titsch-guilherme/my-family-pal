@@ -322,6 +322,7 @@ def ler_casos(bloco: str) -> dict:
         alvo = _norm_titulo(ROTULO_CAMADA[camada])
         if alvo in nomes:
             idx[camada] = nomes.index(alvo)
+    i_obs = nomes.index(_norm_titulo("Observação")) if _norm_titulo("Observação") in nomes else None
     faltam = [ROTULO_CAMADA[c] for c in CAMADAS if c not in idx]
     if faltam:
         res["erros"].append("tabela de casos de teste sem a(s) coluna(s) " + ", ".join(faltam)
@@ -334,8 +335,15 @@ def ler_casos(bloco: str) -> dict:
             res["erros"].append(f"linha sem ID de caso (`C01 …` ou `T01 …`): {c[0][:60]}")
             continue
         camadas = {k: expandir_comps(c[i]) for k, i in idx.items() if i < len(c)}
-        res["linhas"].append({"id": m.group(1), "titulo": m.group(2).strip(), "camadas": {k: v for k, v in camadas.items() if v}})
+        obs = c[i_obs].strip() if i_obs is not None and i_obs < len(c) else ""
+        res["linhas"].append({"id": m.group(1), "titulo": m.group(2).strip(), "camadas": {k: v for k, v in camadas.items() if v},
+                              "observacao": obs})
     return res
+
+
+# Cenário que o ambiente de dev não produz e que o responsável decidiu não automatizar (DEC-266): fica sem camada,
+# com a observação "não automatizado" e a decisão. É aviso, não falha.
+NAO_AUTOMATIZADO = re.compile(r"n[ãa]o automatizad", re.I)
 
 
 def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_teste: set[str] | None = None) -> dict:
@@ -371,7 +379,10 @@ def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_te
         elif not ln["titulo"]:
             out["erros"].append(f"{cid}: caso a mais sem descrição")
         if not ln["camadas"] and cid not in sem_teste:
-            out["erros"].append(f"{cid}: nenhuma camada marcada")
+            if NAO_AUTOMATIZADO.search(ln.get("observacao", "")):
+                out["avisos"].append(f"{cid}: não automatizado, por decisão registrada na observação")
+            else:
+                out["erros"].append(f"{cid}: nenhuma camada marcada")
         for camada, comps in ln["camadas"].items():
             for ab in comps:
                 usados.add(ab)
@@ -779,6 +790,25 @@ def coletar(mod: str) -> dict:
                 "fontes": [f"{p}/README.md"], "hash": hash_de(txt, proto_txt),
             }
             todos_textos_mod += corpo
+    # Telas aprovadas de outros módulos que citam um RF deste (DEC-314): a tela é revisada e aprovada no módulo
+    # dono (ex.: "Personalizar navegação", do 00, onde se escolhem os atalhos do Início) e não é duplicada aqui.
+    telas_externas: dict[str, list[dict]] = {}
+    for outro in listar_dirs(f"{TELA_DIR}/3-aprovado"):
+        if outro == slug:
+            continue
+        for nome in listar_dirs(f"{TELA_DIR}/3-aprovado/{outro}"):
+            p = f"{TELA_DIR}/3-aprovado/{outro}/{nome}"
+            _, corpo = separar_fm(ler(f"{p}/README.md"))
+            req, tamanhos = "", []
+            for cab, linhas, _ in tabelas(corpo):
+                for c in linhas:
+                    if len(c) > 1 and c[0].lower().startswith("requisitos"):
+                        req = c[1]
+                    if len(c) > 1 and c[0].lower().startswith("tamanhos de tela"):
+                        tamanhos = [z for z in TAMANHOS if re.search(rf"`{z}`", c[1])]
+            for rid in sorted(x for x in expandir_ids(req) if x.startswith(f"RF-{sigla}-")):
+                telas_externas.setdefault(rid, []).append({"id": f"{outro}/{nome}", "nome": nome, "modulo": outro, "tamanhos": tamanhos})
+    inv["telas_externas"] = telas_externas
     fluxos = {}
     for etapa in ETAPAS:
         for nome in listar_dirs(f"{FLUXO_DIR}/{etapa}/{slug}"):
@@ -1226,6 +1256,15 @@ def auditar_inv(inv: dict, est: dict) -> dict:
             ck("Design", "tela_aprovada", "Telas aprovadas", NA)
             ck("Design", "tamanhos", "Layouts por tamanho de tela", NA)
             ck("Design", "componentes", "Componentes aprovados", NA)
+        elif not rf_telas and inv.get("telas_externas", {}).get(rid):
+            ext = inv["telas_externas"][rid]
+            ck("Design", "tela", "Tela desenhada", OK, ", ".join(f"{t['nome']} (tela de {t['modulo']}, DEC-314)" for t in ext))
+            ck("Design", "tela_aprovada", "Telas aprovadas", OK, "aprovadas no módulo dono")
+            sem_tam = [f"{t['nome']} (falta {', '.join(TAMANHOS[z][0] for z in TAMANHOS if z not in t['tamanhos'])})"
+                       for t in ext if any(z not in t["tamanhos"] for z in TAMANHOS)]
+            ck("Design", "tamanhos", "Layouts por tamanho de tela", FALHA if sem_tam else OK,
+               "; ".join(sem_tam) if sem_tam else "celular, foldable, tablet e web declarados em todas as telas")
+            ck("Design", "componentes", "Componentes aprovados", NA, "conferidos na revisão do módulo dono da tela")
         elif not rf_telas:
             ck("Design", "tela", "Tela desenhada", FALHA, f"Nenhuma tela em {TELA_DIR}/<etapa>/{inv['slug']}/ cita o RF. Matriz: {tela_txt or '—'}")
             bloqueio(f"TELA-AUSENTE:{rf['capacidade']}", "TELA", f"Telas da capacidade {rf['capacidade']} (não desenhadas)", "ausentes", rid, True,

@@ -162,7 +162,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Adulto edita o próprio nome | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-membro-009.test.tsx` |
+| C01 Adulto edita o próprio nome | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-membro-009.test.tsx` |
 | C02 Administrador não edita nome de outro adulto ativo | cobre | Mockado | `codigo/apps/web-app/modules/account/tests/rf-idf-membro-009.test.tsx` |
 | C03 Administrador corrige nome de pendente | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-membro-009.test.tsx` |
 

@@ -110,7 +110,7 @@ export function RecipesListPage() {
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
-          <ChipGroup label={t.recipes.mealGroup} single className="mfp-nutri-chips">
+          <ChipGroup label={t.recipes.mealGroup} single className="mfp-nutri-filters">
             <Chip mode="radio" selected={filter === ''} onClick={() => setFilter('')}>
               {t.recipes.all}
             </Chip>

@@ -3,7 +3,7 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T22:27:17",
+  "gerado_em": "2026-12-13T22:49:13",
   "total_rf": 63,
   "prontos": 54,
   "percentual": 85.7,
@@ -1207,7 +1207,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1336,7 +1336,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1464,8 +1464,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 1"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1; C01: não automatizado, por decisão registrada na observação; componente(s) do RF sem nenhum caso: and, ios"
         },
         {
           "grupo": "Requisito",
@@ -1553,7 +1553,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -1594,7 +1594,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1"
         },
         {
           "grupo": "Requisito",
@@ -1723,7 +1723,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r23; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1852,7 +1852,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r20; cenários por camada: Unitário 3, Mockado 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r23; cenários por camada: Unitário 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1980,8 +1980,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 1"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 1; C01: não automatizado, por decisão registrada na observação; componente(s) do RF sem nenhum caso: ios"
         },
         {
           "grupo": "Requisito",
@@ -2069,7 +2069,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 1,
+      "avisos": 2,
       "pronto": true
     },
     {
@@ -2110,7 +2110,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 1, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2239,7 +2239,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r23; cenários por camada: Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2368,7 +2368,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 3, Mockado 4, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -2497,7 +2497,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2626,7 +2626,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 3, Mockado 4, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -2754,8 +2754,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 1, E2E 1"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 1, Screenshot 1, E2E 1; componente(s) do RF sem nenhum caso: id-fam"
         },
         {
           "grupo": "Requisito",
@@ -2843,7 +2843,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -2884,7 +2884,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 4"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 4"
         },
         {
           "grupo": "Requisito",
@@ -3013,7 +3013,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -3142,7 +3142,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 1, Screenshot 3, E2E 4"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 4, Mockado 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -3271,7 +3271,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -3400,7 +3400,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -3528,8 +3528,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 2, E2E 2"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 2, Screenshot 2, E2E 2; componente(s) do RF sem nenhum caso: id-fam"
         },
         {
           "grupo": "Requisito",
@@ -3617,7 +3617,7 @@
         }
       ],
       "falhas": 0,
-      "avisos": 0,
+      "avisos": 1,
       "pronto": true
     },
     {
@@ -3658,7 +3658,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -3787,7 +3787,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Screenshot 1, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -3916,7 +3916,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 5, E2E 6"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 1, Screenshot 4, E2E 6"
         },
         {
           "grupo": "Requisito",
@@ -4045,7 +4045,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 1, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4174,7 +4174,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4303,7 +4303,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 2, Screenshot 3, E2E 4"
+          "detalhe": "aprovados na rodada 2026-12-13-r23; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -4432,7 +4432,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 3"
         },
         {
           "grupo": "Requisito",
@@ -4561,7 +4561,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -4690,7 +4690,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4819,7 +4819,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -4948,7 +4948,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5077,7 +5077,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5206,7 +5206,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r23; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5335,7 +5335,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 1, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5464,7 +5464,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -5593,7 +5593,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -5722,7 +5722,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 4, Screenshot 4, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Mockado 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5851,7 +5851,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -5980,7 +5980,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 3, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -6109,7 +6109,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -6238,7 +6238,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -6367,7 +6367,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Screenshot 1, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -6496,7 +6496,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 4"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -6625,7 +6625,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Screenshot 1, E2E 1"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -6754,7 +6754,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 2, Screenshot 4, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-13-r22; cenários por camada: Unitário 4, Mockado 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -8513,50 +8513,50 @@
     "CT:RF-IDF-SENHA-007": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-008": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-009": "aprovado na rodada 2026-12-13-r24",
-    "CT:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-004": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-005": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-006": "aprovado na rodada 2026-12-13-r20",
-    "CT:RF-IDF-AUTH-007": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-008": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-009": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-010": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-AUTH-011": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-001": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-007": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-008": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-009": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-MEMBRO-010": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-001": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-002": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-003": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-004": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-005": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-006": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-007": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-008": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-009": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-010": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-011": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-012": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-013": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-014": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-CONVITE-015": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-001": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-002": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-003": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-004": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-005": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-006": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-13-r19",
-    "CT:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-004": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-005": "aprovado na rodada 2026-12-13-r23",
+    "CT:RF-IDF-AUTH-006": "aprovado na rodada 2026-12-13-r23",
+    "CT:RF-IDF-AUTH-007": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-008": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-009": "aprovado na rodada 2026-12-13-r23",
+    "CT:RF-IDF-AUTH-010": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-AUTH-011": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-001": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-007": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-008": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-009": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-MEMBRO-010": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-001": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-002": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-003": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-004": "aprovado na rodada 2026-12-13-r23",
+    "CT:RF-IDF-CONVITE-005": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-006": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-007": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-008": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-009": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-010": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-011": "aprovado na rodada 2026-12-13-r23",
+    "CT:RF-IDF-CONVITE-012": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-013": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-014": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-CONVITE-015": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-001": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-002": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-003": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-004": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-005": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-006": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-13-r22",
+    "CT:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-13-r22",
     "CT:RF-IDF-TESTE-001": "aprovado na rodada 2026-12-13-r19",
     "CT:RF-IDF-TESTE-002": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-TESTE-003": "aprovado na rodada 2026-12-13-r24",

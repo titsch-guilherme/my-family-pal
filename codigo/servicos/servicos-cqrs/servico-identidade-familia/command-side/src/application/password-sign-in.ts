@@ -1,0 +1,93 @@
+// Use cases of e-mail and password sign-in (ADR-0071): CMD-SignUpWithPassword, CMD-ConfirmPasswordReset and
+// CMD-ChangePassword. The pool does the rest (sign-in, codes, lockout); the triggers hold it to the same flag.
+import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, TEST_ACCOUNT_EMAIL_DOMAIN, signUpSignaturePayload } from '@mfp/contracts';
+import { DomainError, ForbiddenError, ValidationError } from '@mfp/service-kit/errors';
+import { assertPasswordAllowed } from '../domain/password-policy.ts';
+import type { Clock } from '../ports/identity-repository.ts';
+import type { CodeRequestCounter, PasswordAccounts, PasswordSignInFlag, SignUpSigner } from '../ports/password-accounts.ts';
+
+/** RN-IDF-SENHA-008: code requests per e-mail. */
+export const MAX_CODE_REQUESTS_PER_HOUR = 5;
+export const CODE_WINDOW_MS = 60 * 60 * 1000;
+
+export interface PasswordSignInDeps {
+  readonly accounts: PasswordAccounts;
+  readonly enabled: PasswordSignInFlag;
+  readonly counter: CodeRequestCounter;
+  readonly sign: SignUpSigner;
+  readonly clock: Clock;
+}
+
+export const normalizeEmail = (email: string): string => email.trim().toLowerCase();
+
+export class TooManyCodeRequestsError extends DomainError {
+  constructor() {
+    super('too-many-attempts', 'Too many attempts. Wait a few minutes and try again.', 429);
+  }
+}
+
+const disabled = () => new ForbiddenError('E-mail and password sign-in is disabled in this environment.', 'password-sign-in-disabled');
+
+export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
+  const requireEnabled = async () => {
+    if (!(await deps.enabled())) throw disabled();
+  };
+
+  /** Counts by a keyed hash of the e-mail: the table never holds the address. */
+  const admitCode = async (email: string) => {
+    const now = deps.clock.now().getTime();
+    const windowStart = new Date(now - (now % CODE_WINDOW_MS));
+    const key = await deps.sign(`mfp-code-limit:v1:${email}`);
+    if ((await deps.counter.hit(key, windowStart, CODE_WINDOW_MS)) > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
+  };
+
+  return {
+    /** RF-IDF-SENHA-001: the answer is the same whether or not the e-mail has an account (RN-IDF-SENHA-003). */
+    signUp: async (body: { email: string; password: string; displayName: string; locale: string }): Promise<{ codeSent: true }> => {
+      await requireEnabled();
+      const email = normalizeEmail(body.email);
+      if (email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`)) {
+        throw new ValidationError('This e-mail domain is reserved.', [{ pointer: '/email', detail: 'reserved-domain' }]);
+      }
+      assertPasswordAllowed(body.password, email, '/password');
+      await admitCode(email);
+      const issuedAt = String(deps.clock.now().getTime());
+      const signature = await deps.sign(signUpSignaturePayload(email, issuedAt));
+      await deps.accounts.signUp({
+        email,
+        password: body.password,
+        displayName: body.displayName,
+        locale: body.locale,
+        clientMetadata: { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: signature },
+      });
+      // `exists`: no hint on the screen; the "you already have an account" e-mail comes with the catalog texts.
+      return { codeSent: true };
+    },
+
+    /** RF-IDF-SENHA-004: new password with the e-mailed code; every open session ends (RN-IDF-SENHA-013). */
+    confirmReset: async (body: { email: string; code: string; password: string }): Promise<{ passwordReset: true }> => {
+      await requireEnabled();
+      const email = normalizeEmail(body.email);
+      assertPasswordAllowed(body.password, email, '/password');
+      await deps.accounts.confirmReset(email, body.code, body.password);
+      await deps.accounts.signOutEverywhere(email);
+      return { passwordReset: true };
+    },
+
+    /** RF-IDF-SENHA-007: the app signs in again with the new password; other devices are signed out (RN-IDF-SENHA-013). */
+    changePassword: async (
+      caller: { email: string; accessToken: string },
+      body: { currentPassword: string; newPassword: string },
+    ): Promise<{ passwordChanged: true }> => {
+      await requireEnabled();
+      const email = normalizeEmail(caller.email);
+      assertPasswordAllowed(body.newPassword, email, '/newPassword');
+      await deps.accounts.changePassword(caller.accessToken, body.currentPassword, body.newPassword);
+      // By the token, not the e-mail: exactly the account that changed its password.
+      await deps.accounts.signOutWithToken(caller.accessToken);
+      return { passwordChanged: true };
+    },
+  };
+};
+
+export type PasswordSignInHandlers = ReturnType<typeof createPasswordSignInHandlers>;

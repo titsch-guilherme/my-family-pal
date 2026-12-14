@@ -63,11 +63,12 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{railTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
         </a>
+        <sc-if value="{{t.hasSections}}"><sc-for list="{{t.sections}}" as="rs"><a class="mfp-nav-rail__section" href="{{rs.href}}" aria-current="{{rs.current}}">{{rs.label}}</a></sc-for></sc-if>
       </sc-for>
     </nav>
     <div class="proto-shell__main" style="position:relative">
@@ -179,17 +180,18 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, current: t.id === 'food' ? 'page' : 'false' }));
     const SECTIONS = [['Cardápio', 'Cardapio', 'semana'], ['Diário', 'Diario', 'hoje'], ['Receitas', 'Receitas', 'lista'], ['Alimentos', 'Alimentos', 'lista']];
     const sections = SECTIONS.map(([label, t, s]) => ({ label, href: link(t, s), pressed: String(t === CFG.section) }));
+    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'food', sections: t.id === 'food' ? sections.map((x) => ({ label: x.label, href: x.href, current: x.pressed === 'true' ? 'page' : 'false' })) : [] }));
     const who = S.who || 'me';
     const members = [['me', 'Você', 'G', 'tone-1'], ['marina', 'Marina', 'M', 'tone-2'], ['lia', 'Lia', 'L', 'tone-4']]
       .map(([id, label, initial, tone]) => ({ label, initial, avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--' + tone, pressed: String(id === who),
         href: CFG.memberStates && CFG.memberStates[id] ? link(CFG.name, CFG.memberStates[id]) : link(CFG.name, state) }));
     const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
     return {
-      ...vals, theme, themes, size, sizes, state, tabs, sections, members,
+      ...vals, theme, themes, size, sizes, state, tabs, railTabs, sections, members,
       states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
       onState: (e) => this.setState({ state: e.target.value }),
       title: S.title || CFG.title, overline: S.overline || CFG.overline,
-      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false ? '0px' : '64px',
+      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
       showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
       dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
       dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',

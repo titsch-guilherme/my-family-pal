@@ -107,8 +107,8 @@ Nenhuma regra de negócio cita este RF.
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Usuário cancela a tela do Google | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
-| C02 Falha de rede ou do provedor | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
+| C01 Usuário cancela a tela do Google | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
+| C02 Falha de rede ou do provedor | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth007Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-007] <título do cenário>`, para `grep -r RF-IDF-AUTH-007 codigo/` achar todos.
 

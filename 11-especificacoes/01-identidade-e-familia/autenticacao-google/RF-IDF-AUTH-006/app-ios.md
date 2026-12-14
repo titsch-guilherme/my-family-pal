@@ -111,8 +111,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Reabrir o app com sessão válida | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth006Tests.swift` |
-| C02 Sessão expirada ou revogada | cobre | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth006Tests.swift` |
+| C01 Reabrir o app com sessão válida | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth006Tests.swift` |
+| C02 Sessão expirada ou revogada | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth006Tests.swift` |
 | C03 Abrir um endereço do web-app com sessão válida | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth006Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-006] <título do cenário>`, para `grep -r RF-IDF-AUTH-006 codigo/` achar todos.

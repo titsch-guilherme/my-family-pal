@@ -153,7 +153,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Adicionar dependente | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
 | C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
-| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
 | C04 Dependente sem permissão | provável N/A | Mockado | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-001] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-001 codigo/` achar todos.
