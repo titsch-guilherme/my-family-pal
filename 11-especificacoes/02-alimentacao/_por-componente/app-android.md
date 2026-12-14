@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-ALI
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-android` — 02-alimentacao
@@ -85,7 +85,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 33 | RF-ALI-RESTRICAO-001 | Definir a dieta do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 34 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 35 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 36 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 36 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 37 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 38 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 39 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
@@ -106,13 +106,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 54 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | [spec](../diario-alimentar/RF-ALI-DIARIO-016/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 55 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | [spec](../diario-alimentar/RF-ALI-DIARIO-017/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 56 | RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 57 | RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 57 | RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-002/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 58 | RF-ALI-CARDAPIO-003 | Ver a cobertura das metas por membro e por dia | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 59 | RF-ALI-CARDAPIO-004 | Ajustar uma refeição | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-004/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 60 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-005/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 61 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-006/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 61 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-006/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 62 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-008/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
-| 63 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-009/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 63 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-009/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 64 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição de outro dia ou refeição | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-010/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 65 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-012/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 66 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-011/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
