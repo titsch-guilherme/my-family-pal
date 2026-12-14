@@ -54,7 +54,7 @@ A chave de um aviso dispensado identifica o **item**, não o tipo, para que um i
 | Aviso | Chave |
 |---|---|
 | Convite que falhou | `failed-invite:<inviteId>` |
-| Cardápio em Rascunho | `draft-menu:<menuId>:<draftGeneratedAt>` (gerar outro rascunho muda a chave) |
+| Cardápio em Rascunho | `draft-menu:<menuId>` (gerar outro cardápio cria outro `menuId`, então o novo rascunho volta à pilha) |
 | Semana sem cardápio | `no-menu:<weekStart>` |
 
 `EVT-UserPreferencesUpdated` leva só `userId` e os nomes dos campos que mudaram. Ninguém fora do serviço o consome; ele existe para a projeção de leitura, como os outros eventos do serviço.

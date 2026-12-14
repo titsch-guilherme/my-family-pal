@@ -1,7 +1,7 @@
 {
   "modulo": "07-inicio",
   "rodada": "2026-12-13-r07",
-  "gerado_em": "2026-12-13T23:37:59",
+  "gerado_em": "2026-12-13T23:40:44",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -471,7 +471,7 @@
       "tipo": "ADR",
       "id": "ADR-0070",
       "titulo": "Preferências do membro no servidor",
-      "hash": "95acc14957d6a8f6",
+      "hash": "a8c6bd9681fbd43e",
       "status_doc": "proposto",
       "resolvido": ""
     }
