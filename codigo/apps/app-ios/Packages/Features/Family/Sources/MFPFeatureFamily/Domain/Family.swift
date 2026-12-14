@@ -92,7 +92,7 @@ public struct FamilyError: Error, Equatable, Sendable {
 
 public let nameMaxLength = 60
 
-/// Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined).
+/// Version of the legal texts accepted when an invite creates the account (no account yet, so no GetMyContext.currentTermsVersion; cr01 IDF-003).
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 public enum FamilyRules {

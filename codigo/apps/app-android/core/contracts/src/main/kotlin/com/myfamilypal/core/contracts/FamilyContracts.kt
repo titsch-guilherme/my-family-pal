@@ -25,6 +25,8 @@ data class MyContextDto(
     val termsAcceptedVersion: String? = null,
     /** When the accepted version was accepted (ISO 8601), for About the app (RF-IDF-SOBRE-003). */
     val termsAcceptedAt: String? = null,
+    /** Version in force on the service (RN-IDF-AUTH-011, cr01 IDF-003); absent from older services. */
+    val currentTermsVersion: String? = null,
 )
 
 @Serializable

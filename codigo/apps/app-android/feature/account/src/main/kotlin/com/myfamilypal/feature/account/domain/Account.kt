@@ -15,19 +15,27 @@ data class AccountContext(
     val familyName: String?,
     val memberId: String? = null,
     val termsAcceptedVersion: String? = null,
+    /** Version in force on the service (GetMyContext, cr01 IDF-003); `null` from services older than that field. */
+    val currentTermsVersion: String? = null,
 )
 
-/** Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined). */
+/**
+ * Version of the legal texts this build knows (`legal-versions.json`). Only a fallback: the service says which version is in
+ * force (GetMyContext.currentTermsVersion, cr01 IDF-003); this one is used before the account exists or against an older service.
+ */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 /** Where the person goes after login (RF-IDF-AUTH-005). */
 enum class StartDestination { Terms, CreateFamily, Home }
 
 object AccountRules {
+    /** The version in force (RN-IDF-AUTH-011): the service's, or this build's when it does not say. */
+    fun termsInForce(context: AccountContext?): String = context?.currentTermsVersion?.takeIf { it.isNotBlank() } ?: CURRENT_TERMS_VERSION
+
     fun startDestination(context: AccountContext?): StartDestination = when {
         context == null -> StartDestination.Terms
         // RN-IDF-AUTH-011: a new version of the terms asks for a new acceptance before continuing.
-        context.termsAcceptedVersion != null && context.termsAcceptedVersion != CURRENT_TERMS_VERSION -> StartDestination.Terms
+        context.termsAcceptedVersion != null && context.termsAcceptedVersion != termsInForce(context) -> StartDestination.Terms
         context.familyName == null -> StartDestination.CreateFamily
         else -> StartDestination.Home
     }

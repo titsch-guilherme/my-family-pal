@@ -64,7 +64,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   return {
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
-    handlers: createQueryHandlers(views, overrides.clock ?? systemClock, { inviteBaseUrl: config.inviteBaseUrl, opener }),
+    handlers: createQueryHandlers(views, overrides.clock ?? systemClock, { inviteBaseUrl: config.inviteBaseUrl, opener }, config.termsVersion),
     project: createProjector(source, views),
     views,
     flags:
