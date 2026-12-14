@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: e8391bc71f35e90b
+base: d2ab42947f1b27a8
 atualizado: 2026-12-14
 ---
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -164,6 +166,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-337** (2026-12-14): **Protótipo Cardápio sincronizado com os requisitos e os apps (rodada r11).** Com a edição da tela aprovada liberada pelo responsável, o protótipo passa a mostrar a próxima semana (rascunho e aprovado) com os avisos de meta e de poucas receitas, os chips dos dias e a cobertura ao lado das refeições do dia de `medium…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -186,9 +190,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Cobertura baixa | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
-| C02 Ninguém tem meta | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
-| C03 Poucas receitas | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
+| C01 Cobertura baixa | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
+| C02 Ninguém tem meta | provável N/A | E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
+| C03 Poucas receitas | provável N/A | E2E | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-CARDAPIO-009] <título do cenário>`, para `grep -r RF-ALI-CARDAPIO-009 codigo/` achar todos.
 
@@ -211,7 +215,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
-| Tela | `alimentacao/Cardapio` | `50b0e982590fa029` |
+| Tela | `alimentacao/Cardapio` | `7fbc12ef7ca67859` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -251,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Cardapio` (bf4d544a→50b0e982) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
+| 2026-12-14 | base alterada | Tela `alimentacao/Cardapio` (50b0e982→7fbc12ef) |

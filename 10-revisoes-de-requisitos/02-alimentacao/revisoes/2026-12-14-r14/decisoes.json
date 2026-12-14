@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-14-r14",
+  "gerado_em": "2026-12-14T10:36:50",
+  "exportado_em": "2026-12-14T15:38:07Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 15:38 UTC (\"aprovado\", em resposta à versão standalone da r14 publicada como artefato).",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8373b41d3d2440dd",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-ALI-ALIMENTO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "430d22443c783987",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-002 · casos de teste",
+      "titulo": "Buscar alimento por código de barras"
+    },
+    "CT:RF-ALI-DIARIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "489a62883b7f0ca0",
+      "tipo": "CT",
+      "id": "RF-ALI-DIARIO-004 · casos de teste",
+      "titulo": "Registrar pelo leitor de código de barras"
+    }
+  }
+}
