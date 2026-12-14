@@ -51,20 +51,31 @@ export const mapCognitoError = (error: unknown): unknown => {
   }
 };
 
+/** No account to send a code to: the same answer as a sent code. */
+const QUIET_CODE_ERRORS = new Set(['UserNotFoundException', 'InvalidParameterException', 'NotAuthorizedException']);
+/** Only an existing account gets these; logged, and still the same answer. */
+const LOGGED_CODE_ERRORS = new Set(['LimitExceededException', 'CodeDeliveryFailureException']);
+
+type Log = (entry: Readonly<Record<string, string>>) => void;
+const defaultLog: Log = (entry) => console.warn(JSON.stringify(entry));
+
 export class CognitoPasswordAccounts implements PasswordAccounts {
   private readonly client: CognitoIdentityProviderClient;
   private readonly userPoolId: string;
   private readonly clientId: string;
 
   private readonly now: () => Date;
+  private readonly log: Log;
 
   constructor(
     userPoolId: string,
     clientId: string,
     client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({}),
     now: () => Date = () => new Date(),
+    log: Log = defaultLog,
   ) {
     this.now = now;
+    this.log = log;
     this.userPoolId = userPoolId;
     this.clientId = clientId;
     this.client = client;
@@ -131,13 +142,20 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
 
   /**
    * A code request answers the same whether or not there is an account to send it to (RN-IDF-SENHA-003, -007): no user,
-   * an account already confirmed, a Google-only user or no verified e-mail are not errors for the caller.
+   * an account already confirmed, a Google-only user or no verified e-mail are not errors for the caller. Cognito's own
+   * per-user limit and a failed delivery only happen when the account exists, so they are not errors either: they go to
+   * the log, without the e-mail, and the caller gets the same answer (security review of PR 144).
    */
   private async quietly(send: () => Promise<unknown>): Promise<void> {
     try {
       await send();
     } catch (error) {
-      if (['UserNotFoundException', 'InvalidParameterException', 'NotAuthorizedException'].includes(nameOf(error))) return;
+      const name = nameOf(error);
+      if (QUIET_CODE_ERRORS.has(name)) return;
+      if (LOGGED_CODE_ERRORS.has(name)) {
+        this.log({ level: 'warn', msg: 'code e-mail not sent', reason: name });
+        return;
+      }
       throw mapCognitoError(error);
     }
   }

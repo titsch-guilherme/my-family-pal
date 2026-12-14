@@ -33,6 +33,13 @@ export class TooManyCodeRequestsError extends DomainError {
   }
 }
 
+/** RF-IDF-SENHA-001 C10: the test accounts' domain is public, so refusing it the same way everywhere reveals nothing. */
+const assertNotReserved = (email: string): void => {
+  if (email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`)) {
+    throw new ValidationError('This e-mail domain is reserved.', [{ pointer: '/email', detail: 'reserved-domain' }]);
+  }
+};
+
 const disabled = () => new ForbiddenError('E-mail and password sign-in is disabled in this environment.', 'password-sign-in-disabled');
 
 export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
@@ -54,11 +61,11 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
     return { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: await deps.sign(codeRequestSignaturePayload(kind, email, issuedAt)) };
   };
 
-  /** Same limit and same answer as the sign-up code; the reserved test domain never gets an e-mail. */
+  /** Same limit and same answer as the sign-up code; the reserved test domain is refused like at sign-up. */
   const requestCode = async (kind: CodeRequestKind, rawEmail: string, send: (email: string, metadata: Record<string, string>) => Promise<void>) => {
     await requireEnabled();
     const email = normalizeEmail(rawEmail);
-    if (email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`)) return { codeSent: true as const };
+    assertNotReserved(email);
     await admitCode(email);
     await send(email, await signedRequest(kind, email));
     return { codeSent: true as const };
@@ -77,9 +84,7 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
     signUp: async (body: { email: string; password: string; displayName: string; locale: string }): Promise<{ codeSent: true }> => {
       await requireEnabled();
       const email = normalizeEmail(body.email);
-      if (email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`)) {
-        throw new ValidationError('This e-mail domain is reserved.', [{ pointer: '/email', detail: 'reserved-domain' }]);
-      }
+      assertNotReserved(email);
       assertPasswordAllowed(body.password, email, '/password');
       await admitCode(email);
       const issuedAt = String(deps.clock.now().getTime());

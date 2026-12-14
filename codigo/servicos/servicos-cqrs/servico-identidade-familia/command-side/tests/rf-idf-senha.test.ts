@@ -118,15 +118,17 @@ describe('RF-IDF-SENHA-002 e -004: reenviar o código e esqueci a senha passam p
     expect(h.accounts.codeRequests).toHaveLength(MAX_CODE_REQUESTS_PER_HOUR - 1);
   });
 
-  it('(RF-IDF-SENHA-004) C02 o domínio reservado das contas de teste nunca recebe código, com a mesma resposta', async () => {
+  it('(RF-IDF-SENHA-001) C10 o domínio reservado das contas de teste é recusado como no cadastro, sem pedir código', async () => {
     const h = await harness();
-    const reply = await h.post('RequestPasswordCode', { email: 'e2e-0123456789abcdef@e2e.my-family-pal.test' });
-    expect(reply.status).toBe(200);
-    expect(reply.body.result).toEqual({ codeSent: true });
+    for (const name of ['RequestPasswordCode', 'ResendSignUpCode']) {
+      const reply = await h.post(name, { email: 'e2e-0123456789abcdef@e2e.my-family-pal.test' });
+      expect(reply.status).toBe(400);
+      expect(JSON.stringify(reply.body)).toContain('reserved-domain');
+    }
     expect(h.accounts.codeRequests).toHaveLength(0);
   });
 
-  it('o adaptador do pool chama ResendConfirmationCode e ForgotPassword com a assinatura e cala conta inexistente', async () => {
+  it('o adaptador do pool chama ResendConfirmationCode e ForgotPassword com a assinatura e responde igual com ou sem conta', async () => {
     const named = (name: string) => Object.assign(new Error(''), { name });
     const sent: [string, Record<string, unknown>][] = [];
     let failWith: Error | undefined;
@@ -149,8 +151,18 @@ describe('RF-IDF-SENHA-002 e -004: reenviar o código e esqueci a senha passam p
       await expect(pool.requestPasswordCode('rui@example.com', {})).resolves.toBeUndefined();
       await expect(pool.resendSignUpCode('rui@example.com', {})).resolves.toBeUndefined();
     }
-    failWith = named('LimitExceededException');
-    await expect(pool.requestPasswordCode('ana@example.com', {})).rejects.toMatchObject({ code: 'too-many-attempts' });
+    // Only an existing account gets these from Cognito: same answer, logged without the e-mail.
+    const logged: Readonly<Record<string, string>>[] = [];
+    const quiet = new CognitoPasswordAccounts('pool', 'client', client as never, () => new Date(), (entry) => logged.push(entry));
+    for (const name of ['LimitExceededException', 'CodeDeliveryFailureException']) {
+      failWith = named(name);
+      await expect(quiet.requestPasswordCode('ana@example.com', {})).resolves.toBeUndefined();
+      await expect(quiet.resendSignUpCode('ana@example.com', {})).resolves.toBeUndefined();
+    }
+    expect(logged.map((entry) => entry.reason)).toEqual(['LimitExceededException', 'LimitExceededException', 'CodeDeliveryFailureException', 'CodeDeliveryFailureException']);
+    expect(JSON.stringify(logged)).not.toContain('ana@example.com');
+    failWith = named('TooManyRequestsException');
+    await expect(pool.requestPasswordCode('ana@example.com', {})).rejects.toBeTruthy();
   });
 });
 
