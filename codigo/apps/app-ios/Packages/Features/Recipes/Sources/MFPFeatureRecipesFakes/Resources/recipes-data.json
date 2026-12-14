@@ -1,0 +1,577 @@
+{
+ "foods": [
+  {
+   "foodId": "alimento-peito-de-frango",
+   "source": "base",
+   "name": "Peito de frango",
+   "state": "solid",
+   "per100": {
+    "kcal": 165,
+    "proteinG": 31,
+    "carbsG": 0,
+    "fatG": 3.8
+   },
+   "nutrientsPer100": {
+    "fiber": 0,
+    "saturated-fat": 1,
+    "sodium": 74
+   },
+   "measures": [],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-arroz-branco-cru",
+   "source": "base",
+   "name": "Arroz branco cru",
+   "state": "solid",
+   "per100": {
+    "kcal": 362,
+    "proteinG": 7,
+    "carbsG": 78,
+    "fatG": 0.6
+   },
+   "nutrientsPer100": {
+    "fiber": 1.6,
+    "saturated-fat": 0.2,
+    "sodium": 5
+   },
+   "measures": [
+    {
+     "measureId": "medida-xicara-arroz",
+     "kind": "custom",
+     "name": "xícara",
+     "baseAmount": 185
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-leite-de-coco",
+   "source": "base",
+   "name": "Leite de coco",
+   "state": "liquid",
+   "per100": {
+    "kcal": 190,
+    "proteinG": 1,
+    "carbsG": 3,
+    "fatG": 10
+   },
+   "nutrientsPer100": {
+    "fiber": 0.5,
+    "saturated-fat": 9,
+    "sodium": 15
+   },
+   "measures": [
+    {
+     "measureId": "medida-garrafa",
+     "kind": "custom",
+     "name": "garrafa",
+     "baseAmount": 200
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-creme-de-leite",
+   "source": "family",
+   "name": "Creme de leite",
+   "state": "solid",
+   "per100": {
+    "kcal": 200,
+    "proteinG": 1,
+    "carbsG": 4,
+    "fatG": 12
+   },
+   "nutrientsPer100": {
+    "fiber": 0,
+    "saturated-fat": 7.5,
+    "sodium": 40
+   },
+   "measures": [
+    {
+     "measureId": "medida-caixinha",
+     "kind": "custom",
+     "name": "caixinha",
+     "baseAmount": 200
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [
+    "milk"
+   ],
+   "verified": false
+  },
+  {
+   "foodId": "alimento-cebola",
+   "source": "base",
+   "name": "Cebola",
+   "state": "solid",
+   "per100": {
+    "kcal": 40,
+    "proteinG": 1.1,
+    "carbsG": 9,
+    "fatG": 0.1
+   },
+   "nutrientsPer100": {
+    "fiber": 1.7,
+    "saturated-fat": 0,
+    "sodium": 4
+   },
+   "measures": [
+    {
+     "measureId": "medida-cebola-grande",
+     "kind": "large",
+     "baseAmount": 175
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-curry-em-po",
+   "source": "base",
+   "name": "Curry em pó",
+   "state": "solid",
+   "per100": {
+    "kcal": 333,
+    "proteinG": 13,
+    "carbsG": 50,
+    "fatG": 14
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-colher-curry",
+     "kind": "custom",
+     "name": "colher de sopa",
+     "baseAmount": 6
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-azeite",
+   "source": "base",
+   "name": "Azeite",
+   "state": "solid",
+   "per100": {
+    "kcal": 884,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 100
+   },
+   "nutrientsPer100": {
+    "fiber": 0,
+    "saturated-fat": 14,
+    "sodium": 2
+   },
+   "measures": [
+    {
+     "measureId": "medida-colher-azeite",
+     "kind": "custom",
+     "name": "colher de sopa",
+     "baseAmount": 13
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-ovo",
+   "source": "base",
+   "name": "Ovo",
+   "state": "solid",
+   "per100": {
+    "kcal": 143,
+    "proteinG": 13,
+    "carbsG": 0.7,
+    "fatG": 9.5
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-ovo",
+     "kind": "unit",
+     "baseAmount": 50
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [
+    "egg"
+   ],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-banana",
+   "source": "base",
+   "name": "Banana",
+   "state": "solid",
+   "per100": {
+    "kcal": 89,
+    "proteinG": 1.1,
+    "carbsG": 23,
+    "fatG": 0.3
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-banana",
+     "kind": "unit",
+     "baseAmount": 120
+    }
+   ],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-aveia",
+   "source": "base",
+   "name": "Aveia em flocos",
+   "state": "solid",
+   "per100": {
+    "kcal": 389,
+    "proteinG": 17,
+    "carbsG": 66,
+    "fatG": 7
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "defaultMeasureId": null,
+   "allergens": [
+    "gluten-cereals"
+   ],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-molho-ingles",
+   "source": "family",
+   "name": "Molho inglês",
+   "state": "liquid",
+   "per100": {
+    "kcal": 78,
+    "proteinG": 0,
+    "carbsG": 19.5,
+    "fatG": 0
+   },
+   "nutrientsPer100": {},
+   "measures": [],
+   "defaultMeasureId": null,
+   "allergens": [],
+   "verified": false
+  }
+ ],
+ "recipes": [
+  {
+   "recipeId": "receita-frango-ao-curry-com-arroz",
+   "name": "Frango ao curry com arroz",
+   "servings": 4,
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "prepMinutes": 40,
+   "ingredients": [
+    {
+     "foodId": "alimento-peito-de-frango",
+     "measureId": "gram",
+     "name": "Peito de frango",
+     "measureName": "gram",
+     "quantity": 500,
+     "values": {
+      "kcal": 825,
+      "proteinG": 155,
+      "carbsG": 0,
+      "fatG": 18
+     },
+     "baseAmount": 500,
+     "baseUnit": "g",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-arroz-branco-cru",
+     "measureId": "medida-xicara-arroz",
+     "name": "Arroz branco cru",
+     "measureName": "xícara",
+     "quantity": 1,
+     "values": {
+      "kcal": 670,
+      "proteinG": 13,
+      "carbsG": 230,
+      "fatG": 1
+     },
+     "baseAmount": 185,
+     "baseUnit": "g",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-leite-de-coco",
+     "measureId": "milliliter",
+     "name": "Leite de coco",
+     "measureName": "milliliter",
+     "quantity": 200,
+     "values": {
+      "kcal": 380,
+      "proteinG": 2,
+      "carbsG": 6,
+      "fatG": 20
+     },
+     "baseAmount": 200,
+     "baseUnit": "mL",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-creme-de-leite",
+     "measureId": "medida-caixinha",
+     "name": "Creme de leite",
+     "measureName": "caixinha",
+     "quantity": 1,
+     "values": {
+      "kcal": 400,
+      "proteinG": 2,
+      "carbsG": 8,
+      "fatG": 24
+     },
+     "baseAmount": 200,
+     "baseUnit": "g",
+     "allergens": [
+      "milk"
+     ]
+    },
+    {
+     "foodId": "alimento-cebola",
+     "measureId": "medida-cebola-grande",
+     "name": "Cebola",
+     "measureName": "large",
+     "quantity": 1,
+     "values": {
+      "kcal": 70,
+      "proteinG": 2,
+      "carbsG": 16,
+      "fatG": 0
+     },
+     "baseAmount": 175,
+     "baseUnit": "g",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-curry-em-po",
+     "measureId": "medida-colher-curry",
+     "name": "Curry em pó",
+     "measureName": "colher de sopa",
+     "quantity": 1,
+     "values": {
+      "kcal": 20,
+      "proteinG": 1,
+      "carbsG": 3,
+      "fatG": 1
+     },
+     "baseAmount": 6,
+     "baseUnit": "g",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-azeite",
+     "measureId": "medida-colher-azeite",
+     "name": "Azeite",
+     "measureName": "colher de sopa",
+     "quantity": 1,
+     "values": {
+      "kcal": 115,
+      "proteinG": 0,
+      "carbsG": 0,
+      "fatG": 13
+     },
+     "baseAmount": 13,
+     "baseUnit": "g",
+     "allergens": []
+    }
+   ],
+   "perServing": {
+    "kcal": 620,
+    "proteinG": 43,
+    "carbsG": 65,
+    "fatG": 19
+   },
+   "nutrientsPerServing": {
+    "fiber": 2.1,
+    "saturated-fat": 11,
+    "sodium": 310
+   },
+   "partialNutrients": [
+    "sodium"
+   ],
+   "instructions": "1. Doure a cebola no azeite. 2. Junte o frango em cubos e o curry. 3. Acrescente o leite de coco e cozinhe 15 min. 4. Sirva com o arroz.",
+   "allergens": [
+    "milk"
+   ],
+   "notForDiets": [
+    "vegetarian",
+    "vegan"
+   ],
+   "createdBy": "marina"
+  },
+  {
+   "recipeId": "receita-omelete-de-legumes",
+   "name": "Omelete de legumes",
+   "servings": 2,
+   "meals": [
+    "breakfast"
+   ],
+   "prepMinutes": 15,
+   "ingredients": [
+    {
+     "foodId": "alimento-ovo",
+     "measureId": "medida-ovo",
+     "name": "Ovo",
+     "measureName": "unit",
+     "quantity": 4,
+     "values": {
+      "kcal": 286,
+      "proteinG": 26,
+      "carbsG": 1.4,
+      "fatG": 19
+     },
+     "baseAmount": 200,
+     "baseUnit": "g",
+     "allergens": [
+      "egg"
+     ]
+    },
+    {
+     "foodId": "alimento-azeite",
+     "measureId": "medida-colher-azeite",
+     "name": "Azeite",
+     "measureName": "colher de sopa",
+     "quantity": 1,
+     "values": {
+      "kcal": 115,
+      "proteinG": 0,
+      "carbsG": 0,
+      "fatG": 13
+     },
+     "baseAmount": 13,
+     "baseUnit": "g",
+     "allergens": []
+    },
+    {
+     "foodId": "alimento-cebola",
+     "measureId": "gram",
+     "name": "Cebola",
+     "measureName": "gram",
+     "quantity": 100,
+     "values": {
+      "kcal": 40,
+      "proteinG": 1.1,
+      "carbsG": 9,
+      "fatG": 0.1
+     },
+     "baseAmount": 100,
+     "baseUnit": "g",
+     "allergens": []
+    }
+   ],
+   "perServing": {
+    "kcal": 410,
+    "proteinG": 27,
+    "carbsG": 6,
+    "fatG": 31
+   },
+   "nutrientsPerServing": {},
+   "partialNutrients": [],
+   "allergens": [
+    "egg"
+   ],
+   "notForDiets": [],
+   "createdBy": "guilherme"
+  },
+  {
+   "recipeId": "receita-feijoada",
+   "name": "Feijoada",
+   "servings": 8,
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "prepMinutes": 180,
+   "ingredients": [
+    {
+     "foodId": "alimento-cebola",
+     "measureId": "medida-cebola-grande",
+     "name": "Cebola",
+     "measureName": "large",
+     "quantity": 2,
+     "values": {
+      "kcal": 140,
+      "proteinG": 3.9,
+      "carbsG": 31.5,
+      "fatG": 0.4
+     },
+     "baseAmount": 350,
+     "baseUnit": "g",
+     "allergens": []
+    }
+   ],
+   "perServing": {
+    "kcal": 810,
+    "proteinG": 48,
+    "carbsG": 62,
+    "fatG": 40
+   },
+   "nutrientsPerServing": {},
+   "partialNutrients": [],
+   "allergens": [],
+   "notForDiets": [],
+   "createdBy": "guilherme"
+  },
+  {
+   "recipeId": "receita-salada-de-grao-de-bico",
+   "name": "Salada de grão-de-bico",
+   "servings": 3,
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "prepMinutes": 20,
+   "ingredients": [
+    {
+     "foodId": "alimento-cebola",
+     "measureId": "gram",
+     "name": "Cebola",
+     "measureName": "gram",
+     "quantity": 150,
+     "values": {
+      "kcal": 60,
+      "proteinG": 1.7,
+      "carbsG": 13.5,
+      "fatG": 0.2
+     },
+     "baseAmount": 150,
+     "baseUnit": "g",
+     "allergens": []
+    }
+   ],
+   "perServing": {
+    "kcal": 350,
+    "proteinG": 14,
+    "carbsG": 45,
+    "fatG": 12
+   },
+   "nutrientsPerServing": {},
+   "partialNutrients": [],
+   "allergens": [],
+   "notForDiets": [],
+   "createdBy": "guilherme"
+  }
+ ]
+}

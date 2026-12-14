@@ -95,6 +95,12 @@
                 "maxLength": 64,
                 "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
               },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida do alimento em que o ingrediente foi informado (id de uma medida do alimento ou universal, como `gram` ou `tablespoon`); o formulário de edição a mantém (DEC-103)."
+              },
               "name": {
                 "type": "string",
                 "minLength": 1,
@@ -171,6 +177,18 @@
                   "mL"
                 ],
                 "description": "Unidade de `baseAmount`."
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "Alérgeno do ART-RESTRICOES."
+                },
+                "minItems": 0,
+                "maxItems": 11,
+                "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-103)."
               }
             },
             "required": [
@@ -285,6 +303,15 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Membro que cadastrou (ULID)."
+        },
+        "menuWeeks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxItems": 60,
+          "description": "Segundas-feiras das semanas ainda não encerradas cujo cardápio usa a receita (RF-ALI-RECEITA-004 C02 e RF-ALI-RECEITA-005 C02; DEC-105). Vazio quando não está em nenhum cardápio."
         }
       },
       "required": [

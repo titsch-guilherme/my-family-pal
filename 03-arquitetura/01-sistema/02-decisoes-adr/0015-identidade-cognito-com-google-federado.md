@@ -81,6 +81,8 @@ Respostas do responsável na revisão da iteração 05. **Não mudam a decisão 
 
 ### Contas nativas e vínculo de contas — direção para o backlog (PQ-059, não implementado)
 
+> **Detalhado pelo [ADR-0071](0071-login-por-email-e-senha-atras-de-toggle.md) (proposto, 2026-12-14)** para e-mail e senha e para o vínculo do Google; criar senha para usuário Google segue nesta direção, no backlog.
+
 - **Pool com IdP nativo + federado.** O mesmo User Pool passa a aceitar usuários nativos (e-mail e senha, com verificação de e-mail) além do Google. Exige envio de e-mail pelo Cognito via Amazon SES (o e-mail padrão do Cognito tem cota baixa), o que hoje não existe em [`06-integracoes`](../06-integracoes/README.md), e políticas de senha/MFA no RNF de segurança.
 - **Vincular Google a usuário existente.** No primeiro login com Google, o Pre sign-up (`PreSignUp_ExternalProvider`) encontra um usuário nativo com o mesmo e-mail **verificado** e chama `AdminLinkProviderForUser`, ligando a identidade Google ao usuário nativo; o login passa a devolver o mesmo `sub` e o mesmo `userId`.
 - **Criar senha para usuário Google.** Um usuário puramente federado não tem senha no Cognito. A senha exige criar um usuário nativo com o mesmo e-mail e vincular a ele a identidade Google; como o Cognito só vincula uma identidade federada que ainda não existe como usuário no pool, o usuário federado atual precisa ser recriado/removido no processo.

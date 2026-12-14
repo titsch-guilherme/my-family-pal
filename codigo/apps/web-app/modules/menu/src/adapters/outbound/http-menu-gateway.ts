@@ -1,0 +1,85 @@
+// HTTP adapter of MenuGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
+// role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
+
+import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import type { Member, MemberRestrictions, MenuContext, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
+import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
+
+interface MyContext {
+  readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: string; readonly role: string | null } | null;
+}
+interface MemberItem {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
+  readonly status?: string;
+}
+interface RecipeItem {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly meals: RecipeOption['meals'];
+  readonly perServing: { readonly kcal: number };
+}
+interface RecipeDetail {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly meals: RecipeInfo['meals'];
+  readonly allergens: ReadonlyArray<string>;
+  readonly notForDiets: ReadonlyArray<string>;
+  readonly ingredients: ReadonlyArray<{ readonly name: string; readonly allergens?: ReadonlyArray<string> }>;
+}
+
+export function createHttpMenuGateway(http: HttpClient): MenuGateway {
+  const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
+  const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
+    try {
+      return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
+    } catch (error) {
+      const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
+      throw code ? new MenuError(code) : error;
+    }
+  };
+
+  return {
+    async getContext(call) {
+      const me = await get<MyContext>('family', 'GetMyContext', {}, call);
+      if (!me.family) return null;
+      const { familyId, memberId, kind, role } = me.family;
+      let members: Member[] = [];
+      try {
+        const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        members = page.items.filter((m) => (m.status ?? 'active') === 'active').map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));
+      } catch {
+        // Names decorate the servings and the coverage; the menu works without them.
+      }
+      const context: MenuContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, members };
+      return context;
+    },
+    getWeeklyMenu: async (familyId, weekStart, call) => (await get<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { familyId, weekStart }, call)).menu,
+    generateMenu: (familyId, weekStart, options) =>
+      send<{ menuId: string; warnings: string[] }>('GenerateWeeklyMenu', { familyId, weekStart, replaceExisting: options.replaceExisting, options: { includeLateSnack: options.includeLateSnack } }),
+    updateMeal: async (familyId, menuId, input) => void (await send('UpdateMenuMeal', { familyId, menuId, ...input })),
+    approveMenu: async (familyId, menuId) => void (await send('ApproveWeeklyMenu', { familyId, menuId })),
+    duplicateMeal: async (familyId, menuId, from, to) => void (await send('DuplicateMeal', { familyId, menuId, from, to })),
+    duplicateWeek: async (familyId, sourceWeekStart, targetWeekStart, replaceExisting) =>
+      void (await send('DuplicateWeeklyMenu', { familyId, sourceWeekStart, targetWeekStart, replaceExisting })),
+    async listRecipes(familyId, call) {
+      const out: RecipeOption[] = [];
+      let cursor: string | undefined;
+      do {
+        const page = await get<{ items: RecipeItem[]; nextCursor: string | null }>('nutrition', 'SearchRecipes', cursor ? { familyId, cursor } : { familyId }, call);
+        out.push(...page.items.map((r) => ({ recipeId: r.recipeId, name: r.name, meals: r.meals, kcal: r.perServing.kcal })));
+        cursor = page.nextCursor ?? undefined;
+      } while (cursor && out.length < 500);
+      return out;
+    },
+    async getRecipe(familyId, recipeId, call) {
+      const r = await get<RecipeDetail>('nutrition', 'GetRecipe', { familyId, recipeId }, call);
+      const allergenSources: Record<string, string[]> = {};
+      for (const i of r.ingredients) for (const a of i.allergens ?? []) (allergenSources[a] ??= []).push(i.name);
+      return { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources };
+    },
+    getRestrictions: (familyId, memberId, call) => get<MemberRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),
+  };
+}

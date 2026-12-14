@@ -35,6 +35,14 @@ export const routes = {
   home: {
     root: () => '/home',
   },
+  /** Food diary of a member (module 02, mounted by `foods`): `?member=` picks whose diary, `?date=` the day. */
+  diary: {
+    root: (memberId?: string) => forMember('/diary', memberId),
+    /** Member's macro targets (RF-ALI-MACRO-*). */
+    targets: (memberId?: string) => forMember('/diary/targets', memberId),
+    /** Member's diet and allergies (RF-ALI-RESTRICAO-*). */
+    restrictions: (memberId?: string) => forMember('/diary/restrictions', memberId),
+  },
   foods: {
     root: () => '/foods',
     food: (foodId: string) => `/foods/${seg(foodId)}`,
@@ -43,8 +51,12 @@ export const routes = {
     root: () => '/recipes',
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
   },
+  /** Weekly menu (module 02): `?week=` (a Monday) and `?day=` pick what the screen shows. */
   menu: {
     root: () => '/menu',
+    week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
+    /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
+    today: () => '/menu/today',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),

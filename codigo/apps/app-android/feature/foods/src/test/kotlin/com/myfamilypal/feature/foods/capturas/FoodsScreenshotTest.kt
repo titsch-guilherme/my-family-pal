@@ -1,0 +1,248 @@
+package com.myfamilypal.feature.foods.capturas
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.feature.foods.FoodsScreens
+import com.myfamilypal.feature.foods.FoodsWorld
+import com.myfamilypal.feature.foods.UNKNOWN_CODE
+import com.myfamilypal.feature.foods.YOGURT_CODE
+import com.myfamilypal.feature.foods.fake.FakePersona
+import com.myfamilypal.feature.foods.noTarget
+import com.myfamilypal.feature.foods.openFood
+import com.myfamilypal.feature.foods.openReader
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Native captures of module 02 on Android (ADR-0044): every Diário, Adicionar alimento, Meta nutricional, Restrições and
+ * Alimentos state of the roteiro with the in-memory gateway seeded as the prototypes (Guilherme, Marina and Lia; "now" =
+ * 12 Dec, 16:10), inside the app frame with Alimentação selected, in compact, medium, expanded and large, light and dark.
+ * The same states as the iOS FoodsSnapshotTests. Records build/outputs/roborazzi/and-<id>-<size>[-escuro].png with
+ * `-Proborazzi.test.record=true`.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
+    private val compose = createComposeRule()
+
+    @get:Rule
+    val regras: RuleChain = RuleChain.outerRule(QualifiersRule(v)).around(compose)
+
+    @Test
+    fun captura() {
+        val persona = if (v.caso.id == "alimentos-vazio-familia") FakePersona.EmptyFamily else FakePersona.Adult
+        val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
+        v.caso.roteiro(s)
+        Moldura.gravar(compose, v)
+    }
+
+    companion object {
+        private const val ARROZ = "alimento-arroz-branco-cozido"
+        private const val PAO_DE_QUEIJO = "alimento-pao-de-queijo-da-vo"
+        private const val CURRY = "receita-frango-ao-curry-com-arroz"
+
+        private fun diario(rf: String, id: String, abas: Boolean = true, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, abas, roteiro)
+        private fun adicionar(rf: String, id: String, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, false, roteiro)
+        private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
+
+        private fun FoodsScreens.escolherDois() {
+            add(meal = "breakfast")
+            tap("Escolher Iogurte natural integral")
+            tap("Escolher Granola")
+        }
+
+        val casos: List<Caso<FoodsScreens>> = listOf(
+            // ------------------------------------------------------------------ Diário
+            diario("RF-ALI-DIARIO-001", "diario-hoje") { diary() },
+            diario("RF-ALI-DIARIO-015", "diario-menu-add") {
+                diary()
+                clickLast("Adicionar")
+            },
+            diario("RF-ALI-DIARIO-016", "diario-refeicao", abas = false) { meal("breakfast") },
+            diario("RF-ALI-DIARIO-008", "diario-item-acoes") {
+                diary()
+                click("Requeijão")
+            },
+            diario("RF-ALI-DIARIO-008", "diario-editar") {
+                diary()
+                click("Requeijão")
+                click("Alterar quantidade, medida ou refeição")
+            },
+            diario("RF-ALI-DIARIO-008", "diario-removido") {
+                diary()
+                click("Requeijão")
+                click("Remover")
+            },
+            diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
+                diary()
+                click("Comi o planejado")
+            },
+            diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
+                diary()
+                clickAt("Copiar de outro dia", 2)
+            },
+            diario("RF-ALI-DIARIO-010", "diario-copiado") {
+                diary()
+                clickAt("Copiar de outro dia", 0)
+                click("Ontem · Café da manhã", substring = true)
+            },
+            diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
+            diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
+            diario("RF-ALI-DIARIO-014", "diario-acima") {
+                world.state.diary.aboveTarget()
+                diary(member = "marina")
+            },
+            diario("RF-ALI-DIARIO-012", "diario-nutrientes", abas = false) { nutrients() },
+            diario("RF-ALI-DIARIO-011", "diario-marina") { diary(member = "marina") },
+            diario("RF-ALI-DIARIO-011", "diario-lia") { diary(member = "lia") },
+            diario("RF-ALI-DIARIO-001", "diario-mais-acoes") {
+                diary()
+                tap("Mais ações")
+            },
+            // ------------------------------------------------------------------ Adicionar alimento
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "breakfast") },
+            adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-resultados") {
+                add(meal = "breakfast")
+                type("Buscar alimento ou receita", "iogurte")
+            },
+            adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos") {
+                add(meal = "breakfast")
+                click("Favoritos")
+            },
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
+                escolherDois()
+                click("Escolhidos (2)")
+            },
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-descartar") {
+                escolherDois()
+                tap("Voltar")
+            },
+            diario("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
+                add(meal = "breakfast")
+                click("Maçã")
+                clickLast("Registrar")
+                diary()
+            },
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
+                add(meal = "breakfast")
+                click("Cadastrar")
+            },
+            adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-sem-resultado") {
+                add(meal = "breakfast")
+                type("Buscar alimento ou receita", "xyzw")
+            },
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
+                add(meal = "afternoon_snack")
+                openFood("iogurte", "Iogurte natural integral")
+            },
+            adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido") {
+                add(meal = "afternoon_snack")
+                openFood("suco", "Suco de laranja")
+            },
+            adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
+            adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
+                add(meal = "breakfast")
+                openFood("iogurte", "Iogurte natural integral")
+                clickLast("Registrar")
+            },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-digitar-codigo") {
+                openReader(meal = "breakfast")
+                click("Digitar o código")
+                type("Código de barras", YOGURT_CODE)
+            },
+            adicionar("RF-ALI-ALIMENTO-008", "adicionar-alimento-nao-encontrado") {
+                openReader(meal = "breakfast")
+                world.reader.read(UNKNOWN_CODE)
+                idle()
+            },
+            adicionar("RF-ALI-DIARIO-007", "adicionar-alimento-calorias-rapidas") {
+                add(meal = "breakfast")
+                click("Calorias rápidas")
+            },
+            // ------------------------------------------------------------------ Meta nutricional
+            adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
+            adicionar("RF-ALI-MACRO-001", "meta-nutricional-sem") { noTarget().targets() },
+            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") { targetsEdit() },
+            adicionar("RF-ALI-MACRO-009", "meta-nutricional-percentual") {
+                targetsEdit()
+                click("Calorias e %")
+            },
+            // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
+            adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
+            adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
+            adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") { targets(member = "lia") },
+            adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
+            adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
+            adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
+                targets()
+                click("Remover a meta")
+            },
+            // ------------------------------------------------------------------ Restrições
+            adicionar("RF-ALI-RESTRICAO-001", "restricoes-ver") { restrictions() },
+            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") { diet() },
+            adicionar("RF-ALI-RESTRICAO-002", "restricoes-alergias") { allergies() },
+            adicionar("RF-ALI-RESTRICAO-002", "restricoes-salvo") {
+                val r = world.state.diary.restrictions.getValue("guilherme")
+                diet().save(r.diet, r.restrictions)
+                idle()
+                restrictions()
+            },
+            adicionar("RF-ALI-RESTRICAO-003", "restricoes-dependente") { restrictions(member = "lia") },
+            // ------------------------------------------------------------------ Alimentos
+            alimentos("RF-ALI-ALIMENTO-001", "alimentos-lista", abas = true) { list() },
+            alimentos("RF-ALI-ALIMENTO-001", "alimentos-vazio-familia", abas = true) { list() },
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-base") { detail(ARROZ) },
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado") {
+                detail(ARROZ)
+                click("Adicionar ao catálogo da família")
+                detail(ARROZ)
+            },
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
+                detail(PAO_DE_QUEIJO)
+                tap("Mais ações")
+            },
+            alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias, kcal", "340")
+                type("Carboidrato, g", "52")
+                type("Proteína, g", "5")
+                type("Gordura, g", "12")
+            },
+            alimentos("RF-ALI-ALIMENTO-016", "alimentos-criar-porcao") {
+                form()
+                click("Por porção do rótulo")
+                type("Nome", "Biscoito integral de aveia")
+                type("Código de barras", "7891000100103")
+                type("Porção do rótulo, g", "30")
+                type("Nome da porção", "6 biscoitos")
+                type("Calorias, kcal", "130")
+                type("Carboidrato, g", "20")
+                type("Proteína, g", "3")
+                type("Gordura, g", "4,2")
+            },
+            alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
+                measures(PAO_DE_QUEIJO)
+                type("Equivale a, g", "120")
+                type("Nome", "1 porção da festa")
+            },
+            alimentos("RF-ALI-RESTRICAO-006", "alimentos-alergenos") { allergens(PAO_DE_QUEIJO) },
+            alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
+                detail(PAO_DE_QUEIJO)
+                tap("Mais ações")
+                click("Excluir")
+            },
+        )
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variantes(): List<Array<Any>> = Moldura.variantes(casos)
+    }
+}

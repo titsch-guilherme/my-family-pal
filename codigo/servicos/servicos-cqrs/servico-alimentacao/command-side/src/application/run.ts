@@ -1,0 +1,94 @@
+import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
+import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import { actingMember, assertAdult as assertAdultMember, assertMemberAccess } from '../domain/access.ts';
+import type { DirectoryMember, FamilyDirectory, MemberDirectory } from '../ports/directory.ts';
+import type { DomainEvent } from '../domain/events.ts';
+import { ConcurrentUpdateError, type Clock, type Delete, type IdGenerator, type Put, type WriteStore } from '../ports/write-store.ts';
+
+/** What every command receives from the HTTP adapter. */
+export interface CommandEnvelope {
+  readonly actor: Actor;
+  readonly correlationId: string;
+  readonly traceparent: string;
+  readonly idempotency: IdempotencyContext;
+}
+
+export interface RunDeps {
+  readonly store: WriteStore;
+  readonly clock: Clock;
+  readonly ids: IdGenerator;
+  /** The service's own projection of the family (DEC-070 item 5): the authority on who is a member and of which kind. */
+  readonly directory: MemberDirectory;
+}
+
+/** What a use case decides from fresh state: records to write or delete, events and the result. */
+export interface Plan {
+  readonly puts?: ReadonlyArray<Put>;
+  readonly deletes?: ReadonlyArray<Delete>;
+  readonly events: ReadonlyArray<DomainEvent>;
+  readonly aggregateId: string;
+  readonly result?: unknown;
+}
+
+const MAX_ATTEMPTS = 3;
+
+const assertPerson = (actor: Actor) => {
+  if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
+};
+
+/**
+ * Adult of the family (RN-ALI-ALIMENTO-002 and the module's permission table), decided on the service's projection of
+ * the family: a removed member or one who became a dependent loses access at once, not when the token expires. The
+ * assistant acts with the user's capabilities.
+ */
+export async function adultMember(deps: RunDeps, actor: Actor, familyId: string): Promise<DirectoryMember> {
+  assertPerson(actor);
+  const member = actingMember(await deps.directory.get(familyId), actor.userId);
+  assertAdultMember(member);
+  return member;
+}
+
+/** Acting member and target member for a member's own data (diary, targets, restrictions, favorites). */
+export async function memberAccess(
+  deps: RunDeps,
+  actor: Actor,
+  familyId: string,
+  targetMemberId: string,
+): Promise<{ readonly actor: DirectoryMember; readonly target: DirectoryMember; readonly directory: FamilyDirectory }> {
+  assertPerson(actor);
+  const directory = await deps.directory.get(familyId);
+  const acting = actingMember(directory, actor.userId);
+  return { actor: acting, target: assertMemberAccess(directory as FamilyDirectory, acting, targetMemberId), directory: directory as FamilyDirectory };
+}
+
+/**
+ * Runs one command: `decide` reads fresh state and returns the plan; the store commits state + outbox +
+ * idempotency in one transaction. A concurrent change of the same record is retried on fresh state.
+ */
+export async function run(deps: RunDeps, envelope: CommandEnvelope, decide: () => Promise<Plan>): Promise<CommandOutput> {
+  for (let attempt = 1; ; attempt += 1) {
+    const plan = await decide();
+    const output: CommandOutput = {
+      aggregateId: plan.aggregateId,
+      ...(plan.result === undefined ? {} : { result: plan.result }),
+    };
+    try {
+      await deps.store.commit({
+        puts: plan.puts ?? [],
+        deletes: plan.deletes ?? [],
+        events: plan.events,
+        meta: {
+          correlationId: envelope.correlationId,
+          traceparent: envelope.traceparent,
+          causationId: envelope.idempotency.key,
+          actorType: envelope.actor.type,
+        },
+        idempotency: envelope.idempotency.recordFor(output),
+      });
+      return output;
+    } catch (error) {
+      if (!(error instanceof ConcurrentUpdateError)) throw error;
+      if (attempt >= MAX_ATTEMPTS) throw new ConflictError('Another change happened at the same time; try again.', 'concurrent-update');
+    }
+  }
+}

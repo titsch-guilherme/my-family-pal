@@ -1,28 +1,35 @@
-// Composition of the foods module. While there is no HTTP contract: the fake adapter in the local build, an empty
-// repository in the dev and prod artifacts (ADR-0067).
+// Composition of the foods module: picks the gateway (HTTP, or the fake of the local build with the `dev.fakeAdapters`
+// flag, ADR-0067) and the clock. Only this layer knows adapters and the domain at the same time.
 
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createListFoods, type ListFoods } from '../application/list-foods.ts';
-import type { FoodRepository } from '../domain/food-repository.ts';
-import { localRepository } from './local-adapters.local.ts';
+import { createHttpFoodsGateway } from '../adapters/outbound/http-foods-gateway.ts';
+import type { FoodsGateway } from '../domain/foods-gateway.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP contract yet: outside the local build the module shows its empty state (ADR-0067). */
-const EMPTY: FoodRepository = { list: async () => [] };
+const FoodsContext = createContext<FoodsGateway | null>(null);
+/** Clock of the screens: the real one, or the example data's "today" with the fake of the local build. */
+const ClockContext = createContext<() => Date>(() => new Date());
 
-export interface FoodsUseCases {
-  readonly listFoods: ListFoods;
+export function FoodsDependenciesProvider(props: { readonly gateway?: FoodsGateway; readonly now?: () => Date; readonly children?: ReactNode }) {
+  const outer = useContext(FoodsContext);
+  const outerClock = useContext(ClockContext);
+  const http = useHttpClient('api');
+  const fakes = useLocalAdapters();
+  const { gateway, now } = props;
+  const value = useMemo(() => (!gateway && outer ? outer : (gateway ?? (fakes ? fakes.gateway() : createHttpFoodsGateway(http)))), [gateway, outer, fakes, http]);
+  const clock = now ?? (!gateway && outer ? outerClock : (fakes?.now ?? outerClock));
+  return (
+    <ClockContext.Provider value={clock}>
+      <FoodsContext.Provider value={value}>{props.children}</FoodsContext.Provider>
+    </ClockContext.Provider>
+  );
 }
 
-const FoodsContext = createContext<FoodsUseCases | null>(null);
+export const useNow = () => useContext(ClockContext);
 
-export function FoodsDependenciesProvider(props: { readonly repository?: FoodRepository; readonly children?: ReactNode }) {
-  const { repository } = props;
-  const useCases = useMemo(() => ({ listFoods: createListFoods({ repository: repository ?? localRepository?.() ?? EMPTY }) }), [repository]);
-  return <FoodsContext.Provider value={useCases}>{props.children}</FoodsContext.Provider>;
-}
-
-export function useFoodsUseCases(): FoodsUseCases {
+export function useFoodsGateway(): FoodsGateway {
   const value = useContext(FoodsContext);
-  if (!value) throw new Error('FoodsDependenciesProvider ausente');
+  if (!value) throw new Error('FoodsDependenciesProvider is missing');
   return value;
 }

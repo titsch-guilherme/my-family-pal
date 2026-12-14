@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-005-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -98,15 +98,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | falta |
-| AdicionarAlimento | `mfp-fab` | `floating` | `MfpFab` | falta |
+| AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | ✓ |
+| AdicionarAlimento | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| AdicionarAlimento | `mfp-food-item` | `selected` | `MfpFoodItem` | falta |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `MfpFoodItem` | ✓ |
 | AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `MfpIconButton` | ✓ |
 | AdicionarAlimento | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| AdicionarAlimento | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| AdicionarAlimento | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | AdicionarAlimento | `mfp-scanner` | — | `MfpScanner` | falta |
 | AdicionarAlimento | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
@@ -120,15 +120,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
-| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
-| Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
+| Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
-| Diario | `mfp-meal-log` | — | `MfpMealLog` | falta |
+| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
+| Diario | `mfp-meal-log` | — | `MfpMealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Diario | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
@@ -145,14 +145,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-chip` | — | `MfpChip` | ✓ |
 | Receitas | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Receitas | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| Receitas | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Receitas | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Receitas | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -350,4 +350,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Diario` (17e9d37d→c656e297); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

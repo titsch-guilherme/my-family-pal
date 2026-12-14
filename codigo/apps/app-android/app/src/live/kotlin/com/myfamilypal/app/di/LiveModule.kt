@@ -18,9 +18,16 @@ import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
-import com.myfamilypal.feature.foods.domain.FoodRepository
-import com.myfamilypal.feature.menu.domain.MenuRepository
-import com.myfamilypal.feature.recipes.domain.RecipeRepository
+import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.FoodsClock
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import java.time.LocalDate
+import java.time.LocalDateTime
+import com.myfamilypal.feature.menu.adapters.outbound.HttpMenuGateway
+import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
@@ -100,21 +107,27 @@ object LiveModule {
     @Provides
     fun provideDayHighlightRepository(): DayHighlightRepository = NoDayHighlights
 
+    /** Alimentação (02): servico-alimentacao por HTTP; o destino fica escondido até o módulo passar no G0. */
+    @Provides
+    @Singleton
+    fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http
+
+    @Provides
+    @Singleton
+    fun provideRecipesGateway(http: HttpRecipesGateway): RecipesGateway = http
+
+    @Provides
+    fun provideFoodsClock(): FoodsClock = FoodsClock { LocalDateTime.now() }
+
     // Sem serviço ainda: portas vazias, e os destinos ficam escondidos (provideAvailableDestinations).
-    @Provides
-    fun provideFoodRepository(): FoodRepository = object : FoodRepository {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
+
 
     @Provides
-    fun provideRecipeRepository(): RecipeRepository = object : RecipeRepository {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
+    @Singleton
+    fun provideMenuGateway(http: HttpMenuGateway): MenuGateway = http
 
     @Provides
-    fun provideMenuRepository(): MenuRepository = object : MenuRepository {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
+    fun provideMenuClock(): MenuClock = MenuClock { LocalDate.now() }
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = object : AssistantGateway {

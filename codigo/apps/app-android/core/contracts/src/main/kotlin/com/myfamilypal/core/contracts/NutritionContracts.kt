@@ -1,0 +1,307 @@
+package com.myfamilypal.core.contracts
+
+import kotlinx.serialization.Serializable
+
+// Contracts of servico-alimentacao (`codigo/contratos/nutrition`, v1): foods, diary, targets, restrictions, recipes
+// and the weekly menu. Written by hand from the schemas until generation (ADR-0018). Enums stay as open Strings.
+
+@Serializable data class MacrosDto(val kcal: Double = 0.0, val proteinG: Double = 0.0, val carbsG: Double = 0.0, val fatG: Double = 0.0)
+
+@Serializable data class MeasureDto(val measureId: String = "", val kind: String, val name: String? = null, val baseAmount: Double)
+
+@Serializable
+data class FoodSummaryDto(
+    val foodId: String,
+    /** `base` | `family` */
+    val source: String,
+    val name: String,
+    val brand: String? = null,
+    val verified: Boolean = false,
+    val defaultMeasure: String? = null,
+    val defaultQuantity: Double? = null,
+    val perDefault: MacrosDto,
+    val baseAmount: Double? = null,
+    /** `g` | `mL` */
+    val baseUnit: String? = null,
+    val nutrients: Map<String, Double>? = null,
+)
+
+@Serializable data class FoodPageDto(val items: List<FoodSummaryDto> = emptyList(), val nextCursor: String? = null)
+
+@Serializable data class SplitDto(val carbs: Int = 0, val protein: Int = 0, val fat: Int = 0)
+
+@Serializable
+data class FoodDetailDto(
+    val foodId: String,
+    val source: String,
+    val name: String,
+    val brand: String? = null,
+    /** `solid` | `liquid` */
+    val state: String = "solid",
+    val category: String? = null,
+    val per100: MacrosDto,
+    val nutrientsPer100: Map<String, Double>? = null,
+    val measures: List<MeasureDto> = emptyList(),
+    val defaultMeasureId: String? = null,
+    val split: SplitDto = SplitDto(),
+    val allergens: List<String>? = null,
+    val notForDiets: List<String>? = null,
+    val verified: Boolean = false,
+    val barcode: String? = null,
+    val createdBy: String? = null,
+    val createdAt: String? = null,
+)
+
+@Serializable data class FoodBasisDto(val kind: String, val servingAmount: Double? = null)
+
+@Serializable data class NewMeasureDto(val kind: String, val baseAmount: Double, val name: String? = null, val measureId: String? = null)
+
+@Serializable
+data class CreateFoodBody(
+    val familyId: String,
+    val name: String,
+    val state: String,
+    val basis: FoodBasisDto,
+    val values: MacrosDto,
+    val brand: String? = null,
+    val barcode: String? = null,
+    val category: String? = null,
+    val nutrients: Map<String, Double>? = null,
+    val measures: List<NewMeasureDto>? = null,
+    val allergens: List<String>? = null,
+    val notForDiets: List<String>? = null,
+)
+
+@Serializable data class FoodIdResult(val foodId: String)
+@Serializable data class AddFoodToFamilyCatalogBody(val familyId: String, val baseFoodId: String, val defaultMeasure: NewMeasureDto? = null)
+@Serializable data class UpdateFoodBody(val familyId: String, val foodId: String, val name: String? = null, val category: String? = null, val values: MacrosDto? = null, val nutrients: Map<String, Double>? = null)
+@Serializable data class FoodRefBody(val familyId: String, val foodId: String)
+@Serializable data class AddFoodMeasureBody(val familyId: String, val foodId: String, val measure: NewMeasureDto)
+@Serializable data class SetFoodAllergensBody(val familyId: String, val foodId: String, val allergens: List<String>, val notForDiets: List<String>)
+
+// ------------------------------------------------------------------------------------------------ diary
+
+@Serializable
+data class DiaryEntryDto(
+    val entryId: String,
+    val meal: String,
+    /** `food` | `recipe` | `quick` | `planned` */
+    val kind: String,
+    val name: String,
+    val values: MacrosDto,
+    val recordedBy: String = "",
+    val recordedAt: String = "",
+    val sourceId: String? = null,
+    val quantity: Double? = null,
+    val measureName: String? = null,
+    val measureId: String? = null,
+    val nutrients: Map<String, Double>? = null,
+    val warnings: List<String>? = null,
+    val baseAmount: Double? = null,
+    val baseUnit: String? = null,
+)
+
+@Serializable data class PercentDto(val carbs: Int, val protein: Int, val fat: Int)
+
+@Serializable
+data class TargetsDto(
+    val kcal: Double? = null,
+    val proteinG: Double? = null,
+    val carbsG: Double? = null,
+    val fatG: Double? = null,
+    /** `grams` | `percent` */
+    val mode: String = "grams",
+    val percent: PercentDto? = null,
+    val origin: String? = null,
+)
+
+@Serializable data class KcalRangeDto(val minKcal: Double, val maxKcal: Double)
+@Serializable data class MealSummaryDto(val meal: String, val totalKcal: Double = 0.0, val range: KcalRangeDto? = null, val status: String? = null)
+@Serializable data class PlannedMealDto(val meal: String, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double)
+
+@Serializable
+data class FoodDiaryDto(
+    val date: String,
+    val entries: List<DiaryEntryDto> = emptyList(),
+    val totals: MacrosDto = MacrosDto(),
+    val targets: TargetsDto? = null,
+    val remainingKcal: Double? = null,
+    val meals: List<MealSummaryDto> = emptyList(),
+    val nutrients: Map<String, Double>? = null,
+    val partialNutrients: List<String>? = null,
+    val estimated: Boolean? = null,
+    val plannedMeals: List<PlannedMealDto>? = null,
+)
+
+@Serializable
+data class QuickItemDto(
+    val itemKind: String,
+    val itemId: String,
+    val name: String,
+    val values: MacrosDto,
+    val verified: Boolean? = null,
+    val lastQuantity: Double? = null,
+    val lastMeasureId: String? = null,
+    val measureName: String? = null,
+    val baseAmount: Double? = null,
+    val baseUnit: String? = null,
+    val nutrients: Map<String, Double>? = null,
+)
+
+@Serializable data class RecentAndFavoritesDto(val recent: List<QuickItemDto> = emptyList(), val favorites: List<QuickItemDto> = emptyList())
+
+@Serializable data class LogItemDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double? = null, val quickName: String? = null, val quick: MacrosDto? = null)
+@Serializable data class LogFoodBody(val familyId: String, val memberId: String, val date: String, val meal: String, val items: List<LogItemDto>)
+@Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
+@Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
+@Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
+@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String)
+@Serializable data class CopyDiaryMealBody(val familyId: String, val memberId: String, val fromDate: String, val fromMeal: String, val toDate: String, val toMeal: String)
+@Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
+
+@Serializable data class TargetsHistoryItemDto(val targets: TargetsDto, val changedBy: String = "", val changedAt: String = "")
+@Serializable data class MemberTargetsDto(val targets: TargetsDto? = null, val staleSuggestion: Boolean = false, val history: List<TargetsHistoryItemDto>? = null)
+@Serializable data class SetMemberMacroTargetsBody(val familyId: String, val memberId: String, val targets: TargetsDto)
+@Serializable data class MemberRefNutritionBody(val familyId: String, val memberId: String)
+
+@Serializable data class DietaryRestrictionsDto(val diet: String? = null, val restrictions: List<String> = emptyList(), val excludedAllergens: List<String> = emptyList())
+@Serializable data class SetDietaryRestrictionsBody(val familyId: String, val memberId: String, val diet: String?, val restrictions: List<String>)
+
+// ---------------------------------------------------------------------------------------------- recipes
+
+@Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null)
+@Serializable data class RecipePageDto(val items: List<RecipeItemDto> = emptyList(), val nextCursor: String? = null)
+
+@Serializable
+data class RecipeIngredientDto(
+    val foodId: String,
+    val measureId: String? = null,
+    val name: String,
+    val measureName: String? = null,
+    val quantity: Double,
+    val values: MacrosDto,
+    val baseAmount: Double? = null,
+    val baseUnit: String? = null,
+    val allergens: List<String>? = null,
+)
+
+@Serializable
+data class RecipeDetailDto(
+    val recipeId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String>? = null,
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val perServing: MacrosDto,
+    val nutrientsPerServing: Map<String, Double>? = null,
+    val partialNutrients: List<String>? = null,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+    val allergens: List<String>? = null,
+    val notForDiets: List<String>? = null,
+    val createdBy: String? = null,
+    val menuWeeks: List<String>? = null,
+)
+
+@Serializable data class IngredientInputDto(val foodId: String, val measureId: String, val quantity: Double)
+
+@Serializable
+data class CreateRecipeBody(
+    val familyId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String>,
+    val ingredients: List<IngredientInputDto>,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+)
+
+@Serializable
+data class UpdateRecipeBody(
+    val familyId: String,
+    val recipeId: String,
+    val name: String? = null,
+    val servings: Int? = null,
+    val meals: List<String>? = null,
+    val ingredients: List<IngredientInputDto>? = null,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+)
+
+@Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
+@Serializable data class RecipeIdResult(val recipeId: String)
+
+// ------------------------------------------------------------------------------------------------- menu
+
+@Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
+@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto)
+@Serializable data class CoveragePercentDto(val kcal: Double = 0.0, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
+@Serializable data class CoverageDto(val memberId: String, val date: String, val percent: CoveragePercentDto)
+
+@Serializable
+data class WeeklyMenuDto(
+    val menuId: String,
+    val weekStart: String,
+    val status: String,
+    val includeLateSnack: Boolean? = null,
+    val approvedAt: String? = null,
+    val meals: List<MenuMealDto> = emptyList(),
+    val coverage: List<CoverageDto> = emptyList(),
+    val warnings: List<String>? = null,
+)
+
+@Serializable data class WeeklyMenuResponse(val menu: WeeklyMenuDto? = null)
+@Serializable data class GenerateMenuOptionsDto(val includeLateSnack: Boolean)
+@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto)
+@Serializable data class GenerateWeeklyMenuResult(val menuId: String = "", val warnings: List<String> = emptyList())
+@Serializable data class MenuSlotDto(val date: String, val meal: String)
+@Serializable data class ServingChangeDto(val memberId: String, val servings: Double)
+@Serializable data class UpdateMenuMealBody(val familyId: String, val menuId: String, val date: String, val meal: String, val recipeId: String? = null, val servings: List<ServingChangeDto>? = null)
+@Serializable data class ApproveWeeklyMenuBody(val familyId: String, val menuId: String)
+@Serializable data class DuplicateMealBody(val familyId: String, val menuId: String, val from: MenuSlotDto, val to: List<MenuSlotDto>)
+@Serializable data class DuplicateWeeklyMenuBody(val familyId: String, val sourceWeekStart: String, val targetWeekStart: String, val replaceExisting: Boolean)
+
+/** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RF-ALI-DIARIO-004). */
+@Serializable data class BarcodeLookupDto(val foodId: String? = null, val canCreate: Boolean)
+
+object NutritionContracts {
+    private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
+    private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
+
+    val searchFoods = q("SearchFoods")
+    val getFood = q("GetFood")
+    val lookupFoodByBarcode = q("LookupFoodByBarcode")
+    val createFood = c("CreateFood")
+    val addFoodToFamilyCatalog = c("AddFoodToFamilyCatalog")
+    val updateFood = c("UpdateFood")
+    val deleteFood = c("DeleteFood")
+    val addFoodMeasure = c("AddFoodMeasure")
+    val setFoodAllergens = c("SetFoodAllergens")
+
+    val getFoodDiary = q("GetFoodDiary")
+    val listRecentAndFavoriteItems = q("ListRecentAndFavoriteItems")
+    val logFood = c("LogFood")
+    val updateDiaryEntry = c("UpdateDiaryEntry")
+    val deleteDiaryEntry = c("DeleteDiaryEntry")
+    val logPlannedMeal = c("LogPlannedMeal")
+    val copyDiaryMeal = c("CopyDiaryMeal")
+    val setFavoriteItem = c("SetFavoriteItem")
+    val getMemberMacroTargets = q("GetMemberMacroTargets")
+    val setMemberMacroTargets = c("SetMemberMacroTargets")
+    val deleteMemberMacroTargets = c("DeleteMemberMacroTargets")
+    val getDietaryRestrictions = q("GetDietaryRestrictions")
+    val setDietaryRestrictions = c("SetDietaryRestrictions")
+
+    val searchRecipes = q("SearchRecipes")
+    val getRecipe = q("GetRecipe")
+    val createRecipe = c("CreateRecipe")
+    val updateRecipe = c("UpdateRecipe")
+    val deleteRecipe = c("DeleteRecipe")
+
+    val getWeeklyMenu = q("GetWeeklyMenu")
+    val generateWeeklyMenu = c("GenerateWeeklyMenu")
+    val updateMenuMeal = c("UpdateMenuMeal")
+    val approveWeeklyMenu = c("ApproveWeeklyMenu")
+    val duplicateMeal = c("DuplicateMeal")
+    val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
+}

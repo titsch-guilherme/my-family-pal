@@ -38,9 +38,10 @@ export const DESTINATIONS: readonly Destination[] = [
     icon: 'menu',
     accent: 'alimentacao',
     mounts: [],
-    // APP-P-03: Menu · Recipes · Foods, opening on Menu.
+    // APP-P-03: Menu · Diary · Recipes · Foods, opening on Menu (ALI-P-35, DIV-014).
     sections: [
       { id: 'menu', moduleId: 'menu', to: routes.menu.root() },
+      { id: 'diary', moduleId: 'foods', to: routes.diary.root() },
       { id: 'recipes', moduleId: 'recipes', to: routes.recipes.root() },
       { id: 'foods', moduleId: 'foods', to: routes.foods.root() },
     ],

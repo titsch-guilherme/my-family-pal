@@ -1,0 +1,32 @@
+package com.myfamilypal.feature.foods
+
+import androidx.compose.ui.test.assertCountEquals
+
+import com.myfamilypal.feature.foods.fake.FakePersona
+import kotlin.test.Test
+
+class RfAliAlimento003Test : FoodsScreenTest() {
+    @Test
+    fun `(RF-ALI-ALIMENTO-003) C01 Detalhes`() {
+        s.detail("alimento-pao-de-queijo-da-vo")
+        s.exists("Pão de queijo da vó")
+        s.exists("Pães e panificados · cadastrado por Marina em 3 de nov", substring = true)
+        s.exists("120")
+        s.exists("1 unidade · 40 g")
+        s.exists("Contém leite")
+        s.exists("Contém ovo")
+        s.exists("Vegetariano")
+        s.exists("Informação nutricional (por 100 g)")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-003) C02 Dependente com conta vinculada`() {
+        val screens = FoodsScreens(compose, FoodsWorld(FakePersona.Dependent))
+        screens.detail("alimento-pao-de-queijo-da-vo")
+        screens.exists("Pão de queijo da vó")
+        // Lia reads the food but has no actions (edit, measures, allergens, delete).
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Mais ações")).assertCountEquals(0)
+        screens.detail("alimento-arroz-branco-cozido")
+        screens.absent("Adicionar ao catálogo da família")
+    }
+}

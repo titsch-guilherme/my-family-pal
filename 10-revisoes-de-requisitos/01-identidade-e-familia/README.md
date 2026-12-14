@@ -16,30 +16,36 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:48:10. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:49:13. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**53 de 54 RFs prontos para desenvolvimento (98.1%)**; 1 artefatos bloqueando.
+**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 54 | 54 | 0 |
+| Requisito | 63 | 63 | 0 |
 | Pergunta em aberto | 21 | 21 | 0 |
-| ADR | 19 | 19 | 0 |
+| ADR | 20 | 20 | 0 |
 | Componente | 18 | 18 | 0 |
 | Tela | 14 | 14 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
+- Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (8 RF)
+- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (4 RF)
+- CMD-ChangePassword (fora do catálogo) — ausente (2 RF)
+- CMD-ConfirmPasswordReset (fora do catálogo) — ausente (2 RF)
+- CMD-SignUpWithPassword (fora do catálogo) — ausente (2 RF)
+- Casos de teste de RF-IDF-SENHA-006 — incoerentes com os cenários (1 RF)
 - Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-13 | 53 / 54 | 98.1% | 1 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
+| 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 | 2026-12-07 | 0 / 44 | 0.0% | 52 | [2026-12-07-auditoria.html](auditorias/2026-12-07-auditoria.html) |
 
@@ -47,6 +53,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r19](revisoes/2026-12-13-r19/) | 2026-12-13 | 2026-12-13 | Guilherme | 54 | 0 | 0 |

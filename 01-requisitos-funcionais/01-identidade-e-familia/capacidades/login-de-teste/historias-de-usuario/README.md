@@ -3,12 +3,12 @@ id: HU-IDF-TESTE
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # historias-de-usuario — login-de-teste
 
-Tela: `Login` (`05-design/telas/3-aprovado/identidade-e-familia/Login/`), com o formulário de teste abaixo do botão "Continuar com Google". O formulário não tem estado no protótipo (recurso de teste da build de dev). Os textos entre aspas são as chaves `intro.test*` do catálogo de textos, mostradas em pt-BR.
+Desde 2026-12-14 (`DEC-350`, ADR-0071), a conta de teste entra pelo login de e-mail e senha do produto ([`autenticacao-email-senha`](../../autenticacao-email-senha/README.md), `RF-IDF-SENHA-003`); esta capacidade fica só com a criação e a limpeza das contas por API, que continuam só em dev.
 
 ### RF-IDF-TESTE-001 — Criar conta de teste por API
 
@@ -65,82 +65,59 @@ Cenário: Teto de contas de teste
 | C05 Senha fraca | id-fam | id-fam | — | — |
 | C06 Teto de contas de teste | id-fam | id-fam | — | — |
 
-### RF-IDF-TESTE-002 — Entrar com e-mail e senha na build de dev
+### RF-IDF-TESTE-002 — Conta de teste entra pelo login de e-mail e senha do produto
 
-**Como** teste automatizado, **quero** entrar no app com o e-mail e a senha da conta de teste, **para** percorrer o produto de verdade sem passar pela tela de login do Google.
+**Como** teste automatizado, **quero** entrar no app com o e-mail e a senha da conta de teste pelo mesmo formulário que as pessoas usam, **para** que o E2E percorra o login de verdade sem passar pela tela do Google.
 
-- Origem: pedido do responsável (2026-12-13, "implementar uma auth de email + password atrás de um toggle, e que fique habilitada apenas na build de dev usando o AppConfig e o Firebase para mobile"). Regras: `RN-IDF-TESTE-005` a `-007`. Fluxo: `FL-IDF-TESTE-02`.
-- Tela: `Login` (formulário de teste, sem estado no protótipo).
+- Origem: pedido do responsável (2026-12-13, "implementar uma auth de email + password atrás de um toggle"); revisto em 2026-12-14 (`DEC-350`): o formulário de teste vira o login do produto (`RF-IDF-SENHA-003`). Regras: `RN-IDF-TESTE-005` a `-007`. Fluxo: `FL-IDF-TESTE-02`.
+- Tela: `Login` (com o toggle ligado, `RF-IDF-SENHA-003`).
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Formulário visível na build de dev com o toggle ligado
-  Dado que o app é a build de dev
-  E que o toggle de interface está ligado (Remote Config nos apps; GetFeatureFlags no web)
-  Quando a pessoa abre a tela de entrada
-  Então vê, abaixo de "Continuar com Google", os campos "E-mail" e "Senha" e o botão "Entrar com e-mail"
-  E vê o aviso "Só para contas de teste neste ambiente."
+Cenário: Mesmo formulário do produto
+  Dado que o ambiente é dev e os toggles estão ligados
+  Quando o teste abre a tela de entrada
+  Então vê o login por e-mail e senha de RF-IDF-SENHA-003
+  E não há formulário nem aviso exclusivos de conta de teste
 
 Cenário: Entrar com a conta de teste
   Dado que existe uma conta de teste criada pelo pré-voo
   Quando o teste preenche o e-mail e a senha e toca em "Entrar com e-mail"
-  Então o app entra com a sessão dessa conta
-  E segue o mesmo caminho do login com Google (termos, primeira família ou Início)
+  Então o app entra com a sessão dessa conta, sem pedir código de confirmação
+  E segue o mesmo caminho de qualquer conta (termos, primeira família ou Início)
 
-Cenário: Sessão igual à do login com Google
+Cenário: Sessão igual à de qualquer conta
   Dado que a conta de teste entrou
   Então as chamadas à API usam um token do mesmo pool, com as mesmas informações de família e papel
-  E sair da conta, renovar a sessão e excluir a conta funcionam como para uma conta Google
-
-Cenário: E-mail ou senha incorretos
-  Quando o teste toca em "Entrar com e-mail" com a senha errada ou um e-mail que não existe
-  Então o app continua na tela de entrada e mostra "E-mail ou senha incorretos."
-  E a mensagem não diz qual dos dois está errado
-
-Cenário: Campos vazios
-  Dado que o e-mail ou a senha está vazio
-  Então o botão "Entrar com e-mail" fica desabilitado
-
-Cenário: Toggle desligado
-  Dado que o toggle de interface está desligado ou não pôde ser lido
-  Quando a pessoa abre a tela de entrada
-  Então vê só "Continuar com Google", como no protótipo
-
-Cenário: Build de prod
-  Dado que o app é a build de prod
-  Então a tela de entrada nunca mostra o formulário de e-mail e senha, qualquer que seja o valor dos toggles
+  E sair da conta, renovar a sessão e excluir a conta funcionam como para qualquer conta
 ```
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | — | — | — | and, ios, web | — |
-| C02 Entrar com a conta de teste | — | web | — | and, ios, web | — |
-| C03 Sessão igual à do login com Google | id-fam | — | — | — | — |
-| C04 E-mail ou senha incorretos | — | web | — | and, ios, web | — |
-| C05 Campos vazios | — | web | — | and, ios, web | — |
-| C06 Toggle desligado | — | web | — | — | o E2E roda em dev com o toggle ligado; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
-| C07 Build de prod | and, ios, web | web | — | — | E2E só roda em dev (ADR-0066); estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C01 Mesmo formulário do produto | — | — | — | and, ios, web | os estados da tela são cobertos por RF-IDF-SENHA-003 |
+| C02 Entrar com a conta de teste | — | — | — | and, ios, web | — |
+| C03 Sessão igual à de qualquer conta | id-fam | id-fam | — | — | — |
 
-### RF-IDF-TESTE-003 — Recusa no servidor fora de dev ou com o toggle desligado
+### RF-IDF-TESTE-003 — Contas de teste só em dev e só com o toggle ligado
 
-**Como** responsável pelo produto, **quero** que o login por senha e a criação de conta por API sejam recusados pelo servidor quando não deveriam existir, **para** que esconder a interface não seja a única proteção.
+**Como** responsável pelo produto, **quero** que a criação e a limpeza de contas de teste por API sejam recusadas pelo servidor quando não deveriam existir, **para** que nenhuma conta escape da verificação de e-mail fora do ambiente de teste.
 
-- Origem: pedido do responsável (2026-12-13, "habilitada apenas na build de dev"); ADR-0066, decisão 3. Regras: `RN-IDF-TESTE-003`, `-004`, `-009`. Fluxo: `FL-IDF-TESTE-01` (E1 e E2).
+- Origem: pedido do responsável (2026-12-13, "habilitada apenas na build de dev"); ADR-0066, decisão 3; revisto em 2026-12-14 (`DEC-350`, ADR-0071): o login por senha passa a existir em prod atrás do toggle; só a API de contas de teste continua restrita a dev. Regras: `RN-IDF-TESTE-003`, `-004`, `-009`. Fluxo: `FL-IDF-TESTE-01` (E1 e E2).
 - Tela: nenhuma.
-- Componentes: servico-identidade-familia.
+- Componentes: servico-identidade-familia, infra.
 
 **Critérios de aceite**
 
 ```gherkin
-Cenário: Prod não tem o caminho
+Cenário: Prod não tem a API de contas de teste
   Dado que o ambiente é prod
   Quando alguém chama CreateTestAccount ou DeleteTestAccount
   Então a rota não existe (404)
-  E o pool de prod recusa qualquer tentativa de login por senha
+  E nenhum usuário do domínio "e2e.my-family-pal.test" pode existir no pool de prod
 
 Cenário: Toggle desligado em dev recusa a criação
   Dado que o ambiente é dev e o toggle "auth.password-sign-in.enabled" está desligado
@@ -152,9 +129,8 @@ Cenário: Toggle desligado em dev recusa o login e a renovação
   Quando ela tenta entrar com e-mail e senha ou renovar a sessão
   Então o servidor recusa a emissão do token
 
-Cenário: Senha só para contas de teste
-  Dado que o toggle está ligado
-  Quando o servidor recebe a criação de um usuário com senha fora do domínio de teste, ou um autocadastro
+Cenário: Domínio de teste só pela API
+  Quando alguém tenta criar pela tela de cadastro uma conta no domínio "e2e.my-family-pal.test"
   Então a criação é recusada
 
 Cenário: Conta Google não é afetada
@@ -166,10 +142,10 @@ Cenário: Conta Google não é afetada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Prod não tem o caminho | infra | id-fam | — | — | — |
+| C01 Prod não tem a API de contas de teste | infra | id-fam | — | — | — |
 | C02 Toggle desligado em dev recusa a criação | — | id-fam | — | — | — |
-| C03 Toggle desligado em dev recusa o login e a renovação | id-fam, infra | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
-| C04 Senha só para contas de teste | id-fam, infra | — | — | — | — |
+| C03 Toggle desligado em dev recusa o login e a renovação | id-fam, infra | and, ios, web | — | — | — |
+| C04 Domínio de teste só pela API | id-fam, infra | — | — | — | — |
 | C05 Conta Google não é afetada | infra | — | — | — | login com Google fora do E2E; os apps não mudam neste RF |
 
 ### RF-IDF-TESTE-004 — Apagar contas de teste

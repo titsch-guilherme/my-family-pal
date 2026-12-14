@@ -1,0 +1,114 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.MemberTargets
+import com.myfamilypal.feature.foods.domain.TargetsInput
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+// Screen state of the member's nutrition settings: the macro target (prototype MetaNutricional) and the diet and
+// allergies (prototype Restricoes). Both are per member: an adult opens any member's, a dependent only her own.
+
+/** Whose settings: the member, the user's context and whether it is the user's own. */
+data class MemberData<T>(val context: FoodsContext, val memberId: String, val data: T) {
+    val self get() = memberId == context.memberId
+    val member get() = context.members.firstOrNull { it.memberId == memberId }
+    val memberName get() = member?.displayName ?: context.memberNames[memberId].orEmpty()
+    val dependent get() = member?.dependent == true
+
+    /** "você" for the user, else the member's name (history and "Última alteração"). */
+    fun who(id: String, you: String) = if (id == context.memberId) you else context.memberNames[id] ?: id
+}
+
+/** Loads one member's data and reloads it when another screen changes it. */
+abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+    private val _state = MutableStateFlow<Load<MemberData<T>>>(Load.Loading)
+    val state: StateFlow<Load<MemberData<T>>> = _state.asStateFlow()
+    private var asked: String? = null
+    private var loaded = false
+
+    protected abstract suspend fun fetch(context: FoodsContext, memberId: String): MfpResult<T>
+
+    init {
+        reloadOnChanges { if (loaded) refresh() }
+    }
+
+    fun load(memberId: String) {
+        if (asked == memberId && loaded) return
+        asked = memberId
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    fun retry() {
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    fun takeNotice() = changes.take()
+
+    protected fun current() = (state.value as? Load.Ready)?.value
+
+    private fun refresh() {
+        viewModelScope.launch {
+            val r = useCases.context()
+            if (r is MfpResult.Failure) {
+                _state.value = Load.Failed(r.error)
+                return@launch
+            }
+            val ctx = (r as MfpResult.Success).value
+            val member = diary.memberOf(ctx, asked)
+            _state.value = when (val d = fetch(ctx, member)) {
+                is MfpResult.Failure -> Load.Failed(d.error)
+                is MfpResult.Success -> Load.Ready(MemberData(ctx, member, d.value)).also { loaded = true }
+            }
+        }
+    }
+}
+
+/** RF-ALI-MACRO-001 to -005, -008, -009, -011. */
+@HiltViewModel
+class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : MemberDataViewModel<MemberTargets>(diary, useCases, changes) {
+    override suspend fun fetch(context: FoodsContext, memberId: String) = diary.gateway.getMemberMacroTargets(context.familyId, memberId, includeHistory = true)
+
+    /** CMD-SetMemberMacroTargets; back to the target, which says it was saved. */
+    fun save(input: TargetsInput) {
+        val s = current() ?: return
+        run({ diary.gateway.setMemberMacroTargets(s.context.familyId, s.memberId, input) }) {
+            changes.changed(FoodsNotice.TargetsSaved)
+            emit(FoodsEffect.Back)
+        }
+    }
+
+    /** CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005). */
+    fun remove() {
+        val s = current() ?: return
+        run({ diary.gateway.deleteMemberMacroTargets(s.context.familyId, s.memberId) }) {
+            changes.changed()
+            emit(FoodsEffect.Snackbar(FoodsNotice.TargetsRemoved))
+        }
+    }
+}
+
+/** RF-ALI-RESTRICAO-001, -002, -003. */
+@HiltViewModel
+class RestrictionsViewModel @Inject constructor(diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : MemberDataViewModel<DietaryRestrictions>(diary, useCases, changes) {
+    override suspend fun fetch(context: FoodsContext, memberId: String) = diary.gateway.getDietaryRestrictions(context.familyId, memberId)
+
+    fun save(diet: String?, restrictions: List<String>) {
+        val s = current() ?: return
+        run({ diary.gateway.setDietaryRestrictions(s.context.familyId, s.memberId, diet, restrictions) }) {
+            changes.changed(FoodsNotice.RestrictionsSaved)
+            emit(FoodsEffect.Back)
+        }
+    }
+}

@@ -8,6 +8,15 @@
     <string name="common_name">Nome</string>
     <string name="workouts_error">Não foi possível carregar. Tente de novo em instantes.</string>
     <string name="common_main_action">Ação principal</string>
+
+    <string name="workouts_title">Saúde</string>
+    <string name="nav_goals">Objetivos</string>
+    <string name="nav_health">Saúde</string>
+    <string name="nav_workouts_section">Treinos</string>
+    <string name="nav_measurements">Medidas</string>
+
+    <string name="navigation_health_sections">Seções de saúde</string>
+
     <string name="common_delete">Excluir</string>
     <string name="common_undo">Desfazer</string>
     <string name="common_continue">Continuar</string>
@@ -18,10 +27,6 @@
     <string name="common_optional">(opcional)</string>
     <string name="common_more_actions">Mais ações</string>
     <string name="common_got_it">Entendi</string>
-
-    <string name="workouts_title">Saúde</string>
-    <string name="nav_goals">Objetivos</string>
-    <string name="nav_health">Saúde</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
     <string name="health_join_and">%1$s e %2$s</string>
@@ -331,9 +336,4 @@
 
     <string name="session_channel_ongoing">Treino em andamento</string>
     <string name="session_channel_rest">Descanso do treino</string>
-
-    <string name="nav_workouts_section">Treinos</string>
-    <string name="nav_measurements">Medidas</string>
-
-    <string name="navigation_health_sections">Seções de saúde</string>
 </resources>

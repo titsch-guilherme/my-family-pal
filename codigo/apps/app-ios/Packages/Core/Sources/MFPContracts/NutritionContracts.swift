@@ -1,0 +1,357 @@
+import Foundation
+
+// Contracts of servico-alimentacao (`codigo/contratos/nutrition`, v1), written by hand from the schemas until
+// generation (ADR-0018), the same shapes as the Android `NutritionContracts.kt`. Enums stay as open Strings: the server
+// may gain new values. Commands answer with their result directly (`{ "foodId": … }`).
+
+public enum NutritionContracts {
+    private static func q(_ name: String) -> String { ContractPath.query(.nutrition, name) }
+    private static func c(_ name: String) -> String { ContractPath.command(.nutrition, name) }
+
+    public static let searchFoods = q("SearchFoods")
+    public static let getFood = q("GetFood")
+    public static let lookupFoodByBarcode = q("LookupFoodByBarcode")
+    public static let createFood = c("CreateFood")
+    public static let addFoodToFamilyCatalog = c("AddFoodToFamilyCatalog")
+    public static let updateFood = c("UpdateFood")
+    public static let deleteFood = c("DeleteFood")
+    public static let addFoodMeasure = c("AddFoodMeasure")
+    public static let setFoodAllergens = c("SetFoodAllergens")
+
+    public static let getFoodDiary = q("GetFoodDiary")
+    public static let listRecentAndFavoriteItems = q("ListRecentAndFavoriteItems")
+    public static let logFood = c("LogFood")
+    public static let updateDiaryEntry = c("UpdateDiaryEntry")
+    public static let deleteDiaryEntry = c("DeleteDiaryEntry")
+    public static let logPlannedMeal = c("LogPlannedMeal")
+    public static let copyDiaryMeal = c("CopyDiaryMeal")
+    public static let setFavoriteItem = c("SetFavoriteItem")
+    public static let getMemberMacroTargets = q("GetMemberMacroTargets")
+    public static let setMemberMacroTargets = c("SetMemberMacroTargets")
+    public static let deleteMemberMacroTargets = c("DeleteMemberMacroTargets")
+    public static let getDietaryRestrictions = q("GetDietaryRestrictions")
+    public static let setDietaryRestrictions = c("SetDietaryRestrictions")
+
+    public static let searchRecipes = q("SearchRecipes")
+    public static let getRecipe = q("GetRecipe")
+    public static let createRecipe = c("CreateRecipe")
+    public static let updateRecipe = c("UpdateRecipe")
+    public static let deleteRecipe = c("DeleteRecipe")
+
+    public static let getWeeklyMenu = q("GetWeeklyMenu")
+    public static let generateWeeklyMenu = c("GenerateWeeklyMenu")
+    public static let updateMenuMeal = c("UpdateMenuMeal")
+    public static let approveWeeklyMenu = c("ApproveWeeklyMenu")
+    public static let duplicateMeal = c("DuplicateMeal")
+    public static let duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
+}
+
+// MARK: - Foods
+
+public struct MacrosDTO: Codable, Equatable, Sendable {
+    public let kcal: Double, proteinG: Double, carbsG: Double, fatG: Double
+    public init(kcal: Double, proteinG: Double, carbsG: Double, fatG: Double) { self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG }
+}
+
+public struct MeasureDTO: Codable, Equatable, Sendable {
+    public let measureId: String, kind: String, name: String?, baseAmount: Double
+}
+
+public struct FoodSummaryDTO: Codable, Equatable, Sendable {
+    public let foodId: String
+    /// `base` | `family`
+    public let source: String
+    public let name: String, brand: String?, verified: Bool?, defaultMeasure: String?, defaultQuantity: Double?
+    public let perDefault: MacrosDTO, baseAmount: Double?
+    /// `g` | `mL`
+    public let baseUnit: String?
+    public let nutrients: [String: Double]?
+}
+
+public struct FoodPageDTO: Codable, Equatable, Sendable { public let items: [FoodSummaryDTO]; public let nextCursor: String? }
+
+public struct SplitDTO: Codable, Equatable, Sendable { public let carbs: Int, protein: Int, fat: Int }
+
+public struct FoodDetailDTO: Codable, Equatable, Sendable {
+    public let foodId: String, source: String, name: String, brand: String?
+    /// `solid` | `liquid`
+    public let state: String?
+    public let category: String?, per100: MacrosDTO, nutrientsPer100: [String: Double]?, measures: [MeasureDTO]?, defaultMeasureId: String?
+    public let split: SplitDTO?, allergens: [String]?, notForDiets: [String]?, verified: Bool?, barcode: String?, createdBy: String?, createdAt: String?
+}
+
+public struct BarcodeLookupDTO: Codable, Equatable, Sendable { public let foodId: String?; public let canCreate: Bool }
+
+public struct FoodBasisDTO: Codable, Equatable, Sendable {
+    /// `per100` | `perServing`
+    public let kind: String
+    public let servingAmount: Double?
+    public init(kind: String, servingAmount: Double? = nil) { self.kind = kind; self.servingAmount = servingAmount }
+}
+
+public struct NewMeasureDTO: Codable, Equatable, Sendable {
+    public let kind: String, baseAmount: Double, name: String?, measureId: String?
+    public init(kind: String, baseAmount: Double, name: String?, measureId: String?) { self.kind = kind; self.baseAmount = baseAmount; self.name = name; self.measureId = measureId }
+}
+
+public struct CreateFoodBody: Codable, Equatable, Sendable {
+    public let familyId: String, name: String, state: String, basis: FoodBasisDTO, values: MacrosDTO
+    public let brand: String?, barcode: String?, category: String?, nutrients: [String: Double]?, measures: [NewMeasureDTO]?, allergens: [String]?, notForDiets: [String]?
+    public init(familyId: String, name: String, state: String, basis: FoodBasisDTO, values: MacrosDTO, brand: String?, barcode: String?, category: String?,
+                nutrients: [String: Double]?, measures: [NewMeasureDTO]?, allergens: [String]?, notForDiets: [String]?) {
+        self.familyId = familyId; self.name = name; self.state = state; self.basis = basis; self.values = values; self.brand = brand; self.barcode = barcode
+        self.category = category; self.nutrients = nutrients; self.measures = measures; self.allergens = allergens; self.notForDiets = notForDiets
+    }
+}
+
+public struct FoodIdResult: Codable, Equatable, Sendable { public let foodId: String }
+
+public struct AddFoodToFamilyCatalogBody: Codable, Equatable, Sendable {
+    public let familyId: String, baseFoodId: String, defaultMeasure: NewMeasureDTO?
+    public init(familyId: String, baseFoodId: String, defaultMeasure: NewMeasureDTO?) { self.familyId = familyId; self.baseFoodId = baseFoodId; self.defaultMeasure = defaultMeasure }
+}
+
+public struct UpdateFoodBody: Codable, Equatable, Sendable {
+    public let familyId: String, foodId: String, name: String?, category: String?, values: MacrosDTO?, nutrients: [String: Double]?
+    public init(familyId: String, foodId: String, name: String?, category: String?, values: MacrosDTO?, nutrients: [String: Double]?) {
+        self.familyId = familyId; self.foodId = foodId; self.name = name; self.category = category; self.values = values; self.nutrients = nutrients
+    }
+}
+
+public struct FoodRefBody: Codable, Equatable, Sendable {
+    public let familyId: String, foodId: String
+    public init(familyId: String, foodId: String) { self.familyId = familyId; self.foodId = foodId }
+}
+
+public struct AddFoodMeasureBody: Codable, Equatable, Sendable {
+    public let familyId: String, foodId: String, measure: NewMeasureDTO
+    public init(familyId: String, foodId: String, measure: NewMeasureDTO) { self.familyId = familyId; self.foodId = foodId; self.measure = measure }
+}
+
+public struct SetFoodAllergensBody: Codable, Equatable, Sendable {
+    public let familyId: String, foodId: String, allergens: [String], notForDiets: [String]
+    public init(familyId: String, foodId: String, allergens: [String], notForDiets: [String]) {
+        self.familyId = familyId; self.foodId = foodId; self.allergens = allergens; self.notForDiets = notForDiets
+    }
+}
+
+// MARK: - Diary, targets and restrictions
+
+public struct DiaryEntryDTO: Codable, Equatable, Sendable {
+    public let entryId: String, meal: String
+    /// `food` | `recipe` | `quick` | `planned`
+    public let kind: String
+    public let name: String, values: MacrosDTO, recordedBy: String?, recordedAt: String?, sourceId: String?, quantity: Double?
+    public let measureName: String?, measureId: String?, nutrients: [String: Double]?, warnings: [String]?, baseAmount: Double?, baseUnit: String?
+}
+
+public struct PercentDTO: Codable, Equatable, Sendable {
+    public let carbs: Int, protein: Int, fat: Int
+    public init(carbs: Int, protein: Int, fat: Int) { self.carbs = carbs; self.protein = protein; self.fat = fat }
+}
+
+public struct TargetsDTO: Codable, Equatable, Sendable {
+    public let kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?
+    /// `grams` | `percent`
+    public let mode: String?
+    public let percent: PercentDTO?
+    /// `manual` | `suggested` | `default_split`
+    public let origin: String?
+    public init(kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?, mode: String, percent: PercentDTO?, origin: String?) {
+        self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG; self.mode = mode; self.percent = percent; self.origin = origin
+    }
+}
+
+public struct KcalRangeDTO: Codable, Equatable, Sendable { public let minKcal: Double, maxKcal: Double }
+public struct MealSummaryDTO: Codable, Equatable, Sendable { public let meal: String; public let totalKcal: Double?; public let range: KcalRangeDTO?; public let status: String? }
+public struct PlannedMealDTO: Codable, Equatable, Sendable { public let meal: String, recipeId: String, recipeName: String, portion: Double, kcal: Double }
+
+public struct FoodDiaryDTO: Codable, Equatable, Sendable {
+    public let date: String, entries: [DiaryEntryDTO]?, totals: MacrosDTO?, targets: TargetsDTO?, remainingKcal: Double?, meals: [MealSummaryDTO]?
+    public let nutrients: [String: Double]?, partialNutrients: [String]?, estimated: Bool?, plannedMeals: [PlannedMealDTO]?
+}
+
+public struct QuickItemDTO: Codable, Equatable, Sendable {
+    public let itemKind: String, itemId: String, name: String, values: MacrosDTO, verified: Bool?, lastQuantity: Double?, lastMeasureId: String?
+    public let measureName: String?, baseAmount: Double?, baseUnit: String?, nutrients: [String: Double]?
+}
+
+public struct RecentAndFavoritesDTO: Codable, Equatable, Sendable { public let recent: [QuickItemDTO]?; public let favorites: [QuickItemDTO]? }
+
+public struct LogItemDTO: Codable, Equatable, Sendable {
+    public let kind: String, foodId: String?, recipeId: String?, measureId: String?, quantity: Double?, quickName: String?, quick: MacrosDTO?
+    public init(kind: String, foodId: String? = nil, recipeId: String? = nil, measureId: String? = nil, quantity: Double? = nil, quickName: String? = nil, quick: MacrosDTO? = nil) {
+        self.kind = kind; self.foodId = foodId; self.recipeId = recipeId; self.measureId = measureId; self.quantity = quantity; self.quickName = quickName; self.quick = quick
+    }
+}
+
+public struct LogFoodBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, date: String, meal: String, items: [LogItemDTO]
+    public init(familyId: String, memberId: String, date: String, meal: String, items: [LogItemDTO]) {
+        self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.items = items
+    }
+}
+
+public struct EntryIdsResult: Codable, Equatable, Sendable { public let entryIds: [String]?; public let warnings: [String]? }
+
+public struct UpdateDiaryEntryBody: Codable, Equatable, Sendable {
+    public let familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?
+    public init(familyId: String, entryId: String, meal: String?, measureId: String?, quantity: Double?) {
+        self.familyId = familyId; self.entryId = entryId; self.meal = meal; self.measureId = measureId; self.quantity = quantity
+    }
+}
+
+public struct DiaryEntryRefBody: Codable, Equatable, Sendable {
+    public let familyId: String, entryId: String
+    public init(familyId: String, entryId: String) { self.familyId = familyId; self.entryId = entryId }
+}
+
+public struct LogPlannedMealBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, date: String, meal: String
+    public init(familyId: String, memberId: String, date: String, meal: String) { self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal }
+}
+
+public struct CopyDiaryMealBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, fromDate: String, fromMeal: String, toDate: String, toMeal: String
+    public init(familyId: String, memberId: String, fromDate: String, fromMeal: String, toDate: String, toMeal: String) {
+        self.familyId = familyId; self.memberId = memberId; self.fromDate = fromDate; self.fromMeal = fromMeal; self.toDate = toDate; self.toMeal = toMeal
+    }
+}
+
+public struct SetFavoriteItemBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, itemKind: String, itemId: String, favorite: Bool
+    public init(familyId: String, memberId: String, itemKind: String, itemId: String, favorite: Bool) {
+        self.familyId = familyId; self.memberId = memberId; self.itemKind = itemKind; self.itemId = itemId; self.favorite = favorite
+    }
+}
+
+public struct TargetsHistoryItemDTO: Codable, Equatable, Sendable { public let targets: TargetsDTO; public let changedBy: String?; public let changedAt: String? }
+public struct MemberTargetsDTO: Codable, Equatable, Sendable { public let targets: TargetsDTO?; public let staleSuggestion: Bool?; public let history: [TargetsHistoryItemDTO]? }
+
+public struct SetMemberMacroTargetsBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, targets: TargetsDTO
+    public init(familyId: String, memberId: String, targets: TargetsDTO) { self.familyId = familyId; self.memberId = memberId; self.targets = targets }
+}
+
+public struct MemberRefNutritionBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String
+    public init(familyId: String, memberId: String) { self.familyId = familyId; self.memberId = memberId }
+}
+
+public struct DietaryRestrictionsDTO: Codable, Equatable, Sendable { public let diet: String?; public let restrictions: [String]?; public let excludedAllergens: [String]? }
+
+public struct SetDietaryRestrictionsBody: Codable, Equatable, Sendable {
+    public let familyId: String, memberId: String, diet: String?, restrictions: [String]
+    public init(familyId: String, memberId: String, diet: String?, restrictions: [String]) { self.familyId = familyId; self.memberId = memberId; self.diet = diet; self.restrictions = restrictions }
+
+    // `diet: null` goes in the body: it clears the diet.
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(familyId, forKey: .familyId); try c.encode(memberId, forKey: .memberId)
+        try c.encode(diet, forKey: .diet); try c.encode(restrictions, forKey: .restrictions)
+    }
+}
+
+// MARK: - Recipes
+
+public struct RecipeItemDTO: Codable, Equatable, Sendable {
+    public let recipeId: String, name: String, perServing: MacrosDTO, servings: Int?, meals: [String]?, prepMinutes: Int?, allergens: [String]?
+}
+public struct RecipePageDTO: Codable, Equatable, Sendable { public let items: [RecipeItemDTO]; public let nextCursor: String? }
+
+public struct RecipeIngredientDTO: Codable, Equatable, Sendable {
+    public let foodId: String, measureId: String?, name: String, measureName: String?, quantity: Double, values: MacrosDTO
+    public let baseAmount: Double?, baseUnit: String?, allergens: [String]?
+}
+
+public struct RecipeDetailDTO: Codable, Equatable, Sendable {
+    public let recipeId: String, name: String, servings: Int, meals: [String]?, ingredients: [RecipeIngredientDTO]?, perServing: MacrosDTO
+    public let nutrientsPerServing: [String: Double]?, partialNutrients: [String]?, instructions: String?, prepMinutes: Int?
+    public let allergens: [String]?, notForDiets: [String]?, createdBy: String?, menuWeeks: [String]?
+}
+
+public struct IngredientInputDTO: Codable, Equatable, Sendable {
+    public let foodId: String, measureId: String, quantity: Double
+    public init(foodId: String, measureId: String, quantity: Double) { self.foodId = foodId; self.measureId = measureId; self.quantity = quantity }
+}
+
+public struct CreateRecipeBody: Codable, Equatable, Sendable {
+    public let familyId: String, name: String, servings: Int, meals: [String], ingredients: [IngredientInputDTO], instructions: String?, prepMinutes: Int?
+    public init(familyId: String, name: String, servings: Int, meals: [String], ingredients: [IngredientInputDTO], instructions: String?, prepMinutes: Int?) {
+        self.familyId = familyId; self.name = name; self.servings = servings; self.meals = meals; self.ingredients = ingredients
+        self.instructions = instructions; self.prepMinutes = prepMinutes
+    }
+}
+
+public struct UpdateRecipeBody: Codable, Equatable, Sendable {
+    public let familyId: String, recipeId: String, name: String?, servings: Int?, meals: [String]?, ingredients: [IngredientInputDTO]?
+    public let instructions: String?, prepMinutes: Int?
+    public init(familyId: String, recipeId: String, name: String?, servings: Int?, meals: [String]?, ingredients: [IngredientInputDTO]?, instructions: String?, prepMinutes: Int?) {
+        self.familyId = familyId; self.recipeId = recipeId; self.name = name; self.servings = servings; self.meals = meals; self.ingredients = ingredients
+        self.instructions = instructions; self.prepMinutes = prepMinutes
+    }
+}
+
+public struct RecipeRefBody: Codable, Equatable, Sendable {
+    public let familyId: String, recipeId: String
+    public init(familyId: String, recipeId: String) { self.familyId = familyId; self.recipeId = recipeId }
+}
+public struct RecipeIdResult: Codable, Equatable, Sendable { public let recipeId: String }
+
+// MARK: - Menu
+
+public struct MenuServingDTO: Codable, Equatable, Sendable { public let memberId: String; public let servings: Double; public let manual: Bool? }
+public struct MenuMealDTO: Codable, Equatable, Sendable {
+    public let date: String, meal: String, recipeId: String, recipeName: String, servings: [MenuServingDTO]?, perServing: MacrosDTO
+}
+public struct CoveragePercentDTO: Codable, Equatable, Sendable { public let kcal: Double?; public let protein: Double?; public let carbs: Double?; public let fat: Double? }
+public struct CoverageDTO: Codable, Equatable, Sendable { public let memberId: String; public let date: String; public let percent: CoveragePercentDTO }
+
+public struct WeeklyMenuDTO: Codable, Equatable, Sendable {
+    public let menuId: String, weekStart: String
+    /// `draft` | `approved`
+    public let status: String
+    public let includeLateSnack: Bool?, approvedAt: String?, meals: [MenuMealDTO]?, coverage: [CoverageDTO]?, warnings: [String]?
+}
+public struct WeeklyMenuResponse: Codable, Equatable, Sendable { public let menu: WeeklyMenuDTO? }
+
+public struct GenerateMenuOptionsDTO: Codable, Equatable, Sendable {
+    public let includeLateSnack: Bool
+    public init(includeLateSnack: Bool) { self.includeLateSnack = includeLateSnack }
+}
+public struct GenerateWeeklyMenuBody: Codable, Equatable, Sendable {
+    public let familyId: String, weekStart: String, replaceExisting: Bool, options: GenerateMenuOptionsDTO
+    public init(familyId: String, weekStart: String, replaceExisting: Bool, options: GenerateMenuOptionsDTO) {
+        self.familyId = familyId; self.weekStart = weekStart; self.replaceExisting = replaceExisting; self.options = options
+    }
+}
+public struct GenerateWeeklyMenuResult: Codable, Equatable, Sendable { public let menuId: String?; public let warnings: [String]? }
+
+public struct MenuSlotDTO: Codable, Equatable, Sendable {
+    public let date: String, meal: String
+    public init(date: String, meal: String) { self.date = date; self.meal = meal }
+}
+public struct ServingChangeDTO: Codable, Equatable, Sendable {
+    public let memberId: String, servings: Double
+    public init(memberId: String, servings: Double) { self.memberId = memberId; self.servings = servings }
+}
+public struct UpdateMenuMealBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?
+    public init(familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?) {
+        self.familyId = familyId; self.menuId = menuId; self.date = date; self.meal = meal; self.recipeId = recipeId; self.servings = servings
+    }
+}
+public struct ApproveWeeklyMenuBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String
+    public init(familyId: String, menuId: String) { self.familyId = familyId; self.menuId = menuId }
+}
+public struct DuplicateMealBody: Codable, Equatable, Sendable {
+    public let familyId: String, menuId: String, from: MenuSlotDTO, to: [MenuSlotDTO]
+    public init(familyId: String, menuId: String, from: MenuSlotDTO, to: [MenuSlotDTO]) { self.familyId = familyId; self.menuId = menuId; self.from = from; self.to = to }
+}
+public struct DuplicateWeeklyMenuBody: Codable, Equatable, Sendable {
+    public let familyId: String, sourceWeekStart: String, targetWeekStart: String, replaceExisting: Bool
+    public init(familyId: String, sourceWeekStart: String, targetWeekStart: String, replaceExisting: Bool) {
+        self.familyId = familyId; self.sourceWeekStart = sourceWeekStart; self.targetWeekStart = targetWeekStart; self.replaceExisting = replaceExisting
+    }
+}

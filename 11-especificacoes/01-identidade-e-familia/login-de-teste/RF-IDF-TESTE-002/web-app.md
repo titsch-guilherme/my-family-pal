@@ -7,28 +7,27 @@ rf: RF-IDF-TESTE-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 3df5c0972cfac8b0
+base: 0d10328e7e14634f
 atualizado: 2026-12-13
 ---
 
-# RF-IDF-TESTE-002 · web-app — Entrar com e-mail e senha na build de dev
+# RF-IDF-TESTE-002 · web-app — Conta de teste entra pelo login de e-mail e senha do produto
 
 <!-- gerado:inicio -->
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
 
-**Requisito:** [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-002--entrar-com-e-mail-e-senha-na-build-de-dev) · capacidade `login-de-teste` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+**Requisito:** [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-002--conta-de-teste-entra-pelo-login-de-e-mail-e-senha-do-produto) · capacidade `login-de-teste` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
 
-> Como teste automatizado, quero entrar no app com o e-mail e a senha da conta de teste, para percorrer o produto de verdade sem passar pela tela de login do Google.
+> Como teste automatizado, quero entrar no app com o e-mail e a senha da conta de teste pelo mesmo formulário que as pessoas usam, para que o E2E percorra o login de verdade sem passar pela tela do Google.
 
 ## 1. Pronta para implementar?
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r17 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (sem estado no protótipo, `DEC-229`) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
+| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (com o toggle ligado, telas novas a desenhar) |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -41,11 +40,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Contratos
 
-| Contrato | Papel neste componente | Schema | Catálogo |
-|---|---|---|---|
-| `QRY-GetFeatureFlags` | consulta (`GET`); respeita a consistência eventual | [GetFeatureFlags.v1.json](../../../../codigo/contratos/family/queries/GetFeatureFlags.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-
-Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+Sem contrato próprio. Matriz: —.
 
 ## 4. Interface: telas, design system e fluxos
 
@@ -58,27 +53,23 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 | Regra | Texto |
 |---|---|
 | `RN-IDF-TESTE-005` | Depois do login, a conta de teste é uma conta comum: mesmos tokens e claims, mesmas regras de termos, família, convites, papéis e exclusão (`RF-IDF-AUTH-*`, `RF-IDF-FAMILIA-*`, `RF-IDF-CONVITE-*`, `RF-IDF-MEMBRO-*`). Nenhum serviço trata conta de teste de modo especial fora desta capacidade. |
-| `RN-IDF-TESTE-006` | O formulário de e-mail e senha aparece só quando as duas condições valem: (a) a build é de dev (apps) ou o ambiente publicado é dev (web); (b) o toggle de interface está ligado: nos apps, `auth_password_sign_in_ui_enabled` do Firebase Remote Config; no web, `auth.password-sign-in.enabled` recebido por `QRY-GetFeatureFlags`. Valor padrão quando a leitura falha: desligado. A build de prod não contém o adaptador de senha. |
-| `RN-IDF-TESTE-007` | Falha de login por senha mostra uma única mensagem ("E-mail ou senha incorretos."), igual para e-mail inexistente e senha errada. Tentativas repetidas seguem o bloqueio do próprio Cognito. |
+| `RN-IDF-TESTE-006` | A conta de teste entra pelo login de e-mail e senha do produto, que aparece pela regra `RN-IDF-SENHA-011` (toggles de servidor e de interface). Não há formulário, aviso nem texto exclusivos de conta de teste; as chaves `intro.test*` do catálogo de textos saem quando os textos do login do produto entrarem. |
+| `RN-IDF-TESTE-007` | Mensagens de falha e bloqueio por tentativas são as do login do produto (`RN-IDF-SENHA-007`, `-008`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/regras-de-negocio/README.md).
 
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-SEG-019](../../../../02-requisitos-nao-funcionais/01-sistema/seguranca/README.md), [RNF-MANUT-016](../../../../02-requisitos-nao-funcionais/01-sistema/manutenibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0013](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md) (aprovado), [ADR-0015](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (aprovado), [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (aprovado).
+- **ADRs:** [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (aprovado), [ADR-0071](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | cobre | E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C02 Entrar com a conta de teste | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C03 Sessão igual à do login com Google | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C04 E-mail ou senha incorretos | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C05 Campos vazios | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C06 Toggle desligado | cobre | Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C07 Build de prod | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C01 Mesmo formulário do produto | cobre | E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C02 Entrar com a conta de teste | cobre | E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C03 Sessão igual à de qualquer conta | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-TESTE-002] <título do cenário>`, para `grep -r RF-IDF-TESTE-002 codigo/` achar todos.
 
@@ -94,18 +85,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-TESTE-002` | `dfab439c25500c53` |
-| Cenário | `Build de prod` | `717b0597472c0b40` |
-| Cenário | `Campos vazios` | `3febc9fc76e8bd7a` |
-| Cenário | `E-mail ou senha incorretos` | `a95a56e1696a6a8e` |
-| Cenário | `Entrar com a conta de teste` | `f907cb37e9c23f28` |
-| Cenário | `Formulário visível na build de dev com o toggle ligado` | `b39dcbc9365f4b8c` |
-| Cenário | `Sessão igual à do login com Google` | `573feb152f692b36` |
-| Cenário | `Toggle desligado` | `5ecf13bcef00945f` |
+| RF | `RF-IDF-TESTE-002` | `c5e747b9e30223fd` |
+| Cenário | `Entrar com a conta de teste` | `e7b2118b73773354` |
+| Cenário | `Mesmo formulário do produto` | `4a10377f77995745` |
+| Cenário | `Sessão igual à de qualquer conta` | `a60f1f99c27c3696` |
 | RN | `RN-IDF-TESTE-005` | `78d987e2758a273e` |
-| RN | `RN-IDF-TESTE-006` | `ac29e516f546c9f3` |
-| RN | `RN-IDF-TESTE-007` | `b838dabc5b360ee6` |
-| Contrato | `codigo/contratos/family/queries/GetFeatureFlags.v1.json` | `73b9b541db5b7576` |
+| RN | `RN-IDF-TESTE-006` | `3d8d95de68bb2a74` |
+| RN | `RN-IDF-TESTE-007` | `9810d6e15676504d` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -119,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Cenário `Build de prod` (removido); Cenário `Campos vazios` (removido); Cenário `E-mail ou senha incorretos` (removido); Cenário `Entrar com a conta de teste` (f907cb37→e7b2118b); Cenário `Formulário visível na build de dev com o toggle ligado` (removido); Cenário `Mesmo formulário do produto` (novo); Cenário `Sessão igual à de qualquer conta` (novo); Cenário `Sessão igual à do login com Google` (removido); Cenário `Toggle desligado` (removido); Contrato `codigo/contratos/family/queries/GetFeatureFlags.v1.json` (removido); RF `RF-IDF-TESTE-002` (dfab439c→c5e747b9); RN `RN-IDF-TESTE-006` (ac29e516→3d8d95de); RN `RN-IDF-TESTE-007` (b838dabc→9810d6e1) |

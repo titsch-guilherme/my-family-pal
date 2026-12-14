@@ -31,7 +31,7 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     getInvitePreview: (inviteToken, call) => get<InvitePreview>('GetInvitePreview', { inviteToken }, call),
     getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call),
 
-    createFamily: (name) => send<{ familyId: string }>('CreateFamily', { name }),
+    createFamily: (name) => send<{ familyId: string; memberId: string }>('CreateFamily', { name }),
     renameFamily: async (familyId, name) => void (await send('RenameFamily', { familyId, name })),
     changeMemberRole: async (familyId, memberId, role) => void (await send('ChangeMemberRole', { familyId, memberId, role })),
     removeMember: async (familyId, memberId) => void (await send('RemoveMember', { familyId, memberId })),

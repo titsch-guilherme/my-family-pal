@@ -1,0 +1,70 @@
+import type { BaseFoodView, FamilyFoodView } from '../domain/food-view.ts';
+import type { FamilyDirectory } from '../domain/members.ts';
+
+/**
+ * Read model (table `-read`): family foods, projected from the write table. Every read REQUIRES the family id
+ * (ADR-0020). Writes are done only by the projector and only move forward (`IfNewer`).
+ */
+export interface FoodReadModel {
+  getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
+  listFamilyFoods(familyId: string): Promise<FamilyFoodView[]>;
+  putFamilyFoodIfNewer(view: FamilyFoodView): Promise<'applied' | 'skipped'>;
+  deleteFamilyFood(familyId: string, foodId: string): Promise<void>;
+}
+
+/** Base catalog (ADR-0046): operator-kept reference data, the service's own versioned copy. Read only. */
+export interface BaseCatalogSource {
+  list(): Promise<BaseFoodView[]>;
+  get(foodId: string): Promise<BaseFoodView | undefined>;
+}
+
+/** Kinds of the command side's records mirrored as they are (a member's data). */
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu';
+
+/** A record of the write table: what the command side stores, with its optimistic version. */
+export interface MirroredRecord<T = unknown> {
+  readonly familyId: string;
+  readonly kind: MirroredKind;
+  readonly id: string;
+  readonly version: number;
+  readonly data: T;
+}
+
+/**
+ * Copies of the command side's records (the diary of each member, targets, restrictions, favorites), written only
+ * when newer; a removal leaves a tombstone with the removed version, so a late copy of that version never comes back.
+ */
+export interface RecordMirror {
+  getRecord<T>(familyId: string, kind: MirroredKind, id: string): Promise<T | undefined>;
+  /** Live records of a kind whose id starts with `idPrefix`, in id order. */
+  listRecords<T>(familyId: string, kind: MirroredKind, idPrefix: string): Promise<T[]>;
+  /** Live records and tombstones (the projector compares them with the write table). */
+  listStored(familyId: string, kind: MirroredKind, idPrefix: string): Promise<Array<{ id: string; version: number; deleted: boolean }>>;
+  putRecordIfNewer(record: MirroredRecord): Promise<'applied' | 'skipped'>;
+  removeRecord(familyId: string, kind: MirroredKind, id: string, version: number): Promise<void>;
+}
+
+export class DirectoryConflictError extends Error {
+  constructor() {
+    super('The family directory changed meanwhile.');
+    this.name = 'DirectoryConflictError';
+  }
+}
+
+/** The family directory the projector keeps from the identity events (DEC-070 item 5), with an optimistic version. */
+export interface DirectoryStore {
+  getDirectory(familyId: string): Promise<{ directory: FamilyDirectory; version: number } | undefined>;
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void>;
+  deleteDirectory(familyId: string): Promise<void>;
+}
+
+/** Current state an event points to, read from the service's own write table (the events stay thin, RNF-PRIV-004). */
+export interface WriteModelSource {
+  getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
+  /** Records of a kind whose id starts with `idPrefix` (a member's day, a member's history). */
+  listRecords(familyId: string, kind: MirroredKind, idPrefix: string): Promise<MirroredRecord[]>;
+}
+
+/** Everything the query side keeps in its `-read` table. */
+export type ReadModel = FoodReadModel & RecordMirror & DirectoryStore;

@@ -8,9 +8,9 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-13-r22 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-14T02:18:48Z · registrado em 2026-12-13T21:37:15
+Revisor: **Guilherme** · exportado em 2026-12-14T02:18:48Z · registrado em 2026-12-13T22:48:39
 
-Resultado: **46 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 46 itens.
+Resultado: **44 aprovados**, **0 rejeitados (retrabalho)**, 2 sem decisão, de 46 itens.
 
 > Aprovado no chat do projeto em 2026-12-14 02:18 UTC ("Aprovado", em resposta à rodada r22 dos casos de teste do 01, opção A, DEC-266).
 
@@ -62,8 +62,6 @@ Resultado: **46 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 4
 | Casos de teste | RF-IDF-FAMILIA-006 · casos de teste | Remover membro adulto | — |
 | Casos de teste | RF-IDF-FAMILIA-007 · casos de teste | Remover perfil de dependente | — |
 | Casos de teste | RF-IDF-FAMILIA-008 · casos de teste | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | — |
-| Casos de teste | RF-IDF-TESTE-002 · casos de teste | Entrar com e-mail e senha na build de dev | — |
-| Casos de teste | RF-IDF-TESTE-003 · casos de teste | Recusa no servidor fora de dev ou com o toggle desligado | — |
 
 ## Atenção
 

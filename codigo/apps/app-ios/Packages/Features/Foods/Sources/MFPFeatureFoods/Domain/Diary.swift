@@ -1,0 +1,234 @@
+import Foundation
+
+// Food diary, macro targets and dietary restrictions of a member (codigo/contratos/nutrition: GetFoodDiary,
+// ListRecentAndFavoriteItems, GetMemberMacroTargets, GetDietaryRestrictions and their commands). Pure, the same as the
+// web-app's `domain/diary.ts` and the Android `domain/Diary.kt` (RN-ALI-DIARIO-002, -003, -004).
+
+/// Calendar date (no time or zone), as the contracts' `date` format (`2026-12-12`).
+public struct DiaryDay: Hashable, Comparable, Sendable, CustomStringConvertible {
+    public let year: Int, month: Int, day: Int
+    public init(_ year: Int, _ month: Int, _ day: Int) { self.year = year; self.month = month; self.day = day }
+
+    public init?(iso: String) {
+        let p = iso.prefix(10).split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3 else { return nil }
+        self.init(p[0], p[1], p[2])
+    }
+
+    public init(_ date: Date, timeZone: TimeZone = .current) {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = timeZone
+        let d = c.dateComponents([.year, .month, .day], from: date)
+        self.init(d.year!, d.month!, d.day!)
+    }
+
+    public var iso: String { String(format: "%04d-%02d-%02d", year, month, day) }
+    public var description: String { iso }
+    public static func < (a: DiaryDay, b: DiaryDay) -> Bool { (a.year, a.month, a.day) < (b.year, b.month, b.day) }
+
+    private static let utc: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }()
+
+    /// Noon UTC of the day (formats without changing day in the zones of the Americas and Europe).
+    public var date: Date { Self.utc.date(from: DateComponents(year: year, month: month, day: day, hour: 12))! }
+
+    public func adding(days: Int) -> DiaryDay {
+        let d = Self.utc.dateComponents([.year, .month, .day], from: Self.utc.date(byAdding: .day, value: days, to: date)!)
+        return DiaryDay(d.year!, d.month!, d.day!)
+    }
+
+    public func days(until other: DiaryDay) -> Int { Self.utc.dateComponents([.day], from: date, to: other.date).day ?? 0 }
+
+    /// 1 = Monday … 7 = Sunday (ISO).
+    public var isoWeekday: Int { (Self.utc.component(.weekday, from: date) + 5) % 7 + 1 }
+}
+
+/// "Now" of the diary: the day it opens on and the meal of the hour (RN-ALI-DIARIO-002).
+public struct DiaryNow: Equatable, Sendable {
+    public let day: DiaryDay, hour: Int, minute: Int
+    public init(day: DiaryDay, hour: Int, minute: Int) { self.day = day; self.hour = hour; self.minute = minute }
+    public init(_ date: Date, timeZone: TimeZone = .current) {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = timeZone
+        let d = c.dateComponents([.hour, .minute], from: date)
+        self.init(day: DiaryDay(date, timeZone: timeZone), hour: d.hour!, minute: d.minute!)
+    }
+}
+
+public enum Meal: String, Sendable, CaseIterable, Codable {
+    case breakfast, lunch, afternoonSnack = "afternoon_snack", dinner, lateSnack = "late_snack"
+
+    /// Meal of the hour (RN-ALI-DIARIO-002 over the windows of RN-INI-RESUMO-003): breakfast 4:01–11:00, lunch
+    /// 11:01–14:00, afternoon snack 14:01–17:00, dinner 17:01–22:00, late-night snack 22:01–4:00. Another day opens on
+    /// breakfast.
+    public static func ofHour(_ now: DiaryNow, date: DiaryDay) -> Meal {
+        guard date == now.day else { return .breakfast }
+        let m = now.hour * 60 + now.minute
+        switch m {
+        case (4 * 60 + 1)...(11 * 60): return .breakfast
+        case (11 * 60 + 1)...(14 * 60): return .lunch
+        case (14 * 60 + 1)...(17 * 60): return .afternoonSnack
+        case (17 * 60 + 1)...(22 * 60): return .dinner
+        default: return .lateSnack
+        }
+    }
+}
+
+public enum EntryKind: String, Sendable, Codable { case food, recipe, quick, planned }
+
+public struct DiaryEntry: Equatable, Sendable, Identifiable {
+    public var entryId: String, meal: Meal, kind: EntryKind, name: String, values: Macros, recordedBy: String, recordedAt: String
+    public var sourceId: String?, quantity: Double?, measureName: String?, measureId: String?
+    public var nutrients: [String: Double]
+    /// `allergen:<id>` and `diet:<id>` for the member's restrictions today.
+    public var warnings: [String]
+    public var baseAmount: Double?, liquid: Bool
+    public var id: String { entryId }
+    public init(entryId: String, meal: Meal, kind: EntryKind, name: String, values: Macros, recordedBy: String, recordedAt: String,
+                sourceId: String? = nil, quantity: Double? = nil, measureName: String? = nil, measureId: String? = nil,
+                nutrients: [String: Double] = [:], warnings: [String] = [], baseAmount: Double? = nil, liquid: Bool = false) {
+        self.entryId = entryId; self.meal = meal; self.kind = kind; self.name = name; self.values = values; self.recordedBy = recordedBy
+        self.recordedAt = recordedAt; self.sourceId = sourceId; self.quantity = quantity; self.measureName = measureName
+        self.measureId = measureId; self.nutrients = nutrients; self.warnings = warnings; self.baseAmount = baseAmount; self.liquid = liquid
+    }
+}
+
+public struct PercentSplit: Equatable, Sendable, Codable {
+    public let carbs: Int, protein: Int, fat: Int
+    public init(carbs: Int, protein: Int, fat: Int) { self.carbs = carbs; self.protein = protein; self.fat = fat }
+}
+
+public enum TargetsOrigin: String, Sendable, Codable { case manual, suggested, defaultSplit = "default_split" }
+
+public struct Targets: Equatable, Sendable {
+    public let kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?
+    public let percentMode: Bool, percent: PercentSplit?, origin: TargetsOrigin?
+    public init(kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?, percentMode: Bool = false, percent: PercentSplit? = nil, origin: TargetsOrigin? = nil) {
+        self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
+        self.percentMode = percentMode; self.percent = percent; self.origin = origin
+    }
+
+    /// Calorie target that counts (RN-ALI-DIARIO-003): the informed one, or 4/4/9 when the three macros exist.
+    public var effectiveKcal: Double? {
+        if let kcal { return kcal }
+        guard let p = proteinG, let c = carbsG, let f = fatG else { return nil }
+        return 4 * p + 4 * c + 9 * f
+    }
+}
+
+public enum MealStatus: Sendable, Equatable { case below, within, above }
+
+public struct KcalRange: Equatable, Sendable {
+    public let minKcal: Double, maxKcal: Double
+    public init(_ minKcal: Double, _ maxKcal: Double) { self.minKcal = minKcal; self.maxKcal = maxKcal }
+}
+
+public struct MealSummary: Equatable, Sendable {
+    public let meal: Meal, totalKcal: Double, range: KcalRange?, status: MealStatus?
+    public init(meal: Meal, totalKcal: Double, range: KcalRange?, status: MealStatus?) {
+        self.meal = meal; self.totalKcal = totalKcal; self.range = range; self.status = status
+    }
+}
+
+/// Meal of the approved menu, with the member's portion (not an entry).
+public struct PlannedMeal: Equatable, Sendable, Codable {
+    public let meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double
+    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double) {
+        self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal
+    }
+}
+
+public struct FoodDiary: Equatable, Sendable {
+    public let date: DiaryDay, entries: [DiaryEntry], totals: Macros, targets: Targets?, remainingKcal: Double?, meals: [MealSummary]
+    public let nutrients: [String: Double], partialNutrients: [String], estimated: Bool, plannedMeals: [PlannedMeal]
+    public init(date: DiaryDay, entries: [DiaryEntry], totals: Macros, targets: Targets?, remainingKcal: Double?, meals: [MealSummary],
+                nutrients: [String: Double] = [:], partialNutrients: [String] = [], estimated: Bool = false, plannedMeals: [PlannedMeal] = []) {
+        self.date = date; self.entries = entries; self.totals = totals; self.targets = targets; self.remainingKcal = remainingKcal
+        self.meals = meals; self.nutrients = nutrients; self.partialNutrients = partialNutrients; self.estimated = estimated; self.plannedMeals = plannedMeals
+    }
+    public func entries(of meal: Meal) -> [DiaryEntry] { entries.filter { $0.meal == meal } }
+    public func summary(of meal: Meal) -> MealSummary? { meals.first { $0.meal == meal } }
+}
+
+public enum ItemKind: String, Sendable, Codable { case food, recipe }
+
+public struct QuickItem: Equatable, Sendable, Identifiable {
+    public let itemKind: ItemKind, itemId: String, name: String, values: Macros, verified: Bool
+    public let lastQuantity: Double?, lastMeasureId: String?, measureName: String?, baseAmount: Double?, liquid: Bool
+    public let nutrients: [String: Double]
+    public var id: String { "\(itemKind.rawValue)#\(itemId)" }
+    public init(itemKind: ItemKind, itemId: String, name: String, values: Macros, verified: Bool = false, lastQuantity: Double? = nil,
+                lastMeasureId: String? = nil, measureName: String? = nil, baseAmount: Double? = nil, liquid: Bool = false, nutrients: [String: Double] = [:]) {
+        self.itemKind = itemKind; self.itemId = itemId; self.name = name; self.values = values; self.verified = verified
+        self.lastQuantity = lastQuantity; self.lastMeasureId = lastMeasureId; self.measureName = measureName; self.baseAmount = baseAmount
+        self.liquid = liquid; self.nutrients = nutrients
+    }
+}
+
+/// A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005).
+public struct RecipeHit: Equatable, Sendable, Identifiable {
+    public let recipeId: String, name: String, perServing: Macros, servings: Int?, allergens: [String]
+    public var id: String { recipeId }
+    public init(recipeId: String, name: String, perServing: Macros, servings: Int? = nil, allergens: [String] = []) {
+        self.recipeId = recipeId; self.name = name; self.perServing = perServing; self.servings = servings; self.allergens = allergens
+    }
+}
+
+public struct RecentAndFavorites: Equatable, Sendable {
+    public let recent: [QuickItem], favorites: [QuickItem]
+    public init(recent: [QuickItem], favorites: [QuickItem]) { self.recent = recent; self.favorites = favorites }
+}
+
+public struct TargetsHistoryItem: Equatable, Sendable {
+    public let targets: Targets, changedBy: String, changedAt: String
+    public init(targets: Targets, changedBy: String, changedAt: String) { self.targets = targets; self.changedBy = changedBy; self.changedAt = changedAt }
+}
+
+public struct MemberTargets: Equatable, Sendable {
+    public let targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem]
+    public init(targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem] = []) {
+        self.targets = targets; self.staleSuggestion = staleSuggestion; self.history = history
+    }
+}
+
+public struct DietaryRestrictions: Equatable, Sendable {
+    public let diet: String?, restrictions: [String], excludedAllergens: [String]
+    public init(diet: String?, restrictions: [String], excludedAllergens: [String]) {
+        self.diet = diet; self.restrictions = restrictions; self.excludedAllergens = excludedAllergens
+    }
+    public static let none = DietaryRestrictions(diet: nil, restrictions: [], excludedAllergens: [])
+}
+
+/// One item of CMD-LogFood.
+public enum LogItem: Equatable, Sendable {
+    case food(foodId: String, measureId: String? = nil, quantity: Double? = nil)
+    case recipe(recipeId: String, quantity: Double)
+    case quick(values: Macros, name: String? = nil)
+}
+
+/// SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011).
+public struct TargetsInput: Equatable, Sendable {
+    public let percentMode: Bool, kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?, percent: PercentSplit?, origin: TargetsOrigin?
+    public init(percentMode: Bool, kcal: Double?, proteinG: Double?, carbsG: Double?, fatG: Double?, percent: PercentSplit? = nil, origin: TargetsOrigin? = nil) {
+        self.percentMode = percentMode; self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
+        self.percent = percent; self.origin = origin
+    }
+}
+
+public struct LogResult: Equatable, Sendable {
+    public let entryIds: [String], warnings: [String]
+    public init(entryIds: [String], warnings: [String] = []) { self.entryIds = entryIds; self.warnings = warnings }
+}
+
+public enum DiaryRules {
+    /// Split of the "Manter peso" goal (catalogo-de-objetivos-nutricionais), used when the member has no weight goal.
+    public static let defaultSplit = PercentSplit(carbs: 50, protein: 20, fat: 30)
+
+    /// Grams of each macro from calories and a % split (RN-ALI-MACRO-011): carbs and protein /4, fat /9.
+    public static func gramsFromPercent(kcal: Double, _ p: PercentSplit) -> (carbs: Int, protein: Int, fat: Int) {
+        (Int((kcal * Double(p.carbs) / 100 / 4).rounded()), Int((kcal * Double(p.protein) / 100 / 4).rounded()), Int((kcal * Double(p.fat) / 100 / 9).rounded()))
+    }
+}

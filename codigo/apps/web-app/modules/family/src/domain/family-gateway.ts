@@ -28,7 +28,7 @@ export interface FamilyGateway {
   /** Same link and validity of an open invite, to share it again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
   getInviteShareLink(familyId: string, inviteId: string, call?: Call): Promise<InviteShareLink>;
 
-  createFamily(name: string): Promise<{ readonly familyId: string }>;
+  createFamily(name: string): Promise<{ readonly familyId: string; readonly memberId: string }>;
   renameFamily(familyId: string, name: string): Promise<void>;
   changeMemberRole(familyId: string, memberId: string, role: MemberRole): Promise<void>;
   removeMember(familyId: string, memberId: string): Promise<void>;

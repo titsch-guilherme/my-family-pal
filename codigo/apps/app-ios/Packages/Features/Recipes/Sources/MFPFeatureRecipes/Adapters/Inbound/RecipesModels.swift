@@ -1,0 +1,478 @@
+import Foundation
+import MFPCommon
+import Observation
+
+// Screen state (UDF) of the recipe screens (prototype Receitas), as the Android `RecipesViewModels`. After each command
+// the screens reload now and again after ~1 s (the projections are eventually consistent, 03-cqrs-e-eventos). The
+// models carry no text: the views build the sentences from the catalog (`T`).
+
+public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
+    case loading
+    case ready(Value)
+    case failed(RecipesError)
+    public var value: Value? { if case .ready(let v) = self { v } else { nil } }
+}
+
+/// Messages shown once after an action (Snackbar), built in the view from the catalog.
+public enum RecipesNotice: Equatable, Sendable { case saved, deleted, favorited, unfavorited }
+
+/// A refused command: the problem+json `code`, or `network`.
+public struct ActionError: Equatable, Sendable {
+    public let code: String
+    public init(_ code: String) { self.code = code }
+    init(_ e: Error) {
+        let r = asRecipesError(e)
+        self.init(r.kind == .network ? "network" : r.code ?? "unknown")
+    }
+}
+
+/// The screens of Food → Receitas stacked over the list.
+public enum RecipesScreen: Hashable, Sendable {
+    case detail(String)
+    case create
+    case edit(String)
+}
+
+/// Navigation inside Receitas. The module keeps it, so a trip to register a missing food comes back to the form.
+@Observable @MainActor
+public final class RecipesFlow {
+    public var stack: [RecipesScreen] = []
+    nonisolated public init() {}
+    public init(stack: [RecipesScreen]) { self.stack = stack }
+    public var screen: RecipesScreen? { stack.last }
+    public func push(_ s: RecipesScreen) { stack.append(s) }
+    public func pop() { _ = stack.popLast() }
+    /// A new recipe saved: its detail takes the form's place.
+    public func replace(_ s: RecipesScreen) { _ = stack.popLast(); stack.append(s) }
+}
+
+/// What the recipe screens share: a change counter (a screen under the one that changed reloads), the message the next
+/// visible screen shows and the recipe being written, which survives a trip to register a missing food
+/// (RF-ALI-RECEITA-003 C05).
+@Observable @MainActor
+public final class RecipesChanges {
+    public private(set) var version = 0
+    public var notice: RecipesNotice?
+    @ObservationIgnored private var drafts: [String: RecipeForm] = [:]
+    nonisolated public init() {}
+
+    public func changed(_ notice: RecipesNotice? = nil) {
+        version += 1
+        if let notice { self.notice = notice }
+    }
+    public func take() -> RecipesNotice? { defer { notice = nil }; return notice }
+    public func draft(_ id: String) -> RecipeForm? { drafts[id] }
+    public func saveDraft(_ id: String, _ form: RecipeForm) { drafts[id] = form }
+    public func clearDraft(_ id: String) { drafts[id] = nil }
+}
+
+/// Shared runner of the models: one command at a time, the failure kept for the view.
+@Observable @MainActor
+public class RecipesCommandModel {
+    public private(set) var busy = false
+    public var error: ActionError?
+    public let useCases: RecipesUseCases
+    public let changes: RecipesChanges
+
+    init(useCases: RecipesUseCases, changes: RecipesChanges) { self.useCases = useCases; self.changes = changes }
+
+    public func clearError() { error = nil }
+
+    @discardableResult
+    func run(_ block: () async throws -> Void) async -> Bool {
+        guard !busy else { return false }
+        busy = true
+        error = nil
+        defer { busy = false }
+        do {
+            try await block()
+            return true
+        } catch {
+            self.error = ActionError(error)
+            return false
+        }
+    }
+}
+
+// MARK: - List
+
+/// RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name.
+@Observable @MainActor
+public final class RecipesListModel {
+    /// `nil` is "Todas".
+    public enum Filter: Hashable, Sendable { case group(MealGroup), favorites }
+
+    public struct State: Equatable, Sendable {
+        public var context: RecipesContext
+        public var all: [RecipeSummary]
+        public var favorites: [String] = []
+        public var excluded: [String] = []
+        public var text = ""
+        public var filter: Filter?
+        public var results: Load<[RecipeSummary]>
+        public var searching: Bool { !RecipesUseCases.searchText(text).isEmpty }
+        /// No recipe at all in the family (state "vazio").
+        public var emptyFamily: Bool { !searching && filter == nil && all.isEmpty }
+        public var items: [RecipeSummary] {
+            (results.value ?? []).filter { r in
+                switch filter {
+                case nil: true
+                case .favorites: favorites.contains(r.recipeId)
+                case .group(let g): RecipeRules.groupsOfMeals(r.meals).contains(g)
+                }
+            }
+        }
+    }
+
+    public private(set) var state: Load<State> = .loading
+    var searchTask: Task<Void, Never>?
+    var debounce: Duration = .milliseconds(300)
+    private var seenVersion: Int
+    public let useCases: RecipesUseCases
+    public let changes: RecipesChanges
+
+    public init(useCases: RecipesUseCases, changes: RecipesChanges) {
+        self.useCases = useCases; self.changes = changes; seenVersion = changes.version
+    }
+
+    var current: State? { state.value }
+
+    /// On appearing: the first load, or a refresh when something changed under another screen.
+    public func load() async {
+        guard current != nil else { return await loadAll() }
+        guard changes.version != seenVersion else { return }
+        seenVersion = changes.version
+        await refresh()
+        try? await Task.sleep(for: .seconds(1))
+        await refresh()
+    }
+
+    public func retry() async { await loadAll() }
+
+    private func loadAll() async {
+        state = .loading
+        do {
+            let ctx = try await useCases.context()
+            let all = try await useCases.search(ctx)
+            state = .ready(State(context: ctx, all: all, results: .ready(all)))
+            await loadExtras(ctx)
+        } catch {
+            state = .failed(asRecipesError(error))
+        }
+    }
+
+    private func loadExtras(_ ctx: RecipesContext) async {
+        if let f = try? await useCases.favorites(ctx) { update { $0.favorites = f } }
+        if let r = try? await useCases.restrictions(ctx) { update { $0.excluded = r.excludedAllergens } }
+    }
+
+    private func update(_ change: (inout State) -> Void) {
+        guard var s = current else { return }
+        change(&s)
+        state = .ready(s)
+    }
+
+    private func refresh() async {
+        guard let s = current else { return }
+        if let all = try? await useCases.search(s.context) { update { $0.all = all } }
+        await search(debounced: false)
+        await loadExtras(s.context)
+    }
+
+    public func setFilter(_ filter: Filter?) { update { $0.filter = $0.filter == filter ? nil : filter } }
+
+    public func setText(_ text: String) {
+        update { $0.text = text }
+        searchTask?.cancel()
+        searchTask = Task { await search(debounced: true) }
+    }
+
+    private func search(debounced: Bool) async {
+        if debounced {
+            try? await Task.sleep(for: debounce)
+            if Task.isCancelled { return }
+        }
+        guard let s = current else { return }
+        guard s.searching else { return update { $0.results = .ready($0.all) } }
+        update { $0.results = .loading }
+        let result: Load<[RecipeSummary]>
+        do { result = .ready(try await useCases.search(s.context, text: s.text)) } catch { result = .failed(asRecipesError(error)) }
+        if Task.isCancelled { return }
+        guard current?.text == s.text else { return }
+        update { $0.results = result }
+    }
+}
+
+// MARK: - Detail
+
+/// RF-ALI-RECEITA-002, -005, -006, -009; RF-ALI-RESTRICAO-005 C01.
+@Observable @MainActor
+public final class RecipeDetailModel: RecipesCommandModel {
+    public struct Content: Equatable, Sendable {
+        public var context: RecipesContext
+        public var recipe: RecipeDetail
+        public var favorite = false
+        public var restrictions: MemberRestrictions?
+    }
+
+    public let recipeId: String
+    public private(set) var state: Load<Content> = .loading
+    public var sheet = false
+    public var confirmDelete = false
+    /// The ingredient whose part of one serving is open (RF-ALI-RECEITA-009 C01).
+    public var ingredient: RecipeIngredient?
+    private var seenVersion: Int
+    private var loaded = false
+
+    public init(recipeId: String, useCases: RecipesUseCases, changes: RecipesChanges) {
+        self.recipeId = recipeId
+        seenVersion = changes.version
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var content: Content? { state.value }
+
+    public func load() async {
+        if loaded && changes.version == seenVersion { return }
+        loaded = true
+        seenVersion = changes.version
+        await refresh()
+    }
+
+    public func retry() async {
+        state = .loading
+        await refresh()
+    }
+
+    func refresh() async {
+        do {
+            let ctx = try await useCases.context()
+            let recipe = try await useCases.recipe(ctx, recipeId)
+            let favorite = (try? await useCases.favorites(ctx))?.contains(recipeId) == true
+            let restrictions = try? await useCases.restrictions(ctx)
+            state = .ready(Content(context: ctx, recipe: recipe, favorite: favorite, restrictions: restrictions))
+        } catch {
+            let e = asRecipesError(error)
+            if content == nil || e.code == "recipe-not-found" { state = .failed(e) }
+        }
+    }
+
+    /// Marks or unmarks it as the member's favorite; returns the notice to show.
+    public func toggleFavorite() async -> RecipesNotice? {
+        guard var c = content else { return nil }
+        let next = !c.favorite
+        guard await run({ try await useCases.setFavorite(c.context, recipeId, next) }) else { return nil }
+        c.favorite = next
+        state = .ready(c)
+        return next ? .favorited : .unfavorited
+    }
+
+    /// RF-ALI-RECEITA-005: true when it left the catalog (the screen goes back and the list shows "Receita excluída.").
+    public func delete() async -> Bool {
+        guard let c = content else { return false }
+        guard await run({ try await useCases.delete(c.context, recipeId) }) else { return false }
+        confirmDelete = false
+        changes.changed(.deleted)
+        return true
+    }
+}
+
+// MARK: - Form
+
+/// RF-ALI-RECEITA-003, -004, -006, -008: the form and its two steps (choose the ingredient, how much of it).
+@Observable @MainActor
+public final class RecipeFormModel: RecipesCommandModel {
+    public enum Step: Equatable, Sendable {
+        case form
+        case search
+        case quantity(foodId: String, editing: RecipeIngredient?)
+    }
+
+    public struct State: Equatable, Sendable {
+        public var context: RecipesContext
+        public var form: RecipeForm
+        public var menuWeeks: [String] = []
+        public var errors: Set<FormField> { RecipeRules.validate(form) }
+    }
+
+    public static let new = "new"
+
+    public let recipeId: String?
+    public private(set) var state: Load<State> = .loading
+    public private(set) var step: Step = .form
+    public private(set) var showErrors = false
+    public private(set) var searchText = ""
+    public private(set) var foods: Load<[FoodSummary]>?
+    public private(set) var food: Load<FoodDetail>?
+    /// The quantity being typed for the chosen food (state `ingrediente`).
+    public var quantity: IngredientQuantity?
+    var searchTask: Task<Void, Never>?
+    var debounce: Duration = .milliseconds(300)
+    private var draftId: String { recipeId ?? Self.new }
+
+    public init(recipeId: String?, useCases: RecipesUseCases, changes: RecipesChanges) {
+        self.recipeId = recipeId
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var current: State? { state.value }
+
+    public func load() async {
+        guard current == nil else { return }
+        state = .loading
+        do {
+            let ctx = try await useCases.context()
+            guard let recipeId else {
+                state = .ready(State(context: ctx, form: changes.draft(Self.new) ?? RecipeForm()))
+                return
+            }
+            let r = try await useCases.recipe(ctx, recipeId)
+            state = .ready(State(context: ctx, form: changes.draft(recipeId) ?? RecipeRules.formOf(r), menuWeeks: r.menuWeeks))
+        } catch {
+            state = .failed(asRecipesError(error))
+        }
+    }
+
+    public func retry() async {
+        state = .loading
+        await load()
+    }
+
+    public func change(_ transform: (inout RecipeForm) -> Void) {
+        guard var s = current else { return }
+        transform(&s.form)
+        state = .ready(s)
+        changes.saveDraft(draftId, s.form)
+    }
+
+    public func toggleGroup(_ g: MealGroup) {
+        change { f in
+            f.groups = f.groups.contains(g) ? f.groups.filter { $0 != g } : MealGroup.allCases.filter { $0 == g || f.groups.contains($0) }
+        }
+    }
+
+    /// Saves a valid form; returns the recipe's id (a new one opens its detail, an edit goes back).
+    public func save() async -> String? {
+        guard let s = current else { return nil }
+        showErrors = true
+        guard s.errors.isEmpty else { return nil }
+        var id: String?
+        guard await run({ id = try await useCases.save(s.context, form: s.form, recipeId: recipeId) }) else { return nil }
+        changes.clearDraft(draftId)
+        changes.changed(.saved)
+        return id
+    }
+
+    /// "Cancelar": the recipe being written is dropped.
+    public func cancel() { changes.clearDraft(draftId) }
+
+    public func openSearch() { step = .search }
+
+    public func setSearchText(_ text: String) {
+        searchText = text
+        searchTask?.cancel()
+        searchTask = Task {
+            try? await Task.sleep(for: debounce)
+            if Task.isCancelled { return }
+            guard let s = current else { return }
+            guard !RecipesUseCases.searchText(text).isEmpty else { foods = nil; return }
+            foods = .loading
+            let result: Load<[FoodSummary]>
+            do { result = .ready(try await useCases.searchFoods(s.context, text: text)) } catch { result = .failed(asRecipesError(error)) }
+            if Task.isCancelled || searchText != text { return }
+            foods = result
+        }
+    }
+
+    public func chooseFood(_ foodId: String, editing: RecipeIngredient? = nil) async {
+        step = .quantity(foodId: foodId, editing: editing)
+        food = .loading
+        quantity = nil
+        guard let s = current else { return }
+        do {
+            let f = try await useCases.food(s.context, foodId)
+            food = .ready(f)
+            let duplicate = s.form.ingredients.contains { $0.foodId == foodId && $0.foodId != editing?.foodId }
+            quantity = IngredientQuantity(food: f, editing: editing, duplicate: duplicate)
+        } catch {
+            food = .failed(asRecipesError(error))
+        }
+    }
+
+    public func editIngredient(_ i: RecipeIngredient) async { await chooseFood(i.foodId, editing: i) }
+
+    /// Back from a step: the quantity of a new ingredient goes back to the search, anything else to the form.
+    public func stepBack() {
+        if case .quantity(_, nil) = step { step = .search } else { step = .form }
+        quantity = nil
+    }
+
+    /// "Adicionar" or "Salvar" of the quantity: the ingredient enters (or replaces itself in) the recipe.
+    @discardableResult
+    public func doneIngredient() -> Bool {
+        guard case .quantity(_, let editing) = step, var q = quantity else { return false }
+        q.tried = true
+        quantity = q
+        guard let ingredient = q.ingredient else { return false }
+        change { f in
+            if let editing { f.ingredients = f.ingredients.map { $0.foodId == editing.foodId ? ingredient : $0 } } else { f.ingredients.append(ingredient) }
+        }
+        step = .form
+        searchText = ""
+        foods = nil
+        food = nil
+        quantity = nil
+        return true
+    }
+
+    /// "Tirar da receita".
+    public func removeIngredient() {
+        guard case .quantity(_, let editing?) = step else { return }
+        change { $0.ingredients.removeAll { $0.foodId == editing.foodId } }
+        step = .form
+        food = nil
+        quantity = nil
+    }
+
+    /// "Cadastrar alimento": the form is kept for the way back (RF-ALI-RECEITA-003 C05).
+    public func createFood() {
+        if let s = current { changes.saveDraft(draftId, s.form) }
+    }
+}
+
+/// The quantity of one ingredient in a measure of the food (RF-ALI-RECEITA-008): what the sheet shows and validates.
+public struct IngredientQuantity: Equatable, Sendable {
+    public let food: FoodDetail
+    public let editing: RecipeIngredient?
+    /// The food is already in the recipe (a recipe lists each food once).
+    public let duplicate: Bool
+    public let measures: [Measure]
+    public var measureId: String
+    public var text: String
+    public var tried = false
+
+    public init(food: FoodDetail, editing: RecipeIngredient?, duplicate: Bool = false) {
+        self.food = food; self.editing = editing; self.duplicate = duplicate
+        let measures = RFmt.ingredientMeasures(food)
+        self.measures = measures
+        let preferred = editing?.measureId ?? food.defaultMeasureId ?? (food.liquid ? "milliliter" : "gram")
+        measureId = measures.contains { $0.measureId == preferred } ? preferred : measures[0].measureId
+        text = editing.map { RFmt.num($0.quantity, 2) } ?? ""
+    }
+
+    public var measure: Measure { measures.first { $0.measureId == measureId } ?? measures[0] }
+    public var quantity: Double? { RecipeRules.parseQuantity(text) }
+    /// Grams (or mL) and values of the typed quantity.
+    public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
+    public var invalid: Bool { tried && quantity == nil }
+
+    public var ingredient: RecipeIngredient? {
+        guard let q = quantity, let c = computed, !duplicate else { return nil }
+        return RecipeIngredient(foodId: food.foodId, name: food.name, quantity: q, values: c.values, measureId: measureId,
+                                measureName: measure.name ?? measure.kind, baseAmount: c.base, liquid: food.liquid, allergens: food.allergens)
+    }
+
+    public static func == (a: Self, b: Self) -> Bool {
+        a.food == b.food && a.editing == b.editing && a.duplicate == b.duplicate && a.measureId == b.measureId && a.text == b.text && a.tried == b.tried
+    }
+}

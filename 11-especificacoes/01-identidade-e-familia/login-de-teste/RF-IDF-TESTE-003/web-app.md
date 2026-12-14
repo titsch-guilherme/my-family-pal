@@ -7,24 +7,24 @@ rf: RF-IDF-TESTE-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: b6bb8f26c70b004c
+base: be9f1cfd987b9ce6
 atualizado: 2026-12-13
 ---
 
-# RF-IDF-TESTE-003 · web-app — Recusa no servidor fora de dev ou com o toggle desligado
+# RF-IDF-TESTE-003 · web-app — Contas de teste só em dev e só com o toggle ligado
 
 <!-- gerado:inicio -->
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
 
-**Requisito:** [RF-IDF-TESTE-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-003--recusa-no-servidor-fora-de-dev-ou-com-o-toggle-desligado) · capacidade `login-de-teste` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+**Requisito:** [RF-IDF-TESTE-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-003--contas-de-teste-só-em-dev-e-só-com-o-toggle-ligado) · capacidade `login-de-teste` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
 
-> Como responsável pelo produto, quero que o login por senha e a criação de conta por API sejam recusados pelo servidor quando não deveriam existir, para que esconder a interface não seja a única proteção.
+> Como responsável pelo produto, quero que a criação e a limpeza de contas de teste por API sejam recusadas pelo servidor quando não deveriam existir, para que nenhuma conta escape da verificação de e-mail fora do ambiente de teste.
 
 ## 1. Pronta para implementar?
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r17 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
@@ -60,23 +60,23 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 |---|---|
 | `RN-IDF-TESTE-003` | `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` exigem a **chave de teste** no cabeçalho `x-mfp-test-key`, guardada no Secrets Manager do ambiente e comparada em tempo constante. Sem chave válida: 401, sem dizer o motivo. A chave e as senhas nunca entram no repositório nem nos logs. |
 | `RN-IDF-TESTE-004` | A capacidade só existe onde a configuração de infraestrutura do ambiente a liga (`testAccounts`), e a configuração de **prod não pode ligá-la** (o `synth` falha). Onde existe, depende do toggle `auth.password-sign-in.enabled` do AppConfig, lido com cache de até 60 s; com o toggle desligado ou ilegível, tudo é recusado (padrão seguro). |
-| `RN-IDF-TESTE-009` | A recusa vale no servidor em todas as emissões de token: criação de usuário com senha só pelo servidor e só no domínio de teste; login e renovação de conta de teste só com o toggle ligado. A lista de convidados de dev continua valendo para contas Google; a conta de teste passa pelo domínio reservado mais o toggle. |
+| `RN-IDF-TESTE-009` | A recusa vale no servidor em todas as emissões de token: conta do domínio de teste só nasce pela API, só em dev; login e renovação de conta de teste só com o toggle ligado. A lista de convidados de dev vale para contas Google e para o cadastro por senha (`RN-IDF-SENHA-012`); a conta de teste passa pelo domínio reservado mais o toggle. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/regras-de-negocio/README.md).
 
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-SEG-019](../../../../02-requisitos-nao-funcionais/01-sistema/seguranca/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0013](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md) (aprovado), [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (aprovado).
+- **ADRs:** [ADR-0013](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md) (aprovado), [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (aprovado), [ADR-0071](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Prod não tem o caminho | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
+| C01 Prod não tem a API de contas de teste | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 | C02 Toggle desligado em dev recusa a criação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
-| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
-| C04 Senha só para contas de teste | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
+| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
+| C04 Domínio de teste só pela API | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 | C05 Conta Google não é afetada | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-TESTE-003] <título do cenário>`, para `grep -r RF-IDF-TESTE-003 codigo/` achar todos.
@@ -93,15 +93,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-TESTE-003` | `693295f45b005270` |
+| RF | `RF-IDF-TESTE-003` | `d2a2195ac8d20cb7` |
 | Cenário | `Conta Google não é afetada` | `1fa06d1043740850` |
-| Cenário | `Prod não tem o caminho` | `26c5e2d9899fd7f8` |
-| Cenário | `Senha só para contas de teste` | `ca6b61ed1fa56c37` |
+| Cenário | `Domínio de teste só pela API` | `45c1fe55ba645908` |
+| Cenário | `Prod não tem a API de contas de teste` | `6b163b3b0aa4280c` |
 | Cenário | `Toggle desligado em dev recusa a criação` | `a2f1fce928093db6` |
 | Cenário | `Toggle desligado em dev recusa o login e a renovação` | `46983d21a71a5382` |
 | RN | `RN-IDF-TESTE-003` | `2af804d667c99f5f` |
 | RN | `RN-IDF-TESTE-004` | `52fb3be5dca0f07f` |
-| RN | `RN-IDF-TESTE-009` | `e4d11e2388fdff9a` |
+| RN | `RN-IDF-TESTE-009` | `2dd4a52a42c19d43` |
 | Contrato | `codigo/contratos/family/commands/CreateTestAccount.v1.json` | `0a036a0db8448662` |
 | Contrato | `codigo/contratos/family/queries/GetFeatureFlags.v1.json` | `73b9b541db5b7576` |
 <!-- gerado:fim -->
@@ -117,3 +117,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Cenário `Domínio de teste só pela API` (novo); Cenário `Prod não tem a API de contas de teste` (novo); Cenário `Prod não tem o caminho` (removido); Cenário `Senha só para contas de teste` (removido); RF `RF-IDF-TESTE-003` (693295f4→d2a2195a); RN `RN-IDF-TESTE-009` (e4d11e23→2dd4a52a) |

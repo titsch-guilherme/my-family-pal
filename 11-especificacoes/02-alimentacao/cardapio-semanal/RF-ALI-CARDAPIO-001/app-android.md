@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-001-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 5a5670d7c7607e65
+base: af850458203f7478
 atualizado: 2026-12-13
 ---
 
@@ -93,12 +93,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
 | Cardapio | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Cardapio | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Cardapio | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Cardapio | `mfp-field` | — | `MfpField` | ✓ |
 | Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
-| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | falta |
+| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
 | Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
 | Cardapio | `mfp-segmented` | — | `MfpSegmented` | ✓ |
@@ -199,7 +199,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `9668c9a1a3a77f79` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
 | Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -236,4 +236,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Semana sem cardápio` (75e2af67→30016070); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (a3d5e345→9668c9a1); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (9668c9a1→f039e7e4) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

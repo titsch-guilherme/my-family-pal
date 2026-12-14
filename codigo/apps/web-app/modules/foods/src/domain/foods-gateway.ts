@@ -1,0 +1,59 @@
+import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, RecipeHit, TargetsInput } from './diary.ts';
+import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
+
+export interface NewMeasure {
+  readonly measureId?: string;
+  readonly kind: MeasureKind;
+  readonly name?: string;
+  readonly baseAmount: number;
+}
+
+export interface Call {
+  readonly signal?: AbortSignal;
+}
+
+/** Outbound port of the foods module: servico-alimentacao (codigo/contratos/nutrition) and the user's context. */
+export interface FoodsGateway {
+  getContext(call?: Call): Promise<FoodsContext | null>;
+  /** QRY-SearchFoods; without text it lists the catalog (DEC-071). */
+  searchFoods(familyId: string, params: { readonly text?: string; readonly category?: string; readonly cursor?: string }, call?: Call): Promise<FoodPage>;
+  getFood(familyId: string, foodId: string, call?: Call): Promise<FoodDetail>;
+  createFood(familyId: string, input: FoodInput): Promise<{ foodId: string }>;
+  /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); absent keeps the base item's. */
+  addFoodToFamilyCatalog(familyId: string, baseFoodId: string, defaultMeasure?: NewMeasure): Promise<{ foodId: string }>;
+  updateFood(familyId: string, foodId: string, changes: { readonly name?: string; readonly category?: string; readonly values?: Macros; readonly nutrients?: Readonly<Record<string, number>> }): Promise<void>;
+  deleteFood(familyId: string, foodId: string): Promise<void>;
+  addFoodMeasure(familyId: string, foodId: string, measure: NewMeasure): Promise<void>;
+  setFoodAllergens(familyId: string, foodId: string, allergens: readonly string[], notForDiets: readonly string[]): Promise<void>;
+
+  // Diary, targets and restrictions of a member (RF-ALI-DIARIO-*, RF-ALI-MACRO-*, RF-ALI-RESTRICAO-*).
+  getFoodDiary(familyId: string, memberId: string, date: string, call?: Call): Promise<FoodDiary>;
+  listRecentAndFavoriteItems(familyId: string, memberId: string, call?: Call): Promise<RecentAndFavorites>;
+  logFood(familyId: string, input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly items: readonly LogItem[] }): Promise<{ entryIds: string[]; warnings: string[] }>;
+  updateDiaryEntry(familyId: string, entryId: string, changes: { readonly meal?: Meal; readonly measureId?: string; readonly quantity?: number }): Promise<void>;
+  deleteDiaryEntry(familyId: string, entryId: string): Promise<void>;
+  /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
+  logPlannedMeal(familyId: string, input: { readonly memberId: string; readonly date: string; readonly meal: Meal }): Promise<{ entryIds: string[] }>;
+  copyDiaryMeal(familyId: string, input: { readonly memberId: string; readonly fromDate: string; readonly fromMeal: Meal; readonly toDate: string; readonly toMeal: Meal }): Promise<{ entryIds: string[] }>;
+  /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */
+  searchRecipes(familyId: string, text: string, call?: Call): Promise<{ readonly items: readonly RecipeHit[] }>;
+  getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeHit>;
+  setFavoriteItem(familyId: string, memberId: string, itemKind: 'food' | 'recipe', itemId: string, favorite: boolean): Promise<void>;
+  getMemberMacroTargets(familyId: string, memberId: string, includeHistory: boolean, call?: Call): Promise<MemberTargets>;
+  setMemberMacroTargets(familyId: string, memberId: string, targets: TargetsInput): Promise<void>;
+  deleteMemberMacroTargets(familyId: string, memberId: string): Promise<void>;
+  getDietaryRestrictions(familyId: string, memberId: string, call?: Call): Promise<DietaryRestrictions>;
+  setDietaryRestrictions(familyId: string, memberId: string, diet: string | null, restrictions: readonly string[]): Promise<void>;
+}
+
+/** Error codes of the service the screens explain (problem+json `code`). */
+export class FoodsError extends Error {
+  readonly code: string;
+  /** What the refusal names (problem+json `errors[].detail`), e.g. the recipes that use a food. */
+  readonly details: readonly string[];
+  constructor(code: string, message = code, details: readonly string[] = []) {
+    super(message);
+    this.code = code;
+    this.details = details;
+  }
+}

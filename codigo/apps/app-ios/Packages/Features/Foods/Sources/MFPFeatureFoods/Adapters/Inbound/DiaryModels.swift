@@ -1,0 +1,220 @@
+import Foundation
+import MFPCommon
+import Observation
+
+// Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal, as the
+// Android `DiaryViewModel`. The meal detail and "Nutrientes de hoje" read the same day.
+
+/// A day that has the meal to copy (RF-ALI-DIARIO-010).
+public struct CopySource: Equatable, Sendable {
+    public let date: DiaryDay
+    public let entries: [DiaryEntry]
+}
+
+/// RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -012, -013, -014, -015, -016: the day of a member.
+@Observable @MainActor
+public final class DiaryModel: FoodsCommandModel {
+    public struct Day: Equatable, Sendable {
+        public let context: FoodsContext
+        public var memberId: String
+        public var date: DiaryDay
+        public let today: DiaryDay
+        public let now: DiaryNow
+        public var diary: Load<FoodDiary> = .loading
+        public var favorites: Set<String> = []
+
+        public var isSelf: Bool { memberId == context.memberId }
+        public var member: FamilyMember? { context.members.first { $0.memberId == memberId } }
+        public var memberName: String { member?.displayName ?? context.memberNames[memberId] ?? "" }
+        public var future: Bool { date > today }
+        public var canLog: Bool { date <= today }
+        /// Meal of the hour on today, breakfast on another day (RN-ALI-DIARIO-002).
+        public var meal: Meal { Meal.ofHour(now, date: date) }
+        public func isFavorite(_ e: DiaryEntry) -> Bool {
+            guard let s = e.sourceId else { return false }
+            return favorites.contains("\(e.kind == .food ? ItemKind.food.rawValue : ItemKind.recipe.rawValue)#\(s)")
+        }
+    }
+
+    public private(set) var state: Load<Day> = .loading
+    public private(set) var copySources: Load<[CopySource]> = .loading
+    /// The food of the entry being edited, for its measures (RF-ALI-DIARIO-008 C01).
+    public private(set) var editFood: FoodDetail?
+    /// Snackbar of an action, with "Desfazer" when it can be undone (the root view shows it).
+    public var onNotice: (FoodsNotice, (() -> Void)?) -> Void = { _, _ in }
+    private var seenVersion: Int
+    private var asked: (String?, DiaryDay?)?
+
+    public static let lookbackDays = 7
+    public static let maxSources = 3
+
+    public override init(useCases: FoodsUseCases, changes: FoodsChanges) {
+        seenVersion = changes.version
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var day: Day? { state.value }
+
+    /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
+    public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
+        if let day {
+            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day) }
+            return
+        }
+        asked = (memberId, date)
+        state = .loading
+        do {
+            let context = try await useCases.context()
+            let today = useCases.today()
+            let d = Day(context: context, memberId: useCases.member(context, asked: memberId ?? changes.memberId), date: date ?? changes.date ?? today,
+                        today: today, now: useCases.now())
+            await open(d)
+        } catch {
+            state = .failed(asFoodsError(error))
+        }
+    }
+
+    public func retry() async {
+        if var d = day { d.diary = .loading; await open(d) } else { await load(memberId: asked?.0, date: asked?.1) }
+    }
+
+    /// Another day or member (the arrows, the calendar, "Hoje" and the member chips).
+    public func go(date: DiaryDay? = nil, memberId: String? = nil) async {
+        guard var d = day else { return }
+        clearError()
+        d.date = date ?? d.date
+        if let memberId { d.memberId = useCases.member(d.context, asked: memberId) }
+        d.diary = .loading
+        await open(d)
+    }
+
+    private func open(_ d: Day) async {
+        changes.memberId = d.memberId
+        changes.date = d.date
+        state = .ready(d)
+        await fetch(d)
+    }
+
+    func refresh() async { if let d = day { await fetch(d) } }
+
+    private func fetch(_ d: Day) async {
+        let result: Result<FoodDiary, Error>
+        do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
+        let favorites = (try? await useCases.favorites(d.context, member: d.memberId))?.favorites ?? []
+        guard var now = day, now.memberId == d.memberId, now.date == d.date else { return }
+        switch result {
+        case .success(let diary): now.diary = .ready(diary)
+        case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
+        }
+        now.favorites = Set(favorites.map(\.id))
+        state = .ready(now)
+    }
+
+    private func changed() async {
+        changes.changed()
+        seenVersion = changes.version
+        await refresh()
+    }
+
+    /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
+    public func atePlanned(_ plan: PlannedMeal) async {
+        guard let d = day else { return }
+        var result: LogResult?
+        guard await run({ result = try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: plan.meal) }) else { return }
+        await changed()
+        let entryId = result?.entryIds.first
+        onNotice(.plannedLogged(meal: plan.meal, recipe: plan.recipeName, portion: plan.portion), entryId.map { id in
+            { [weak self] in Task { @MainActor in
+                guard let self else { return }
+                if await self.run({ try await self.useCases.remove(d.context, entryId: id) }) { await self.changed() }
+            } }
+        })
+    }
+
+    /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.
+    public func remove(_ entry: DiaryEntry) async {
+        guard let d = day else { return }
+        guard await run({ try await useCases.remove(d.context, entryId: entry.entryId) }) else { return }
+        await changed()
+        let again = FoodsUseCases.relogItem(entry)
+        onNotice(.itemRemoved, again.map { item in
+            { [weak self] in Task { @MainActor in
+                guard let self else { return }
+                if await self.run({ try await self.useCases.log(d.context, member: d.memberId, date: d.date, meal: entry.meal, items: [item]) }) {
+                    await self.changed()
+                    self.onNotice(.entryRestored, nil)
+                }
+            } }
+        })
+    }
+
+    /// RF-ALI-DIARIO-009 C01 from an entry of the day.
+    public func setFavorite(_ entry: DiaryEntry, _ favorite: Bool) async {
+        guard let d = day, entry.sourceId != nil else { return }
+        if await run({ try await useCases.setFavorite(d.context, member: d.memberId, entry: entry, favorite: favorite) }) { await changed() }
+    }
+
+    /// Opens "Alterar registro": a food entry loads the food for its measures.
+    public func startEdit(_ entry: DiaryEntry) async {
+        editFood = nil
+        clearError()
+        guard let d = day, entry.kind == .food, let foodId = entry.sourceId else { return }
+        editFood = try? await useCases.food(d.context, foodId)
+    }
+
+    /// RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. Returns true to close.
+    public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?) async -> Bool {
+        guard let d = day else { return false }
+        let newMeal = meal != entry.meal ? meal : nil
+        let newQuantity = entry.kind != .quick && quantity != entry.quantity ? quantity : nil
+        let newMeasure = measureId.flatMap { $0.isEmpty || $0 == entry.measureId ? nil : $0 }
+        if newMeal == nil, newQuantity == nil, newMeasure == nil { return true }
+        guard await run({ try await useCases.update(d.context, entryId: entry.entryId, meal: newMeal, measureId: newMeasure, quantity: newQuantity) }) else { return false }
+        await changed()
+        return true
+    }
+
+    /// The last 7 days before the day that have `meal`, up to 3 (RF-ALI-DIARIO-010).
+    public func loadCopySources(_ meal: Meal) async {
+        guard let d = day else { return }
+        clearError()
+        copySources = .loading
+        var found: [CopySource] = []
+        for i in 1...Self.lookbackDays {
+            let date = d.date.adding(days: -i)
+            if let diary = try? await useCases.day(d.context, member: d.memberId, date: date) {
+                let entries = diary.entries(of: meal)
+                if !entries.isEmpty { found.append(CopySource(date: date, entries: entries)) }
+            }
+            if found.count == Self.maxSources { break }
+        }
+        copySources = .ready(found)
+    }
+
+    /// CMD-CopyDiaryMeal: the copied items add to the ones already there. Returns true to close.
+    public func copy(from: DiaryDay, fromMeal: Meal, toMeal: Meal) async -> Bool {
+        guard let d = day else { return false }
+        var result: LogResult?
+        guard await run({ result = try await useCases.copy(d.context, member: d.memberId, from: from, fromMeal: fromMeal, to: d.date, toMeal: toMeal) }) else { return false }
+        await changed()
+        onNotice(.copied(count: result?.entryIds.count ?? 0, meal: toMeal), nil)
+        return true
+    }
+}
+
+// MARK: - Nutrients
+
+private let coreNutrients: Set<String> = ["energy", "carbohydrate", "protein", "fat"]
+
+/// Sum of a nutrient over the entries, with how many entries lack it (RN-ALI-DIARIO-007).
+struct NutrientSum: Equatable { let id: String; let value: Double; let missing: Int }
+
+func sumNutrients(_ entries: [DiaryEntry]) -> [NutrientSum] {
+    let counted = entries.filter { $0.kind != .quick || !$0.nutrients.isEmpty }
+    let ids = Set(counted.flatMap { $0.nutrients.keys })
+    return NutritionNames.nutrients.filter { ids.contains($0.id) && !coreNutrients.contains($0.id) }.map { n in
+        NutrientSum(id: n.id, value: counted.reduce(0) { $0 + ($1.nutrients[n.id] ?? 0) }, missing: entries.count { $0.nutrients[n.id] == nil })
+    }
+}
+
+func totalOf(_ entries: [DiaryEntry]) -> Macros { entries.reduce(.zero) { $0 + $1.values } }

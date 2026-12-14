@@ -36,9 +36,41 @@ export const problemCode = (error: unknown): string | undefined => {
 
 export const httpStatus = (error: unknown): number | undefined => (isHttpError(error) ? error.status : undefined);
 
+/**
+ * The family a command has just put the viewer in (or `null`, out of any), until the context projection says the same.
+ * CMD-CreateFamily and CMD-LeaveFamily answer before GetMyContext catches up: for a moment it still gives the family
+ * just left, or none. Taken as read, that sent the person back to "Criar sua família" or listed the members of the
+ * family that no longer exists, whose profiles then answered "Membro não encontrado" (E2E journey 01, 2026-12-14).
+ */
+const expectedFamily = new WeakMap<QueryClient, { readonly familyId: string | null; readonly until: number }>();
+const EXPECTED_FAMILY_MS = 30_000;
+const EXPECTED_FAMILY_RETRY_MS = 1_500;
+
+const expectFamily = (client: QueryClient, familyId: string | null): void => {
+  expectedFamily.set(client, { familyId, until: Date.now() + EXPECTED_FAMILY_MS });
+};
+
 export function useMyContext(enabled = true) {
   const { queries } = useFamilyUseCases();
-  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled, staleTime: FRESH });
+  const client = useQueryClient();
+  return useQuery({
+    queryKey: familyKeys.context,
+    queryFn: async ({ signal }) => {
+      const fresh = await queries.myContext({ signal });
+      const expected = expectedFamily.get(client);
+      if (!expected) return fresh;
+      if (Date.now() > expected.until || (fresh.family?.familyId ?? null) === expected.familyId) {
+        expectedFamily.delete(client);
+        return fresh;
+      }
+      // The projection is behind the command: what the command guaranteed stays, and the read is tried again soon.
+      setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.context }), EXPECTED_FAMILY_RETRY_MS);
+      return client.getQueryData<MyContext>(familyKeys.context) ?? fresh;
+    },
+    retry: false,
+    enabled,
+    staleTime: FRESH,
+  });
 }
 
 export function useFamilySummary(familyId: string | undefined) {
@@ -219,6 +251,19 @@ const LEFT_FAMILY = ['family-left'] as const;
 export const forgetFamily = (client: QueryClient, leftFamilyName: string): void => {
   client.setQueryData(LEFT_FAMILY, leftFamilyName);
   client.setQueryData<MyContext>(familyKeys.context, (old) => (old ? { ...old, family: null, guardianOf: [] } : old));
+  expectFamily(client, null);
+};
+
+/**
+ * After creating the family (RF-IDF-FAMILIA-001): the context has the new family at once, with the person as its
+ * administrator, whatever the projection still says.
+ */
+export const enterFamily = (client: QueryClient, created: { readonly familyId: string; readonly memberId: string }, name: string): void => {
+  client.removeQueries({ queryKey: LEFT_FAMILY });
+  client.setQueryData<MyContext>(familyKeys.context, (old) =>
+    old ? { ...old, family: { familyId: created.familyId, name, memberId: created.memberId, kind: 'adult', role: 'admin' }, guardianOf: [] } : old,
+  );
+  expectFamily(client, created.familyId);
 };
 
 export const leftFamilyName = (client: QueryClient): string | undefined => client.getQueryData<string>(LEFT_FAMILY);

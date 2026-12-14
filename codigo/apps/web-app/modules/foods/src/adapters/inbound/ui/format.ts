@@ -1,0 +1,50 @@
+// Numbers, units and reference names of the food screens, in the UI language (`<html lang>`, RNF-I18N-001).
+
+import { uiLocale } from '@mfp/web-navigation';
+import type { FoodDetail, FoodSummary, Measure } from '../../../domain/food.ts';
+import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+
+const lang = () => uiLocale();
+
+/** Up to `digits` decimals, no trailing zeros ("2,5", "28", "0,3"). */
+export const num = (value: number, digits = 1) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits }).format(value);
+
+/** Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
+export const grams = (value: number) => num(value, Math.abs(value) < 1 && value !== 0 ? 1 : 0);
+
+export const percent = (value: number) => new Intl.NumberFormat(lang(), { style: 'percent', maximumFractionDigits: 0 }).format(value / 100);
+
+const nameIn = (list: ReadonlyArray<{ id: string; 'pt-BR': string; 'en-US': string }>, id: string | null | undefined) => {
+  const item = list.find((i) => i.id === id);
+  return item ? item[lang()] : (id ?? '');
+};
+
+export const categoryName = (id: string | null | undefined) => nameIn(CATEGORIES, id);
+export const allergenName = (id: string) => nameIn(ALLERGENS, id);
+export const dietName = (id: string) => nameIn(DIETS, id);
+export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id);
+export const nutrientName = (id: string) => nameIn(NUTRIENTS, id);
+export const measureKindName = (id: string) => nameIn(MEASURE_KINDS, id);
+export const nutrientUnit = (id: string) => NUTRIENTS.find((n) => n.id === id)?.unit ?? 'g';
+export const nutrientParent = (id: string): string | null => NUTRIENTS.find((n) => n.id === id)?.parent ?? null;
+
+export const categoryOptions = () => CATEGORIES.map((c) => ({ value: c.id, label: c[lang()] }));
+
+/** "unidade", "copo": the measure's own name, else the kind's name in lower case. */
+export const measureName = (m: Pick<Measure, 'kind' | 'name'>) => m.name ?? measureKindName(m.kind).toLocaleLowerCase(lang());
+
+export const unitOf = (food: Pick<FoodDetail, 'state'> | Pick<FoodSummary, 'baseUnit'>) =>
+  ('state' in food ? food.state === 'liquid' : food.baseUnit === 'mL') ? 'mL' : 'g';
+
+export const amount = (value: number, unit: string) => `${num(value, 2)} ${unit}`;
+
+/** "12 de nov." style short date of `createdAt`, in the UI language. */
+export const shortDate = (iso: string) => new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso)).replace('.', '');
+
+/** Allergen names joined as a sentence ("leite e ovo"). */
+export const joinNames = (names: readonly string[]) => new Intl.ListFormat(lang(), { style: 'long', type: 'conjunction' }).format(names);
+
+export const lower = (text: string) => text.toLocaleLowerCase(lang());
+
+/** Calories of `base` g (or mL) of a food stored per 100. */
+export const scaleKcal = (food: { readonly per100: { readonly kcal: number } }, base: number) => num((food.per100.kcal * base) / 100, 0);

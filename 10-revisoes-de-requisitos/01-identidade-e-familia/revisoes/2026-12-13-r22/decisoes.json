@@ -358,22 +358,6 @@
       "tipo": "CT",
       "id": "RF-IDF-FAMILIA-008 · casos de teste",
       "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)"
-    },
-    "CT:RF-IDF-TESTE-002": {
-      "decisao": "aprovado",
-      "feedback": "",
-      "hash": "98743ceb63ad539c",
-      "tipo": "CT",
-      "id": "RF-IDF-TESTE-002 · casos de teste",
-      "titulo": "Entrar com e-mail e senha na build de dev"
-    },
-    "CT:RF-IDF-TESTE-003": {
-      "decisao": "aprovado",
-      "feedback": "",
-      "hash": "7848a9acc53fefda",
-      "tipo": "CT",
-      "id": "RF-IDF-TESTE-003 · casos de teste",
-      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado"
     }
   }
 }

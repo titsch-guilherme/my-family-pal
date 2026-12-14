@@ -1,18 +1,24 @@
+import Foundation
+import MFPNetworking
 import SwiftUI
 
-/// Module composition: the app calls `makeRootView()` and injects the ports.
-public struct RecipesModule: Sendable {
-    private let repository: any RecipesRepository
-    public init(repository: any RecipesRepository) { self.repository = repository }
+/// Composition of the Recipes module: each app variant picks the gateway (ADR-0051: HTTP in Dev and Prod, the in-memory
+/// one of `MFPFeatureRecipesFakes` only in Mock). The module keeps the navigation inside Receitas, so leaving to register
+/// a food and coming back finds the recipe being written (RF-ALI-RECEITA-003 C05).
+public final class RecipesModule: Sendable {
+    public let useCases: RecipesUseCases
+    public let changes = RecipesChanges()
+    public let flow = RecipesFlow()
 
-    @MainActor public func makeRootView() -> some View {
-        RecipesPlaceholderView(title: T.recipesTitle)
+    public init(gateway: any RecipesGateway) { useCases = RecipesUseCases(gateway: gateway) }
+
+    /// Real service: HTTP over the `nutrition` contracts.
+    public convenience init(client: APIClient) { self.init(gateway: HTTPRecipesGateway(client: client)) }
+
+    /// Food → Receitas; `initial` opens screens over the list (Nova receita from the menu).
+    @MainActor public func makeRootView(sectionNav: AnyView? = nil, onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil,
+                                        initial: [RecipesScreen] = [], onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+        RecipesRootView(useCases: useCases, changes: changes, flow: flow, sectionNav: sectionNav, onLog: onLog, onCreateFood: onCreateFood,
+                        initial: initial, onDepthChange: onDepthChange)
     }
-
-    public func makeLoadOverview() -> LoadRecipesOverview { LoadRecipesOverview(repository: repository) }
-}
-
-/// Resumo de exemplo do módulo, para o adaptador simulado (produto MFPFeatureRecipesFakes, ADR-0051).
-extension RecipesOverview {
-    package static var sample: RecipesOverview { RecipesOverview(title: T.recipesTitle) }
 }

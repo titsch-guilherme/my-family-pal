@@ -1,0 +1,167 @@
+package com.myfamilypal.feature.menu.adapters.inbound
+
+import android.content.res.Resources
+import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.Macros
+import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.Member
+import com.myfamilypal.feature.menu.domain.MenuWarning
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+import kotlin.math.roundToInt
+
+// Words and numbers of the menu screens in the device language (RNF-I18N-001): meal and day names, the week range,
+// servings, the macro bar and the service's warning codes (DEC-104), as the web-app's menu `format.ts`.
+
+internal object MenuFormat {
+    private fun locale() = Locale.getDefault()
+    private fun capital(s: String) = s.replaceFirstChar { it.titlecase(locale()) }
+    private fun lower(s: String) = s.lowercase(locale())
+
+    fun num(value: Double, digits: Int = 2): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = digits
+        minimumFractionDigits = 0
+    }.format(value)
+
+    fun kcal(value: Double) = num(value.roundToInt().toDouble(), 0)
+    fun pct(value: Double?) = (value ?: 0.0).roundToInt().toString()
+
+    fun mealName(res: Resources, meal: Meal): String = res.getString(
+        when (meal) {
+            Meal.Breakfast -> R.string.nutrition_breakfast
+            Meal.Lunch -> R.string.nutrition_lunch
+            Meal.AfternoonSnack -> R.string.nutrition_afternoon_snack
+            Meal.Dinner -> R.string.nutrition_dinner
+            Meal.LateSnack -> R.string.nutrition_late_snack
+        },
+    )
+
+    /** Meal name inside a sentence ("o almoço"). */
+    fun mealInText(res: Resources, meal: Meal) = lower(mealName(res, meal))
+
+    private fun weekday(date: LocalDate, style: TextStyle) = date.dayOfWeek.getDisplayName(style, locale()).replace(".", "").replace("-feira", "")
+
+    /** "Seg 7" (day chip). */
+    fun dayChip(date: LocalDate) = "${capital(weekday(date, TextStyle.SHORT))} ${date.dayOfMonth}"
+
+    /** "Sábado, 12" (day group, the adjust note and the repeat list). */
+    fun dayLong(res: Resources, date: LocalDate) = res.getString(R.string.menu_day_group, capital(weekday(date, TextStyle.FULL)), date.dayOfMonth.toString())
+
+    /** "terça" (inside a sentence). */
+    fun weekdayInText(date: LocalDate) = lower(weekday(date, TextStyle.FULL))
+
+    private fun month(date: LocalDate, style: TextStyle) = lower(date.month.getDisplayName(style, locale()).replace(".", ""))
+
+    /** "7 a 13 de dezembro" or "30 de novembro a 6 de dezembro". */
+    fun weekRange(res: Resources, weekStart: LocalDate): String {
+        val end = weekStart.plusDays(6)
+        return if (weekStart.month == end.month) {
+            res.getString(R.string.menu_range_same_month, weekStart.dayOfMonth.toString(), end.dayOfMonth.toString(), month(end, TextStyle.FULL_STANDALONE))
+        } else {
+            res.getString(R.string.menu_range_two_months, weekStart.dayOfMonth.toString(), month(weekStart, TextStyle.FULL_STANDALONE), end.dayOfMonth.toString(), month(end, TextStyle.FULL_STANDALONE))
+        }
+    }
+
+    /** "14 a 20 dez" or "30 nov a 6 dez" (sheet titles and snackbars). */
+    fun weekRangeShort(res: Resources, weekStart: LocalDate): String {
+        val end = weekStart.plusDays(6)
+        return if (weekStart.month == end.month) {
+            res.getString(R.string.menu_range_short_same_month, weekStart.dayOfMonth.toString(), end.dayOfMonth.toString(), month(end, TextStyle.SHORT_STANDALONE))
+        } else {
+            res.getString(R.string.menu_range_short_two_months, weekStart.dayOfMonth.toString(), month(weekStart, TextStyle.SHORT_STANDALONE), end.dayOfMonth.toString(), month(end, TextStyle.SHORT_STANDALONE))
+        }
+    }
+
+    /** "Hoje", "Amanhã", "Ontem" or null. */
+    fun relativeDay(res: Resources, date: LocalDate, today: LocalDate): String? = when (ChronoUnit.DAYS.between(today, date)) {
+        0L -> res.getString(R.string.nutrition_today)
+        1L -> res.getString(R.string.nutrition_tomorrow)
+        -1L -> res.getString(R.string.nutrition_yesterday)
+        else -> null
+    }
+
+    fun servingText(servings: Double) = num(servings)
+    fun servingUnit(res: Resources, servings: Double) = res.getString(if (servings == 1.0) R.string.nutrition_serving else R.string.nutrition_servings)
+
+    /** Share of the calories of protein, carbs and fat (the meal card's bar). */
+    data class Shares(val protein: Int, val carbs: Int, val fat: Int)
+
+    fun macroShares(m: Macros): Shares {
+        val p = m.proteinG * 4
+        val c = m.carbsG * 4
+        val f = m.fatG * 9
+        val total = (p + c + f).takeIf { it > 0 } ?: 1.0
+        val pp = (p / total * 100).roundToInt()
+        val cp = (c / total * 100).roundToInt()
+        return Shares(pp, cp, maxOf(0, 100 - pp - cp))
+    }
+
+    fun macroName(res: Resources, macro: String) = lower(
+        res.getString(
+            when (macro) {
+                "protein" -> R.string.nutrition_protein
+                "carbs" -> R.string.nutrition_carbs
+                "fat" -> R.string.nutrition_fat
+                else -> R.string.nutrition_calories
+            },
+        ),
+    )
+
+    fun allergenName(id: String) = lower(NutritionNames.allergens.nameOf(id, locale()))
+    fun dietName(id: String) = lower(NutritionNames.diets.nameOf(id, locale()))
+    fun restrictionName(id: String) = lower(NutritionNames.restrictions.firstOrNull { it.id == id }?.name(locale()) ?: id)
+
+    /** The restriction of the member that excludes the allergen ("lactose-intolerance"). */
+    fun restrictionFor(allergen: String, restrictions: List<String>) =
+        restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(allergen) == true }
+
+    /** "alergia a amendoim", "dieta vegetariana" of `restrictions:allergen:x,diet:y`. */
+    fun restrictionCodeName(code: String): String {
+        val kind = code.substringBefore(':')
+        val id = code.substringAfter(':', "")
+        return when (kind) {
+            "allergen" -> allergenName(id)
+            "diet" -> dietName(id)
+            else -> code
+        }
+    }
+
+    fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
+        if (memberId == me) res.getString(R.string.nutrition_you) else members.firstOrNull { it.memberId == memberId }?.displayName ?: memberId
+
+    /** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`). */
+    data class WarningView(val key: String, val title: String, val body: String, val targetOf: String? = null, val recipes: Boolean = false, val setTargets: Boolean = false)
+
+    fun warningViews(res: Resources, warnings: List<MenuWarning>, members: List<Member>, me: String): List<WarningView> {
+        val out = mutableListOf<WarningView>()
+        warnings.filterIsInstance<MenuWarning.Low>().groupBy { "${it.memberId}:${it.macro}" }.forEach { (key, list) ->
+            val first = list.first()
+            val name = memberName(res, members, first.memberId, "")
+            val macro = macroName(res, first.macro)
+            val body = listOfNotNull(
+                res.getString(R.string.menu_target_not_met_body, macro, name, first.percent.roundToInt().toString(), dayLong(res, first.date)),
+                if (list.size > 1) res.getString(R.string.menu_more_days_not_met, (list.size - 1).toString()) else null,
+                res.getString(R.string.menu_target_not_met_hint),
+            ).joinToString(" ")
+            out += WarningView("coverage:$key", res.getString(R.string.menu_target_not_met_title, macro, name), body, first.memberId.takeIf { it != me }, recipes = true)
+        }
+        warnings.filterIsInstance<MenuWarning.Restrictions>().firstOrNull()?.let { r ->
+            out += WarningView("restrictions", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_restrictions_limited, r.codes.joinToString(", ") { restrictionCodeName(it) }), recipes = true)
+        }
+        warnings.filterIsInstance<MenuWarning.NoRecipes>().forEach { w ->
+            out += WarningView("no-recipes:${w.meal.wire}", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), recipes = true)
+        }
+        if (warnings.any { it == MenuWarning.RepeatedRecipes }) {
+            out += WarningView("repeated", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_repeated_recipes), recipes = true)
+        }
+        if (warnings.any { it == MenuWarning.NoTargets }) {
+            out += WarningView("no-targets", res.getString(R.string.menu_no_targets_title), res.getString(R.string.menu_no_targets_body), setTargets = true)
+        }
+        return out
+    }
+}

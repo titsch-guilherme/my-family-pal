@@ -24,19 +24,21 @@ public struct MfpStrokeIcon: View {
 // MARK: - Chip
 
 /// `mfp-chip`: pílula de 40 pt (alvo de 48), borda 1.5 `border-strong`, 14 pt 500; marcada em `action-secondary` com
-/// borda `action-primary` e o check de 16 pt (ou o conteúdo à esquerda, como o avatar do membro).
+/// borda `action-primary` e o check de 16 pt (ou o conteúdo à esquerda, como o avatar do membro). `check: false` marca só
+/// pelo preenchimento, como os filtros de Alimentação (`.mfp-nutri-chips .mfp-chip__check { display: none }`).
 public struct MfpChip<Leading: View>: View {
     let label: String
     let selected: Bool
+    let check: Bool
     let leading: Leading
     let action: () -> Void
-    public init(_ label: String, selected: Bool = false, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading) {
-        self.label = label; self.selected = selected; self.action = action; self.leading = leading()
+    public init(_ label: String, selected: Bool = false, check: Bool = true, action: @escaping () -> Void, @ViewBuilder leading: () -> Leading) {
+        self.label = label; self.selected = selected; self.check = check; self.action = action; self.leading = leading()
     }
     public var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if selected && Leading.self == EmptyView.self { MfpStrokeIcon(MfpGlyph.check, size: 16, lineWidth: 2.5) }
+                if selected && check && Leading.self == EmptyView.self { MfpStrokeIcon(MfpGlyph.check, size: 16, lineWidth: 2.5) }
                 leading
                 Text(label).font(MfpFont.sans(14, .subheadline, selected ? .bold : .medium)).lineLimit(1)
             }
@@ -59,8 +61,8 @@ public struct MfpChip<Leading: View>: View {
 }
 
 public extension MfpChip where Leading == EmptyView {
-    init(_ label: String, selected: Bool = false, action: @escaping () -> Void) {
-        self.init(label, selected: selected, action: action) { EmptyView() }
+    init(_ label: String, selected: Bool = false, check: Bool = true, action: @escaping () -> Void) {
+        self.init(label, selected: selected, check: check, action: action) { EmptyView() }
     }
 }
 

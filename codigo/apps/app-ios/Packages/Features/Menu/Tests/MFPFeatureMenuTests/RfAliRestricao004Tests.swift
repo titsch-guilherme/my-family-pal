@@ -1,0 +1,44 @@
+import Foundation
+import Testing
+@testable import MFPFeatureMenu
+@testable import MFPFeatureMenuFakes
+
+/// RF-ALI-RESTRICAO-004: restrictions in the menu (C01 is the service's: the generator leaves the recipe out).
+@MainActor @Suite struct RfAliRestricao004Tests {
+    @Test("[RF-ALI-RESTRICAO-004] C02 Dieta de um membro - todas as refeições geradas são compatíveis com a dieta vegetariana")
+    func rfAliRestricao004C02() async throws {
+        let w = await MenuWorld().withDraft()
+        let recipes = Dictionary(uniqueKeysWithValues: fakeMenuRecipes.map { ($0.recipeId, $0) })
+        #expect(await w.menu(nextWeek)?.meals.contains { recipes[$0.recipeId]?.notForDiets.contains("vegetarian") == true } == false)
+        let m = await w.week(nextWeek)
+        #expect(MFmt.dayChip(nextWeek) == "Seg 14")
+        m.selectDay(nextWeek)
+        #expect(m.mealNames.contains("Salada de grão-de-bico"))
+        #expect(!m.mealNames.contains("Frango ao curry com arroz"))
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C03 Poucas receitas compatíveis - avisa e lista as restrições que mais limitaram")
+    func rfAliRestricao004C03() async throws {
+        let m = await MenuWorld().withDraft().week(nextWeek)
+        let v = try #require(m.warnings.first { $0.id == "restrictions" })
+        #expect(v.title == "Poucas receitas compatíveis com as restrições da família")
+        #expect(v.body.hasPrefix("Mais limitaram: "))
+        #expect(v.body.contains("vegetariana"))
+        #expect(v.body.contains("leite"))
+    }
+
+    @Test("[RF-ALI-RESTRICAO-004] C04 Troca manual de receita - avisa a restrição de quem come e pede confirmação antes de trocar")
+    func rfAliRestricao004C04() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.adjust(MenuDay(2026, 12, 16), .dinner)
+        await m.choose("Frango ao curry com arroz")
+        let c = try #require(m.confirm)
+        let texts = confirmTexts(c, try #require(m.content))
+        #expect(texts.title == "Usar “Frango ao curry com arroz” no jantar?")
+        #expect(texts.body.contains("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme"))
+        #expect(texts.body.contains("Não combina com a dieta vegetariana de Marina"))
+        #expect(m.content?.shown.recipeName == "Omelete de legumes")
+        await m.confirmPick()
+        #expect(m.content?.shown.recipeName == "Frango ao curry com arroz")
+    }
+}

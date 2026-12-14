@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
+    <string name="common_loading">Loading…</string>
     <string name="menu_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
+
+    <string name="nav_menu">Food</string>
+    <string name="nav_nutrition">Nutrition</string>
 
     <string name="menu_title">Weekly menu</string>
+    <string name="menu_empty">This week\'s menu is empty</string>
+
+    <string name="nav_menu_section">Menu</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
@@ -24,7 +37,7 @@
     <string name="nutrition_facts">Nutrition facts</string>
     <string name="nutrition_facts_per">Nutrition facts (per %1$s)</string>
     <string name="nutrition_values_per">Values per %1$s</string>
-    <string name="nutrition_split_label">Carbs %1$s%, protein %2$s%, fat %3$s% of calories</string>
+    <string name="nutrition_split_label">Carbs %1$s%%, protein %2$s%%, fat %3$s%% of calories</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal per serving</string>
     <string name="nutrition_contains">Contains %1$s</string>
     <string name="nutrition_restriction_warning">Contains %1$s: mind %3$s\'s %2$s</string>
@@ -49,8 +62,8 @@
     <string name="menu_status_approved">Approved</string>
     <string name="menu_status_draft">Draft</string>
     <string name="menu_coverage_today">Target coverage today</string>
-    <string name="menu_coverage_percent">%1$s% of target</string>
-    <string name="menu_member_coverage">%1$s: %2$s% of target</string>
+    <string name="menu_coverage_percent">%1$s%% of target</string>
+    <string name="menu_member_coverage">%1$s: %2$s%% of target</string>
     <string name="menu_no_target">no target</string>
     <string name="menu_no_target_note">%1$s: no target, no coverage. Every adult sees the coverage of all members.</string>
     <string name="menu_previous_week">Previous week</string>
@@ -94,7 +107,65 @@
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 
-    <string name="menu_protein_coverage">Prot. %1$s%</string>
-    <string name="menu_carbs_coverage">Carbs %1$s%</string>
-    <string name="menu_fat_coverage">Fat %1$s%</string>
+    <string name="menu_protein_coverage">Prot. %1$s%%</string>
+    <string name="menu_carbs_coverage">Carbs %1$s%%</string>
+    <string name="menu_fat_coverage">Fat %1$s%%</string>
+
+    <string name="foods_error_adult_required">Only an adult in the family can change the catalog.</string>
+
+    <string name="diary_diet_warning">Doesn\'t fit %2$s\'s %1$s diet</string>
+
+    <string name="menu_range_same_month">%3$s %1$s to %2$s</string>
+    <string name="menu_range_two_months">%2$s %1$s to %4$s %3$s</string>
+    <string name="menu_range_short_same_month">%3$s %1$s to %2$s</string>
+    <string name="menu_range_short_two_months">%2$s %1$s to %4$s %3$s</string>
+    <string name="menu_day_group">%1$s, %2$s</string>
+    <string name="menu_no_meals_day">No meals planned for this day.</string>
+    <string name="menu_no_menu_today">There is no menu for today yet.</string>
+    <string name="menu_open_week">See the week</string>
+    <string name="menu_today_menu">Today\'s menu</string>
+    <string name="menu_target_not_met_title">%2$s\'s %1$s target not met</string>
+    <string name="menu_target_not_met_body">%2$s\'s %1$s target was at %3$s%% on %4$s.</string>
+    <string name="menu_target_not_met_hint">Add more recipes or adjust the target.</string>
+    <string name="menu_more_days_not_met">%1$s more days with a target out of range.</string>
+    <string name="menu_no_targets_title">Nobody in the family has a target</string>
+    <string name="menu_no_targets_body">The menu uses 1 serving for everyone and there is no coverage to compute.</string>
+    <string name="menu_set_targets">Daily macro targets</string>
+    <string name="menu_no_recipes_for_meal">There are no recipes for %1$s: the meal was left empty.</string>
+    <string name="menu_repeated_recipes">There are few recipes to vary: some repeat more than twice in the week.</string>
+    <string name="menu_restrictions_limited">Most limiting: %1$s.</string>
+    <string name="menu_no_recipes_title">Recipes are needed</string>
+    <string name="menu_no_recipes_body">The menu uses the family recipes. Add at least one to generate it.</string>
+    <string name="menu_new_recipe">New recipe</string>
+    <string name="menu_replace_approved">Replace the approved menu</string>
+    <string name="menu_replace_approved_hint">The current menu is discarded and the new one starts as a draft.</string>
+    <string name="menu_replace_week_title">Replace the menu of %1$s?</string>
+    <string name="menu_replace_week_body">The current menu is discarded and the copy starts as a draft.</string>
+    <string name="menu_replace">Replace</string>
+    <string name="menu_week_repeated">Week repeated on %1$s.</string>
+    <string name="menu_no_past_weeks">No previous week with a menu.</string>
+    <string name="menu_meal_saved">Meal saved.</string>
+    <string name="menu_meal_cleared">The meal was left empty.</string>
+    <string name="menu_meal_repeated">Meal repeated on %1$s day.</string>
+    <string name="menu_meal_repeated_plural">Meal repeated on %1$s days.</string>
+    <string name="menu_repeat_in_days_plural">Repeat on %1$s days</string>
+    <string name="menu_generated">Menu of %1$s generated as a draft.</string>
+    <string name="menu_choose_recipe">Choose the recipe</string>
+    <string name="menu_search_recipes">Search recipe</string>
+    <string name="menu_incompatible_title">Use “%1$s” for %2$s?</string>
+    <string name="menu_incompatible_meal">The recipe is for %1$s: the category does not match %2$s.</string>
+    <string name="menu_use_anyway">Use anyway</string>
+    <string name="menu_manual_serving">set by hand</string>
+    <string name="menu_member_serving">%1$s: %2$s %3$s</string>
+    <string name="menu_save">Save</string>
+    <string name="menu_meal_not_found">This meal is no longer in the menu.</string>
+    <string name="menu_error_past_week">Past week: read only.</string>
+    <string name="menu_error_menu_exists">The week already has a menu. Confirm the replacement.</string>
+    <string name="menu_error_generic">Could not save. Try again.</string>
+    <string name="menu_logged_planned">Logged from the menu.</string>
+    <string name="menu_macro_bar_label">Protein %1$s%%, carbs %2$s%%, fat %3$s%%</string>
+    <string name="menu_day_is_today">%1$s · today</string>
+    <string name="menu_week_line">%1$s · %2$s</string>
+    <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
+    <string name="menu_week_of">Week of %1$s</string>
 </resources>
