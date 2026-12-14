@@ -1,0 +1,43 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-14-r07",
+ "gerado_em": "2026-12-14T14:52:45",
+ "exportado_em": "2026-12-14T20:13:34Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 20:13 UTC (\"ambos aprovados\", em resposta às rodadas 04 r07 e 05 r05 do ADR-0072).",
+ "itens": {
+  "RF:RF-IA-CONVERSA-018": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0db49b8ab3d83604",
+   "tipo": "RF",
+   "id": "RF-IA-CONVERSA-018",
+   "titulo": "Assistente pausado pela equipe"
+  },
+  "CAP:conversacao": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "2380cfda0f4c3618",
+   "tipo": "CAP",
+   "id": "CAP-IA-CONVERSA",
+   "titulo": "conversacao"
+  },
+  "CT:RF-IA-CONVERSA-018": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "deb50eedf0c8906c",
+   "tipo": "CT",
+   "id": "RF-IA-CONVERSA-018 · casos de teste",
+   "titulo": "Assistente pausado pela equipe"
+  },
+  "ADR:ADR-0072": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "8b8825b4140fb793",
+   "tipo": "ADR",
+   "id": "ADR-0072",
+   "titulo": "Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece"
+  }
+ }
+}

@@ -3,7 +3,7 @@ id: UA-BKO-USOIA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente, 01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # uso-via-assistente — uso-do-assistente
@@ -21,5 +21,10 @@ atualizado: 2026-12-13
 | `set_assistant_request_limits` | `CMD-AdminSetAssistantRequestLimits` (duas etapas, passkey) | Admin da plataforma |
 | `get_assistant_usage` | `QRY-AdminGetAssistantUsage` (por família ou ranking do mês) | Admin, Suporte, Leitura |
 | `list_assistant_setting_changes` | `QRY-AdminListAssistantSettingChanges` | Admin, Suporte, Leitura |
+| `list_assistant_controls` | `QRY-AdminListAssistantControls` (pausas e confirmações a mais em vigor) | Admin, Suporte, Leitura |
+| `suspend_assistant` | `CMD-AdminSuspendAssistant` (duas etapas, passkey) | Admin da plataforma |
+| `resume_assistant` | `CMD-AdminResumeAssistant` (duas etapas) | Admin da plataforma |
+| `set_tool_confirmation_override` | `CMD-AdminSetToolConfirmationOverride` (duas etapas, passkey; só sobe o nível) | Admin da plataforma |
+| `remove_tool_confirmation_override` | `CMD-AdminRemoveToolConfirmationOverride` (duas etapas) | Admin da plataforma |
 
 Nomes provisórios até o catálogo administrativo (ADR-0061). Exemplo de pedido: "quais famílias estão acima de 80% do teto este mês?".

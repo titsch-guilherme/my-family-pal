@@ -3,7 +3,7 @@ id: RN-IA-CONVERSA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # regras-de-negocio — conversacao
@@ -34,6 +34,7 @@ atualizado: 2026-12-13
 | RN-IA-CONVERSA-020 | **Ditado por voz:** o botão de microfone transforma a fala em texto **no aparelho** (ADR-0064); o servidor só recebe texto e nenhum áudio é guardado. O texto aparece no campo enquanto a pessoa fala. Fora do modo treino, a pessoa revisa e toca em enviar. No modo treino, o texto é enviado ao fim da fala (decidido em 2026-12-13, IA-P-22). Sem transcrição no aparelho para o idioma do app, o botão não aparece. Permissão de microfone pedida no primeiro toque. O assistente responde sempre por texto e cartões. | pedido (2026-12-13, `IA-P-08`); ADR-0064 | RF-IA-CONVERSA-015 |
 | RN-IA-CONVERSA-021 | **Cartões de visualização:** respostas de consulta que têm forma própria no app aparecem em cartão montado pelo sistema, com os dados do serviço e os componentes do design system, no lugar de uma lista em texto. Nesta fase (decidido em 2026-12-13, IA-P-23): resumo do dia alimentar, cardápio da semana, treino de hoje, guia do exercício, treino concluído e evolução de uma medida. Todo cartão traz "Abrir" para a tela correspondente e a faixa do membro quando não é o usuário do chat. O modelo não escreve números dentro do cartão (ADR-0056). Cartão de dado que a pessoa não pode ver não é montado (`RF-IA-LIMITES-012`). | pedido (2026-12-13, item 2); ADR-0056 | RF-IA-CONVERSA-016 |
 | RN-IA-CONVERSA-022 | **Avaliar a resposta:** toda resposta concluída aceita "Ajudou" ou "Não ajudou", um toque, sem obrigação. "Não ajudou" oferece um motivo (não entendeu o pedido, informação errada, fez algo que não pedi, outro) e a opção, desmarcada, de enviar aquela conversa para a equipe analisar (decidido em 2026-12-13, IA-P-20). Sem a opção marcada, a equipe recebe só a nota e o motivo. A avaliação pode ser trocada ou retirada. | ADR-0053; `RNF-AGENTE-QUAL-002` | RF-IA-CONVERSA-017 |
+| RN-IA-CONVERSA-023 | **Pausa pela equipe:** a equipe pode pausar o assistente de uma pessoa ou de uma família inteira, com prazo ou sem prazo (`RF-BKO-USOIA-007`). Durante a pausa, o pedido termina sem chamar o modelo nem ferramenta e mostra o aviso de pausa; as conversas continuam visíveis e podem ser apagadas. O aviso não diz o motivo da pausa. Pausa de pessoa não afeta os outros membros; pausa de família afeta todos. Vale em até 1 minuto e o mais restritivo entre pausa, limite mensal e assistente indisponível define o aviso (a pausa vem primeiro). | ADR-0072 §2; `RNF-AGENTE-SEG-017` | RF-IA-CONVERSA-018 |
 
 ## Sugestões iniciais por papel
 
@@ -60,3 +61,4 @@ Os textos estão no [catálogo de textos](../../../../_artefatos/catalogo-de-tex
 | Microfone negado | "Permita o uso do microfone nas configurações para ditar." |
 | Avaliação | "Ajudou" · "Não ajudou" · "Obrigado pelo retorno." |
 | Enviar conversa | "Enviar esta conversa para a equipe analisar" |
+| Pausado pela equipe | "Assistente pausado" e "O assistente volta em {date}. As telas do app continuam funcionando." (sem data: "As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com") |

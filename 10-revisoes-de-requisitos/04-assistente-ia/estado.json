@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-14T08:40:55",
+  "atualizado": "2026-12-14T15:14:03",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -1882,14 +1882,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9ad31f6b37d8d448"
+        },
+        {
+          "rodada": "2026-12-14-r07",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2380cfda0f4c3618"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "data": "2026-12-13",
+      "rodada": "2026-12-14-r07",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9ad31f6b37d8d448"
+      "hash": "2380cfda0f4c3618"
     },
     "RF:RF-IA-PLANOS-001": {
       "tipo": "RF",
@@ -3179,6 +3187,69 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "f8e3877b2071e490"
+    },
+    "RF:RF-IA-CONVERSA-018": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-018",
+      "titulo": "Assistente pausado pela equipe",
+      "historico": [
+        {
+          "rodada": "2026-12-14-r07",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0db49b8ab3d83604"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-14-r07",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0db49b8ab3d83604"
+    },
+    "CT:RF-IA-CONVERSA-018": {
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-018 · casos de teste",
+      "titulo": "Assistente pausado pela equipe",
+      "historico": [
+        {
+          "rodada": "2026-12-14-r07",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "deb50eedf0c8906c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-14-r07",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "deb50eedf0c8906c"
+    },
+    "ADR:ADR-0072": {
+      "tipo": "ADR",
+      "id": "ADR-0072",
+      "titulo": "Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece",
+      "historico": [
+        {
+          "rodada": "2026-12-14-r07",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8b8825b4140fb793"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-14-r07",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8b8825b4140fb793"
     }
   },
   "rodadas": [
@@ -3233,6 +3304,20 @@
       "aprovados": 50,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-14-r07",
+      "gerada_em": "2026-12-14T14:52:45",
+      "itens": 188,
+      "registrada_em": "2026-12-14T15:14:03",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T15:14:03",
+        "confirmado_por": "Guilherme, thread Ideias do post da Netflix para a api-agente, 2026-12-14 20:13"
+      }
     }
   ],
   "auditorias": [
