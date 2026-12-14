@@ -64,9 +64,38 @@ import Testing
     @Test("[RF-APP-NAV-003] C04 tapping the current destination already at the root scrolls to the top")
     func reselectAtRootScrolls() {
         let r = router()
-        let before = r.reselections
+        let before = r.reselections(of: .home)
         r.select(.home)
-        #expect(r.reselections == before + 1)
+        #expect(r.reselections(of: .home) == before + 1)
+        // Only the tapped destination reacts: the other roots keep their scroll.
+        #expect(r.reselections(of: .family) == 0 && r.reselections(of: .health) == 0)
+    }
+
+    @Test("[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root")
+    func reselectInnerHealthScreen() {
+        let r = router()
+        r.go(to: .workouts)
+        r.workoutsDeep = true
+        #expect(!r.atRoot)
+        r.select(.health)
+        // The count reaches the Treinos root view (mfpReselections), which empties its stack and reports the depth.
+        #expect(r.reselections(of: .health) == 1)
+    }
+
+    @Test("[RF-APP-NAV-003] C02 switching destinations keeps the Alimentação screen opened by another section")
+    func switchingKeepsNutritionEntry() {
+        let r = router()
+        r.go(to: .recipes)
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        let stack = r.nutritionEntries
+        r.select(.family)
+        r.select(.nutrition)
+        // Same request, same stack identity: the form being filled is still there (RN-APP-NAV-004).
+        #expect(r.nutritionEntry == .diaryLogRecipe(recipeId: "receita-x"))
+        #expect(r.nutritionEntries == stack)
+        // A new request opens a new screen, even for the same recipe.
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        #expect(r.nutritionEntries == stack + 1)
     }
 
     @Test("[RF-APP-NAV-005] C01 entry screens without navigation")
@@ -154,13 +183,13 @@ import Testing
         #expect(r.nutritionEntry == nil)
     }
 
-    @Test("[RF-ALI-RECEITA-003] C05 Cadastrar alimento: a receita abre Alimentos no cadastro, e outro destino esquece o pedido")
+    @Test("[RF-ALI-RECEITA-003] C05 Cadastrar alimento: a receita abre Alimentos no cadastro, e outra seção esquece o pedido")
     func createFoodOpensFoods() {
         let r = router()
         r.go(to: .foodCreate)
         #expect(r.section(of: .nutrition) == .foods)
         #expect(r.nutritionEntry == .foodCreate)
-        r.select(.home)
+        r.go(to: .diary)
         #expect(r.nutritionEntry == nil)
     }
 

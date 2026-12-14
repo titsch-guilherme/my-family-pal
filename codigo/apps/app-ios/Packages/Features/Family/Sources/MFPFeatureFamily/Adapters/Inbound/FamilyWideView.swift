@@ -109,6 +109,7 @@ struct FamilyWideView: View {
                 .padding(.top, MfpSpace.s2)
                 .padding(.bottom, MfpSpace.s6)
             }
+            .mfpScrollsToTopOnReselect()
             .frame(width: 360)
             .accessibilityLabel(T.familyListLabel)
             Group {

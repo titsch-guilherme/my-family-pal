@@ -127,6 +127,8 @@ final class AppDependencies {
     /// changes go there (ADR-0070). Another member on the device starts from their own (DEC-034).
     func connectPreferences() async {
         guard let current = await session.currentSession() else { return }
+        // The Família badge is read with the session, not when Família first opens (RF-APP-NAV-006, cr01 CMP-007).
+        Task { await family.refreshBadge() }
         let member = current.userId
         // The greeting while GetMyContext loads (prototype "carregando").
         homeModel.sessionName = current.name

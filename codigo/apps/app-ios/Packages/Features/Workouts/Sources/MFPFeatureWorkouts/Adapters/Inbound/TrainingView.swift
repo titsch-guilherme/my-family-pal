@@ -66,6 +66,7 @@ public struct TrainingView: View {
                     .padding(.bottom, 96)
                     .frame(maxWidth: .infinity)
                 }
+                .mfpScrollsToTopOnReselect()
                 .safeAreaInset(edge: .bottom, spacing: 0) { dock }
             }
             .background(MfpColor.bgApp)

@@ -17,8 +17,12 @@ public final class AppRouter: Navigator {
     public var showingNavigationSettings = false
     /// Última seção usada em cada destino com seções (RN-APP-NAV-008); abre na primeira na primeira visita.
     public var sections: [Tab: Route] = [:]
-    /// Aumenta quando o membro toca no destino atual já na raiz: a tela rola ao topo (APP-P-01).
-    public var reselections = 0
+    /// Toques no destino atual, por destino (RF-APP-NAV-003, APP-P-01): a raiz rola ao topo e, em Saúde e Alimentação,
+    /// a seção numa tela interna volta à raiz. Só o destino tocado reage; Família volta à raiz pela própria pilha.
+    public var reselections: [Tab: Int] = [:]
+
+    /// Toques no destino atual de `tab`, lidos pela tela dele (`mfpReselections`).
+    public func reselections(of tab: Tab) -> Int { reselections[tab] ?? 0 }
 
     /// Preferências do membro (ADR-0070): a ordem dos destinos vale em todos os aparelhos dele (RN-APP-NAV-013).
     @ObservationIgnored public let preferences: MemberPreferencesStore
@@ -60,8 +64,10 @@ public final class AppRouter: Navigator {
     public func select(_ tab: Tab) {
         showingMore = false
         guard available.contains(tab) else { return }
-        guard tab == selectedTab else { selectedTab = tab; nutritionEntry = nil; return }
-        if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
+        // Trocar de destino preserva a pilha e os rascunhos de cada um (RN-APP-NAV-004), inclusive a tela de Alimentação
+        // aberta por outra seção.
+        guard tab == selectedTab else { selectedTab = tab; return }
+        if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections[tab, default: 0] += 1 }
     }
 
     /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
@@ -72,6 +78,9 @@ public final class AppRouter: Navigator {
     public var foodsDeep = false
     /// Tela de Alimentação aberta por outra seção (Registrar no diário, Cadastrar alimento); a seção a abre ao entrar.
     public var nutritionEntry: Route?
+    /// Aumenta a cada pedido de `nutritionEntry`: a pilha de Alimentação é recriada só num pedido novo (ou ao trocar de
+    /// seção), não ao trocar de destino, para não descartar a tela em uso (RN-APP-NAV-004).
+    public private(set) var nutritionEntries = 0
 
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
     public var atRoot: Bool {
@@ -123,7 +132,8 @@ public final class AppRouter: Navigator {
         case .foods, .diary, .recipes, .menu:
             selectedTab = .nutrition
             sections[.nutrition] = route
-            nutritionEntry = nil
+            // A seção pedida de novo, com uma tela de entrada aberta, volta à raiz dela.
+            if nutritionEntry != nil { nutritionEntry = nil; nutritionEntries += 1 }
         case .diaryLogRecipe, .foodCreate, .recipeCreate, .memberTargets:
             selectedTab = .nutrition
             sections[.nutrition] = switch route {
@@ -132,6 +142,7 @@ public final class AppRouter: Navigator {
             default: .diary
             }
             nutritionEntry = route
+            nutritionEntries += 1
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
@@ -153,6 +164,7 @@ public final class AppRouter: Navigator {
         familyPath = []
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
+        DestinationBadges.shared.clearAll()
         go(to: .intro)
     }
 }

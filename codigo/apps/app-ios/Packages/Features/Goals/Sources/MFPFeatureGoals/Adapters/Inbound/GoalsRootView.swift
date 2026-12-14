@@ -19,6 +19,8 @@ public struct GoalsRootView: View {
     let section: Section
     let sectionNav: AnyView
     let onDepthChange: (Bool) -> Void
+    /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
+    @Environment(\.mfpReselections) private var reselections
     @State private var session: GoalsSession
     @State private var stack: [GoalsScreen] = []
     @State private var list: GoalsListModel
@@ -38,6 +40,7 @@ public struct GoalsRootView: View {
     public var body: some View {
         screen
             .onChange(of: stack) { _, s in onDepthChange(!s.isEmpty); prepare() }
+            .onChange(of: reselections) { _, _ in if !stack.isEmpty { stack = [] } }
             .onAppear { prepare(); onDepthChange(!stack.isEmpty) }
     }
 

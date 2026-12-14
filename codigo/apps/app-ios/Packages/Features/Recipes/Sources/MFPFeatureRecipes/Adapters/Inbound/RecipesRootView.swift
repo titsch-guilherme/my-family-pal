@@ -11,6 +11,8 @@ public struct RecipesRootView: View {
     let onLog: ((String) -> Void)?
     let onCreateFood: (() -> Void)?
     let onDepthChange: (Bool) -> Void
+    /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
+    @Environment(\.mfpReselections) private var reselections
     let initial: [RecipesScreen]
     @State private var list: RecipesListModel
     @State private var models = RecipesScreenModels()
@@ -30,6 +32,7 @@ public struct RecipesRootView: View {
     public var body: some View {
         screen
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear {
                 // Opened by another section on a given screen (Nova receita from the menu).
                 if !initial.isEmpty { flow.stack = initial }
