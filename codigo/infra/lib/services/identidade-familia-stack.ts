@@ -205,10 +205,11 @@ export class IdentidadeFamiliaStack extends Stack {
       serviceDist(SERVICE, 'command-side', 'invite-expiry'),
       'index.handler',
       // Same configuration as the command function: the sweep runs the command through the same container.
-      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment },
       300,
     );
     props.writeTable.grantReadWriteData(inviteExpiry);
+    pseudonym.grantRead(inviteExpiry);
     props.flags.grantRead(inviteExpiry);
     new events.Rule(this, 'InviteExpirySchedule', {
       ruleName: `${prefix}-invite-expiry`,
