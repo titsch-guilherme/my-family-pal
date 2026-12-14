@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-004] C01 C03 próximo treino do próprio plano"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow: ../../subflows/abrir-inicio.yaml
+- assertVisible: "Treino A — Peito e tríceps"
+- assertVisible: ".*AMANHÃ 18:00.*|.*amanhã 18:00.*"

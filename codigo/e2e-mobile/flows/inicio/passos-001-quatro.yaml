@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "[RF-INI-PASSOS-001] C01 C02 os quatro passos e cada um leva à tela certa"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: familiaNova
+- assertVisible: "Primeiros passos"
+- assertVisible: "Adicionar membros"
+- assertVisible: "Cadastrar a primeira receita"
+- assertVisible: "Cadastrar o primeiro treino"
+- assertVisible: "Falar com o assistente"
+- tapOn: "Adicionar membros"
+- extendedWaitUntil:
+    notVisible: "Primeiros passos"
+    timeout: 10000
+- assertVisible: "Família"

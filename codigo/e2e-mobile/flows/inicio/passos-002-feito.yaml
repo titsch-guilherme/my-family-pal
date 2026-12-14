@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-INI-PASSOS-002] C01 o passo concluído sai da lista"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: passoFeito
+- assertVisible: "Primeiros passos"
+- assertNotVisible: "Cadastrar a primeira receita"
+- assertVisible: "Cadastrar o primeiro treino"

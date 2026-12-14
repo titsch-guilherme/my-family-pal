@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-002] C04 resolver o convite abre o membro"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow: ../../subflows/abrir-inicio.yaml
+- tapOn: "Ver convite"
+- extendedWaitUntil:
+    visible: "Ana.*"
+    timeout: 10000
+- assertNotVisible: "Boa noite, Guilherme"

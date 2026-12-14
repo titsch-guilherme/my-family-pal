@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-002] C06 nada pendente"
+tags:
+  - inicio
+  - and
+  - ios
+---
+- runFlow:
+    file: ../../subflows/abrir-inicio.yaml
+    env:
+      INICIO: nadaPendente
+- assertNotVisible: "O convite para Ana não foi entregue"
+- assertNotVisible: "O rascunho do cardápio está pronto para você revisar"
+- assertNotVisible: "Ainda não há cardápio para esta semana"
