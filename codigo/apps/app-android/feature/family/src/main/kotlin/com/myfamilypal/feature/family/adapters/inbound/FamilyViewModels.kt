@@ -515,7 +515,9 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                     val context = r.value
                     when {
                         context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
-                        context.family != null && !_busy.value -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+                        // Right after leaving, the read model may still show the old family (the projection lags the
+                        // command): the person has just left, so the screen stays.
+                        context.family != null && !_busy.value && LeftFamily.name == null -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
                         else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name))
                     }
                 }
