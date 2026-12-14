@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-ADMINISTRATIVO
 status: proposto
 deriva_de: [01-requisitos-funcionais/05-backoffice, 03-arquitetura/01-sistema/02-decisoes-adr/0060-identidade-dos-operadores-sso-passkey-e-mfa.md, 03-arquitetura/01-sistema/02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md, 03-arquitetura/01-sistema/02-decisoes-adr/0062-servidor-mcp-do-backoffice.md]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, codigo/contratos]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Catálogo administrativo (API de gestão do backoffice)
@@ -25,7 +25,8 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 
 ### Motivo, dado sensível e confirmação
 
-- **Motivo (`reason`):** objeto `{category, text}` (categoria `support`, `privacy`, `abuse`, `data-correction` ou `other`, e até 200 caracteres). Obrigatório em toda operação sobre uma família, usuário ou membro (`RN-BKO-VISAO-002`, `RN-BKO-API-002`); nas queries vai na query string em estilo `deepObject` (`reason[category]=support&reason[text]=caso%201234`). Sem motivo: `400 reason_required`. O texto vai só para a trilha, nunca para logs nem telemetria.
+- **Motivo (`reason`):** objeto `{category, text}` (categoria `support`, `privacy`, `abuse`, `data-correction` ou `other`, e até 200 caracteres). Obrigatório em toda operação sobre uma família, usuário ou membro (`RN-BKO-VISAO-002`, `RN-BKO-API-002`); nas queries vai no cabeçalho `X-Mfp-Admin-Params` (ver abaixo), nunca na query string. Sem motivo: `400 reason_required`. O texto vai só para a trilha, nunca para logs nem telemetria.
+- **Termo de busca e motivo fora da URL:** o `term` das buscas e o `reason` das queries vão no cabeçalho `X-Mfp-Admin-Params`, um JSON em base64url com esses campos (`{"term":"marina@exemplo.com","reason":{"category":"support","text":"caso 1234"}}`), validado com as mesmas regras de `params`. A URL entra nos logs do CloudFront e do WAF, no histórico do navegador e nos traces (X-Ray, RUM); o cabeçalho não, e o WAF do host `admin.` o redige nos próprios logs. Cada schema lista esses campos em `x-contract.headerParams`. Valor na query string é recusado com `400 sensitive_param_in_url` (code review cr01, BKO-007; `RN-BKO-VISAO-001`, `RN-BKO-AUDIT-002`, `RNF-ADMIN-PRIV-002`).
 - **Dado sensível:** queries marcadas "sensível" devolvem `{"hidden": true, "reveal": {...}}` no lugar do resultado enquanto o operador não tiver revelação ativa para o membro (`CMD-AdminRevealSensitiveData`, 30 minutos, todos os canais). Commands que alteram dado sensível ("exige revelação") respondem `403 sensitive_not_revealed` sem ela (`RN-BKO-VISAO-005`, ADR-0061 item 4).
 - **Duas etapas (`dryRun` e `confirmationId`):** todo command com confirmação "duas etapas" aceita `dryRun: true`, que não executa e devolve a prévia (efeito em linguagem simples, alvo, contagens, `confirmationId` de uso único válido por 5 minutos, preso ao operador e aos mesmos parâmetros). A API exige o `confirmationId` para executar **em todos os canais** (DEC-181): sem ele, `400 confirmation_required`; vencido, já usado ou de outros parâmetros, `409 confirmation_mismatch`. O schema expressa a regra (`if dryRun` / `else required confirmationId`), e o handler a reverifica. Isso cumpre o `RN-BKO-MCP-004` sem lógica de negócio no servidor MCP. O frontend faz as duas chamadas numa única interação: ao abrir a confirmação junto do botão (`RN-BKO-ACAO-001`) pede a prévia com `dryRun`, mostra o efeito e, no "Confirmar", executa com o `confirmationId` recebido; o "Desfazer" segue o mesmo caminho. Scripts da API fazem o mesmo.
 - **Prévia do lote:** nos lotes do catálogo base a primeira etapa é a prévia do próprio lote (`CMD-AdminSubmitCatalogBatch` ou `CMD-AdminUndoCatalogBatch`), e a segunda é `CMD-AdminApplyCatalogBatch` com o id dela (`RN-BKO-CATBASE-006`).
@@ -40,6 +41,7 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 | Status | `code` | Quando |
 |---|---|---|
 | 400 | `reason_required` | Operação sobre família, usuário ou membro sem motivo |
+| 400 | `sensitive_param_in_url` | `term` ou `reason` na query string em vez do cabeçalho `X-Mfp-Admin-Params` |
 | 400 | `confirmation_required` | Command de duas etapas executado sem `confirmationId`, em qualquer canal |
 | 401 | `reauth_required` | Ação com passkey sem passkey nos últimos 5 minutos |
 | 403 | `role_forbidden` | Papel do operador não permite a operação |
@@ -87,6 +89,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `CMD-AdminExportUserData` | Admin da plataforma | `userId`, `privacyRequest` | `EVT-UserDataExportRequested` | duas etapas | `export_user_data` | RF-BKO-ACAO-007, RF-BKO-API-006 |
 | `CMD-AdminRevokeInvite` (espelho de `CMD-RevokeInvite`) | Admin da plataforma, Suporte | `familyId`, `inviteId` | `EVT-InviteRevoked` | duas etapas | `cancel_invite` | RF-BKO-ACAO-004, RF-BKO-API-006 |
 | `CMD-AdminPromoteMember` (espelho de `CMD-ChangeMemberRole`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `role` | `EVT-MemberRoleChanged` | duas etapas | `promote_member` | RF-BKO-ACAO-005, RF-BKO-ACAO-009, RF-BKO-API-006 |
+| `CMD-AdminDemoteMember` (espelho de `CMD-ChangeMemberRole`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `role` | `EVT-MemberRoleChanged` | duas etapas | `demote_member` | RF-BKO-ACAO-005, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminRemoveMember` (espelho de `CMD-RemoveMember`) | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-MemberRemoved` | duas etapas + passkey | `remove_member` | RF-BKO-ACAO-006, RF-BKO-API-006, RF-BKO-ACESSO-004 |
 | `CMD-AdminDeleteUserAccount` (espelho de `CMD-DeleteUserAccount`) | Admin da plataforma | `userId`, `privacyRequest` | `EVT-MemberLeft`, `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | duas etapas + passkey | `delete_user_account` | RF-BKO-ACAO-008, RF-BKO-API-006, RF-BKO-ACESSO-004 |
 
