@@ -161,6 +161,11 @@ body,
 /* Group of checkboxes laid out as direct items of the stack (the prototype has no wrapper): the fieldset keeps the
    accessible grouping without adding a box. */
 .mfp-nutri-checks { display: contents; }
+/* Group of checkboxes in its own column (prototype Receitas `sx-fieldset`): 8 px between options, legend 4 px above. */
+.mfp-nutri-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mfp-nutri-fieldset > legend { padding: 0; margin-bottom: 4px; }
+/* Filter chips that keep the Chip check when selected (prototype Receitas). */
+.mfp-nutri-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .mfp-nutri-checks > legend { padding: 0; float: none; width: auto; }
 @media (min-width: 600px) {
   .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

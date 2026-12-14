@@ -131,6 +131,8 @@ enum T {
     static var recipesNewRecipeTitle: String { pick("Nova receita", "New recipe") }
     static var recipesPartialNote: String { pick("* Parcial: algum ingrediente não informa este dado.", "* Partial: some ingredient does not inform this value.") }
     static var recipesMealGroup: String { pick("Refeição", "Meal") }
+    static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
+    static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static func menuRangeShortSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) \(month)", "\(month) \(start) to \(end)") }
     static func menuRangeShortTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) \(startMonth) a \(end) \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static func recipesInMenuEditNote(_ range: String) -> String { pick("Esta receita está no cardápio de \(range). Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.", "This recipe is on the menu for \(range). That menu keeps the values from when it was added; generate it again to use the new version.") }
