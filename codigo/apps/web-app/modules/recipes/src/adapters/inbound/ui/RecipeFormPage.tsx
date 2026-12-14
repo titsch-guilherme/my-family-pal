@@ -325,7 +325,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   return (
     <Screen
       centered
-      gap={4}
+      gap={3}
       topBar={props.topBar}
       dock={
         <ActionDock>
