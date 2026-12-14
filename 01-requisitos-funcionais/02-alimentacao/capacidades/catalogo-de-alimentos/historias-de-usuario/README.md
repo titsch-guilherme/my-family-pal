@@ -74,7 +74,7 @@ Cenário: Código inválido
 |---|---|---|---|---|---|
 | C01 Produto encontrado pela câmera | — | — | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
 | C02 Código digitado | — | — | — | and, ios | — |
-| C03 Acesso à câmera negado | — | — | — | — | permissão da câmera fora do E2E |
+| C03 Acesso à câmera negado | — | — | — | — | não automatizado: permissão da câmera fora do E2E (DEC-339) |
 | C04 Código inválido | ali | — | and, ios | and, ios | — |
 
 ## Consulta e catálogo da família

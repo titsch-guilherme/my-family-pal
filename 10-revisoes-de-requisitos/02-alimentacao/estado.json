@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T09:31:58",
+  "atualizado": "2026-12-14T09:32:20",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -6481,6 +6481,12 @@
         "em": "2026-12-14T09:31:58",
         "confirmado_por": "Guilherme, thread do projeto, 'aprovado' em 2026-12-14 14:28 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-14-r13",
+      "gerada_em": "2026-12-14T09:32:19",
+      "itens": 243,
+      "registrada_em": null
     }
   ],
   "auditorias": [

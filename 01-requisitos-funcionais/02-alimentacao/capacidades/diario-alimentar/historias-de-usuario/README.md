@@ -184,7 +184,7 @@ Cenário: Dependente com conta
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Produto encontrado | ali | — | — | — | câmera fora do E2E; o código digitado (C03) cobre o registro |
-| C02 Pouca luz | — | — | — | — | câmera e luz fora do E2E |
+| C02 Pouca luz | — | — | — | — | não automatizado: câmera e luz fora do E2E (DEC-339) |
 | C03 Digitar o código | — | — | — | and, ios | — |
 | C04 Produto não encontrado | ali | — | — | and, ios | — |
 | C05 Dependente com conta | ali | — | — | and, ios | — |
