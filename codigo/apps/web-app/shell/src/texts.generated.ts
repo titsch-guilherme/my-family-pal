@@ -128,6 +128,7 @@ export const PT_BR = {
     lengthMissing: (count: string) => `De 10 a 64 caracteres · faltam ${count}`,
     inviteSignIn: (inviter: string) => `Entre para aceitar o convite de ${inviter}.`,
     inviteAccept: 'Entrar com e-mail e aceitar',
+    confirmedNoMatch: 'Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.',
   },
 };
 
@@ -260,5 +261,6 @@ export const EN_US: Texts = {
     lengthMissing: (count: string) => `10 to 64 characters · ${count} to go`,
     inviteSignIn: (inviter: string) => `Sign in to accept ${inviter}'s invite.`,
     inviteAccept: 'Sign in with e-mail and accept',
+    confirmedNoMatch: 'Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.',
   },
 };

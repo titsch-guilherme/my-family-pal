@@ -81,7 +81,7 @@ class Component extends DCLogic {
       id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
     }));
     const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
-    const defs = [["padrao", "Confirmar e-mail · código recém-enviado (reenviar em 60 s)"], ["preenchido", "Confirmar e-mail · código digitado (→ Criar sua família)"], ["confirmando", "Confirmando"], ["codigoErrado", "Código errado (RF-IDF-SENHA-002 C02)"], ["codigoVencido", "Código vencido (C03)"], ["reenviado", "Código reenviado (C04)"], ["limite", "Limite de códigos (RN-IDF-SENHA-008)"], ["novaSenha", "Esqueci a senha · código e nova senha (RF-IDF-SENHA-004 C03)"], ["novaSenhaComum", "Esqueci a senha · nova senha comum"], ["salvandoSenha", "Esqueci a senha · salvando"]];
+    const defs = [["padrao", "Confirmar e-mail · código recém-enviado (reenviar em 60 s)"], ["preenchido", "Confirmar e-mail · código digitado (→ Criar sua família)"], ["confirmando", "Confirmando"], ["senhaNaoConfere", "Confirmado, mas a senha do cadastro não entra (→ Esqueci minha senha)"], ["codigoErrado", "Código errado (RF-IDF-SENHA-002 C02)"], ["codigoVencido", "Código vencido (C03)"], ["reenviado", "Código reenviado (C04)"], ["limite", "Limite de códigos (RN-IDF-SENHA-008)"], ["novaSenha", "Esqueci a senha · código e nova senha (RF-IDF-SENHA-004 C03)"], ["novaSenhaComum", "Esqueci a senha · nova senha comum"], ["salvandoSenha", "Esqueci a senha · salvando"]];
     const s = st.state || q.get('state') || defs[0][0];
     const v = {
       codeWrong: s === 'codigoErrado',
@@ -104,7 +104,7 @@ class Component extends DCLogic {
       canResend: !['padrao', 'reenviado', 'novaSenha'].includes(s),
       mainBusy: s === 'confirmando' || s === 'salvandoSenha',
       mainIdle: !(s === 'confirmando' || s === 'salvandoSenha'),
-      mainHref: keep(['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? '../LoginComSenha/LoginComSenha.dc.html?state=senhaCriada' : '../../../3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html'),
+      mainHref: keep(['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? '../LoginComSenha/LoginComSenha.dc.html?state=senhaCriada' : s === 'senhaNaoConfere' ? '../EsqueciSenha/EsqueciSenha.dc.html?state=aposConfirmar' : '../../../3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html'),
       mainLabel: ['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? 'Salvar nova senha' : 'Confirmar',
       busyLabel: s === 'salvandoSenha' ? 'Salvando…' : 'Confirmando…',
       resendHref: keep('CodigoEmail.dc.html?state=' + (['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? 'novaSenha' : 'reenviado')),

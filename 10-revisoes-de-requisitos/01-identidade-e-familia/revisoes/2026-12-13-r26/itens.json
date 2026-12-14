@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
   "rodada": "2026-12-13-r26",
-  "gerado_em": "2026-12-13T23:11:23",
+  "gerado_em": "2026-12-13T23:14:05",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -279,7 +279,7 @@
       "tipo": "CAP",
       "id": "CAP-IDF-SENHA",
       "titulo": "autenticacao-email-senha",
-      "hash": "48d0c9a9dc3fac10",
+      "hash": "ba04e818a836fa75",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -767,7 +767,7 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "e8b9fcbcea13bf15",
+      "hash": "7aec572f511c1b0b",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1287,7 +1287,7 @@
       "tipo": "TELA",
       "id": "identidade-e-familia/CodigoEmail",
       "titulo": "17. Código por e-mail (confirmar o e-mail ou criar nova senha)",
-      "hash": "fd363a0c39b1d47d",
+      "hash": "f2a4c098c5e770ff",
       "status_doc": "em revisão",
       "resolvido": ""
     },
@@ -1303,7 +1303,7 @@
       "tipo": "TELA",
       "id": "identidade-e-familia/EsqueciSenha",
       "titulo": "18. Esqueci minha senha",
-      "hash": "0f2bb7b38e23ba6b",
+      "hash": "accb4a3b42f5e1b3",
       "status_doc": "em revisão",
       "resolvido": ""
     },

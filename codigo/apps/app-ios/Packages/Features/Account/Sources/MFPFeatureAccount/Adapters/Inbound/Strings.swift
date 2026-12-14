@@ -125,4 +125,5 @@ enum A {
     static func passwordLengthMissing(_ count: String) -> String { pick("De 10 a 64 caracteres · faltam \(count)", "10 to 64 characters · \(count) to go") }
     static func passwordInviteSignIn(_ inviter: String) -> String { pick("Entre para aceitar o convite de \(inviter).", "Sign in to accept \(inviter)'s invite.") }
     static var passwordInviteAccept: String { pick("Entrar com e-mail e aceitar", "Sign in with e-mail and accept") }
+    static var passwordConfirmedNoMatch: String { pick("Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.", "Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.") }
 }

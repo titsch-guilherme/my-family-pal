@@ -18545,6 +18545,15 @@
         "web:shell",
         "web:family"
       ]
+    },
+    "password.confirmedNoMatch": {
+      "en-US": "Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.",
+      "pt-BR": "Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
     }
   }
 }

@@ -16,7 +16,7 @@ Pede o código de nova senha. A resposta é a mesma exista ou não conta de senh
 
 | | |
 |---|---|
-| Estados (`?state=`) | `preenchido`, `enviando`, `emailInvalido`, `limite`, `erroRede` |
+| Estados (`?state=`) | `preenchido`, `enviando`, `emailInvalido`, `limite`, `erroRede`, `aposConfirmar` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` (`?size=`): mesmo layout de entrada da tela 1 (`proto-entry`), com a arte da capa ao lado a partir do foldable |
 | Requisitos | RF-IDF-SENHA-004; RN-IDF-SENHA-007, -008 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |

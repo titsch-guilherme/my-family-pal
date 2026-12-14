@@ -127,4 +127,5 @@
     <string name="password_length_missing">De 10 a 64 caracteres · faltam %1$s</string>
     <string name="password_invite_sign_in">Entre para aceitar o convite de %1$s.</string>
     <string name="password_invite_accept">Entrar com e-mail e aceitar</string>
+    <string name="password_confirmed_no_match">Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.</string>
 </resources>

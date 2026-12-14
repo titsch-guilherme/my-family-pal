@@ -127,4 +127,5 @@
     <string name="password_length_missing">10 to 64 characters · %1$s to go</string>
     <string name="password_invite_sign_in">Sign in to accept %1$s\'s invite.</string>
     <string name="password_invite_accept">Sign in with e-mail and accept</string>
+    <string name="password_confirmed_no_match">Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.</string>
 </resources>

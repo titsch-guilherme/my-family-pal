@@ -33,6 +33,7 @@
           <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-4);margin-top:var(--mfp-space-5)">
 <sc-if value="{{tooMany}}"><div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Muitas tentativas. Espere alguns minutos e tente de novo.</p></div></div></sc-if>
 <sc-if value="{{netError}}"><div class="mfp-banner mfp-banner--danger" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não foi possível enviar o código. Tente de novo.</p></div></div></sc-if>
+<sc-if value="{{afterConfirm}}"><div class="mfp-banner mfp-banner--info" role="status"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.</p></div></div></sc-if>
 <div class="mfp-field {{emailClass}}"><label class="mfp-field__label" for="email">E-mail</label><input class="mfp-field__input" id="email" type="email" value="{{emailValue}}" autocomplete="username" aria-invalid="{{emailInvalid}}" aria-describedby="email-h"><sc-if value="{{emailBad}}"><p class="mfp-field__error" id="email-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Informe um e-mail válido.</p></sc-if></div>
           </div>
         </div>
@@ -80,7 +81,7 @@ class Component extends DCLogic {
       id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
     }));
     const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
-    const defs = [["preenchido", "Padrão · e-mail preenchido (→ código e nova senha; igual exista ou não a conta)"], ["enviando", "Enviando"], ["emailInvalido", "E-mail inválido"], ["limite", "Limite de códigos"], ["erroRede", "Falha de rede"]];
+    const defs = [["preenchido", "Padrão · e-mail preenchido (→ código e nova senha; igual exista ou não a conta)"], ["enviando", "Enviando"], ["emailInvalido", "E-mail inválido"], ["limite", "Limite de códigos"], ["erroRede", "Falha de rede"], ["aposConfirmar", "Depois de confirmar o e-mail, a senha digitada no cadastro não entrou (→ nova senha)"]];
     const s = st.state || q.get('state') || defs[0][0];
     const v = {
       emailBad: s === 'emailInvalido',
@@ -89,6 +90,7 @@ class Component extends DCLogic {
       emailHelp: !((s === 'emailInvalido')),
       tooMany: s === 'limite',
       netError: s === 'erroRede',
+      afterConfirm: s === 'aposConfirmar',
       emailValue: s === 'emailInvalido' ? 'ana.lima@exemplo' : 'ana.lima@exemplo.com',
       mainBusy: s === 'enviando',
       mainIdle: !(s === 'enviando'),
