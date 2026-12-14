@@ -54,7 +54,7 @@ data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boole
 
 const val NAME_MAX_LENGTH = 60
 
-/** Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined). */
+/** Version of the legal texts accepted when an invite creates the account (no account yet, so no GetMyContext.currentTermsVersion; cr01 IDF-003). */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 object FamilyRules {

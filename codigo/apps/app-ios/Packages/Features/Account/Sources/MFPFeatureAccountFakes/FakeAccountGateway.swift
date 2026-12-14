@@ -27,7 +27,7 @@ public actor FakeAccountGateway: AccountGateway {
         try check()
         acceptedVersion = termsVersion
         let c = context ?? AccountContext(userId: "u-guilherme", displayName: "Guilherme Silva", familyName: nil)
-        context = AccountContext(userId: c.userId, displayName: c.displayName, familyName: c.familyName, memberId: c.memberId, termsAcceptedVersion: termsVersion)
+        context = AccountContext(userId: c.userId, displayName: c.displayName, familyName: c.familyName, memberId: c.memberId, termsAcceptedVersion: termsVersion, currentTermsVersion: c.currentTermsVersion)
     }
 
     public func deleteUserAccount() async throws {
