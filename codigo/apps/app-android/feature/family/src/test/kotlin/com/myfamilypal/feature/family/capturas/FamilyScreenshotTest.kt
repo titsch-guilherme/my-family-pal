@@ -143,7 +143,8 @@ class FamilyScreenshotTest(private val v: Variante) {
                     if (v.caso.destino || v.caso.detalhe) {
                         // Selo de Família (RF-APP-NAV-006, DEC-036): no app aparece depois que a lista do administrador carrega
                         // (o convite da Ana expirou). Os protótipos Familia e FamiliaAdaptativa o mostram; os perfis avulsos não.
-                        val comSelo = v.caso.destino || (v.tamanho == Tamanho.expanded && v.caso.id in listaDetalhe)
+                        // Familia · carregando draws no badge: the list is still refreshing.
+                        val comSelo = (v.caso.destino && v.caso.id != "familia-carregando") || (v.tamanho == Tamanho.expanded && v.caso.id in listaDetalhe)
                         val itens = destinos.map { if (it.key == "familia" && comSelo) it.copy(badge = 1, badgeLabel = "1 convite falhou") else it }
                         MfpNavigationSuite(destinations = itens, selected = "familia", onSelect = {}, showTabBar = v.caso.destino) {
                             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
