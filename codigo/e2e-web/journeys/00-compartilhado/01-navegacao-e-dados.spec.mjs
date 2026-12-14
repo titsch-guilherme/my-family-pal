@@ -218,10 +218,13 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(nav(page)).toBeVisible();
     await expect.poll(() => destinations(page)).toEqual(custom);
     // The order is kept with the account (ADR-0070): the other device where the same person is signed in shows it
-    // the next time it opens.
-    await other.reload();
-    await expect(nav(other)).toBeVisible();
-    await expect.poll(() => destinations(other)).toEqual(custom);
+    // when it opens the app again. This device shows the new order before the service has it and no screen says
+    // when it arrived, so the other device opens the app again until the order is there.
+    await expect(async () => {
+      await other.reload();
+      await expect(nav(other)).toBeVisible();
+      await expect.poll(() => destinations(other), { timeout: 3_000 }).toEqual(custom);
+    }).toPass({ timeout: 45_000 });
   });
 
   const linkUrl = await test.step('a responsável compartilha o convite de vínculo do dependente', async () => {
