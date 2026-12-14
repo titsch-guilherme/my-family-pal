@@ -3,9 +3,13 @@
 // - E2E test accounts (ADR-0066, RF-IDF-TESTE-003): the only users with a password. They are created by the server
 //   (`AdminCreateUser`) in the reserved e-mail domain and only while the environment allows them; the same check
 //   runs on every token, so turning the flag off ends their sessions. They skip the allowlist of Google accounts;
+// - product e-mail and password sign-in (ADR-0071, RF-IDF-SENHA-*): self sign-up only through the service (signed
+//   client metadata), only while `auth.password-sign-in.enabled` is on, never in the reserved test domain and, in dev,
+//   only for invited e-mails. A user that only has a password gets no token while the flag is off. The first Google
+//   sign-in with the e-mail of a confirmed password user is linked to it (RN-IDF-SENHA-009);
 // - pre token generation v2: adds `mfp:uid`, `mfp:memberships` and `mfp:guardian_of` (plus the Google profile the
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
-import { isTestAccountEmail } from '@mfp/contracts';
+import { isTestAccountEmail, TEST_ACCOUNT_EMAIL_DOMAIN } from '@mfp/contracts';
 import type { FamilyView, UserView } from '../../../domain/views.ts';
 import type { ReadModelRepository } from '../../../ports/read-model.ts';
 
@@ -29,6 +33,78 @@ export class TestAccountsDisabledError extends Error {
 /** A test account has the reserved e-mail and no federated identity (a Google user always has `identities`). */
 const isTestAccount = (attributes: UserAttributes): boolean => isTestAccountEmail(attributes.email) && !attributes.identities;
 
+/** Whether product password sign-in is on right now (AppConfig flag; unreadable = off). Every environment. */
+export type PasswordSignInGate = () => Promise<boolean>;
+
+/** A native (e-mail and password) user of the pool. */
+export interface NativeUser {
+  readonly username: string;
+  readonly confirmed: boolean;
+}
+
+/** The pool, as the pre sign-up trigger needs it to link a first Google sign-in (ADR-0071, section 4). */
+export interface UserDirectory {
+  /** Native user (no federated identity) with this e-mail, if any. */
+  findNativeByEmail(userPoolId: string, email: string): Promise<NativeUser | undefined>;
+  /** Links the Google identity (`Cognito_Subject` = the Google subject) to the native user. */
+  linkGoogle(userPoolId: string, nativeUsername: string, googleSubject: string): Promise<void>;
+  deleteUser(userPoolId: string, username: string): Promise<void>;
+}
+
+/** Checks the signature the service puts in the client metadata of `SignUp` (ADR-0071, section 3). */
+export type SignUpVerifier = (email: string, clientMetadata: Readonly<Record<string, string>> | undefined) => Promise<boolean>;
+
+export interface PasswordSignIn {
+  readonly enabled: PasswordSignInGate;
+  readonly verifySignUp: SignUpVerifier;
+  readonly directory: UserDirectory;
+}
+
+/** Default: password sign-in off, nothing signed, an empty pool. */
+export const noPasswordSignIn: PasswordSignIn = {
+  enabled: async () => false,
+  verifySignUp: async () => false,
+  directory: {
+    findNativeByEmail: async () => undefined,
+    linkGoogle: async () => {
+      throw new Error('No user directory.');
+    },
+    deleteUser: async () => {
+      throw new Error('No user directory.');
+    },
+  },
+};
+
+export class PasswordSignInDisabledError extends Error {
+  constructor() {
+    super('E-mail and password sign-in is disabled in this environment.');
+    this.name = 'PasswordSignInDisabledError';
+  }
+}
+
+export class ReservedEmailError extends Error {
+  constructor() {
+    super('This e-mail domain is reserved.');
+    this.name = 'ReservedEmailError';
+  }
+}
+
+export class UnsignedSignUpError extends Error {
+  constructor() {
+    super('Sign-up must go through the identity service.');
+    this.name = 'UnsignedSignUpError';
+  }
+}
+
+const normalized = (email: string | undefined): string => (email ?? '').trim().toLowerCase();
+const inReservedDomain = (email: string): boolean => email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`);
+/** No federated identity and not a test account: the user can only enter with a password. */
+const isPasswordOnly = (attributes: UserAttributes): boolean =>
+  !attributes.identities && attributes['cognito:user_status'] !== 'EXTERNAL_PROVIDER' && !isTestAccountEmail(attributes.email);
+/** `Google_<subject>` is the user name Cognito gives a first Google sign-in. */
+const googleSubject = (userName: string | undefined): string | undefined =>
+  userName?.startsWith('Google_') ? userName.slice('Google_'.length) : undefined;
+
 export class NotInvitedError extends Error {
   constructor() {
     super('This Google account was not invited to this environment.');
@@ -49,7 +125,9 @@ interface UserAttributes {
 
 export interface PreSignUpEvent {
   readonly triggerSource: string;
-  readonly request: { readonly userAttributes: UserAttributes };
+  readonly userName?: string;
+  readonly userPoolId?: string;
+  readonly request: { readonly userAttributes: UserAttributes; readonly clientMetadata?: Readonly<Record<string, string>> };
   response: { autoConfirmUser?: boolean; autoVerifyEmail?: boolean; autoVerifyPhone?: boolean };
 }
 
@@ -71,17 +149,41 @@ const allowed = async (allowlist: AllowlistSource, email: string | undefined): P
 };
 
 export const createPreSignUpHandler =
-  (allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  (allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, password: PasswordSignIn = noPasswordSignIn) =>
   async (event: PreSignUpEvent) => {
-  // E2E test account: created by the server only, in the reserved domain, while the environment allows it.
-  if (event.triggerSource === 'PreSignUp_AdminCreateUser' && isTestAccount(event.request.userAttributes)) {
-    if (!(await testAccounts())) throw new TestAccountsDisabledError();
-    return event;
+  const attributes = event.request.userAttributes;
+  switch (event.triggerSource) {
+    case 'PreSignUp_AdminCreateUser':
+      // E2E test account: created by the server only, in the reserved domain, while the environment allows it.
+      if (!isTestAccount(attributes)) throw new Error('Only test accounts are created by an administrator.');
+      if (!(await testAccounts())) throw new TestAccountsDisabledError();
+      return event;
+    case 'PreSignUp_SignUp': {
+      // Product self sign-up (RF-IDF-SENHA-001): never confirmed here; the user confirms the e-mail with the code.
+      const email = normalized(attributes.email);
+      if (inReservedDomain(email)) throw new ReservedEmailError();
+      if (!(await password.enabled())) throw new PasswordSignInDisabledError();
+      if (!(await password.verifySignUp(email, event.request.clientMetadata))) throw new UnsignedSignUpError();
+      if (!(await allowed(allowlist, email))) throw new NotInvitedError();
+      return event;
+    }
+    case 'PreSignUp_ExternalProvider': {
+      const email = normalized(attributes.email);
+      if (!(await allowed(allowlist, email))) throw new NotInvitedError();
+      // RN-IDF-SENHA-009: the Google identity joins a confirmed password user of the same verified e-mail; an
+      // unconfirmed one is discarded. Cognito may fail this first sign-in after the link ("Already found an entry
+      // for username"); the clients retry it once (ADR-0071).
+      const subject = googleSubject(event.userName);
+      const pool = event.userPoolId;
+      if (!email || !subject || !pool || attributes.email_verified !== 'true') return event;
+      const native = await password.directory.findNativeByEmail(pool, email);
+      if (native?.confirmed) await password.directory.linkGoogle(pool, native.username, subject);
+      else if (native) await password.directory.deleteUser(pool, native.username);
+      return event;
+    }
+    default:
+      throw new Error(`Unexpected sign-up source: ${event.triggerSource}.`);
   }
-  // Only Google: accounts with an own password or created by an admin are refused (ADR-0015).
-  if (event.triggerSource !== 'PreSignUp_ExternalProvider') throw new Error('Only Google sign-in is accepted.');
-  if (!(await allowed(allowlist, event.request.userAttributes.email))) throw new NotInvitedError();
-  return event;
 };
 
 /** Family claims of a user, as the security model describes them (`<familyId>:<admin|member|dependent>`). */
@@ -97,7 +199,7 @@ export const familyClaims = (user: UserView | undefined, family: FamilyView | un
 };
 
 export const createPreTokenHandler =
-  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
   async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
@@ -108,6 +210,9 @@ export const createPreTokenHandler =
   } else if (!(await allowed(allowlist, attributes.email))) {
     // Revalidated on every token (refresh included): removing an e-mail from the allowlist ends access (ADR-0015).
     throw new NotInvitedError();
+  } else if (isPasswordOnly(attributes) && !(await passwordSignIn())) {
+    // Sign-in and refresh of a password-only user end while the flag is off (RN-IDF-SENHA-011); linked users go on.
+    throw new PasswordSignInDisabledError();
   }
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;

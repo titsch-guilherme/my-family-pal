@@ -3,7 +3,7 @@ id: DEVOPS-AMBIENTES
 status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4 e 4.1.1), 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/ambiente-local]
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -116,18 +116,20 @@ Passo a passo: [`codigo/ambiente-local`](../../codigo/ambiente-local/README.md).
 3. ~~Orçamento mensal de `prod`.~~ Respondida (PQ-068): `prod` US$ 50/mês, `dev` US$ 20/mês.
 4. ~~Distribuição da variante dev dos apps: faixa interna da Play Console e TestFlight a partir da máquina do desenvolvedor (ADR-0036) bastam, ou entra o Firebase App Distribution?~~ Respondida (2026-12-13, ADR-0057): Firebase App Distribution.
 
-## Contas de teste E2E (só dev)
+## Login por e-mail e senha e contas de teste E2E
 
-Regras em [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) e na capacidade [`login-de-teste`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md).
+O login por e-mail e senha do produto existe nos dois ambientes e é decidido pelas flags ([ADR-0071](../../03-arquitetura/01-sistema/02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md), capacidade [`autenticacao-email-senha`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/README.md)). As contas de teste E2E continuam só em dev. Regras em [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) e na capacidade [`login-de-teste`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md).
 
 | Item | dev | prod |
 |---|---|---|
 | `auth.testAccounts` (`codigo/infra/envs`) | `true` | `false` (a validação do CDK recusa `true`) |
-| Fluxo `USER_PASSWORD_AUTH` nos clientes do Cognito | ligado | desligado |
+| Fluxo `USER_PASSWORD_AUTH` nos clientes do Cognito, autocadastro com código por e-mail, política de senha de 10 caracteres | ligado | ligado (os gatilhos recusam enquanto a flag estiver desligada) |
+| Remetente dos códigos de e-mail do Cognito | padrão do Cognito | SES, `no-reply@my-family-pal.com` (sair do sandbox antes de ligar a flag) |
+| Segredo `mfp/<env>/identity/sign-up-signing-key` (assinatura do autocadastro pelo serviço) | existe | existe |
 | Rotas `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` | existem, com chave | não existem |
 | Expurgo diário de contas de teste com mais de 24 h | existe | não existe |
-| Flag `auth.password-sign-in.enabled` (AppConfig, perfil `flags` de `mfp-<env>-flags`) | ligada pelo catálogo | travada em desligada |
-| Parâmetro `auth_password_sign_in_ui_enabled` (Firebase Remote Config) | `true` em `my-family-pal-dev` | não existe; a build de prod não lê |
+| Flag `auth.password-sign-in.enabled` (AppConfig, perfil `flags` de `mfp-<env>-flags`) | ligada pelo catálogo | desligada pelo catálogo, até o OK do responsável |
+| Parâmetro `auth_password_sign_in_ui_enabled` (Firebase Remote Config) | `true` em `my-family-pal-dev` | `false` em `my-family-pal`, até o OK do responsável |
 
 Chave de teste: o CDK gera o segredo `mfp/dev/identity/test-account-key`. Para rodar o E2E no Mac, leia o valor e guarde no `.env` local (fora do git), sem colar em thread, log ou arquivo versionado:
 

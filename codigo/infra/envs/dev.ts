@@ -16,6 +16,8 @@ export const dev: EnvConfig = {
     googleClientSecretName: 'mfp/dev/identity/google-client-secret',
     // E2E against the real API (ADR-0066); the AppConfig flag `auth.password-sign-in.enabled` still decides at run time.
     testAccounts: true,
+    // Codes of e-mail and password sign-in by the Cognito default sender (only invited e-mails sign up here).
+    codeEmail: 'cognito',
     callbacks: {
       // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.
       web: [`${origin}/app/auth/callback`, `${preview}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],

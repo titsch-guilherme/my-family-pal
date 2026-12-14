@@ -1710,7 +1710,13 @@ importers:
 
   servicos/servicos-cqrs/servico-identidade-familia/query-side:
     dependencies:
+      '@aws-sdk/client-cognito-identity-provider':
+        specifier: 3.1185.0
+        version: 3.1185.0
       '@aws-sdk/client-dynamodb':
+        specifier: 3.1185.0
+        version: 3.1185.0
+      '@aws-sdk/client-secrets-manager':
         specifier: 3.1185.0
         version: 3.1185.0
       '@aws-sdk/client-ssm':
