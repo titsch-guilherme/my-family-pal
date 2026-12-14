@@ -4,6 +4,7 @@ import type { InvitePreview } from '../../domain/invite-preview.ts';
 
 interface InvitePreviewDto {
   readonly state?: string;
+  readonly type?: string;
   readonly familyName?: string;
   readonly inviterFirstName?: string;
   readonly invitedName?: string;
@@ -13,6 +14,7 @@ function toDomain(dto: InvitePreviewDto): InvitePreview {
   if (dto.state === 'valid' && dto.familyName && dto.inviterFirstName) {
     return {
       state: 'valid',
+      type: dto.type === 'link' ? 'link' : 'join',
       familyName: dto.familyName,
       inviterFirstName: dto.inviterFirstName,
       ...(dto.invitedName ? { invitedName: dto.invitedName } : {}),

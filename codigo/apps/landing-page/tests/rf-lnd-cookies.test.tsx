@@ -94,6 +94,31 @@ describe('RF-LND-COOKIES-004 preferences', () => {
     return screen.getByRole('dialog', { name: 'Cookie preferences' });
   };
 
+  it('[RF-LND-COOKIES-004] cr01 LND-002: Esc closes the panel and focus returns to the footer link', async () => {
+    await renderSite('/', { consent: ACCEPTED });
+    const opener = within(document.querySelector('footer')!).getByRole('button', { name: 'Cookie preferences' });
+    opener.focus();
+    await act(async () => {
+      fireEvent.click(opener);
+    });
+    const panel = screen.getByRole('dialog', { name: 'Cookie preferences' });
+    expect(document.activeElement?.textContent).toBe('Cookie preferences');
+    expect(panel.contains(document.activeElement)).toBe(true);
+    await act(async () => {
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(opener);
+    // Cancel gives the focus back too.
+    await act(async () => {
+      fireEvent.click(opener);
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    });
+    expect(document.activeElement).toBe(opener);
+  });
+
   it('[RF-LND-COOKIES-004] Abrir as preferências', async () => {
     await renderSite('/', { consent: ACCEPTED });
     const panel = await openPanel();

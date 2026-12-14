@@ -11,11 +11,16 @@ export interface StoreListings {
   readonly 'app-store'?: string;
 }
 
-/** Device from the user agent; anything unknown behaves as a computer (RF-LND-INICIO-003 "Dispositivo não identificado"). */
-export function detectPlatform(userAgent: string | undefined): Platform {
+/**
+ * Device from the user agent; anything unknown behaves as a computer (RF-LND-INICIO-003 "Dispositivo não identificado").
+ * Safari on iPadOS 13+ sends a Mac user agent without "Mobile" by default: a "Macintosh" with a touch screen
+ * (`navigator.maxTouchPoints > 1`) is an iPad (cr01 LND-011, LND-P-07).
+ */
+export function detectPlatform(userAgent: string | undefined, maxTouchPoints = 0): Platform {
   if (!userAgent) return 'other';
   if (/android/i.test(userAgent)) return 'android';
-  if (/iphone|ipad|ipod/i.test(userAgent) || (/macintosh/i.test(userAgent) && /mobile/i.test(userAgent))) return 'ios';
+  if (/iphone|ipad|ipod/i.test(userAgent)) return 'ios';
+  if (/macintosh/i.test(userAgent) && (/mobile/i.test(userAgent) || maxTouchPoints > 1)) return 'ios';
   return 'other';
 }
 

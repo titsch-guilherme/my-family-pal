@@ -1,4 +1,4 @@
-import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, QueryCommand, ScanCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import type { Family, Invite, Member, UserAccount } from '../../../domain/model.ts';
 import {
@@ -112,6 +112,30 @@ export class DynamoIdentityRepository implements IdentityRepository {
   async findInviteById(inviteId: string): Promise<InviteLocation | undefined> {
     const item = await this.#get<InviteLocation>(inviteRefKey(inviteId));
     return item ? { familyId: item.familyId, inviteId: item.inviteId } : undefined;
+  }
+
+  /**
+   * Scan filtered to open invites past their validity (ISO dates compare as text). A sweep a few times a day over a
+   * table of family-sized aggregates; if the table grows, a sparse index of open invites by `expiresAt` replaces it.
+   */
+  async listOverdueInvites(now: Date): Promise<InviteLocation[]> {
+    const found: InviteLocation[] = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const out = (await this.#client.send(
+        new ScanCommand({
+          TableName: this.#table,
+          FilterExpression: '#entity = :invite AND #status = :open AND #expiresAt <= :now',
+          ExpressionAttributeNames: { '#entity': 'entity', '#status': 'status', '#expiresAt': 'expiresAt' },
+          ExpressionAttributeValues: { ':invite': 'Invite', ':open': 'open', ':now': now.toISOString() },
+          ProjectionExpression: 'familyId, inviteId',
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: InviteLocation[]; LastEvaluatedKey?: Record<string, unknown> } | undefined;
+      for (const item of out?.Items ?? []) found.push({ familyId: item.familyId, inviteId: item.inviteId });
+      start = out?.LastEvaluatedKey;
+    } while (start);
+    return found;
   }
 
   async commit({ before, change, meta, idempotency }: Commit): Promise<void> {
