@@ -391,7 +391,7 @@
       "cenario": "C01",
       "titulo": "Adicionar dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -415,7 +415,7 @@
       "cenario": "C02",
       "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -424,7 +424,8 @@
       "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-001",
@@ -432,7 +433,8 @@
       "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-001",
@@ -440,7 +442,8 @@
       "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-002",
@@ -463,7 +466,7 @@
       "cenario": "C01",
       "titulo": "Conteúdo do perfil",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -488,7 +491,8 @@
       "titulo": "Vínculo pendente",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-004",
@@ -496,7 +500,8 @@
       "titulo": "Vínculo pendente",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-004",
@@ -504,7 +509,8 @@
       "titulo": "Conta vinculada",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-004",
@@ -512,7 +518,8 @@
       "titulo": "Conta vinculada",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -520,7 +527,8 @@
       "titulo": "O que o dependente vê",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -528,7 +536,8 @@
       "titulo": "O que o dependente vê",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -536,7 +545,8 @@
       "titulo": "O que o dependente faz",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -544,7 +554,8 @@
       "titulo": "O que o dependente faz",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -552,7 +563,8 @@
       "titulo": "Responsável e dependente alteram o mesmo dado",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -560,7 +572,8 @@
       "titulo": "Responsável e dependente alteram o mesmo dado",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -568,7 +581,8 @@
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -576,7 +590,8 @@
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-006",
@@ -584,7 +599,8 @@
       "titulo": "Desvincular",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-006",
@@ -592,7 +608,8 @@
       "titulo": "Desvincular",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-006",
@@ -600,7 +617,8 @@
       "titulo": "Desvincular",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-007",
@@ -608,7 +626,8 @@
       "titulo": "Converter com conta vinculada",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-007",
@@ -616,7 +635,8 @@
       "titulo": "Converter com conta vinculada",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-007",
@@ -624,7 +644,8 @@
       "titulo": "Converter com conta vinculada",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -632,7 +653,8 @@
       "titulo": "Administrador abre perfil de adulto",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -640,7 +662,8 @@
       "titulo": "Administrador abre perfil de adulto",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -648,7 +671,8 @@
       "titulo": "Administrador abre perfil de adulto",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-008",
@@ -671,7 +695,7 @@
       "cenario": "C02",
       "titulo": "Usuário abre o próprio perfil",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -695,7 +719,7 @@
       "cenario": "C01",
       "titulo": "Adulto edita o próprio nome",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -704,7 +728,8 @@
       "titulo": "Administrador corrige nome de pendente",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-009",
@@ -712,7 +737,8 @@
       "titulo": "Administrador corrige nome de pendente",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-009",
@@ -720,7 +746,8 @@
       "titulo": "Administrador corrige nome de pendente",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -728,7 +755,8 @@
       "titulo": "Interface esconde ações não permitidas",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -736,7 +764,8 @@
       "titulo": "Interface esconde ações não permitidas",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -744,7 +773,8 @@
       "titulo": "Interface esconde ações não permitidas",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -752,7 +782,8 @@
       "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -760,7 +791,8 @@
       "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -768,7 +800,8 @@
       "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -776,7 +809,8 @@
       "titulo": "Mesma regra no assistente",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -784,7 +818,8 @@
       "titulo": "Mesma regra no assistente",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-MEMBRO-010",
@@ -792,7 +827,8 @@
       "titulo": "Mesma regra no assistente",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -1543,7 +1579,7 @@
       "cenario": "C01",
       "titulo": "Lista vista por um administrador",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1552,7 +1588,8 @@
       "titulo": "Lista vista por um membro sem papel de administrador",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-002",
@@ -1560,7 +1597,8 @@
       "titulo": "Lista vista por um membro sem papel de administrador",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-002",
@@ -1568,7 +1606,8 @@
       "titulo": "Lista vista por um membro sem papel de administrador",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-002",
@@ -1591,7 +1630,7 @@
       "cenario": "C03",
       "titulo": "Abrir um membro",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1615,7 +1654,7 @@
       "cenario": "C01",
       "titulo": "Renomear",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1624,7 +1663,8 @@
       "titulo": "Sem permissão",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-003",
@@ -1632,7 +1672,8 @@
       "titulo": "Sem permissão",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-003",
@@ -1640,7 +1681,8 @@
       "titulo": "Sem permissão",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1648,7 +1690,8 @@
       "titulo": "Promover adulto ativo",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1656,7 +1699,8 @@
       "titulo": "Promover adulto ativo",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1664,7 +1708,8 @@
       "titulo": "Promover adulto ativo",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1672,7 +1717,8 @@
       "titulo": "Alvo inválido",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1680,7 +1726,8 @@
       "titulo": "Alvo inválido",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-004",
@@ -1688,7 +1735,8 @@
       "titulo": "Alvo inválido",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1696,7 +1744,8 @@
       "titulo": "Rebaixar outro administrador",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1704,7 +1753,8 @@
       "titulo": "Rebaixar outro administrador",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1712,7 +1762,8 @@
       "titulo": "Rebaixar outro administrador",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1720,7 +1771,8 @@
       "titulo": "Último administrador",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1728,7 +1780,8 @@
       "titulo": "Último administrador",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-005",
@@ -1736,7 +1789,8 @@
       "titulo": "Último administrador",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1744,7 +1798,8 @@
       "titulo": "Remover adulto ativo",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1752,7 +1807,8 @@
       "titulo": "Remover adulto ativo",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1760,7 +1816,8 @@
       "titulo": "Remover adulto ativo",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1783,7 +1840,7 @@
       "cenario": "C02",
       "titulo": "Não remove a si mesmo",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
@@ -1792,7 +1849,8 @@
       "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1800,7 +1858,8 @@
       "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1808,7 +1867,8 @@
       "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1816,7 +1876,8 @@
       "titulo": "Membro pendente",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1824,7 +1885,8 @@
       "titulo": "Membro pendente",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1832,7 +1894,8 @@
       "titulo": "Membro pendente",
       "plataforma": "web",
       "situacao": "a-cobrir",
-      "jornada": "02-administrar-a-familia"
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
     },
     {
       "rf": "RF-IDF-FAMILIA-007",
@@ -1855,7 +1918,7 @@
       "cenario": "C01",
       "titulo": "Remover dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "02-administrar-a-familia"
     },
     {
