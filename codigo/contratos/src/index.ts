@@ -67,7 +67,20 @@ export const TEST_ACCOUNT_EMAIL_DOMAIN = 'e2e.my-family-pal.test';
 export const TEST_ACCOUNT_EMAIL_PREFIX = 'e2e-';
 export const isTestAccountEmail = (email: string | undefined): boolean =>
   typeof email === 'string' && new RegExp(`^${TEST_ACCOUNT_EMAIL_PREFIX}[a-z0-9]{10,40}@${TEST_ACCOUNT_EMAIL_DOMAIN.replace(/\./g, '\\.')}$`).test(email);
-/** Feature flag that turns the test sign-in and the test account API on (AWS AppConfig; never on in prod). */
+/** Feature flag of e-mail and password sign-in (AWS AppConfig): the product sign-in (ADR-0071) and, in dev, the test accounts. */
 export const FLAG_PASSWORD_SIGN_IN = 'auth.password-sign-in.enabled';
 /** Header that carries the test account key on `CMD-CreateTestAccount` and `CMD-DeleteTestAccount`. */
 export const TEST_ACCOUNT_KEY_HEADER = 'x-mfp-test-key';
+
+/**
+ * Signature of a product self sign-up (ADR-0071, section 3): the identity service signs the e-mail and sends it in the
+ * client metadata of Cognito `SignUp`; the pre sign-up trigger verifies it. Both sides use these names and payload.
+ */
+export const SIGN_UP_ISSUED_AT = 'mfpSignUpIssuedAt';
+export const SIGN_UP_SIGNATURE = 'mfpSignUpSignature';
+/** A signature older than this is refused (the service calls `SignUp` right after signing). */
+export const SIGN_UP_SIGNATURE_TTL_MS = 5 * 60_000;
+/** Text the HMAC-SHA256 (base64url) is computed over. */
+export const signUpSignaturePayload = (email: string, issuedAt: string): string => `mfp-sign-up:v1:${email.trim().toLowerCase()}:${issuedAt}`;
+/** Secret with the HMAC key (`mfp/<env>/identity/sign-up-signing-key`). */
+export const signUpSigningKeySecretName = (env: string): string => `mfp/${env}/identity/sign-up-signing-key`;

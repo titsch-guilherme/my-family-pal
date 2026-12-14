@@ -4,6 +4,7 @@ import { TEST_ACCOUNT_KEY_HEADER, isTestAccountEmail } from '@mfp/contracts';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { MemoryIdentityRepository } from '../src/adapters/outbound/memory/memory-identity-repository.ts';
+import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
 import { MemoryTestAccountDirectory } from '../src/adapters/outbound/memory/memory-test-account-directory.ts';
 import { MAX_TEST_ACCOUNTS } from '../src/application/test-accounts.ts';
 import { buildApp } from '../src/main/app.ts';
@@ -125,7 +126,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   });
 
   it('prod recusa subir com a capacidade ligada, e a configuração exige chave longa e o pool', () => {
-    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' };
+    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' };
     expect(() => loadConfig({ ...base, SERVICE_ENV: 'prod', TEST_ACCOUNTS: 'enabled' })).toThrow(/refused in prod/);
     expect(loadConfig({ ...base, SERVICE_ENV: 'prod' }).testAccounts).toBeUndefined();
     expect(loadConfig({ ...base, SERVICE_ENV: 'dev' }).testAccounts).toBeUndefined();
@@ -139,7 +140,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   });
 
   it('na partida da Lambda a chave é lida do Secrets Manager, e sem a chave lida a rota não sobe', async () => {
-    const config = loadConfig({ STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' });
+    const config = loadConfig({ STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' });
     const asked: string[] = [];
     const loaded = await withTestAccountKey(config, async (id) => (asked.push(id), KEY));
     expect(asked).toEqual(['arn:secret']);
@@ -153,7 +154,13 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
 
   it('mesmo com a configuração forçada, o container de prod não monta a capacidade', async () => {
     // A composição da AWS (a da Lambda), com as peças de fora injetadas só para ela montar sem DynamoDB nem KMS.
-    const aws = { repo: new MemoryIdentityRepository(), idempotencyStore: new InMemoryIdempotencyStore(), sealer: { seal: async (token: string) => token } };
+    const aws = {
+      repo: new MemoryIdentityRepository(),
+      idempotencyStore: new InMemoryIdempotencyStore(),
+      sealer: { seal: async (token: string) => token },
+      passwordAccounts: new MemoryPasswordAccounts(),
+      codeRequestCounter: new MemoryCodeRequestCounter(),
+    };
     const container = await createContainer({ ...testConfig, env: 'prod', testAccounts: { key: KEY, directory: 'memory', userPoolId: undefined } }, aws);
     expect(container.testAccounts).toBeUndefined();
     // Fora de prod, a mesma composição recusa o diretório em memória: ele só existe em main/local.ts (ADR-0067).

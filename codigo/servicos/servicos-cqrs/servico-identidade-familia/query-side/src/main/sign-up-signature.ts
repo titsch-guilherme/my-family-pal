@@ -2,14 +2,12 @@
 // Cognito `SignUp`, and the pre sign-up trigger refuses a sign-up without a fresh, valid signature: calling Cognito
 // directly with the public app client id does not skip the service's password rules.
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, SIGN_UP_SIGNATURE_TTL_MS, signUpSignaturePayload } from '@mfp/contracts';
 
-export const SIGN_UP_ISSUED_AT = 'mfpSignUpIssuedAt';
-export const SIGN_UP_SIGNATURE = 'mfpSignUpSignature';
-/** A signature older than this is refused (the service calls `SignUp` right after signing). */
-export const SIGN_UP_SIGNATURE_TTL_MS = 5 * 60_000;
+export { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, SIGN_UP_SIGNATURE_TTL_MS };
 
 const mac = (key: string, email: string, issuedAt: string): string =>
-  createHmac('sha256', key).update(`mfp-sign-up:v1:${email.trim().toLowerCase()}:${issuedAt}`).digest('base64url');
+  createHmac('sha256', key).update(signUpSignaturePayload(email, issuedAt)).digest('base64url');
 
 /** Client metadata the service sends with `SignUp`. */
 export const signSignUp = (key: string, email: string, now: Date): Record<string, string> => {
