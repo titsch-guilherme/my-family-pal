@@ -9,8 +9,3 @@ name: trocar o texto do campo de um diálogo
     below: "Nome"
 - eraseText: 80
 - inputText: ${NOVO}
-# No iOS o teclado de software pode aparecer só quando a digitação começa, e o diálogo sobe com ele. O toque seguinte
-# ("Salvar") era mirado pela árvore lida antes de o diálogo assentar e caía onde o botão estava: "Salvar" veio em
-# [303,542][392,590] e, com a tela parada, a árvore dá [303,386][392,434] (dump de 2026-12-14; a posição de
-# acessibilidade do app está certa). Espera de animação da própria tela, não de leitura de dados.
-- waitForAnimationToEnd
