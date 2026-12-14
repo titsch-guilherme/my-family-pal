@@ -281,12 +281,13 @@ describe('RF-IDF-MEMBRO-010 Recusa no servidor e no assistente', () => {
     expect(member(ui.state, 'm-marina1')).toBeTruthy();
   });
 
-  it('[RF-IDF-MEMBRO-010] C03 Mesma regra no assistente: o pedido sem permissão não é executado e volta com o motivo', async () => {
+  it('[RF-IDF-MEMBRO-010] C02 Servidor recusa: renomear a família como Membro volta admin-required e nada muda', async () => {
     const { createFakeFamilyGateway, createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
     const { createFamilyUseCases } = await import('../src/application/family-use-cases.ts');
     const { problemCode } = await import('../src/adapters/inbound/ui/state.ts');
     const { NOW } = await import('./harness.tsx');
-    // The assistant acts with the user's identity, over the same commands: Marina (Membro) asks to rename the family.
+    // Marina (Membro) renames the family through the use cases, without the interface: the service refuses (C02).
+    // C03 (the assistant) is proven only when the api-agente exists (code review cr01, AST-003).
     const state = createFakeState(() => NOW);
     state.currentUserId = 'u-marina';
     const useCases = createFamilyUseCases(createFakeFamilyGateway(state));

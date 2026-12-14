@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Validação — RF-IDF-MEMBRO-010 Ações conforme papel, em todos os canais
@@ -53,9 +53,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Servidor recusa mesmo sem a interface | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Servidor recusa mesmo sem a interface | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Mesma regra no assistente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Mesma regra no assistente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Mesma regra no assistente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/assistant/src/test/kotlin/com/myfamilypal/feature/assistant/AssistantPermissionTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Mesma regra no assistente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Mesma regra no assistente | web | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
+| C03 Mesma regra no assistente | and | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
+| C03 Mesma regra no assistente | ios | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
 
 ## 2. Execuções
 
@@ -90,4 +90,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- 2026-12-14 (code review cr01, AST-003): o C03 estava como `passou` no web, no Android e no iOS com testes que não envolvem o assistente (o do Android só mostrava uma conversa escrita pelo próprio teste; o do web e o do iOS repetiam o C02). Nesses três componentes o C03 passa a `N/A` até o api-agente existir. Continua valendo a parte do serviço: `rf-idf-membro-010.test.ts` prova que o comando enviado com ator `assistant` segue a mesma regra de papel.

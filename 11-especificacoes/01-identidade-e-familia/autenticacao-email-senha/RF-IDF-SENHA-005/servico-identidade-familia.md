@@ -7,7 +7,7 @@ rf: RF-IDF-SENHA-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 806162243d1bba93
+base: 2a2372a69badcd2b
 atualizado: 2026-12-14
 ---
 
@@ -95,7 +95,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SENHA-004` | `36cf02e1ed7aa856` |
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
 | Contrato | `codigo/contratos/family/commands/ChangePassword.v1.json` | `f72f7049722544c7` |
-| Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a0c8b7d84e7dc4e1` |
+| Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a629aaa612d50392` |
 | Contrato | `codigo/contratos/family/commands/SignUpWithPassword.v1.json` | `9567335747e8b558` |
 <!-- gerado:fim -->
 
@@ -111,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ChangePassword.v1.json` (novo); Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (novo); Contrato `codigo/contratos/family/commands/SignUpWithPassword.v1.json` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (a0c8b7d8→a629aaa6) |

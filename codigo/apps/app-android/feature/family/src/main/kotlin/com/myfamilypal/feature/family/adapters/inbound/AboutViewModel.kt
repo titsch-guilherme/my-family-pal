@@ -60,9 +60,10 @@ class AboutViewModel @Inject constructor(
         if (versions != null && at != null) _accepted.value = AcceptedLegal(versions, at)
     }
 
-    override suspend fun reload() {
+    override suspend fun reload(): Boolean {
         val r = useCases.loadFamily()
         if (r is MfpResult.Success) show(r.value)
+        return r is MfpResult.Success
     }
 
     fun loadLicenses() {

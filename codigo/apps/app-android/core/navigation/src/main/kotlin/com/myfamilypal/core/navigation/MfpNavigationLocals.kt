@@ -1,6 +1,14 @@
 package com.myfamilypal.core.navigation
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,10 +28,33 @@ data class DestinationSections(
 val LocalDestinationSections = compositionLocalOf<DestinationSections?> { null }
 
 /**
- * Increases when the member taps the current destination already on the root screen (APP-P-01): the screen scrolls to the top, e.g.:
- * `LaunchedEffect(LocalDestinationReselections.current) { if (it > 0) listState.animateScrollToItem(0) }`.
+ * Increases when the member taps the current destination already on the root screen (APP-P-01): the screen scrolls to
+ * the top. It is the count of the destination on screen (`MfpNavState.reselectionsOf`). Screens read it through
+ * [rememberDestinationScrollState] or [ScrollToTopOnReselect], which act only on a new tap, never on the count found
+ * when the screen is drawn (that would undo the scroll kept for the destination, RN-APP-NAV-004).
  */
 val LocalDestinationReselections = compositionLocalOf { 0 }
+
+/** Runs [scrollToTop] each time the member taps the current destination while this screen is its root (RN-APP-NAV-005). */
+@Composable
+fun ScrollToTopOnReselect(scrollToTop: suspend () -> Unit) {
+    val count = LocalDestinationReselections.current
+    var seen by rememberSaveable { mutableIntStateOf(count) }
+    LaunchedEffect(count) {
+        if (count != seen) {
+            seen = count
+            scrollToTop()
+        }
+    }
+}
+
+/** `rememberScrollState()` of a screen body that goes back to the top when its destination is tapped again (CMP-008 of cr01). */
+@Composable
+fun rememberDestinationScrollState(): ScrollState {
+    val state = rememberScrollState()
+    ScrollToTopOnReselect { state.animateScrollTo(0) }
+    return state
+}
 
 /** Attention badge on a destination (RF-APP-NAV-006): number of items that failed and need action + screen reader text. */
 data class DestinationBadge(val count: Int, val label: String)
