@@ -34,7 +34,7 @@ const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const members = (page) => page.getByRole('list', { name: 'Membros da família' }).getByRole('link');
 const path = (page) => new URL(page.url()).pathname;
 
-test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003] 01 navegação e dados', async ({ page, browser, env, accounts }) => {
+test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006] 01 navegação e dados', async ({ page, browser, env, accounts }) => {
   test.setTimeout(420_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create(ADMIN);
@@ -110,6 +110,26 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page).toHaveURL(`${env.appUrl}goals`);
     await expect(page.getByRole('heading', { name: 'Objetivos', level: 1 })).toBeVisible();
     await expect(sections(page).getByRole('link', { name: 'Objetivos' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  await test.step('criar e voltar: o objetivo criado a partir da lista vazia está na lista na volta, sem atualizar (RF-APP-DADOS-006 C01)', async () => {
+    await whose(page).getByRole('link', { name: 'Leo' }).click();
+    await expect(page.getByRole('heading', { name: 'Nenhum objetivo ainda' })).toBeVisible();
+    await page.getByRole('main').getByRole('button', { name: 'Criar o primeiro objetivo' }).click();
+    await page.getByRole('dialog', { name: 'Antes de criar um objetivo para o Leo' }).getByRole('button', { name: 'Entendi' }).click();
+    await expect(page.getByRole('heading', { name: 'Novo objetivo', level: 1 })).toBeVisible();
+    await page.getByRole('main').getByRole('radio', { name: /^Desempenho/ }).check();
+    await page.getByRole('main').getByRole('button', { name: 'Continuar' }).click();
+    await page.getByRole('textbox', { name: 'Nome do desempenho' }).fill('Nadar');
+    await page.getByRole('textbox', { name: 'Unidade' }).fill('m');
+    await page.getByRole('textbox', { name: 'Valor de partida' }).fill('100');
+    await page.getByRole('textbox', { name: 'Alvo' }).fill('400');
+    await page.getByRole('textbox', { name: 'Nome do objetivo' }).fill('Nadar 400 m');
+    await page.getByRole('main').getByRole('button', { name: 'Criar objetivo' }).click();
+    // Back on the list the goal is there at once: no refresh, no wait for the read model, and no empty state.
+    await expect(page.getByRole('heading', { name: 'Objetivos', level: 1 })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: /^Nadar 400 m/ })).toBeVisible({ timeout: 2_000 });
+    await expect(page.getByRole('heading', { name: 'Nenhum objetivo ainda' })).toHaveCount(0);
   });
 
   await test.step('a seção é lembrada: de Medidas ao Início e de volta, Saúde abre em Medidas', async () => {
@@ -201,7 +221,8 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page).toHaveURL(`${env.appUrl}home`);
     await dest(page, 'Família').click();
     await expect(members(page)).toHaveCount(3, { timeout: 1_000 });
-    await expect(page.getByRole('main').getByRole('progressbar', { name: 'Carregando…' })).toHaveCount(0);
+    // The first load shows the skeleton of the list (role "status", RF-APP-DADOS-001); with the list kept it must not show.
+    await expect(page.getByRole('main').getByRole('status', { name: 'Carregando membros' })).toHaveCount(0);
   });
 
   await test.step('personalizar a navegação: Saúde em segundo, salvar; a ordem fica ao recarregar e vale no outro aparelho da pessoa', async () => {
