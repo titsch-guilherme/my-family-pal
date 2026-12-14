@@ -58,6 +58,8 @@ export async function renderFamily(
             <Route path="/assistant" element={<p>Assistente</p>} />
             <Route path="*" element={<StandaloneModuleRoutes module={familyModule} />} />
           </Routes>
+          {/* As the shell does while there is a session (ModuleSessionEffects): the Family badge. */}
+          {options.signedIn !== false ? familyModule.sessionEffects : null}
         </MemoryRouter>
         </AboutDependenciesProvider>
       </FamilyDependenciesProvider>

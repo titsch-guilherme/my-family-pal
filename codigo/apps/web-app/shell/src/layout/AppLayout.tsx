@@ -13,6 +13,7 @@ import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/lab
 import { useDestinationBadges, useNavigationOrder } from '../navigation/navigation-context.tsx';
 import { useKeyboardOpen } from '../navigation/use-keyboard-open.ts';
 import { NavGlyph } from './NavGlyph.tsx';
+import { ModuleSessionEffects } from '../remotes/ModuleSessionEffects.tsx';
 import { t } from '../texts.ts';
 
 /**
@@ -242,6 +243,7 @@ export function AppLayout() {
 
   return (
     <div className="mfp-app mfp-shell">
+      <ModuleSessionEffects />
       {sizeClass === 'compact' ? null : (
         <NavigationRail
           destinations={items}
