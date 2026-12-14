@@ -101,6 +101,9 @@ public struct GoalsListView: View {
                     Text(T.goalsArchivedHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                 }
             }
+        } else if model.state == .loading {
+            // First load: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
+            MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
         }
     }
 

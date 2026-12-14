@@ -67,6 +67,14 @@
     },
     {
       "componente": "app-ios",
+      "nome": "goals",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Goals",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
       "nome": "snapshots",
       "pasta": "codigo/apps/app-ios",
       "requer": "xcrun",

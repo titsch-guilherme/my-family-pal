@@ -38,6 +38,31 @@ public final class GoalsSession {
     public init(memberId: String? = nil, destination: DestinationMember? = nil) {
         self.memberId = memberId; self.destination = destination
     }
+
+    /// How long a goal created here waits for the read model (the settle of DEC-372 takes up to 15 s).
+    public static let savedGoalWindow: TimeInterval = 60
+    /// Clock of the wait (the tests move it).
+    @ObservationIgnored public var now: () -> Date = Date.init
+    /// Goals created here that the read model may not list yet, with the time of the creation (RN-APP-DADOS-008,
+    /// FL-APP-DADOS-03): every screen of the module shows them on the way back until a read lists them.
+    /// `by` = the member signed in who created it: another account on the same device never sees it (review of PR 230).
+    @ObservationIgnored private(set) var savedGoals: [String: (goal: Goal, by: String, at: Date)] = [:]
+
+    func rememberCreated(_ goal: Goal, by viewer: String) { savedGoals[goal.goalId] = (goal, viewer, now()) }
+
+    func forget(goalId: String) { savedGoals[goalId] = nil }
+
+    /// The read, plus the goals created here for its member that it does not list yet; a goal the read lists, or one
+    /// past the wait, is forgotten.
+    func withSaved(_ d: MemberHealth) -> MemberHealth {
+        let t = now()
+        savedGoals = savedGoals.filter { id, saved in d.goal(id) == nil && t.timeIntervalSince(saved.at) <= Self.savedGoalWindow }
+        let extra = savedGoals.values.filter { $0.by == d.viewer.memberId }.map(\.goal)
+            .filter { $0.memberId == d.member.memberId }.sorted { $0.goalId < $1.goalId }
+        guard !extra.isEmpty else { return d }
+        return MemberHealth(viewer: d.viewer, members: d.members, member: d.member, goals: d.goals + extra, entries: d.entries,
+                            assessments: d.assessments, today: d.today)
+    }
 }
 
 private func asGoalsError(_ error: Error) -> GoalsError { error as? GoalsError ?? GoalsError(.network) }
@@ -65,7 +90,7 @@ public class GoalsActionModel {
     public func refresh() async {
         do {
             // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
-            let d = try await useCases.load(memberId: session.destination?.memberId ?? session.memberId)
+            let d = session.withSaved(try await useCases.load(memberId: session.destination?.memberId ?? session.memberId))
             session.memberId = d.member.memberId
             state = .ready(d)
             didLoad(d)
@@ -152,7 +177,7 @@ public final class GoalsListModel: GoalsActionModel {
     }
 
     public func delete(_ goal: Goal) async -> Bool {
-        let ok = await act { try await useCases.deleteGoal($0, goal) } != nil
+        let ok = await act { [session] (d: MemberHealth) -> Void in try await useCases.deleteGoal(d, goal); session.forget(goalId: goal.goalId) } != nil
         if ok { session.flash = .goalDeleted(goal.title) }
         return ok
     }
@@ -277,9 +302,15 @@ public final class GoalFormModel: GoalsActionModel {
             return ok
         }
         guard let type, let measure else { return false }
-        let id = await act { d in
-            try await useCases.createGoal(d, GoalDraft(memberId: d.member.memberId, type: type, measure: measure, unit: unit,
-                                                      initialValue: initialValue, targetValue: targetValue, deadline: deadline, title: title))
+        let id = await act { [session] d in
+            let draft = GoalDraft(memberId: d.member.memberId, type: type, measure: measure, unit: unit,
+                                  initialValue: initialValue, targetValue: targetValue, deadline: deadline, title: title)
+            let id = try await useCases.createGoal(d, draft)
+            // Shown on the way back even while the read model does not list it (RN-APP-DADOS-008).
+            if let valid = try? GoalRules.validate(draft, today: d.today) {
+                session.rememberCreated(GoalRules.fromCreation(valid, goalId: id, today: d.today), by: d.viewer.memberId)
+            }
+            return id
         }
         if let id { createdGoalId = id; session.flash = .goalCreated(GoalRules.normalize(title)) }
         return id != nil

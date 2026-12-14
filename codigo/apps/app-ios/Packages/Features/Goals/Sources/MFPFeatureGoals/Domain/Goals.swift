@@ -227,6 +227,15 @@ public struct GoalsError: Error, Equatable, Sendable {
 
 /// RN-SAU-OBJETIVO-001 a -007.
 public enum GoalRules {
+    /// The goal just created, as the list shows it before the read model has it (RN-APP-DADOS-008): active, at its
+    /// initial value, with the starting entry only. `draft` is the validated one.
+    public static func fromCreation(_ draft: GoalDraft, goalId: String, today: Day) -> Goal {
+        let initial = draft.initialValue ?? 0
+        return Goal(goalId: goalId, memberId: draft.memberId, type: draft.type, measure: draft.measure, unit: draft.unit, title: draft.title,
+                    initialValue: initial, targetValue: draft.targetValue ?? initial, currentValue: initial, deadline: draft.deadline,
+                    status: .active, entryCount: 1, createdOn: today)
+    }
+
     public static let titleMaxLength = 80
     public static let performanceNameMaxLength = 60
     public static let maxValue = 100_000.0

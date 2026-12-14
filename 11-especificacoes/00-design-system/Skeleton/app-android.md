@@ -21,7 +21,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
-| Já existe no código | — | não |
+| Já existe no código | ⚠️ | `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpSkeleton.kt`: confira contra o README aprovado e complete variantes e estados |
 
 ## 2. O que implementar
 

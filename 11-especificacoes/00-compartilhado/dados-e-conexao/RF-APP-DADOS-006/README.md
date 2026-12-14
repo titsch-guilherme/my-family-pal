@@ -18,7 +18,7 @@ Requisito: [RF-APP-DADOS-006](../../../../01-requisitos-funcionais/00-compartilh
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | bloqueada |
 | `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
 
 ## Contratos (costura entre componentes)
