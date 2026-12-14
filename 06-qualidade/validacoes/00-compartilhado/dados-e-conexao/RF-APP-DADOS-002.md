@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-002
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 ---
 
 # Validação — RF-APP-DADOS-002 Puxar para atualizar
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Puxar sem conexão` | `f3fcb9a315cdfa01` | E2 |
 | Cenário | `Tela de tarefa em andamento não tem puxar` | `e3d67b67d1be7c0a` | E2 |
 | RN | `RN-APP-DADOS-003` | `e3cd96be6e8601d2` | E2 |
-| Tela | `compartilhado/DadosEConexao` | `bfce812c5a2aa5a8` | E3 |
+| Tela | `compartilhado/DadosEConexao` | `814a2beba54266dc` | E3 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -35,8 +35,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Button` | `14619664fcc3d575` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Skeleton` | `c8647067f71a50b5` | E3 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -89,6 +90,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E2 |
 | V2 | 2026-12-12 | Tela `compartilhado/DadosEConexao` 400ab36f→bfce812c | C01, C02, C03, C04, C05, C06 | — | E3 |
+| V3 | 2026-12-14 | Tela `compartilhado/DadosEConexao` bfce812c→814a2beb; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Skeleton` novo | — | C01: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário; C02: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário; C03: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário; C04: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário; C05: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário; C06: a tela DadosEConexao só ganhou os estados primeiraVez e voltouDaCriacao, e o Skeleton só aparece no primeiro carregamento, sem efeito neste cenário | E3 |
 
 ## 5. Critérios retirados
 
