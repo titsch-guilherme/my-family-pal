@@ -35,16 +35,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Criar e voltar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
 | C01 Criar e voltar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C01 Criar e voltar | web | mockado (React + gateway em memória) e unidade | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Criar e voltar | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C02 A lista já tinha itens | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
 | C02 A lista já tinha itens | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 A lista já tinha itens | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `voltouDaCriacao` de DadosEConexao (dono: design); pendente | — | — | pendente |
 | C03 Voltar sem criar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
 | C03 Voltar sem criar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C03 Voltar sem criar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 O serviço ainda não mostra o item novo | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
 | C04 O serviço ainda não mostra o item novo | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) e unidade | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Criação feita por outro caminho | and | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C05 Criação feita por outro caminho | ios | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C05 Criação feita por outro caminho | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
@@ -56,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-14 | `f21243c49` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-14 | `3265c5a65` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; web: family 153, goals 107 (teste unitário de `writeNewMember` acrescentado) |
 
 ## 3. RNF verificados junto
 
