@@ -304,7 +304,15 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
             }
             is MfpResult.Success -> r.value
         }
-        when (val p = useCases.gateway.getMemberProfile(data.viewer.familyId, id)) {
+        // A member that was just created opens before the read model has it (E2E journey 02 against dev, 2026-12-13):
+        // with nothing on screen yet, "not found" is asked again a few times before it is taken as the answer.
+        var profile = useCases.gateway.getMemberProfile(data.viewer.familyId, id)
+        var left = if (keep) 0 else NOT_FOUND_RETRIES
+        while (left-- > 0 && (profile as? MfpResult.Failure)?.error is MfpError.NotFound) {
+            delay(NOT_FOUND_RETRY_DELAY_MS)
+            profile = useCases.gateway.getMemberProfile(data.viewer.familyId, id)
+        }
+        when (val p = profile) {
             is MfpResult.Success -> {
                 _state.value = Load.Ready(Content(data, p.value))
                 env?.let { e ->
@@ -319,6 +327,11 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     private val content get() = (state.value as? Load.Ready)?.value
     private val familyId get() = content?.data?.viewer?.familyId
+
+    private companion object {
+        const val NOT_FOUND_RETRIES = 4
+        const val NOT_FOUND_RETRY_DELAY_MS = 700L
+    }
 
     fun rename(name: String, onDone: () -> Unit) {
         val c = content ?: return

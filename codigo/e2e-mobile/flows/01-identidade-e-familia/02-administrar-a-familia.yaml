@@ -46,7 +46,8 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-familia.yaml
 - assertVisible: "Você gerencia todos os perfis da família. Dependentes não precisam de conta Google."
 - assertVisible: "Lia Teste \\(você\\)"
-- assertVisible: "Conta Google · Administrador"
+# O espaço antes do "·" é um espaço comum no Android e um espaço sem quebra no iOS: o "." casa os dois.
+- assertVisible: "Conta Google.· Administrador"
 - assertVisible: "Ativo"
 - assertVisible: "Família de Lia"
 - takeScreenshot: ${PLAT}-e2e-02-familia
@@ -73,9 +74,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Compartilhar convite"
     timeout: 15000
-- tapOn: "Como a família vai ver"
-- inputText: "Bia"
-- runFlow: ../../subflows/fechar-teclado.yaml
+# Primeiro a marca, depois o nome: no iOS a tecla de retorno do teclado envia o formulário, e o aviso precisa
+# ser visto antes do envio.
 - tapOn: "É dependente.*"
 - scrollUntilVisible:
     element: "Adicionar à família"
@@ -85,12 +85,26 @@ onFlowComplete:
 - assertNotVisible: "Compartilhar convite"
 - takeScreenshot: ${PLAT}-e2e-02-adicionar-dependente
 
-# Adicionar dependente: o perfil nasce na hora, sem convite, e abre.
-- tapOn: "Adicionar à família"
+# Adicionar dependente: o perfil nasce na hora, sem convite, e abre. No Android pelo botão; no iOS pela tecla de
+# retorno do teclado, que envia o formulário como o botão.
+- scrollUntilVisible:
+    element: "Como a família vai ver"
+    direction: UP
+- tapOn: "Como a família vai ver"
+- inputText: "Bia"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Adicionar à família"
+          direction: DOWN
+      - tapOn: "Adicionar à família"
 - extendedWaitUntil:
     visible: "Você controla tudo"
     timeout: 30000
-- assertVisible: "Menor de idade · gerenciado por você"
+- assertVisible: "Menor de idade.· gerenciado por você"
 - assertVisible: "Dependente"
 - assertVisible: "Metas de macros, cardápio, treinos, objetivos e registros de progresso de Bia são editados por você.*"
 - takeScreenshot: ${PLAT}-e2e-02-perfil-dependente
@@ -135,7 +149,7 @@ onFlowComplete:
 - runFlow: ../../subflows/voltar-para-familia.yaml
 - assertVisible: "Lia Teste \\(você\\)"
 - assertVisible: "Bia Maria"
-- assertVisible: "Menor de idade · gerenciado por você"
+- assertVisible: "Menor de idade.· gerenciado por você"
 - assertVisible: "Dependente"
 - takeScreenshot: ${PLAT}-e2e-02-familia-com-dependente
 
