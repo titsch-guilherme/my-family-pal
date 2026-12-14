@@ -178,7 +178,7 @@ describe('web-app token handler (RF-IDF-AUTH-006)', () => {
     for (const name of ['dev', 'prod'] as const) {
       const { api, service } = synth(name);
       const keys = routeKeys(api);
-      for (const action of ['token', 'refresh', 'logout']) {
+      for (const action of ['token', 'refresh', 'logout', 'password']) {
         expect(keys).toContain(`POST /api/auth/v1/${action}`);
         api.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: `POST /api/auth/v1/${action}`, AuthorizationType: 'NONE' });
       }
