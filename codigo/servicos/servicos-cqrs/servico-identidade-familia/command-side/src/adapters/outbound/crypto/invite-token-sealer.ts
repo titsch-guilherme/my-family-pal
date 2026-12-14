@@ -14,4 +14,5 @@ export const inviteTokenContext = (familyId: string, tokenHash: string) => ({
 
 export const fieldCipherSealer = (cipher: FieldCipher): InviteTokenSealer => ({
   seal: (token, { familyId, tokenHash }) => cipher.encrypt(token, inviteTokenContext(familyId, tokenHash)),
+  open: (ciphertext, { familyId, tokenHash }) => cipher.decrypt(ciphertext, inviteTokenContext(familyId, tokenHash)),
 });
