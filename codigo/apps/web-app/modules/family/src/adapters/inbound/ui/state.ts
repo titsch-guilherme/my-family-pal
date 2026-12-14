@@ -294,21 +294,27 @@ const settle = async (client: QueryClient, before: Shown, written: Shown | null)
   })();
 };
 
-export interface ActionOptions<A extends unknown[]> {
+export interface ActionOptions<A extends unknown[], R = unknown> {
   /**
    * Writes the result the command already guarantees into the cache, so the screen shows it at once. The cache is then
    * refetched only after the delays (an immediate refetch would bring back the old projection and undo it).
    */
   readonly optimistic?: (client: QueryClient, ...args: A) => void;
+  /**
+   * Like `optimistic`, with what the service answered (the id of what it created): the screens that show the item get
+   * it at once, and the settle reads keep it until the read model has it (RN-APP-DADOS-008, RF-APP-DADOS-006).
+   */
+  readonly saved?: (client: QueryClient, result: R, ...args: A) => void;
 }
 
 export function useAction<A extends unknown[], R>(
   perform: (...args: A) => Promise<R>,
   /** Runs right after success, before the cache is refreshed (e.g. to navigate away from a screen that is about to vanish). */
   onSuccess?: (result: R, client: QueryClient) => void,
-  options?: ActionOptions<A>,
+  options?: ActionOptions<A, R>,
 ): Action<A, R> {
   const optimistic = options?.optimistic;
+  const saved = options?.saved;
   const client = useQueryClient();
   const snackbar = useSnackbar();
   const [busy, setBusy] = useState(false);
@@ -327,7 +333,8 @@ export function useAction<A extends unknown[], R>(
         const result = await perform(...args);
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
-        await settle(client, before, optimistic ? shownBy(client) : null);
+        if (saved) saved(client, result, ...args);
+        await settle(client, before, optimistic || saved ? shownBy(client) : null);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -336,7 +343,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, optimistic, client, snackbar],
+    [perform, onSuccess, optimistic, saved, client, snackbar],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
@@ -377,5 +384,18 @@ export const writeMemberName = (client: QueryClient, familyId: string, memberId:
     old ? old.map((m) => (m.memberId === memberId ? { ...m, displayName } : m)) : old,
   );
   holdFresh(client, familyKeys.profile(familyId, memberId));
+  holdFresh(client, familyKeys.members(familyId));
+};
+
+/**
+ * A member the service just confirmed (CMD-AddDependent, or the pending adult of CMD-CreateInvite), added to the cached
+ * member list in the place the read gives new members (the end), so Família shows them on the way back, without the
+ * skeleton or a stale list (RF-APP-DADOS-006 C02, RN-APP-DADOS-008). The settle reads of `useAction` keep it while the
+ * projection still lacks it. A list never read stays unread: the screen reads it when it opens.
+ */
+export const writeNewMember = (client: QueryClient, familyId: string, created: MemberItem): void => {
+  client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
+    old && !old.some((m) => m.memberId === created.memberId) ? [...old, created] : old,
+  );
   holdFresh(client, familyKeys.members(familyId));
 };

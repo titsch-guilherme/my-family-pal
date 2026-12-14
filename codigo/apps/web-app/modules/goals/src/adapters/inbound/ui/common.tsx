@@ -1,7 +1,7 @@
 // Pieces shared by the Objetivos, Progresso and AvaliacaoCorporal screens: icons, the TopBar, the health header
 // (sections, whose data, guardian banners), the member in the URL and the progress chart of a series.
 
-import { Avatar, Banner, Chip, DateField, EmptyState, ProgressBar, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
+import { Avatar, Banner, Chip, DateField, EmptyState, FirstLoad, ProgressBar, SkeletonList, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
 import { uiLocale } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import type { ReactNode } from 'react';
@@ -144,7 +144,8 @@ export function HealthHeader(props: {
 }
 
 export function LoadState(props: { readonly error?: unknown; readonly retry?: () => void }) {
-  if (!props.error) return <ProgressBar label={t.common.loading} />;
+  // First load: nothing for 300 ms, then the skeleton of the list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
+  if (!props.error) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
   return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
 }
 

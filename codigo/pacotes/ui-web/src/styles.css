@@ -203,3 +203,7 @@ body,
 .mfp-nutri-card-link { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
 @media (min-width: 600px) { .mfp-nutri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .mfp-nutri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Skeleton with reduced motion (RF-APP-DADOS-001 C03): the shapes stand still also when the page sets it, not only the
+   media query of mfp-components.css. */
+.mfp-skeleton--still .mfp-skeleton__shape { animation: none; }

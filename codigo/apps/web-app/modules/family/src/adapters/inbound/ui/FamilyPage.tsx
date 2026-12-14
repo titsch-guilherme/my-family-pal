@@ -3,7 +3,7 @@
 // the ActionDock for admins (decision 13 of the module's design). "Sobre o app" closes the list for everyone, whatever
 // the role or the state of the list (RF-IDF-SOBRE-001).
 
-import { ActionDock, ASSISTIVE_ONLY, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, isWaitingForNetwork, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
+import { ActionDock, ASSISTIVE_ONLY, Avatar, avatarToneFor, Badge, Button, EmptyState, FirstLoad, IconButton, isWaitingForNetwork, ListItemContent, PullToRefresh, SkeletonList, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
@@ -101,7 +101,8 @@ export function FamilyPage() {
   // Opened or reloaded offline: the first read waits for the network (nothing is kept between reloads,
   // RN-APP-DADOS-002). The screen says so and loads by itself when the connection is back (RN-APP-DADOS-004).
   if (isWaitingForNetwork(context)) return <EmptyState role="status" title={t.data.offlineAction} />;
-  if (context.isPending) return <ProgressBar label={t.family.loading} />;
+  // First load: nothing for 300 ms, then the skeleton of the member list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
+  if (context.isPending) return <FirstLoad loading skeleton={<SkeletonList label={t.family.loading} />} />;
   if (context.error) {
     return <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void context.refetch()}>{t.common.retry}</Button>} />;
   }
@@ -125,7 +126,7 @@ export function FamilyPage() {
       actions={
         <>
           {/* From expanded on screen; below it, for screen readers and the keyboard only (RN-APP-DADOS-003). */}
-          <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={data.refreshing || undefined} onClick={refresh}>
+          <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={data.refreshing || members.isPending || undefined} onClick={refresh}>
             <RefreshIcon />
           </IconButton>
           {viewer.isAdmin ? (
@@ -169,6 +170,8 @@ export function FamilyPage() {
       title={httpStatus(error) === 403 ? t.family.noAccess : t.family.loadError}
       actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
     />
+  ) : members.isPending ? (
+    <FirstLoad loading skeleton={<SkeletonList label={t.family.loading} />} />
   ) : (
     <PullToRefresh onRefresh={refresh} refreshing={data.refreshing} label={t.data.refreshing}>
       <p className="mfp-text-body-sm mfp-text-secondary">
@@ -241,7 +244,7 @@ export function FamilyPage() {
         <div className="mfp-family-wide__panes">
           <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
             <section className="mfp-list-detail__list" aria-label={t.family.listLabel}>
-              {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
+              {members.isPending ? null : data.status}
               {listBody}
               <AboutEntry />
             </section>
@@ -259,7 +262,7 @@ export function FamilyPage() {
   return (
     <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
       <Screen className="mfp-list-detail__list" aria-labelledby="family-title" topBar={topBar} dock={dock}>
-        {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
+        {members.isPending ? null : data.status}
         {listBody}
         <AboutEntry />
       </Screen>

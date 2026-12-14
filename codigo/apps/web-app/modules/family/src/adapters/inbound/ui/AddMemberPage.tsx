@@ -11,7 +11,7 @@ import { NAME_MAX_LENGTH, isValidName, normalizeName, viewerOf, type InviteLink 
 import { DetailBar } from './DetailBar.tsx';
 import { ShareInviteDialog } from './dialogs.tsx';
 import { ShareIcon } from './icons.tsx';
-import { problemCode, useAction, useMyContext } from './state.ts';
+import { problemCode, useAction, useMyContext, writeNewMember } from './state.ts';
 import { t } from './texts.ts';
 
 export function AddMemberPage() {
@@ -22,8 +22,15 @@ export function AddMemberPage() {
   const [name, setName] = useState('');
   const [checked, setDependent] = useState(false);
   const [invite, setInvite] = useState<InviteLink | null>(null);
-  const inviteAdult = useAction(useCases.inviteAdult);
-  const addDependent = useAction(useCases.addDependent);
+  // RF-APP-DADOS-006: the list of Família shows the new member on the way back (RN-APP-DADOS-008).
+  const inviteAdult = useAction(useCases.inviteAdult, undefined, {
+    saved: (client, invite, familyId: string, invitedName: string) =>
+      writeNewMember(client, familyId, { memberId: invite.memberId, displayName: normalizeName(invitedName), kind: 'adult', role: 'member', status: 'pending', hasLinkedAccount: false, isGuardianOf: false }),
+  });
+  const addDependent = useAction(useCases.addDependent, undefined, {
+    saved: (client, created, familyId: string, dependentName: string) =>
+      writeNewMember(client, familyId, { memberId: created.memberId, displayName: normalizeName(dependentName), kind: 'dependent', role: null, status: 'active', hasLinkedAccount: false, isGuardianOf: true }),
+  });
   const viewer = context.data ? viewerOf(context.data) : null;
   if (context.data && !viewer?.isGuardian) return <Navigate to={routes.family.root()} replace />;
   if (!viewer) return null;

@@ -17,6 +17,7 @@ document.documentElement.lang = 'pt-BR';
 export interface Harness {
   readonly state: FakeState;
   readonly gateway: HealthGateway;
+  readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
 }
 
 export async function renderGoals(
@@ -44,7 +45,7 @@ export async function renderGoals(
       </GoalsDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway };
+  return { state, gateway, queryClient: runtime.queryClient };
 }
 
 export const button = (name: string | RegExp) => screen.findByRole('button', { name });
