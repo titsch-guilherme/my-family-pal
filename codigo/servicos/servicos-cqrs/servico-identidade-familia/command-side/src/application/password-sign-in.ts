@@ -47,12 +47,20 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
     if (!(await deps.enabled())) throw disabled();
   };
 
-  /** Counts by a keyed hash of the e-mail: the table never holds the address. */
+  /**
+   * Counts by a keyed hash of the e-mail: the table never holds the address. A sliding hour (cr01 IDF-015): the requests
+   * of the current clock hour plus the previous hour's, weighted by how much of it is still inside the last 60 minutes.
+   * A fixed hour alone let 5 requests at the end of one hour and 5 more at the start of the next go through.
+   */
   const admitCode = async (email: string) => {
     const now = deps.clock.now().getTime();
-    const windowStart = new Date(now - (now % CODE_WINDOW_MS));
+    const elapsed = now % CODE_WINDOW_MS;
+    const windowStart = new Date(now - elapsed);
+    const previousStart = new Date(windowStart.getTime() - CODE_WINDOW_MS);
     const key = await deps.sign(`mfp-code-limit:v1:${email}`);
-    if ((await deps.counter.hit(key, windowStart, CODE_WINDOW_MS)) > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
+    const [current, previous] = await Promise.all([deps.counter.hit(key, windowStart, CODE_WINDOW_MS), deps.counter.count(key, previousStart)]);
+    const estimate = current + previous * ((CODE_WINDOW_MS - elapsed) / CODE_WINDOW_MS);
+    if (estimate > MAX_CODE_REQUESTS_PER_HOUR) throw new TooManyCodeRequestsError();
   };
 
   /** Client metadata the custom message trigger checks before it sends a resend or reset code (DEC-353). */
