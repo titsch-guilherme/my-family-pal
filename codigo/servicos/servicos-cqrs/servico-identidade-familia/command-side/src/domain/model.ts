@@ -1,4 +1,5 @@
 import { DomainError } from '@mfp/service-kit/errors';
+import type { MemberPreferences } from './preferences.ts';
 
 // Write model of servico-identidade-familia (03-arquitetura/01-sistema/04-dados, RN-IDF-MEMBRO-001).
 // The family is the aggregate root: members and invites only change together with it, under its version.
@@ -67,6 +68,8 @@ export interface UserAccount {
   /** Current family (RN-IDF-FAMILIA-003: at most one at a time) and the member that represents the account. */
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
+  /** The account owner's own preferences (ADR-0070); absent until the first change. */
+  readonly preferences?: MemberPreferences | undefined;
   readonly version: number;
 }
 

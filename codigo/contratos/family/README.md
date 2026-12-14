@@ -14,7 +14,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.family.<Nome>.v1`).
 - Termo do domínio: **dependente** (`kind=dependent`), renomeado de "menor" na revisão r01 do módulo 01 (2026-12-08).
-- Validação: os 45 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`. Gerar tipos a partir deles é pendência do ADR-0018.
+- Validação: os 48 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`. Gerar tipos a partir deles é pendência do ADR-0018.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -37,12 +37,14 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-RevokeInvite`](commands/RevokeInvite.v1.json) | Cancela um convite aberto (join: remove o pendente; link: o dependente volta a sem conta). | cancel_invite | RF-IDF-CONVITE-007 |
 | [`CMD-UnlinkAccountFromMember`](commands/UnlinkAccountFromMember.v1.json) | Desfaz o vínculo da conta Google de um dependente. | unlink_dependent_account | RF-IDF-MEMBRO-006 |
 | [`CMD-UpdateMemberProfile`](commands/UpdateMemberProfile.v1.json) | Altera o nome de exibição de um membro. | update_member_name | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 |
+| [`CMD-UpdateMyPreferences`](commands/UpdateMyPreferences.v1.json) | Grava preferências do próprio usuário (ordem da navegação, atalhos do Início, primeiros passos, avisos dispensados); vale a mais recente por campo (ADR-0070). | não exposto | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`QRY-GetFamily`](queries/GetFamily.v1.json) | Nome, administradores e contagem de membros. | get_family | RF-IDF-FAMILIA-002 |
 | [`QRY-GetFeatureFlags`](queries/GetFeatureFlags.v1.json) | Flags do catálogo marcadas para clientes, avaliadas no servidor (pública). | não exposto | RF-IDF-TESTE-002 |
 | [`QRY-GetInvitePreview`](queries/GetInvitePreview.v1.json) | Resumo público do convite; a mesma resposta para expirado, usado, cancelado ou inexistente. | não exposto | RF-IDF-CONVITE-004, RF-IDF-CONVITE-009, RF-IDF-CONVITE-011 |
 | [`QRY-GetInviteShareLink`](queries/GetInviteShareLink.v1.json) | Link vigente de um convite válido, para compartilhar de novo sem mudar a validade. | share_invite_again | RF-IDF-CONVITE-006 |
 | [`QRY-GetMemberProfile`](queries/GetMemberProfile.v1.json) | Perfil de um membro (sem dados de saúde). | get_member_profile | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 |
 | [`QRY-GetMyContext`](queries/GetMyContext.v1.json) | Contexto do usuário: conta, família, papel e dependentes sob sua responsabilidade. | get_current_user_context | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IA-CONVERSA-003 |
+| [`QRY-GetMyPreferences`](queries/GetMyPreferences.v1.json) | Preferências do próprio usuário, com o momento de cada uma (ADR-0070). | não exposto | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`QRY-ListFamilyMembers`](queries/ListFamilyMembers.v1.json) | Membros da família (pendentes só para admin). | list_family_members | RF-IDF-FAMILIA-002, RF-IDF-CONVITE-003 |
 | [`QRY-ListPendingInvites`](queries/ListPendingInvites.v1.json) | Convites abertos e expirados de pendentes (sem o token). | list_pending_invites | RF-IDF-CONVITE-003 |
 | [`EVT-AccountLinkedToMember`](events/AccountLinkedToMember.v1.json) | Conta Google vinculada ao perfil do dependente. Schema do campo `data` do envelope. | — | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
@@ -63,4 +65,5 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`EVT-MemberRoleChanged`](events/MemberRoleChanged.v1.json) | Papel alterado. Schema do campo `data` do envelope. | — | RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005 |
 | [`EVT-UserAccountDeleted`](events/UserAccountDeleted.v1.json) | Conta excluída. Schema do campo `data` do envelope. | — | RF-IDF-AUTH-010 |
 | [`EVT-UserAccountRegistered`](events/UserAccountRegistered.v1.json) | Conta registrada no primeiro login. Schema do campo `data` do envelope. | — | RF-IDF-AUTH-004 |
+| [`EVT-UserPreferencesUpdated`](events/UserPreferencesUpdated.v1.json) | Preferências do usuário alteradas (só os nomes dos campos). | — | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`EVT-UserTermsAccepted`](events/UserTermsAccepted.v1.json) | Conta existente aceitou a versão vigente dos Termos de Uso e da Política de Privacidade (nova versão pede novo aceite). Schema do campo `data` do envelope. | — | RF-IDF-AUTH-011 |

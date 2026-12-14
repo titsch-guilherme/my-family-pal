@@ -37,7 +37,7 @@ O responsável decidiu guardar as preferências no servidor, no `servico-identid
 
 | Contrato | Autorização | Entrada | Saída |
 |---|---|---|---|
-| `CMD-UpdateMyPreferences` | `self` | Só os campos que mudaram, cada um com `updatedAt` do aparelho; `clientRequestId` para idempotência | `EVT-UserPreferencesUpdated` |
+| `CMD-UpdateMyPreferences` | `self` | Só os campos que mudaram, cada um com `updatedAt` do aparelho; idempotência pelo cabeçalho `Idempotency-Key` do `@mfp/service-kit` | `EVT-UserPreferencesUpdated` |
 | `QRY-GetMyPreferences` | `self` | — | Todas as preferências e o `updatedAt` de cada uma |
 
 Campos:

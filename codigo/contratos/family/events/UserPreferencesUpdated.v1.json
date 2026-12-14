@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/events/UserPreferencesUpdated.v1.json",
+  "title": "UserPreferencesUpdated",
+  "description": "Preferências do usuário alteradas. Schema do campo `data` do envelope (só os nomes dos campos; os valores ficam no serviço).",
+  "x-contract": {
+    "id": "EVT-UserPreferencesUpdated",
+    "service": "family",
+    "type": "mfp.family.UserPreferencesUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-INI-PASSOS-003",
+      "RF-INI-RESUMO-002",
+      "RF-INI-ATALHO-002",
+      "RF-INI-ATALHO-003",
+      "RF-APP-NAV-010"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "changedFields": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "navigationOrder",
+          "homeShortcuts",
+          "firstStepsDismissed",
+          "dismissedNotices"
+        ]
+      }
+    }
+  },
+  "required": [
+    "userId",
+    "changedFields"
+  ]
+}

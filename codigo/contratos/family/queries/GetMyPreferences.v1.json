@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetMyPreferences.v1.json",
+  "title": "GetMyPreferences",
+  "description": "Preferências do próprio usuário (ADR-0070), com o momento de cada uma, para o aparelho aplicar a mais recente.",
+  "x-contract": {
+    "id": "QRY-GetMyPreferences",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetMyPreferences",
+    "authorization": "self",
+    "requirements": [
+      "RF-INI-PASSOS-003",
+      "RF-INI-RESUMO-002",
+      "RF-INI-ATALHO-002",
+      "RF-INI-ATALHO-003",
+      "RF-APP-NAV-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "description": "Preferência de tela; não é ferramenta do assistente (UA-INI-ATALHO)."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Preferências do próprio usuário (ADR-0070). Campo ausente: nunca escolhido.",
+      "properties": {
+        "navigationOrder": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Ordem da navegação (RF-APP-NAV-010).",
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}(/[a-z][a-z0-9-]{0,39})?$",
+                    "description": "Id de destino (`recipes`) ou de seção (`health/measurements`). Id desconhecido não é erro: some na exibição (RN-INI-ATALHO-004)."
+                  },
+                  "maxItems": 20,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Ordem dos destinos, sem o Início (sempre o primeiro, RN-APP-NAV-013). `null`: ordem padrão."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "homeShortcuts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Atalhos do Início (RF-INI-ATALHO-002).",
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}(/[a-z][a-z0-9-]{0,39})?$",
+                    "description": "Id de destino (`recipes`) ou de seção (`health/measurements`). Id desconhecido não é erro: some na exibição (RN-INI-ATALHO-004)."
+                  },
+                  "maxItems": 4,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Até 4 atalhos do Início, na ordem (RN-INI-ATALHO-001). `null`: atalhos padrão (RN-INI-ATALHO-003); lista vazia: nenhum."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "firstStepsDismissed": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Primeiros passos (RF-INI-PASSOS-003).",
+          "properties": {
+            "value": {
+              "type": "boolean",
+              "description": "Primeiros passos dispensados para sempre (RN-INI-PASSOS-003)."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "dismissedNotices": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^(failed-invite|draft-menu|no-menu):[A-Za-z0-9:._-]{1,120}$",
+                "description": "Aviso dispensado, por item: `failed-invite:<inviteId>`, `draft-menu:<menuId>:<geradoEm>`, `no-menu:<weekStart>` (RN-INI-RESUMO-010)."
+              },
+              "dismissedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+              }
+            },
+            "required": [
+              "key",
+              "dismissedAt"
+            ]
+          },
+          "description": "Avisos do Início dispensados (as 50 dispensas mais recentes)."
+        }
+      },
+      "required": []
+    }
+  }
+}

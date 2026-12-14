@@ -6,6 +6,7 @@ import {
   isAdmin,
   isActiveAdult,
   isGuardianOf,
+  myPreferences,
   type FamilyView,
   type MemberRole,
   type MemberView,
@@ -107,6 +108,16 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
           : [],
       termsAcceptedVersion: user.termsAcceptedVersion,
     };
+  },
+
+  /**
+   * QRY-GetMyPreferences (ADR-0070; RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010): the
+   * account owner's own preferences, with the time of each, so the device applies the latest per field.
+   */
+  getMyPreferences: async (actor: Actor) => {
+    const user = await views.getUser(actor.userId);
+    if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
+    return myPreferences(user.preferences);
   },
 
   /** QRY-GetFamily (RF-IDF-FAMILIA-002). */

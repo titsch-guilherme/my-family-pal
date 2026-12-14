@@ -53,6 +53,7 @@ const userView = (u: UserView): UserView => ({
   termsAcceptedVersion: u.termsAcceptedVersion,
   ...(u.familyId ? { familyId: u.familyId } : {}),
   ...(u.memberId ? { memberId: u.memberId } : {}),
+  ...(u.preferences ? { preferences: u.preferences } : {}),
   version: u.version,
 });
 
