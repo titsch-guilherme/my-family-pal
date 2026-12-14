@@ -16,12 +16,12 @@ Registros: 16 de 16 RFs; a revalidar: 10.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | automatizado | 25/25 | E5 2026-12-14 `7a9278b` Local (swift test, macOS): passou | [RF-APP-DADOS-001.md](dados-e-conexao/RF-APP-DADOS-001.md) |
+| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | automatizado | 26/26 | E6 2026-12-14 `bdaa054` Local (swift test, macOS): passou | [RF-APP-DADOS-001.md](dados-e-conexao/RF-APP-DADOS-001.md) |
 | RF-APP-DADOS-002 | Puxar para atualizar | automatizado | 18/18 | E3 2026-12-12 `338c0cf` Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS): passou | [RF-APP-DADOS-002.md](dados-e-conexao/RF-APP-DADOS-002.md) |
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | automatizado | 11/11 | E3 2026-12-14 `1ad8d99` Local (JVM e Gradle; swift test no macOS): passou | [RF-APP-DADOS-003.md](dados-e-conexao/RF-APP-DADOS-003.md) |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | automatizado | 12/12 | E3 2026-12-14 `1ad8d99` Local (JVM e Gradle; swift test no macOS): passou | [RF-APP-DADOS-004.md](dados-e-conexao/RF-APP-DADOS-004.md) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento | 0/3 | — | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento | 26/26 | E5 2026-12-14 `7a9278b` Local (swift test, macOS): passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento | 28/28 | E6 2026-12-14 `bdaa054` Local (swift test, macOS): passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
 
 ### `navegacao-principal`
 

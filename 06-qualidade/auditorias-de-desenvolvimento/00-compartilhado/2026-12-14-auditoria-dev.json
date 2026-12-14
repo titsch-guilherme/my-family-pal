@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-14T18:06:08",
-  "sha": "f20bff074",
+  "gerado_em": "2026-12-14T18:07:04",
+  "sha": "bdaa0541f",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -83,6 +83,14 @@
           "onde": "Local (swift test, macOS)",
           "resultado": "passou",
           "evidencia": "PR do iOS do lote 1 (branch `claude/project-thread-uf5doc`); `auditoria_dev.py testes --executar`: app-ios core 86, family 163, goals 91; `scripts/verify.sh` verde fora do `LaunchTests` do Account, que lê o Info.plist gerado pelo XcodeGen"
+        },
+        {
+          "id": "E6",
+          "data": "2026-12-14",
+          "sha": "bdaa0541f",
+          "onde": "Local (swift test, macOS)",
+          "resultado": "passou",
+          "evidencia": "PR do iOS do lote 1: family `RfAppDadosSkeletonAnd006Tests` 10, goals `RfAppDados006Tests` 8 (C01 do 001 mockado; C02 e C03 do 006 unitários)"
         }
       ],
       "erros_registro": [],
@@ -188,120 +196,131 @@
             "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a load longer than 300 ms shows the skeleton (slowLoadShows)",
             "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.026020125",
+            "tempo": "0.023410292",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C02 the shapes have the sizes of mfp-components.css (shapeSizes)",
-            "classe": "MFPDesignSystemTests.SkeletonTests",
-            "status": "passou",
-            "tempo": "0.000204458",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the shapes stand still, without the shine (reducedMotionIsStill)",
-            "classe": "MFPDesignSystemTests.SkeletonTests",
-            "status": "passou",
-            "tempo": "0.000255542",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-001] C04 Carga rápida não pisca: a load that ends within 300 ms never shows the skeleton (fastLoadNeverShows)",
             "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.032535167",
+            "tempo": "0.030372666",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the list loading for the first time draws the skeleton of the members (firstTimeSkeleton)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "nome": "[RF-APP-DADOS-001] C02 the shapes have the sizes of mfp-components.css (shapeSizes)",
+            "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.163335375",
+            "tempo": "0.000420416",
             "criterios": [
               "C02"
             ],
-            "suite": "family",
-            "sha": "7a9278b92"
+            "suite": "core",
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still (reducedMotionStill)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the shapes stand still, without the shine (reducedMotionIsStill)",
+            "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.06680125",
+            "tempo": "0.000570541",
             "criterios": [
               "C03"
             ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: one VoiceOver label for the skeleton, the shapes hidden (skeletonAccessibility)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.0985965",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
+            "suite": "core",
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.164641042",
+            "tempo": "0.17505675",
             "criterios": [],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-001] C03 the refresh replaces the content without going through loading (refreshKeepsContent)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.226880541",
+            "tempo": "0.222634",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network (opensWithSaved)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.262045292",
+            "tempo": "0.254036917",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 first time with nothing stored and no network shows the error, not an empty list (firstTimeOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.163481792",
+            "tempo": "0.172446041",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C01 Abrir com o que está guardado: without network the screen opens with the stored list, no skeleton (opensStoredWithoutSkeleton)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.185615042",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still (reducedMotionStill)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.15305925",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: one VoiceOver label for the skeleton, the shapes hidden (skeletonAccessibility)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.004974625",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the list loading for the first time draws the skeleton of the members (firstTimeSkeleton)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.172483167",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -461,6 +480,15 @@
               "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift`",
               "onde": "Local (swift test, macOS)",
               "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Abrir com o que está guardado",
+              "componente": "ios",
+              "nivel": "mockado (SwiftUI + ViewInspector + gateway em memória)",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -726,7 +754,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "ok",
-          "detalhe": "25/25 linhas critério × componente"
+          "detalhe": "26/26 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -744,7 +772,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "30 teste(s) passaram"
+          "detalhe": "31 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -762,19 +790,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "19/26 caso × componente com teste na camada; faltam: C01 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C03 Screenshot × and, C03 Screenshot × ios, C03 Screenshot × web"
+          "detalhe": "20/26 caso × componente com teste na camada; faltam: C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C03 Screenshot × and, C03 Screenshot × ios, C03 Screenshot × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Abrir com o que está guardado"
-        },
         {
           "caso": "C02",
           "camada": "screenshot",
@@ -844,7 +865,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -1111,39 +1132,39 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-002] C04 a refresh that fails keeps the list, shows the notice and is not announced as done (failedRefresh)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.278250041",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch (pullOffline)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.226808792",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-DADOS-002] C01 and C04 pulling fetches again; C03 the VoiceOver Atualizar action uses the same path and reports the end for the \\\"Atualizado\\\" announcement (pullRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.278163083",
+            "tempo": "0.268148375",
             "criterios": [
               "C01",
               "C04",
               "C03"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-002] C04 a refresh that fails keeps the list, shows the notice and is not announced as done (failedRefresh)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.268342375",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch (pullOffline)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.222810542",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -1951,47 +1972,47 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.026308334",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-003] C02 the connection comes back: refreshes on its own and the notice goes away (reconnectRefreshes)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "1.013785209",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-DADOS-003] C01 offline shows the notice with the time; C03 online, no notice (offlineBanner)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.168676416",
+            "tempo": "0.174813042",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-003] the stored profile stays readable offline (profileOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.2626785",
+            "tempo": "0.254623458",
             "criterios": [],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-003] C02 the connection comes back: refreshes on its own and the notice goes away (reconnectRefreshes)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.945401875",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.052141792",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -2555,24 +2576,24 @@
             "nome": "[RF-APP-DADOS-004] C03 the action comes back with the connection (actionBack)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.220731666",
+            "tempo": "0.222268833",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-004] C01 and C02 a family action offline warns and is neither sent nor queued (actionOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.220684417",
+            "tempo": "0.222426667",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -3434,6 +3455,14 @@
           "onde": "Local (swift test, macOS)",
           "resultado": "passou",
           "evidencia": "PR do iOS do lote 1 (branch `claude/project-thread-uf5doc`): goals `RfAppDados006Tests` 7, family `RfAppDadosSkeletonAnd006Tests` 8 (o item salvo só aparece para a conta que o criou); app-ios core 86, family 163, goals 91"
+        },
+        {
+          "id": "E6",
+          "data": "2026-12-14",
+          "sha": "bdaa0541f",
+          "onde": "Local (swift test, macOS)",
+          "resultado": "passou",
+          "evidencia": "PR do iOS do lote 1: family `RfAppDadosSkeletonAnd006Tests` 10, goals `RfAppDados006Tests` 8 (C01 do 001 mockado; C02 e C03 do 006 unitários)"
         }
       ],
       "erros_registro": [],
@@ -3553,136 +3582,158 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: an invited adult shows as pending, with the invite (invitedShowsPending)",
+            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the saved member goes after the others, once, and only for who added it (flashAddsAfterOthers)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.032293042",
+            "tempo": "0.001397458",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the rows of the Família screen show Bia on the way back, and her row opens her profile (screenShowsBia)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.114632916",
+            "tempo": "0.226118",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: an invited adult shows as pending, with the invite (invitedShowsPending)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.118098041",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.000194709",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: Bia joins the list after the others while the read is behind (addedShowsAfterOthers)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.355302958",
+            "tempo": "0.192345083",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.080493",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.1824245",
+            "tempo": "0.1196935",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: saved until the read lists it, then once (savedUntilRead)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.029245166",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: cancelling saves nothing and the list stays as it was (cancelKeepsList)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.027134792",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "goals",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C01 Criar e voltar: back on the list the goal shows without pulling to refresh, no empty state (listShowsCreated)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.02886775",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "goals",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.028941416",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.029051625",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-006] C04 the list model shows the saved goal and settles when the read catches up (listSettles)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.0290885",
+            "tempo": "0.022620834",
             "criterios": [
               "C04"
             ],
             "suite": "goals",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-DADOS-006] C01 Criar e voltar: the read of the list brings the goal just created (readBringsCreated)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.028802459",
+            "tempo": "0.02240825",
             "criterios": [
               "C01"
             ],
             "suite": "goals",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.022502166",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: saved until the read lists it, then once (savedUntilRead)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.022631875",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: cancelling saves nothing and the list stays as it was (cancelKeepsList)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.021202916",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: with nothing saved the read passes through unchanged (nothingSavedPassesThrough)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.0200055",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C01 Criar e voltar: back on the list the goal shows without pulling to refresh, no empty state (listShowsCreated)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.022490459",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.02260275",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "goals",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -3904,6 +3955,15 @@
             },
             {
               "criterio": "C02 A lista já tinha itens",
+              "componente": "ios",
+              "nivel": "unitário",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E6",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 A lista já tinha itens",
               "componente": "web",
               "nivel": "unitário (Vitest)",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx`",
@@ -3954,6 +4014,15 @@
               "teste": "`codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift`",
               "onde": "Local (swift test, macOS)",
               "execucao": "E5",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Voltar sem criar",
+              "componente": "ios",
+              "nivel": "unitário",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E6",
               "resultado": "passou"
             },
             {
@@ -4093,7 +4162,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "ok",
-          "detalhe": "26/26 linhas critério × componente"
+          "detalhe": "28/28 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -4111,7 +4180,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "31 teste(s) passaram"
+          "detalhe": "33 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -4129,7 +4198,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "20/30 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 Unitário × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C03 Unitário × ios, C05 E2E × and…"
+          "detalhe": "22/30 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C05 E2E × and, C05 E2E × ios, C05 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -4151,13 +4220,6 @@
         },
         {
           "caso": "C02",
-          "camada": "unitário",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "A lista já tinha itens"
-        },
-        {
-          "caso": "C02",
           "camada": "screenshot",
           "abrev": "and",
           "componente": "app-android",
@@ -4176,13 +4238,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "A lista já tinha itens"
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Voltar sem criar"
         },
         {
           "caso": "C05",
@@ -4266,7 +4321,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4314,7 +4369,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4534,48 +4589,48 @@
         ],
         "app-ios": [
           {
+            "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.000641542",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
             "nome": "[RF-APP-NAV-001] C03 a module that does not exist yet does not show, not even disabled (unreleasedModuleHidden)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003324917",
+            "tempo": "0.00226025",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003193416",
+            "tempo": "0.002107125",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-001] C04 a new destination goes at the end of the order saved by the member (newModuleAtTheEnd)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003492875",
+            "tempo": "0.002160125",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
-            "classe": "MFPNavigationTests.DestinationsTests",
-            "status": "passou",
-            "tempo": "0.000869625",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -5331,39 +5386,39 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form (widthChangeKeepsPlace)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.0033185",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-NAV-002] C04 the width decides: tablet in split screen with compact width uses the bar (splitViewUsesBar)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000827458",
+            "tempo": "0.000604917",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-002] C01 phone in portrait: bar; C02 foldable, tablet or phone in landscape: rail; C03 wide screen: drawer (formByWidth)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000682708",
+            "tempo": "0.000603417",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form (widthChangeKeepsPlace)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002334791",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -6075,59 +6130,59 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root (reselectInnerHealthScreen)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.003324125",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-NAV-003] C02 switching destinations keeps the Alimentação screen opened by another section (switchingKeepsNutritionEntry)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003372334",
+            "tempo": "0.002227875",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root (reselectGoesToRoot)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.003220375",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left (returnKeepsPlace)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003632042",
+            "tempo": "0.002113042",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-003] C04 tapping the current destination already at the root scrolls to the top (reselectAtRootScrolls)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002937125",
+            "tempo": "0.002250542",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root (reselectInnerHealthScreen)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.0020895",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root (reselectGoesToRoot)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002231875",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -6802,37 +6857,37 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-004] C02 screen reader: the current destination is announced as selected (announcedSelected)",
+            "nome": "[RF-APP-NAV-004] C01 current destination highlighted with the module color and the label in bold (currentHighlighted)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000274166",
+            "tempo": "0.000356625",
             "criterios": [
-              "C02"
+              "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-004] C04 large font: 12 pt label on one line, without shrinking, and enlarged on long press (largeFont)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000331541",
+            "tempo": "0.000339167",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-NAV-004] C01 current destination highlighted with the module color and the label in bold (currentHighlighted)",
+            "nome": "[RF-APP-NAV-004] C02 screen reader: the current destination is announced as selected (announcedSelected)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000151958",
+            "tempo": "0.000454625",
             "criterios": [
-              "C01"
+              "C02"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -7457,46 +7512,46 @@
             "nome": "[RF-APP-NAV-005] C04 inner screen on a wide screen: rail and drawer stay visible (wideKeepsRail)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003433292",
+            "tempo": "0.002240417",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-005] C05 teclado aberto esconde a barra (keyboardHidesBar)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.003195125",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.003229542",
-            "criterios": [
-              "C02",
-              "C03"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-005] C01 entry screens without navigation (entryHidesNavigation)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.003204084",
+            "tempo": "0.002056708",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-005] C05 teclado aberto esconde a barra (keyboardHidesBar)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002220166",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002282708",
+            "criterios": [
+              "C02",
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -8269,80 +8324,80 @@
             "nome": "[RF-APP-NAV-006] C01 a failure that needs action publishes the badge; C02 zero count gets no badge; C03 goes away when resolved (badges)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.001107167",
+            "tempo": "0.000778625",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007) (badgeAtSessionStart)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.028514458",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge (noBadgeForOpenOrNonAdmin)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.028337083",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved (badgeClearsWhenResolved)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.163699625",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-006] C02 a non-admin gets no badge at session start (noBadgeAtSessionStartForNonAdmin)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.028434167",
+            "tempo": "0.05365475",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved (badgeClearsWhenResolved)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.172621208",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-006] C03 the Família list keeps the badge of the session start up to date (listUpdatesSessionBadge)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.27799525",
+            "tempo": "0.268349834",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge (noBadgeForOpenOrNonAdmin)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.053818292",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-006] C01 an expired invite lights up the Family badge with the number and the screen reader text (expiredInviteLightsBadge)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.0284345",
+            "tempo": "0.053742666",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007) (badgeAtSessionStart)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.053651708",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -8980,39 +9035,39 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it (sectionRemembered)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.003263125",
-            "criterios": [
-              "C03",
-              "C04"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-NAV-007] C01 Health sections; C05 Food sections (sectionsAndOwners)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000787916",
+            "tempo": "0.000715834",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it (sectionRemembered)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.00225125",
+            "criterios": [
+              "C03",
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-007] C02 O membro escolhido acompanha a troca de seção (chosenMemberFollowsTheSection)",
             "classe": "MFPFeatureGoalsTests.GoalsModelsTests",
             "status": "passou",
-            "tempo": "0.0284275",
+            "tempo": "0.02273575",
             "criterios": [
               "C02"
             ],
             "suite": "goals",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -10041,23 +10096,23 @@
             "nome": "[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem (dependentSameDestinations)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000807166",
+            "tempo": "0.000672167",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes (dependentSeesNamesOnly)",
             "classe": "MFPFeatureFamilyTests.MemberScenarioTests",
             "status": "passou",
-            "tempo": "0.000185542",
+            "tempo": "0.000134584",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -10957,128 +11012,128 @@
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.004098583",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.004064958",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.004419916",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 falha do serviço é reenviada sozinha, esperando mais a cada vez (retriesWithBackoff)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.070009167",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
             "nome": "[RF-APP-NAV-010] C01 a ordem de outro aparelho vem do serviço (readsTheService)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003865708",
+            "tempo": "0.002786584",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-010] C01 fechar o app antes do serviço responder mantém a nova ordem e a reenvia (survivesClosing)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.00452925",
+            "tempo": "0.003502041",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.00338325",
+            "tempo": "0.003074041",
             "criterios": [
               "C07"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's (orderPerMember)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-010] C01 falha do serviço é reenviada sozinha, esperando mais a cada vez (retriesWithBackoff)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003509167",
+            "tempo": "0.079555542",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.00337725",
             "criterios": [
               "C08"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
-            "nome": "[RF-APP-NAV-010] C05 current destination inside More: More shows as current (currentInsideMore)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003410208",
+            "tempo": "0.003023333",
             "criterios": [
-              "C05"
+              "C01"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
-            "classe": "MFPNavigationTests.DestinationsTests",
-            "status": "passou",
-            "tempo": "0.000744666",
-            "criterios": [
-              "C01",
-              "C02"
-            ],
-            "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
           },
           {
             "nome": "[RF-APP-NAV-010] C03 more than five destinations go to More; C04 five or fewer without More; C06 drawer shows all (barWithMoreAboveFive)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000866209",
+            "tempo": "0.0005975",
             "criterios": [
               "C03",
               "C04",
               "C06"
             ],
             "suite": "core",
-            "sha": "7a9278b92"
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.000591792",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002054",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C05 current destination inside More: More shows as current (currentInsideMore)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002221583",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's (orderPerMember)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002177458",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "core",
+            "sha": "bdaa0541f"
           }
         ],
         "web-app": [
@@ -12168,8 +12223,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 86,
-      "sha": "7a9278b92",
-      "data": "2026-12-14T18:04:37",
+      "sha": "bdaa0541f",
+      "data": "2026-12-14T18:06:54",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -12178,12 +12233,12 @@
       "componente": "app-ios",
       "nome": "family",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__family.xml",
-      "passou": 163,
+      "passou": 165,
       "falhou": 0,
       "pulou": 0,
-      "total": 163,
-      "sha": "7a9278b92",
-      "data": "2026-12-14T18:04:49",
+      "total": 165,
+      "sha": "bdaa0541f",
+      "data": "2026-12-14T18:07:00",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -12192,12 +12247,12 @@
       "componente": "app-ios",
       "nome": "goals",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__goals.xml",
-      "passou": 91,
+      "passou": 92,
       "falhou": 0,
       "pulou": 0,
-      "total": 91,
-      "sha": "7a9278b92",
-      "data": "2026-12-14T18:05:02",
+      "total": 92,
+      "sha": "bdaa0541f",
+      "data": "2026-12-14T18:07:01",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
