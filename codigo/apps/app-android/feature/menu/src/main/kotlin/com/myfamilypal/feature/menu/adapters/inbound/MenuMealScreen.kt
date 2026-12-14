@@ -94,7 +94,6 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
                     value = s.texts[m.memberId].orEmpty(),
                     onValueChange = { vm.setServing(m.memberId, it) },
                     kind = MfpFieldKind.Decimal,
-                    unit = stringResource(R.string.nutrition_servings),
                     help = if (manual) stringResource(R.string.menu_manual_serving) else null,
                     error = if (parsed[m.memberId] == null) stringResource(R.string.menu_servings_hint) else null,
                 )

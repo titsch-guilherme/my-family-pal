@@ -89,7 +89,7 @@ struct TargetsView: View {
                 if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
             } else {
                 MfpEmptyState(s.isSelf ? T.targetsEmptyTitle : T.targetsChangeOf(s.memberName), message: T.targetsEmptyBody, glyph: FoodGlyph.target) {
-                    MfpButton(T.targetsSetInGrams, fullWidth: false) { onNavigate(.targetsEdit) }
+                    MfpButton(T.targetsSetInGrams) { onNavigate(.targetsEdit) }
                 }
                 if s.dependent { Note(T.targetsDependentNoSuggestion) }
             }

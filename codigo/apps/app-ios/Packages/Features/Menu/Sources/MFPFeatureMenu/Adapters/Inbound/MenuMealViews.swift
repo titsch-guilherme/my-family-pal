@@ -68,7 +68,7 @@ struct MenuMealView: View {
                 MfpField(m.displayName, text: Binding(get: { s.texts[m.memberId] ?? "" }, set: { model.setServing(m.memberId, $0) }),
                          help: manual ? T.menuManualServing : nil,
                          error: (s.parsed[m.memberId] ?? nil) == nil ? T.menuServingsHint : nil,
-                         kind: .decimal, unit: T.nutritionServings)
+                         kind: .decimal)
             }
             Note(T.menuServingsHint)
         }

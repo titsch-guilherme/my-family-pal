@@ -158,7 +158,6 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
                 label={m.displayName}
                 inputMode="decimal"
                 value={texts[m.memberId] ?? ''}
-                unit={t.nutrition.servings}
                 help={manual ? t.menu.manualServing : undefined}
                 error={parsed[m.memberId] === null ? t.menu.servingsHint : undefined}
                 onChange={(e) => setTexts((s) => ({ ...s, [m.memberId]: e.target.value }))}

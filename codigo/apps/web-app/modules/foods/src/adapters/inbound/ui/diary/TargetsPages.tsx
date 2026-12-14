@@ -15,6 +15,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { percent, shortDate } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
+import { TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
 import { useDiaryParams, useMemberTargets } from './use-diary.ts';
 
@@ -67,6 +68,8 @@ export function TargetsPage() {
       <Screen centered gap={4} topBar={topBar}>
         {banner}
         <EmptyState
+          tone="alimentacao"
+          illustration={<TargetIcon />}
           title={params.self ? t.targets.emptyTitle : t.targets.changeOf(params.member?.displayName ?? '')}
           body={t.targets.emptyBody}
           actions={

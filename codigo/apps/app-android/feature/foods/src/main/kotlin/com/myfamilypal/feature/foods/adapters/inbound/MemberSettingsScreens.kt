@@ -33,6 +33,7 @@ import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpListItem
@@ -134,7 +135,9 @@ fun TargetsRoute(memberId: String, viewModel: TargetsViewModel = hiltViewModel()
             MfpEmptyState(
                 title = if (s.self) stringResource(R.string.targets_empty_title) else stringResource(R.string.targets_change_of, s.memberName),
                 body = stringResource(R.string.targets_empty_body),
-                actions = { MfpButton(stringResource(R.string.targets_set_in_grams), edit) },
+                icon = FoodIcons.Target,
+                module = MfpModule.Alimentacao,
+                actions = { MfpButton(stringResource(R.string.targets_set_in_grams), edit, Modifier.fillMaxWidth()) },
             )
             if (s.dependent) Note(stringResource(R.string.targets_dependent_no_suggestion))
             return@MemberFrame
