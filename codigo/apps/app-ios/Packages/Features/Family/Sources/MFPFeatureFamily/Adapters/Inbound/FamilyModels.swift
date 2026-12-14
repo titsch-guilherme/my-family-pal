@@ -732,8 +732,8 @@ public final class InviteModel: FamilyActionModel {
     }
 
     public func switchAndAccept() async {
-        guard case let .otherFamily(_, data, _, _) = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(currentFamilyId: data.viewer.familyId, token: token) }, handle: handle) != nil {
+        guard case .otherFamily = state else { return }
+        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil {
             accepted = true
         }
     }

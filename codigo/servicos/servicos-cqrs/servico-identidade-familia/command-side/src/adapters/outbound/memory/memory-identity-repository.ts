@@ -49,9 +49,12 @@ export class MemoryIdentityRepository implements IdentityRepository {
     this.beforeNextCommit = undefined;
     hook?.();
 
-    if (change.family !== undefined) {
-      const familyId = change.family?.familyId ?? before.family?.familyId ?? '';
-      if (this.families.get(familyId)?.version !== before.family?.version) return Promise.reject(new ConcurrentUpdateError());
+    // A family left in the same command is checked and written with the main one (RF-IDF-CONVITE-013, cr01 IDF-006).
+    const families = [...(change.otherFamilies ?? []), { before: before.family, after: change.family }];
+    for (const { before: previous, after } of families) {
+      if (after === undefined) continue;
+      const familyId = after?.familyId ?? previous?.familyId ?? '';
+      if (this.families.get(familyId)?.version !== previous?.version) return Promise.reject(new ConcurrentUpdateError());
     }
     for (const userId of [...change.users.map((u) => u.userId), ...change.deletedUserIds]) {
       if (this.users.get(userId)?.version !== before.users.get(userId)?.version) {
@@ -59,17 +62,19 @@ export class MemoryIdentityRepository implements IdentityRepository {
       }
     }
 
-    if (change.family === null && before.family) {
-      const familyId = before.family.familyId;
-      this.families.delete(familyId);
-      for (const [hash, location] of this.tokens) if (location.familyId === familyId) this.tokens.delete(hash);
-      for (const [id, location] of this.invites) if (location.familyId === familyId) this.invites.delete(id);
-    } else if (change.family) {
-      const familyId = change.family.familyId;
-      this.families.set(familyId, change.family);
-      for (const invite of change.family.invites) {
-        this.tokens.set(invite.tokenHash, { familyId, inviteId: invite.inviteId });
-        this.invites.set(invite.inviteId, { familyId, inviteId: invite.inviteId });
+    for (const { before: previous, after } of families) {
+      if (after === null && previous) {
+        const familyId = previous.familyId;
+        this.families.delete(familyId);
+        for (const [hash, location] of this.tokens) if (location.familyId === familyId) this.tokens.delete(hash);
+        for (const [id, location] of this.invites) if (location.familyId === familyId) this.invites.delete(id);
+      } else if (after) {
+        const familyId = after.familyId;
+        this.families.set(familyId, after);
+        for (const invite of after.invites) {
+          this.tokens.set(invite.tokenHash, { familyId, inviteId: invite.inviteId });
+          this.invites.set(invite.inviteId, { familyId, inviteId: invite.inviteId });
+        }
       }
     }
     for (const user of change.users) this.users.set(user.userId, user);

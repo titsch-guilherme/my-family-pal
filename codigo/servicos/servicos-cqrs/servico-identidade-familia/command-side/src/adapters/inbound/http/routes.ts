@@ -86,6 +86,6 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     handlers.createAccountLinkInvite,
   );
   command<{ familyId: string; inviteId: string }>('RevokeInvite', RevokeInvite, handlers.revokeInvite);
-  command<{ inviteToken: string }>('AcceptInvite', AcceptInvite, handlers.acceptInvite);
+  command<{ inviteToken: string; leaveCurrentFamily?: boolean }>('AcceptInvite', AcceptInvite, handlers.acceptInvite);
   command<{ inviteId: string }>('ExpireInvite', ExpireInvite, handlers.expireInvite);
 };
