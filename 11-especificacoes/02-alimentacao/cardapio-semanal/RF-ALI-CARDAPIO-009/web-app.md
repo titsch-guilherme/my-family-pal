@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 5951fb204652a0c2
+base: e8391bc71f35e90b
 atualizado: 2026-12-14
 ---
 
@@ -229,7 +229,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Poucas receitas` | `7df24c88f31e5aff` |
 | RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ba89d172a80a8619` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
 | Tela | `alimentacao/Cardapio` | `50b0e982590fa029` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -269,3 +269,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Cardapio` (bf4d544a→50b0e982) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
