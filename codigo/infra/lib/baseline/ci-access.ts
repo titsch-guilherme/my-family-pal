@@ -29,8 +29,8 @@ export const PLAN_DENIED_READS = [
   'dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:Scan', 'dynamodb:GetRecords',
   'dynamodb:PartiQLSelect', 'logs:GetLogEvents', 'logs:FilterLogEvents', 'logs:StartQuery', 'logs:StartLiveTail',
   'cognito-idp:ListUsers', 'cognito-idp:AdminGetUser', 'cognito-idp:ListUsersInGroup', 'sqs:ReceiveMessage',
-  'lambda:GetFunction', 'lambda:GetFunctionConfiguration', 'ssm:GetParameter', 'ssm:GetParameters',
-  'ssm:GetParametersByPath', 'ssm:GetParameterHistory', 'secretsmanager:GetSecretValue', 'kms:Decrypt',
+  'lambda:GetFunction', 'lambda:GetFunctionConfiguration', 'ssm:GetParametersByPath', 'ssm:GetParameterHistory',
+  'secretsmanager:GetSecretValue', 'kms:Decrypt',
   'rum:GetAppMonitorData', 'rum:BatchGetRumMetricDefinitions', 'xray:BatchGetTraces', 'xray:GetTraceSummaries',
 ];
 
@@ -83,6 +83,14 @@ export class CiAccess extends Construct {
               // No `sts:AssumeRole` on the CDK lookup role: the apps use no context lookup, and that role carries
               // ReadOnlyAccess without these denials, so it would reopen every read denied here (TRV-019).
               { Sid: 'NoUserData', Effect: 'Deny', Action: PLAN_DENIED_READS, Resource: '*' },
+              {
+                // `cdk diff` reads the bootstrap version (`/cdk-bootstrap/<qualifier>/version`) with these credentials
+                // now that the plan role does not assume the lookup role; every other parameter stays denied.
+                Sid: 'NoParameterReadsOutsideCdkBootstrap',
+                Effect: 'Deny',
+                Action: ['ssm:GetParameter', 'ssm:GetParameters'],
+                NotResource: `arn:${Aws.PARTITION}:ssm:${Aws.REGION}:${Aws.ACCOUNT_ID}:parameter/cdk-bootstrap/${CDK_QUALIFIER}/version`,
+              },
               {
                 Sid: 'NoObjectReadsOutsideCdkAssets',
                 Effect: 'Deny',
