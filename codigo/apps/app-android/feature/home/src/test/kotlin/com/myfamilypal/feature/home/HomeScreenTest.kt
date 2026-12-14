@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.home
 
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.core.testing.FakeSessionProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
@@ -61,7 +63,7 @@ class HomeScreenTest {
         shortcuts: List<ShortcutOption> = emptyList(),
         gateway: HomeGateway = FakeHomeGateway(state),
     ): HomeViewModel {
-        val vm = HomeViewModel(gateway, preferences, online, HomeClock { FakeHomeGateway.timeOf(state) })
+        val vm = HomeViewModel(gateway, preferences, online, HomeClock { FakeHomeGateway.timeOf(state) }, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
         vm.setLaunched(launched)
         compose.setContent {
             MfpTheme {

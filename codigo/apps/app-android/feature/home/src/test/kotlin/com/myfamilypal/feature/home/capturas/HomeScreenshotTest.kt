@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.home.capturas
 
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.core.testing.FakeSessionProvider
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -101,13 +103,13 @@ class HomeScreenshotTest(private val v: Variante) {
         val connectivity = FixedConnectivity(true)
         val preferences = MemberPreferencesStore { Instant.parse("2026-12-08T22:30:00Z") }
         if (estado == "avisoDispensado") runBlocking { preferences.update(dismissNotice = "failed-invite:I-ANA") }
-        val vm = HomeViewModel(FakeHomeGateway(estado.takeUnless { it == "avisoDispensado" } ?: "inicio"), preferences, connectivity, HomeClock { FakeHomeGateway.timeOf(estado) })
+        val vm = HomeViewModel(FakeHomeGateway(estado.takeUnless { it == "avisoDispensado" } ?: "inicio"), preferences, connectivity, HomeClock { FakeHomeGateway.timeOf(estado) }, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
         vm.setLaunched(HomeLaunched())
         val shortcuts = HomeShortcuts.resolve(FakeHomeGateway.SHORTCUTS[estado], MfpDestination.defaultOrder)
         var offline by mutableIntStateOf(0)
         compose.setContent {
             MfpTheme(darkTheme = v.escuro) {
-                MfpNavigationSuite(destinations = destinos, selected = "inicio", onSelect = {}, showTabBar = true) {
+                MfpNavigationSuite(destinations = destinosDe(estado), selected = "inicio", onSelect = {}, showTabBar = true) {
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         val ui by vm.uiState.collectAsStateWithLifecycle()
                         HomeScreen(ui, shortcuts, HomeActions(dismissNotice = vm::dismissNotice, dismissSteps = vm::dismissSteps, offlineAction = { offline++ }), offlineMessage = offline)
@@ -137,6 +139,14 @@ class HomeScreenshotTest(private val v: Variante) {
             MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
         )
         private val todos = Tamanho.entries
+
+        /**
+         * The Família badge of the failed invite (RF-APP-NAV-006), published by the family module in the app; here as the
+         * prototype shows it: on, except for a new family and "nada pendente".
+         */
+        private fun destinosDe(estado: String) =
+            if (estado in setOf("familiaNova", "passoFeito", "acaoSemConexao", "nadaPendente")) destinos
+            else destinos.map { if (it.key == "familia") it.copy(badge = 1, badgeLabel = "1 convite com falha") else it }
 
         val casos = listOf(
             Caso(listOf("RF-INI-RESUMO-001", "RF-INI-RESUMO-002", "RF-INI-RESUMO-003", "RF-INI-RESUMO-004", "RF-INI-RESUMO-008"), "inicio", "inicio", todos),

@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.home.adapters.inbound
 
 import androidx.lifecycle.ViewModel
+import com.myfamilypal.core.auth.SessionProvider
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -64,6 +65,8 @@ data class HomeUiState(
     val steps: Load<List<Pair<FirstStep, Boolean>>?> = Load.Loading,
     val assistantLaunched: Boolean = true,
     val online: Boolean = true,
+    /** The session's name: the greeting while GetMyContext loads (prototype "carregando"). */
+    val sessionName: String? = null,
     val refreshing: Boolean = false,
     /** When the shown data was read (epoch millis), for "Sem conexão. Mostrando dados de 14:32". */
     val savedAt: Long? = null,
@@ -80,6 +83,7 @@ class HomeViewModel @Inject constructor(
     private val preferences: MemberPreferencesStore,
     private val connectivity: ConnectivityMonitor,
     private val clock: HomeClock,
+    private val session: SessionProvider,
 ) : ViewModel() {
 
     private val launched = MutableStateFlow(HomeLaunched())
@@ -99,7 +103,7 @@ class HomeViewModel @Inject constructor(
     )
 
     val uiState: StateFlow<HomeUiState> = combine(data, preferences.state, launched, connectivity.online, now) { d, p, l, online, at ->
-        state(d, p, l, online, at)
+        state(d, p, l, online, at).copy(sessionName = session.session.value?.displayName)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, HomeUiState(clock.now()))
 
     /** The first read waits for [setLaunched]: a module hidden here is never read, not even once (DEC-330). */

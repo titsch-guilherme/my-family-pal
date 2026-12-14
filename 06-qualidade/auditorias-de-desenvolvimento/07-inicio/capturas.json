@@ -18,8 +18,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -39,8 +39,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -61,8 +61,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -83,8 +83,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -104,8 +104,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -125,8 +125,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -146,8 +146,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -167,8 +167,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -188,8 +188,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -209,8 +209,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -245,8 +245,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -281,8 +281,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -302,8 +302,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -323,8 +323,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -359,8 +359,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -395,8 +395,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -423,8 +423,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -451,8 +451,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -479,8 +479,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -507,8 +507,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -535,8 +535,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -563,8 +563,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -586,8 +586,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -609,8 +609,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -645,8 +645,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -681,8 +681,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -706,8 +706,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -731,8 +731,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -752,8 +752,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -773,8 +773,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -795,8 +795,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -817,8 +817,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:41:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
       "origem": "roborazzi"
     },
     {
@@ -838,8 +838,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:16",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:21",
       "origem": "playwright"
     },
     {
@@ -860,8 +860,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:49",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:54",
       "origem": "playwright"
     },
     {
@@ -881,8 +881,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:19",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:24",
       "origem": "playwright"
     },
     {
@@ -902,8 +902,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:06",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:10",
       "origem": "playwright"
     },
     {
@@ -923,8 +923,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:08",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:12",
       "origem": "playwright"
     },
     {
@@ -959,8 +959,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:41",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:46",
       "origem": "playwright"
     },
     {
@@ -980,8 +980,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:10",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:15",
       "origem": "playwright"
     },
     {
@@ -1016,8 +1016,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:45",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:50",
       "origem": "playwright"
     },
     {
@@ -1044,8 +1044,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:53",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:58",
       "origem": "playwright"
     },
     {
@@ -1072,8 +1072,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:58",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:02",
       "origem": "playwright"
     },
     {
@@ -1100,8 +1100,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:59",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:04",
       "origem": "playwright"
     },
     {
@@ -1128,8 +1128,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:55",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:00",
       "origem": "playwright"
     },
     {
@@ -1151,8 +1151,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:04",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:08",
       "origem": "playwright"
     },
     {
@@ -1187,8 +1187,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:47",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:52",
       "origem": "playwright"
     },
     {
@@ -1223,8 +1223,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:43",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:48",
       "origem": "playwright"
     },
     {
@@ -1248,8 +1248,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:36:51",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:56",
       "origem": "playwright"
     },
     {
@@ -1269,8 +1269,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:01",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:06",
       "origem": "playwright"
     },
     {
@@ -1291,8 +1291,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:13",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:18",
       "origem": "playwright"
     },
     {
@@ -1312,8 +1312,8 @@
       "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
       "roteiro": "personalizar-atalhos",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:22",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:27",
       "origem": "playwright"
     },
     {
@@ -1333,10 +1333,10 @@
       "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
       "roteiro": "personalizar-atalhos-limite",
       "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "e8680244",
-      "capturado_em": "2026-12-14T00:37:26",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:31",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-14T00:41:22"
+  "atualizado": "2026-12-14T00:59:06"
 }

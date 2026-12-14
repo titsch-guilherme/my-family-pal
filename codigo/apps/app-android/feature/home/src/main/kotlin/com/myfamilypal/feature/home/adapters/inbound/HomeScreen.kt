@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,6 +32,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarHostState
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -245,7 +253,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
     val context = LocalContext.current
     val locale = context.resources.configuration.locales[0] ?: Locale.getDefault()
     val ctx = (state.context as? Load.Ready)?.value
-    val name = ctx?.let { firstName(it.displayName) }.orEmpty()
+    val name = firstName(ctx?.displayName ?: state.sessionName.orEmpty())
     val greeting = when {
         name.isEmpty() -> stringResource(R.string.home_title)
         else -> when (greetingPeriod(state.now)) {
@@ -263,30 +271,38 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
             announce = false
         }
     }
-    var snackbar by remember { mutableStateOf<String?>(null) }
+    // The design system's Snackbar (one at a time; the host replaces the previous one).
+    val snackbars = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val offlineActionText = stringResource(R.string.data_offline_action)
     val offlinePullText = stringResource(R.string.data_offline_pull, dataTime(context, state.savedAt))
     LaunchedEffect(offlineMessage) {
-        if (offlineMessage > 0) {
-            snackbar = offlineActionText
-            delay(4_000)
-            snackbar = null
-        }
+        if (offlineMessage > 0) snackbars.showSnackbar(offlineActionText)
     }
     val onRefresh = {
-        if (state.online) actions.refresh() else snackbar = offlinePullText
+        if (state.online) actions.refresh() else scope.launch { snackbars.showSnackbar(offlinePullText) }
+        Unit
     }
     // Tapping the Home tab at the root scrolls to the top (RN-APP-NAV-005).
     val scroll = rememberScrollState()
     val reselections = LocalDestinationReselections.current
     LaunchedEffect(reselections) { if (reselections > 0) scroll.animateScrollTo(0) }
 
-    Column(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
+    // From expanded (840 dp) the Home is a centered 720 dp column, bar and body together, with "Atualizar" in the bar
+    // (prototype Inicio; below that, pull to refresh only).
+    val expanded = LocalConfiguration.current.screenWidthDp >= 840
+    BoxWithConstraints(modifier.fillMaxSize().background(MfpTheme.colors.bgApp)) {
+    // layout-margin: compact 16, medium 24; expanded and wider center the 720 dp column.
+    val side = if (expanded) maxOf(24.dp, (maxWidth - 720.dp) / 2) else if (mfpCompactWindow()) 16.dp else 24.dp
+    Column(Modifier.fillMaxSize()) {
         MfpTopBar(
             title = greeting,
             overline = longDate(state.now.toLocalDate(), locale),
             large = true,
+            modifier = Modifier.padding(horizontal = if (expanded) side - 24.dp else 0.dp),
             actions = {
+                // "Atualizar" from 600 dp, as the prototype renders it (proto-only-wide); below, pull to refresh only.
+                if (LocalConfiguration.current.screenWidthDp >= 600) MfpIconButton(MfpGlyphs.Refresh, refreshLabel, onRefresh)
                 if (name.isNotEmpty()) {
                     Box(
                         Modifier.size(48.dp).clickable(role = Role.Button, onClickLabel = stringResource(R.string.profile_title)) { actions.navigate(MfpRoute.Account) }
@@ -299,7 +315,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize()) {
                 if (!state.online && state.savedAt != null) {
-                    MfpBanner(stringResource(R.string.data_offline_showing, dataTime(context, state.savedAt)), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning)
+                    MfpBanner(stringResource(R.string.data_offline_showing, dataTime(context, state.savedAt)), Modifier.padding(horizontal = side, vertical = 8.dp), tone = MfpTone.Warning, icon = MfpGlyphs.WifiOff)
                 }
                 if (announce) Text(stringResource(R.string.data_refreshed), Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
                 PullToRefreshBox(
@@ -309,20 +325,17 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
                         customActions = listOf(CustomAccessibilityAction(refreshLabel) { onRefresh(); true })
                     },
                 ) {
-                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = side, end = side, top = 8.dp, bottom = 16.dp)) {
                         HomeBody(state, shortcuts, actions, locale)
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp).testTag(HomeTags.PROGRESS)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = side).height(4.dp).testTag(HomeTags.PROGRESS)) {
                 if (state.refreshing) MfpProgressBar(stringResource(R.string.data_refreshing), Modifier.fillMaxWidth())
             }
-            snackbar?.let { text ->
-                Box(Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth().background(MfpTheme.colors.bgInverse, RoundedCornerShape(12.dp)).padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
-                    Text(text, color = MfpTheme.colors.textInverse, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
+            MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
         }
+    }
     }
 }
 
@@ -332,10 +345,10 @@ private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, action
         Load.Loading -> {
             val loading = stringResource(R.string.home_loading)
             Column(Modifier.testTag(HomeTags.LOADING).semantics { contentDescription = loading }, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Placeholder(160)
-                Placeholder(72)
-                Placeholder(72)
-                Placeholder(56)
+                Placeholder(168)
+                Placeholder(76)
+                Placeholder(76)
+                Placeholder(52)
             }
             return
         }
@@ -345,10 +358,12 @@ private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, action
         }
         is Load.Ready -> Unit
     }
-    // One column up to 840 dp, two from there; shortcuts and the assistant entry take the whole width (as the web grid).
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val twoColumns = maxWidth >= 808.dp
-        val wideShortcuts = maxWidth >= 568.dp
+    // By the window, as the web media queries (RN-INI-RESUMO-008): one column up to 840 dp and two from there, shortcuts
+    // two per row and four from 600 dp; shortcuts and the assistant entry take the whole width (as the web grid).
+    val windowWidth = LocalConfiguration.current.screenWidthDp
+    Box(Modifier.fillMaxWidth()) {
+        val twoColumns = windowWidth >= 840
+        val wideShortcuts = windowWidth >= 600
         val cards = buildList<@Composable () -> Unit> {
             stepsCard(state, actions)?.let(::add)
             noticesCard(state, actions, locale)?.let(::add)
@@ -374,25 +389,33 @@ private fun HomeBody(state: HomeUiState, shortcuts: List<ShortcutOption>, action
 
 @Composable
 private fun Placeholder(height: Int) {
-    Box(Modifier.fillMaxWidth().height(height.dp).background(MfpTheme.colors.bgSubtle, RoundedCornerShape(24.dp)).clearAndSetSemantics {})
+    Box(Modifier.fillMaxWidth().height(height.dp).background(MfpTheme.colors.bgSubtle, RoundedCornerShape(20.dp)).clearAndSetSemantics {})
 }
 
 /** The card's error in its own place, with "Tentar de novo" (RF-INI-RESUMO-007 C01). */
 @Composable
 private fun CardError(text: String, retry: () -> Unit) {
-    MfpBanner(text, tone = MfpTone.Danger, actions = { MfpButton(stringResource(R.string.common_retry), onClick = retry, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) })
+    MfpBanner(text, tone = MfpTone.Danger, actions = {
+        // As tall as the small button (36 dp, as the prototype); its 48 dp touch area overflows the row.
+        Box(Modifier.height(36.dp), contentAlignment = Alignment.Center) {
+            MfpButton(stringResource(R.string.common_retry), onClick = retry, Modifier.wrapContentHeight(unbounded = true), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        }
+    })
 }
 
 /** RF-INI-PASSOS-001 to -003. */
 private fun stepsCard(state: HomeUiState, actions: HomeActions): (@Composable () -> Unit)? = when (val s = state.steps) {
     Load.Failed -> { { CardError(stringResource(R.string.home_steps_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(72) } }
+    Load.Loading -> { { Placeholder(76) } }
     is Load.Ready -> s.value?.let { steps ->
         {
             MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.STEPS)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     MfpCardTitle(stringResource(R.string.home_steps_title), Modifier.weight(1f), display = true)
-                    MfpButton(stringResource(R.string.home_dismiss), onClick = actions.dismissSteps, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                    // The row is as tall as the small button (36 dp, as the prototype); its 48 dp touch area overflows it.
+                    Box(Modifier.height(36.dp), contentAlignment = Alignment.Center) {
+                        MfpButton(stringResource(R.string.home_dismiss), onClick = actions.dismissSteps, Modifier.wrapContentHeight(unbounded = true), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                    }
                 }
                 MfpDividedList(
                     Modifier.padding(top = 8.dp),
@@ -408,7 +431,7 @@ private fun stepsCard(state: HomeUiState, actions: HomeActions): (@Composable ()
 /** RF-INI-RESUMO-002: the top of the stack; its action opens a screen that changes family data (offline it explains). */
 private fun noticesCard(state: HomeUiState, actions: HomeActions, locale: Locale): (@Composable () -> Unit)? = when (val n = state.notices) {
     Load.Failed -> { { CardError(stringResource(R.string.home_notices_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(160) } }
+    Load.Loading -> { { Placeholder(168) } }
     is Load.Ready -> n.value.firstOrNull()?.let { top ->
         {
             val (title, action, route, familyData) = when (top) {
@@ -439,7 +462,7 @@ private data class Quad(val title: String, val action: String, val route: MfpRou
 /** RF-INI-RESUMO-003. */
 private fun mealCard(state: HomeUiState, actions: HomeActions): (@Composable () -> Unit)? = when (val m = state.meal) {
     Load.Failed -> { { CardError(stringResource(R.string.home_meal_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(72) } }
+    Load.Loading -> { { Placeholder(76) } }
     is Load.Ready -> m.value?.let { next ->
         {
             val label = stringResource(mealLabel(next.meal.slot))
@@ -447,7 +470,8 @@ private fun mealCard(state: HomeUiState, actions: HomeActions): (@Composable () 
             MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.MEAL), onClick = { actions.navigate(MfpRoute.MenuMeal(next.meal.date.toString(), next.meal.slot.wire)) }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     MfpListItemIcon(mfpStrokeIcon("food", MfpNavGlyphs.FOOD), module = MfpModule.Alimentacao)
-                    Column(Modifier.weight(1f)) {
+                    // mfp-card__title: 4 dp below the overline.
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         MfpCardOverline(stringResource(R.string.home_next_meal, overline))
                         MfpCardTitle(next.meal.recipeName)
                     }
@@ -461,13 +485,14 @@ private fun mealCard(state: HomeUiState, actions: HomeActions): (@Composable () 
 /** RF-INI-RESUMO-004. */
 private fun workoutCard(state: HomeUiState, actions: HomeActions, locale: Locale): (@Composable () -> Unit)? = when (val w = state.workout) {
     Load.Failed -> { { CardError(stringResource(R.string.home_workout_load_error), actions.retry) } }
-    Load.Loading -> { { Placeholder(72) } }
+    Load.Loading -> { { Placeholder(76) } }
     is Load.Ready -> w.value?.let { next ->
         {
             MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.WORKOUT), onClick = { actions.navigate(MfpRoute.Workouts) }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     MfpListItemIcon(mfpStrokeIcon("health", MfpNavGlyphs.HEALTH), module = MfpModule.Saude)
-                    Column(Modifier.weight(1f)) {
+                    // mfp-card__title: 4 dp below the overline.
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         MfpCardOverline(workoutWhen(next, locale))
                         MfpCardTitle(next.name)
                     }
@@ -502,7 +527,7 @@ private fun AssistantEntry(open: () -> Unit) {
     val c = MfpTheme.colors
     val text = stringResource(R.string.home_assistant_entry)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(HomeTags.ASSISTANT)
+        Modifier.padding(vertical = 8.dp).fillMaxWidth().heightIn(min = 52.dp).testTag(HomeTags.ASSISTANT)
             .background(c.bgSurface, RoundedCornerShape(26.dp))
             .border(1.5.dp, c.borderControl, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
