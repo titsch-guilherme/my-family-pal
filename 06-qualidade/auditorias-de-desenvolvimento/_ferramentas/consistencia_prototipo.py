@@ -10,7 +10,8 @@ Lê a estrutura que o `estrutura-prototipo.cjs` extrai (cada tela em cada estado
 - `cenario`  um texto citado num cenário Gherkin de um RF da tela saiu de todos os protótipos do módulo;
 - `irmao`    o roteiro diz que noutro tamanho a tela segue outro protótipo (`design_por_tamanho`) e esse protótipo não
              mostra um texto que a tela mostra (bloqueia quando uma das duas mudou; senão é para conferir);
-- `regra`    navegação e ActionDock fora do que `adaptatividade.md` (3.1 e 3.6) pede para o tamanho;
+- `regra`    navegação e ActionDock fora do que `adaptatividade.md` (3.1 e 3.6) pede para o tamanho (regras do app da
+             família: não valem para módulo que só tem o web-admin-app, que é de desktop);
 - `tamanho`  resumo: a tela mudou em alguns tamanhos de um estado e não em outros.
 
 As quatro primeiras e a `tamanho` precisam de uma base (o protótipo antes da mudança). Cada achado diz se bloqueia:
@@ -88,7 +89,8 @@ def _descreve(antes: tuple | None, depois: tuple | None) -> str:
 
 
 class Analise:
-    def __init__(self, head: dict, base: dict | None, escopo: dict, irmaos: list[dict], cenarios: dict):
+    def __init__(self, head: dict, base: dict | None, escopo: dict, irmaos: list[dict], cenarios: dict, regras_de_tamanho: bool = True):
+        self.regras_de_tamanho = regras_de_tamanho
         self.h = {t: v["celulas"] for t, v in head["telas"].items()}
         self.b = {t: v["celulas"] for t, v in (base or {"telas": {}})["telas"].items() if t in self.h}
         self.escopo, self.irmaos, self.cenarios = escopo, irmaos, cenarios
@@ -339,7 +341,8 @@ class Analise:
             self.cenarios_sem_texto()
             self.tamanhos_parciais(mud)
         self.prototipos_irmaos()
-        self.regras()
+        if self.regras_de_tamanho:
+            self.regras()
         return {"mudou": mud, "achados": self.achados, "por_tamanho": self.por_tamanho()}
 
 

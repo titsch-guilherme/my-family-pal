@@ -1722,7 +1722,9 @@ def consistencia(mod: str, ctx: dict, base: str) -> dict:
     if base and (mudadas is None or mudadas):
         antes = _extrair_estrutura(mod, f"{local}/base.json", base, mudadas)
     esc_ = escopo_das_telas(ctx)
-    res = cp.Analise(head, antes, esc_, irmaos_do_roteiro(mod), textos_dos_cenarios(ctx)).tudo()
+    # TabBar no celular, rail e gaveta são do app da família; o web-admin-app é só de desktop e tem a navegação dele.
+    do_app = any(c in PLATAFORMAS_UI for r in ctx["rfs"] for c in r["comps"])
+    res = cp.Analise(head, antes, esc_, irmaos_do_roteiro(mod), textos_dos_cenarios(ctx), regras_de_tamanho=do_app).tudo()
     achados, aceitos = cp.aplicar_aceitos(res["achados"], (cfg.get("consistencia") or {}).get("aceitos", []))
     saida = {"modulo": mod, "sha": sha_atual(), "base": base, "gerado_em": agora(), "telas": {}, "escopo": {}, "achados": achados, "aceitos": aceitos}
     for nome, t in sorted(head["telas"].items()):
