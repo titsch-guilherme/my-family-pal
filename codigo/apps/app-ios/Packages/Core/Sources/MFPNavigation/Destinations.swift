@@ -115,4 +115,6 @@ public final class DestinationBadges {
     public func publish(_ tab: Tab, _ badge: DestinationBadge?) {
         if let badge, badge.count > 0 { badges[tab] = badge } else { badges[tab] = nil }
     }
+    /// Sessão encerrada: os selos eram do membro que saiu.
+    public func clearAll() { badges = [:] }
 }

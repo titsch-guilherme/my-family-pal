@@ -86,6 +86,7 @@ struct MenuPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsToTopOnReselect()
             .environment(\.menuViewportWidth, viewport)
             // Without a dock the Snackbar floats over the content, as proto.css `.proto-snackbar`: 84 pt from the bottom
             // (20 above the tab bar on the phone's root screens).

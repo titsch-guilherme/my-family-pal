@@ -115,6 +115,8 @@ struct RootView: View {
                     TabView(selection: $router.selectedTab) {
                         ForEach(router.available, id: \.self) { d in
                             destination(d)
+                                // Toques no destino atual: a raiz rola ao topo e a seção volta à raiz (RF-APP-NAV-003).
+                                .environment(\.mfpReselections, router.reselections(of: d))
                                 .tag(d)
                                 .toolbar(.hidden, for: .tabBar)
                         }
@@ -147,7 +149,7 @@ struct RootView: View {
             NavigationStack {
                 // The Home draws its own TopBar (greeting, date, "Atualizar" and the avatar).
                 dependencies.home.makeRootView(model: dependencies.homeModel, navigator: router, shortcuts: router.homeShortcuts,
-                                               launched: dependencies.homeLaunched, reselections: router.reselections)
+                                               launched: dependencies.homeLaunched, reselections: router.reselections(of: .home))
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where router.section(of: .health) == .workouts:
@@ -194,7 +196,8 @@ struct RootView: View {
                                                         onDepthChange: { router.foodsDeep = $0 })
                     }
                 }
-                .id("\(router.section(of: .nutrition))-\(router.nutritionEntry.map { "\($0)" } ?? "")")
+                // Recriada ao trocar de seção ou num pedido novo de outra seção, não ao trocar de destino (RN-APP-NAV-004).
+                .id("\(router.section(of: .nutrition))-\(router.nutritionEntries)")
                 .toolbar(.hidden, for: .navigationBar)
             }
         case .nutrition, .health:

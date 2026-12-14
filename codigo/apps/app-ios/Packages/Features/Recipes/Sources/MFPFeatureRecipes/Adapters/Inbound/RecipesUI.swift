@@ -86,6 +86,7 @@ struct RecipesPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsToTopOnReselect()
             .environment(\.recipesViewportWidth, viewport)
             .overlay(alignment: .bottomTrailing) {
                 if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }

@@ -10,6 +10,8 @@ public struct DiaryRootView: View {
     let sectionNav: AnyView?
     let navigator: (any Navigator)?
     let onDepthChange: (Bool) -> Void
+    /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
+    @Environment(\.mfpReselections) private var reselections
     @State private var flow: FoodsFlow
     @State private var model: DiaryModel
     @State private var models = FoodsScreenModels()
@@ -31,6 +33,7 @@ public struct DiaryRootView: View {
     public var body: some View {
         screen
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear {
                 model.onNotice = { [snackbar] notice, undo in
                     if let undo { snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.nutritionUndo), action: undo) }

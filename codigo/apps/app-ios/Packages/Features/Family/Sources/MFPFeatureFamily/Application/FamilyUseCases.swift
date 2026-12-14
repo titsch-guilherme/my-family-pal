@@ -31,6 +31,14 @@ public struct FamilyUseCases: Sendable {
                           members: FamilyRules.ordered(try await members, viewer: viewer), invites: invites)
     }
 
+    /// Invites that failed for the Família badge (RF-APP-NAV-006), read when the session starts so the badge shows
+    /// before the person opens Família (cr01 CMP-007): context and, for an admin, the pending invites only.
+    public func failedInviteCount() async throws -> Int {
+        guard let context = try await gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context), viewer.isAdmin
+        else { return 0 }
+        return FamilyRules.failedInviteCount(try await gateway.listPendingInvites(viewer.familyId), isAdmin: true)
+    }
+
     /// RF-IDF-FAMILIA-001
     public func createFamily(name: String) async throws -> String { try await gateway.createFamily(name: try validName(name)) }
     /// RF-IDF-FAMILIA-003
