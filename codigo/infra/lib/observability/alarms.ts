@@ -51,7 +51,7 @@ export const dlqAlarm = (scope: Construct, target: AlarmTarget, id: string, queu
  * and the free tier (10) is shared by the organization, so per-resource alarms grew with every service (~450 alarm
  * metrics in dev + prod in 2026-12). The dashboards show which resource it was.
  */
-export const accountAlarms = (scope: Construct, target: AlarmTarget): void => {
+export const accountAlarms = (scope: Construct, target: AlarmTarget, lambdaErrorsThreshold: number): void => {
   const period = Duration.minutes(5);
   const account = (namespace: string, metricName: string) => new cloudwatch.Metric({ namespace, metricName, period, statistic: 'Sum' });
   const anyAbove = { threshold: 0, evaluationPeriods: 1, comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD };
@@ -62,6 +62,7 @@ export const accountAlarms = (scope: Construct, target: AlarmTarget): void => {
     alarmName: 'lambda-errors',
     metric: account('AWS/Lambda', 'Errors'),
     ...anyAbove,
+    threshold: lambdaErrorsThreshold,
   });
   alarm(scope, target, 'LambdaThrottles', 'high', 'Lambda: throttled invocations in the account (concurrency quota).', {
     alarmName: 'lambda-throttles',

@@ -13,4 +13,4 @@ status: ativo
   - Volume de logs com teto fixo de 100 MB por hora.
   - Resultado: `dev` com 6 alarmes e 7 métricas, `prod` com 16 e 17, cerca de US$ 1,40 por mês. O synth de `dev` e de `prod` confirma esses números.
 - Achados em `dev`: `mfp-dev-critical-dlq-lista-de-espera-mailer` estava em ALARM, com mensagens na DLQ do mailer, e o alarme de banda de anomalia de logs também.
-- Pendente: ok do Guilherme no ADR-0073 e no deploy de `dev` e `prod`. Nada foi aplicado na AWS.
+- O Guilherme aprovou em 2026-12-14 às 21:02 UTC ("aprovado"): ADR-0073 `aprovado`, com merge e deploy em `dev` e `prod`. Depois do code review, o limiar do `lambda-errors` em `dev` passou a mais de 2 erros em 5 minutos.

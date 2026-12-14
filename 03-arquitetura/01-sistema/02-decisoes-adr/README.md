@@ -196,7 +196,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0073](0073-alarmes-agregados-por-conta.md) | Alarmes agregados por conta no lugar de alarmes por recurso: Lambda e EventBridge com um alarme por conta, DynamoDB e idade de fila só no dashboard, DLQ com alarme só em `prod`, teto fixo de volume de logs (de ~451 para 24 métricas de alarme, ~US$ 44 para ~US$ 1,40 por mês); revê o ADR-0011 | `proposto` |
+| [ADR-0073](0073-alarmes-agregados-por-conta.md) | Alarmes agregados por conta no lugar de alarmes por recurso: Lambda e EventBridge com um alarme por conta, DynamoDB e idade de fila só no dashboard, DLQ com alarme só em `prod`, teto fixo de volume de logs (de ~451 para 24 métricas de alarme, ~US$ 44 para ~US$ 1,40 por mês); revê o ADR-0011 | `aprovado` (2026-12-14, na thread) |
 
 ## Relações importantes entre ADRs
 

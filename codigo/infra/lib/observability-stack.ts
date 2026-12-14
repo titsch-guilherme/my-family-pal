@@ -52,7 +52,7 @@ export class ObservabilityStack extends Stack {
     const topic = new sns.Topic(this, 'Alarms', { topicName: `${prefix}-alarms`, displayName: `My Family Pal ${config.name} alarms`, enforceSSL: true });
     if (obs.alarmEmail) topic.addSubscription(new subscriptions.EmailSubscription(obs.alarmEmail));
     this.alarms = { topic, prefix, dlqAlarms: obs.dlqAlarms };
-    accountAlarms(this, this.alarms);
+    accountAlarms(this, this.alarms, obs.lambdaErrorsThreshold);
 
     // Log volume: `IncomingBytes` of the account above a fixed hourly ceiling (a logging loop costs money fast). A fixed
     // threshold is one alarm metric; the anomaly band it replaces cost three and alarmed on normal deploys (ADR-0073).

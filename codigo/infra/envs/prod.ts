@@ -54,6 +54,7 @@ export const prod: EnvConfig = {
     dataProtection: true,
     // ADR-0073: every DLQ alarms in prod; ~10x the peak hour of 2026-12.
     dlqAlarms: true,
+    lambdaErrorsThreshold: 0,
     logVolumeAlarmMbPerHour: 100,
     rumSessionSampleRate: 0.5,
     synthetics: true,

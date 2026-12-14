@@ -77,6 +77,8 @@ export interface EnvConfig {
     readonly rumSessionSampleRate: number;
     /** One alarm per DLQ (ADR-0073): prod only; dev relies on the account-wide Lambda error alarm and the dashboard. */
     readonly dlqAlarms: boolean;
+    /** Unhandled Lambda errors in 5 min, across the account, above which `lambda-errors` fires (ADR-0073): prod 0, dev a few for E2E and deploys. */
+    readonly lambdaErrorsThreshold: number;
     /** Hourly CloudWatch Logs ingestion (MB) above which the log volume alarm fires (ADR-0073). */
     readonly logVolumeAlarmMbPerHour: number;
     /** Availability canaries (ADR-0011: prod only, needs the edge). */

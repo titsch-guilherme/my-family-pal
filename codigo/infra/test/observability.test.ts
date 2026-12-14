@@ -97,8 +97,11 @@ describe('observability stack', () => {
       ['mfp-dev-high-lambda-throttles', 'Throttles'],
       ['mfp-dev-high-events-failed', 'FailedInvocations'],
     ]) {
-      template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: name, MetricName: metric, Dimensions: Match.absent(), Threshold: 0 });
+      template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: name, MetricName: metric, Dimensions: Match.absent() });
     }
+    // Any error in prod; dev tolerates the odd failure of an E2E journey or a deploy.
+    template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-high-lambda-errors', Threshold: 2 });
+    observability('prod').template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-prod-high-lambda-errors', Threshold: 0 });
   });
 
   it('stays within a small alarm budget: no alarm with metric math or anomaly bands in the environment stacks (ADR-0073)', () => {

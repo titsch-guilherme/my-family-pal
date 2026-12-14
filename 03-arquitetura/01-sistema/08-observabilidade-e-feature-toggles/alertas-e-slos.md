@@ -31,7 +31,7 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 
 ## 2. Alertas iniciais (CloudWatch Alarms -> SNS -> e-mail/Chatbot)
 
-**Proposta do [ADR-0073](../02-decisoes-adr/0073-alarmes-agregados-por-conta.md) (2026-12-14, `proposto`):** cada métrica de alarme custa US$ 0,10 por mês, e os alarmes por recurso somavam 451 métricas em `dev` e `prod`, cerca de US$ 44 por mês. Com o ADR, Lambda (erros e throttles) e EventBridge passam a ter um alarme por conta, nas métricas sem dimensão. DynamoDB e idade das filas ficam só no dashboard, porque o sintoma chega como erro de Lambda ou 5xx da API. As DLQs têm alarme só em `prod`. O volume de logs usa um teto fixo de 100 MB por hora. A tabela abaixo mostra como cada linha fica.
+**Proposta do [ADR-0073](../02-decisoes-adr/0073-alarmes-agregados-por-conta.md) (aprovado em 2026-12-14):** cada métrica de alarme custa US$ 0,10 por mês, e os alarmes por recurso somavam 451 métricas em `dev` e `prod`, cerca de US$ 44 por mês. Lambda (erros e throttles) e EventBridge passam a ter um alarme por conta, nas métricas sem dimensão. DynamoDB e idade das filas ficam só no dashboard, porque o sintoma chega como erro de Lambda ou 5xx da API. As DLQs têm alarme só em `prod`. O volume de logs usa um teto fixo de 100 MB por hora. A tabela abaixo mostra como cada linha fica.
 
 | Severidade | Alerta | Condição inicial |
 |---|---|---|
@@ -40,7 +40,7 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Crítico | DLQ com mensagens | `ApproximateNumberOfMessagesVisible` > 0 por 5 min em qualquer DLQ (um alarme por DLQ, só em `prod`; ADR-0073) |
 | Crítico | DynamoDB throttling / erros de sistema | Sem alarme próprio (ADR-0073): chega como erro de Lambda ou 5xx da API; dashboard "Mensageria e dados" |
 | Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 20/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
-| Alto | Lambda erros | `Errors` > 0 em 5 min na conta (métrica sem dimensão; ADR-0073); a função aparece no dashboard "Visão geral" |
+| Alto | Lambda erros | `Errors` > 0 em 5 min na conta em `prod`, > 2 em `dev` (métrica sem dimensão; ADR-0073); a função aparece no dashboard "Visão geral" |
 | Alto | Lambda throttles | `Throttles` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Idade de mensagem SQS | Sem alarme próprio (ADR-0073): consumidor que falha ou é estrangulado aciona os alarmes de Lambda; dashboard "Mensageria e dados" |
 | Alto | EventBridge | `FailedInvocations` > 0 por 5 min na conta (ADR-0073) |
