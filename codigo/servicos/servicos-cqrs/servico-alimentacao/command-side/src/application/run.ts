@@ -11,6 +11,8 @@ export interface CommandEnvelope {
   readonly correlationId: string;
   readonly traceparent: string;
   readonly idempotency: IdempotencyContext;
+  /** Client's IANA time zone (DEC-333): "today" for the diary and the menu. */
+  readonly timeZone?: string;
 }
 
 export interface RunDeps {

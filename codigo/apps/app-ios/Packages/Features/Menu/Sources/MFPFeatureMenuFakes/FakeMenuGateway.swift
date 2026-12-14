@@ -31,13 +31,13 @@ public struct FakeMenuRecipe: Equatable, Sendable {
 private let meat = ["vegetarian", "vegan"]
 
 public let fakeMenuRecipes = [
-    FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", [.breakfast], 380, 20, 40, 15, allergens: ["egg", "wheat", "gluten-cereals"]),
-    FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", [.lunch, .dinner], 620, 43, 65, 19, allergens: ["milk"], notForDiets: meat,
+    FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", [.breakfast], 380, 28, 43, 11, allergens: ["egg", "wheat", "gluten-cereals"]),
+    FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", [.lunch, .dinner], 620, 43, 65, 21, allergens: ["milk"], notForDiets: meat,
                    allergenSources: ["milk": ["creme de leite"]]),
-    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", [.afternoonSnack], 234, 12, 30, 7, allergens: ["milk", "gluten-cereals"],
+    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", [.afternoonSnack], 234, 12, 32, 6, allergens: ["milk", "gluten-cereals"],
                    allergenSources: ["milk": ["iogurte natural"]]),
-    FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", [.breakfast, .dinner], 410, 27, 6, 31, allergens: ["egg"]),
-    FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", [.lunch, .dinner], 620, 46, 70, 14, notForDiets: meat),
+    FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", [.breakfast, .dinner], 410, 36, 15, 23, allergens: ["egg"]),
+    FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", [.lunch, .dinner], 620, 39, 62, 24, notForDiets: meat),
     FakeMenuRecipe("receita-sopa-de-legumes-com-frango", "Sopa de legumes com frango", [.dinner], 350, 28, 32, 11, notForDiets: meat),
     FakeMenuRecipe("receita-salada-de-grao-de-bico", "Salada de grão-de-bico", [.lunch, .dinner], 350, 16, 44, 12),
     FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", [.breakfast, .afternoonSnack], 210, 7, 38, 4, allergens: ["gluten-cereals"]),

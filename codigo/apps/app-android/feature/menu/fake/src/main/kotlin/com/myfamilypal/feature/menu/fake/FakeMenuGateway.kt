@@ -53,11 +53,11 @@ data class FakeMenuRecipe(
 private val MEAT = listOf("vegetarian", "vegan")
 
 val FAKE_MENU_RECIPES = listOf(
-    FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", listOf(Meal.Breakfast), 380.0, 20.0, 40.0, 15.0, listOf("egg", "wheat", "gluten-cereals")),
-    FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", listOf(Meal.Lunch, Meal.Dinner), 620.0, 43.0, 65.0, 19.0, listOf("milk"), MEAT, mapOf("milk" to listOf("creme de leite"))),
-    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", listOf(Meal.AfternoonSnack), 234.0, 12.0, 30.0, 7.0, listOf("milk", "gluten-cereals"), allergenSources = mapOf("milk" to listOf("iogurte natural"))),
-    FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", listOf(Meal.Breakfast, Meal.Dinner), 410.0, 27.0, 6.0, 31.0, listOf("egg")),
-    FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", listOf(Meal.Lunch, Meal.Dinner), 620.0, 46.0, 70.0, 14.0, notForDiets = MEAT),
+    FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", listOf(Meal.Breakfast), 380.0, 28.0, 43.0, 11.0, listOf("egg", "wheat", "gluten-cereals")),
+    FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", listOf(Meal.Lunch, Meal.Dinner), 620.0, 43.0, 65.0, 21.0, listOf("milk"), MEAT, mapOf("milk" to listOf("creme de leite"))),
+    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", listOf(Meal.AfternoonSnack), 234.0, 12.0, 32.0, 6.0, listOf("milk", "gluten-cereals"), allergenSources = mapOf("milk" to listOf("iogurte natural"))),
+    FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", listOf(Meal.Breakfast, Meal.Dinner), 410.0, 36.0, 15.0, 23.0, listOf("egg")),
+    FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", listOf(Meal.Lunch, Meal.Dinner), 620.0, 39.0, 62.0, 24.0, notForDiets = MEAT),
     FakeMenuRecipe("receita-sopa-de-legumes-com-frango", "Sopa de legumes com frango", listOf(Meal.Dinner), 350.0, 28.0, 32.0, 11.0, notForDiets = MEAT),
     FakeMenuRecipe("receita-salada-de-grao-de-bico", "Salada de grão-de-bico", listOf(Meal.Lunch, Meal.Dinner), 350.0, 16.0, 44.0, 12.0),
     FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", listOf(Meal.Breakfast, Meal.AfternoonSnack), 210.0, 7.0, 38.0, 4.0, listOf("gluten-cereals")),

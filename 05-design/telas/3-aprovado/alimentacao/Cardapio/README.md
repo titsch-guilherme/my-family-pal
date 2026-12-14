@@ -26,6 +26,15 @@ Estados e o que cada um mostra: `semana`, `rascunho`, `aprovar` e `aprovado` mos
 
 Navegação (RN-APP-NAV-006): os estados `hoje` são telas internas, abertas com "Voltar"; no `compact` não mostram a barra de abas, e de `medium` em diante o rail continua. Sincronizado com o requisito em 2026-12-14.
 
+Sincronização da rodada r11 (2026-12-14, liberada pelo responsável), para alinhar o protótipo ao requisito e aos três apps:
+
+- `rascunho` e `aprovado` (antes `avisos`) mostram a próxima semana com o cabeçalho "Próxima semana · 14 a 20 de dezembro", os avisos de meta e de poucas receitas (`RF-ALI-CARDAPIO-009`, `RF-ALI-RESTRICAO-004`), os chips dos dias e, de `medium` em diante, a cobertura ao lado das refeições do dia.
+- `avisos` passa a ser o rascunho com os avisos; `gerar` abre o Sheet sobre o rascunho, com "Substituir o rascunho atual" marcado.
+- `gerando` e `gerar` descrevem as restrições de cada membro como o catálogo de restrições as nomeia.
+- `semanaPassada` ganha os chips dos dias e perde o botão de ajustar (semana passada não se edita).
+- `refeicao` e `duplicarSemana` sem o ícone à esquerda dos itens; porções de exemplo em 1.
+- Sheets `gerar`, `duplicarRefeicao` e `duplicarSemana` com o botão Fechar no cabeçalho.
+
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 
 ## Critério para aprovar
