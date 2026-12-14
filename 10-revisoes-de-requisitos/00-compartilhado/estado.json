@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-13T19:16:05",
+  "atualizado": "2026-12-14T06:11:40",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1291,6 +1291,26 @@
         "RF": 10,
         "CAP": 1,
         "ADR": 3
+      }
+    },
+    {
+      "data": "2026-12-14",
+      "gerado_em": "2026-12-14T06:11:40",
+      "total_rf": 15,
+      "prontos": 14,
+      "percentual": 93.3,
+      "bloqueios": 1,
+      "arquivo": "2026-12-14-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 3,
+        "RF": 15,
+        "CAP": 2,
+        "ART": 1,
+        "CT": 15,
+        "TELA": 2,
+        "COMP": 14,
+        "ADR": 6
       }
     }
   ]

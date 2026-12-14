@@ -3,7 +3,7 @@ id: REV-APP-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/00-compartilhado/estado.json]
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 ---
 
 # Correções mecânicas — 00-compartilhado
@@ -13,3 +13,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |
 |---|---|---|---|---|---|
 | 2026-12-12 | Artefato ART-TEXTOS | DIV-013 | DEC-054: o catálogo ganhou só as chaves do módulo 02, tiradas das telas aprovadas; nenhum texto deste módulo mudou | 322 chaves novas do módulo 02 (grupos nutrition, addFood, foods, diary, targets, restrictions, recipes, menu); nenhuma chave existente alterada | `fe4b6a2f` → `f1802975` |
+| 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | menu.rangeSameMonth e menu.rangeTwoMonths ganham os destinos de receitas (web, android, ios); textos iguais | `0952bf9d` → `e9017f9c` |
