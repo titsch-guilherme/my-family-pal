@@ -56,9 +56,9 @@
    "state": "liquid",
    "per100": {
     "kcal": 190,
-    "proteinG": 1,
+    "proteinG": 2,
     "carbsG": 3,
-    "fatG": 10
+    "fatG": 19
    },
    "nutrientsPer100": {
     "fiber": 0.5,
@@ -322,9 +322,9 @@
      "quantity": 200,
      "values": {
       "kcal": 380,
-      "proteinG": 2,
+      "proteinG": 4,
       "carbsG": 6,
-      "fatG": 20
+      "fatG": 38
      },
      "baseAmount": 200,
      "baseUnit": "mL",
