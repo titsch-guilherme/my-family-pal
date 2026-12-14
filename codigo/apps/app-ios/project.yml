@@ -280,10 +280,29 @@ targets:
       - { package: Goals, product: MFPFeatureGoalsFakes }
       - { package: Assistant, product: MFPFeatureAssistantFakes }
 
+  # Native capture tests of the app frame (main navigation, data and connection; 00-compartilhado, ADR-0044): the whole
+  # Mock app, with the in-memory adapters, rendered in each state of the capture script. Run by `MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh`.
+  MyFamilyPalMockTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MyFamilyPalMockTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: MyFamilyPalMockTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/My Family Pal Mock.app/My Family Pal Mock"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+      configs:
+        Mock:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.mock.tests
+    dependencies:
+      - { target: MyFamilyPalMock }
+
 schemes:
   MyFamilyPal-Mock:
     build: { targets: { MyFamilyPalMock: all } }
     run: { config: Mock }
+    test: { config: Mock, targets: [MyFamilyPalMockTests] }
     archive: { config: Mock }
   MyFamilyPal-Dev:
     build: { targets: { MyFamilyPal: all } }

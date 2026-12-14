@@ -34,6 +34,34 @@ class CitaTest(unittest.TestCase):
         self.assertFalse(ad.cita({"rfs": [RF_A], "criterios": [f"{RF_A}:C01", "C01"]}, RF_A, "C02"))
 
 
+class CapturasDeEstadoTest(unittest.TestCase):
+    """Design adherence compares state captures; what an end-to-end run captured only proves the run (ADR-0066)."""
+
+    def test_e2e_run_capture_is_left_out_when_the_state_has_a_state_capture(self):
+        cs = [{"arquivo": "and-x-compact.png", "tipo": "imagem", "origem": "maestro"},
+              {"arquivo": "and-x-compact-nativo.png", "tipo": "imagem", "origem": "roborazzi"}]
+        self.assertEqual([c["arquivo"] for c in ad.capturas_de_estado(cs)], ["and-x-compact-nativo.png"])
+
+    def test_playwright_e2e_capture_is_left_out_too(self):
+        cs = [{"arquivo": "web-x-compact-e2e.png", "tipo": "imagem", "origem": "playwright-e2e"},
+              {"arquivo": "web-x-compact.png", "tipo": "imagem", "origem": "playwright"}]
+        self.assertEqual([c["arquivo"] for c in ad.capturas_de_estado(cs)], ["web-x-compact.png"])
+
+    def test_a_state_still_without_state_capture_keeps_the_run_capture_until_it_has_one(self):
+        cs = [{"arquivo": "ios-x-compact.png", "tipo": "imagem", "origem": "maestro"}]
+        self.assertEqual(ad.capturas_de_estado(cs), cs)
+        self.assertTrue(ad.so_captura_de_execucao(cs))
+
+    def test_a_state_with_state_capture_is_not_flagged(self):
+        cs = [{"arquivo": "ios-x-compact-nativo.png", "tipo": "imagem", "origem": "swift-snapshot-testing"}]
+        self.assertFalse(ad.so_captura_de_execucao(cs))
+
+    def test_videos_do_not_count_as_state_captures(self):
+        cs = [{"arquivo": "and-x.mp4", "tipo": "video", "origem": "maestro"},
+              {"arquivo": "and-x-compact-nativo.png", "tipo": "imagem", "origem": "roborazzi"}]
+        self.assertEqual([c["arquivo"] for c in ad.capturas_de_estado(cs)], ["and-x-compact-nativo.png"])
+
+
 class EvidenciaScreenshotTest(unittest.TestCase):
     """A roteiro capture citing `RF-…:Cnn` proves the screenshot layer of that case (the bug: only bare `Cnn` counted)."""
 

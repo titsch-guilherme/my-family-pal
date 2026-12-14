@@ -419,7 +419,28 @@ def cmd_registrar_captura(a) -> None:
 
 
 TAMANHOS = ("compact", "medium", "expanded", "large")
-ORIGENS_NATIVAS = {"roborazzi", "swift-snapshot-testing"}
+# `xctest-render`: the app frame on iOS, drawn from the window of the Mock app that hosts the tests (module 00).
+ORIGENS_NATIVAS = {"roborazzi", "swift-snapshot-testing", "xctest-render"}
+# What an end-to-end run captured (Maestro, Playwright journeys) proves the run, not the design: adherence to the
+# prototype compares state captures only (ADR-0066, DEC-225). Same list in comparar-design.cjs (ORIGENS_DE_EXECUCAO).
+ORIGENS_DE_EXECUCAO = {"maestro", "playwright-e2e"}
+
+
+def capturas_de_estado(cs: list[dict]) -> list[dict]:
+    """Images of one script item on one platform that are compared with the prototype.
+
+    State captures only. While an item still has none (its only image came from an old mock flow of Maestro), that
+    image keeps being compared, so no state loses its comparison before its state capture exists; the gate warns.
+    """
+    imgs = [c for c in cs if c.get("tipo") == "imagem"]
+    estado = [c for c in imgs if c.get("origem") not in ORIGENS_DE_EXECUCAO]
+    return estado or imgs
+
+
+def so_captura_de_execucao(cs: list[dict]) -> bool:
+    """The item has images on this platform, and all of them came from an end-to-end run."""
+    imgs = [c for c in cs if c.get("tipo") == "imagem"]
+    return bool(imgs) and all(c.get("origem") in ORIGENS_DE_EXECUCAO for c in imgs)
 EXT_MIDIA = (".png", ".jpg", ".jpeg", ".mp4", ".webm", ".mov")
 
 
@@ -741,6 +762,12 @@ def coletar(mod: str) -> dict:
         # folha de compartilhar do sistema, que o app não desenha; decisão do responsável em 2026-12-11).
         so_ev = {(i["id"], p) for i in rot.get("capturas", []) for p in i.get("so_evidencia", [])}
         imgs = [c for c in caps if c["tipo"] == "imagem" and c.get("roteiro") and (c["roteiro"], c["plataforma"]) not in so_ev]
+        # Only the state captures of each item and platform are compared (ADR-0066): the image of an end-to-end run
+        # is not "without comparison" when the same state has a state capture.
+        por_item: dict[tuple, list[dict]] = {}
+        for c in imgs:
+            por_item.setdefault((c["roteiro"], c["plataforma"]), []).append(c)
+        imgs = [c for cs_item in por_item.values() for c in capturas_de_estado(cs_item)]
         comps_d = [comp_por_arq[c["arquivo"]] for c in imgs if c["arquivo"] in comp_por_arq]
         abaixo = [x for x in comps_d if x["status"] == "abaixo"]
         sem_cmp = [c["arquivo"] for c in imgs if c["arquivo"] not in comp_por_arq]
@@ -1407,7 +1434,10 @@ def cmd_gate(a) -> None:
                 elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
                     bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
                 else:
-                    imgs = [] if plat in item.get("so_evidencia", []) else [c for c in cs if c["tipo"] == "imagem"]
+                    imgs = [] if plat in item.get("so_evidencia", []) else capturas_de_estado(cs)
+                    if imgs and so_captura_de_execucao(cs):
+                        avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) só existe por fluxo de ponta a ponta; "
+                                      "falta a captura de estado (Roborazzi, swift-snapshot-testing) para comparar com o protótipo")
                     cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
                     if imgs and not cmp:
                         bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
@@ -2236,7 +2266,7 @@ def cmd_pacote(a) -> None:
 # ------------------------------------------------------------------ ligar cenário e teste; status das specs
 
 ONDE_PADRAO = (("vitest", "Local (Vitest)"), ("gradlew", "Local (JVM, Gradle)"), ("swift test", "Local (swift test, macOS)"),
-               ("maestro", "Local (Maestro)"))
+               ("scripts/rodar.sh", "Dev (Maestro, ponta a ponta)"), ("maestro", "Local (Maestro)"))
 
 
 def _arquivo_do_teste(caso: dict, suite: dict | None, comp: str) -> str:
