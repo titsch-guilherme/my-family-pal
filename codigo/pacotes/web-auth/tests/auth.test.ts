@@ -308,3 +308,26 @@ describe('RF-IDF-AUTH-009 o login web não depende do token handler (fallback)',
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('token handler time limit', () => {
+  it('[RF-IDF-AUTH-008] a stuck handler does not hold the sign-out: it leaves after the time limit', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    // Never answers on its own; only the abort signal ends it.
+    const fetchMock = vi.fn<typeof fetch>((_url, init) => new Promise((_resolve, reject) => init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))));
+    const provider = createCognitoSessionProvider({
+      domain: 'https://auth.dev.my-family-pal.com',
+      clientId: 'web-app',
+      redirectUri: 'https://dev.my-family-pal.com/app/auth/callback',
+      logoutUri: 'https://dev.my-family-pal.com/app/',
+      scopes: ['openid'],
+      tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1',
+      tokenHandlerTimeoutMs: 20,
+      transientStorage: memoryStorage(),
+      navigate,
+      fetch: fetchMock,
+    });
+    await provider.signOut();
+    expect(navigate.mock.calls[0]![0]).toContain('/logout');
+    expect(provider.getSnapshot().status).toBe('anonymous');
+  });
+});

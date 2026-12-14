@@ -39,6 +39,8 @@ export interface CognitoSessionProviderOptions {
    * prefix domain (`<prefix>.auth.<region>.amazoncognito.com`); without a region the password sign-in is not offered.
    */
   readonly region?: string;
+  /** Time limit of each token handler call. Default 5 s. */
+  readonly tokenHandlerTimeoutMs?: number;
   /**
    * Base URL of the token handler (same origin, e.g. `https://my-family-pal.com/api/auth/v1`). When set, the refresh
    * token never stays in JavaScript: it lives in an HttpOnly cookie that survives page loads.
@@ -111,6 +113,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   const handlerUrl = options.tokenHandlerUrl?.replace(/\/+$/, '');
   // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
   let renewInMemory = false;
+  const handlerTimeoutMs = options.tokenHandlerTimeoutMs ?? 5_000;
 
   /** POST to the token handler; the cookie goes with it (same origin). `null` when it answers no session. */
   const callHandler = async (action: 'token' | 'refresh' | 'logout' | 'session', body?: object): Promise<TokenResponse | null> => {
@@ -119,6 +122,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json', 'x-mfp-auth': '1' },
       body: JSON.stringify(body ?? {}),
+      // A stuck handler must not hold the bootstrap, the callback or the sign-out button: after this, the call counts
+      // as not reached (the callback then exchanges the code directly; the sign-out leaves anyway).
+      signal: AbortSignal.timeout(handlerTimeoutMs),
     }).catch(() => {
       throw new HandlerError(action, 0);
     });
