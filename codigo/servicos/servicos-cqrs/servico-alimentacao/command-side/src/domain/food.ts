@@ -3,7 +3,7 @@
 // restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
 
 import { DomainError } from '@mfp/service-kit/errors';
-import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS } from './reference-data.ts';
+import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS, UNIVERSAL_MEASURES } from './reference-data.ts';
 
 export type FoodState = 'solid' | 'liquid';
 export type MeasureKind = 'serving' | 'unit' | 'slice' | 'piece' | 'small' | 'medium' | 'large' | 'custom';
@@ -131,6 +131,10 @@ export function checkAllergens(allergens: ReadonlyArray<string> | undefined, die
 
 export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string): Measure[] {
   if (inputs.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
+  // A measure of its own never takes a universal id nor repeats one: the diary would read "100 g" as the custom measure
+  // (cr01 ALI-003, DEC-338).
+  const ids = inputs.flatMap((m) => (m.measureId === undefined ? [] : [m.measureId]));
+  if (ids.some((id) => id in UNIVERSAL_MEASURES) || new Set(ids).size !== ids.length) fail('invalid-measure', 'A measure id is repeated or reserved.');
   return inputs.map((m) => {
     if (!(m.baseAmount > 0)) fail('invalid-measure', 'A measure must weigh more than 0.');
     const name = m.name === undefined ? undefined : cleanText(m.name, 40, 'invalid-measure', 'The measure name');
@@ -278,7 +282,7 @@ export interface FoodChanges {
 export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Date, nextId: () => string): FamilyFood {
   const measures = changes.measures === undefined ? food.measures : checkMeasures(changes.measures, nextId);
   const keepsDefault = measures.some((m) => m.measureId === food.defaultMeasureId);
-  return {
+  const next = {
     ...food,
     name: changes.name === undefined ? food.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand === undefined ? food.brand : changes.brand === null ? null : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
@@ -291,6 +295,9 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
     updatedAt: now.toISOString(),
     version: food.version + 1,
   };
+  // Nothing changed: the seal stays and nothing is written (cr01 ALI-004; RN-ALI-ALIMENTO-017 drops it on a real edit).
+  const content = (f: FamilyFood) => JSON.stringify([f.name, f.brand, f.category, f.per100, f.nutrientsPer100, f.measures, f.defaultMeasureId]);
+  return content(next) === content(food) ? food : next;
 }
 
 /** CMD-AddFoodMeasure (RF-ALI-ALIMENTO-010). A new measure is an edit: the base item's seal goes (RN-ALI-ALIMENTO-017). */
