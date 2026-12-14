@@ -1,27 +1,45 @@
 {
-  "body": {
-    "memberId": "guilherme",
-    "sessionId": "S-FIXTURE-IOS",
-    "workoutId": null,
-    "startedAt": "2026-12-08T10:00:00Z",
-    "finishedAt": "2026-12-08T10:40:00Z",
-    "exercises": [
+  "body" : {
+    "exercises" : [
       {
-        "exerciseId": "barbell-bench-press",
-        "sets": [
-          { "setIndex": 0, "reps": 10, "loadKg": 60, "completedAt": "2026-12-08T10:05:00Z" },
-          { "setIndex": 2, "reps": 8, "loadKg": 62.5, "completedAt": "2026-12-08T10:12:00Z" }
-        ],
-        "restSeconds": 90
+        "exerciseId" : "barbell-bench-press",
+        "exerciseName" : "Supino reto com barra",
+        "restSeconds" : 90,
+        "sets" : [
+          {
+            "completedAt" : "2026-12-08T10:05:00.000Z",
+            "loadKg" : 60,
+            "reps" : 10,
+            "setIndex" : 0
+          },
+          {
+            "completedAt" : "2026-12-08T10:12:00.000Z",
+            "loadKg" : 62.5,
+            "reps" : 8,
+            "setIndex" : 2
+          }
+        ]
       },
       {
-        "exerciseId": "plank",
-        "sets": [
-          { "setIndex": 0, "durationSeconds": 45, "completedAt": "2026-12-08T10:20:00Z" }
-        ],
-        "restSeconds": 60
+        "exerciseId" : "plank",
+        "exerciseName" : "Prancha",
+        "restSeconds" : 60,
+        "sets" : [
+          {
+            "completedAt" : "2026-12-08T10:20:00.000Z",
+            "durationSeconds" : 45,
+            "setIndex" : 0
+          }
+        ]
       }
-    ]
+    ],
+    "finishedAt" : "2026-12-08T10:40:00.000Z",
+    "memberId" : "guilherme",
+    "sessionId" : "S-FIXTURE-IOS",
+    "startedAt" : "2026-12-08T10:00:00.000Z",
+    "workoutId" : null
   },
-  "expect": { "setCount": 3 }
+  "expect" : {
+    "setCount" : 3
+  }
 }
