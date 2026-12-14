@@ -314,4 +314,7 @@ enum T {
     static var aboutFaqMore: String { pick("Não encontrou o que procurava?", "Didn't find what you were looking for?") }
     static var aboutFaqAskAssistant: String { pick("Pergunte ao assistente", "Ask the assistant") }
     static var aboutFaqContact: String { pick("Escreva para support@my-family-pal.com", "Email support@my-family-pal.com") }
+    static var aboutLicenseTitle: String { pick("Licença", "License") }
+    static var aboutOffName: String { pick("Open Food Facts", "Open Food Facts") }
+    static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
 }

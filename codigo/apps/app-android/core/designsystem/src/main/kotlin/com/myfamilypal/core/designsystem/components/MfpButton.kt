@@ -123,7 +123,7 @@ fun MfpButton(
 }
 
 /** Dashed pill border of the disabled state. */
-private fun Modifier.dashedPill(color: Color): Modifier = drawWithContent {
+internal fun Modifier.dashedPill(color: Color): Modifier = drawWithContent {
     drawContent()
     val stroke = 1.5.dp.toPx()
     val r = size.height / 2

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-RECEITA-001-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 42a6f8143ab568e3
+base: ea126721412bfe7d
 atualizado: 2026-12-13
 ---
 
@@ -93,14 +93,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-chip` | — | `MfpChip` | ✓ |
 | Receitas | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Receitas | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| Receitas | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Receitas | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Receitas | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -198,7 +198,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista com filtro` | `c1999485dc7c8e6e` |
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `79685563e9d6f208` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
 | Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -235,4 +235,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c4dcfe33→79685563); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (79685563→30e7b7d9) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (30e7b7d9→c9e454dd) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

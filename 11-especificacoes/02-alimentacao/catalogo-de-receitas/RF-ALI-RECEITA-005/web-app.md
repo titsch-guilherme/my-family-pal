@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-RECEITA-005-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -93,14 +93,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-chip` | — | `Chip` | ✓ |
 | Receitas | `mfp-dialog` | — | `Dialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `Fab` | falta |
+| Receitas | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| Receitas | `mfp-food-item` | — | `FoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `Segmented` | falta |
 | Receitas | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | Receitas | `mfp-snackbar` | — | `Snackbar` | ✓ |
@@ -150,6 +150,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-103** (2026-12-13): **Receitas da família no serviço e no web (módulo 02).** (1) Contrato, mudanças aditivas na v1: os ingredientes do `QRY-GetRecipe` ganham `measureId` (medida usada, para editar a receita) e `allergens` (do alimento, para o aviso citar o ingrediente); os itens do `QRY-SearchRecipes` ganham `meals`. (2) Os valores de… _(vigente; a confirmar com o responsável)_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-220** (2026-12-13): (DEC-201 a DEC-219 são de outras threads.) **Maestro e Playwright são testes E2E e usam tudo real, sem nenhum mock: 100% caixa preta**, contra a API de dev. Testes automatizados nativos do Android e do iOS (JVM/Roborazzi, swift-snapshot-testing) podem ter dados simulados
@@ -239,4 +240,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

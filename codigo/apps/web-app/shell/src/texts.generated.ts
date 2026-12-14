@@ -25,6 +25,7 @@ export const PT_BR = {
     measurements: 'Medidas',
     menuSection: 'Cardápio',
     more: 'Mais',
+    diary: 'Diário',
   },
   shell: {
     mainNavigation: 'Navegação principal',
@@ -100,6 +101,7 @@ export const EN_US: Texts = {
     measurements: 'Measurements',
     menuSection: 'Menu',
     more: 'More',
+    diary: 'Diary',
   },
   shell: {
     mainNavigation: 'Main navigation',

@@ -6,7 +6,10 @@ import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { createFakeFamilyGateway, createFakeState, type FakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
+import { createFakeLicenseSource } from '../src/adapters/outbound/fake-license-source.ts';
+import { AboutDependenciesProvider } from '../src/di/about-dependencies.tsx';
 import { FamilyDependenciesProvider } from '../src/di/family-dependencies.tsx';
+import type { LicenseSource } from '../src/domain/about.ts';
 import type { FamilyGateway } from '../src/domain/family-gateway.ts';
 import familyModule from '../src/module.tsx';
 
@@ -15,16 +18,27 @@ document.documentElement.lang = 'pt-BR';
 
 export const NOW = new Date('2026-12-09T12:00:00Z');
 
+const ALL_MODULES = ['account', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+
 export interface Harness {
   readonly state: FakeState;
   readonly gateway: FamilyGateway;
   readonly signOut: () => Promise<void>;
   readonly session: ReturnType<typeof createWebRuntime>['session'];
+  readonly queryClient: ReturnType<typeof createWebRuntime>['queryClient'];
 }
 
 export async function renderFamily(
   path: string,
-  options: { readonly as?: string; readonly signedIn?: boolean; readonly state?: FakeState; readonly gateway?: Partial<FamilyGateway> } = {},
+  options: {
+    readonly as?: string;
+    readonly signedIn?: boolean;
+    readonly state?: FakeState;
+    readonly gateway?: Partial<FamilyGateway>;
+    /** About the app: license lists and the modules available in this version (default: all of them). */
+    readonly licenses?: LicenseSource;
+    readonly modules?: ReadonlyArray<string>;
+  } = {},
 ): Promise<Harness> {
   const state = options.state ?? createFakeState(() => NOW);
   if (options.as) state.currentUserId = options.as;
@@ -36,17 +50,20 @@ export async function renderFamily(
   render(
     <WebRuntimeProvider runtime={runtime}>
       <FamilyDependenciesProvider gateway={gateway}>
+        <AboutDependenciesProvider source={options.licenses ?? createFakeLicenseSource()} modules={options.modules ?? ALL_MODULES}>
         <MemoryRouter initialEntries={[path]}>
           <Routes>
             <Route path="/home" element={<p>Início</p>} />
             <Route path="/account/*" element={<p>Conta</p>} />
+            <Route path="/assistant" element={<p>Assistente</p>} />
             <Route path="*" element={<StandaloneModuleRoutes module={familyModule} />} />
           </Routes>
         </MemoryRouter>
+        </AboutDependenciesProvider>
       </FamilyDependenciesProvider>
     </WebRuntimeProvider>,
   );
-  return { state, gateway, signOut: () => runtime.session.signOut(), session: runtime.session };
+  return { state, gateway, signOut: () => runtime.session.signOut(), session: runtime.session, queryClient: runtime.queryClient };
 }
 
 export const family = (state: FakeState) => state.families.get('f-1')!;

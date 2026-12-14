@@ -18,9 +18,24 @@ public enum Route: Hashable, Sendable {
     case familyCreate
     case familyAdd
     case familyMember(id: String)
+    /// "Sobre o app" and its screens, inside Family (RF-IDF-SOBRE-001 to -006).
+    case familyAbout
+    case familyAboutFaq
+    case familyAboutLicenses
+    case familyAboutLicense(id: String)
+    /// Food diary of a member (RF-ALI-DIARIO-*), a Food section (Menu · Diary · Recipes · Foods).
+    case diary
     case foods
     case recipes
     case menu
+    /// Diário → Adicionar alimento with a recipe chosen ("Registrar no diário" of a recipe, RF-ALI-RECEITA-002).
+    case diaryLogRecipe(recipeId: String)
+    /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
+    case foodCreate
+    /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
+    case recipeCreate
+    /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
+    case memberTargets(memberId: String)
     case workouts
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
@@ -32,6 +47,15 @@ public enum Route: Hashable, Sendable {
 }
 
 extension Route {
+    /// Family stack that shows a route of "Sobre o app" (the hub below FAQ and Licenses, Licenses below one license).
+    public var familyStack: [Route] {
+        switch self {
+        case .familyAboutFaq, .familyAboutLicenses: [.familyAbout, self]
+        case .familyAboutLicense: [.familyAbout, .familyAboutLicenses, self]
+        default: [self]
+        }
+    }
+
     /// Entry flows, without the app navigation (the person has no family yet).
     public var isEntry: Bool {
         switch self {

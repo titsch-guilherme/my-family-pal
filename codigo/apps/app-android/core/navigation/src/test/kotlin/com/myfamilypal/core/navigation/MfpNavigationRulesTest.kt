@@ -88,7 +88,7 @@ class MfpNavigationRulesTest {
     fun `RF-APP-NAV-007 C04 sections in the drawer open the destination on the section C05 Food sections`() {
         val nav = app()
         nav.select(Nutrition)
-        assertEquals(listOf(MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods), Nutrition.sections)
+        assertEquals(listOf(MfpRoute.Menu, MfpRoute.Diary(), MfpRoute.Recipes, MfpRoute.Foods), Nutrition.sections)
         assertEquals(MfpRoute.Menu, nav.top)
         nav.select(Home)
         nav.navigate(MfpRoute.Goals) // tap on the Goals section, below Health in the drawer

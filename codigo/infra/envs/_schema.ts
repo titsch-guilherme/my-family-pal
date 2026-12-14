@@ -27,6 +27,12 @@ export interface EnvConfig {
      * and the daily purge. Never in prod: `validate` refuses it, so no prod template has any of these resources.
      */
     readonly testAccounts: boolean;
+    /**
+     * Sender of the codes of e-mail and password sign-in (ADR-0071): `cognito` is the Cognito default e-mail (low
+     * quota, fine for invited dev users); `ses` sends from `mail.from` through the SES identity `mail.domain`, which
+     * must be out of the SES sandbox before the flag is turned on.
+     */
+    readonly codeEmail: 'cognito' | 'ses';
   };
   readonly api: { readonly corsOrigins: readonly string[] };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */

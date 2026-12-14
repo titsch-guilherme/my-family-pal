@@ -26,6 +26,9 @@ body,
 }
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
+/* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
+   their height. */
+.mfp-tabs { flex: none; }
 .mfp-list-detail { height: 100%; min-height: 0; }
 .mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
 /* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
@@ -130,3 +133,58 @@ body,
 .mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
 .mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
 .mfp-pull__arrow { width: 1.15em; height: 1.15em; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+
+/* Nutrition screens (module 02), as the approved prototypes lay them out (05-design/telas/3-aprovado/alimentacao,
+   classes `sx-*` of each screen): panels, notes, the big calorie number, group labels and the two-column fields. */
+.mfp-pane--floating { position: relative; }
+.mfp-nutri-sections { width: 100%; }
+.mfp-nutri-sections > .mfp-segmented__item { flex: 1; text-align: center; text-decoration: none; }
+.mfp-nutri-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.mfp-nutri-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.mfp-nutri-panel h2, .mfp-nutri-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.mfp-nutri-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-nutri-note--inline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.mfp-nutri-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-nutri-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.mfp-nutri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The category filter marks the chosen chip by its fill only (prototype Alimentos, no check glyph). */
+.mfp-nutri-chips .mfp-chip__check { display: none; }
+.mfp-nutri-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.mfp-nutri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+.mfp-nutri-segmented { width: 100%; }
+/* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */
+.mfp-nutri-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.mfp-nutri-dock > .mfp-button--primary { flex: 1; }
+.mfp-nutri-segmented > .mfp-segmented__item { flex: 1; }
+/* Group of checkboxes laid out as direct items of the stack (the prototype has no wrapper): the fieldset keeps the
+   accessible grouping without adding a box. */
+.mfp-nutri-checks { display: contents; }
+.mfp-nutri-checks > legend { padding: 0; float: none; width: auto; }
+@media (min-width: 600px) {
+  .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-pane .mfp-action-dock > .mfp-button--primary { min-width: 280px; }
+  .mfp-nutri-dock { justify-content: flex-end; }
+  .mfp-nutri-dock > .mfp-button--primary { flex: none; min-width: 280px; }
+}
+/* Diary (prototype Diario, `sx-day`, `sx-members`, `sx-split`): day navigation, member chips and, from expanded,
+   the summary on the left of the meals. */
+.mfp-nutri-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mfp-nutri-day__label { margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
+.mfp-nutri-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-nutri-members { display: flex; flex: none; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.mfp-nutri-members .mfp-chip__check { display: none; }
+.mfp-nutri-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
+.mfp-nutri-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-nutri-fab-space { height: 72px; flex: none; }
+@media (min-width: 840px) {
+  .mfp-nutri-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; }
+}
+/* Banner without a title: the body starts at the top, as the prototype draws it (margin only separates it from a title). */
+.mfp-banner__body:first-child { margin-top: 0; }
+/* Recipes (prototype Receitas, `sx-grid`): cards in one column on the phone, two from medium and three on the web. */
+.mfp-nutri-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+.mfp-nutri-card-link { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+@media (min-width: 600px) { .mfp-nutri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .mfp-nutri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

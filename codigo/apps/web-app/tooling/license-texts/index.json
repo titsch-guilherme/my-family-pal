@@ -1,0 +1,9 @@
+{
+  "_comment": "License text for bundled packages whose npm tarball ships no LICENSE file (ADR-0068 item 5). Copied from the package repository at the version in use; review on every version bump. The plugin still fails for any package missing here.",
+  "texts": {
+    "aws-rum-web": { "file": "aws-rum-web.txt", "source": "https://github.com/aws-observability/aws-rum-web (LICENSE and NOTICE)" },
+    "@aws-rum/web-core": { "file": "aws-rum-web.txt", "source": "https://github.com/aws-observability/aws-rum-web (LICENSE and NOTICE)" },
+    "@aws-rum/web-slim": { "file": "aws-rum-web.txt", "source": "https://github.com/aws-observability/aws-rum-web (LICENSE and NOTICE)" },
+    "@rrweb/record": { "file": "rrweb.txt", "source": "https://github.com/rrweb-io/rrweb (LICENSE)" }
+  }
+}

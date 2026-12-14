@@ -32,7 +32,7 @@ class World(user: String = "u-guilherme") {
     val data = FamilyDataEnvironment(connectivity, snapshots) { NOW.toEpochMilli() }
 
     init {
-        LeftFamily.name = null
+        LeftFamily.clear()
     }
 
     fun family() = state.families.getValue("f-1")

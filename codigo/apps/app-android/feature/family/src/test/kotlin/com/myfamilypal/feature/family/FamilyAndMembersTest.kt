@@ -17,6 +17,7 @@ import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.MemberKind
+import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -62,6 +63,29 @@ class FamilyAndMembersTest {
         advanceUntilIdle()
         assertNull(w.state.users.getValue("u-casey").familyId)
         assertEquals(MfpError.Validation(code = "invalid-name"), (w.useCases.createFamily(" ") as MfpResult.Failure).error)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) logo depois de sair, a família antiga ainda na leitura não leva ao início`() = runTest(main.dispatcher) {
+        val w = World()
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.name = "Silva"
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.familyId = "f-1"
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertTrue(effects.isEmpty())
+        assertEquals("Silva", assertIs<Load.Ready<CreateFamilyViewModel.Content>>(vm.state.value).value.leftFamily)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) depois de sair, outra família (convite aceito) leva ao início`() = runTest(main.dispatcher) {
+        val w = World()
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.name = "Outra"
+        com.myfamilypal.feature.family.adapters.inbound.LeftFamily.familyId = "f-antiga"
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
     }
 
     @Test
@@ -288,6 +312,28 @@ class FamilyAndMembersTest {
         advanceUntilIdle()
         assertEquals("guilherme@example.test", content(own).profile.email)
         assertNull(content(other).profile.email)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-001) C01 o perfil recém-criado abre mesmo com a leitura atrasada`() = runTest(main.dispatcher) {
+        // E2E journey 02 against dev (2026-12-13): the profile opened before the read model had the new member.
+        val w = World()
+        var misses = 2
+        val late = object : FamilyGateway by w.gateway {
+            override suspend fun getMemberProfile(familyId: String, memberId: String): MfpResult<MemberProfile> =
+                if (misses-- > 0) MfpResult.Failure(MfpError.NotFound()) else w.gateway.getMemberProfile(familyId, memberId)
+        }
+        val vm = MemberViewModel(FamilyUseCases(late), w.session, w.data).apply { load("m-lia1") }
+        advanceUntilIdle()
+        assertEquals("m-lia1", content(vm).profile.member.memberId)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C03 um membro que não existe termina em não encontrado`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-nao-existe") }
+        advanceUntilIdle()
+        assertTrue((vm.state.value as Load.Failed).error is MfpError.NotFound)
     }
 
     @Test

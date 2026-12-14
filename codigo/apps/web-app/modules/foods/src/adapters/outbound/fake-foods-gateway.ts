@@ -1,0 +1,241 @@
+// Fake FoodsGateway (dev with `dev.fakeAdapters`, standalone, tests and captures). Follows the service's rules
+// (search, family first, split, per-100 storage) over the prototype's example data.
+
+import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure } from '../../domain/food.ts';
+import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
+import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
+import { ABOVE_TARGET_ENTRIES } from './fake-diary-data.ts';
+import { DIARY_FOODS } from './fake-diary-foods.ts';
+import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
+
+/** Page size of QRY-SearchFoods in the service (`queries.ts`). */
+export const SEARCH_PAGE_SIZE = 25;
+
+export interface FakeFood {
+  readonly foodId: string;
+  readonly name: string;
+  readonly brand: string | null;
+  readonly barcode: string | null;
+  readonly state: FoodState | string;
+  readonly category: string | null;
+  readonly per100: Macros;
+  readonly nutrientsPer100: Readonly<Record<string, number>>;
+  readonly measures: readonly Measure[] | ReadonlyArray<Record<string, unknown>>;
+  readonly allergens: readonly string[];
+  readonly notForDiets: readonly string[];
+  readonly verified: boolean;
+  readonly createdBy?: string;
+  readonly createdAt?: string;
+  readonly fromBaseFoodId?: string | null;
+  /** Display preference of the example data ("3 colheres de sopa"). */
+  readonly defaultQuantity?: number;
+  readonly active?: boolean;
+}
+
+export interface FakeFoodsState {
+  context: FoodsContext | null;
+  base: FakeFood[];
+  family: FakeFood[];
+  /** Base foods of the diary's example data, found only by text (fake-diary-foods.ts). */
+  extra: FakeFood[];
+  diary: FakeDiaryState;
+  /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
+  recipesUsing: Record<string, string[]>;
+  nextId: number;
+}
+
+export const FAKE_FAMILY = 'familia-guilherme';
+export const FAKE_MEMBER_NAMES = { guilherme: 'Guilherme', marina: 'Marina', lia: 'Lia' } as const;
+export const FAKE_MEMBERS = [
+  { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult' },
+  { memberId: 'marina', displayName: 'Marina', kind: 'adult' },
+  { memberId: 'lia', displayName: 'Lia', kind: 'dependent' },
+] as const;
+
+/** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget';
+
+export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
+  return {
+    context: {
+      familyId: FAKE_FAMILY,
+      memberId: persona === 'dependent' ? 'lia' : 'guilherme',
+      canEdit: persona !== 'dependent',
+      memberNames: { ...FAKE_MEMBER_NAMES },
+      members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
+    },
+    base: structuredClone(BASE_FOODS),
+    family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
+    extra: structuredClone(DIARY_FOODS),
+    diary: diaryFor(persona),
+    recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },
+    nextId: 1,
+  };
+}
+
+function diaryFor(persona: FakePersona): FakeDiaryState {
+  const diary = createFakeDiaryState();
+  if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
+  if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  return diary;
+}
+
+const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const measures = (f: FakeFood) => f.measures as readonly Measure[];
+
+function summary(f: FakeFood, source: 'base' | 'family'): FoodSummary {
+  const m = measures(f)[0];
+  const amount = m?.baseAmount ?? 100;
+  return {
+    foodId: f.foodId,
+    source,
+    name: f.name,
+    brand: f.brand,
+    verified: f.verified,
+    ...(m ? { defaultMeasure: m.name ?? m.kind, defaultQuantity: f.defaultQuantity ?? 1 } : {}),
+    perDefault: scaleMacros(f.per100, amount),
+    baseAmount: amount,
+    baseUnit: f.state === 'liquid' ? 'mL' : 'g',
+    ...(Object.keys(f.nutrientsPer100).length > 0
+      ? { nutrients: Object.fromEntries(Object.entries(f.nutrientsPer100).map(([k, v]) => [k, Math.round((v * amount) / 100)])) }
+      : {}),
+  };
+}
+
+function detail(f: FakeFood, source: 'base' | 'family'): FoodDetail {
+  return {
+    foodId: f.foodId,
+    source,
+    name: f.name,
+    brand: f.brand,
+    state: f.state as FoodState,
+    category: f.category,
+    per100: f.per100,
+    nutrientsPer100: f.nutrientsPer100,
+    measures: measures(f),
+    defaultMeasureId: measures(f)[0]?.measureId ?? null,
+    split: calorieSplit(f.per100),
+    allergens: f.allergens,
+    notForDiets: f.notForDiets,
+    verified: f.verified,
+    barcode: f.barcode,
+    ...(f.createdBy ? { createdBy: f.createdBy, createdAt: f.createdAt! } : {}),
+  };
+}
+
+const wait = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
+
+export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsState(), latencyMs = 0): FoodsGateway {
+  const family = (foodId: string) => {
+    const f = state.family.find((x) => x.foodId === foodId);
+    if (!f) throw new FoodsError('food-not-found');
+    return f;
+  };
+  const edit = (foodId: string, change: (f: FakeFood) => FakeFood) => {
+    const f = family(foodId);
+    state.family = state.family.map((x) => (x === f ? { ...change(f), verified: false } : x));
+  };
+  const id = () => `fake-food-${state.nextId++}`;
+  return {
+    async getContext() {
+      await wait(latencyMs);
+      return state.context;
+    },
+    async searchFoods(_familyId, params) {
+      await wait(latencyMs);
+      const needle = params.text ? normalize(params.text) : '';
+      if (params.text !== undefined && params.text !== '' && needle.length < 2) throw new FoodsError('search-too-short');
+      const ok = (f: FakeFood) => (!params.category || f.category === params.category) && (normalize(f.name).includes(needle) || (!!f.brand && normalize(f.brand).includes(needle)));
+      const copied = new Set(state.family.map((f) => f.fromBaseFoodId).filter(Boolean));
+      // Same order as the service: family first, then base, each by name without accents.
+      const byName = (a: FakeFood, b: FakeFood) => normalize(a.name).localeCompare(normalize(b.name));
+      const base = needle ? [...state.base, ...state.extra] : state.base;
+      const items = [
+        ...state.family.filter(ok).sort(byName).map((f) => summary(f, 'family')),
+        ...base.filter((b) => b.active !== false && !copied.has(b.foodId) && ok(b)).sort(byName).map((b) => summary(b, 'base')),
+      ];
+      // Pages of the same size as the service (QRY-SearchFoods); the cursor is the offset of the next page.
+      const offset = params.cursor ? Number(params.cursor) : 0;
+      const next = offset + SEARCH_PAGE_SIZE;
+      return { items: items.slice(offset, next), nextCursor: next < items.length ? String(next) : null };
+    },
+    async getFood(_familyId, foodId) {
+      await wait(latencyMs);
+      const f = state.family.find((x) => x.foodId === foodId);
+      if (f) return detail(f, 'family');
+      const b = [...state.base, ...state.extra].find((x) => x.foodId === foodId);
+      if (!b) throw new FoodsError('food-not-found');
+      return detail(b, 'base');
+    },
+    async createFood(_familyId, input) {
+      await wait(latencyMs);
+      if (input.barcode && state.family.some((f) => f.barcode === input.barcode)) throw new FoodsError('barcode-in-family');
+      const serving = input.basis.kind === 'perServing' ? input.basis.servingAmount! : undefined;
+      const per100 = serving ? servingToPer100(input.values, serving) : input.values;
+      const nutrients = Object.fromEntries(Object.entries(input.nutrients ?? {}).map(([k, v]) => [k, serving ? round2((v * 100) / serving) : v]));
+      const food: FakeFood = {
+        foodId: id(),
+        name: input.name,
+        brand: input.brand ?? null,
+        barcode: input.barcode ?? null,
+        state: input.state,
+        category: input.category ?? null,
+        per100,
+        nutrientsPer100: nutrients,
+        measures: (input.measures ?? []).map((m) => ({ measureId: id(), ...m })),
+        allergens: input.allergens ?? [],
+        notForDiets: input.notForDiets ?? [],
+        verified: false,
+        createdBy: state.context?.memberId ?? 'guilherme',
+        createdAt: new Date('2026-12-08T12:00:00Z').toISOString(),
+        fromBaseFoodId: null,
+      };
+      state.family = [...state.family, food];
+      return { foodId: food.foodId };
+    },
+    async addFoodToFamilyCatalog(_familyId, baseFoodId, defaultMeasure) {
+      await wait(latencyMs);
+      const b = [...state.base, ...state.extra].find((x) => x.foodId === baseFoodId);
+      if (!b) throw new FoodsError('base-food-not-found');
+      if (state.family.some((f) => f.fromBaseFoodId === baseFoodId)) throw new FoodsError('already-in-family');
+      const copy = structuredClone(b);
+      const own = measures(copy);
+      const picked = defaultMeasure?.measureId ? own.find((m) => m.measureId === defaultMeasure.measureId) : undefined;
+      const ordered = picked ? [picked, ...own.filter((m) => m !== picked)] : defaultMeasure ? [{ measureId: id(), ...defaultMeasure }, ...own] : own;
+      const food: FakeFood = { ...copy, measures: ordered, foodId: id(), fromBaseFoodId: baseFoodId, createdBy: state.context?.memberId ?? 'guilherme', createdAt: '2026-12-08T12:00:00.000Z' };
+      state.family = [...state.family, food];
+      return { foodId: food.foodId };
+    },
+    async updateFood(_familyId, foodId, changes) {
+      await wait(latencyMs);
+      edit(foodId, (f) => ({
+        ...f,
+        ...(changes.name !== undefined ? { name: changes.name } : {}),
+        ...(changes.category !== undefined ? { category: changes.category } : {}),
+        ...(changes.values ? { per100: changes.values } : {}),
+        ...(changes.nutrients ? { nutrientsPer100: changes.nutrients } : {}),
+      }));
+    },
+    async deleteFood(_familyId, foodId) {
+      await wait(latencyMs);
+      family(foodId);
+      const using = state.recipesUsing[foodId] ?? [];
+      if (using.length > 0) throw new FoodsError('food-in-recipe', 'food-in-recipe', using);
+      state.family = state.family.filter((f) => f.foodId !== foodId);
+    },
+    async addFoodMeasure(_familyId, foodId, measure) {
+      await wait(latencyMs);
+      if (!(measure.baseAmount > 0)) throw new FoodsError('invalid-measure');
+      edit(foodId, (f) => ({ ...f, measures: [...measures(f), { measureId: id(), ...measure }] }));
+    },
+    async setFoodAllergens(_familyId, foodId, allergens, notForDiets) {
+      await wait(latencyMs);
+      edit(foodId, (f) => ({ ...f, allergens: [...allergens], notForDiets: [...notForDiets] }));
+    },
+    ...fakeDiaryMethods(state.diary, {
+      self: () => (state.context ? { memberId: state.context.memberId, dependent: !state.context.canEdit } : null),
+      foods: () => [...state.family, ...state.base, ...state.extra],
+      wait: async () => void (await wait(latencyMs)),
+    }),
+  };
+}

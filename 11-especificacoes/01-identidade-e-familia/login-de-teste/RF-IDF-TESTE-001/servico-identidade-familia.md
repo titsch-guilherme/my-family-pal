@@ -7,7 +7,7 @@ rf: RF-IDF-TESTE-001
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: e83314b0e7650f27
+base: e97c9bfb71025fd6
 atualizado: 2026-12-13
 ---
 
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-TESTE-001` | Conta de teste só nasce por `CMD-CreateTestAccount`. Não há tela de cadastro, autocadastro, verificação de e-mail, troca de senha nem "esqueci minha senha". |
+| `RN-IDF-TESTE-001` | Conta de teste só nasce por `CMD-CreateTestAccount`, **já com o e-mail confirmado** (não passa por `RF-IDF-SENHA-002`). O cadastro pela tela (`RF-IDF-SENHA-001`) não cria conta de teste: o domínio de teste é recusado lá (`RN-IDF-SENHA-012`). |
 | `RN-IDF-TESTE-002` | O e-mail é **gerado pelo servidor** (`e2e-<id único>@e2e.my-family-pal.test`); quem chama envia só a senha (12 a 64 caracteres) e o nome de exibição (1 a 60 caracteres). O domínio `.test` é reservado (RFC 2606): nenhuma mensagem é enviada e não há colisão com conta Google. |
 | `RN-IDF-TESTE-003` | `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` exigem a **chave de teste** no cabeçalho `x-mfp-test-key`, guardada no Secrets Manager do ambiente e comparada em tempo constante. Sem chave válida: 401, sem dizer o motivo. A chave e as senhas nunca entram no repositório nem nos logs. |
 | `RN-IDF-TESTE-004` | A capacidade só existe onde a configuração de infraestrutura do ambiente a liga (`testAccounts`), e a configuração de **prod não pode ligá-la** (o `synth` falha). Onde existe, depende do toggle `auth.password-sign-in.enabled` do AppConfig, lido com cache de até 60 s; com o toggle desligado ou ilegível, tudo é recusado (padrão seguro). |
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Quem chama não escolhe o e-mail` | `aab9cbcb45c47b7f` |
 | Cenário | `Senha fraca` | `5549666909aaf8ec` |
 | Cenário | `Teto de contas de teste` | `044cb7e763d2f951` |
-| RN | `RN-IDF-TESTE-001` | `a50aa9f5dd89ae85` |
+| RN | `RN-IDF-TESTE-001` | `62f4a196b9f1f563` |
 | RN | `RN-IDF-TESTE-002` | `250ee663c059dc6f` |
 | RN | `RN-IDF-TESTE-003` | `2af804d667c99f5f` |
 | RN | `RN-IDF-TESTE-004` | `52fb3be5dca0f07f` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RN `RN-IDF-TESTE-001` (a50aa9f5→62f4a196) |

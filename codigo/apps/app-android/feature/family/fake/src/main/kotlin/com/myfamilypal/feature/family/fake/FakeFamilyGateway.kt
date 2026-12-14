@@ -144,6 +144,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                 user.name,
                 if (family != null && member != null) ContextFamily(family.familyId, family.name, member.memberId, member.kind, member.role) else null,
                 if (member != null && family != null && isGuardian(member)) family.members.filter { it.kind == MemberKind.Dependent }.map { it.memberId } else emptyList(),
+                // Accepted at sign-up on the prototype day (Termos, 8 December).
+                termsAcceptedVersion = "terms-0.1+privacy-0.1",
+                termsAcceptedAt = "2026-12-08T14:00:00Z",
             ),
         )
     }

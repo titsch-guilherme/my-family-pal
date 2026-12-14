@@ -18,6 +18,8 @@ import { MessagingStack } from '../lib/messaging-stack.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
+import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
+import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
@@ -90,6 +92,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     alarms: observability.alarms,
     flags,
     userPool: identity.userPool,
+    webAppClient: identity.clients['web-app'],
+    managedLoginDomain: identity.domainUrl,
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -123,6 +127,24 @@ stack('svc-lista-de-espera', 'service', 'servico-lista-de-espera', 'personal', (
     version,
     alarms: observability.alarms,
     ...(dns ? { zone: dns.zone } : {}),
+  }),
+);
+
+// Nutrition service (module 02): food catalog first; health-adjacent data (diary, targets) lands in the same tables.
+const svcAlimentacaoData = stack('svc-alimentacao-data', 'data', 'servico-alimentacao', 'personal', (id) =>
+  new AlimentacaoDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
+  new AlimentacaoStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: svcAlimentacaoData.writeTable,
+    readTable: svcAlimentacaoData.readTable,
+    bus: messaging.bus,
+    alarms: observability.alarms,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
   }),
 );
 
@@ -167,6 +189,8 @@ const runtimeConfig = (
     logoutPath: '/app/',
     scopes: ['openid', 'email', 'profile'],
     identityProvider: 'Google',
+    // Token handler of the web-app (PQ-062, DEC-300): the session survives deep links, new tabs and F5.
+    tokenHandlerPath: '/api/auth/v1',
   };
   return {
     // The landing calls the real waitlist service (servico-lista-de-espera) and the real QRY-GetInvitePreview of the

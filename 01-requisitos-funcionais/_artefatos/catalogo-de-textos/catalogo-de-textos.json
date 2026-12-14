@@ -502,7 +502,9 @@
         "android:account",
         "ios:account",
         "web:account",
-        "ios:family"
+        "ios:family",
+        "android:family",
+        "web:family"
       ],
       "chaves": {
         "web:account": "terms.brand"
@@ -521,12 +523,21 @@
         "android:app",
         "ios:app",
         "web:shell",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -542,12 +553,18 @@
         "android:app",
         "ios:app",
         "web:shell",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "common.close": {
@@ -560,12 +577,21 @@
         "android:app",
         "ios:app",
         "web:shell",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ]
     },
     "common.back": {
@@ -579,12 +605,21 @@
         "ios:app",
         "web:shell",
         "web:account",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -603,7 +638,16 @@
         "web:account",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -664,7 +708,16 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ]
     },
     "common.loading": {
@@ -680,7 +733,13 @@
         "web:recipes",
         "web:foods",
         "web:assistant",
-        "web:family"
+        "web:family",
+        "android:foods",
+        "android:recipes",
+        "android:menu",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ]
     },
     "common.signOut": {
@@ -721,7 +780,10 @@
         "android:goals",
         "android:recipes",
         "android:foods",
-        "android:assistant"
+        "android:assistant",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ],
       "chaves": {
         "android:home": "home_error",
@@ -743,7 +805,13 @@
         "web:goals",
         "web:recipes",
         "web:foods",
-        "web:assistant"
+        "web:assistant",
+        "android:foods",
+        "android:recipes",
+        "android:menu",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ]
     },
     "common.mainAction": {
@@ -751,12 +819,15 @@
       "pt-BR": "Ação principal",
       "destinos": [
         "web:family",
+        "web:foods",
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ],
       "nota": "Rótulo acessível (aria-label) do ActionDock."
     },
@@ -905,7 +976,8 @@
         "ios:app",
         "ios:menu",
         "web:shell",
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ],
       "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
@@ -1003,7 +1075,8 @@
         "web:recipes",
         "android:app",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:menu"
       ],
       "chaves": {
         "android:home": "home_recipes",
@@ -1040,7 +1113,16 @@
       "destinos": [
         "ios:app",
         "android:app",
-        "web:shell"
+        "web:shell",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:foods",
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -4113,7 +4195,8 @@
       "en-US": "Weekly menu",
       "pt-BR": "Cardápio da semana",
       "destinos": [
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ]
     },
     "menu.skeletonBody": {
@@ -4128,7 +4211,9 @@
       "en-US": "This week's menu is empty",
       "pt-BR": "Cardápio da semana vazio",
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "android:menu",
+        "ios:menu"
       ]
     },
     "menu.placeholderBody": {
@@ -9814,7 +9899,9 @@
       "en-US": "No recipes yet",
       "pt-BR": "Nenhuma receita ainda",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "android:recipes",
+        "ios:recipes"
       ]
     },
     "recipes.placeholderBody": {
@@ -9837,7 +9924,9 @@
       "en-US": "No foods yet",
       "pt-BR": "Nenhum alimento cadastrado",
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods",
+        "ios:foods"
       ]
     },
     "foods.placeholderBody": {
@@ -9912,14 +10001,17 @@
     "nav.menuSection": {
       "en-US": "Menu",
       "pt-BR": "Cardápio",
-      "nota": "Seção de Alimentação (Cardápio · Receitas · Alimentos, APP-P-03).",
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, APP-P-03 e ALI-P-35).",
       "destinos": [
         "android:app",
         "ios:app",
         "web:shell",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "web:menu",
+        "android:menu",
+        "ios:menu"
       ]
     },
     "nav.more": {
@@ -9955,7 +10047,8 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ]
     },
     "navigation.customize": {
@@ -10821,8 +10914,13 @@
         "web:foods",
         "android:home",
         "ios:home",
-        "web:home"
-      ]
+        "web:home",
+        "android:app",
+        "ios:app",
+        "web:shell",
+        "web:menu"
+      ],
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário."
     },
     "addFood.title": {
       "en-US": "Add food",
@@ -11087,7 +11185,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "addFood.nothingFoundBody": {
@@ -11096,7 +11197,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "addFood.createRecipe": {
@@ -11117,7 +11221,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "addFood.recipeSubtitle": {
@@ -11325,7 +11432,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "foods.verified": {
@@ -11334,7 +11444,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "foods.favorite": {
@@ -11352,7 +11465,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "foods.all": {
@@ -11370,7 +11486,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "foods.emptyFamilyTitle": {
@@ -12006,7 +12125,10 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
       ]
     },
     "diary.editEntry": {
@@ -16374,6 +16496,1766 @@
         "ios:app",
         "web:shell"
       ]
+    },
+    "addFood.cameraTitle": {
+      "en-US": "Scan with the camera",
+      "pt-BR": "Ler com a câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraBody": {
+      "en-US": "The app uses the camera only to read the code's number. No image is stored or sent.",
+      "pt-BR": "O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraAllow": {
+      "en-US": "Use the camera",
+      "pt-BR": "Usar a câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraDenied": {
+      "en-US": "No access to the camera",
+      "pt-BR": "Sem acesso à câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraDeniedBody": {
+      "en-US": "To scan with the camera, allow access in the device settings. You can also type the code or search by name.",
+      "pt-BR": "Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.lowLight": {
+      "en-US": "It's dark. Turn on the flashlight to read the code.",
+      "pt-BR": "Está escuro. Ligue a lanterna para ler o código.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.flashlightOff": {
+      "en-US": "Turn off flashlight",
+      "pt-BR": "Desligar lanterna",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.onlyAdultsCreate": {
+      "en-US": "Only an adult in the family adds foods. Ask an adult to add this product, or search by name.",
+      "pt-BR": "Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.productFoundAt": {
+      "en-US": "{name} found",
+      "pt-BR": "{name} encontrado",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "foods.errorNameRequired": {
+      "en-US": "Enter the food name, up to 80 characters.",
+      "pt-BR": "Digite o nome do alimento, até 80 caracteres.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMacroRequired": {
+      "en-US": "Enter the amount in grams.",
+      "pt-BR": "Informe o valor em gramas.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMacrosOver100": {
+      "en-US": "Protein, carbs and fat add up to at most 100 g per 100 g.",
+      "pt-BR": "Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorPositive": {
+      "en-US": "Use a value greater than 0.",
+      "pt-BR": "Use um valor maior que 0.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorBarcode": {
+      "en-US": "A barcode has 8 to 14 digits.",
+      "pt-BR": "O código de barras tem de 8 a 14 números.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorBarcodeTaken": {
+      "en-US": "This barcode is already on a family food.",
+      "pt-BR": "Este código de barras já está num alimento da família.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.saved": {
+      "en-US": "Food saved.",
+      "pt-BR": "Alimento salvo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.deleted": {
+      "en-US": "Food deleted.",
+      "pt-BR": "Alimento excluído.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureAdded": {
+      "en-US": "Measure added.",
+      "pt-BR": "Medida adicionada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.allergensSaved": {
+      "en-US": "Allergens and diets saved.",
+      "pt-BR": "Alérgenos e dietas salvos.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.editFood": {
+      "en-US": "Edit food",
+      "pt-BR": "Editar alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.dietBadgeVegan": {
+      "en-US": "Vegan",
+      "pt-BR": "Vegano",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.dietBadgeVegetarian": {
+      "en-US": "Vegetarian",
+      "pt-BR": "Vegetariano",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureLine": {
+      "en-US": "{quantity} {measure}",
+      "pt-BR": "{quantity} {measure}",
+      "parametros": [
+        "quantity",
+        "measure"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.unitLabel": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureEquals": {
+      "en-US": "{measure} = {amount}",
+      "pt-BR": "{measure} = {amount}",
+      "parametros": [
+        "measure",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.notFound": {
+      "en-US": "This food is no longer in the catalog.",
+      "pt-BR": "Este alimento não está mais no catálogo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.loadMore": {
+      "en-US": "Load more",
+      "pt-BR": "Carregar mais",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorAdultRequired": {
+      "en-US": "Only an adult in the family can change the catalog.",
+      "pt-BR": "Só um adulto da família pode mudar o catálogo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu",
+        "android:menu",
+        "ios:menu"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorTooManyMeasures": {
+      "en-US": "This food already has 20 measures, the most allowed.",
+      "pt-BR": "Este alimento já tem 20 medidas, o máximo permitido.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorMeasureExists": {
+      "en-US": "This food already has this measure.",
+      "pt-BR": "Este alimento já tem essa medida.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorBaseFoodInactive": {
+      "en-US": "This item left the base catalog and can no longer be added.",
+      "pt-BR": "Este item saiu do catálogo base e não pode mais ser adicionado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorConcurrent": {
+      "en-US": "Someone changed this food at the same time. Try again.",
+      "pt-BR": "Alguém mudou este alimento ao mesmo tempo. Tente de novo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorGeneric": {
+      "en-US": "Couldn't finish. Try again.",
+      "pt-BR": "Não foi possível concluir. Tente de novo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.carbsShort": {
+      "en-US": "C {grams} g",
+      "pt-BR": "C {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.proteinShort": {
+      "en-US": "P {grams} g",
+      "pt-BR": "P {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.fatShort": {
+      "en-US": "F {grams} g",
+      "pt-BR": "G {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.itemMeta": {
+      "en-US": "{measure} · {amount} · {kcal} kcal",
+      "pt-BR": "{measure} · {amount} · {kcal} kcal",
+      "parametros": [
+        "measure",
+        "amount",
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureWithAmount": {
+      "en-US": "{measure} · {amount}",
+      "pt-BR": "{measure} · {amount}",
+      "parametros": [
+        "measure",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.detailNoteBase": {
+      "en-US": "{category} · base catalog",
+      "pt-BR": "{category} · catálogo base",
+      "parametros": [
+        "category"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.detailNoteFamily": {
+      "en-US": "{category} · {createdBy}",
+      "pt-BR": "{category} · {createdBy}",
+      "parametros": [
+        "category",
+        "createdBy"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMeasureName": {
+      "en-US": "Give the custom measure a name.",
+      "pt-BR": "Dê um nome à medida personalizada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.barcodeLine": {
+      "en-US": "Barcode {code}",
+      "pt-BR": "Código de barras {code}",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "diary.kcalToday": {
+      "en-US": "kcal today",
+      "pt-BR": "kcal hoje",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.dietWarning": {
+      "en-US": "Doesn't fit {member}'s {diet} diet",
+      "pt-BR": "Não combina com a dieta {diet} de {member}",
+      "parametros": [
+        "diet",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "web:menu",
+        "android:menu",
+        "ios:menu"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.date": {
+      "en-US": "Date",
+      "pt-BR": "Data",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.copyTo": {
+      "en-US": "Copy",
+      "pt-BR": "Copiar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.entryLoggedBy": {
+      "en-US": "{meal} · logged by {member} at {time}",
+      "pt-BR": "{meal} · registrado por {member} às {time}",
+      "parametros": [
+        "meal",
+        "member",
+        "time"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.youLower": {
+      "en-US": "you",
+      "pt-BR": "você",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.servingsCount": {
+      "en-US": "{count} servings",
+      "pt-BR": "{count} porções",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.oneServing": {
+      "en-US": "1 serving",
+      "pt-BR": "1 porção",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.entryRestored": {
+      "en-US": "Item restored.",
+      "pt-BR": "Item restaurado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "addFood.loggedOne": {
+      "en-US": "{name} logged in {meal}.",
+      "pt-BR": "{name} registrado no {meal}.",
+      "parametros": [
+        "name",
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "addFood.quickLimit": {
+      "en-US": "Enter 1 to 5,000 kcal.",
+      "pt-BR": "Informe de 1 a 5.000 kcal.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "addFood.macroLimit": {
+      "en-US": "Up to 500 g.",
+      "pt-BR": "Até 500 g.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "addFood.quantityInvalid": {
+      "en-US": "Enter a quantity greater than 0.",
+      "pt-BR": "Informe uma quantidade maior que 0.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "nutrition.unmarkFavorite": {
+      "en-US": "Remove from favorites",
+      "pt-BR": "Tirar dos favoritos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.gramsInvalid": {
+      "en-US": "Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.",
+      "pt-BR": "Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.macroRequired": {
+      "en-US": "Fill in at least one macro.",
+      "pt-BR": "Preencha pelo menos um macro.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.kcalInvalid": {
+      "en-US": "Enter 800 to 6,000 kcal.",
+      "pt-BR": "Informe de 800 a 6.000 kcal.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.removed": {
+      "en-US": "Target removed.",
+      "pt-BR": "Meta removida.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.saved": {
+      "en-US": "Target saved.",
+      "pt-BR": "Meta salva.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.removedEntry": {
+      "en-US": "Target removed",
+      "pt-BR": "Meta removida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "targets.changedBy": {
+      "en-US": "{date} · {member}",
+      "pt-BR": "{date} · {member}",
+      "parametros": [
+        "date",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
+    },
+    "diary.macroOf": {
+      "en-US": "{macro}: {consumed} of {target} g",
+      "pt-BR": "{macro}: {consumed} de {target} g",
+      "parametros": [
+        "macro",
+        "consumed",
+        "target"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): nome acessível da barra de cada macro no resumo (DEC-102)."
+    },
+    "diary.kcalOf": {
+      "en-US": "{consumed} of {target} kcal",
+      "pt-BR": "{consumed} de {target} kcal",
+      "parametros": [
+        "consumed",
+        "target"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): resumo compacto e selo de favorito em Adicionar alimento (DEC-102)."
+    },
+    "nutrition.favorite": {
+      "en-US": "Favorite",
+      "pt-BR": "Favorito",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): resumo compacto e selo de favorito em Adicionar alimento (DEC-102)."
+    },
+    "targets.healthNotice": {
+      "en-US": "The target is a starting point and does not replace the guidance of a health professional.",
+      "pt-BR": "A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-MACRO-001 C01 (ALI-P-15): aviso na meta definida à mão (DEC-102)."
+    },
+    "targets.lastChange": {
+      "en-US": "Last change: {date} · {member}",
+      "pt-BR": "Última alteração: {date} · {member}",
+      "parametros": [
+        "date",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-MACRO-003 C01: data e autor da última alteração (DEC-102)."
+    },
+    "restrictions.healthNotice": {
+      "en-US": "Warnings depend on the data entered for each food and do not replace medical guidance.",
+      "pt-BR": "Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-RESTRICAO-002 C03 (DEC-102)."
+    },
+    "recipes.minutes": {
+      "en-US": "{count} min",
+      "pt-BR": "{count} min",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.hours": {
+      "en-US": "{count} h",
+      "pt-BR": "{count} h",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.hoursMinutes": {
+      "en-US": "{hours} h {minutes} min",
+      "pt-BR": "{hours} h {minutes} min",
+      "parametros": [
+        "hours",
+        "minutes"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.perServingUnit": {
+      "en-US": "kcal per serving",
+      "pt-BR": "kcal por porção",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.containsFor": {
+      "en-US": "Contains {allergen} · {member}",
+      "pt-BR": "Contém {allergen} · {member}",
+      "parametros": [
+        "allergen",
+        "member"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.macroLine": {
+      "en-US": "P {protein} g · C {carbs} g · F {fat} g",
+      "pt-BR": "P {protein} g · C {carbs} g · G {fat} g",
+      "parametros": [
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.unmarkFavorite": {
+      "en-US": "Remove from favorites",
+      "pt-BR": "Tirar das favoritas",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.deleteBodyPlain": {
+      "en-US": "Menus already planned don't change, and diary entries keep their values.",
+      "pt-BR": "Os cardápios já planejados não mudam, e os registros do diário guardam os valores.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.saved": {
+      "en-US": "Recipe saved.",
+      "pt-BR": "Receita salva.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.nameRequired": {
+      "en-US": "Enter the recipe name, up to 80 characters.",
+      "pt-BR": "Digite o nome da receita, até 80 caracteres.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.servingsInvalid": {
+      "en-US": "Enter 1 to 50 servings.",
+      "pt-BR": "Informe de 1 a 50 porções.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.prepInvalid": {
+      "en-US": "Enter 1 to 600 minutes.",
+      "pt-BR": "Informe de 1 a 600 minutos.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.ingredientPerServing": {
+      "en-US": "Per serving: {amount} · {kcal} kcal · C {carbs} g · P {protein} g · F {fat} g",
+      "pt-BR": "Por porção: {amount} · {kcal} kcal · C {carbs} g · P {protein} g · G {fat} g",
+      "parametros": [
+        "amount",
+        "kcal",
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.ingredientValues": {
+      "en-US": "{amount} = {kcal} kcal · C {carbs} g · P {protein} g · F {fat} g",
+      "pt-BR": "{amount} = {kcal} kcal · C {carbs} g · P {protein} g · G {fat} g",
+      "parametros": [
+        "amount",
+        "kcal",
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.removeIngredient": {
+      "en-US": "Remove from the recipe",
+      "pt-BR": "Tirar da receita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.foodLine": {
+      "en-US": "{source} · {amount} · {kcal} kcal",
+      "pt-BR": "{source} · {amount} · {kcal} kcal",
+      "parametros": [
+        "source",
+        "amount",
+        "kcal"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.familyCatalog": {
+      "en-US": "Family",
+      "pt-BR": "Da família",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.duplicateIngredient": {
+      "en-US": "This food is already in the recipe.",
+      "pt-BR": "Este alimento já está na receita.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.notFound": {
+      "en-US": "This recipe is no longer in the family.",
+      "pt-BR": "Esta receita não está mais na família.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.mealsLine": {
+      "en-US": "For {meals}",
+      "pt-BR": "Para {meals}",
+      "parametros": [
+        "meals"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.chooseIngredient": {
+      "en-US": "Choose the ingredient",
+      "pt-BR": "Escolha o ingrediente",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.saveChanges": {
+      "en-US": "Save",
+      "pt-BR": "Salvar",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.newRecipeTitle": {
+      "en-US": "New recipe",
+      "pt-BR": "Nova receita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "foods.errorInRecipes": {
+      "en-US": "This food is in the recipes {names}. Take it out of them before deleting.",
+      "pt-BR": "Este alimento está nas receitas {names}. Tire-o delas antes de excluir.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02): RN-ALI-ALIMENTO-010 (DEC-103)."
+    },
+    "recipes.partialNote": {
+      "en-US": "* Partial: some ingredient does not inform this value.",
+      "pt-BR": "* Parcial: algum ingrediente não informa este dado.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "recipes.mealGroup": {
+      "en-US": "Meal",
+      "pt-BR": "Refeição",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
+    },
+    "menu.rangeSameMonth": {
+      "en-US": "{month} {start} to {end}",
+      "pt-BR": "{start} a {end} de {month}",
+      "parametros": [
+        "start",
+        "end",
+        "month"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeTwoMonths": {
+      "en-US": "{startMonth} {start} to {endMonth} {end}",
+      "pt-BR": "{start} de {startMonth} a {end} de {endMonth}",
+      "parametros": [
+        "start",
+        "startMonth",
+        "end",
+        "endMonth"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeShortSameMonth": {
+      "en-US": "{month} {start} to {end}",
+      "pt-BR": "{start} a {end} {month}",
+      "parametros": [
+        "start",
+        "end",
+        "month"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu",
+        "web:recipes",
+        "android:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeShortTwoMonths": {
+      "en-US": "{startMonth} {start} to {endMonth} {end}",
+      "pt-BR": "{start} {startMonth} a {end} {endMonth}",
+      "parametros": [
+        "start",
+        "startMonth",
+        "end",
+        "endMonth"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu",
+        "web:recipes",
+        "android:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.dayGroup": {
+      "en-US": "{when}, {day}",
+      "pt-BR": "{when}, {day}",
+      "parametros": [
+        "when",
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noMealsDay": {
+      "en-US": "No meals planned for this day.",
+      "pt-BR": "Sem refeições planejadas neste dia.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noMenuToday": {
+      "en-US": "There is no menu for today yet.",
+      "pt-BR": "Ainda não há cardápio para hoje.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.openWeek": {
+      "en-US": "See the week",
+      "pt-BR": "Ver a semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.todayMenu": {
+      "en-US": "Today's menu",
+      "pt-BR": "Cardápio de hoje",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetTitle": {
+      "en-US": "{name}'s {macro} target not met",
+      "pt-BR": "Meta de {macro} de {name} não atendida",
+      "parametros": [
+        "macro",
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetBody": {
+      "en-US": "{name}'s {macro} target was at {percent}% on {day}.",
+      "pt-BR": "A meta de {macro} de {name} ficou em {percent}% em {day}.",
+      "parametros": [
+        "macro",
+        "name",
+        "percent",
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetHint": {
+      "en-US": "Add more recipes or adjust the target.",
+      "pt-BR": "Cadastre mais receitas ou ajuste a meta.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.moreDaysNotMet": {
+      "en-US": "{count} more days with a target out of range.",
+      "pt-BR": "Mais {count} dias com meta fora da faixa.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noTargetsTitle": {
+      "en-US": "Nobody in the family has a target",
+      "pt-BR": "Ninguém da família tem meta",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noTargetsBody": {
+      "en-US": "The menu uses 1 serving for everyone and there is no coverage to compute.",
+      "pt-BR": "O cardápio usa 1 porção para cada um e não há cobertura a calcular.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.setTargets": {
+      "en-US": "Daily macro targets",
+      "pt-BR": "Metas diárias de macros",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesForMeal": {
+      "en-US": "There are no recipes for {meal}: the meal was left empty.",
+      "pt-BR": "Não há receitas para {meal}: a refeição ficou vazia.",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.repeatedRecipes": {
+      "en-US": "There are few recipes to vary: some repeat more than twice in the week.",
+      "pt-BR": "Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.restrictionsLimited": {
+      "en-US": "Most limiting: {restrictions}.",
+      "pt-BR": "Mais limitaram: {restrictions}.",
+      "parametros": [
+        "restrictions"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesTitle": {
+      "en-US": "Recipes are needed",
+      "pt-BR": "É preciso cadastrar receitas",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesBody": {
+      "en-US": "The menu uses the family recipes. Add at least one to generate it.",
+      "pt-BR": "O cardápio usa as receitas da família. Cadastre pelo menos uma para gerar.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.newRecipe": {
+      "en-US": "New recipe",
+      "pt-BR": "Nova receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceApproved": {
+      "en-US": "Replace the approved menu",
+      "pt-BR": "Substituir o cardápio aprovado",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceApprovedHint": {
+      "en-US": "The current menu is discarded and the new one starts as a draft.",
+      "pt-BR": "O cardápio de agora é descartado e o novo nasce em rascunho.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceWeekTitle": {
+      "en-US": "Replace the menu of {range}?",
+      "pt-BR": "Substituir o cardápio de {range}?",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceWeekBody": {
+      "en-US": "The current menu is discarded and the copy starts as a draft.",
+      "pt-BR": "O cardápio de agora é descartado e a cópia nasce em rascunho.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replace": {
+      "en-US": "Replace",
+      "pt-BR": "Substituir",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekRepeated": {
+      "en-US": "Week repeated on {range}.",
+      "pt-BR": "Semana repetida em {range}.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noPastWeeks": {
+      "en-US": "No previous week with a menu.",
+      "pt-BR": "Nenhuma semana anterior com cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealSaved": {
+      "en-US": "Meal saved.",
+      "pt-BR": "Refeição salva.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealCleared": {
+      "en-US": "The meal was left empty.",
+      "pt-BR": "A refeição ficou vazia.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealRepeated": {
+      "en-US": "Meal repeated on {count} day.",
+      "pt-BR": "Refeição repetida em {count} dia.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealRepeatedPlural": {
+      "en-US": "Meal repeated on {count} days.",
+      "pt-BR": "Refeição repetida em {count} dias.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.repeatInDaysPlural": {
+      "en-US": "Repeat on {count} days",
+      "pt-BR": "Repetir em {count} dias",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.generated": {
+      "en-US": "Menu of {range} generated as a draft.",
+      "pt-BR": "Cardápio de {range} gerado em rascunho.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.chooseRecipe": {
+      "en-US": "Choose the recipe",
+      "pt-BR": "Escolher a receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.searchRecipes": {
+      "en-US": "Search recipe",
+      "pt-BR": "Buscar receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.incompatibleTitle": {
+      "en-US": "Use “{recipe}” for {meal}?",
+      "pt-BR": "Usar “{recipe}” no {meal}?",
+      "parametros": [
+        "recipe",
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.incompatibleMeal": {
+      "en-US": "The recipe is for {meals}: the category does not match {meal}.",
+      "pt-BR": "A receita é de {meals}: a categoria não combina com o {meal}.",
+      "parametros": [
+        "meals",
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.useAnyway": {
+      "en-US": "Use anyway",
+      "pt-BR": "Usar mesmo assim",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.manualServing": {
+      "en-US": "set by hand",
+      "pt-BR": "ajustada à mão",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.memberServing": {
+      "en-US": "{name}: {count} {unit}",
+      "pt-BR": "{name}: {count} {unit}",
+      "parametros": [
+        "name",
+        "count",
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.save": {
+      "en-US": "Save",
+      "pt-BR": "Salvar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealNotFound": {
+      "en-US": "This meal is no longer in the menu.",
+      "pt-BR": "Esta refeição não está mais no cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorPastWeek": {
+      "en-US": "Past week: read only.",
+      "pt-BR": "Semana passada: só consulta.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorMenuExists": {
+      "en-US": "The week already has a menu. Confirm the replacement.",
+      "pt-BR": "A semana já tem cardápio. Confirme a substituição.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorGeneric": {
+      "en-US": "Could not save. Try again.",
+      "pt-BR": "Não foi possível salvar. Tente de novo.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.loggedPlanned": {
+      "en-US": "Logged from the menu.",
+      "pt-BR": "Registrado do cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.macroBarLabel": {
+      "en-US": "Protein {protein}%, carbs {carbs}%, fat {fat}%",
+      "pt-BR": "Proteína {protein}%, carboidrato {carbs}%, gordura {fat}%",
+      "parametros": [
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.dayIsToday": {
+      "en-US": "{day} · today",
+      "pt-BR": "{day} · hoje",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekLine": {
+      "en-US": "{range} · {status}",
+      "pt-BR": "{range} · {status}",
+      "parametros": [
+        "range",
+        "status"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.servingChip": {
+      "en-US": "{name}, {count} {unit}",
+      "pt-BR": "{name}, {count} {unit}",
+      "parametros": [
+        "name",
+        "count",
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekOf": {
+      "en-US": "Week of {range}",
+      "pt-BR": "Semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "recipes.inMenuEditNote": {
+      "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",
+      "pt-BR": "Esta receita está no cardápio de {range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), RF-ALI-RECEITA-004 C02 e RN-ALI-RECEITA-006 (DEC-105)."
+    },
+    "about.licenseTitle": {
+      "en-US": "License",
+      "pt-BR": "Licença",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Título da tela com o texto completo de uma licença (estado `licencaDetalhe` do protótipo SobreApp)."
+    },
+    "about.offName": {
+      "en-US": "Open Food Facts",
+      "pt-BR": "Open Food Facts",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome da fonte; não se traduz (RN-IDF-SOBRE-006)."
+    },
+    "about.usdaName": {
+      "en-US": "USDA FoodData Central",
+      "pt-BR": "USDA FoodData Central",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome da fonte; não se traduz (RN-IDF-SOBRE-006)."
     }
   }
 }

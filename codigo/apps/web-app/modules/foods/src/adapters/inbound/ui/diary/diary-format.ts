@@ -1,0 +1,131 @@
+// Words and numbers of the diary screens in the UI language: meal names, the day title, an entry's line, the
+// restriction warnings (the service sends codes) and the summary values (RN-ALI-DIARIO-003).
+
+import { uiLocale } from '@mfp/web-navigation';
+import { effectiveKcal, type DiaryEntry, type FoodDiary, type Meal, type Targets } from '../../../../domain/diary.ts';
+import type { Macros } from '../../../../domain/food.ts';
+import { MEASURE_KINDS, UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
+import { allergenName, dietName, lower, num } from '../format.ts';
+import { t } from '../texts.ts';
+
+const lang = () => uiLocale();
+
+export const mealName = (meal: Meal): string =>
+  ({ breakfast: t.nutrition.breakfast, lunch: t.nutrition.lunch, afternoon_snack: t.nutrition.afternoonSnack, dinner: t.nutrition.dinner, late_snack: t.nutrition.lateSnack })[meal];
+
+/** Whole kilocalories with the thousands separator ("1.247"). */
+export const kcal = (value: number) => num(Math.round(value), 0);
+
+/** "Hoje", "Ontem", "Amanhã" or the weekday ("Quinta"), and the long date under it ("sábado, 12 de dezembro"). */
+export function dayTitle(date: string, today: string): { title: string; subtitle: string } {
+  const d = new Date(`${date}T12:00:00Z`);
+  const long = new Intl.DateTimeFormat(lang(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+  const diff = Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86_400_000);
+  const named = diff === 0 ? t.nutrition.today : diff === -1 ? t.nutrition.yesterday : diff === 1 ? t.nutrition.tomorrow : null;
+  if (named) return { title: named, subtitle: long };
+  const weekday = new Intl.DateTimeFormat(lang(), { weekday: 'long', timeZone: 'UTC' }).format(d);
+  return { title: weekday.charAt(0).toLocaleUpperCase(lang()) + weekday.slice(1), subtitle: long };
+}
+
+/** "Ontem" or "Quinta, 10 dez" (copy sources). */
+export function shortDay(date: string, today: string): string {
+  const named = dayTitle(date, today);
+  if (named.title === t.nutrition.yesterday || named.title === t.nutrition.today) return named.title;
+  const d = new Date(`${date}T12:00:00Z`);
+  const text = new Intl.DateTimeFormat(lang(), { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d).replace('.', '');
+  return text.charAt(0).toLocaleUpperCase(lang()) + text.slice(1).replace('-feira', '');
+}
+
+/** Hour of a record in the UI language ("7:42"). */
+export const timeOf = (iso: string) => new Intl.DateTimeFormat(lang(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+
+/** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
+function plural(name: string): string {
+  if (name.includes(' ')) return name;
+  if (lang() === 'en-US') return /s$/.test(name) ? name : `${name}s`;
+  if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
+  if (/[rzs]$/.test(name)) return /s$/.test(name) ? name : `${name}es`;
+  if (/l$/.test(name)) return name.replace(/l$/, 'is');
+  return `${name}s`;
+}
+
+/** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
+export function measureLabel(measureName: string | undefined, quantity: number | undefined): string {
+  if (!measureName) return '';
+  const many = quantity !== undefined && quantity !== 1;
+  if (measureName === 'serving') return many ? lower(t.nutrition.servings) : t.nutrition.serving;
+  const kind = MEASURE_KINDS.find((k) => k.id === measureName);
+  if (kind) {
+    const name = lower(kind[lang()]);
+    return many ? plural(name) : name;
+  }
+  const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
+  if (universal) return universal.id === 'gram' ? 'g' : universal.id === 'milliliter' ? 'mL' : lower(universal[lang()]);
+  return measureName;
+}
+
+/** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
+export function entryMeta(entry: Pick<DiaryEntry, 'kind' | 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit'>): string {
+  if (entry.kind === 'quick') return '';
+  const q = entry.quantity ?? 1;
+  const unit = measureLabel(entry.measureName, q);
+  const main = unit === 'g' || unit === 'mL' ? `${num(q, 2)} ${unit}` : `${num(q, 2)} ${unit}`.trim();
+  const parts = [main];
+  if (entry.kind === 'planned') parts.push(t.diary.fromMenu);
+  else if (entry.baseAmount !== undefined && unit !== 'g' && unit !== 'mL') parts.push(`${num(entry.baseAmount, 0)} ${entry.baseUnit ?? 'g'}`);
+  return parts.join(' · ');
+}
+
+/** Restriction warning of an entry, in words (codes `allergen:<id>` and `diet:<id>` from the service). */
+export function warningText(code: string, memberName: string): string {
+  const [kind, id = ''] = code.split(':');
+  if (kind === 'allergen') return t.diary.allergyWarning(lower(allergenName(id)), memberName);
+  if (kind === 'diet') return t.diary.dietWarning(lower(dietName(id)), memberName);
+  return code;
+}
+
+/** Banner of a warned entry: "Paçoca: Contém amendoim, que está nas alergias de Lia. O aviso apareceu ao registrar…". */
+export function warningNote(entryName: string, code: string, memberName: string): string {
+  const [kind, id = ''] = code.split(':');
+  if (kind === 'allergen') return t.diary.allergyNote(entryName, lower(allergenName(id)), memberName);
+  return `${entryName}: ${warningText(code, memberName)}.`;
+}
+
+/** "1,5 porções · Planejado" of a planned meal on a future day. */
+/** "1,25 porção" of the menu strip and the snackbar. */
+export const plannedPortion = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)}`;
+export const plannedMeta = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)} · ${t.diary.planned}`;
+
+export interface SummaryNumbers {
+  readonly target: number | null;
+  readonly consumed: number;
+  readonly remaining: number | null;
+  readonly over: boolean;
+}
+
+export function summaryNumbers(diary: Pick<FoodDiary, 'targets' | 'totals'>): SummaryNumbers {
+  const target = effectiveKcal(diary.targets);
+  const consumed = Math.round(diary.totals.kcal);
+  const remaining = target === null ? null : target - consumed;
+  return { target, consumed, remaining, over: remaining !== null && remaining < 0 };
+}
+
+export interface MacroLine {
+  readonly kind: 'carbs' | 'protein' | 'fat';
+  readonly label: string;
+  readonly short: string;
+  readonly consumed: number;
+  readonly target: number;
+}
+
+/** One line per macro the target defines (RN-ALI-MACRO-002: a partial target shows only its macros). */
+export function macroLines(targets: Targets | null, totals: Macros): MacroLine[] {
+  if (!targets) return [];
+  const rows: MacroLine[] = [];
+  if (targets.carbsG !== null) rows.push({ kind: 'carbs', label: t.nutrition.carbs, short: t.nutrition.carbs.charAt(0), consumed: totals.carbsG, target: targets.carbsG });
+  if (targets.proteinG !== null) rows.push({ kind: 'protein', label: t.nutrition.protein, short: t.nutrition.protein.charAt(0), consumed: totals.proteinG, target: targets.proteinG });
+  if (targets.fatG !== null) rows.push({ kind: 'fat', label: t.nutrition.fat, short: t.nutrition.fat.charAt(0), consumed: totals.fatG, target: targets.fatG });
+  return rows;
+}
+
+export const macroPercent = (m: MacroLine) => (m.target > 0 ? (m.consumed / m.target) * 100 : 0);

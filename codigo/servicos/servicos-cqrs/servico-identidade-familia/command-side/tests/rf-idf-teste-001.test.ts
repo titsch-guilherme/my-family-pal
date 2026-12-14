@@ -4,6 +4,7 @@ import { TEST_ACCOUNT_KEY_HEADER, isTestAccountEmail } from '@mfp/contracts';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { MemoryIdentityRepository } from '../src/adapters/outbound/memory/memory-identity-repository.ts';
+import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
 import { MemoryTestAccountDirectory } from '../src/adapters/outbound/memory/memory-test-account-directory.ts';
 import { MAX_TEST_ACCOUNTS } from '../src/application/test-accounts.ts';
 import { buildApp } from '../src/main/app.ts';
@@ -92,6 +93,20 @@ describe('RF-IDF-TESTE-001: criar conta de teste por API', () => {
   });
 });
 
+describe('RF-IDF-TESTE-002: a conta de teste é uma conta como as outras', () => {
+  it('[RF-IDF-TESTE-002] C03 Sessão igual à de qualquer conta: a conta de teste usa os mesmos comandos, com a família e o papel de qualquer conta', async () => {
+    const h = await harness();
+    const account = await h.create();
+    await h.as(account.userId, account.email, 'RegisterUserAccount', { termsVersion: TERMS });
+    const created = await h.as(account.userId, account.email, 'CreateFamily', { name: 'Família de Teste' });
+    const family = h.repo.families.get(created.familyId as string);
+    expect(family?.name).toBe('Família de Teste');
+    // Who creates the family is its administrator, test account or not.
+    expect(family?.members.map((member) => ({ id: member.memberId, role: member.role, userId: member.userId }))).toEqual([{ id: created.memberId, role: 'admin', userId: account.userId }]);
+    expect((await h.repo.getUser(account.userId))?.email).toBe(account.email);
+  });
+});
+
 describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   it('com o toggle desligado, criar e apagar respondem 403 mesmo com a chave certa (RN-IDF-TESTE-004)', async () => {
     const h = await harness({ enabled: false });
@@ -111,7 +126,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   });
 
   it('prod recusa subir com a capacidade ligada, e a configuração exige chave longa e o pool', () => {
-    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' };
+    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' };
     expect(() => loadConfig({ ...base, SERVICE_ENV: 'prod', TEST_ACCOUNTS: 'enabled' })).toThrow(/refused in prod/);
     expect(loadConfig({ ...base, SERVICE_ENV: 'prod' }).testAccounts).toBeUndefined();
     expect(loadConfig({ ...base, SERVICE_ENV: 'dev' }).testAccounts).toBeUndefined();
@@ -125,7 +140,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   });
 
   it('na partida da Lambda a chave é lida do Secrets Manager, e sem a chave lida a rota não sobe', async () => {
-    const config = loadConfig({ STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' });
+    const config = loadConfig({ STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' });
     const asked: string[] = [];
     const loaded = await withTestAccountKey(config, async (id) => (asked.push(id), KEY));
     expect(asked).toEqual(['arn:secret']);
@@ -139,7 +154,13 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
 
   it('mesmo com a configuração forçada, o container de prod não monta a capacidade', async () => {
     // A composição da AWS (a da Lambda), com as peças de fora injetadas só para ela montar sem DynamoDB nem KMS.
-    const aws = { repo: new MemoryIdentityRepository(), idempotencyStore: new InMemoryIdempotencyStore(), sealer: { seal: async (token: string) => token } };
+    const aws = {
+      repo: new MemoryIdentityRepository(),
+      idempotencyStore: new InMemoryIdempotencyStore(),
+      sealer: { seal: async (token: string) => token },
+      passwordAccounts: new MemoryPasswordAccounts(),
+      codeRequestCounter: new MemoryCodeRequestCounter(),
+    };
     const container = await createContainer({ ...testConfig, env: 'prod', testAccounts: { key: KEY, directory: 'memory', userPoolId: undefined } }, aws);
     expect(container.testAccounts).toBeUndefined();
     // Fora de prod, a mesma composição recusa o diretório em memória: ele só existe em main/local.ts (ADR-0067).

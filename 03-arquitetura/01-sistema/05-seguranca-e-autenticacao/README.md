@@ -22,7 +22,7 @@ ADRs: [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.
 | Item | Proposta |
 |---|---|
 | Provedor | **Amazon Cognito User Pool**, um por ambiente (`mfp-prod-users`, `mfp-dev-users`), na conta do ambiente |
-| Login | Somente **Google** como IdP federado (OIDC). Sem senha própria, sem cadastro por e-mail. Um cliente OAuth do Google por ambiente, com redirect `https://auth.<domínio-do-ambiente>/oauth2/idpresponse`. Managed login em aba do navegador aceito (PQ-060). Contas nativas com e-mail e senha e vínculo de contas: backlog (PQ-059), direção no [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#contas-nativas-e-vínculo-de-contas--direção-para-o-backlog-pq-059-não-implementado) |
+| Login | **Google** como IdP federado (OIDC) e, atrás do toggle `auth.password-sign-in.enabled`, **e-mail e senha** no mesmo pool (autocadastro decidido pelo `PreSignUp`, código por e-mail, `USER_PASSWORD_AUTH`, vínculo do Google ao usuário nativo confirmado), em dev e prod: [ADR-0071](../02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md) (aprovado em 2026-12-14). Um cliente OAuth do Google por ambiente, com redirect `https://auth.<domínio-do-ambiente>/oauth2/idpresponse`. Managed login em aba do navegador aceito para o Google (PQ-060). Criar senha para usuário Google: backlog (PQ-059, [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.md#contas-nativas-e-vínculo-de-contas--direção-para-o-backlog-pq-059-não-implementado)) |
 | Domínio | Login gerenciado do Cognito em domínio próprio: `auth.my-family-pal.com` (prod) e `auth.dev.my-family-pal.com` (dev). Certificado ACM em `us-east-1` |
 | Fluxo | OAuth 2.0 **Authorization Code + PKCE** em todos os clientes (clientes públicos, sem client secret) |
 | App clients | Um por plataforma: `android`, `ios`, `web-app`. Permite revogar, medir e ajustar callbacks por plataforma |
@@ -43,7 +43,7 @@ ADRs: [ADR-0015](../02-decisoes-adr/0015-identidade-cognito-com-google-federado.
 Armazenamento no cliente:
 - **Android**: armazenamento cifrado com chave no Android Keystore.
 - **iOS**: Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`).
-- **web-app**: access token só em memória. Refresh token em cookie `HttpOnly; Secure; SameSite=Strict; Path=/api/auth` emitido por um pequeno endpoint *token handler* em `/api/auth/*` (mesmo domínio, rotas sem autorizador JWT porque autenticam pelo cookie), nunca em `localStorage`. Alternativa mais simples (refresh em memória, novo login a cada recarga) — ver pergunta 2.
+- **web-app**: access token só em memória. Refresh token em cookie `HttpOnly; Secure; SameSite=Strict; Path=/api/auth` emitido por um pequeno endpoint *token handler* em `/api/auth/*` (mesmo domínio, rotas sem autorizador JWT porque autenticam pelo cookie), nunca em `localStorage`. Adotado em 2026-12-14 (PQ-062, DEC-300): rotas `POST /api/auth/v1/{token,refresh,logout}`; a alternativa de refresh só em memória foi descartada.
 
 ### Escopos (resource servers do Cognito)
 
@@ -171,7 +171,7 @@ Diagrama: página 3 de [`../01-contexto-e-visao-geral/diagramas/arquitetura-macr
 ## Perguntas em aberto
 
 1. ~~Plano do Cognito (Essentials) e custo por MAU estão aceitos?~~ **Respondida (PQ-061, 2026-12-07):** Essentials aceito.
-2. (PQ-062) web-app: adotar o *token handler* (cookie `HttpOnly` para o refresh token) já no MVP ou aceitar novo login a cada recarga de página?
+2. (PQ-062) web-app: adotar o *token handler* (cookie `HttpOnly` para o refresh token) já no MVP ou aceitar novo login a cada recarga de página? **Respondida (PQ-062, 2026-12-14, DEC-300 a DEC-304):** token handler já, em `/api/auth/v1/*`; motivo: com a sessão só em memória, abrir qualquer endereço do `/app` (deep link, aba nova, F5) manda o usuário já autenticado para o login.
 3. ~~O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente?~~ **Respondida (PQ-026, 2026-12-07):** sim, com as mesmas restrições da interface (seção 2).
 4. ~~Dados de saúde de um adulto são visíveis para os outros adultos da família?~~ **Respondida (PQ-028/PQ-144, 2026-12-07):** sim, todos os adultos veem e editam os dados uns dos outros, inclusive medidas (seção 2).
 5. (PQ-063, adiada pelo responsável em 2026-12-07) Quem são os usuários do backoffice e como entram (usuários no pool com MFA ou federação com IdP corporativo)?

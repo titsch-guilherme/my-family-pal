@@ -1,0 +1,46 @@
+// @vitest-environment jsdom
+import { cleanup, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { click, family, formReady, heading, renderFoods, type } from './harness.tsx';
+
+afterEach(cleanup);
+
+describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
+  it('[RF-ALI-ALIMENTO-005] C01 Cadastro válido', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    type('Nome', 'Pão da padaria da esquina');
+    type('Proteína', '8');
+    type('Carboidrato', '50');
+    type('Gordura', '3');
+    await click('Salvar');
+    await waitFor(() => expect(family(h.state, 'Pão da padaria da esquina')).toBeTruthy());
+    // Calories were not typed: 50×4 + 8×4 + 3×9.
+    expect(family(h.state, 'Pão da padaria da esquina')!.per100).toEqual({ kcal: 259, proteinG: 8, carbsG: 50, fatG: 3 });
+    expect(await screen.findByText('Alimento salvo.')).toBeTruthy();
+  });
+
+  it('[RF-ALI-ALIMENTO-005] C02 Dados obrigatórios ausentes', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    type('Proteína', '8');
+    type('Gordura', '3');
+    await click('Salvar');
+    expect(await screen.findByText('Digite o nome do alimento, até 80 caracteres.')).toBeTruthy();
+    expect(screen.getByText('Informe o valor em gramas.')).toBeTruthy();
+    expect(screen.getByLabelText('Carboidrato').getAttribute('aria-invalid')).toBe('true');
+    expect(h.calls.createFood).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-ALIMENTO-005] C03 Valores impossíveis', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    type('Nome', 'Erro de digitação');
+    type('Proteína', '40');
+    type('Carboidrato', '50');
+    type('Gordura', '20');
+    await click('Salvar');
+    expect(await screen.findByText('Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.')).toBeTruthy();
+    expect(h.calls.createFood).not.toHaveBeenCalled();
+  });
+});

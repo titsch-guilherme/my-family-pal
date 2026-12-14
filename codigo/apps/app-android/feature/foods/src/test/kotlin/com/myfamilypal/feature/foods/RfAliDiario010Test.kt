@@ -1,0 +1,35 @@
+package com.myfamilypal.feature.foods
+
+import com.myfamilypal.feature.foods.domain.Meal
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class RfAliDiario010Test : FoodsScreenTest() {
+    private fun snack() = s.world.state.diary.entries.filter { it.memberId == "guilherme" && it.date == s.world.state.diary.today && it.entry.meal == Meal.AfternoonSnack }
+
+    @Test
+    fun `(RF-ALI-DIARIO-010) C01 Copiar o café da manhã de ontem`() {
+        s.diary(date = "2026-12-12")
+        s.copyFrom("Ontem · Lanche da tarde", meal = 2)
+        s.exists("2 itens copiados para o lanche da tarde.")
+        assertTrue(snack().any { it.entry.name == "Granola" })
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-010) C02 Refeição de destino já tem itens`() {
+        s.diary()
+        val before = snack().size
+        s.copyFrom("Ontem · Lanche da tarde", meal = 2)
+        assertEquals(before + 2, snack().size)
+        s.exists("Maçã")
+        s.exists("Iogurte natural integral")
+    }
+}
+
+/** Opens "Copiar de outro dia" of the [meal]-th meal of the day and picks [source]. */
+internal fun FoodsScreens.copyFrom(source: String, meal: Int) {
+    clickAt("Copiar de outro dia", meal)
+    exists("Copiar para o lanche da tarde de hoje")
+    click(source, substring = true)
+}

@@ -38,6 +38,9 @@
     <string name="navigation_restore_confirm">Restaurar</string>
     <string name="navigation_saved">Ordem da navegação salva</string>
     <string name="navigation_drag_handle">Arrastar %1$s</string>
+
+    <string name="nav_diary">Diário</string>
+
     <string name="navigation_home_shortcuts_title">Atalhos no Início</string>
     <string name="navigation_home_shortcuts_limit">Até 4 atalhos</string>
 </resources>

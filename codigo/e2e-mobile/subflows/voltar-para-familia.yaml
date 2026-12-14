@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: voltar de uma tela interna para a lista da Família
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000

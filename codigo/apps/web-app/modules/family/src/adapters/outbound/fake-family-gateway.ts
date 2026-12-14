@@ -215,6 +215,8 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
             : null,
         guardianOf: family && member && isGuardian(member) ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [],
         termsAcceptedVersion: 'terms-0.1+privacy-0.1',
+        // Sample family: accepted on December 8, 2026 (the prototype's "today", SobreApp `inicio`).
+        termsAcceptedAt: '2026-12-08T14:00:00.000Z',
       };
       return context;
     },
@@ -303,7 +305,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       };
       state.families.set(family.familyId, family);
       user.familyId = family.familyId;
-      return { familyId: family.familyId };
+      return { familyId: family.familyId, memberId: family.members[0]!.memberId };
     },
     async renameFamily(familyId, rawName) {
       await wait();

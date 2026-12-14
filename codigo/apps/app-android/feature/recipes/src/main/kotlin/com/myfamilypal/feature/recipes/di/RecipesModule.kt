@@ -2,9 +2,11 @@ package com.myfamilypal.feature.recipes.di
 
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.feature.recipes.adapters.inbound.RecipeDetailRoute
+import com.myfamilypal.feature.recipes.adapters.inbound.RecipeFormRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesRoute
-import com.myfamilypal.feature.recipes.application.ListRecipes
-import com.myfamilypal.feature.recipes.domain.RecipeRepository
+import com.myfamilypal.feature.recipes.application.RecipesUseCases
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -14,15 +16,17 @@ import dagger.multibindings.IntoSet
 @Module
 @InstallIn(SingletonComponent::class)
 object RecipesModule {
-    // A porta de saída é ligada pelo :app (ADR-0051): simulada só na variante mock; sem serviço ainda, vazia em dev e prod,
-    // onde o destino fica escondido.
+    // The outbound port is bound by :app (ADR-0051): in memory only in the mock variant, HTTP in dev and prod.
 
     @Provides
-    fun provideListRecipes(repository: RecipeRepository) = ListRecipes(repository)
+    fun provideRecipesUseCases(gateway: RecipesGateway) = RecipesUseCases(gateway)
 
     @Provides
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Recipes> { RecipesRoute() }
+        scope.entry<MfpRoute.RecipeDetail> { RecipeDetailRoute(it.recipeId) }
+        scope.entry<MfpRoute.RecipeCreate> { RecipeFormRoute(null) }
+        scope.entry<MfpRoute.RecipeEdit> { RecipeFormRoute(it.recipeId) }
     }
 }

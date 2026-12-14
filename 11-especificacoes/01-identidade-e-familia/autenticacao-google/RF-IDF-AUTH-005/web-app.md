@@ -7,7 +7,7 @@ rf: RF-IDF-AUTH-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: c7127b3e2109f805
+base: e9b2aea3b441aba3
 atualizado: 2026-12-13
 ---
 
@@ -134,9 +134,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Usuário que já participa de uma família | cobre | Unitário, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
+| C01 Usuário que já participa de uma família | cobre | Mockado, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
 | C02 Login iniciado pelo aceite de convite | cobre | Mockado, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
-| C03 Usuário sem família e sem convite | cobre | Unitário, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
+| C03 Usuário sem família e sem convite | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-005.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-005] <título do cenário>`, para `grep -r RF-IDF-AUTH-005 codigo/` achar todos.
 
@@ -158,7 +158,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` |
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
 | RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -188,4 +188,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | status em implementação → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | status a atualizar → implementada |  |

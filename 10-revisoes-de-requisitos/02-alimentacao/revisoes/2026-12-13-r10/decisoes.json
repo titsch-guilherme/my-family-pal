@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-13-r10",
+  "gerado_em": "2026-12-13T22:34:41",
+  "exportado_em": "2026-12-14T03:19:27Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 03:19 UTC (\"aprovado\", em resposta à versão standalone da r10 publicada como artefato).",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0952bf9df3a75eba",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b75fabfbc27ad803",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72ef174f5c6f9414",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "50b0e982590fa029",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2a95cedab8a7437f",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1ff9a10527704543",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4d0241429c31f748",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe4279c265ab12c9",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    }
+  }
+}

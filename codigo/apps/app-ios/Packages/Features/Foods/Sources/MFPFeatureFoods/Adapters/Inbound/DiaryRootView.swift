@@ -1,0 +1,96 @@
+import MFPDesignSystem
+import MFPNavigation
+import SwiftUI
+
+/// Root of Food → Diário: the day with the section selector, and the meal detail, nutrients, add food, targets,
+/// restrictions and the food catalog screens stacked over it. `onDepthChange` tells the app when it leaves the root.
+public struct DiaryRootView: View {
+    let useCases: FoodsUseCases
+    let changes: FoodsChanges
+    let sectionNav: AnyView?
+    let navigator: (any Navigator)?
+    let onDepthChange: (Bool) -> Void
+    @State private var flow: FoodsFlow
+    @State private var model: DiaryModel
+    @State private var models = FoodsScreenModels()
+    @State private var add: AddFoodModel?
+    @State private var targets: TargetsModel?
+    @State private var targetsEdit: TargetsModel?
+    @State private var restrictions: RestrictionsModel?
+    @State private var restrictionsEdit: RestrictionsModel?
+    @State private var snackbar = MfpSnackbarCenter()
+
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
+                navigator: (any Navigator)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.navigator = navigator
+        self.onDepthChange = onDepthChange
+        _flow = State(initialValue: flow)
+        _model = State(initialValue: DiaryModel(useCases: useCases, changes: changes))
+    }
+
+    public var body: some View {
+        screen
+            .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onAppear {
+                model.onNotice = { [snackbar] notice, undo in
+                    if let undo { snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.nutritionUndo), action: undo) }
+                    else { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
+                }
+                prepare()
+                onDepthChange(!flow.stack.isEmpty)
+            }
+    }
+
+    private func prepare() {
+        models.prepare(flow.screen, useCases: useCases, changes: changes)
+        if case .add(let meal) = flow.screen {
+            if add == nil { add = AddFoodModel(useCases: useCases, changes: changes, meal: meal) }
+        } else if case .logRecipe(let id) = flow.screen {
+            if add == nil { add = AddFoodModel(useCases: useCases, changes: changes, recipeId: id) }
+        } else if !flow.stack.contains(where: { switch $0 { case .add, .logRecipe: true; default: false } }) {
+            add = nil
+        }
+        // Each settings screen keeps its model while it is on the stack; an edit screen starts fresh each time.
+        let stack = flow.stack
+        if stack.contains(.targets) || stack.contains(.targetsHistory) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
+        if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes) } } else { targetsEdit = nil }
+        if stack.contains(.restrictions) { if restrictions == nil { restrictions = RestrictionsModel(useCases: useCases, changes: changes) } } else { restrictions = nil }
+        if flow.screen == .restrictionsDiet || flow.screen == .restrictionsAllergies {
+            if restrictionsEdit == nil { restrictionsEdit = RestrictionsModel(useCases: useCases, changes: changes) }
+        } else {
+            restrictionsEdit = nil
+        }
+        if flow.screen == nil, let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch flow.screen {
+        case nil:
+            DiaryDayView(model: model, sectionNav: sectionNav, snackbar: snackbar, navigator: navigator, onNavigate: { flow.push($0) })
+        case .meal(let meal):
+            MealDetailView(model: model, meal: meal, onBack: { flow.pop() }, onNavigate: { flow.push($0) })
+        case .add, .logRecipe:
+            if let add {
+                AddFoodView(model: add, snackbar: snackbar, navigator: navigator, onBack: { flow.pop() }, onNavigate: { flow.push($0) })
+            }
+        case .targets:
+            if let targets { TargetsView(model: targets, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
+        case .targetsEdit:
+            if let targetsEdit { TargetsEditView(model: targetsEdit, onBack: { flow.pop() }) }
+        case .targetsHistory:
+            if let targets { TargetsHistoryView(model: targets, onBack: { flow.pop() }) }
+        case .restrictions:
+            if let restrictions { RestrictionsView(model: restrictions, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
+        case .restrictionsDiet:
+            if let restrictionsEdit { DietView(model: restrictionsEdit, onBack: { flow.pop() }) }
+        case .restrictionsAllergies:
+            if let restrictionsEdit { AllergiesView(model: restrictionsEdit, onBack: { flow.pop() }) }
+        case .nutrients:
+            NutrientsView(model: model, onBack: { flow.pop() })
+        case .detail, .create, .edit, .measures, .allergens:
+            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
+        default:
+            FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading() }
+        }
+    }
+}

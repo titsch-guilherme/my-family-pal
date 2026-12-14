@@ -154,7 +154,7 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
         NameDialog(
             title = stringResource(if (pending) R.string.pending_fix_name else R.string.adult_edit_name),
             initial = content.member.displayName,
-            help = { if (pending) resources.getString(R.string.pending_fix_name_help, it) else "" },
+            help = { if (pending) resources.getString(R.string.pending_fix_name_help, it) else resources.getString(R.string.adult_edit_name_help) },
             busy = busy,
             error = error,
             onSave = { viewModel.rename(it) { renaming = false } },

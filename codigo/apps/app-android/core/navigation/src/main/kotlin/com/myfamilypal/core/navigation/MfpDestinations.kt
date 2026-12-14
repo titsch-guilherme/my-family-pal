@@ -18,7 +18,7 @@ enum class MfpDestination {
     /** Seções, na ordem do seletor (vazio: o destino é uma tela só). APP-P-03 para Alimentação. */
     val sections: List<MfpRoute>
         get() = when (this) {
-            Nutrition -> listOf(MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods)
+            Nutrition -> listOf(MfpRoute.Menu, MfpRoute.Diary(), MfpRoute.Recipes, MfpRoute.Foods)
             Health -> listOf(MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements)
             else -> emptyList()
         }
@@ -46,12 +46,15 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods -> Nutrition
+            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, MfpRoute.Recipes, is MfpRoute.RecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, is MfpRoute.FoodCreateWithCode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens,
+            is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
+            is MfpRoute.MacroTargetsHistory, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
             is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
             is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health
             MfpRoute.Assistant -> Assistant
-            MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings -> Family
+            MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings,
+            MfpRoute.FamilyAbout, MfpRoute.FamilyAboutFaq, MfpRoute.FamilyAboutLicenses, is MfpRoute.FamilyAboutLicense -> Family
             else -> null
         }
 

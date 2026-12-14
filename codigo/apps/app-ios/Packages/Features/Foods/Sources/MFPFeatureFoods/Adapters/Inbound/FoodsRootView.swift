@@ -1,0 +1,85 @@
+import MFPDesignSystem
+import SwiftUI
+
+/// Root of Food → Alimentos: the catalog with the section selector, and the detail, form, measures and allergens
+/// stacked over it. `onDepthChange` tells the app when it leaves the root (the TabBar hides on detail screens,
+/// RN-APP-NAV-006).
+public struct FoodsRootView: View {
+    let useCases: FoodsUseCases
+    let changes: FoodsChanges
+    let sectionNav: AnyView?
+    let onDepthChange: (Bool) -> Void
+    @State private var flow: FoodsFlow
+    @State private var list: FoodsListModel
+    @State private var models = FoodsScreenModels()
+    @State private var snackbar = MfpSnackbarCenter()
+
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
+                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        _flow = State(initialValue: flow)
+        _list = State(initialValue: FoodsListModel(useCases: useCases, changes: changes))
+    }
+
+    public var body: some View {
+        screen
+            .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+    }
+
+    private func prepare() {
+        models.prepare(flow.screen, useCases: useCases, changes: changes)
+        if let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch flow.screen {
+        case nil:
+            FoodsListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create(barcode: nil)) })
+        default:
+            FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
+        }
+    }
+}
+
+/// Models of the catalog screens stacked over a section (detail, form, measures, allergens), created on entering.
+@MainActor @Observable
+final class FoodsScreenModels {
+    var detail: FoodDetailModel?
+    var form: FoodFormModel?
+    var family: FamilyFoodModel?
+
+    func prepare(_ screen: FoodsScreen?, useCases: FoodsUseCases, changes: FoodsChanges) {
+        switch screen {
+        case .detail(let id): if detail?.foodId != id { detail = FoodDetailModel(foodId: id, useCases: useCases, changes: changes) }
+        case .create(let code): if form == nil || form?.foodId != nil || form?.barcode != code { form = FoodFormModel(foodId: nil, barcode: code, useCases: useCases, changes: changes) }
+        case .edit(let id): if form?.foodId != id || form?.saved == true { form = FoodFormModel(foodId: id, useCases: useCases, changes: changes) }
+        case .measures(let id), .allergens(let id): family = FamilyFoodModel(foodId: id, useCases: useCases, changes: changes)
+        default: break
+        }
+        if case .create = screen {} else if case .edit = screen {} else { form = nil }
+    }
+}
+
+/// One stacked catalog screen.
+struct FoodsCatalogScreen: View {
+    let screen: FoodsScreen
+    let models: FoodsScreenModels
+    let snackbar: MfpSnackbarCenter
+    let flow: FoodsFlow
+
+    var body: some View {
+        switch screen {
+        case .detail:
+            if let m = models.detail { FoodDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
+        case .create, .edit:
+            if let m = models.form { FoodFormView(model: m, onBack: { flow.pop() }) }
+        case .measures:
+            if let m = models.family { FoodMeasuresView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
+        case .allergens:
+            if let m = models.family { FoodAllergensView(model: m, onBack: { flow.pop() }) }
+        default:
+            EmptyView()
+        }
+    }
+}

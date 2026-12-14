@@ -7,11 +7,11 @@ afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 atualizado: 2026-12-13
 ---
 
-# RF-IDF-TESTE-002 — Entrar com e-mail e senha na build de dev
+# RF-IDF-TESTE-002 — Conta de teste entra pelo login de e-mail e senha do produto
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-002--entrar-com-e-mail-e-senha-na-build-de-dev) · capacidade `login-de-teste` · revisão: aprovado em 2026-12-13-r17 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md`
+Requisito: [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-002--conta-de-teste-entra-pelo-login-de-e-mail-e-senha-do-produto) · capacidade `login-de-teste` · revisão: aprovado em 2026-12-13-r24 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md`
 
 ## Specs por componente
 
@@ -24,13 +24,11 @@ Requisito: [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetFeatureFlags` ([GetFeatureFlags.v1.json](../../../../codigo/contratos/family/queries/GetFeatureFlags.v1.json))
+—
 
 ## Ordem e paralelismo
 
-1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `servico-identidade-familia`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
-3. **Integração:** quando `servico-identidade-familia` estiver `implementada`, o teste E2E ou de integração do fluxo troca o fake pelo serviço real (ambiente local, ADR-0035).
+Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-ios`, `web-app`) são independentes entre si.
 
 ## Design
 

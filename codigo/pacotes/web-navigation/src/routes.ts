@@ -24,11 +24,24 @@ export const routes = {
     member: (memberId: string) => `/family/members/${seg(memberId)}`,
     create: () => '/family/create',
     add: () => '/family/add',
+    /** About the app (RF-IDF-SOBRE-002): FAQ, terms, licenses; opens in the detail pane from `expanded`. */
+    about: () => '/family/about',
+    aboutFaq: () => '/family/about/faq',
+    aboutLicenses: () => '/family/about/licenses',
+    aboutLicense: (licenseId: string) => `/family/about/licenses/${seg(licenseId)}`,
     /** Link de convite aberto na web (ADR-0023): `/app/invite/{token}`. */
     acceptInvite: (token: string) => `/invite/${seg(token)}`,
   },
   home: {
     root: () => '/home',
+  },
+  /** Food diary of a member (module 02, mounted by `foods`): `?member=` picks whose diary, `?date=` the day. */
+  diary: {
+    root: (memberId?: string) => forMember('/diary', memberId),
+    /** Member's macro targets (RF-ALI-MACRO-*). */
+    targets: (memberId?: string) => forMember('/diary/targets', memberId),
+    /** Member's diet and allergies (RF-ALI-RESTRICAO-*). */
+    restrictions: (memberId?: string) => forMember('/diary/restrictions', memberId),
   },
   foods: {
     root: () => '/foods',
@@ -38,8 +51,12 @@ export const routes = {
     root: () => '/recipes',
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
   },
+  /** Weekly menu (module 02): `?week=` (a Monday) and `?day=` pick what the screen shows. */
   menu: {
     root: () => '/menu',
+    week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
+    /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
+    today: () => '/menu/today',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),
@@ -68,6 +85,7 @@ export const routes = {
 export const ROUTE_TEMPLATES: readonly string[] = [
   '/invite/:token',
   '/family/members/:memberId',
+  '/family/about/licenses/:licenseId',
   '/foods/:foodId',
   '/recipes/:recipeId',
   '/workouts/:workoutId',

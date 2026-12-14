@@ -2,6 +2,7 @@
 // 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão: mude o catálogo e rode `gerar`.
 
 export const PT_BR = {
+  brand: 'My Family Pal',
   common: {
     cancel: 'Cancelar',
     save: 'Salvar',
@@ -316,12 +317,16 @@ export const PT_BR = {
     faqMore: 'Não encontrou o que procurava?',
     faqAskAssistant: 'Pergunte ao assistente',
     faqContact: 'Escreva para support@my-family-pal.com',
+    licenseTitle: 'Licença',
+    offName: 'Open Food Facts',
+    usdaName: 'USDA FoodData Central',
   },
 };
 
 export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
+  brand: 'My Family Pal',
   common: {
     cancel: 'Cancel',
     save: 'Save',
@@ -636,5 +641,8 @@ export const EN_US: Texts = {
     faqMore: "Didn't find what you were looking for?",
     faqAskAssistant: 'Ask the assistant',
     faqContact: 'Email support@my-family-pal.com',
+    licenseTitle: 'License',
+    offName: 'Open Food Facts',
+    usdaName: 'USDA FoodData Central',
   },
 };

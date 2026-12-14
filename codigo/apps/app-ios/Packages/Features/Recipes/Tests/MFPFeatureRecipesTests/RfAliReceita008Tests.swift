@@ -1,0 +1,36 @@
+import Foundation
+import Testing
+@testable import MFPFeatureRecipes
+@testable import MFPFeatureRecipesFakes
+
+/// RF-ALI-RECEITA-008: an ingredient in a measure of the food (prototype Receitas, state `ingrediente`).
+@MainActor @Suite struct RfAliReceita008Tests {
+    private func quantityOf(_ search: String, _ name: String) async throws -> RecipeFormModel {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search(search)
+        let f = try #require(m.foods?.value?.first { $0.name == name })
+        await m.chooseFood(f.foodId)
+        return m
+    }
+
+    @Test("[RF-ALI-RECEITA-008] C01 Ingrediente em colher de sopa - 0,5 colher de sopa de molho inglês usa 7,5 mL")
+    func rfAliReceita008C01() async throws {
+        let m = try await quantityOf("molho", "Molho inglês")
+        let q = try #require(m.quantity)
+        let spoon = try #require(q.measures.first { RFmt.measureOption($0, liquid: true) == "colher de sopa (15 mL)" })
+        m.quantity?.measureId = spoon.measureId
+        m.quantity?.text = "0,5"
+        #expect(quantityValuesText(try #require(m.quantity))?.hasPrefix("7,5 mL = 6 kcal") == true)
+    }
+
+    @Test("[RF-ALI-RECEITA-008] C02 Medida que o alimento não tem - sólido sem densidade não oferece colher de sopa")
+    func rfAliReceita008C02() async throws {
+        let m = try await quantityOf("aveia", "Aveia em flocos")
+        let q = try #require(m.quantity)
+        #expect(!q.measures.contains { $0.measureId == "tablespoon" })
+        let options = q.measures.map { RFmt.measureOption($0, liquid: false) }
+        #expect(options.contains("onça (28,35 g)"))
+        #expect(!options.contains { $0.contains("colher de sopa") })
+    }
+}

@@ -52,7 +52,7 @@ sealed interface FamilyEffect {
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction }
+enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction, AboutOffline }
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(
@@ -304,7 +304,15 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
             }
             is MfpResult.Success -> r.value
         }
-        when (val p = useCases.gateway.getMemberProfile(data.viewer.familyId, id)) {
+        // A member that was just created opens before the read model has it (E2E journey 02 against dev, 2026-12-13):
+        // with nothing on screen yet, "not found" is asked again a few times before it is taken as the answer.
+        var profile = useCases.gateway.getMemberProfile(data.viewer.familyId, id)
+        var left = if (keep) 0 else NOT_FOUND_RETRIES
+        while (left-- > 0 && (profile as? MfpResult.Failure)?.error is MfpError.NotFound) {
+            delay(NOT_FOUND_RETRY_DELAY_MS)
+            profile = useCases.gateway.getMemberProfile(data.viewer.familyId, id)
+        }
+        when (val p = profile) {
             is MfpResult.Success -> {
                 _state.value = Load.Ready(Content(data, p.value))
                 env?.let { e ->
@@ -361,6 +369,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         val c = content ?: return
         act({ useCases.leaveFamily(c.data.viewer.familyId) }) {
             LeftFamily.name = c.data.family.name
+            LeftFamily.familyId = c.data.family.familyId
             emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
         }
     }
@@ -433,12 +442,22 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     companion object {
         const val REAUTH = "reauthentication-required"
+        private const val NOT_FOUND_RETRIES = 4
+        private const val NOT_FOUND_RETRY_DELAY_MS = 700L
     }
 }
 
 /** Nome da família que a pessoa acabou de deixar (para o aviso em "Criar sua família"). */
 object LeftFamily {
     @Volatile var name: String? = null
+
+    /** Id of that family: while the read model still shows it (projection lag), "Criar sua família" stays put. */
+    @Volatile var familyId: String? = null
+
+    fun clear() {
+        name = null
+        familyId = null
+    }
 }
 
 /** Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001). */
@@ -515,7 +534,10 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                     val context = r.value
                     when {
                         context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
-                        context.family != null && !_busy.value -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+                        // Right after leaving, the read model may still show the old family (the projection lags the
+                        // command): the person has just left it, so the screen stays. Any other family (an invite
+                        // accepted since) goes to the start as usual.
+                        context.family != null && !_busy.value && context.family.familyId != LeftFamily.familyId -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
                         else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name))
                     }
                 }
@@ -536,7 +558,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
         val value = name.value.orEmpty()
         if (!FamilyRules.isValidName(value)) return
         act({ useCases.createFamily(value) }) {
-            LeftFamily.name = null
+            LeftFamily.clear()
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

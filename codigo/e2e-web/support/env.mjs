@@ -1,0 +1,38 @@
+// Where the journeys run and the key of the test account API (ADR-0066). Values come from the environment or from the
+// `.env` at the repository root (never versioned). Nothing here has a default secret.
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+export const DEFAULT_BASE_URL = 'https://dev.my-family-pal.com';
+/** Hosts the journeys never touch: prod has no test sign-in and no test accounts (RNF-SEG-019). */
+const FORBIDDEN_HOSTS = new Set(['my-family-pal.com', 'www.my-family-pal.com', 'admin.my-family-pal.com']);
+
+/** Parses `KEY=value` lines; quotes around the value are dropped; `#` lines and blanks are ignored. */
+export const parseDotenv = (text) => {
+  const out = {};
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const at = line.indexOf('=');
+    if (at < 1) continue;
+    const value = line.slice(at + 1).trim();
+    out[line.slice(0, at).trim()] = value.replace(/^(['"])(.*)\1$/, '$2');
+  }
+  return out;
+};
+
+/** Environment of a run. `vars` wins over the `.env` file. Throws on a prod host or a missing key. */
+export const loadEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+  const file = existsSync(dotenvPath) ? parseDotenv(readFileSync(dotenvPath, 'utf8')) : {};
+  const read = (name) => vars[name] || file[name] || '';
+  const baseUrl = (read('MFP_E2E_BASE_URL') || DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const host = new URL(baseUrl).hostname;
+  if (FORBIDDEN_HOSTS.has(host)) throw new Error(`E2E never runs against prod (${host}). Set MFP_E2E_BASE_URL to the dev environment.`);
+  const testKey = read('MFP_E2E_TEST_KEY');
+  if (!testKey) {
+    throw new Error('MFP_E2E_TEST_KEY is missing. Read it from Secrets Manager into the local .env (07-devops/ambientes/README.md).');
+  }
+  return { baseUrl, testKey, appUrl: `${baseUrl}/app/` };
+};

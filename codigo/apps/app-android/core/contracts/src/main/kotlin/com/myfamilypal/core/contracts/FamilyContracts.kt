@@ -23,6 +23,8 @@ data class MyContextDto(
     val family: MyContextFamilyDto? = null,
     val guardianOf: List<String> = emptyList(),
     val termsAcceptedVersion: String? = null,
+    /** When the accepted version was accepted (ISO 8601), for About the app (RF-IDF-SOBRE-003). */
+    val termsAcceptedAt: String? = null,
 )
 
 @Serializable
@@ -97,6 +99,8 @@ data class InviteLinkDto(
 )
 
 @Serializable data class CreateFamilyBody(val name: String)
+/** Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`. */
+@Serializable data class CommandResult<T>(val result: T)
 @Serializable data class FamilyIdResult(val familyId: String)
 @Serializable data class RenameFamilyBody(val familyId: String, val name: String)
 @Serializable data class ChangeMemberRoleBody(val familyId: String, val memberId: String, val role: String)

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-DIARIO-011-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 384c9b8f176b22e4
+base: 9504c68ffed8cf48
 atualizado: 2026-12-13
 ---
 
@@ -91,15 +91,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
-| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
-| Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
+| Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
-| Diario | `mfp-meal-log` | — | `MfpMealLog` | falta |
+| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
+| Diario | `mfp-meal-log` | — | `MfpMealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Diario | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
@@ -199,7 +199,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Outro adulto da família` | `02b73c647b720968` |
 | Cenário | `Responsável registra para o dependente` | `6fd1c89ed709c5bc` |
 | RN | `RN-ALI-DIARIO-008` | `69dc342ec75898be` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `e06243270f6424b9` |
 | Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -237,4 +237,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (bc16b9b0→e0624327) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

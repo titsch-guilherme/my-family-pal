@@ -18,8 +18,11 @@ public struct ContextFamily: Equatable, Sendable, Codable {
 
 public struct MyContext: Equatable, Sendable, Codable {
     public let userId: String, displayName: String, family: ContextFamily?
-    public init(userId: String, displayName: String, family: ContextFamily?) {
+    /// Accepted legal version (`terms-0.1+privacy-0.1`) and when (ISO 8601): "Sobre o app" (RF-IDF-SOBRE-003 C01).
+    public let termsAcceptedVersion: String?, termsAcceptedAt: String?
+    public init(userId: String, displayName: String, family: ContextFamily?, termsAcceptedVersion: String? = nil, termsAcceptedAt: String? = nil) {
         self.userId = userId; self.displayName = displayName; self.family = family
+        self.termsAcceptedVersion = termsAcceptedVersion; self.termsAcceptedAt = termsAcceptedAt
     }
 }
 

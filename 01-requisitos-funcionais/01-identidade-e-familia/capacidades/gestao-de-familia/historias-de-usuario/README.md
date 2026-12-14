@@ -39,8 +39,8 @@ Cenário: Desistir e usar um convite
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Tela de primeira família | — | — | and, ios, web | and, ios, web |
-| C02 Criar a família | id-fam | — | and, ios, web | and, ios, web |
-| C03 Desistir e usar um convite | — | — | and, ios, web | and, ios, web |
+| C02 Criar a família | id-fam | — | — | and, ios, web |
+| C03 Desistir e usar um convite | — | — | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros)
 
@@ -80,8 +80,8 @@ Cenário: Abrir um membro
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Lista vista por um administrador | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Lista vista por um membro sem papel de administrador | id-fam | — | and, ios, web | and, ios, web |
+| C01 Lista vista por um administrador | — | web | and, ios, web | and, ios, web |
+| C02 Lista vista por um membro sem papel de administrador | id-fam | — | — | and, ios, web |
 | C03 Abrir um membro | — | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-FAMILIA-003 — Nome da família (decidido em 2026-12-08, PQ-032)
@@ -106,7 +106,7 @@ Cenário: Sem permissão
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Renomear | id-fam | — | and, ios, web | and, ios, web |
-| C02 Sem permissão | id-fam | — | and, ios, web | and, ios, web |
+| C02 Sem permissão | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-004 — Promover membro a administrador (decidido em 2026-12-07, PQ-024)
 
@@ -131,8 +131,8 @@ Cenário: Alvo inválido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Promover adulto ativo | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Alvo inválido | id-fam | — | and, ios, web | and, ios, web |
+| C01 Promover adulto ativo | id-fam | web | and, ios, web | and, ios, web |
+| C02 Alvo inválido | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-005 — Deixar de ser administrador (decidido em 2026-12-07, PQ-024)
 
@@ -157,7 +157,7 @@ Cenário: Último administrador
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Rebaixar outro administrador | id-fam | — | — | and, ios, web |
-| C02 Último administrador | id-fam | — | and, ios, web | and, ios, web |
+| C02 Último administrador | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-006 — Remover membro adulto
 
@@ -192,10 +192,10 @@ Cenário: Membro pendente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Remover adulto ativo | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Não remove a si mesmo | — | and, ios, web | — | and, ios, web |
+| C01 Remover adulto ativo | id-fam | web | and, ios, web | and, ios, web |
+| C02 Não remove a si mesmo | — | and, web | — | and, ios, web |
 | C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | id-fam | — | — | and, ios, web |
-| C04 Membro pendente | — | and, ios, web | — | and, ios, web |
+| C04 Membro pendente | — | and, web | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-007 — Remover perfil de dependente
 
@@ -217,7 +217,7 @@ Cenário: Remover dependente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Remover dependente | id-fam | — | and, ios, web | and, ios, web |
+| C01 Remover dependente | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-FAMILIA-008 — Sair da família
 
@@ -255,8 +255,8 @@ Cenário: Dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Membro sai | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | id-fam | — | and, ios, web | and, ios, web |
-| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | id-fam | — | and, ios, web | and, ios, web |
-| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | id-fam | and, ios, web | and, ios, web | — |
+| C01 Membro sai | id-fam | web | — | and, ios, web |
+| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | id-fam | — | — | and, ios, web |
+| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | id-fam | — | — | and, ios, web |
+| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | id-fam | and, web | — | — |
 

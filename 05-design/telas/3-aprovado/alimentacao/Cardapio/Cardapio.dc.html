@@ -63,11 +63,12 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{railTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
         </a>
+        <sc-if value="{{t.hasSections}}"><sc-for list="{{t.sections}}" as="rs"><a class="mfp-nav-rail__section" href="{{rs.href}}" aria-current="{{rs.current}}">{{rs.label}}</a></sc-for></sc-if>
       </sc-for>
     </nav>
     <div class="proto-shell__main" style="position:relative">
@@ -146,7 +147,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
-const CFG = {"name": "Cardapio", "title": "Cardápio", "overline": "Alimentação", "section": "Cardapio", "tbc": "", "memberStates": null, "blocks": ["semana", "rascunho", "avisos", "vazio", "gerando", "refeicao", "hoje", "passada", "gerar", "aprovar", "duplicarRefeicao", "duplicarSemana"], "links": [["Alimentos", "lista"], ["Cardapio", "aprovado"], ["Cardapio", "aprovar"], ["Cardapio", "duplicarRefeicao"], ["Cardapio", "duplicarSemana"], ["Cardapio", "gerando"], ["Cardapio", "gerar"], ["Cardapio", "rascunho"], ["Cardapio", "refeicao"], ["Cardapio", "semana"], ["Cardapio", "semanaPassada"], ["Cardapio", "vazio"], ["Diario", "hoje"], ["MetaNutricional", "outroAdulto"], ["Receitas", "lista"]], "states": [{"id": "semana", "label": "Semana aprovada com a cobertura das metas (RF-ALI-CARDAPIO-001, -003; RF-ALI-MACRO-007)", "blocks": ["semana"], "sections": true, "more": ["Cardapio", "duplicarSemana"]}, {"id": "vazio", "label": "Semana sem cardápio (RF-ALI-CARDAPIO-002, -012)", "blocks": ["vazio"], "sections": true}, {"id": "gerar", "label": "Gerar e substituir o rascunho (RF-ALI-CARDAPIO-002, -006; RF-ALI-RESTRICAO-004)", "blocks": ["vazio", "gerar"], "sections": true}, {"id": "gerando", "label": "Gerando", "blocks": ["gerando"], "sections": true}, {"id": "rascunho", "label": "Rascunho para aprovar (RF-ALI-CARDAPIO-005)", "blocks": ["rascunho"], "sections": true}, {"id": "avisos", "label": "Metas não atendidas (RF-ALI-CARDAPIO-009)", "blocks": ["avisos"], "sections": true}, {"id": "aprovar", "label": "Aprovar o cardápio (RF-ALI-CARDAPIO-005)", "blocks": ["rascunho", "aprovar"], "sections": true}, {"id": "aprovado", "label": "Cardápio aprovado", "blocks": ["semana"], "sections": true, "snack": "Cardápio de 14 a 20 dez aprovado."}, {"id": "refeicao", "label": "Ajustar uma refeição, restrição de quem come (RF-ALI-CARDAPIO-004; RF-ALI-RESTRICAO-004)", "blocks": ["refeicao"], "title": "Ajustar refeição", "back": ["Cardapio", "semana"], "tabs": false, "dock": ["Salvar", ["Cardapio", "semana"]]}, {"id": "duplicarRefeicao", "label": "Repetir uma refeição em outros dias (RF-ALI-CARDAPIO-010)", "blocks": ["refeicao", "duplicarRefeicao"], "title": "Ajustar refeição", "tabs": false}, {"id": "duplicarSemana", "label": "Repetir uma semana anterior (RF-ALI-CARDAPIO-012)", "blocks": ["vazio", "duplicarSemana"], "sections": true}, {"id": "semanaPassada", "label": "Semana passada, só consulta (RF-ALI-CARDAPIO-008)", "blocks": ["passada"], "sections": true}, {"id": "hoje", "label": "Cardápio de hoje e amanhã (RF-ALI-CARDAPIO-011)", "blocks": ["hoje"], "title": "Hoje", "back": ["Cardapio", "semana"]}]};
+const CFG = {"name": "Cardapio", "title": "Cardápio", "overline": "Alimentação", "section": "Cardapio", "tbc": "", "memberStates": null, "blocks": ["semana", "rascunho", "avisos", "vazio", "gerando", "refeicao", "hoje", "passada", "gerar", "aprovar", "duplicarRefeicao", "duplicarSemana"], "links": [["Alimentos", "lista"], ["Cardapio", "aprovado"], ["Cardapio", "aprovar"], ["Cardapio", "duplicarRefeicao"], ["Cardapio", "duplicarSemana"], ["Cardapio", "gerando"], ["Cardapio", "gerar"], ["Cardapio", "rascunho"], ["Cardapio", "refeicao"], ["Cardapio", "semana"], ["Cardapio", "semanaPassada"], ["Cardapio", "vazio"], ["Diario", "hoje"], ["MetaNutricional", "outroAdulto"], ["Receitas", "lista"]], "states": [{"id": "semana", "label": "Semana aprovada com a cobertura das metas (RF-ALI-CARDAPIO-001, -003; RF-ALI-MACRO-007)", "blocks": ["semana"], "sections": true, "more": ["Cardapio", "duplicarSemana"]}, {"id": "vazio", "label": "Semana sem cardápio (RF-ALI-CARDAPIO-002, -012)", "blocks": ["vazio"], "sections": true}, {"id": "gerar", "label": "Gerar e substituir o rascunho (RF-ALI-CARDAPIO-002, -006; RF-ALI-RESTRICAO-004)", "blocks": ["vazio", "gerar"], "sections": true}, {"id": "gerando", "label": "Gerando", "blocks": ["gerando"], "sections": true}, {"id": "rascunho", "label": "Rascunho para aprovar (RF-ALI-CARDAPIO-005)", "blocks": ["rascunho"], "sections": true}, {"id": "avisos", "label": "Metas não atendidas (RF-ALI-CARDAPIO-009)", "blocks": ["avisos"], "sections": true}, {"id": "aprovar", "label": "Aprovar o cardápio (RF-ALI-CARDAPIO-005)", "blocks": ["rascunho", "aprovar"], "sections": true}, {"id": "aprovado", "label": "Cardápio aprovado", "blocks": ["semana"], "sections": true, "snack": "Cardápio de 14 a 20 dez aprovado."}, {"id": "refeicao", "label": "Ajustar uma refeição, restrição de quem come (RF-ALI-CARDAPIO-004; RF-ALI-RESTRICAO-004)", "blocks": ["refeicao"], "title": "Ajustar refeição", "back": ["Cardapio", "semana"], "tabs": false, "dock": ["Salvar", ["Cardapio", "semana"]]}, {"id": "duplicarRefeicao", "label": "Repetir uma refeição em outros dias (RF-ALI-CARDAPIO-010)", "blocks": ["refeicao", "duplicarRefeicao"], "title": "Ajustar refeição", "tabs": false}, {"id": "duplicarSemana", "label": "Repetir uma semana anterior (RF-ALI-CARDAPIO-012)", "blocks": ["vazio", "duplicarSemana"], "sections": true}, {"id": "semanaPassada", "label": "Semana passada, só consulta (RF-ALI-CARDAPIO-008)", "blocks": ["passada"], "sections": true}, {"id": "hoje", "label": "Cardápio de hoje e amanhã (RF-ALI-CARDAPIO-011)", "blocks": ["hoje"], "title": "Hoje", "back": ["Cardapio", "semana"], "tabs": false}]};
 class Component extends DCLogic {
   renderVals() {
     const q = new URLSearchParams(window.location.search);
@@ -179,17 +180,18 @@ class Component extends DCLogic {
     ].map((t) => ({ ...t, current: t.id === 'food' ? 'page' : 'false' }));
     const SECTIONS = [['Cardápio', 'Cardapio', 'semana'], ['Diário', 'Diario', 'hoje'], ['Receitas', 'Receitas', 'lista'], ['Alimentos', 'Alimentos', 'lista']];
     const sections = SECTIONS.map(([label, t, s]) => ({ label, href: link(t, s), pressed: String(t === CFG.section) }));
+    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'food', sections: t.id === 'food' ? sections.map((x) => ({ label: x.label, href: x.href, current: x.pressed === 'true' ? 'page' : 'false' })) : [] }));
     const who = S.who || 'me';
     const members = [['me', 'Você', 'G', 'tone-1'], ['marina', 'Marina', 'M', 'tone-2'], ['lia', 'Lia', 'L', 'tone-4']]
       .map(([id, label, initial, tone]) => ({ label, initial, avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--' + tone, pressed: String(id === who),
         href: CFG.memberStates && CFG.memberStates[id] ? link(CFG.name, CFG.memberStates[id]) : link(CFG.name, state) }));
     const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
     return {
-      ...vals, theme, themes, size, sizes, state, tabs, sections, members,
+      ...vals, theme, themes, size, sizes, state, tabs, railTabs, sections, members,
       states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
       onState: (e) => this.setState({ state: e.target.value }),
       title: S.title || CFG.title, overline: S.overline || CFG.overline,
-      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false ? '0px' : '64px',
+      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
       showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
       dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
       dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',

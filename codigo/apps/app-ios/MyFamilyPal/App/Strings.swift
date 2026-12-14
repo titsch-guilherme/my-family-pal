@@ -43,6 +43,7 @@ enum AppText {
     static var navigationRestoreConfirm: String { pick("Restaurar", "Restore") }
     static var navigationSaved: String { pick("Ordem da navegação salva", "Navigation order saved") }
     static func navigationDragHandle(_ name: String) -> String { pick("Arrastar \(name)", "Drag \(name)") }
+    static var navDiary: String { pick("Diário", "Diary") }
     static var navigationHomeShortcutsTitle: String { pick("Atalhos no Início", "Shortcuts on Home") }
     static var navigationHomeShortcutsLimit: String { pick("Até 4 atalhos", "Up to 4 shortcuts") }
 }

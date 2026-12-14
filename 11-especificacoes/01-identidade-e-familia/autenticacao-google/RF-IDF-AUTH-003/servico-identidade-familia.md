@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 3c30383d3ddab25a
-atualizado: 2026-12-11
+base: d04187ac460e3eaa
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-AUTH-003 · servico-identidade-familia — Entrar com conta Google
@@ -49,8 +49,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-AUTH-001` | O único meio de login é a conta Google. Não há e-mail/senha nem outros provedores nesta fase (e-mail e senha, vínculo e criação de senha estão no backlog, `BL-IDF-AUTH-01` a `-03`, por causa da Diretriz 4.8 da App Store; PQ-059). |
-| `RN-IDF-AUTH-002` | Um usuário é identificado pela conta Google. A mesma conta Google é o mesmo usuário em todos os dispositivos e no web-app. |
+| `RN-IDF-AUTH-001` | Os meios de login são a conta Google e, quando o toggle está ligado, e-mail e senha (`RN-IDF-SENHA-011`, capacidade `autenticacao-email-senha`). Não há outros provedores nesta fase (criar senha para conta Google e Sign in with Apple seguem no backlog, `BL-IDF-AUTH-03` e `-04`; Diretriz 4.8 da App Store, PQ-059). |
+| `RN-IDF-AUTH-002` | Um usuário é identificado pela conta do app (Google ou e-mail e senha, ligadas pelo e-mail confirmado conforme `RN-IDF-SENHA-009`). A mesma conta é o mesmo usuário em todos os dispositivos e no web-app. |
 | `RN-IDF-AUTH-012` | O login com Google pode abrir uma aba do navegador do sistema (página de login hospedada pelo provedor de identidade) em vez de um seletor nativo de contas; essa experiência é aceita. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/regras-de-negocio/README.md).
@@ -65,7 +65,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Login bem-sucedido | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-003.test.ts` |
-| C02 Mesma conta em outro dispositivo | provável N/A | Unitário, Mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-003.test.ts` |
+| C02 Mesma conta em outro dispositivo | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-003] <título do cenário>`, para `grep -r RF-IDF-AUTH-003 codigo/` achar todos.
 
@@ -84,11 +84,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-AUTH-003` | `4760a36ae4fb9b38` |
 | Cenário | `Login bem-sucedido` | `df67121ea4ffed9a` |
 | Cenário | `Mesma conta em outro dispositivo` | `ffce1d8630837706` |
-| RN | `RN-IDF-AUTH-001` | `bd6e07f9746474f5` |
-| RN | `RN-IDF-AUTH-002` | `ed5e6982b5f26e31` |
+| RN | `RN-IDF-AUTH-001` | `495e82f75205d13c` |
+| RN | `RN-IDF-AUTH-002` | `b4e5951df33df608` |
 | RN | `RN-IDF-AUTH-012` | `0fc9c4feb2c4e794` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a atualizar → implementada |  |
 | 2026-12-11 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (3ea0e952→4c5bc1a8) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
+| 2026-12-13 | base alterada | RN `RN-IDF-AUTH-001` (bd6e07f9→495e82f7); RN `RN-IDF-AUTH-002` (ed5e6982→b4e5951d) |
+| 2026-12-13 | status a atualizar → implementada |  |

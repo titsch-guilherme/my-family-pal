@@ -57,6 +57,7 @@ export interface MyContext {
   } | null;
   readonly guardianOf: ReadonlyArray<string>;
   readonly termsAcceptedVersion: string | null;
+  readonly termsAcceptedAt: string | null;
 }
 
 export interface MemberItem {
@@ -107,6 +108,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
           ? family.members.filter((m) => m.kind === 'dependent' && m.status === 'active').map((m) => m.memberId)
           : [],
       termsAcceptedVersion: user.termsAcceptedVersion,
+      termsAcceptedAt: user.termsAcceptedAt ?? null,
     };
   },
 

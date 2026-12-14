@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-ScannerFrame-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 componente_ds: ScannerFrame
 componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ScannerFrame]
 afeta: [app-ios]
 base: 4463b8bfc710ab4f
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # ScannerFrame · app-ios
@@ -62,3 +62,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do componente do design system |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

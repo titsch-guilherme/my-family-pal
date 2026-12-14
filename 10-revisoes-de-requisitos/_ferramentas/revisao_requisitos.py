@@ -322,6 +322,7 @@ def ler_casos(bloco: str) -> dict:
         alvo = _norm_titulo(ROTULO_CAMADA[camada])
         if alvo in nomes:
             idx[camada] = nomes.index(alvo)
+    i_obs = nomes.index(_norm_titulo("Observação")) if _norm_titulo("Observação") in nomes else None
     faltam = [ROTULO_CAMADA[c] for c in CAMADAS if c not in idx]
     if faltam:
         res["erros"].append("tabela de casos de teste sem a(s) coluna(s) " + ", ".join(faltam)
@@ -334,8 +335,15 @@ def ler_casos(bloco: str) -> dict:
             res["erros"].append(f"linha sem ID de caso (`C01 …` ou `T01 …`): {c[0][:60]}")
             continue
         camadas = {k: expandir_comps(c[i]) for k, i in idx.items() if i < len(c)}
-        res["linhas"].append({"id": m.group(1), "titulo": m.group(2).strip(), "camadas": {k: v for k, v in camadas.items() if v}})
+        obs = c[i_obs].strip() if i_obs is not None and i_obs < len(c) else ""
+        res["linhas"].append({"id": m.group(1), "titulo": m.group(2).strip(), "camadas": {k: v for k, v in camadas.items() if v},
+                              "observacao": obs})
     return res
+
+
+# Cenário que o ambiente de dev não produz e que o responsável decidiu não automatizar (DEC-266): fica sem camada,
+# com a observação "não automatizado" e a decisão. É aviso, não falha.
+NAO_AUTOMATIZADO = re.compile(r"n[ãa]o automatizad", re.I)
 
 
 def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_teste: set[str] | None = None) -> dict:
@@ -371,7 +379,10 @@ def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_te
         elif not ln["titulo"]:
             out["erros"].append(f"{cid}: caso a mais sem descrição")
         if not ln["camadas"] and cid not in sem_teste:
-            out["erros"].append(f"{cid}: nenhuma camada marcada")
+            if NAO_AUTOMATIZADO.search(ln.get("observacao", "")):
+                out["avisos"].append(f"{cid}: não automatizado, por decisão registrada na observação")
+            else:
+                out["erros"].append(f"{cid}: nenhuma camada marcada")
         for camada, comps in ln["camadas"].items():
             for ab in comps:
                 usados.add(ab)

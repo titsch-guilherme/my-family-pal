@@ -1,0 +1,19 @@
+// Line icons of the food screens (24x24, currentColor; same paths as the approved prototype Alimentos).
+
+const icon = (d: string) =>
+  function Icon() {
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    );
+  };
+
+export const BackIcon = icon('M15 6l-6 6 6 6');
+export const MoreIcon = icon('M5 12h.01M12 12h.01M19 12h.01');
+export const SearchIcon = icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4');
+export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
+export const MeasureIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2');
+export const LeafIcon = icon('M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7');
+export const TargetIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01');
+export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');

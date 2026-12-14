@@ -2,27 +2,65 @@ package com.myfamilypal.feature.foods.di
 
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodMeasuresRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
-import com.myfamilypal.feature.foods.application.ListFoods
-import com.myfamilypal.feature.foods.domain.FoodRepository
+import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.FoodsClock
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
+import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
+import com.myfamilypal.feature.foods.domain.FoodsGateway
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object FoodsModule {
-    // A porta de saída é ligada pelo :app (ADR-0051): simulada só na variante mock; sem serviço ainda, vazia em dev e prod,
-    // onde o destino fica escondido.
+    // The outbound port and the clock are bound by :app (ADR-0051): in memory and fixed in the mock variant, HTTP and
+    // the device clock in dev and prod.
 
     @Provides
-    fun provideListFoods(repository: FoodRepository) = ListFoods(repository)
+    @Singleton
+    fun provideFoodsUseCases(gateway: FoodsGateway) = FoodsUseCases(gateway)
+
+    @Provides
+    @Singleton
+    fun provideDiaryUseCases(gateway: FoodsGateway, clock: FoodsClock) = DiaryUseCases(gateway, clock)
 
     @Provides
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Foods> { FoodsRoute() }
+        scope.entry<MfpRoute.FoodDetail> { FoodDetailRoute(it.foodId) }
+        scope.entry<MfpRoute.FoodCreate> { FoodFormRoute(null) }
+        scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode) }
+        scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
+        scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
+        scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
+        scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
+        scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal, it.recipeId) }
+        scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }
+        scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
+        scope.entry<MfpRoute.MacroTargets> { TargetsRoute(it.memberId) }
+        scope.entry<MfpRoute.MacroTargetsEdit> { TargetsEditRoute(it.memberId) }
+        scope.entry<MfpRoute.MacroTargetsHistory> { TargetsHistoryRoute(it.memberId) }
+        scope.entry<MfpRoute.Restrictions> { RestrictionsRoute(it.memberId) }
+        scope.entry<MfpRoute.RestrictionsDiet> { DietRoute(it.memberId) }
+        scope.entry<MfpRoute.RestrictionsAllergies> { AllergiesRoute(it.memberId) }
     }
 }

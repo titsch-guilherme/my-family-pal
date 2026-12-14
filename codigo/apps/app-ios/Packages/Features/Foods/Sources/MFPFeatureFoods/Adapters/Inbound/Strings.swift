@@ -8,7 +8,19 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonSave: String { pick("Salvar", "Save") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var foodsError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
+    static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
+    static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var foodsTitle: String { pick("Alimentos", "Foods") }
+    static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static var foodsEmpty: String { pick("Nenhum alimento cadastrado", "No foods yet") }
     static var foodsPlaceholderBody: String { pick("Catálogo de alimentos e macros por membro.", "Food catalog and macros per member.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
@@ -261,4 +273,74 @@ enum T {
     static var nutritionServings: String { pick("porções", "servings") }
     static var diaryPlanned: String { pick("Planejado", "Planned") }
     static var targetsAdjust: String { pick("Ajustar", "Adjust") }
+    static var addFoodCameraTitle: String { pick("Ler com a câmera", "Scan with the camera") }
+    static var addFoodCameraBody: String { pick("O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.", "The app uses the camera only to read the code's number. No image is stored or sent.") }
+    static var addFoodCameraAllow: String { pick("Usar a câmera", "Use the camera") }
+    static var addFoodCameraDenied: String { pick("Sem acesso à câmera", "No access to the camera") }
+    static var addFoodCameraDeniedBody: String { pick("Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.", "To scan with the camera, allow access in the device settings. You can also type the code or search by name.") }
+    static var addFoodLowLight: String { pick("Está escuro. Ligue a lanterna para ler o código.", "It's dark. Turn on the flashlight to read the code.") }
+    static var addFoodFlashlightOff: String { pick("Desligar lanterna", "Turn off flashlight") }
+    static var addFoodOnlyAdultsCreate: String { pick("Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.", "Only an adult in the family adds foods. Ask an adult to add this product, or search by name.") }
+    static func addFoodProductFoundAt(_ name: String) -> String { pick("\(name) encontrado", "\(name) found") }
+    static var foodsErrorNameRequired: String { pick("Digite o nome do alimento, até 80 caracteres.", "Enter the food name, up to 80 characters.") }
+    static var foodsErrorMacroRequired: String { pick("Informe o valor em gramas.", "Enter the amount in grams.") }
+    static var foodsErrorMacrosOver100: String { pick("Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.", "Protein, carbs and fat add up to at most 100 g per 100 g.") }
+    static var foodsErrorPositive: String { pick("Use um valor maior que 0.", "Use a value greater than 0.") }
+    static var foodsErrorBarcode: String { pick("O código de barras tem de 8 a 14 números.", "A barcode has 8 to 14 digits.") }
+    static var foodsErrorBarcodeTaken: String { pick("Este código de barras já está num alimento da família.", "This barcode is already on a family food.") }
+    static var foodsSaved: String { pick("Alimento salvo.", "Food saved.") }
+    static var foodsDeleted: String { pick("Alimento excluído.", "Food deleted.") }
+    static var foodsMeasureAdded: String { pick("Medida adicionada.", "Measure added.") }
+    static var foodsAllergensSaved: String { pick("Alérgenos e dietas salvos.", "Allergens and diets saved.") }
+    static var foodsEditFood: String { pick("Editar alimento", "Edit food") }
+    static var foodsDietBadgeVegan: String { pick("Vegano", "Vegan") }
+    static var foodsDietBadgeVegetarian: String { pick("Vegetariano", "Vegetarian") }
+    static func foodsMeasureLine(_ quantity: String, _ measure: String) -> String { pick("\(quantity) \(measure)", "\(quantity) \(measure)") }
+    static var foodsUnitLabel: String { pick("Unidade", "Unit") }
+    static func foodsMeasureEquals(_ measure: String, _ amount: String) -> String { pick("\(measure) = \(amount)", "\(measure) = \(amount)") }
+    static var foodsNotFound: String { pick("Este alimento não está mais no catálogo.", "This food is no longer in the catalog.") }
+    static var foodsLoadMore: String { pick("Carregar mais", "Load more") }
+    static var foodsErrorAdultRequired: String { pick("Só um adulto da família pode mudar o catálogo.", "Only an adult in the family can change the catalog.") }
+    static var foodsErrorTooManyMeasures: String { pick("Este alimento já tem 20 medidas, o máximo permitido.", "This food already has 20 measures, the most allowed.") }
+    static var foodsErrorMeasureExists: String { pick("Este alimento já tem essa medida.", "This food already has this measure.") }
+    static var foodsErrorBaseFoodInactive: String { pick("Este item saiu do catálogo base e não pode mais ser adicionado.", "This item left the base catalog and can no longer be added.") }
+    static var foodsErrorConcurrent: String { pick("Alguém mudou este alimento ao mesmo tempo. Tente de novo.", "Someone changed this food at the same time. Try again.") }
+    static var foodsErrorGeneric: String { pick("Não foi possível concluir. Tente de novo.", "Couldn't finish. Try again.") }
+    static func foodsCarbsShort(_ grams: String) -> String { pick("C \(grams) g", "C \(grams) g") }
+    static func foodsProteinShort(_ grams: String) -> String { pick("P \(grams) g", "P \(grams) g") }
+    static func foodsFatShort(_ grams: String) -> String { pick("G \(grams) g", "F \(grams) g") }
+    static func foodsItemMeta(_ measure: String, _ amount: String, _ kcal: String) -> String { pick("\(measure) · \(amount) · \(kcal) kcal", "\(measure) · \(amount) · \(kcal) kcal") }
+    static func foodsMeasureWithAmount(_ measure: String, _ amount: String) -> String { pick("\(measure) · \(amount)", "\(measure) · \(amount)") }
+    static func foodsDetailNoteBase(_ category: String) -> String { pick("\(category) · catálogo base", "\(category) · base catalog") }
+    static func foodsDetailNoteFamily(_ category: String, _ createdBy: String) -> String { pick("\(category) · \(createdBy)", "\(category) · \(createdBy)") }
+    static var foodsErrorMeasureName: String { pick("Dê um nome à medida personalizada.", "Give the custom measure a name.") }
+    static func foodsBarcodeLine(_ code: String) -> String { pick("Código de barras \(code)", "Barcode \(code)") }
+    static var diaryKcalToday: String { pick("kcal hoje", "kcal today") }
+    static func diaryDietWarning(_ diet: String, _ member: String) -> String { pick("Não combina com a dieta \(diet) de \(member)", "Doesn't fit \(member)'s \(diet) diet") }
+    static var diaryDate: String { pick("Data", "Date") }
+    static var diaryCopyTo: String { pick("Copiar", "Copy") }
+    static func diaryEntryLoggedBy(_ meal: String, _ member: String, _ time: String) -> String { pick("\(meal) · registrado por \(member) às \(time)", "\(meal) · logged by \(member) at \(time)") }
+    static var diaryYouLower: String { pick("você", "you") }
+    static func diaryServingsCount(_ count: String) -> String { pick("\(count) porções", "\(count) servings") }
+    static var diaryOneServing: String { pick("1 porção", "1 serving") }
+    static var diaryEntryRestored: String { pick("Item restaurado.", "Item restored.") }
+    static func addFoodLoggedOne(_ name: String, _ meal: String) -> String { pick("\(name) registrado no \(meal).", "\(name) logged in \(meal).") }
+    static var addFoodQuickLimit: String { pick("Informe de 1 a 5.000 kcal.", "Enter 1 to 5,000 kcal.") }
+    static var addFoodMacroLimit: String { pick("Até 500 g.", "Up to 500 g.") }
+    static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
+    static var nutritionUnmarkFavorite: String { pick("Tirar dos favoritos", "Remove from favorites") }
+    static var targetsGramsInvalid: String { pick("Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.", "Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.") }
+    static var targetsMacroRequired: String { pick("Preencha pelo menos um macro.", "Fill in at least one macro.") }
+    static var targetsKcalInvalid: String { pick("Informe de 800 a 6.000 kcal.", "Enter 800 to 6,000 kcal.") }
+    static var targetsRemoved: String { pick("Meta removida.", "Target removed.") }
+    static var targetsSaved: String { pick("Meta salva.", "Target saved.") }
+    static var targetsRemovedEntry: String { pick("Meta removida", "Target removed") }
+    static func targetsChangedBy(_ date: String, _ member: String) -> String { pick("\(date) · \(member)", "\(date) · \(member)") }
+    static func diaryMacroOf(_ macro: String, _ consumed: String, _ target: String) -> String { pick("\(macro): \(consumed) de \(target) g", "\(macro): \(consumed) of \(target) g") }
+    static func diaryKcalOf(_ consumed: String, _ target: String) -> String { pick("\(consumed) de \(target) kcal", "\(consumed) of \(target) kcal") }
+    static var nutritionFavorite: String { pick("Favorito", "Favorite") }
+    static var targetsHealthNotice: String { pick("A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.", "The target is a starting point and does not replace the guidance of a health professional.") }
+    static func targetsLastChange(_ date: String, _ member: String) -> String { pick("Última alteração: \(date) · \(member)", "Last change: \(date) · \(member)") }
+    static var restrictionsHealthNotice: String { pick("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.", "Warnings depend on the data entered for each food and do not replace medical guidance.") }
+    static func foodsErrorInRecipes(_ names: String) -> String { pick("Este alimento está nas receitas \(names). Tire-o delas antes de excluir.", "This food is in the recipes \(names). Take it out of them before deleting.") }
 }

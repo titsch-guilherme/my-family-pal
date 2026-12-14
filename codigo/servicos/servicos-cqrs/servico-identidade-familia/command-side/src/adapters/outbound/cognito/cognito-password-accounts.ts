@@ -1,0 +1,150 @@
+// User pool adapter of e-mail and password sign-in (ADR-0071). The public calls (`SignUp`, `ConfirmForgotPassword`,
+// `ChangePassword`) use the web-app client (no secret); `ListUsers`, `AdminDeleteUser` and `AdminUserGlobalSignOut` need
+// the function's role. Cognito
+// errors become the stable codes of `PasswordAccounts`; nothing here logs a password or a code.
+import {
+  AdminDeleteUserCommand,
+  AdminUserGlobalSignOutCommand,
+  ChangePasswordCommand,
+  CognitoIdentityProviderClient,
+  ConfirmForgotPasswordCommand,
+  GlobalSignOutCommand,
+  ListUsersCommand,
+  SignUpCommand,
+} from '@aws-sdk/client-cognito-identity-provider';
+import { DomainError } from '@mfp/service-kit/errors';
+import type { NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
+
+/**
+ * An unconfirmed user younger than this is kept: otherwise someone who signs up right after the owner would replace
+ * the owner's sign-up, and the code the owner gets would confirm that person's password.
+ */
+export const UNCONFIRMED_REPLACE_AFTER_MS = 15 * 60 * 1000;
+
+const nameOf = (error: unknown): string => (error instanceof Error ? error.name : '');
+const messageOf = (error: unknown): string => (error instanceof Error ? error.message : '');
+
+/** Maps what the person can act on; anything else goes up as an internal error. */
+export const mapCognitoError = (error: unknown): unknown => {
+  switch (nameOf(error)) {
+    case 'CodeMismatchException':
+      return new DomainError('code-mismatch', 'The code is not correct.', 400);
+    case 'ExpiredCodeException':
+      return new DomainError('code-expired', 'The code expired. Ask for a new one.', 400);
+    case 'InvalidPasswordException':
+      return new DomainError('password-length', 'The password does not meet the password rules.', 400);
+    case 'LimitExceededException':
+    case 'TooManyRequestsException':
+    case 'TooManyFailedAttemptsException':
+      return new DomainError('too-many-attempts', 'Too many attempts. Wait a few minutes and try again.', 429);
+    case 'UserLambdaValidationException': {
+      // The triggers' own refusals (ADR-0071).
+      const message = messageOf(error);
+      if (/not invited/i.test(message)) return new DomainError('dev-not-invited', 'This environment is for invited people only.', 403);
+      if (/disabled/i.test(message)) return new DomainError('password-sign-in-disabled', 'E-mail and password sign-in is disabled in this environment.', 403);
+      return error;
+    }
+    default:
+      return error;
+  }
+};
+
+export class CognitoPasswordAccounts implements PasswordAccounts {
+  private readonly client: CognitoIdentityProviderClient;
+  private readonly userPoolId: string;
+  private readonly clientId: string;
+
+  private readonly now: () => Date;
+
+  constructor(
+    userPoolId: string,
+    clientId: string,
+    client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({}),
+    now: () => Date = () => new Date(),
+  ) {
+    this.now = now;
+    this.userPoolId = userPoolId;
+    this.clientId = clientId;
+    this.client = client;
+  }
+
+  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+    if (await this.trySignUp(account)) return 'created';
+    // An unconfirmed user of this e-mail never proved it owns the mailbox. Left in place, it would keep the e-mail
+    // with someone else's password: the owner's sign-up would answer `exists`, and confirming that user with a resent
+    // code would hand the account to whoever created it. The new sign-up replaces it, and only the mailbox owner can
+    // confirm (pre-account takeover, review of PR 129).
+    const cutoff = this.now().getTime() - UNCONFIRMED_REPLACE_AFTER_MS;
+    const natives = await this.nativeUsers(account.email);
+    const unconfirmed = natives.filter((user) => user.UserStatus === 'UNCONFIRMED');
+    // A recent unconfirmed sign-up stays (and is answered as `exists`, with no hint on the screen).
+    if (unconfirmed.length === 0 || unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'exists';
+    for (const user of unconfirmed) {
+      await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
+    }
+    return (await this.trySignUp(account)) ? 'created' : 'exists';
+  }
+
+  /** `false` when the e-mail already has a user (or the pre sign-up trigger says it has an account). */
+  private async trySignUp(account: NewPasswordAccount): Promise<boolean> {
+    try {
+      await this.client.send(
+        new SignUpCommand({
+          ClientId: this.clientId,
+          Username: account.email,
+          Password: account.password,
+          UserAttributes: [
+            { Name: 'email', Value: account.email },
+            { Name: 'name', Value: account.displayName },
+            { Name: 'locale', Value: account.locale },
+          ],
+          ClientMetadata: { ...account.clientMetadata },
+        }),
+      );
+      return true;
+    } catch (error) {
+      if (nameOf(error) === 'UsernameExistsException') return false;
+      // The pre sign-up trigger refuses a second user for an e-mail with an account (RN-IDF-SENHA-010).
+      if (nameOf(error) === 'UserLambdaValidationException' && /account exists/i.test(messageOf(error))) return false;
+      throw mapCognitoError(error);
+    }
+  }
+
+  /** Users of this e-mail with a password: a Google user (EXTERNAL_PROVIDER) of the same e-mail is a different account. */
+  private async nativeUsers(email: string): Promise<{ Username: string; UserStatus: string | undefined; created: Date | undefined }[]> {
+    if (/["\\]/.test(email)) throw new Error('invalid e-mail');
+    const out = await this.client.send(new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: `email = "${email}"`, Limit: 10 }));
+    return (out.Users ?? []).flatMap((user) =>
+      user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus, created: user.UserCreateDate }] : [],
+    );
+  }
+
+  async confirmReset(email: string, code: string, password: string): Promise<void> {
+    try {
+      await this.client.send(new ConfirmForgotPasswordCommand({ ClientId: this.clientId, Username: email, ConfirmationCode: code, Password: password }));
+    } catch (error) {
+      // An e-mail without an account answers as a wrong code (RN-IDF-SENHA-007).
+      if (nameOf(error) === 'UserNotFoundException') throw new DomainError('code-mismatch', 'The code is not correct.', 400);
+      throw mapCognitoError(error);
+    }
+  }
+
+  async changePassword(accessToken: string, currentPassword: string, newPassword: string): Promise<void> {
+    try {
+      await this.client.send(new ChangePasswordCommand({ AccessToken: accessToken, PreviousPassword: currentPassword, ProposedPassword: newPassword }));
+    } catch (error) {
+      if (nameOf(error) === 'NotAuthorizedException') throw new DomainError('current-password-incorrect', 'The current password is not correct.', 400);
+      throw mapCognitoError(error);
+    }
+  }
+
+  async signOutEverywhere(email: string): Promise<void> {
+    for (const user of await this.nativeUsers(email)) {
+      await this.client.send(new AdminUserGlobalSignOutCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
+    }
+  }
+
+  async signOutWithToken(accessToken: string): Promise<void> {
+    await this.client.send(new GlobalSignOutCommand({ AccessToken: accessToken }));
+  }
+}

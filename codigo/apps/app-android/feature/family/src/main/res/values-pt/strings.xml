@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
+    <string name="brand">My Family Pal</string>
+
     <string name="common_cancel">Cancelar</string>
     <string name="common_save">Salvar</string>
     <string name="common_close">Fechar</string>
@@ -320,4 +322,7 @@
     <string name="about_faq_more">Não encontrou o que procurava?</string>
     <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
     <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>
+    <string name="about_license_title">Licença</string>
+    <string name="about_off_name">Open Food Facts</string>
+    <string name="about_usda_name">USDA FoodData Central</string>
 </resources>

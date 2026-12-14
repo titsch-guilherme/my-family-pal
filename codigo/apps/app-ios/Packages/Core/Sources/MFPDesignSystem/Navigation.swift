@@ -336,7 +336,7 @@ public struct MfpSectionNav: View {
     }
 
     public var body: some View {
-        HStack(spacing: 4) {
+        SegmentRow(spacing: 4) {
             ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
                 Button { onSelect(index) } label: {
                     Text(section.label)
@@ -356,6 +356,43 @@ public struct MfpSectionNav: View {
         .background(MfpColor.bgSubtle, in: .capsule)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
+    }
+}
+
+/// `.mfp-segmented__item { flex: 1 }`: each item gets an equal share of the row but never less than its own label (the
+/// flex item's automatic minimum width), so "Alimentos" in bold is not cut while a short label still grows. When even
+/// the labels do not fit, every item shrinks in proportion.
+private struct SegmentRow: Layout {
+    let spacing: CGFloat
+
+    private func widths(_ width: CGFloat?, _ subviews: Subviews) -> [CGFloat] {
+        let ideal = subviews.map { ceil($0.sizeThatFits(.unspecified).width) }
+        guard let width, !subviews.isEmpty else { return ideal }
+        let available = max(0, width - spacing * CGFloat(subviews.count - 1))
+        let total = ideal.reduce(0, +)
+        if total >= available { return ideal.map { total > 0 ? $0 * available / total : 0 } }
+        var fixed = Set<Int>()
+        while true {
+            let rest = available - fixed.reduce(0) { $0 + ideal[$1] }
+            let share = rest / CGFloat(subviews.count - fixed.count)
+            let grown = subviews.indices.filter { !fixed.contains($0) && ideal[$0] > share }
+            if grown.isEmpty { return subviews.indices.map { fixed.contains($0) ? ideal[$0] : share } }
+            fixed.formUnion(grown)
+        }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = widths(proposal.width, subviews)
+        let h = zip(subviews, w).map { $0.sizeThatFits(ProposedViewSize(width: $1, height: nil)).height }.max() ?? 0
+        return CGSize(width: proposal.width ?? (w.reduce(0, +) + spacing * CGFloat(max(0, subviews.count - 1))), height: h)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        for (view, w) in zip(subviews, widths(bounds.width, subviews)) {
+            view.place(at: CGPoint(x: x, y: bounds.minY), proposal: ProposedViewSize(width: w, height: bounds.height))
+            x += w + spacing
+        }
     }
 }
 

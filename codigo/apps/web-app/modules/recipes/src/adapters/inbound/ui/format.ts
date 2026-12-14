@@ -1,0 +1,88 @@
+// Numbers, units and reference names of the recipe screens, in the UI language (`<html lang>`, RNF-I18N-001).
+
+import { uiLocale } from '@mfp/web-navigation';
+import { groupsOfMeals, type MealGroup, type Meal, type Measure, type RecipeIngredient } from '../../../domain/recipe.ts';
+import { ALLERGENS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
+import { t } from './texts.ts';
+
+const lang = () => uiLocale();
+
+export const num = (value: number, digits = 1) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits }).format(value);
+export const kcal = (value: number) => num(value, 0);
+/** Whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
+export const grams = (value: number) => num(value, Math.abs(value) < 1 && value !== 0 ? 1 : 0);
+export const percent = (value: number) => new Intl.NumberFormat(lang(), { style: 'percent', maximumFractionDigits: 0 }).format(value / 100);
+export const lower = (text: string) => text.toLocaleLowerCase(lang());
+
+const nameIn = (list: ReadonlyArray<{ id: string; 'pt-BR': string; 'en-US': string }>, id: string) => list.find((i) => i.id === id)?.[lang()] ?? id;
+export const allergenName = (id: string) => nameIn(ALLERGENS, id);
+export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id);
+export const nutrientName = (id: string) => nameIn(NUTRIENTS, id);
+export const nutrientUnit = (id: string) => NUTRIENTS.find((n) => n.id === id)?.unit ?? 'g';
+export const nutrientParent = (id: string): string | null => NUTRIENTS.find((n) => n.id === id)?.parent ?? null;
+export const NUTRIENT_ORDER: readonly string[] = NUTRIENTS.map((n) => n.id);
+
+export const groupName = (group: MealGroup) => (group === 'breakfast' ? t.nutrition.breakfast : group === 'lunchAndDinner' ? t.recipes.lunchAndDinner : t.recipes.snacks);
+/** "Almoço e jantar, Lanches". */
+export const mealsText = (meals: readonly Meal[]) => new Intl.ListFormat(lang(), { style: 'long', type: 'conjunction' }).format(groupsOfMeals(meals).map(groupName));
+
+/** "40 min", "3 h", "1 h 30 min". */
+export function prepText(minutes: number): string {
+  if (minutes < 60) return t.recipes.minutes(String(minutes));
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m === 0 ? t.recipes.hours(String(h)) : t.recipes.hoursMinutes(String(h), String(m));
+}
+
+const plural = (name: string) => (/[aeiouáéíóú]$/i.test(name) ? `${name}s` : /[rsz]$/i.test(name) ? `${name}es` : name);
+
+/** Name of a measure in a line: "g", "mL", "xícara", "colheres de sopa"; universal ones by their catalog name. */
+export function measureLabel(measureName: string | undefined, quantity: number): string {
+  if (!measureName) return '';
+  const many = quantity >= 2;
+  const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
+  if (universal?.id === 'gram') return 'g';
+  if (universal?.id === 'milliliter') return 'mL';
+  const kind = MEASURE_KINDS.find((k) => k.id === measureName);
+  const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
+  if (!many) return name;
+  // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
+  const [first = '', ...rest] = name.split(' ');
+  return [plural(first), ...rest].join(' ');
+}
+
+/** "500 g", "1 xícara · 185 g", "0,5 colher de sopa (7,5 mL)" style line of an ingredient. */
+export function ingredientMeta(i: Pick<RecipeIngredient, 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit'>): string {
+  const unit = measureLabel(i.measureName, i.quantity);
+  const main = `${num(i.quantity, 2)} ${unit}`.trim();
+  if (unit === 'g' || unit === 'mL' || i.baseAmount === undefined) return main;
+  return `${main} · ${num(i.baseAmount, 1)} ${i.baseUnit ?? 'g'}`;
+}
+
+/** "mililitros", "xícara (240 mL)", "garrafa (200 mL)". */
+export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
+  const universal = UNIVERSAL_MEASURES.find((u) => u.id === m.measureId);
+  if (m.measureId === 'gram' || m.measureId === 'milliliter') return lower(universal![lang()]);
+  const name = universal ? lower(universal[lang()]) : (m.name ?? lower(MEASURE_KINDS.find((k) => k.id === m.kind)?.[lang()] ?? m.kind));
+  return `${name} (${num(m.baseAmount, 2)} ${unit})`;
+}
+
+/** Measures of a food for an ingredient: its own, then the universal ones of its unit (RF-ALI-RECEITA-008 C02). */
+export function ingredientMeasures(food: { readonly state: 'solid' | 'liquid'; readonly measures: readonly Measure[] }): Measure[] {
+  const unit = food.state === 'liquid' ? 'mL' : 'g';
+  const universal = UNIVERSAL_MEASURES.filter((m) => m.unit === unit).map((m): Measure => ({ measureId: m.id, kind: 'custom', name: m.id, baseAmount: m.baseAmount }));
+  const base = universal.filter((m) => m.measureId === 'gram' || m.measureId === 'milliliter');
+  return [...base, ...food.measures, ...universal.filter((m) => !base.includes(m))];
+}
+
+const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+const shortMonth = (date: string) => new Intl.DateTimeFormat(lang(), { month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`)).replace('.', '');
+/** "7 a 13 dez", or "30 nov a 6 dez"; several weeks joined as a list ("7 a 13 dez e 14 a 20 dez"). */
+export function weeksText(weekStarts: readonly string[]): string {
+  const one = (start: string) => {
+    const end = addDays(start, 6);
+    const d = (x: string) => String(Number(x.slice(8)));
+    return start.slice(5, 7) === end.slice(5, 7) ? t.menu.rangeShortSameMonth(d(start), d(end), shortMonth(end)) : t.menu.rangeShortTwoMonths(d(start), shortMonth(start), d(end), shortMonth(end));
+  };
+  return new Intl.ListFormat(lang(), { type: 'conjunction' }).format(weekStarts.map(one));
+}

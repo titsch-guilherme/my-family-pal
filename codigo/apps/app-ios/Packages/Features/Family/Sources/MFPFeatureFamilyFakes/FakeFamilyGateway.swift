@@ -94,6 +94,12 @@ public actor FakeFamilyGateway: FamilyGateway {
     public private(set) var contextReads = 0
     public var networkDown = false
     public func setNetworkDown(_ value: Bool) { networkDown = value }
+    /// Terms the current user accepted (`terms-X+privacy-Y` and when): the prototype's 0.1 on 8 December by default.
+    public var acceptedTerms = (version: "terms-0.1+privacy-0.1", at: "2026-12-08T14:00:00Z")
+    public func setAcceptedTerms(_ version: String, at: String) { acceptedTerms = (version, at) }
+    /// Reading the context never answers (a refresh that stays in progress: Familia · carregando captures).
+    public var contextHangs = false
+    public func setContextHangs(_ value: Bool) { contextHangs = value }
     public func member(_ id: String, in familyId: String = "f-1") -> Member? { families[familyId]?.members.first { $0.memberId == id } }
     public func familyId(ofUser id: String) -> String? { users[id]?.familyId }
     public func linkAccount(memberId: String, userId: String) {
@@ -169,12 +175,15 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func getMyContext() async throws -> MyContext? {
         contextReads += 1
+        if contextHangs { try await Task.sleep(for: .seconds(3600)) }
         if networkDown { throw FamilyError(.network) }
         guard let user = users[currentUserId] else { return nil }
         let f = user.familyId.flatMap { families[$0] }
         let m = f?.members.first { $0.userId == user.userId }
         let ctx = f.flatMap { f in m.map { ContextFamily(familyId: f.familyId, name: f.name, memberId: $0.memberId, kind: $0.kind, role: $0.role) } }
-        return MyContext(userId: user.userId, displayName: user.name, family: ctx)
+        // Accepted on the prototype's day (SobreApp): terms and policy 0.1 on 8 December.
+        return MyContext(userId: user.userId, displayName: user.name, family: ctx,
+                         termsAcceptedVersion: acceptedTerms.version, termsAcceptedAt: acceptedTerms.at)
     }
 
     public func getFamily(_ familyId: String) async throws -> FamilySummary {

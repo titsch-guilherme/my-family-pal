@@ -3,14 +3,14 @@ id: CAP-IDF-AUTH
 status: aprovado   # aprovada na r02 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-14
 ---
 
 # autenticacao-google
 
 ## Resumo
 
-Entrada no app: splash padrão do sistema, tela de introdução com um único botão "Continuar com Google", criação da conta no primeiro acesso, sessão mantida entre aberturas e saída da conta. A conta Google é o único meio de login. A tecnologia (Amazon Cognito com Google federado) está em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`; aqui só o comportamento.
+Entrada no app: splash padrão do sistema, tela de introdução com um único botão "Continuar com Google", criação da conta no primeiro acesso, sessão mantida entre aberturas e saída da conta. Com o toggle do login por e-mail e senha desligado, a conta Google é o único meio de login; com ele ligado, a tela de entrada também oferece e-mail e senha ([`autenticacao-email-senha`](../autenticacao-email-senha/README.md), desde 2026-12-14). A tecnologia (Amazon Cognito com Google federado) está em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`; aqui só o comportamento.
 
 ## Atores
 
@@ -38,11 +38,12 @@ Registradas por decisão do responsável em 2026-12-07 (PQ-059). Não fazem part
 
 | ID | Capacidade futura | Motivo |
 |---|---|---|
-| BL-IDF-AUTH-01 | Criar usuário com e-mail e senha | Mitigar a Diretriz 4.8 da App Store (app que oferece só login de terceiro pode precisar de login equivalente com proteção de privacidade). Hoje o login só com Google (`RN-IDF-AUTH-001`) segue como invariante da fase |
-| BL-IDF-AUTH-02 | Vincular uma conta Google a um usuário existente | Mesmo motivo; permite a quem já tem usuário com e-mail e senha usar o Google depois |
-| BL-IDF-AUTH-03 | Criar senha para usuário autenticado via Google | Mesmo motivo; dá a quem entrou só com Google um meio de login próprio |
+| BL-IDF-AUTH-01 | Criar usuário com e-mail e senha | **Promovido a RF em 2026-12-14** (`DEC-350`): `RF-IDF-SENHA-001` a `-007` e `-009`, capacidade [`autenticacao-email-senha`](../autenticacao-email-senha/README.md) |
+| BL-IDF-AUTH-02 | Vincular uma conta Google a um usuário existente | **Promovido a RF em 2026-12-14**: `RF-IDF-SENHA-008` (ligação automática pelo e-mail confirmado) |
+| BL-IDF-AUTH-03 | Criar senha para usuário autenticado via Google | Continua no backlog. Dá a quem entrou só com Google um meio de login próprio |
+| BL-IDF-AUTH-04 | Entrar com Apple (Sign in with Apple) | Aberto em 2026-12-14. A Diretriz 4.8, conferida em 2026-12-14, pede um login equivalente que limite os dados a nome e e-mail, **deixe a pessoa esconder o e-mail** e não rastreie para anúncios. O e-mail e senha próprio atende o primeiro e o terceiro; o segundo depende de leitura do revisor (ver [RISCO-001](../../../../08-governanca/riscos/README.md)). Decidir antes da primeira submissão (PQ-221) |
 
-A regra vigente da loja deve ser verificada antes da submissão. Se a verificação exigir uma dessas capacidades antes do lançamento, ela deixa de ser backlog e ganha RF.
+A regra vigente da loja foi verificada em 2026-12-14 e deve ser conferida de novo antes da submissão.
 
 ## Documentos
 

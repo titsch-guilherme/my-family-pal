@@ -28,6 +28,9 @@ object MfpIcons {
     /** `M9 6l6 6-6 6`: ListItem trailing chevron. */
     val ChevronRight: ImageVector by lazy { strokeIcon("ChevronRight") { moveTo(9f, 6f); lineTo(15f, 12f); lineTo(9f, 18f) } }
 
+    /** `M6 9l6 6 6-6`: Accordion arrow (turns 180° when open). */
+    val ChevronDown: ImageVector by lazy { mfpStrokeIcon("ChevronDown", "M6 9l6 6 6-6") }
+
     /** `M15 6l-6 6 6 6`: TopBar back (outline IconButton). */
     val ChevronLeft: ImageVector by lazy { strokeIcon("ChevronLeft") { moveTo(15f, 6f); lineTo(9f, 12f); lineTo(15f, 18f) } }
 
@@ -55,6 +58,14 @@ object MfpIcons {
 
 /** Other glyphs of the approved screens (SVG paths, 24 grid). */
 object MfpGlyphs {
+    /** Question in a circle: Perguntas frequentes (SobreApp). */
+    val Help: ImageVector by lazy { mfpStrokeIcon("Help", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01") }
+    /** Opens outside the app (browser): trailing of Termos and Política (SobreApp). */
+    val External: ImageVector by lazy { mfpStrokeIcon("External", "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5") }
+    /** Shield with a check: Licenças e atribuições (SobreApp). */
+    val ShieldCheck: ImageVector by lazy { mfpStrokeIcon("ShieldCheck", "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4") }
+    /** Document with lines (SobreApp legal items). */
+    val Doc: ImageVector by lazy { mfpStrokeIcon("Doc", "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6") }
     /** Pencil: rename and edit name. */
     val Edit: ImageVector by lazy { mfpStrokeIcon("Edit", "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z") }
     /** Plus of "Adicionar membro" (2.2 stroke). */
