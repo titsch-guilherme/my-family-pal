@@ -49,7 +49,10 @@ struct MenuMealView: View {
                 }
             }
         }
-        .overlay { if let s { sheets(s) } }
+        // Over the whole window, like the dialogs (Sheet README, item 1).
+        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) {
+            LiveSheet { if let s = model.content { sheets(s) } }
+        }
         .mfpDialog(isPresented: Binding(get: { model.confirm != nil }, set: { if !$0 { model.cancelPick() } })) { confirmDialog }
         .task { await model.load() }
     }
@@ -132,7 +135,8 @@ struct MenuMealView: View {
                     }
                     .disabled(model.repeatDays.isEmpty)
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)  // sheet 20 + the block's 16 (prototype Cardapio, `duplicarRefeicao`)
+                .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8
                 .padding(.bottom, MfpSpace.s4)
             }
         case nil: EmptyView()

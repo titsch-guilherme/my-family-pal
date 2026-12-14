@@ -53,7 +53,10 @@ struct MenuWeekView: View {
             case .ready(let s): week(s, menu)
             }
         }
-        .overlay { if let s { sheets(s, menu) } }
+        // The sheets go over the whole window, tab bar and rail included, like the dialogs (Sheet README, item 1).
+        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) {
+            LiveSheet { if let s = model.state.value { sheets(s, model.menu) } }
+        }
         .mfpDialog(isPresented: $model.approveOpen) { approveDialog }
         .mfpDialog(isPresented: Binding(get: { model.replace != nil }, set: { if !$0 { model.cancelReplace() } })) { replaceDialog }
         .task { await model.load() }
@@ -204,8 +207,8 @@ struct MenuWeekView: View {
                         }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
-                .padding(.bottom, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s5)  // mfp-list straight in the sheet (prototype Cardapio, `duplicarSemana`)
+                .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8; the sheet's own 24 below
             }
         case .more:
             MfpContainedSheet(T.nutritionMoreActions, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
@@ -260,7 +263,9 @@ struct GenerateSheet: View {
 
     var body: some View {
         MfpContainedSheet("\(T.menuGenerate) · \(MFmt.weekRangeShort(state.weekStart))", closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-            Note(generateNote(state, model.extras)).padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
+            // mfp-sheet: 20 at the sides; the options block adds its own 16 (prototype Cardapio, `gerar`).
+            // mfp-sheet: 16 between header, note and options (the header keeps 8 of them).
+            Note(generateNote(state, model.extras)).padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 MfpCheckbox(T.menuIncludeLateSnack, isOn: $lateSnack)
                 if let menu {
@@ -276,7 +281,7 @@ struct GenerateSheet: View {
                 }
                 .disabled(menu != nil && !replaceIt)
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)
             .padding(.bottom, MfpSpace.s4)
         }
         .task { await model.loadExtras() }
@@ -319,4 +324,11 @@ struct MenuTodayView: View {
         }
         .task { await model.load() }
     }
+}
+
+/// Reads the model in its own body, so a sheet shown on the window follows the model (one sheet after another, a note
+/// that loaded) instead of the content it had when it opened.
+struct LiveSheet<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    var body: some View { content() }
 }
