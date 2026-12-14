@@ -240,6 +240,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
           state: pending.state,
           codeChallenge: pkce.challenge,
           ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
+          ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
         }),
       );
     },
