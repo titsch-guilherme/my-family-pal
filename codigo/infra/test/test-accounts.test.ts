@@ -296,6 +296,16 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       });
     });
 
+    it(`(RF-IDF-SENHA-002) ${name}: a daily schedule purges unconfirmed password accounts, with list and delete only`, () => {
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-unconfirmed-purge`, ScheduleExpression: 'rate(1 day)' });
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-unconfirmedpurge`);
+      expect(variables.USER_POOL_ID).toBeDefined();
+      expect(variables.TEST_ACCOUNTS).toBeUndefined();
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]) },
+      });
+    });
+
     it(`(RF-IDF-SENHA-001) ${name}: the command function sends the "you already have an account" e-mail only from the environment's domain`, () => {
       const domain = name === 'prod' ? 'my-family-pal.com' : 'dev.my-family-pal.com';
       expect(variablesOf(service, `mfp-${name}-identidade-familia-command`).MAIL_FROM).toContain(`@${domain}>`);
