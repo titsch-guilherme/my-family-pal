@@ -1,0 +1,78 @@
+#if canImport(UIKit)
+import Foundation
+import MFPDesignSystem
+import SnapshotTesting
+import SwiftUI
+import Testing
+import UIKit
+@testable import MFPFeatureRecipes
+@testable import MFPFeatureRecipesFakes
+
+/// Testes de captura nativos de Receitas no iOS (ADR-0044): cada estado do `roteiro-de-captura.json` do módulo 02
+/// (plataforma `ios`) com o gateway em memória semeado como o protótipo Receitas (Guilherme, Marina e Lia), nos tamanhos
+/// compact, medium, expanded e large, claro e escuro. Grava `ios-<id>-<tamanho>[-escuro].png` em `MFP_SNAPSHOTS_DIR`.
+/// Rodam no simulador: `scripts/snapshots.sh` com `MFP_SNAPSHOT_PACKAGES=Recipes`.
+@MainActor @Suite(.serialized) struct RecipesSnapshotTests {
+    private let snackbar = MfpSnackbarCenter()
+
+    private func lista(_ id: String, _ m: RecipesListModel, notice: RecipesNotice? = nil) async throws {
+        try await Captura.gravar(id, moldura: .destino, secao: 2) {
+            let _ = { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }()
+            RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
+        }
+    }
+
+    private func detalhe(_ id: String, _ m: RecipeDetailModel) async throws {
+        try await Captura.gravar(id, secao: 2) { RecipeDetailView(model: m, snackbar: snackbar, onBack: {}, onEdit: {}, onLog: {}) }
+    }
+
+    private func formulario(_ id: String, _ m: RecipeFormModel) async throws {
+        try await Captura.gravar(id, secao: 2) { RecipeFormView(model: m, snackbar: snackbar, onBack: {}, onCreated: { _ in }, onCreateFood: {}) }
+    }
+
+    @Test("[RF-ALI-RECEITA-001] receitas-lista")
+    func receitasLista() async throws { try await lista("receitas-lista", await RecipesWorld().list()) }
+
+    @Test("[RF-ALI-RECEITA-001] receitas-vazio")
+    func receitasVazio() async throws { try await lista("receitas-vazio", await RecipesWorld(.emptyFamily).list()) }
+
+    @Test("[RF-ALI-RECEITA-002] receitas-detalhe")
+    func receitasDetalhe() async throws { try await detalhe("receitas-detalhe", await RecipesWorld().detail()) }
+
+    @Test("[RF-ALI-RECEITA-004] receitas-acoes")
+    func receitasAcoes() async throws {
+        let m = await RecipesWorld().detail()
+        m.sheet = true
+        try await detalhe("receitas-acoes", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-003] receitas-criar")
+    func receitasCriar() async throws { try await formulario("receitas-criar", await RecipesWorld().form()) }
+
+    @Test("[RF-ALI-RECEITA-008] receitas-ingrediente")
+    func receitasIngrediente() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search("coco")
+        if let f = m.foods?.value?.first(where: { $0.name == "Leite de coco" }) { await m.chooseFood(f.foodId) }
+        try await formulario("receitas-ingrediente", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-004] receitas-editar")
+    func receitasEditar() async throws { try await formulario("receitas-editar", await RecipesWorld().form(RecipesWorld.curry)) }
+
+    @Test("[RF-ALI-RECEITA-005] receitas-excluir")
+    func receitasExcluir() async throws {
+        let m = await RecipesWorld().detail()
+        m.confirmDelete = true
+        try await detalhe("receitas-excluir", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-005] receitas-excluida")
+    func receitasExcluida() async throws {
+        let w = RecipesWorld()
+        _ = await w.detail().delete()
+        try await lista("receitas-excluida", await w.list(), notice: .deleted)
+    }
+}
+#endif

@@ -1,0 +1,790 @@
+import SwiftUI
+
+// Components of the nutrition screens (module 02): FoodBadge, FoodItem, MacroSplit, NutritionFacts, Fab,
+// EnergySummary, EnergySummaryCompact, MealLog, MealCard and SegmentedControl (filter variant). Measures from
+// mfp-components.css (05-design/design-system/componentes/3-aprovado/<Name>; specs in
+// 11-especificacoes/00-design-system/<Name>/app-ios.md), the same as the Android `MfpNutrition.kt`. Texts always come
+// from the caller (catalog). The Chip is `MfpChip` (Health.swift).
+
+extension MfpMacroBar.Kind {
+    /// Color of the macro (tokens `macro-*`).
+    public var tint: Color { color }
+}
+
+private func sans(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+    let style: Font.TextStyle = size >= 17 ? .headline : size >= 15 ? .body : size >= 14 ? .subheadline : size >= 13 ? .footnote : size >= 12 ? .caption : .caption2
+    return MfpFont.sans(size, style, weight)
+}
+
+private enum NutritionGlyph {
+    static let verified = "M12 3l2.4 1.8 3-.2.8 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.8 2.9-3-.2L12 21l-2.4-1.8-3 .2-.8-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.8-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5"
+    static let favorite = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+}
+
+// MARK: - FoodBadge
+
+public enum MfpFoodBadgeKind: Sendable { case verified, favorite, recipe }
+
+/// Seal inside the FoodItem meta line or a detail header: "Verificado", "Favorito", "Receita" (11 pt 600, pill).
+public struct MfpFoodBadge: View {
+    let kind: MfpFoodBadgeKind
+    let text: String
+    public init(_ kind: MfpFoodBadgeKind, _ text: String) { self.kind = kind; self.text = text }
+    public var body: some View {
+        let (bg, fg): (Color, Color) = switch kind {
+        case .verified: (MfpColor.infoBg, MfpColor.infoFg)
+        case .favorite: (MfpColor.accentBg, MfpColor.accentFg)
+        case .recipe: (MfpColor.moduleAlimentacaoBg, MfpColor.moduleAlimentacaoFg)
+        }
+        HStack(spacing: 3) {
+            if kind != .recipe { MfpStrokeIcon(kind == .verified ? NutritionGlyph.verified : NutritionGlyph.favorite, size: 12) }
+            Text(text).font(sans(11, .semibold))
+        }
+        .foregroundStyle(fg)
+        .padding(.horizontal, 6).padding(.vertical, 1)
+        .background(bg, in: .capsule)
+    }
+}
+
+// MARK: - FoodItem
+
+/// One nutrient of the FoodItem macro line: colored dot for the three macros, neutral for others ("Fibras 2 g").
+public struct MfpFoodMacro: Hashable, Sendable {
+    public let text: String
+    public let kind: MfpMacroBar.Kind?
+    public init(_ text: String, kind: MfpMacroBar.Kind? = nil) { self.text = text; self.kind = kind }
+}
+
+/// A food or recipe in a search, recents or favorites list: name, meta ("1 unidade · 40 g · 120 kcal") with badges and
+/// the macro line. The whole card is one target (`action`); `trailing` is the optional button ("+").
+public struct MfpFoodItem<Trailing: View>: View {
+    let name: String
+    let meta: String
+    let macros: [MfpFoodMacro]
+    let badges: [(MfpFoodBadgeKind, String)]
+    let selected: Bool
+    let action: (() -> Void)?
+    let trailing: Trailing
+
+    public init(_ name: String, meta: String, macros: [MfpFoodMacro], badges: [(MfpFoodBadgeKind, String)] = [], selected: Bool = false,
+                action: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
+        self.name = name; self.meta = meta; self.macros = macros; self.badges = badges; self.selected = selected; self.action = action; self.trailing = trailing()
+    }
+
+    public var body: some View {
+        HStack(spacing: MfpSpace.s3) {
+            Group {
+                if let action {
+                    Button(action: action) { info }.buttonStyle(.plain)
+                } else {
+                    info
+                }
+            }
+            trailing
+        }
+        .padding(.horizontal, 17).padding(.vertical, 13)
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+        .overlay {
+            RoundedRectangle(cornerRadius: MfpRadius.lg)
+                .strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderDefault, lineWidth: selected ? 2 : 1)
+        }
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(name).font(sans(15, .bold)).foregroundStyle(MfpColor.textPrimary).multilineTextAlignment(.leading)
+            MfpCluster(spacing: 6) {
+                Text(meta).font(sans(13)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                ForEach(Array(badges.enumerated()), id: \.offset) { _, b in MfpFoodBadge(b.0, b.1) }
+            }
+            MfpCluster(spacing: 10) {
+                ForEach(macros, id: \.self) { m in
+                    HStack(spacing: 4) {
+                        Circle().fill(m.kind?.tint ?? MfpColor.borderStrong).frame(width: 8, height: 8)
+                        Text(m.text).font(sans(12, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+public extension MfpFoodItem where Trailing == EmptyView {
+    init(_ name: String, meta: String, macros: [MfpFoodMacro], badges: [(MfpFoodBadgeKind, String)] = [], selected: Bool = false, action: (() -> Void)? = nil) {
+        self.init(name, meta: meta, macros: macros, badges: badges, selected: selected, action: action) { EmptyView() }
+    }
+}
+
+// MARK: - MacroSplit
+
+/// One row of the MacroSplit legend: the macro, its whole percent of the calories and the written texts.
+public struct MfpMacroSplitRow: Hashable, Sendable {
+    public let kind: MfpMacroBar.Kind, label: String, percent: Int, percentText: String, amount: String
+    public init(_ kind: MfpMacroBar.Kind, label: String, percent: Int, percentText: String, amount: String) {
+        self.kind = kind; self.label = label; self.percent = percent; self.percentText = percentText; self.amount = amount
+    }
+}
+
+/// Donut of the calorie split per macro (96 pt) with its legend. Hide it when the three are 0 (RF-ALI-ALIMENTO-014 C02).
+public struct MfpMacroSplit: View {
+    let rows: [MfpMacroSplitRow]
+    let label: String
+    public init(_ rows: [MfpMacroSplitRow], label: String) { self.rows = rows; self.label = label }
+
+    public var body: some View {
+        let order: [MfpMacroBar.Kind] = [.carbs, .protein, .fat]
+        HStack(spacing: MfpSpace.s4) {
+            ZStack {
+                // mask radial-gradient(circle, transparent 54%, #000 55%): the hole is 54% of the distance to the corner.
+                let thickness = 48 * (1 - 0.545 * 1.4142)
+                ForEach(Array(order.enumerated()), id: \.offset) { i, kind in
+                    let start = order.prefix(i).reduce(0) { $0 + percent($1) }
+                    let p = percent(kind)
+                    if p > 0 {
+                        Circle().trim(from: start / 100, to: (start + p) / 100)
+                            .stroke(kind.tint, style: StrokeStyle(lineWidth: thickness))
+                            .rotationEffect(.degrees(-90))
+                            .padding(thickness / 2)
+                    }
+                }
+            }
+            .frame(width: 96, height: 96)
+            .accessibilityElement()
+            .accessibilityLabel(label)
+            .accessibilityAddTraits(.isImage)
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(rows, id: \.self) { r in
+                    HStack(spacing: MfpSpace.s3) {
+                        HStack(spacing: MfpSpace.s2) {
+                            Circle().fill(r.kind.tint).frame(width: 10, height: 10)
+                            Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text(r.amount).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                    }
+                }
+            }
+            .accessibilityHidden(true)
+        }
+    }
+
+    private func percent(_ kind: MfpMacroBar.Kind) -> Double { Double(rows.first { $0.kind == kind }?.percent ?? 0) }
+}
+
+// MARK: - NutritionFacts
+
+public enum MfpNutritionLevel: Sendable { case normal, core, child, grandchild }
+
+/// One line of the nutrient table; `partial` adds " *" (value missing in some ingredient or entry).
+public struct MfpNutritionRow: Hashable, Sendable, Identifiable {
+    public let id: String, label: String, value: String, level: MfpNutritionLevel, partial: Bool
+    public init(id: String, label: String, value: String, level: MfpNutritionLevel = .normal, partial: Bool = false) {
+        self.id = id; self.label = label; self.value = value; self.level = level; self.partial = partial
+    }
+}
+
+/// Nutrient table: calories and macros in bold, children indented with a dotted rule, optional note below.
+public struct MfpNutritionFacts: View {
+    let rows: [MfpNutritionRow]
+    let note: String?
+    public init(_ rows: [MfpNutritionRow], note: String? = nil) { self.rows = rows; self.note = note }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(rows) { r in
+                let core = r.level == .core
+                let child = r.level == .child || r.level == .grandchild
+                let font = sans(core ? 15 : 14, core ? .bold : .regular)
+                let color = child ? MfpColor.textSecondary : MfpColor.textPrimary
+                VStack(spacing: 0) {
+                    Line().stroke(MfpColor.borderDefault, style: StrokeStyle(lineWidth: 1, dash: child ? [1.5, 2.5] : []))
+                        .frame(height: 1)
+                    HStack {
+                        Text(r.label + (r.partial ? " *" : "")).padding(.leading, r.level == .child ? 16 : r.level == .grandchild ? 32 : 0)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(r.value).multilineTextAlignment(.trailing)
+                    }
+                    .font(font).monospacedDigit().foregroundStyle(color)
+                    .padding(.vertical, 7)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let note {
+                Text(note).font(sans(12)).foregroundStyle(MfpColor.textSecondary).padding(.top, MfpSpace.s2)
+            }
+        }
+    }
+
+    private struct Line: Shape {
+        func path(in rect: CGRect) -> Path { Path { p in p.move(to: CGPoint(x: 0, y: 0.5)); p.addLine(to: CGPoint(x: rect.width, y: 0.5)) } }
+    }
+}
+
+// MARK: - Fab
+
+/// Main creation action of a screen (56 pt, radius-lg, raised). When creating is not possible, hide it.
+public struct MfpFab: View {
+    let label: String
+    let glyph: String
+    let iconOnly: Bool
+    let action: () -> Void
+    public init(_ label: String, glyph: String = MfpGlyph.add, iconOnly: Bool = false, action: @escaping () -> Void) {
+        self.label = label; self.glyph = glyph; self.iconOnly = iconOnly; self.action = action
+    }
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: MfpSpace.s2) {
+                MfpStrokeIcon(glyph, size: 22)
+                if !iconOnly { Text(label).font(sans(15, .bold)) }
+            }
+            .foregroundStyle(MfpColor.actionPrimaryFg)
+            .padding(.leading, iconOnly ? 0 : 16).padding(.trailing, iconOnly ? 0 : 20)
+            .frame(minWidth: 56, minHeight: 56)
+            .background(MfpColor.actionPrimaryBg, in: .rect(cornerRadius: MfpRadius.lg))
+            .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
+            .contentShape(.rect(cornerRadius: MfpRadius.lg))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: - EnergySummary
+
+/// One macro bar of the EnergySummary: label, written text ("172 / 248 g"), consumed share of the target (0–100+).
+public struct MfpEnergyMacro: Hashable, Sendable {
+    public let kind: MfpMacroBar.Kind, label: String, text: String, percent: Int, description: String, short: String
+    public init(_ kind: MfpMacroBar.Kind, label: String, text: String, percent: Int, description: String, short: String = "") {
+        self.kind = kind; self.label = label; self.text = text; self.percent = percent; self.description = description; self.short = short
+    }
+}
+
+private struct EnergyRing: View {
+    let value: Double
+    let stroke: CGFloat
+    var body: some View {
+        ZStack {
+            Circle().stroke(MfpColor.progressTrack, lineWidth: stroke)
+            if value > 0 {
+                Circle().trim(from: 0, to: min(value, 1)).stroke(MfpColor.actionPrimaryBg, lineWidth: stroke).rotationEffect(.degrees(-90))
+            }
+        }
+        .padding(stroke / 2)
+    }
+}
+
+private struct MacroTrack: View {
+    let percent: Int
+    let color: Color
+    let height: CGFloat
+    let description: String
+    var body: some View {
+        let v = Double(min(max(percent, 0), 100)) / 100
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(MfpColor.progressTrack)
+                if v > 0 { Capsule().fill(color).frame(width: geo.size.width * v) }
+            }
+        }
+        .frame(height: height)
+        .accessibilityElement()
+        .accessibilityLabel(description)
+        .accessibilityValue("\(Int(v * 100))%")
+    }
+}
+
+/// Day summary of the diary (EnergySummary, 3-aprovado): the calorie ring (148 pt, 112 in a box up to 360 pt) between
+/// "Consumido" and "Meta", one bar per macro of the target, and the hint and action. Without a target there are no
+/// sides and no bars, and the center shows "Consumido". Past the target the ring is full, with no error color
+/// (RN-ALI-DIARIO-003).
+public struct MfpEnergySummary<Action: View>: View {
+    let label: String
+    let progress: Double
+    let centerLabel: String, centerValue: String, centerUnit: String
+    let ringLabel: String?
+    let sides: (left: (String, String), right: (String, String))?
+    let over: Bool
+    let macros: [MfpEnergyMacro]
+    let hint: String?
+    let action: Action
+    @State private var width: CGFloat = 400
+
+    public init(label: String, progress: Double, centerLabel: String, centerValue: String, centerUnit: String, ringLabel: String? = nil,
+                sides: (left: (String, String), right: (String, String))? = nil, over: Bool = false, macros: [MfpEnergyMacro] = [], hint: String? = nil,
+                @ViewBuilder action: () -> Action) {
+        self.label = label; self.progress = progress; self.centerLabel = centerLabel; self.centerValue = centerValue; self.centerUnit = centerUnit
+        self.ringLabel = ringLabel; self.sides = sides; self.over = over; self.macros = macros; self.hint = hint; self.action = action()
+    }
+
+    public var body: some View {
+        let narrow = width <= 360
+        let value = sides == nil ? 0 : over ? 1 : min(max(progress, 0), 1)
+        let ring: CGFloat = narrow ? 112 : 148
+        VStack(spacing: MfpSpace.s4) {
+            HStack(spacing: MfpSpace.s3) {
+                side(sides?.left, narrow)
+                ZStack {
+                    EnergyRing(value: value, stroke: 12)
+                    VStack(spacing: 0) {
+                        Text(centerLabel.uppercased()).font(sans(12, .semibold)).tracking(0.72).foregroundStyle(MfpColor.moduleAlimentacaoFg)
+                        Text(centerValue).font(MfpFont.serif(narrow ? 26 : 34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text(centerUnit).font(sans(12, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).padding(.top, 2)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(centerLabel) \(centerValue) \(centerUnit)")
+                }
+                .frame(width: ring, height: ring)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(ringLabel ?? "")
+                side(sides?.right, narrow)
+            }
+            if !macros.isEmpty {
+                HStack(alignment: .top, spacing: narrow ? 6 : 8) {
+                    ForEach(macros, id: \.self) { m in
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary)
+                            Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                                .padding(.top, 2).padding(.bottom, 8)
+                            Spacer(minLength: 0)
+                            MacroTrack(percent: m.percent, color: m.kind.tint, height: 6, description: m.description)
+                        }
+                        .padding(narrow ? 8 : 10)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if let hint {
+                Text(hint).font(sans(14)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            }
+            action
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s5)
+        .frame(maxWidth: .infinity)
+        .background(MfpColor.moduleAlimentacaoBg, in: .rect(cornerRadius: 20))
+        .onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { width = $0 }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    @ViewBuilder private func side(_ s: (String, String)?, _ narrow: Bool) -> some View {
+        VStack(spacing: 0) {
+            if let s {
+                Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center)
+                Text(s.1).font(MfpFont.serif(narrow ? 18 : 22, .title2)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+public extension MfpEnergySummary where Action == EmptyView {
+    init(label: String, progress: Double, centerLabel: String, centerValue: String, centerUnit: String, ringLabel: String? = nil,
+         sides: (left: (String, String), right: (String, String))? = nil, over: Bool = false, macros: [MfpEnergyMacro] = [], hint: String? = nil) {
+        self.init(label: label, progress: progress, centerLabel: centerLabel, centerValue: centerValue, centerUnit: centerUnit, ringLabel: ringLabel,
+                  sides: sides, over: over, macros: macros, hint: hint) { EmptyView() }
+    }
+}
+
+/// One-line day summary at the top of "Adicionar alimento" (RF-ALI-DIARIO-014 C05): 44 pt ring, text and bars only.
+public struct MfpEnergySummaryCompact: View {
+    let label: String
+    let progress: Double
+    let main: AttributedString
+    let ringLabel: String?
+    let sub: String?
+    let over: Bool
+    let macros: [MfpEnergyMacro]
+
+    public init(label: String, progress: Double, main: AttributedString, ringLabel: String? = nil, sub: String? = nil, over: Bool = false,
+                macros: [MfpEnergyMacro] = []) {
+        self.label = label; self.progress = progress; self.main = main; self.ringLabel = ringLabel; self.sub = sub; self.over = over; self.macros = macros
+    }
+
+    /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
+    public static func strong(_ text: String) -> AttributedString {
+        var a = AttributedString(text)
+        a.font = MfpFont.serif(20, .title3)
+        return a
+    }
+
+    public var body: some View {
+        HStack(spacing: MfpSpace.s3) {
+            EnergyRing(value: over ? 1 : min(max(progress, 0), 1), stroke: 6)
+                .frame(width: 44, height: 44)
+                .accessibilityElement()
+                .accessibilityLabel(ringLabel ?? "")
+                .accessibilityHidden(ringLabel == nil)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(main).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                if let sub { Text(sub).font(sans(12)).monospacedDigit().foregroundStyle(MfpColor.textSecondary) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !macros.isEmpty {
+                VStack(spacing: 5) {
+                    ForEach(macros, id: \.self) { m in
+                        HStack(spacing: 6) {
+                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10).accessibilityHidden(true)
+                            MacroTrack(percent: m.percent, color: m.kind.tint, height: 5, description: m.description)
+                        }
+                    }
+                }
+                .frame(width: 104)
+            }
+        }
+        .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: - MealLog
+
+/// One item of a MealLog: name, meta ("2 fatias · 100 g"), calories; `action` opens the item actions.
+public struct MfpMealLogItem: Identifiable {
+    public let id: String, name: String, kcal: String, meta: String?
+    public let action: (() -> Void)?
+    public init(id: String, name: String, kcal: String, meta: String? = nil, action: (() -> Void)? = nil) {
+        self.id = id; self.name = name; self.kcal = kcal; self.meta = meta; self.action = action
+    }
+}
+
+/// Situation of a meal against its range: "Dentro da faixa" in the success pair, the others neutral.
+public struct MfpMealStatus: Sendable {
+    public let text: String, within: Bool
+    public init(_ text: String, within: Bool) { self.text = text; self.within = within }
+}
+
+/// One meal of the diary (MealLog, 3-aprovado): name (heading), recommended range, total, situation, items, the planned
+/// strip ("No cardápio: Omelete · 1 porção · 410 kcal" with "Comi o planejado") and the bottom actions.
+public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
+    let name: String, total: String, unit: String
+    let items: [MfpMealLogItem]
+    let range: String?
+    let status: MfpMealStatus?
+    let onHead: (() -> Void)?
+    let planned: AttributedString?
+    let plannedAction: PlannedAction
+    let actions: Actions
+    let hasActions: Bool
+
+    public init(name: String, total: String, unit: String, items: [MfpMealLogItem], range: String? = nil, status: MfpMealStatus? = nil,
+                onHead: (() -> Void)? = nil, planned: AttributedString? = nil, hasActions: Bool = true,
+                @ViewBuilder plannedAction: () -> PlannedAction, @ViewBuilder actions: () -> Actions) {
+        self.name = name; self.total = total; self.unit = unit; self.items = items; self.range = range; self.status = status; self.onHead = onHead
+        self.planned = planned; self.hasActions = hasActions; self.plannedAction = plannedAction(); self.actions = actions()
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            Group {
+                if let onHead { Button(action: onHead) { head }.buttonStyle(.plain) } else { head }
+            }
+            if !items.isEmpty {
+                rule
+                MfpMealLogItems(items)
+            }
+            if let planned {
+                Rectangle().fill(.clear).frame(height: 1)
+                    .overlay { DashedRule().stroke(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3])) }
+                HStack(spacing: MfpSpace.s3) {
+                    Text(planned).font(sans(13)).foregroundStyle(MfpColor.textSecondary).frame(maxWidth: .infinity, alignment: .leading)
+                    plannedAction
+                }
+                .padding(.horizontal, MfpSpace.s4).padding(.vertical, 10)
+                .background(MfpColor.bgSubtle)
+            }
+            if hasActions {
+                rule
+                HStack(spacing: MfpSpace.s2) { actions }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, MfpSpace.s3).padding(.vertical, MfpSpace.s2)
+            }
+        }
+        .background(MfpColor.bgSurface)
+        .clipShape(.rect(cornerRadius: MfpRadius.lg))
+        .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+
+    private var rule: some View { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+
+    private var head: some View {
+        HStack(spacing: MfpSpace.s3) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+                if let status {
+                    Text(status.text).font(sans(12, .semibold))
+                        .foregroundStyle(status.within ? MfpColor.successFg : MfpColor.textSecondary)
+                        .padding(.horizontal, 8).padding(.vertical, 2)
+                        .background(status.within ? MfpColor.successBg : MfpColor.bgSubtle, in: .capsule)
+                        .padding(.top, 4)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
+            }
+        }
+        .padding(MfpSpace.s4)
+        .contentShape(.rect)
+    }
+
+    private struct DashedRule: Shape {
+        func path(in rect: CGRect) -> Path { Path { p in p.move(to: CGPoint(x: 0, y: 0.5)); p.addLine(to: CGPoint(x: rect.width, y: 0.5)) } }
+    }
+}
+
+public extension MfpMealLog where PlannedAction == EmptyView {
+    init(name: String, total: String, unit: String, items: [MfpMealLogItem], range: String? = nil, status: MfpMealStatus? = nil,
+         onHead: (() -> Void)? = nil, hasActions: Bool = true, @ViewBuilder actions: () -> Actions) {
+        self.init(name: name, total: total, unit: unit, items: items, range: range, status: status, onHead: onHead, planned: nil, hasActions: hasActions,
+                  plannedAction: { EmptyView() }, actions: actions)
+    }
+}
+
+/// Item list of a MealLog (also used alone on the meal detail): 52 pt rows divided by a 1 pt rule.
+public struct MfpMealLogItems: View {
+    let items: [MfpMealLogItem]
+    public init(_ items: [MfpMealLogItem]) { self.items = items }
+    public var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
+                if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                Group {
+                    if let action = item.action { Button(action: action) { row(item) }.buttonStyle(.plain) } else { row(item) }
+                }
+            }
+        }
+    }
+
+    private func row(_ item: MfpMealLogItem) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(item.name).font(sans(15, .medium)).foregroundStyle(MfpColor.textPrimary)
+                if let meta = item.meta { Text(meta).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(item.kcal).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+        .frame(minHeight: 52)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - MealCard
+
+/// Serving of one member on a MealCard chip: avatar initial and the written serving ("1,5").
+public struct MfpMealServing: Hashable, Sendable {
+    public let name: String, servings: String, tone: Int, label: String?
+    public init(name: String, servings: String, tone: Int = 1, label: String? = nil) { self.name = name; self.servings = servings; self.tone = tone; self.label = label }
+}
+
+/// A meal of the weekly menu (MealCard, DS-COMP-MEALCARD): overline with the meal, recipe name, calories per serving,
+/// the macro bar and the servings of each member. `trailing` is the swap/adjust button; absent when read-only.
+public struct MfpMealCard<Trailing: View>: View {
+    let time: String, name: String, kcal: String
+    let macros: [MfpMacroBar.Macro]
+    let macrosLabel: String?
+    let servings: [MfpMealServing]
+    let action: (() -> Void)?
+    let trailing: Trailing
+
+    public init(time: String, name: String, kcal: String, macros: [MfpMacroBar.Macro] = [], macrosLabel: String? = nil, servings: [MfpMealServing] = [],
+                action: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
+        self.time = time; self.name = name; self.kcal = kcal; self.macros = macros; self.macrosLabel = macrosLabel; self.servings = servings
+        self.action = action; self.trailing = trailing()
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            HStack(alignment: .top, spacing: MfpSpace.s2) {
+                Group {
+                    if let action { Button(action: action) { info }.buttonStyle(.plain) } else { info }
+                }
+                trailing
+            }
+            if !macros.isEmpty {
+                let total = max(macros.reduce(0) { $0 + max($1.grams, 0) }, 0.0001)
+                GeometryReader { geo in
+                    HStack(spacing: 2) {
+                        ForEach(macros.filter { $0.grams > 0 }, id: \.self) { m in
+                            Rectangle().fill(m.kind.tint).frame(width: max((geo.size.width - 4) * m.grams / total, 0))
+                        }
+                    }
+                }
+                .frame(height: 8)
+                .clipShape(.capsule)
+                .accessibilityElement()
+                .accessibilityLabel(macrosLabel ?? "")
+                .accessibilityAddTraits(.isImage)
+            }
+            if !servings.isEmpty {
+                MfpCluster(spacing: 6) {
+                    ForEach(servings, id: \.self) { s in
+                        HStack(spacing: 6) {
+                            MfpAvatar(s.name, tone: s.tone, size: .small).frame(width: 24, height: 24)
+                            Text(s.servings).font(sans(13, .medium)).foregroundStyle(MfpColor.textPrimary)
+                        }
+                        .padding(.leading, 2).padding(.trailing, 10).padding(.vertical, 2)
+                        .background(MfpColor.bgSubtle, in: .capsule)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(s.label ?? "\(s.name) \(s.servings)")
+                    }
+                }
+            }
+        }
+        .mfpCard(.outlined)
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(time.uppercased()).font(sans(12, .bold)).tracking(0.72).foregroundStyle(MfpColor.textSecondary)
+            Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).padding(.top, 3).padding(.bottom, 4).accessibilityAddTraits(.isHeader)
+            Text(kcal).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(.rect)
+    }
+}
+
+public extension MfpMealCard where Trailing == EmptyView {
+    init(time: String, name: String, kcal: String, macros: [MfpMacroBar.Macro] = [], macrosLabel: String? = nil, servings: [MfpMealServing] = [], action: (() -> Void)? = nil) {
+        self.init(time: time, name: name, kcal: kcal, macros: macros, macrosLabel: macrosLabel, servings: servings, action: action) { EmptyView() }
+    }
+}
+
+// MARK: - SegmentedControl (filter)
+
+/// SegmentedControl, filter variant (mfp-segmented): mutually exclusive options on a `bg-subtle` pill; `inline` keeps the
+/// natural width instead of filling the row. The navigation variant is `MfpSectionNav`.
+public struct MfpSegmentedControl: View {
+    let label: String
+    let options: [String]
+    let selected: Int
+    let inline: Bool
+    let onSelect: (Int) -> Void
+    public init(_ label: String, options: [String], selected: Int, inline: Bool = false, onSelect: @escaping (Int) -> Void) {
+        self.label = label; self.options = options; self.selected = selected; self.inline = inline; self.onSelect = onSelect
+    }
+    public var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Array(options.enumerated()), id: \.offset) { i, text in
+                let on = i == selected
+                Button { onSelect(i) } label: {
+                    Text(text).font(sans(14, on ? .bold : .medium)).lineLimit(1)
+                        .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                        .padding(.horizontal, MfpSpace.s4)
+                        .frame(maxWidth: inline ? nil : .infinity, minHeight: 40)
+                        .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+            }
+        }
+        .padding(4)
+        .frame(maxWidth: inline ? nil : .infinity)
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: - ScannerFrame
+
+/// The barcode reader's frame (componente ScannerFrame, prototype AdicionarAlimento `leitor`): the camera behind, the
+/// four white corners with the reading line, the hint at the bottom (announced when it changes) and the actions in
+/// white over a dark band. Port of the Android `MfpScannerFrame`.
+public struct MfpScannerFrame<Camera: View, Actions: View>: View {
+    let label: String
+    let hint: String
+    let camera: Camera
+    let actions: Actions
+    private static var background: Color { Color(red: 0x10 / 255, green: 0x14 / 255, blue: 0x12 / 255) }
+    private static var glow: Color { Color(red: 0x2B / 255, green: 0x33 / 255, blue: 0x2F / 255) }
+
+    public init(label: String, hint: String, @ViewBuilder camera: () -> Camera, @ViewBuilder actions: () -> Actions) {
+        self.label = label; self.hint = hint; self.camera = camera(); self.actions = actions()
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            ZStack {
+                RadialGradient(colors: [Self.glow, Self.background], center: .center, startRadius: 0, endRadius: 260)
+                camera
+                GeometryReader { g in
+                    let width = min(g.size.width * 0.72, 300)
+                    ScannerCorners().frame(width: width, height: width * 9 / 16).position(x: g.size.width / 2, y: g.size.height / 2)
+                }
+                VStack {
+                    Spacer()
+                    Text(hint)
+                        .font(MfpFont.sans(15, .subheadline, .medium))
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 18)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+            }
+            .frame(minHeight: 340)
+            .clipped()
+            HStack(spacing: 12) { actions }
+                .frame(maxWidth: .infinity)
+                .padding(16)
+                .background(Color.black.opacity(0.45))
+                .environment(\.colorScheme, .dark)
+        }
+        .frame(minHeight: 420)
+        .background(Self.background)
+        .clipShape(.rect(cornerRadius: 20))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+        .onChange(of: hint) { _, text in AccessibilityNotification.Announcement(text).post() }
+    }
+}
+
+/// The four corners (28 pt each, 3 pt white, radius 14) and the reading line, still when Reduce Motion is on.
+private struct ScannerCorners: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var down = false
+    private static var line: Color { Color(red: 0x9F / 255, green: 0xC5 / 255, blue: 0xA8 / 255) }
+
+    var body: some View {
+        GeometryReader { g in
+            let corner: CGFloat = 28
+            ZStack {
+                ForEach(0..<4, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 14)
+                        .inset(by: 1.5)
+                        .stroke(.white, lineWidth: 3)
+                        .mask(alignment: i < 2 ? (i == 0 ? .topLeading : .topTrailing) : (i == 2 ? .bottomLeading : .bottomTrailing)) {
+                            Rectangle().frame(width: corner, height: corner)
+                        }
+                }
+                let position = reduceMotion ? 0.5 : (down ? 0.85 : 0.15)
+                Rectangle()
+                    .fill(Self.line)
+                    .frame(width: g.size.width * 0.84, height: 2)
+                    .position(x: g.size.width / 2, y: g.size.height * position)
+            }
+        }
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 2.4).repeatForever(autoreverses: true)) { down = true }
+        }
+    }
+}

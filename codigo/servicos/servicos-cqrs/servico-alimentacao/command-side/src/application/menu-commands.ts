@@ -1,0 +1,221 @@
+// Commands of the family's weekly menu (capability cardapio-semanal; contracts CMD-GenerateWeeklyMenu,
+// -UpdateMenuMeal, -ApproveWeeklyMenu, -DuplicateMeal, -DuplicateWeeklyMenu). Adults plan; dependents only view
+// (RN-ALI-CARDAPIO-013). One record per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
+
+import type { CommandOutput } from '@mfp/service-kit';
+import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { utcDate } from '../domain/dates.ts';
+import type { Meal } from '../domain/diary.ts';
+import { event, type DomainEvent } from '../domain/events.ts';
+import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
+import {
+  approve,
+  assertNotPast,
+  checkWeekStart,
+  copyOfWeek,
+  duplicateMeal,
+  newMenu,
+  snapshotOf,
+  updateMeal,
+  type MenuMember,
+  type WeeklyMenu,
+} from '../domain/menu.ts';
+import type { FamilyDirectory } from '../domain/members.ts';
+import type { Put, StoredRecord } from '../ports/write-store.ts';
+import type { Recipe } from '../domain/recipe.ts';
+import { listRecipes } from './recipe-commands.ts';
+import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
+
+export interface GenerateWeeklyMenuBody {
+  readonly familyId: string;
+  readonly weekStart: string;
+  readonly replaceExisting?: boolean;
+  readonly options?: { readonly includeLateSnack?: boolean };
+}
+
+export interface UpdateMenuMealBody {
+  readonly familyId: string;
+  readonly menuId: string;
+  readonly date: string;
+  readonly meal: Meal;
+  readonly recipeId?: string;
+  readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  /** Kept in the contract for compatibility; the "leftover" type no longer exists (RF-ALI-CARDAPIO-010), so it is ignored. */
+  readonly leftoverOf?: { readonly date: string; readonly meal: Meal } | null;
+}
+
+export interface MenuRef {
+  readonly familyId: string;
+  readonly menuId: string;
+}
+
+export interface DuplicateMealBody extends MenuRef {
+  readonly from: { readonly date: string; readonly meal: Meal };
+  readonly to: ReadonlyArray<{ readonly date: string; readonly meal: Meal }>;
+}
+
+export interface DuplicateWeeklyMenuBody {
+  readonly familyId: string;
+  readonly sourceWeekStart: string;
+  readonly targetWeekStart: string;
+  readonly replaceExisting?: boolean;
+}
+
+const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
+  record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: menu.version, data: menu },
+  expectedVersion,
+});
+
+const menuEvent = (type: string, input: { eventId: string; menu: WeeklyMenu; now: Date; data: Readonly<Record<string, unknown>> }): DomainEvent =>
+  event(type, {
+    eventId: input.eventId,
+    kind: 'menu',
+    aggregateId: input.menu.menuId,
+    familyId: input.menu.familyId,
+    now: input.now,
+    data: { menuId: input.menu.menuId, weekStart: input.menu.weekStart, ...input.data },
+  });
+
+const coverageOk = (menu: WeeklyMenu) => !menu.warnings.some((w) => w.startsWith('coverage:'));
+
+/** Active members of the family with their current target and restrictions (RN-ALI-CARDAPIO-004, RN-ALI-RESTRICAO-004). */
+const loadMembers = async (deps: RunDeps, familyId: string): Promise<MenuMember[]> => {
+  const directory = (await deps.directory.get(familyId)) as FamilyDirectory;
+  const active = directory.members.filter((m) => m.status === 'active');
+  return Promise.all(
+    active.map(async (m) => {
+      const [targets, restrictions] = await Promise.all([
+        deps.store.get<MemberTargets>(familyId, 'targets', m.memberId),
+        deps.store.get<MemberRestrictions>(familyId, 'restrictions', m.memberId),
+      ]);
+      const r = restrictions?.data;
+      return {
+        memberId: m.memberId,
+        targets: targets?.data.targets ?? null,
+        restrictions: r ? { excludedAllergens: r.excludedAllergens, diet: r.diet } : undefined,
+      };
+    }),
+  );
+};
+
+export function menuCommands(deps: RunDeps) {
+  const nextId = () => deps.ids.next();
+  const now = () => deps.clock.now();
+  const today = () => utcDate(now());
+
+  const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
+    const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
+    if (!found) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
+    return found;
+  };
+
+  /** RN-ALI-CARDAPIO-001/-002: one menu per week; replacing needs the flag the client sends after the confirmation. */
+  const existingFor = async (familyId: string, weekStart: string, replace: boolean | undefined) => {
+    const current = await deps.store.get<WeeklyMenu>(familyId, 'menu', weekStart);
+    if (current && !replace) throw new ConflictError('The week already has a menu; confirm to replace it.', 'menu-exists');
+    return current;
+  };
+
+  const changeMenu = (env: CommandEnvelope, ref: MenuRef, change: (menu: WeeklyMenu, members: MenuMember[], by: string, at: Date) => Promise<{ menu: WeeklyMenu; changed: ReadonlyArray<{ date: string; meal: Meal }> }>) =>
+    run(deps, env, async () => {
+      const member = await adultMember(deps, env.actor, ref.familyId);
+      const stored = await findMenu(ref);
+      assertNotPast(stored.data.weekStart, today());
+      const members = await loadMembers(deps, ref.familyId);
+      const { menu, changed } = await change(stored.data, members, member.memberId, now());
+      return {
+        puts: [putMenu(menu, stored.version)],
+        events: [menuEvent('WeeklyMenuUpdated', { eventId: nextId(), menu, now: now(), data: { changed: changed.map((c) => ({ date: c.date, meal: c.meal })) } })],
+        aggregateId: menu.menuId,
+      };
+    });
+
+  return {
+    /** CMD-GenerateWeeklyMenu (RF-ALI-CARDAPIO-002, -006, -009; RF-ALI-RESTRICAO-004). */
+    generateWeeklyMenu: (env: CommandEnvelope, body: GenerateWeeklyMenuBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const weekStart = checkWeekStart(body.weekStart);
+        assertNotPast(weekStart, today());
+        const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
+        const [recipes, members] = await Promise.all([listRecipes(deps.store, body.familyId), loadMembers(deps, body.familyId)]);
+        const menu = newMenu({
+          familyId: body.familyId,
+          menuId: nextId(),
+          weekStart,
+          recipes: recipes.map((r) => r.data),
+          members,
+          includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
+          createdBy: member.memberId,
+          now: now(),
+          previousVersion: current?.version ?? 0,
+        });
+        return {
+          puts: [putMenu(menu, current?.version ?? 0)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          aggregateId: menu.menuId,
+          result: { menuId: menu.menuId, coverageOk: coverageOk(menu), warnings: menu.warnings },
+        };
+      }),
+
+    /** CMD-UpdateMenuMeal (RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005 C02). */
+    updateMenuMeal: (env: CommandEnvelope, body: UpdateMenuMealBody): Promise<CommandOutput> =>
+      changeMenu(env, body, async (menu, members, by, at) => {
+        let recipe;
+        if (body.recipeId) {
+          const found = await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
+          if (!found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
+          recipe = snapshotOf(found.data);
+        }
+        const input = { date: body.date, meal: body.meal, ...(recipe ? { recipe } : {}), ...(body.servings && body.servings.length > 0 ? { servings: body.servings } : {}) };
+        return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
+      }),
+
+    /** CMD-DuplicateMeal (RF-ALI-CARDAPIO-010). */
+    duplicateMeal: (env: CommandEnvelope, body: DuplicateMealBody): Promise<CommandOutput> =>
+      changeMenu(env, body, async (menu, members, by, at) => ({ menu: duplicateMeal(menu, body.from, body.to, members, by, at), changed: body.to })),
+
+    /** CMD-ApproveWeeklyMenu (RF-ALI-CARDAPIO-005). */
+    approveWeeklyMenu: (env: CommandEnvelope, body: MenuRef): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const stored = await findMenu(body);
+        assertNotPast(stored.data.weekStart, today());
+        const menu = approve(stored.data, await loadMembers(deps, body.familyId), member.memberId, now());
+        return {
+          puts: [putMenu(menu, stored.version)],
+          events: [menuEvent('WeeklyMenuApproved', { eventId: nextId(), menu, now: now(), data: {} })],
+          aggregateId: menu.menuId,
+          };
+      }),
+
+    /** CMD-DuplicateWeeklyMenu (RF-ALI-CARDAPIO-012). */
+    duplicateWeeklyMenu: (env: CommandEnvelope, body: DuplicateWeeklyMenuBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const sourceWeek = checkWeekStart(body.sourceWeekStart);
+        const targetWeek = checkWeekStart(body.targetWeekStart);
+        assertNotPast(targetWeek, today());
+        if (sourceWeek === targetWeek) throw new DomainError('same-week', 'Choose another week as the destination.');
+        const source = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', sourceWeek);
+        if (!source) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');
+        const current = await existingFor(body.familyId, targetWeek, body.replaceExisting);
+        const menu = copyOfWeek(source.data, {
+          familyId: body.familyId,
+          menuId: nextId(),
+          weekStart: targetWeek,
+          members: await loadMembers(deps, body.familyId),
+          createdBy: member.memberId,
+          now: now(),
+          previousVersion: current?.version ?? 0,
+        });
+        return {
+          puts: [putMenu(menu, current?.version ?? 0)],
+          events: [menuEvent('WeeklyMenuGenerated', { eventId: nextId(), menu, now: now(), data: { replaced: Boolean(current), mealCount: menu.meals.length } })],
+          aggregateId: menu.menuId,
+          };
+      }),
+  };
+}
+
+export type MenuCommands = ReturnType<typeof menuCommands>;

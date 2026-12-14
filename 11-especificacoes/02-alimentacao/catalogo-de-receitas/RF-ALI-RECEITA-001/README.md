@@ -17,10 +17,10 @@ Requisito: [RF-ALI-RECEITA-001](../../../../01-requisitos-funcionais/02-alimenta
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

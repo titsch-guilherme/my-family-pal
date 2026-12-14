@@ -1,0 +1,258 @@
+// Cadastrar / editar alimento (RF-ALI-ALIMENTO-005, -006, -011, -012, -013 C03, -016; RF-ALI-RESTRICAO-006 C01 via the
+// allergens screen afterwards). One form, as the approved prototype draws it (DEC-071): values per 100 g / 100 mL or
+// per label serving, solid or liquid; blank calories are computed from the macros (4/4/9).
+// Prototype Alimentos, states `criar` and `criarPorcao`.
+
+import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useEffect, useId, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { emptyForm, formFromFood, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm } from '../../../domain/food.ts';
+import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
+import { foodPaths } from './FoodDetailPage.tsx';
+import { FoodBar, Loading } from './FoodBar.tsx';
+import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
+import { t } from './texts.ts';
+import { commandErrorText } from './error-text.ts';
+import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+
+/** Optional nutrients offered by the form, as in the prototype; on edit, also the ones the food already informs. */
+const FORM_NUTRIENTS = ['fiber', 'sugars', 'sodium'] as const;
+
+const errorText = (error: FieldError | undefined): string | undefined => {
+  switch (error) {
+    case 'name':
+      return t.foods.errorNameRequired;
+    case 'required':
+      return t.foods.errorMacroRequired;
+    case 'macrosOver100':
+      return t.foods.errorMacrosOver100;
+    case 'positive':
+      return t.foods.errorPositive;
+    case 'barcode':
+      return t.foods.errorBarcode;
+    default:
+      return undefined;
+  }
+};
+
+export function FoodFormPage() {
+  const { foodId } = useParams();
+  const editing = !!foodId;
+  const context = useFoodsContext();
+  const food = useFood(context.data, foodId ?? '');
+  const back = editing ? routes.foods.food(foodId!) : routes.foods.root();
+  const title = editing ? t.foods.editFood : t.foods.createFood;
+  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
+  if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
+    return (
+      <Screen centered topBar={<FoodBar title={title} back={back} />}>
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+      </Screen>
+    );
+  }
+  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm()} foodId={foodId} title={title} back={back} />;
+}
+
+function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string }) {
+  const navigate = useNavigate();
+  const snackbar = useSnackbar();
+  const gateway = useFoodsGateway();
+  const action = useFoodAction();
+  const formId = useId();
+  const [form, setForm] = useState<FoodForm>(props.initial);
+  const [submitted, setSubmitted] = useState(false);
+  const editing = !!props.foodId;
+  const set = <K extends keyof FoodForm>(key: K) => (value: FoodForm[K]) => setForm((f) => ({ ...f, [key]: value }));
+  const { errors, input } = validateFoodForm(form);
+  const shown = submitted ? errors : {};
+  const barcodeTaken = action.error === 'barcode-in-family';
+  const perServing = form.basis === 'perServing';
+  const unit = form.state === 'liquid' ? 'mL' : 'g';
+
+  useEffect(() => {
+    if (barcodeTaken) document.getElementById(`${formId}-barcode`)?.focus();
+  }, [barcodeTaken, formId]);
+
+  const save = async () => {
+    setSubmitted(true);
+    if (!input) {
+      const first = Object.keys(errors)[0];
+      if (first) document.getElementById(`${formId}-${first}`)?.focus();
+      return;
+    }
+    const done = await action.run(async () => {
+      if (props.foodId) {
+        await gateway.updateFood(props.familyId, props.foodId, {
+          name: input.name,
+          ...(input.category ? { category: input.category } : {}),
+          values: input.values,
+          nutrients: input.nutrients ?? {},
+        });
+        return props.foodId;
+      }
+      return (await gateway.createFood(props.familyId, input)).foodId;
+    });
+    if (!done) return;
+    snackbar({ text: t.foods.saved });
+    void navigate(editing ? routes.foods.food(done) : routes.foods.root());
+  };
+
+  const macroField = (key: 'kcal' | 'carbsG' | 'proteinG' | 'fatG', label: string, fieldUnit: string) => (
+    <Field
+      id={`${formId}-${key}`}
+      label={label}
+      unit={fieldUnit}
+      inputMode="decimal"
+      value={form[key]}
+      error={errorText(shown[key])}
+      onChange={(e) => set(key)(e.target.value)}
+    />
+  );
+  const macros = (
+    <div className="mfp-nutri-fields">
+      {macroField('kcal', t.nutrition.calories, 'kcal')}
+      {macroField('carbsG', t.nutrition.carbs, 'g')}
+      {macroField('proteinG', t.nutrition.protein, 'g')}
+      {macroField('fatG', t.nutrition.fat, 'g')}
+    </div>
+  );
+  const nameField = (
+    <Field id={`${formId}-name`} label={t.nutrition.name} value={form.name} maxLength={80} error={errorText(shown.name)} onChange={(e) => set('name')(e.target.value)} />
+  );
+  const barcodeField = editing ? null : (
+    <Field
+      id={`${formId}-barcode`}
+      label={t.addFood.barcode}
+      {...(perServing ? {} : { optionalLabel: t.nutrition.optional })}
+      inputMode="numeric"
+      value={form.barcode}
+      error={barcodeTaken ? t.foods.errorBarcodeTaken : errorText(shown.barcode)}
+      onChange={(e) => {
+        if (barcodeTaken) action.setError(undefined);
+        set('barcode')(e.target.value);
+      }}
+    />
+  );
+  const basis = editing ? null : (
+    <SegmentedControl
+      mode="radio"
+      label={t.foods.howToEnter}
+      value={form.basis}
+      onChange={set('basis')}
+      items={[
+        { id: 'per100', label: t.foods.per100g },
+        { id: 'perServing', label: t.foods.perLabelServing },
+      ]}
+    />
+  );
+  const extraNutrients = [...new Set([...FORM_NUTRIENTS, ...Object.keys(props.initial.nutrients)])];
+
+  let body;
+  if (perServing) {
+    const serving = parseDecimal(form.servingAmount);
+    const preview =
+      serving && serving > 0 && !errors.carbsG && !errors.proteinG && !errors.fatG && !errors.servingAmount
+        ? (() => {
+            const values = { proteinG: parseDecimal(form.proteinG)!, carbsG: parseDecimal(form.carbsG)!, fatG: parseDecimal(form.fatG)! };
+            const kcal = parseDecimal(form.kcal) ?? kcalFromMacros(values);
+            const per100 = servingToPer100({ kcal, ...values }, serving);
+            const measure = t.foods.measureEquals(form.servingName.trim() || t.nutrition.serving, amount(serving, unit));
+            return t.foods.storedPer100(num(per100.kcal, 0), measure);
+          })()
+        : null;
+    body = (
+      <>
+        {nameField}
+        {barcodeField}
+        {basis}
+        <div className="mfp-nutri-fields">
+          <Field
+            id={`${formId}-servingAmount`}
+            label={t.foods.labelServing}
+            unit={unit}
+            inputMode="decimal"
+            value={form.servingAmount}
+            error={errorText(shown.servingAmount)}
+            onChange={(e) => set('servingAmount')(e.target.value)}
+          />
+          <Field id={`${formId}-servingName`} label={t.foods.servingName} optionalLabel={t.nutrition.optional} value={form.servingName} maxLength={40} onChange={(e) => set('servingName')(e.target.value)} />
+        </div>
+        {macros}
+        {preview ? <p className="mfp-nutri-note">{preview}</p> : null}
+      </>
+    );
+  } else {
+    body = (
+      <>
+        {nameField}
+        <SelectField
+          label={t.foods.category}
+          value={form.category}
+          onChange={(e) => set('category')(e.target.value)}
+          options={[{ value: '', label: '' }, ...categoryOptions()]}
+        />
+        {basis}
+        {editing ? null : (
+          <SegmentedControl
+            mode="radio"
+            label={t.foods.unitLabel}
+            value={form.state}
+            onChange={set('state')}
+            items={[
+              { id: 'solid', label: t.foods.solid },
+              { id: 'liquid', label: t.foods.liquid },
+            ]}
+          />
+        )}
+        {macros}
+        <p className="mfp-nutri-group">{t.foods.otherNutrientsOptional}</p>
+        <div className="mfp-nutri-fields">
+          {extraNutrients.map((id) => (
+            <Field
+              key={id}
+              id={`${formId}-n-${id}`}
+              label={nutrientName(id)}
+              optionalLabel={t.nutrition.optional}
+              unit={nutrientUnit(id)}
+              inputMode="decimal"
+              value={form.nutrients[id] ?? ''}
+              onChange={(e) => setForm((f) => ({ ...f, nutrients: { ...f.nutrients, [id]: e.target.value } }))}
+            />
+          ))}
+        </div>
+        {barcodeField}
+      </>
+    );
+  }
+
+  return (
+    <Screen
+      centered
+      gap={4}
+      topBar={<FoodBar title={props.title} back={props.back} />}
+      bodyAs="form"
+      bodyProps={{
+        id: formId,
+        onSubmit: (e) => {
+          e.preventDefault();
+          void save();
+        },
+      }}
+      dock={
+        <ActionDock role="group" aria-label={t.common.mainAction}>
+          <Button type="submit" form={formId} size="lg" busy={action.busy}>
+            {t.common.save}
+          </Button>
+        </ActionDock>
+      }
+    >
+      <div className="mfp-nutri-stack">
+        {action.error && !barcodeTaken ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
+        {body}
+      </div>
+    </Screen>
+  );
+}
+
+

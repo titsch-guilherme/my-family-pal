@@ -59,7 +59,7 @@ public final class AppRouter: Navigator {
     public func select(_ tab: Tab) {
         showingMore = false
         guard available.contains(tab) else { return }
-        guard tab == selectedTab else { selectedTab = tab; return }
+        guard tab == selectedTab else { selectedTab = tab; nutritionEntry = nil; return }
         if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
     }
 
@@ -67,6 +67,10 @@ public final class AppRouter: Navigator {
     public var workoutsDeep = false
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
+    /// Diário, Alimentos, Receitas ou Cardápio fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
+    public var foodsDeep = false
+    /// Tela de Alimentação aberta por outra seção (Registrar no diário, Cadastrar alimento); a seção a abre ao entrar.
+    public var nutritionEntry: Route?
 
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
     public var atRoot: Bool {
@@ -74,6 +78,7 @@ public final class AppRouter: Navigator {
         case .family: familyPath.isEmpty
         case .health: !(workoutsDeep && section(of: .health) == .workouts)
             && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
+        case .nutrition: !(foodsDeep && [.diary, .foods, .recipes, .menu].contains(section(of: .nutrition)))
         default: true
         }
     }
@@ -114,9 +119,18 @@ public final class AppRouter: Navigator {
         showingAccount = false
         switch route {
         case .home: selectedTab = .home
-        case .foods, .recipes, .menu:
+        case .foods, .diary, .recipes, .menu:
             selectedTab = .nutrition
             sections[.nutrition] = route
+            nutritionEntry = nil
+        case .diaryLogRecipe, .foodCreate, .recipeCreate, .memberTargets:
+            selectedTab = .nutrition
+            sections[.nutrition] = switch route {
+            case .foodCreate: .foods
+            case .recipeCreate: .recipes
+            default: .diary
+            }
+            nutritionEntry = route
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route

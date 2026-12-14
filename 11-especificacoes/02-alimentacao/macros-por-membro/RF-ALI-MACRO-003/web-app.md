@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-MACRO-003-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -86,11 +86,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-chip` | — | `Chip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `Dialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| MetaNutricional | `mfp-fab` | `floating` | `Fab` | falta |
+| MetaNutricional | `mfp-fab` | `floating` | `Fab` | ✓ |
 | MetaNutricional | `mfp-field` | `unit` | `Field` | ✓ |
 | MetaNutricional | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | MetaNutricional | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| MetaNutricional | `mfp-macro-split` | — | `MacroSplit` | falta |
+| MetaNutricional | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | MetaNutricional | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | MetaNutricional | `mfp-segmented` | — | `Segmented` | falta |
 | MetaNutricional | `mfp-snackbar` | — | `Snackbar` | ✓ |
@@ -224,4 +224,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Sem meta` (538dc789→dffff2f2); Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

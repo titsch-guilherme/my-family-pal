@@ -1,0 +1,136 @@
+// Read views of the food catalog (QRY-SearchFoods, QRY-GetFood, QRY-LookupFoodByBarcode). The shapes mirror the
+// write model of the command side (family foods) and the base catalog items, as stored.
+
+export type FoodState = 'solid' | 'liquid';
+export type Source = 'base' | 'family';
+
+export interface Macros {
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+}
+
+export interface Measure {
+  readonly measureId: string;
+  readonly kind: string;
+  readonly name?: string | undefined;
+  readonly baseAmount: number;
+}
+
+export interface FoodValues {
+  readonly foodId: string;
+  readonly name: string;
+  readonly brand: string | null;
+  readonly barcode: string | null;
+  readonly state: FoodState;
+  readonly category: string | null;
+  readonly per100: Macros;
+  readonly nutrientsPer100: Readonly<Record<string, number>>;
+  readonly measures: ReadonlyArray<Measure>;
+  readonly defaultMeasureId: string | null;
+  readonly allergens: ReadonlyArray<string>;
+  readonly notForDiets: ReadonlyArray<string>;
+  readonly verified: boolean;
+}
+
+export interface BaseFoodView extends FoodValues {
+  readonly active: boolean;
+}
+
+export interface FamilyFoodView extends FoodValues {
+  readonly familyId: string;
+  readonly fromBaseFoodId: string | null;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly version: number;
+}
+
+export const MIN_SEARCH_LENGTH = 2;
+
+/** RN-ALI-ALIMENTO-007: case and accents are ignored. */
+export const normalize = (text: string): string =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+export const matches = (food: FoodValues, needle: string): boolean =>
+  normalize(food.name).includes(needle) || (food.brand !== null && normalize(food.brand).includes(needle));
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** RN-ALI-ALIMENTO-016: share of calories per macro (4/4/9), largest remainder so they add up to 100; 0 when no macro has calories. */
+export function calorieSplit(per: Macros): { carbs: number; protein: number; fat: number } {
+  const kcal = [per.carbsG * 4, per.proteinG * 4, per.fatG * 9];
+  const total = kcal[0]! + kcal[1]! + kcal[2]!;
+  if (total <= 0) return { carbs: 0, protein: 0, fat: 0 };
+  const raw = kcal.map((k) => (k / total) * 100);
+  const floors = raw.map(Math.floor);
+  let left = 100 - floors.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => ({ i, rest: r - Math.floor(r) })).sort((a, b) => b.rest - a.rest || a.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    floors[i]! += 1;
+    left -= 1;
+  }
+  return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
+}
+
+export const defaultMeasureOf = (food: FoodValues): Measure | undefined =>
+  food.measures.find((m) => m.measureId === food.defaultMeasureId);
+
+const scale = (per100: Macros, amount: number): Macros => ({
+  kcal: round1((per100.kcal * amount) / 100),
+  proteinG: round1((per100.proteinG * amount) / 100),
+  carbsG: round1((per100.carbsG * amount) / 100),
+  fatG: round1((per100.fatG * amount) / 100),
+});
+
+/** Line of the search results (QRY-SearchFoods): values for one default measure, or 100 g/mL. */
+export function searchItem(food: FoodValues, source: Source) {
+  const measure = defaultMeasureOf(food);
+  const amount = measure?.baseAmount ?? 100;
+  return {
+    foodId: food.foodId,
+    source,
+    name: food.name,
+    brand: food.brand,
+    verified: source === 'base' ? food.verified : food.verified,
+    ...(measure ? { defaultMeasure: measure.name ?? measure.kind, defaultQuantity: 1 } : {}),
+    perDefault: scale(food.per100, amount),
+    baseAmount: round2(amount),
+    baseUnit: food.state === 'liquid' ? ('mL' as const) : ('g' as const),
+    ...nutrientsFor(food.nutrientsPer100, amount),
+  };
+}
+
+/** Optional nutrients of the default measure ("Fibras 2 g" on the list line), only those the food informs. */
+function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amount: number) {
+  const entries = Object.entries(per100 ?? {});
+  if (entries.length === 0) return {};
+  return { nutrients: Object.fromEntries(entries.map(([id, value]) => [id, round2((value * amount) / 100)])) };
+}
+
+/** QRY-GetFood. */
+export function foodDetail(food: FoodValues, source: Source, family?: FamilyFoodView) {
+  return {
+    foodId: food.foodId,
+    source,
+    name: food.name,
+    brand: food.brand,
+    state: food.state,
+    category: food.category,
+    per100: food.per100,
+    nutrientsPer100: food.nutrientsPer100,
+    measures: food.measures.map((m) => ({ measureId: m.measureId, kind: m.kind, ...(m.name ? { name: m.name } : {}), baseAmount: m.baseAmount })),
+    defaultMeasureId: food.defaultMeasureId,
+    split: calorieSplit(food.per100),
+    allergens: [...food.allergens],
+    notForDiets: [...food.notForDiets],
+    verified: food.verified,
+    barcode: food.barcode,
+    ...(family ? { createdBy: family.createdBy, createdAt: family.createdAt } : {}),
+  };
+}
+
+export type SearchItem = ReturnType<typeof searchItem>;
+export type FoodDetail = ReturnType<typeof foodDetail>;

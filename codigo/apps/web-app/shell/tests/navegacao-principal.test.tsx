@@ -259,7 +259,7 @@ describe('RF-APP-NAV-007 Seções dentro de um destino', () => {
     await screen.findByRole('heading', { name: 'Hoje' });
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Alimentação' }));
     expect(where()).toBe('/menu');
-    expect([...mainNav().querySelectorAll('.mfp-nav-rail__section')].map((a) => a.textContent)).toEqual(['Cardápio', 'Receitas', 'Alimentos']);
+    expect([...mainNav().querySelectorAll('.mfp-nav-rail__section')].map((a) => a.textContent)).toEqual(['Cardápio', 'Diário', 'Receitas', 'Alimentos']);
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Receitas' }));
     expect(where()).toBe('/recipes');
   });

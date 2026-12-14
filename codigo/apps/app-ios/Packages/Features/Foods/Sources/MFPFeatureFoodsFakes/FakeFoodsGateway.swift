@@ -1,0 +1,485 @@
+import Foundation
+import MFPCommon
+import MFPFeatureFoods
+
+/// Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no foods yet.
+public enum FakePersona: Sendable { case adult, dependent, emptyFamily }
+
+/// Mutable state of the fake (the same example family as the web-app and Android fakes: Guilherme, Marina and Lia).
+/// Tests read and change it through `FakeFoodsGateway.update`.
+public struct FakeFoodsState: Sendable {
+    public static let family = "familia-guilherme"
+    public static let memberNames = ["guilherme": "Guilherme", "marina": "Marina", "lia": "Lia"]
+    public static let members = [FamilyMember("guilherme", "Guilherme", dependent: false), FamilyMember("marina", "Marina", dependent: false),
+                                 FamilyMember("lia", "Lia", dependent: true)]
+
+    public var context: FoodsContext?
+    public var base: [FakeFood] = FakeFoodsData.baseFoods
+    public var family: [FakeFood]
+    /// Base foods of the diary's example data, found only by text.
+    public var extra: [FakeFood] = FakeFoodsData.diaryFoods
+    /// Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02).
+    public var recipesUsing: [String: [String]] = ["alimento-pao-de-queijo-da-vo": ["Café colonial de domingo"]]
+    public var nextId = 1
+
+    // Diary, targets, restrictions and the approved menu of the example family.
+    public var today: DiaryDay = FakeFoodsData.today
+    public var entries: [FakeEntry] = FakeFoodsData.entries
+    public var targets: [String: FakeTargets] = FakeFoodsData.targets
+    public var restrictions: [String: DietaryRestrictions] = FakeFoodsData.restrictions
+    public var favorites: [String: [QuickItem]] = FakeFoodsData.favorites
+    /// Approved menu per member and date (future days show it as planned).
+    public var planned: [String: [DiaryDay: [PlannedMeal]]] = [
+        "guilherme": [FakeFoodsData.today: FakeFoodsData.plannedToday, FakeFoodsData.today.adding(days: 1): FakeFoodsData.plannedTomorrow],
+        "lia": [FakeFoodsData.today: FakeFoodsData.plannedTodayLia],
+    ]
+    public var recipes: [FakeRecipe] = FakeFoodsData.recipes
+    /// The family uses the late-night snack in the menu (RN-ALI-CARDAPIO-003).
+    public var lateSnack = false
+
+    public init(persona: FakePersona = .adult) {
+        let dependent = persona == .dependent
+        context = FoodsContext(familyId: Self.family, memberId: dependent ? "lia" : "guilherme", canEdit: !dependent, memberNames: Self.memberNames,
+                               members: dependent ? Self.members.filter { $0.memberId == "lia" } : Self.members)
+        family = persona == .emptyFamily ? [] : FakeFoodsData.familyFoods
+    }
+
+    /// Marina past her target (prototype Diario, state `acima`): lunch out, pizza, juice and ice cream.
+    public mutating func aboveTarget() { entries += FakeFoodsData.aboveTargetEntries }
+}
+
+/// Page size of QRY-SearchFoods in the service (`queries.ts`).
+public let searchPageSize = 25
+
+private func normalize(_ text: String) -> String {
+    text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt_BR")).lowercased()
+        .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+}
+private func round1(_ n: Double) -> Double { (n * 10).rounded() / 10 }
+private func round2(_ n: Double) -> Double { (n * 100).rounded() / 100 }
+private func round10(_ n: Double) -> Double { (n / 10).rounded() * 10 }
+private func scale(_ m: Macros, _ k: Double) -> Macros { Macros(round1(m.kcal * k), round1(m.proteinG * k), round1(m.carbsG * k), round1(m.fatG * k)) }
+private func sum(_ items: [DiaryEntry]) -> Macros { scale(items.reduce(Macros.zero) { $0 + $1.values }, 1) }
+
+private let sharesWithout: [Meal: Int] = [.breakfast: 25, .lunch: 35, .afternoonSnack: 10, .dinner: 30, .lateSnack: 0]
+private let sharesWith: [Meal: Int] = [.breakfast: 25, .lunch: 30, .afternoonSnack: 10, .dinner: 25, .lateSnack: 10]
+
+/// Units the diary records a food in: its own measures, then grams or milliliters (and the other universal ones).
+public func recordableMeasures(_ food: FakeFood) -> [Measure] {
+    food.measures + NutritionNames.universalMeasures.filter { $0.volume == food.liquid }.map { Measure($0.id, kind: "custom", name: $0.id, baseAmount: $0.baseAmount) }
+}
+
+extension FakeFood {
+    func summary(_ source: FoodSource) -> FoodSummary {
+        let m = measures.first
+        let amount = m?.baseAmount ?? 100
+        return FoodSummary(foodId: foodId, source: source, name: name, brand: brand, verified: verified, defaultMeasure: m.map { $0.name ?? $0.kind },
+                           defaultQuantity: m != nil ? (defaultQuantity ?? 1) : nil, perDefault: FoodRules.scale(per100, amount), baseAmount: amount,
+                           liquid: liquid, nutrients: nutrientsPer100.mapValues { ($0 * amount / 100).rounded() })
+    }
+
+    func detail(_ source: FoodSource) -> FoodDetail {
+        FoodDetail(foodId: foodId, source: source, name: name, brand: brand, liquid: liquid, category: category, per100: per100,
+                   nutrientsPer100: nutrientsPer100, measures: measures, defaultMeasureId: measures.first?.measureId, split: FoodRules.calorieSplit(per100),
+                   allergens: allergens, notForDiets: notForDiets, verified: verified, barcode: barcode, createdBy: createdBy, createdAt: createdAt)
+    }
+}
+
+private func refused(_ code: String, _ details: [String] = []) -> FoodsError {
+    switch code {
+    case "food-not-found", "base-food-not-found", "entry-not-found", "recipe-not-found", "planned-meal-not-found", "targets-not-found":
+        FoodsError(.notFound, code)
+    case "adult-required", "dependent-own-data-only", "not-a-family-member": FoodsError(.forbidden, code)
+    case "already-in-family", "barcode-in-family", "food-in-recipe": FoodsError(.conflict, code, details: details)
+    default: FoodsError(.validation, code)
+    }
+}
+
+/// In-memory `FoodsGateway` of the Mock variant, the tests and the captures (ADR-0051). It follows servico-alimentacao's
+/// rules (search with family first, split, per-100 storage, values frozen at record time, meal ranges, partial
+/// nutrients, recents of 30 days) over the prototypes' example data.
+public actor FakeFoodsGateway: FoodsGateway {
+    public private(set) var state: FakeFoodsState
+    /// A failure every call throws while set (network or service down).
+    public var failure: FoodsError?
+
+    public init(state: FakeFoodsState = FakeFoodsState()) { self.state = state }
+    public init(persona: FakePersona) { self.state = FakeFoodsState(persona: persona) }
+
+    /// "Now" of the example data: 12 Dec 2026, 16:10 in São Paulo (the web-app's FAKE_NOW; the meal of the hour is the
+    /// afternoon snack).
+    public static let now: Date = ISO8601DateFormatter().date(from: "2026-12-12T16:10:00-03:00")!
+    public static let timeZone = TimeZone(identifier: "America/Sao_Paulo")!
+
+    public func update(_ change: @Sendable (inout FakeFoodsState) -> Void) { change(&state) }
+    public func fail(with error: FoodsError?) { failure = error }
+
+    private func check() throws { if let failure { throw failure } }
+    private func newId(_ prefix: String) -> String { defer { state.nextId += 1 }; return "fake-\(prefix)-\(state.nextId)" }
+    private func familyFood(_ id: String) -> FakeFood? { state.family.first { $0.foodId == id } }
+    private var foods: [FakeFood] { state.family + state.base + state.extra }
+
+    private func edit(_ foodId: String, _ change: (inout FakeFood) -> Void) throws {
+        try check()
+        guard let i = state.family.firstIndex(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        change(&state.family[i])
+        state.family[i].verified = false
+    }
+
+    // MARK: Catalog
+
+    public func context() async throws -> FoodsContext? { try check(); return state.context }
+
+    public func searchFoods(familyId: String, text: String?, category: String?, cursor: String?) async throws -> FoodPage {
+        try check()
+        let needle = text.map(normalize) ?? ""
+        if let text, !text.isEmpty, needle.count < 2 { throw refused("search-too-short") }
+        func ok(_ f: FakeFood) -> Bool {
+            (category == nil || f.category == category) && (needle.isEmpty || normalize(f.name).contains(needle) || (f.brand.map { normalize($0).contains(needle) } ?? false))
+        }
+        let copied = Set(state.family.compactMap(\.fromBaseFoodId))
+        // Same order as the service: family first, then base, each by name without accents.
+        let base = needle.isEmpty ? state.base : state.base + state.extra
+        let items = state.family.filter(ok).sorted { normalize($0.name) < normalize($1.name) }.map { $0.summary(.family) }
+            + base.filter { $0.active && !copied.contains($0.foodId) && ok($0) }.sorted { normalize($0.name) < normalize($1.name) }.map { $0.summary(.base) }
+        let offset = cursor.flatMap(Int.init) ?? 0
+        let next = offset + searchPageSize
+        return FoodPage(items: Array(items.dropFirst(offset).prefix(searchPageSize)), nextCursor: next < items.count ? String(next) : nil)
+    }
+
+    public func food(familyId: String, foodId: String) async throws -> FoodDetail {
+        try check()
+        if let f = familyFood(foodId) { return f.detail(.family) }
+        guard let b = (state.base + state.extra).first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+        return b.detail(.base)
+    }
+
+    public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
+        try check()
+        if let f = state.family.first(where: { $0.barcode == barcode }) { return BarcodeLookup(foodId: f.foodId, canCreate: false) }
+        if let b = state.base.first(where: { $0.active && $0.barcode == barcode }) { return BarcodeLookup(foodId: b.foodId, canCreate: false) }
+        // RF-ALI-ALIMENTO-008: an unknown code leads adults to the form; dependents cannot create (as the service).
+        return BarcodeLookup(foodId: nil, canCreate: state.context?.canEdit == true)
+    }
+
+    public func createFood(familyId: String, input: FoodInput) async throws -> String {
+        try check()
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        if let code = input.barcode, state.family.contains(where: { $0.barcode == code }) { throw refused("barcode-in-family") }
+        let serving = input.servingAmount
+        let per100 = serving.map { FoodRules.servingToPer100(input.values, serving: $0) } ?? input.values
+        let id = newId("food")
+        let measures = input.measures.map { Measure(newId("food"), kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) }
+        state.family.append(FakeFood(
+            foodId: id, name: input.name, brand: input.brand, barcode: input.barcode, liquid: input.liquid, category: input.category, per100: per100,
+            nutrientsPer100: input.nutrients.mapValues { v in serving.map { FoodRules.round2(v * 100 / $0) } ?? v }, measures: measures,
+            allergens: input.allergens, notForDiets: input.notForDiets, verified: false, createdBy: state.context?.memberId ?? "guilherme",
+            createdAt: "2026-12-08T12:00:00.000Z", fromBaseFoodId: nil, defaultQuantity: nil, active: true))
+        return id
+    }
+
+    public func addFoodToFamily(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) async throws -> String {
+        try check()
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        guard var b = (state.base + state.extra).first(where: { $0.foodId == baseFoodId }) else { throw refused("base-food-not-found") }
+        if state.family.contains(where: { $0.fromBaseFoodId == baseFoodId }) { throw refused("already-in-family") }
+        let picked = defaultMeasure?.measureId.flatMap { mid in b.measures.first { $0.measureId == mid } }
+        if let picked {
+            b.measures = [picked] + b.measures.filter { $0 != picked }
+        } else if let m = defaultMeasure {
+            b.measures = [Measure(newId("food"), kind: m.kind, name: m.name, baseAmount: m.baseAmount)] + b.measures
+        }
+        b.foodId = newId("food")
+        b.fromBaseFoodId = baseFoodId
+        b.createdBy = state.context?.memberId ?? "guilherme"
+        b.createdAt = "2026-12-08T12:00:00.000Z"
+        state.family.append(b)
+        return b.foodId
+    }
+
+    public func updateFood(familyId: String, foodId: String, changes: FoodChanges) async throws {
+        try edit(foodId) { f in
+            f.name = changes.name ?? f.name
+            f.category = changes.category ?? f.category
+            f.per100 = changes.values ?? f.per100
+            f.nutrientsPer100 = changes.nutrients ?? f.nutrientsPer100
+        }
+    }
+
+    public func deleteFood(familyId: String, foodId: String) async throws {
+        try check()
+        guard familyFood(foodId) != nil else { throw refused("food-not-found") }
+        guard state.context?.canEdit == true else { throw refused("adult-required") }
+        let using = state.recipesUsing[foodId] ?? []
+        if !using.isEmpty { throw refused("food-in-recipe", using) }
+        state.family.removeAll { $0.foodId == foodId }
+    }
+
+    public func addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure) async throws {
+        guard measure.baseAmount > 0 else { throw refused("invalid-measure") }
+        let id = newId("food")
+        try edit(foodId) { $0.measures.append(Measure(id, kind: measure.kind, name: measure.name, baseAmount: measure.baseAmount)) }
+    }
+
+    public func setFoodAllergens(familyId: String, foodId: String, allergens: [String], notForDiets: [String]) async throws {
+        try edit(foodId) { $0.allergens = allergens; $0.notForDiets = notForDiets }
+    }
+
+    // MARK: Diary
+
+    @discardableResult
+    private func access(_ memberId: String, adultOnly: Bool = false) throws -> FoodsContext {
+        try check()
+        guard let me = state.context else { throw refused("not-a-family-member") }
+        if !me.canEdit && adultOnly { throw refused("adult-required") }
+        if !me.canEdit && me.memberId != memberId { throw refused("dependent-own-data-only") }
+        return me
+    }
+
+    private func restrictionsOf(_ memberId: String) -> DietaryRestrictions { state.restrictions[memberId] ?? .none }
+
+    private func warnings(_ e: DiaryEntry, _ memberId: String) -> [String] {
+        let r = restrictionsOf(memberId)
+        let food = e.kind == .food ? foods.first { $0.foodId == e.sourceId } : nil
+        let allergens = food?.allergens ?? state.recipes.first { $0.recipeId == e.sourceId }?.allergens ?? []
+        let notFor = food?.notForDiets ?? []
+        return allergens.filter(r.excludedAllergens.contains).map { "allergen:\($0)" } + (r.diet.flatMap { notFor.contains($0) ? "diet:\($0)" : nil }.map { [$0] } ?? [])
+    }
+
+    private func view(_ e: FakeEntry) -> DiaryEntry { var v = e.entry; v.warnings = warnings(e.entry, e.memberId); return v }
+    private func findEntry(_ id: String) throws -> FakeEntry {
+        guard let e = state.entries.first(where: { $0.entry.entryId == id }) else { throw refused("entry-not-found") }
+        return e
+    }
+    private func assertNotFuture(_ date: DiaryDay) throws { if date > state.today.adding(days: 1) { throw refused("future-date") } }
+    private var recordedAt: String { "\(state.today.iso)T16:10:00-03:00" }
+
+    private func mealSummaries(_ totals: [Meal: Double], target: Double?, estimated: Bool) -> [MealSummary] {
+        let shares = state.lateSnack ? sharesWith : sharesWithout
+        return Meal.allCases.map { meal in
+            let total = round1(totals[meal] ?? 0)
+            let share = shares[meal]!
+            guard let target, share > 0 else { return MealSummary(meal: meal, totalKcal: total, range: nil, status: nil) }
+            let range = KcalRange(round10(target * Double(max(0, share - 5)) / 100), round10(target * Double(share + 5) / 100))
+            let status: MealStatus? = estimated ? nil : total < range.minKcal ? .below : total > range.maxKcal ? .above : .within
+            return MealSummary(meal: meal, totalKcal: total, range: range, status: status)
+        }
+    }
+
+    private func entry(_ item: LogItem, member: String, date: DiaryDay, meal: Meal, by: String) throws -> FakeEntry {
+        let e: DiaryEntry
+        switch item {
+        case .quick(let values, let name):
+            guard values.kcal >= 1, values.kcal <= 5000 else { throw refused("invalid-quick-calories") }
+            let n = name?.trimmingCharacters(in: .whitespaces)
+            e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .quick, name: n?.isEmpty == false ? n! : "Calorias rápidas", values: values,
+                           recordedBy: by, recordedAt: recordedAt)
+        case .recipe(let recipeId, let quantity):
+            guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
+            guard quantity > 0 else { throw refused("invalid-quantity") }
+            e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .recipe, name: r.name, values: scale(r.perServing, quantity), recordedBy: by,
+                           recordedAt: recordedAt, sourceId: r.recipeId, quantity: quantity, measureName: "serving")
+        case .food(let foodId, let measureId, let quantity):
+            guard let food = foods.first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
+            let measures = recordableMeasures(food)
+            let measure = measureId != nil ? measures.first { $0.measureId == measureId } : (food.measures.first ?? measures.first)
+            guard let measure else { throw refused("invalid-measure") }
+            let q = quantity ?? (measureId != nil || !food.measures.isEmpty ? 1 : 100)
+            guard q > 0, q <= 9999 else { throw refused("invalid-quantity") }
+            let amount = measure.baseAmount * q
+            e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .food, name: food.name, values: scale(food.per100, amount / 100), recordedBy: by,
+                           recordedAt: recordedAt, sourceId: food.foodId, quantity: q, measureName: measure.name ?? measure.kind, measureId: measure.measureId,
+                           nutrients: food.nutrientsPer100.mapValues { round2($0 * amount / 100) }, baseAmount: round2(amount), liquid: food.liquid)
+        }
+        return FakeEntry(memberId: member, date: date, entry: e)
+    }
+
+    public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
+        try access(memberId)
+        let targets = state.targets[memberId]?.targets
+        let target = targets?.effectiveKcal
+        let planned = state.planned[memberId]?[date] ?? []
+        if date > state.today {
+            let kcal = planned.reduce(0) { $0 + $1.kcal }
+            var byMeal: [Meal: Double] = [:]
+            for p in planned { byMeal[p.meal, default: 0] += p.kcal }
+            return FoodDiary(date: date, entries: [], totals: Macros(kcal, 0, 0, 0), targets: targets, remainingKcal: target.map { ($0 - kcal).rounded() },
+                             meals: mealSummaries(byMeal, target: target, estimated: true), estimated: true, plannedMeals: planned)
+        }
+        let day = state.entries.filter { $0.memberId == memberId && $0.date == date }
+            .sorted { ($0.entry.recordedAt, $0.entry.entryId) < ($1.entry.recordedAt, $1.entry.entryId) }
+        let plain = day.map(\.entry)
+        let totals = sum(plain)
+        let ids = Set(plain.flatMap(\.nutrients.keys)).sorted()
+        var byMeal: [Meal: Double] = [:]
+        for m in Meal.allCases { byMeal[m] = sum(plain.filter { $0.meal == m }).kcal }
+        var nutrients: [String: Double] = [:]
+        for n in ids { nutrients[n] = round2(plain.reduce(0) { $0 + ($1.nutrients[n] ?? 0) }) }
+        return FoodDiary(date: date, entries: day.map(view), totals: totals, targets: targets, remainingKcal: target.map { ($0 - totals.kcal).rounded() },
+                         meals: mealSummaries(byMeal, target: target, estimated: false), nutrients: nutrients,
+                         partialNutrients: ids.filter { n in plain.contains { $0.nutrients[n] == nil } },
+                         // Any day the menu covers comes with its plan, so today offers "Comi o planejado" (DEC-105 item 10).
+                         plannedMeals: planned)
+    }
+
+    public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
+        try access(memberId)
+        let since = state.today.adding(days: -31)
+        var seen = Set<String>()
+        var recent: [QuickItem] = []
+        for fe in state.entries.filter({ $0.memberId == memberId && $0.date >= since && $0.entry.kind != .quick && $0.entry.sourceId != nil })
+            .sorted(by: { $0.entry.recordedAt > $1.entry.recordedAt }) {
+            let e = fe.entry
+            let kind: ItemKind = e.kind == .food ? .food : .recipe
+            let key = "\(kind.rawValue)#\(e.sourceId!)"
+            guard !seen.contains(key), recent.count < 20 else { continue }
+            seen.insert(key)
+            let food = kind == .food ? foods.first { $0.foodId == e.sourceId } : nil
+            recent.append(QuickItem(itemKind: kind, itemId: e.sourceId!, name: e.name, values: e.values, verified: food?.verified == true,
+                                    lastQuantity: e.quantity, lastMeasureId: e.measureId, measureName: e.measureName, baseAmount: e.baseAmount,
+                                    liquid: e.liquid, nutrients: e.nutrients))
+        }
+        return RecentAndFavorites(recent: recent, favorites: state.favorites[memberId] ?? [])
+    }
+
+    public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
+        let me = try access(memberId)
+        try assertNotFuture(date)
+        guard !items.isEmpty, items.count <= 20 else { throw refused("invalid-items") }
+        // All or nothing, as the service's transaction.
+        let created = try items.map { try entry($0, member: memberId, date: date, meal: meal, by: me.memberId) }
+        state.entries += created
+        var w: [String] = []
+        for c in created { for x in warnings(c.entry, memberId) where !w.contains(x) { w.append(x) } }
+        return LogResult(entryIds: created.map(\.entry.entryId), warnings: w)
+    }
+
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
+        let me = try access(memberId)
+        try assertNotFuture(date)
+        guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
+        let per = state.recipes.first { $0.recipeId == plan.recipeId }?.perServing ?? Macros(plan.kcal / plan.portion, 0, 0, 0)
+        let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, plan.portion), recordedBy: me.memberId,
+                           recordedAt: recordedAt, sourceId: plan.recipeId, quantity: plan.portion, measureName: "serving")
+        state.entries.append(FakeEntry(memberId: memberId, date: date, entry: e))
+        return LogResult(entryIds: [e.entryId])
+    }
+
+    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) async throws {
+        let fe = try findEntry(entryId)
+        try access(fe.memberId)
+        let e = fe.entry
+        var next = e
+        next.meal = meal ?? e.meal
+        if quantity != nil || measureId != nil {
+            let q = quantity ?? e.quantity ?? 1
+            guard q > 0, q <= 9999 else { throw refused("invalid-quantity") }
+            let food = e.kind == .food ? foods.first { $0.foodId == e.sourceId } : nil
+            if let food, let mid = measureId ?? e.measureId {
+                var fresh = try entry(.food(foodId: food.foodId, measureId: mid, quantity: q), member: fe.memberId, date: fe.date, meal: next.meal, by: e.recordedBy).entry
+                fresh.entryId = e.entryId
+                fresh.recordedAt = e.recordedAt
+                next = fresh
+            } else {
+                // Frozen basis: the values scale with the quantity (RN-ALI-DIARIO-001).
+                let k = q / (e.quantity ?? 1)
+                next.quantity = q
+                next.values = scale(e.values, k)
+                next.baseAmount = e.baseAmount.map { round2($0 * k) }
+                next.nutrients = e.nutrients.mapValues { round2($0 * k) }
+            }
+        }
+        if let i = state.entries.firstIndex(where: { $0.entry.entryId == entryId }) { state.entries[i].entry = next }
+    }
+
+    public func deleteEntry(familyId: String, entryId: String) async throws {
+        let fe = try findEntry(entryId)
+        try access(fe.memberId)
+        state.entries.removeAll { $0.entry.entryId == entryId }
+    }
+
+    public func copyMeal(familyId: String, memberId: String, fromDate: DiaryDay, fromMeal: Meal, toDate: DiaryDay, toMeal: Meal) async throws -> LogResult {
+        let me = try access(memberId)
+        try assertNotFuture(toDate)
+        let from = state.entries.filter { $0.memberId == memberId && $0.date == fromDate && $0.entry.meal == fromMeal }
+        guard !from.isEmpty else { throw refused("nothing-to-copy") }
+        let copies = from.map { f -> FakeEntry in
+            var c = f
+            c.date = toDate
+            c.entry.entryId = newId("entry")
+            c.entry.meal = toMeal
+            c.entry.recordedBy = me.memberId
+            c.entry.recordedAt = recordedAt
+            return c
+        }
+        state.entries += copies
+        return LogResult(entryIds: copies.map(\.entry.entryId))
+    }
+
+    public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {
+        try access(memberId)
+        let list = state.favorites[memberId] ?? []
+        let without = list.filter { !($0.itemKind == itemKind && $0.itemId == itemId) }
+        if !favorite { state.favorites[memberId] = without; return }
+        guard without.count == list.count else { return }
+        let item: QuickItem
+        if itemKind == .food {
+            guard let f = foods.first(where: { $0.foodId == itemId }) else { throw refused("food-not-found") }
+            let m = f.measures.first
+            let amount = m?.baseAmount ?? 100
+            item = QuickItem(itemKind: .food, itemId: itemId, name: f.name, values: scale(f.per100, amount / 100), verified: f.verified,
+                             lastQuantity: m != nil ? 1 : nil, measureName: m.map { $0.name ?? $0.kind }, baseAmount: amount, liquid: f.liquid)
+        } else {
+            guard let r = state.recipes.first(where: { $0.recipeId == itemId }) else { throw refused("recipe-not-found") }
+            item = QuickItem(itemKind: .recipe, itemId: itemId, name: r.name, values: r.perServing, lastQuantity: 1, measureName: "serving")
+        }
+        state.favorites[memberId] = [item] + list
+    }
+
+    public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
+        try access(memberId)
+        let t = state.targets[memberId] ?? FakeTargets(targets: nil, history: [])
+        return MemberTargets(targets: t.targets, staleSuggestion: false, history: includeHistory ? t.history : [])
+    }
+
+    public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {
+        let me = try access(memberId)
+        if t.proteinG == nil && t.carbsG == nil && t.fatG == nil { throw refused("macro-required") }
+        if t.percentMode, let p = t.percent, p.carbs + p.protein + p.fat != 100 { throw refused("percent-not-100") }
+        let stored = Targets(kcal: t.kcal, proteinG: t.proteinG, carbsG: t.carbsG, fatG: t.fatG, percentMode: t.percentMode,
+                             percent: t.percentMode ? t.percent : nil, origin: t.origin ?? .manual)
+        let current = state.targets[memberId] ?? FakeTargets(targets: nil, history: [])
+        state.targets[memberId] = FakeTargets(targets: stored, history: [TargetsHistoryItem(targets: stored, changedBy: me.memberId, changedAt: recordedAt)] + current.history)
+    }
+
+    public func deleteTargets(familyId: String, memberId: String) async throws {
+        try access(memberId)
+        guard let current = state.targets[memberId], current.targets != nil else { throw refused("targets-not-found") }
+        state.targets[memberId] = FakeTargets(targets: nil, history: current.history)
+    }
+
+    public func searchRecipes(familyId: String, text: String) async throws -> [RecipeHit] {
+        try check()
+        let needle = normalize(text)
+        return state.recipes.filter { normalize($0.name).contains(needle) }
+            .map { RecipeHit(recipeId: $0.recipeId, name: $0.name, perServing: $0.perServing, servings: $0.servings, allergens: $0.allergens) }
+    }
+
+    public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
+        try check()
+        guard let r = state.recipes.first(where: { $0.recipeId == recipeId }) else { throw refused("recipe-not-found") }
+        return RecipeHit(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, allergens: r.allergens)
+    }
+
+    public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
+        try access(memberId)
+        return restrictionsOf(memberId)
+    }
+
+    public func setRestrictions(familyId: String, memberId: String, diet: String?, restrictions: [String]) async throws {
+        try access(memberId)
+        let excluded = Set(restrictions.flatMap { r in NutritionNames.restrictions.first { $0.id == r }?.allergens ?? [] }).sorted()
+        state.restrictions[memberId] = DietaryRestrictions(diet: diet, restrictions: restrictions, excludedAllergens: excluded)
+    }
+}

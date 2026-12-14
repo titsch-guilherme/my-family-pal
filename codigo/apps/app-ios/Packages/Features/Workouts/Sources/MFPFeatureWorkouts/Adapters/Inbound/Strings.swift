@@ -14,6 +14,13 @@ enum T {
     static var commonBack: String { pick("Voltar", "Back") }
     static var commonName: String { pick("Nome", "Name") }
     static var commonMainAction: String { pick("Ação principal", "Main action") }
+    static var workoutsTitle: String { pick("Saúde", "Health") }
+    static var navGoals: String { pick("Objetivos", "Goals") }
+    static var navHealth: String { pick("Saúde", "Health") }
+    static var workoutsPlaceholderBody: String { pick("Exercícios e treinos.", "Exercises and workouts.") }
+    static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
+    static var navMeasurements: String { pick("Medidas", "Measurements") }
+    static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }
     static var commonDelete: String { pick("Excluir", "Delete") }
     static var commonUndo: String { pick("Desfazer", "Undo") }
     static var commonContinue: String { pick("Continuar", "Continue") }
@@ -24,10 +31,6 @@ enum T {
     static var commonOptional: String { pick("(opcional)", "(optional)") }
     static var commonMoreActions: String { pick("Mais ações", "More actions") }
     static var commonGotIt: String { pick("Entendi", "Got it") }
-    static var workoutsTitle: String { pick("Saúde", "Health") }
-    static var navGoals: String { pick("Objetivos", "Goals") }
-    static var navHealth: String { pick("Saúde", "Health") }
-    static var workoutsPlaceholderBody: String { pick("Exercícios e treinos.", "Exercises and workouts.") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
     static func healthJoinAnd(_ first: String, _ last: String) -> String { pick("\(first) e \(last)", "\(first) and \(last)") }
     static func healthPlus(_ first: String, _ second: String) -> String { pick("\(first) + \(second)", "\(first) + \(second)") }
@@ -327,7 +330,4 @@ enum T {
     static func summarySaved(_ next: String) -> String { pick("Treino salvo. Próximo: \(next).", "Workout saved. Up next: \(next).") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
-    static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
-    static var navMeasurements: String { pick("Medidas", "Measurements") }
-    static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }
 }

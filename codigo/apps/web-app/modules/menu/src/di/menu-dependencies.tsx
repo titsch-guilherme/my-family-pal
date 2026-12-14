@@ -1,28 +1,35 @@
-// Composition of the menu module. While there is no HTTP contract: the fake adapter in the local build, an empty
-// repository in the dev and prod artifacts (ADR-0067).
+// Composition of the menu module: picks the gateway (HTTP, or the fake of the local build with the `dev.fakeAdapters`
+// flag, ADR-0067) and the clock. Only this layer knows adapters and the domain at the same time.
 
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createListPlannedMeals, type ListPlannedMeals } from '../application/list-planned-meals.ts';
-import type { PlannedMealRepository } from '../domain/planned-meal-repository.ts';
-import { localRepository } from './local-adapters.local.ts';
+import { createHttpMenuGateway } from '../adapters/outbound/http-menu-gateway.ts';
+import type { MenuGateway } from '../domain/menu-gateway.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP contract yet: outside the local build the module shows its empty state (ADR-0067). */
-const EMPTY: PlannedMealRepository = { list: async () => [] };
+const MenuContext = createContext<MenuGateway | null>(null);
+/** Clock of the screens: the real one, or the example data's "today" with the fake of the local build. */
+const ClockContext = createContext<() => Date>(() => new Date());
 
-export interface MenuUseCases {
-  readonly listPlannedMeals: ListPlannedMeals;
+export function MenuDependenciesProvider(props: { readonly gateway?: MenuGateway; readonly now?: () => Date; readonly children?: ReactNode }) {
+  const outer = useContext(MenuContext);
+  const outerClock = useContext(ClockContext);
+  const http = useHttpClient('api');
+  const fakes = useLocalAdapters();
+  const { gateway, now } = props;
+  const value = useMemo(() => (!gateway && outer ? outer : (gateway ?? (fakes ? fakes.gateway() : createHttpMenuGateway(http)))), [gateway, outer, fakes, http]);
+  const clock = now ?? (!gateway && outer ? outerClock : (fakes?.now ?? outerClock));
+  return (
+    <ClockContext.Provider value={clock}>
+      <MenuContext.Provider value={value}>{props.children}</MenuContext.Provider>
+    </ClockContext.Provider>
+  );
 }
 
-const MenuContext = createContext<MenuUseCases | null>(null);
+export const useNow = () => useContext(ClockContext);
 
-export function MenuDependenciesProvider(props: { readonly repository?: PlannedMealRepository; readonly children?: ReactNode }) {
-  const { repository } = props;
-  const useCases = useMemo(() => ({ listPlannedMeals: createListPlannedMeals({ repository: repository ?? localRepository?.() ?? EMPTY }) }), [repository]);
-  return <MenuContext.Provider value={useCases}>{props.children}</MenuContext.Provider>;
-}
-
-export function useMenuUseCases(): MenuUseCases {
+export function useMenuGateway(): MenuGateway {
   const value = useContext(MenuContext);
-  if (!value) throw new Error('MenuDependenciesProvider ausente');
+  if (!value) throw new Error('MenuDependenciesProvider is missing');
   return value;
 }

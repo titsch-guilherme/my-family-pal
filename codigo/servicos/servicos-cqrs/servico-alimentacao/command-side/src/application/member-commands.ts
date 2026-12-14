@@ -1,0 +1,98 @@
+// Commands on each member's data: macro targets (CMD-SetMemberMacroTargets, -DeleteMemberMacroTargets) and diet and
+// allergies (CMD-SetDietaryRestrictions). Same access as the diary: self, any adult, a dependent only himself.
+
+import type { CommandOutput } from '@mfp/service-kit';
+import { NotFoundError } from '@mfp/service-kit/errors';
+import { event } from '../domain/events.ts';
+import { checkRestrictions, checkTargets, type MemberRestrictions, type MemberTargets, type TargetsInput, type TargetsVersion } from '../domain/member-data.ts';
+import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
+
+export interface SetMemberMacroTargetsBody {
+  readonly familyId: string;
+  readonly memberId: string;
+  readonly targets: TargetsInput;
+}
+
+export interface MemberRef {
+  readonly familyId: string;
+  readonly memberId: string;
+}
+
+export interface SetDietaryRestrictionsBody extends MemberRef {
+  readonly diet?: string | null;
+  readonly restrictions: ReadonlyArray<string>;
+}
+
+export function memberCommands(deps: RunDeps) {
+  const now = () => deps.clock.now();
+  const nextId = () => deps.ids.next();
+
+  /** A version of the history (RN-ALI-MACRO-010), written in the same transaction as the change. */
+  const version = (data: TargetsVersion, eventId: string) => ({
+    record: { familyId: data.familyId, kind: 'targetsversion' as const, id: `${data.memberId}#${data.changedAt}#${eventId}`, version: 1, data },
+    expectedVersion: 0,
+  });
+
+  return {
+    /** CMD-SetMemberMacroTargets (RF-ALI-MACRO-001, -002, -004, -009, -011). */
+    setMemberMacroTargets: (env: CommandEnvelope, body: SetMemberMacroTargetsBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
+        const targets = checkTargets(body.targets);
+        const current = await deps.store.get<MemberTargets>(body.familyId, 'targets', target.memberId);
+        const at = now().toISOString();
+        const eventId = nextId();
+        const data: MemberTargets = { familyId: body.familyId, memberId: target.memberId, targets, changedBy: actor.memberId, changedAt: at, version: (current?.version ?? 0) + 1 };
+        return {
+          puts: [
+            { record: { familyId: body.familyId, kind: 'targets', id: target.memberId, version: data.version, data }, expectedVersion: current?.version ?? 0 },
+            version({ familyId: body.familyId, memberId: target.memberId, targets, changedBy: actor.memberId, changedAt: at }, eventId),
+          ],
+          events: [event('MacroTargetsSet', { eventId, kind: 'targets', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId, origin: targets.origin } })],
+          aggregateId: target.memberId,
+        };
+      }),
+
+    /** CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005): the member leaves the portion math and the diary ranges. */
+    deleteMemberMacroTargets: (env: CommandEnvelope, body: MemberRef): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
+        const current = await deps.store.get<MemberTargets>(body.familyId, 'targets', target.memberId);
+        if (!current?.data.targets) throw new NotFoundError('The member has no target.', 'targets-not-found');
+        const eventId = nextId();
+        const at = now().toISOString();
+        const data: MemberTargets = { ...current.data, targets: null, changedBy: actor.memberId, changedAt: at, version: current.version + 1 };
+        return {
+          puts: [
+            { record: { familyId: body.familyId, kind: 'targets', id: target.memberId, version: data.version, data }, expectedVersion: current.version },
+            version({ familyId: body.familyId, memberId: target.memberId, targets: null, changedBy: actor.memberId, changedAt: at }, eventId),
+          ],
+          events: [event('MacroTargetsDeleted', { eventId, kind: 'targets', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId } })],
+          aggregateId: target.memberId,
+        };
+      }),
+
+    /** CMD-SetDietaryRestrictions (RF-ALI-RESTRICAO-001, -002, -003): replaces the set. */
+    setDietaryRestrictions: (env: CommandEnvelope, body: SetDietaryRestrictionsBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
+        const checked = checkRestrictions(body.diet, body.restrictions);
+        const current = await deps.store.get<MemberRestrictions>(body.familyId, 'restrictions', target.memberId);
+        const data: MemberRestrictions = {
+          familyId: body.familyId,
+          memberId: target.memberId,
+          ...checked,
+          changedBy: actor.memberId,
+          changedAt: now().toISOString(),
+          version: (current?.version ?? 0) + 1,
+        };
+        return {
+          puts: [{ record: { familyId: body.familyId, kind: 'restrictions', id: target.memberId, version: data.version, data }, expectedVersion: current?.version ?? 0 }],
+          events: [event('DietaryRestrictionsSet', { eventId: nextId(), kind: 'restrictions', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId } })],
+          aggregateId: target.memberId,
+        };
+      }),
+  };
+}
+
+export type MemberCommands = ReturnType<typeof memberCommands>;

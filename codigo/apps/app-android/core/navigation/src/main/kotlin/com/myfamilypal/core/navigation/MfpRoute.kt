@@ -33,8 +33,48 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object FamilyAboutLicenses : MfpRoute
     @Serializable data class FamilyAboutLicense(val licenseId: String) : MfpRoute
     @Serializable data object Foods : MfpRoute
+
+    /** Alimentos (módulo 02): detalhe, cadastro, edição, medidas e alérgenos de um alimento. */
+    @Serializable data class FoodDetail(val foodId: String) : MfpRoute
+    @Serializable data object FoodCreate : MfpRoute
+
+    /** "Cadastrar com este código" of the barcode reader: the form with the code filled in (RF-ALI-ALIMENTO-008). */
+    @Serializable data class FoodCreateWithCode(val barcode: String) : MfpRoute
+    @Serializable data class FoodEdit(val foodId: String) : MfpRoute
+    @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
+    @Serializable data class FoodAllergens(val foodId: String) : MfpRoute
+
+    /** Diário (módulo 02): o dia de um membro; `memberId` e `date` nulos são o próprio usuário e hoje. */
+    @Serializable data class Diary(val memberId: String? = null, val date: String? = null) : MfpRoute
+
+    /**
+     * Telas do diário: adicionar numa refeição, detalhe da refeição e nutrientes do dia (`date` ISO, `meal` do contrato).
+     * Vazios são o próprio usuário, hoje e a refeição da hora; `recipeId` abre o "Quanto?" da receita (Registrar no diário).
+     */
+    @Serializable data class DiaryAdd(val memberId: String, val date: String, val meal: String, val recipeId: String? = null) : MfpRoute
+    @Serializable data class DiaryMeal(val memberId: String, val date: String, val meal: String) : MfpRoute
+    @Serializable data class DiaryNutrients(val memberId: String, val date: String) : MfpRoute
+
+    /** Meta nutricional de um membro: ver, editar e histórico. */
+    @Serializable data class MacroTargets(val memberId: String) : MfpRoute
+    @Serializable data class MacroTargetsEdit(val memberId: String) : MfpRoute
+    @Serializable data class MacroTargetsHistory(val memberId: String) : MfpRoute
+
+    /** Dieta e alergias de um membro: resumo, dieta e alergias. */
+    @Serializable data class Restrictions(val memberId: String) : MfpRoute
+    @Serializable data class RestrictionsDiet(val memberId: String) : MfpRoute
+    @Serializable data class RestrictionsAllergies(val memberId: String) : MfpRoute
     @Serializable data object Recipes : MfpRoute
+
+    /** Receitas da família (módulo 02): detalhe, criação e edição. */
+    @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute
+    @Serializable data object RecipeCreate : MfpRoute
+    @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute
+
+    /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
+    @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
+    @Serializable data object MenuToday : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
 

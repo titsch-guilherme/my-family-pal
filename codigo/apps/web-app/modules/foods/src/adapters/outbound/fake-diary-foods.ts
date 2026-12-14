@@ -1,0 +1,48 @@
+// Foods of the diary example data that are not in the Alimentos prototype's list (Pão italiano, Requeijão, Banana…).
+// The fake search shows them only when there is text, so the catalog list keeps the prototype's items.
+// Values per 100 g follow the entries of ART-DADOS-EXEMPLO (2 fatias = 100 g = 228 kcal, and so on). Synthetic.
+
+import type { FakeFood } from './fake-foods-gateway.ts';
+
+const food = (foodId: string, name: string, category: string, per100: FakeFood['per100'], measures: FakeFood['measures'], extra: Partial<FakeFood> = {}): FakeFood => ({
+  foodId,
+  name,
+  brand: null,
+  barcode: null,
+  state: 'solid',
+  category,
+  per100,
+  nutrientsPer100: {},
+  measures,
+  allergens: [],
+  notForDiets: [],
+  verified: true,
+  ...extra,
+});
+
+export const DIARY_FOODS: FakeFood[] = [
+  food('alimento-pao-italiano', 'Pão italiano', 'bread-and-bakery', { kcal: 228, proteinG: 8, carbsG: 46, fatG: 1 }, [{ measureId: 'medida-fatia', kind: 'slice', baseAmount: 50 }], {
+    allergens: ['wheat'],
+    nutrientsPer100: { fiber: 2, sugars: 2, 'saturated-fat': 0.3, sodium: 480 },
+  }),
+  food('alimento-requeijao', 'Requeijão', 'dairy', { kcal: 426.7, proteinG: 10, carbsG: 6.67, fatG: 33.33 }, [
+    { measureId: 'medida-colher-de-sopa', kind: 'custom', name: 'colher de sopa', baseAmount: 15 },
+    { measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 5 },
+  ], { allergens: ['milk'] }),
+  food('alimento-banana', 'Banana', 'fruits', { kcal: 93, proteinG: 1.16, carbsG: 24.42, fatG: 0 }, [{ measureId: 'medida-media', kind: 'medium', baseAmount: 86 }], {
+    nutrientsPer100: { fiber: 2.33, sugars: 13.95, sodium: 1.16 },
+  }),
+  food('alimento-maca', 'Maçã', 'fruits', { kcal: 73.08, proteinG: 0.38, carbsG: 19.23, fatG: 0.23 }, [{ measureId: 'medida-media', kind: 'medium', baseAmount: 130 }], {
+    nutrientsPer100: { fiber: 3.38, sugars: 14.62, sodium: 1.54 },
+  }),
+  food('alimento-granola', 'Granola', 'grains-and-cereals', { kcal: 433.33, proteinG: 10, carbsG: 66.67, fatG: 13.33 }, [{ measureId: 'medida-colher-de-sopa', kind: 'custom', name: 'colher de sopa', baseAmount: 10 }], {
+    verified: false,
+    allergens: ['wheat'],
+  }),
+  food('alimento-manteiga', 'Manteiga', 'dairy', { kcal: 717, proteinG: 0.9, carbsG: 0.1, fatG: 81 }, [{ measureId: 'medida-colher-de-cha', kind: 'custom', name: 'colher de chá', baseAmount: 5 }], {
+    allergens: ['milk'],
+  }),
+  food('alimento-pacoca', 'Paçoca', 'sweets-and-desserts', { kcal: 500, proteinG: 15, carbsG: 50, fatG: 27.5 }, [{ measureId: 'medida-unidade', kind: 'unit', baseAmount: 20 }], {
+    allergens: ['peanut'],
+  }),
+];

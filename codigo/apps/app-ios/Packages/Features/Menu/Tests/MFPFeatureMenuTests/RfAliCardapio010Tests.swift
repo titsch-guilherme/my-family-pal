@@ -1,0 +1,43 @@
+import Foundation
+import Testing
+@testable import MFPFeatureMenu
+@testable import MFPFeatureMenuFakes
+
+/// RF-ALI-CARDAPIO-010: repeat a meal on other days (prototype Cardapio, `duplicarRefeicao`).
+@MainActor @Suite struct RfAliCardapio010Tests {
+    let mon = MenuDay(2026, 12, 14)
+    let tue = MenuDay(2026, 12, 15)
+
+    private func repeatOnTuesday(_ w: MenuWorld) async throws -> MenuMealModel {
+        let m = await w.adjust(mon, .dinner)
+        let s = try #require(m.content)
+        #expect(repeatMealTitle(s.meal) == "Repetir o jantar de segunda em")
+        #expect(m.repeatOptions.map(MFmt.dayLong).contains("Terça, 15"))
+        m.toggleRepeatDay(tue)
+        #expect(repeatButtonText(m.repeatDays.count) == "Repetir em 1 dia")
+        let notice = await m.repeatMeal()
+        #expect(notice.map(noticeText) == "Refeição repetida em 1 dia.")
+        return m
+    }
+
+    @Test("[RF-ALI-CARDAPIO-010] C01 Replicar uma refeição - o destino passa a ter a mesma receita e as mesmas porções")
+    func rfAliCardapio010C01() async throws {
+        let w = await MenuWorld().withDraft()
+        _ = try await repeatOnTuesday(w)
+        let source = try #require(await w.meal(mon, .dinner))
+        let copy = try #require(await w.meal(tue, .dinner))
+        #expect(source.recipeId == copy.recipeId)
+        #expect(source.servings == copy.servings)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-010] C02 Cópia independente - mudar a origem não muda a cópia")
+    func rfAliCardapio010C02() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = try await repeatOnTuesday(w)
+        let before = await w.meal(tue, .dinner)
+        #expect(T.menuLeaveEmpty == "Deixar a refeição vazia")
+        #expect(await m.clear())
+        #expect(await w.meal(mon, .dinner) == nil)
+        #expect(await w.meal(tue, .dinner) == before)
+    }
+}

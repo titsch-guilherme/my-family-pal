@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
+    <string name="common_loading">Loading…</string>
     <string name="recipes_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
 
     <string name="recipes_title">Recipes</string>
+    <string name="nav_nutrition">Nutrition</string>
+
+    <string name="recipes_empty">No recipes yet</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
@@ -24,7 +35,7 @@
     <string name="nutrition_facts">Nutrition facts</string>
     <string name="nutrition_facts_per">Nutrition facts (per %1$s)</string>
     <string name="nutrition_values_per">Values per %1$s</string>
-    <string name="nutrition_split_label">Carbs %1$s%, protein %2$s%, fat %3$s% of calories</string>
+    <string name="nutrition_split_label">Carbs %1$s%%, protein %2$s%%, fat %3$s%% of calories</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal per serving</string>
     <string name="nutrition_contains">Contains %1$s</string>
     <string name="nutrition_restriction_warning">Contains %1$s: mind %3$s\'s %2$s</string>
@@ -45,7 +56,17 @@
     <string name="nutrition_tomorrow">Tomorrow</string>
 
     <string name="add_food_new_recipe">New recipe</string>
+    <string name="add_food_nothing_found">Nothing found for “%1$s”</string>
+    <string name="add_food_nothing_found_body">Create the food or the recipe so the family can always use it.</string>
     <string name="add_food_create_recipe">Create recipe</string>
+    <string name="add_food_how_much">How much?</string>
+
+    <string name="foods_base_catalog">Base catalog</string>
+    <string name="foods_verified">Verified</string>
+    <string name="foods_search_placeholder">Search food</string>
+    <string name="foods_create_food">Create food</string>
+
+    <string name="diary_remove">Remove</string>
 
     <string name="recipes_search_placeholder">Search recipe</string>
     <string name="recipes_all">All</string>
@@ -79,4 +100,44 @@
     <string name="nutrition_servings">servings</string>
 
     <string name="recipes_pick_one_meal">Pick at least one meal</string>
+
+    <string name="foods_load_more">Load more</string>
+    <string name="foods_error_adult_required">Only an adult in the family can change the catalog.</string>
+    <string name="foods_error_generic">Couldn\'t finish. Try again.</string>
+    <string name="foods_carbs_short">C %1$s g</string>
+    <string name="foods_protein_short">P %1$s g</string>
+    <string name="foods_fat_short">F %1$s g</string>
+
+    <string name="add_food_quantity_invalid">Enter a quantity greater than 0.</string>
+
+    <string name="recipes_minutes">%1$s min</string>
+    <string name="recipes_hours">%1$s h</string>
+    <string name="recipes_hours_minutes">%1$s h %2$s min</string>
+    <string name="recipes_per_serving_unit">kcal per serving</string>
+    <string name="recipes_contains_for">Contains %1$s · %2$s</string>
+    <string name="recipes_macro_line">P %1$s g · C %2$s g · F %3$s g</string>
+    <string name="recipes_unmark_favorite">Remove from favorites</string>
+    <string name="recipes_delete_body_plain">Menus already planned don\'t change, and diary entries keep their values.</string>
+    <string name="recipes_saved">Recipe saved.</string>
+    <string name="recipes_name_required">Enter the recipe name, up to 80 characters.</string>
+    <string name="recipes_servings_invalid">Enter 1 to 50 servings.</string>
+    <string name="recipes_prep_invalid">Enter 1 to 600 minutes.</string>
+    <string name="recipes_ingredient_per_serving">Per serving: %1$s · %2$s kcal · C %3$s g · P %4$s g · F %5$s g</string>
+    <string name="recipes_ingredient_values">%1$s = %2$s kcal · C %3$s g · P %4$s g · F %5$s g</string>
+    <string name="recipes_remove_ingredient">Remove from the recipe</string>
+    <string name="recipes_food_line">%1$s · %2$s · %3$s kcal</string>
+    <string name="recipes_family_catalog">Family</string>
+    <string name="recipes_duplicate_ingredient">This food is already in the recipe.</string>
+    <string name="recipes_not_found">This recipe is no longer in the family.</string>
+    <string name="recipes_meals_line">For %1$s</string>
+    <string name="recipes_choose_ingredient">Choose the ingredient</string>
+    <string name="recipes_save_changes">Save</string>
+    <string name="recipes_new_recipe_title">New recipe</string>
+    <string name="recipes_partial_note">* Partial: some ingredient does not inform this value.</string>
+    <string name="recipes_meal_group">Meal</string>
+
+    <string name="menu_range_short_same_month">%3$s %1$s to %2$s</string>
+    <string name="menu_range_short_two_months">%2$s %1$s to %4$s %3$s</string>
+
+    <string name="recipes_in_menu_edit_note">This recipe is on the menu for %1$s. That menu keeps the values from when it was added; generate it again to use the new version.</string>
 </resources>

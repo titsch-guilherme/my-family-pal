@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-RECEITA-004-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -94,14 +94,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-chip` | — | `MfpChip` | ✓ |
 | Receitas | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Receitas | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| Receitas | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Receitas | `mfp-sheet` | `contained` | `MfpSheet` | falta |
 | Receitas | `mfp-snackbar` | — | `MfpSnackbar` | falta |
@@ -238,3 +238,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (1d9ea413→95ef1fbc); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

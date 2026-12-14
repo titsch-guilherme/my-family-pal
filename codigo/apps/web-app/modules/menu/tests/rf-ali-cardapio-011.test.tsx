@@ -1,0 +1,24 @@
+// @vitest-environment jsdom
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { createFakeMenuState } from '../src/adapters/outbound/fake-menu-gateway.ts';
+import { mealNames, renderMenu, WEEK } from './harness.tsx';
+
+describe('RF-ALI-CARDAPIO-011 Consultar o cardápio de hoje', () => {
+  it('[RF-ALI-CARDAPIO-011] C01 Hoje: as refeições de hoje e de amanhã, com as porções de cada um', async () => {
+    await renderMenu('/menu/today');
+    expect(await screen.findByText('Hoje, sábado 12')).toBeTruthy();
+    expect(screen.getByText('Amanhã, domingo 13')).toBeTruthy();
+    expect(mealNames()).toEqual(['Pão com ovos mexidos', 'Frango ao curry com arroz', 'Iogurte com granola', 'Omelete de legumes', 'Arroz com frango grelhado']);
+    expect(screen.getAllByLabelText('Guilherme, 1 porção').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Rascunho')).toBeNull();
+  });
+
+  it('[RF-ALI-CARDAPIO-011] C02 Cardápio em rascunho: mostra o conteúdo com o selo "Rascunho"', async () => {
+    const state = createFakeMenuState();
+    state.menus = { ...state.menus, [WEEK]: { ...state.menus[WEEK]!, status: 'draft' } };
+    await renderMenu('/menu/today', { state });
+    expect(await screen.findByText('Rascunho')).toBeTruthy();
+    expect(mealNames().length).toBe(5);
+  });
+});

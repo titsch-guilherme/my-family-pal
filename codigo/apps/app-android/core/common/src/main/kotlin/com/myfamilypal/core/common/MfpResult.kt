@@ -19,7 +19,8 @@ sealed interface MfpError {
 
     data class NotFound(val code: String? = null) : MfpError
 
-    data class Conflict(val code: String? = null) : MfpError
+    /** 409; `details` are what the refusal names (problem+json `errors[].detail`), e.g. the recipes that use a food. */
+    data class Conflict(val code: String? = null, val details: List<String> = emptyList()) : MfpError
 
     /** 400/422: invalid input, with per-field errors (RFC 9457 `errors`) and the `code` of the violated rule. */
     data class Validation(val fields: List<FieldError> = emptyList(), val code: String? = null) : MfpError

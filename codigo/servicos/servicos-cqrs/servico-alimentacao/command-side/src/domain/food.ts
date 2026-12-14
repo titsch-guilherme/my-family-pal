@@ -1,0 +1,308 @@
+// Foods of the family catalog (capability catalogo-de-alimentos, RF-ALI-ALIMENTO-*; ADR-0046, ADR-0047).
+// Pure rules: values per 100 g (or 100 mL for liquids), measures in g or mL, allergens and diets from the
+// restrictions catalog. The base catalog is read-only reference data kept by operators (RN-ALI-ALIMENTO-001).
+
+import { DomainError } from '@mfp/service-kit/errors';
+import { ALLERGENS, CATEGORIES, DIETS, ENERGY_FACTORS, OPTIONAL_NUTRIENTS } from './reference-data.ts';
+
+export type FoodState = 'solid' | 'liquid';
+export type MeasureKind = 'serving' | 'unit' | 'slice' | 'piece' | 'small' | 'medium' | 'large' | 'custom';
+
+export interface Macros {
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+}
+
+export interface Measure {
+  readonly measureId: string;
+  readonly kind: MeasureKind;
+  readonly name?: string | undefined;
+  /** Grams (solid) or milliliters (liquid) of one measure. */
+  readonly baseAmount: number;
+}
+
+export interface MeasureInput {
+  readonly measureId?: string | undefined;
+  readonly kind: MeasureKind;
+  readonly name?: string | undefined;
+  readonly baseAmount: number;
+}
+
+/** Fields shared by base and family foods (the shape QRY-GetFood reads). */
+export interface FoodValues {
+  readonly name: string;
+  readonly brand: string | null;
+  readonly barcode: string | null;
+  readonly state: FoodState;
+  readonly category: string | null;
+  readonly per100: Macros;
+  readonly nutrientsPer100: Readonly<Record<string, number>>;
+  readonly measures: ReadonlyArray<Measure>;
+  /** Measure shown by default (RN-ALI-ALIMENTO-013); null means 100 g / 100 mL. */
+  readonly defaultMeasureId: string | null;
+  readonly allergens: ReadonlyArray<string>;
+  readonly notForDiets: ReadonlyArray<string>;
+}
+
+/** Item of the base catalog (operators only; RN-ALI-ALIMENTO-001, -017). */
+export interface BaseFood extends FoodValues {
+  readonly foodId: string;
+  readonly origin: 'usda' | 'open-food-facts' | 'seed';
+  readonly verified: boolean;
+  readonly active: boolean;
+}
+
+export interface FamilyFood extends FoodValues {
+  readonly foodId: string;
+  readonly familyId: string;
+  /** Base item it was copied from (RN-ALI-ALIMENTO-003); null for the family's own foods. */
+  readonly fromBaseFoodId: string | null;
+  /** Keeps the base item's seal until the first edit (RN-ALI-ALIMENTO-017). */
+  readonly verified: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+  readonly version: number;
+}
+
+export const NAME_MAX = 80;
+export const BRAND_MAX = 60;
+export const MEASURES_MAX = 20;
+
+export const round1 = (n: number) => Math.round(n * 10) / 10;
+export const round2 = (n: number) => Math.round(n * 100) / 100;
+
+const fail = (code: string, message: string): never => {
+  throw new DomainError(code, message);
+};
+
+const cleanText = (value: string, max: number, code: string, label: string): string => {
+  const text = value.trim().replace(/\s+/g, ' ');
+  if (text.length === 0 || text.length > max) fail(code, `${label} must have 1 to ${max} characters.`);
+  return text;
+};
+
+/** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */
+export function checkPer100(values: Macros): Macros {
+  const out = { kcal: round1(values.kcal), proteinG: round1(values.proteinG), carbsG: round1(values.carbsG), fatG: round1(values.fatG) };
+  if (out.proteinG + out.carbsG + out.fatG > 100 + 1e-9) {
+    fail('macros-over-100', 'Protein, carbs and fat add up to more than 100 g per 100 g.');
+  }
+  return out;
+}
+
+/** RN-ALI-ALIMENTO-018: values of a label serving become values per 100 (value ÷ serving × 100). */
+export function servingToPer100(values: Macros, servingAmount: number): Macros {
+  if (!(servingAmount > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
+  const k = 100 / servingAmount;
+  return { kcal: values.kcal * k, proteinG: values.proteinG * k, carbsG: values.carbsG * k, fatG: values.fatG * k };
+}
+
+export function scaleNutrients(nutrients: Readonly<Record<string, number>>, factor: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, value] of Object.entries(nutrients)) out[id] = round2(value * factor);
+  return out;
+}
+
+export function checkNutrients(nutrients: Readonly<Record<string, number>> | undefined): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, value] of Object.entries(nutrients ?? {})) {
+    if (!(OPTIONAL_NUTRIENTS as readonly string[]).includes(id)) fail('unknown-nutrient', `Unknown nutrient: ${id}.`);
+    out[id] = round2(value);
+  }
+  return out;
+}
+
+export function checkCategory(category: string | null | undefined): string | null {
+  if (category == null) return null;
+  if (!(CATEGORIES as readonly string[]).includes(category)) fail('unknown-category', `Unknown category: ${category}.`);
+  return category;
+}
+
+export function checkAllergens(allergens: ReadonlyArray<string> | undefined, diets: ReadonlyArray<string> | undefined) {
+  const a = [...new Set(allergens ?? [])];
+  const d = [...new Set(diets ?? [])];
+  for (const id of a) if (!(ALLERGENS as readonly string[]).includes(id)) fail('unknown-allergen', `Unknown allergen: ${id}.`);
+  for (const id of d) if (!(DIETS as readonly string[]).includes(id)) fail('unknown-diet', `Unknown diet: ${id}.`);
+  return { allergens: a, notForDiets: d };
+}
+
+export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string): Measure[] {
+  if (inputs.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
+  return inputs.map((m) => {
+    if (!(m.baseAmount > 0)) fail('invalid-measure', 'A measure must weigh more than 0.');
+    const name = m.name === undefined ? undefined : cleanText(m.name, 40, 'invalid-measure', 'The measure name');
+    // RF-ALI-ALIMENTO-016 C03: a custom measure needs a name ("fatia", "pote").
+    if (m.kind === 'custom' && !name) fail('measure-name-required', 'A custom measure needs a name.');
+    return { measureId: m.measureId ?? nextId(), kind: m.kind, ...(name ? { name } : {}), baseAmount: round2(m.baseAmount) };
+  });
+}
+
+/** RN-ALI-ALIMENTO-006: 8 to 14 digits (EAN-8, UPC-A, EAN-13, GTIN-14). */
+export function checkBarcode(barcode: string | null | undefined): string | null {
+  if (barcode == null) return null;
+  if (!/^[0-9]{8,14}$/.test(barcode)) fail('invalid-barcode', 'A barcode has 8 to 14 digits.');
+  return barcode;
+}
+
+/** RN-ALI-ALIMENTO-016: share of the calories of each macro, largest remainder so the three add up to 100. */
+export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>): { carbs: number; protein: number; fat: number } {
+  const kcal = { carbs: per.carbsG * ENERGY_FACTORS.carbs, protein: per.proteinG * ENERGY_FACTORS.protein, fat: per.fatG * ENERGY_FACTORS.fat };
+  const total = kcal.carbs + kcal.protein + kcal.fat;
+  if (total <= 0) return { carbs: 0, protein: 0, fat: 0 };
+  const keys = ['carbs', 'protein', 'fat'] as const;
+  const raw = keys.map((k) => (kcal[k] / total) * 100);
+  const floors = raw.map(Math.floor);
+  let left = 100 - floors.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => ({ i, rest: r - Math.floor(r) })).sort((a, b) => b.rest - a.rest);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    floors[i]! += 1;
+    left -= 1;
+  }
+  return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
+}
+
+export interface NewFamilyFoodInput {
+  readonly foodId: string;
+  readonly familyId: string;
+  readonly name: string;
+  readonly brand?: string | undefined;
+  readonly barcode?: string | undefined;
+  readonly state: FoodState;
+  readonly category?: string | undefined;
+  readonly basis: { readonly kind: 'per100' | 'perServing'; readonly servingAmount?: number | undefined };
+  readonly values: Macros;
+  readonly nutrients?: Readonly<Record<string, number>> | undefined;
+  readonly measures?: ReadonlyArray<MeasureInput> | undefined;
+  readonly allergens?: ReadonlyArray<string> | undefined;
+  readonly notForDiets?: ReadonlyArray<string> | undefined;
+  readonly createdBy: string;
+  readonly now: Date;
+  readonly nextId: () => string;
+}
+
+/** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
+export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const perServing = input.basis.kind === 'perServing';
+  const serving = input.basis.servingAmount ?? 0;
+  if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
+  const per100 = checkPer100(perServing ? servingToPer100(input.values, serving) : input.values);
+  const nutrients = checkNutrients(perServing ? scaleNutrients(input.nutrients ?? {}, 100 / serving) : input.nutrients);
+  const measureInputs = [...(input.measures ?? [])];
+  // RN-ALI-ALIMENTO-018: the label serving becomes the default measure (named if the form gave it a name).
+  if (perServing) {
+    const named = measureInputs.findIndex((m) => m.kind === 'serving');
+    if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
+    else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
+  }
+  const measures = checkMeasures(measureInputs, input.nextId);
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
+    brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
+    barcode: checkBarcode(input.barcode),
+    state: input.state,
+    category: checkCategory(input.category),
+    per100,
+    nutrientsPer100: nutrients,
+    measures,
+    defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
+    ...checkAllergens(input.allergens, input.notForDiets),
+    fromBaseFoodId: null,
+    verified: false,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
+/** CMD-AddFoodToFamilyCatalog (RF-ALI-ALIMENTO-004, RN-ALI-ALIMENTO-003): copy of the base item, editable default measure. */
+export function copyBaseFood(input: {
+  readonly base: BaseFood;
+  readonly foodId: string;
+  readonly familyId: string;
+  readonly defaultMeasure?: MeasureInput | undefined;
+  readonly createdBy: string;
+  readonly now: Date;
+  readonly nextId: () => string;
+}): FamilyFood {
+  const { base } = input;
+  if (!base.active) fail('base-food-inactive', 'This base food is no longer offered.');
+  let measures: Measure[] = base.measures.map((m) => ({ ...m }));
+  let defaultMeasureId = base.defaultMeasureId;
+  if (input.defaultMeasure) {
+    const [measure] = checkMeasures([input.defaultMeasure], input.nextId);
+    measures = [measure!, ...measures.filter((m) => m.measureId !== measure!.measureId)];
+    defaultMeasureId = measure!.measureId;
+  }
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    name: base.name,
+    brand: base.brand,
+    barcode: base.barcode,
+    state: base.state,
+    category: base.category,
+    per100: base.per100,
+    nutrientsPer100: base.nutrientsPer100,
+    measures,
+    defaultMeasureId,
+    allergens: base.allergens,
+    notForDiets: base.notForDiets,
+    fromBaseFoodId: base.foodId,
+    verified: base.verified,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
+export interface FoodChanges {
+  readonly name?: string | undefined;
+  readonly brand?: string | null | undefined;
+  readonly category?: string | undefined;
+  readonly values?: Macros | undefined;
+  readonly nutrients?: Readonly<Record<string, number>> | undefined;
+  readonly measures?: ReadonlyArray<MeasureInput> | undefined;
+}
+
+/** CMD-UpdateFood (RF-ALI-ALIMENTO-006): any edit drops the base item's seal (RN-ALI-ALIMENTO-017). */
+export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Date, nextId: () => string): FamilyFood {
+  const measures = changes.measures === undefined ? food.measures : checkMeasures(changes.measures, nextId);
+  const keepsDefault = measures.some((m) => m.measureId === food.defaultMeasureId);
+  return {
+    ...food,
+    name: changes.name === undefined ? food.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
+    brand: changes.brand === undefined ? food.brand : changes.brand === null ? null : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
+    category: changes.category === undefined ? food.category : checkCategory(changes.category),
+    per100: changes.values === undefined ? food.per100 : checkPer100(changes.values),
+    nutrientsPer100: changes.nutrients === undefined ? food.nutrientsPer100 : checkNutrients(changes.nutrients),
+    measures,
+    defaultMeasureId: keepsDefault ? food.defaultMeasureId : ((measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null),
+    verified: false,
+    updatedAt: now.toISOString(),
+    version: food.version + 1,
+  };
+}
+
+/** CMD-AddFoodMeasure (RF-ALI-ALIMENTO-010). A new measure is an edit: the base item's seal goes (RN-ALI-ALIMENTO-017). */
+export function addMeasure(food: FamilyFood, input: MeasureInput, now: Date, nextId: () => string): FamilyFood {
+  const [measure] = checkMeasures([input], nextId);
+  if (food.measures.some((m) => m.measureId === measure!.measureId)) fail('measure-exists', 'This measure already exists.');
+  const measures = [...food.measures, measure!];
+  if (measures.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
+  return { ...food, measures, defaultMeasureId: food.defaultMeasureId ?? measure!.measureId, verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
+}
+
+/** CMD-SetFoodAllergens (RF-ALI-RESTRICAO-006). Changing allergens or diets is an edit: the seal goes (RN-ALI-ALIMENTO-017). */
+export function setAllergens(food: FamilyFood, allergens: ReadonlyArray<string>, notForDiets: ReadonlyArray<string> | undefined, now: Date): FamilyFood {
+  return { ...food, ...checkAllergens(allergens, notForDiets ?? food.notForDiets), verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
+}

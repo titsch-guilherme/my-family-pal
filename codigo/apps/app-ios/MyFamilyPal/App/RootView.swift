@@ -1,4 +1,7 @@
 import MFPDesignSystem
+import MFPFeatureFoods
+import MFPFeatureMenu
+import MFPFeatureRecipes
 import MFPNavigation
 import SwiftUI
 
@@ -154,6 +157,39 @@ struct RootView: View {
                     .id(router.section(of: .health))
                     .toolbar(.hidden, for: .navigationBar)
             }
+        case .nutrition where [.diary, .foods, .recipes, .menu].contains(router.section(of: .nutrition)):
+            // Diário, Alimentos, Receitas e Cardápio desenham a própria TopBar com o seletor de seção abaixo dela (prototypes
+            // Diario, Alimentos, Receitas, Cardapio). Uma seção aberta por outra (Registrar no diário, Cadastrar alimento, Nova
+            // receita, Ver meta) entra na tela pedida.
+            NavigationStack {
+                Group {
+                    switch router.section(of: .nutrition) {
+                    case .diary:
+                        let initial: [FoodsScreen] = switch router.nutritionEntry {
+                        case .diaryLogRecipe(let id): [.logRecipe(id)]
+                        case .memberTargets: [.targets]
+                        default: []
+                        }
+                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, initial: initial,
+                                                         onDepthChange: { router.foodsDeep = $0 })
+                    case .recipes:
+                        dependencies.recipes.makeRootView(
+                            sectionNav: AnyView(nutritionSections),
+                            onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
+                            onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
+                            initial: router.nutritionEntry == .recipeCreate ? [.create] : [],
+                            onDepthChange: { router.foodsDeep = $0 })
+                    case .menu:
+                        dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
+                    default:
+                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
+                                                        initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
+                                                        onDepthChange: { router.foodsDeep = $0 })
+                    }
+                }
+                .id("\(router.section(of: .nutrition))-\(router.nutritionEntry.map { "\($0)" } ?? "")")
+                .toolbar(.hidden, for: .navigationBar)
+            }
         case .nutrition, .health:
             NavigationStack {
                 rootScreen(title: label(d)) {
@@ -178,6 +214,23 @@ struct RootView: View {
         }
     }
 
+    /// Where the menu leads: Receitas, Nova receita, or a member's targets in the Diary (RF-ALI-CARDAPIO-002, -009).
+    private func menuLink(_ link: MenuLink) {
+        switch link {
+        case .recipes: router.go(to: .recipes)
+        case .recipeCreate: router.go(to: .recipeCreate)
+        case .targets(let id):
+            dependencies.foods.changes.memberId = id
+            router.go(to: .memberTargets(memberId: id))
+        }
+    }
+
+    private var nutritionSections: some View {
+        MfpSectionNav(label: AppText.navigationNutritionSections,
+                      sections: Destination.nutrition.sections.map { (sectionLabel($0), $0 == router.section(of: .nutrition)) },
+                      onSelect: { router.go(to: Destination.nutrition.sections[$0]) })
+    }
+
     private var healthSections: some View {
         MfpSectionNav(label: AppText.navigationHealthSections,
                       sections: Destination.health.sections.map { (sectionLabel($0), $0 == router.section(of: .health)) },
@@ -197,6 +250,7 @@ struct RootView: View {
         switch route {
         case .menu: dependencies.menu.makeRootView()
         case .recipes: dependencies.recipes.makeRootView()
+        case .diary: dependencies.foods.makeDiaryView()
         case .foods: dependencies.foods.makeRootView()
         case .workouts: dependencies.workouts.makeRootView()
         case .goals: dependencies.goals.makeRootView()
@@ -245,6 +299,7 @@ struct RootView: View {
         switch route {
         case .menu: AppText.navMenuSection
         case .recipes: AppText.navRecipes
+        case .diary: AppText.navDiary
         case .foods: AppText.navFoods
         case .workouts: AppText.navWorkoutsSection
         case .goals: AppText.navGoals

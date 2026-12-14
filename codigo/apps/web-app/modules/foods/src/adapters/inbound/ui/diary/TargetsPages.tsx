@@ -1,0 +1,316 @@
+// Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011): see the member's daily target, change it in grams
+// or by calories and %, restore the goal's split, see the history and remove it. Prototype MetaNutricional, states
+// `ver`, `vazio`, `editarGramas`, `editarPercent`, `lia`, `marina` and `historico`.
+// "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs the weight goal of module 03: not offered yet (DEC-102).
+
+import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, MacroSplit, Screen, SegmentedControl, useSnackbar } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
+import { DEFAULT_SPLIT, effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
+import { calorieSplit } from '../../../../domain/food.ts';
+import { commandErrorText } from '../error-text.ts';
+import { FoodBar, Loading } from '../FoodBar.tsx';
+import { percent, shortDate } from '../format.ts';
+import { t } from '../texts.ts';
+import { useFoodAction } from '../use-foods.ts';
+import { TargetIcon } from '../icons.tsx';
+import { kcal } from './diary-format.ts';
+import { useDiaryParams, useMemberTargets } from './use-diary.ts';
+
+type Split = { readonly carbs: number; readonly protein: number; readonly fat: number };
+
+/** % of each macro: the stored split in percent mode, else from the grams' calories. */
+export const splitOf = (targets: Targets): Split =>
+  targets.mode === 'percent' && targets.percent ? targets.percent : calorieSplit({ carbsG: targets.carbsG ?? 0, proteinG: targets.proteinG ?? 0, fatG: targets.fatG ?? 0 });
+
+const splitText = (s: Split) => `${s.carbs}/${s.protein}/${s.fat}`;
+
+function TargetsSplit({ targets }: { readonly targets: Targets }) {
+  const s = splitOf(targets);
+  const g = (v: number | null) => (v === null ? '—' : `${kcal(v)} g`);
+  return (
+    <MacroSplit
+      label={t.nutrition.splitLabel(String(s.carbs), String(s.protein), String(s.fat))}
+      rows={[
+        { kind: 'carbs', label: t.nutrition.carbs, percent: s.carbs, percentText: percent(s.carbs), amount: g(targets.carbsG) },
+        { kind: 'protein', label: t.nutrition.protein, percent: s.protein, percentText: percent(s.protein), amount: g(targets.proteinG) },
+        { kind: 'fat', label: t.nutrition.fat, percent: s.fat, percentText: percent(s.fat), amount: g(targets.fatG) },
+      ]}
+    />
+  );
+}
+
+function useTargetsScreen(history = false) {
+  const params = useDiaryParams();
+  const { context, memberId } = params;
+  const query = useMemberTargets(context?.familyId, memberId, history);
+  const memberName = params.member?.displayName ?? context?.memberNames[memberId] ?? '';
+  const banner = params.self ? null : params.member?.kind === 'dependent' ? <Banner tone="info">{t.targets.dependentBanner(memberName)}</Banner> : <Banner tone="info">{t.targets.otherAdultBanner(memberName)}</Banner>;
+  const q = params.query().replace(/[?&]date=[^&]*/, '').replace(/^&/, '?');
+  return { params, query, memberName, banner, viewLink: `${routes.diary.targets()}${q}`, q };
+}
+
+export function TargetsPage() {
+  const { params, query, banner, q } = useTargetsScreen(true);
+  const gateway = useFoodsGateway();
+  const snackbar = useSnackbar();
+  const action = useFoodAction();
+  const [removeOpen, setRemoveOpen] = useState(false);
+  const topBar = <FoodBar title={t.targets.title} back={`${routes.diary.root()}${params.query()}`} />;
+  if (query.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  const targets = query.data.targets;
+  const editLink = `${routes.diary.targets()}/edit${q}`;
+  if (!targets) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        {banner}
+        <EmptyState
+          tone="alimentacao"
+          illustration={<TargetIcon />}
+          title={params.self ? t.targets.emptyTitle : t.targets.changeOf(params.member?.displayName ?? '')}
+          body={t.targets.emptyBody}
+          actions={
+            <Link to={editLink} className="mfp-button mfp-button--primary">
+              {t.targets.setInGrams}
+            </Link>
+          }
+        />
+        {params.member?.kind === 'dependent' ? <p className="mfp-nutri-note">{t.targets.dependentNoSuggestion}</p> : null}
+      </Screen>
+    );
+  }
+  const total = effectiveKcal(targets);
+  const last = query.data.history?.[0];
+  const remove = async () => {
+    setRemoveOpen(false);
+    const done = await action.run(async () => {
+      await gateway.deleteMemberMacroTargets(params.context!.familyId, params.memberId);
+      return true;
+    });
+    if (done) snackbar({ text: t.targets.removed });
+  };
+  return (
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      overlays={
+        <Dialog
+          open={removeOpen}
+          alert
+          danger
+          title={t.targets.removeTitle}
+          body={t.targets.removeBody}
+          onClose={() => setRemoveOpen(false)}
+          actions={
+            <>
+              <Button variant="text" onClick={() => setRemoveOpen(false)}>
+                {t.common.cancel}
+              </Button>
+              <Button variant="danger" onClick={() => void remove()}>
+                {t.targets.remove}
+              </Button>
+            </>
+          }
+        />
+      }
+    >
+      {banner}
+      <section className="mfp-nutri-panel" aria-labelledby="t-daily">
+        <h2 id="t-daily">{t.targets.daily}</h2>
+        {total !== null ? (
+          <p className="mfp-nutri-big">
+            {kcal(total)}
+            <small>kcal</small>
+          </p>
+        ) : null}
+        <TargetsSplit targets={targets} />
+        {last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
+        <p className="mfp-nutri-note">{t.targets.healthNotice}</p>
+      </section>
+      <section className="mfp-nutri-panel" aria-labelledby="t-who">
+        <h3 id="t-who">{t.targets.whoSees}</h3>
+        <p className="mfp-nutri-note">{t.targets.whoSeesBody}</p>
+      </section>
+      <Link to={editLink} className="mfp-button mfp-button--outline">
+        {params.self ? t.targets.change : t.targets.changeOf(params.member?.displayName ?? '')}
+      </Link>
+      <Link to={`${routes.diary.targets()}/history${q}`} className="mfp-button mfp-button--text">
+        {t.targets.history}
+      </Link>
+      <Button variant="text" className="mfp-button--danger-text" onClick={() => setRemoveOpen(true)}>
+        {t.targets.remove}
+      </Button>
+      {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
+    </Screen>
+  );
+}
+
+const toText = (v: number | null | undefined) => (v === null || v === undefined ? '' : String(v));
+const parseInt0 = (s: string): number | null | typeof Number.NaN => {
+  if (s.trim() === '') return null;
+  const n = Number(s.replace(',', '.'));
+  return Number.isInteger(n) && n >= 0 ? n : Number.NaN;
+};
+
+export function TargetsEditPage() {
+  const { params, query, banner, viewLink } = useTargetsScreen();
+  const gateway = useFoodsGateway();
+  const navigate = useNavigate();
+  const snackbar = useSnackbar();
+  const action = useFoodAction();
+  const current = query.data?.targets ?? null;
+  const [mode, setMode] = useState<'grams' | 'percent' | null>(null);
+  const [g, setG] = useState<{ carbs: string; protein: string; fat: string } | null>(null);
+  const [p, setP] = useState<{ kcal: string; carbs: string; protein: string; fat: string } | null>(null);
+  const [tried, setTried] = useState(false);
+  const topBar = <FoodBar title={params.self ? t.targets.editTitle : t.targets.changeOf(params.member?.displayName ?? '')} back={viewLink} />;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+
+  const m = mode ?? current?.mode ?? 'grams';
+  const grams = g ?? { carbs: toText(current?.carbsG), protein: toText(current?.proteinG), fat: toText(current?.fatG) };
+  const startSplit = current ? splitOf(current) : DEFAULT_SPLIT;
+  const pct = p ?? { kcal: toText(effectiveKcal(current) ?? 2000), carbs: String(startSplit.carbs), protein: String(startSplit.protein), fat: String(startSplit.fat) };
+
+  const gc = parseInt0(grams.carbs);
+  const gp = parseInt0(grams.protein);
+  const gf = parseInt0(grams.fat);
+  const gramsOk = [gc, gp, gf].every((v) => !Number.isNaN(v)) && (gc ?? 0) <= 1000 && (gp ?? 0) <= 500 && (gf ?? 0) <= 400;
+  const anyMacro = gc !== null || gp !== null || gf !== null;
+  const gramsKcal = 4 * (gc || 0) + 4 * (gp || 0) + 9 * (gf || 0);
+
+  const pk = parseInt0(pct.kcal);
+  const split = { carbs: parseInt0(pct.carbs) || 0, protein: parseInt0(pct.protein) || 0, fat: parseInt0(pct.fat) || 0 };
+  const sum = split.carbs + split.protein + split.fat;
+  const kcalOk = typeof pk === 'number' && !Number.isNaN(pk) && pk >= 800 && pk <= 6000;
+  const fromPct = kcalOk ? gramsFromPercent(pk as number, split) : null;
+
+  const switchMode = (next: 'grams' | 'percent') => {
+    if (next === m) return;
+    if (next === 'percent' && anyMacro && gramsOk && gramsKcal > 0) {
+      const s = calorieSplit({ carbsG: gc || 0, proteinG: gp || 0, fatG: gf || 0 });
+      setP({ kcal: String(gramsKcal), carbs: String(s.carbs), protein: String(s.protein), fat: String(s.fat) });
+    }
+    if (next === 'grams' && fromPct && sum === 100) setG({ carbs: String(fromPct.carbsG), protein: String(fromPct.proteinG), fat: String(fromPct.fatG) });
+    setMode(next);
+    setTried(false);
+  };
+
+  const save = async () => {
+    setTried(true);
+    let input: TargetsInput;
+    if (m === 'grams') {
+      if (!gramsOk || !anyMacro) return;
+      input = { mode: 'grams', kcal: null, carbsG: gc as number | null, proteinG: gp as number | null, fatG: gf as number | null, origin: 'manual' };
+    } else {
+      if (!kcalOk || sum !== 100 || !fromPct) return;
+      input = { mode: 'percent', kcal: pk as number, ...fromPct, percent: split, origin: split.carbs === DEFAULT_SPLIT.carbs && split.protein === DEFAULT_SPLIT.protein && split.fat === DEFAULT_SPLIT.fat ? 'default_split' : 'manual' };
+    }
+    const done = await action.run(async () => {
+      await gateway.setMemberMacroTargets(params.context!.familyId, params.memberId, input);
+      return true;
+    });
+    if (!done) return;
+    snackbar({ text: t.targets.saved });
+    void navigate(viewLink);
+  };
+
+  const restorable = split.carbs !== DEFAULT_SPLIT.carbs || split.protein !== DEFAULT_SPLIT.protein || split.fat !== DEFAULT_SPLIT.fat;
+  return (
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      dock={
+        <ActionDock>
+          <Button busy={action.busy} disabled={m === 'percent' && sum !== 100} onClick={() => void save()}>
+            {t.common.save}
+          </Button>
+        </ActionDock>
+      }
+    >
+      {banner}
+      <SegmentedControl
+        label={t.targets.howToSet}
+        mode="radio"
+        className="mfp-nutri-segmented"
+        value={m}
+        onChange={switchMode}
+        items={[
+          { id: 'grams', label: t.targets.modeGrams },
+          { id: 'percent', label: t.targets.modePercent },
+        ]}
+      />
+      {m === 'grams' ? (
+        <>
+          <div className="mfp-nutri-fields">
+            <Field label={t.nutrition.carbs} unit="g" inputMode="numeric" value={grams.carbs} onChange={(e) => setG({ ...grams, carbs: e.target.value })} />
+            <Field label={t.nutrition.protein} unit="g" inputMode="numeric" value={grams.protein} onChange={(e) => setG({ ...grams, protein: e.target.value })} />
+            <Field label={t.nutrition.fat} unit="g" inputMode="numeric" value={grams.fat} onChange={(e) => setG({ ...grams, fat: e.target.value })} />
+          </div>
+          <p className="mfp-nutri-note" aria-live="polite">
+            {t.targets.totalKcal(kcal(gramsKcal))}
+          </p>
+          {tried && !gramsOk ? <Banner tone="danger" role="alert">{t.targets.gramsInvalid}</Banner> : null}
+          {tried && gramsOk && !anyMacro ? <Banner tone="danger" role="alert">{t.targets.macroRequired}</Banner> : null}
+        </>
+      ) : (
+        <>
+          <Field label={t.targets.kcalPerDayField} unit="kcal" inputMode="numeric" value={pct.kcal} onChange={(e) => setP({ ...pct, kcal: e.target.value })} error={tried && !kcalOk ? t.targets.kcalInvalid : undefined} />
+          <div className="mfp-nutri-fields">
+            <Field label={t.nutrition.carbs} unit="%" inputMode="numeric" value={pct.carbs} onChange={(e) => setP({ ...pct, carbs: e.target.value })} />
+            <Field label={t.nutrition.protein} unit="%" inputMode="numeric" value={pct.protein} onChange={(e) => setP({ ...pct, protein: e.target.value })} />
+            <Field label={t.nutrition.fat} unit="%" inputMode="numeric" value={pct.fat} onChange={(e) => setP({ ...pct, fat: e.target.value })} />
+          </div>
+          {sum === 100 ? (
+            <p className="mfp-nutri-note" aria-live="polite">
+              {t.targets.sum100(kcal(fromPct?.carbsG ?? 0), kcal(fromPct?.proteinG ?? 0), kcal(fromPct?.fatG ?? 0))}
+            </p>
+          ) : (
+            <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
+              {t.targets.sumNot100}
+            </p>
+          )}
+          {restorable ? (
+            <Button variant="text" onClick={() => setP({ ...pct, carbs: String(DEFAULT_SPLIT.carbs), protein: String(DEFAULT_SPLIT.protein), fat: String(DEFAULT_SPLIT.fat) })}>
+              {t.targets.restoreSplit(splitText(DEFAULT_SPLIT))}
+            </Button>
+          ) : null}
+        </>
+      )}
+      {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
+    </Screen>
+  );
+}
+
+export function TargetsHistoryPage() {
+  const { params, query, viewLink } = useTargetsScreen(true);
+  const topBar = <FoodBar title={t.targets.historyTitle} back={viewLink} />;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+  const items = query.data.history ?? [];
+  const who = (id: string) => (id === params.context!.memberId ? t.diary.youLower : (params.context!.memberNames[id] ?? id));
+  return (
+    <Screen centered gap={4} topBar={topBar}>
+      <ul className="mfp-list">
+        {items.map((h, i) => {
+          const total = effectiveKcal(h.targets);
+          const title =
+            h.targets.carbsG === null && h.targets.proteinG === null && h.targets.fatG === null
+              ? t.targets.removedEntry
+              : total !== null
+                ? `${kcal(total)} kcal · ${splitText(splitOf(h.targets))}`
+                : t.targets.created(String(h.targets.carbsG ?? '—'), String(h.targets.proteinG ?? '—'), String(h.targets.fatG ?? '—'));
+          const meta = [shortDate(h.changedAt), who(h.changedBy), h.targets.origin === 'suggested' ? t.targets.suggestedByGoal : null].filter(Boolean).join(' · ');
+          return (
+            <li key={`${h.changedAt}-${i}`}>
+              <ListItem title={title} meta={meta} />
+            </li>
+          );
+        })}
+      </ul>
+    </Screen>
+  );
+}

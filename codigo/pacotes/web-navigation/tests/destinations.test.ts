@@ -76,7 +76,7 @@ describe('RF-APP-NAV-007/-009 owning destination, sections and addresses', () =>
     expect(health.id).toBe('health');
     expect(health.sections.map((s) => s.id)).toEqual(['workouts', 'goals', 'measurements']);
     expect(sectionOf(health, '/measurements')?.id).toBe('measurements');
-    expect(destinationOf('/recipes/r1')!.sections.map((s) => s.id)).toEqual(['menu', 'recipes', 'foods']);
+    expect(destinationOf('/recipes/r1')!.sections.map((s) => s.id)).toEqual(['menu', 'diary', 'recipes', 'foods']);
   });
 
   it('profile, account and preferences live in Family; entry and invite stay outside', () => {

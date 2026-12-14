@@ -109,6 +109,8 @@ describe('verificar-sem-mock', () => {
     ]);
     expect(markersIn('$s17MFPFeatureWorkouts21InMemorySessionDraftsC5valueSSvg', 'binary').map((m) => m.match)).toEqual(['InMemorySessionDrafts']);
     expect(markersIn('$s7MFPCore18InMemoryCacheStoreCAA0dE0A2aDP3set', 'binary')).toEqual([]);
+    // TensorFlow Lite op inside ML Kit's barcode library (libbarhopper_v3.so); a fake of ours is still caught.
+    expect(markersIn('FakeQuant\nFakeQuantWithMinMaxVars', 'binary').map((m) => m.match)).toEqual(['FakeQuantWithMinMaxVars']);
     expect(markersIn('Lcom/myfamilypal/feature/goals/fake/FakeGoalsRepository;', 'dex').map((m) => m.match)).toContain('FakeGoalsRepository');
     expect(markersIn('Lkotlin/jvm/internal/FakeKt;\nLcom/google/firebase/logger/Logger$FakeLogger;', 'dex')).toEqual([]);
     expect(markersIn('com.gul.KeychainStorage.InMemoryCache\n_TtC10MFPStorage18InMemoryCacheStore\n8InMemoryCacheStoreCfD', 'binary')).toEqual([]);

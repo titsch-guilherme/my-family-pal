@@ -1,0 +1,447 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpBadge
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonSize
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
+import com.myfamilypal.core.designsystem.components.MfpEnergySummary
+import com.myfamilypal.core.designsystem.components.MfpFab
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpMealLog
+import com.myfamilypal.core.designsystem.components.MfpMealLogItem
+import com.myfamilypal.core.designsystem.components.MfpMealStatus
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.R
+import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.MealStatus
+import com.myfamilypal.feature.foods.domain.PlannedMeal
+import java.time.LocalDate
+
+/** Diário (RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015): prototype Diario. */
+@Composable
+fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryViewModel = hiltViewModel()) {
+    LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val copySources by viewModel.copySources.collectAsStateWithLifecycle()
+    val editFood by viewModel.editFood.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
+    DiaryScreen(
+        state = state,
+        busy = busy,
+        error = error,
+        snackbar = snackbar,
+        copySources = copySources,
+        editFood = editFood,
+        actions = DiaryActions(
+            go = viewModel::go,
+            retry = viewModel::retry,
+            atePlanned = viewModel::atePlanned,
+            remove = viewModel::remove,
+            setFavorite = viewModel::setFavorite,
+            startEdit = viewModel::startEdit,
+            saveEdit = viewModel::saveEdit,
+            loadCopySources = viewModel::loadCopySources,
+            copy = viewModel::copy,
+            clearError = viewModel::clearError,
+        ),
+    )
+}
+
+/** What the diary screen asks of its ViewModel. */
+internal class DiaryActions(
+    val go: (LocalDate?, String?) -> Unit,
+    val retry: () -> Unit,
+    val atePlanned: (PlannedMeal) -> Unit,
+    val remove: (DiaryEntry) -> Unit,
+    val setFavorite: (DiaryEntry, Boolean) -> Unit,
+    val startEdit: (DiaryEntry) -> Unit,
+    val saveEdit: (DiaryEntry, Meal, String?, Double?, () -> Unit) -> Unit,
+    val loadCopySources: (Meal) -> Unit,
+    val copy: (LocalDate, Meal, Meal, () -> Unit) -> Unit,
+    val clearError: () -> Unit,
+)
+
+@Composable
+internal fun DiaryScreen(
+    state: Load<DiaryViewModel.Day>,
+    busy: Boolean,
+    error: ActionError?,
+    snackbar: SnackbarHostState,
+    copySources: Load<List<CopySource>>,
+    editFood: com.myfamilypal.feature.foods.domain.FoodDetail?,
+    actions: DiaryActions,
+) {
+    val navigator = LocalMfpNavigator.current
+    val res = LocalContext.current.resources
+    val day = (state as? Load.Ready)?.value
+    var addOpen by rememberSaveable { mutableStateOf(false) }
+    var moreOpen by rememberSaveable { mutableStateOf(false) }
+    var itemOpen by remember { mutableStateOf<DiaryEntry?>(null) }
+    var editing by remember { mutableStateOf<DiaryEntry?>(null) }
+    var copyTo by remember { mutableStateOf<Meal?>(null) }
+    var pickDate by rememberSaveable { mutableStateOf(false) }
+    val addLabel = stringResource(R.string.nutrition_add)
+
+    FoodsFrame(
+        title = stringResource(R.string.nav_diary),
+        snackbar = snackbar,
+        back = false,
+        large = true,
+        actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },
+        fab = if (day?.canLog == true && day.diary is Load.Ready) ({ MfpFab(addLabel, { addOpen = true }) }) else null,
+    ) {
+        SectionNav()
+        when {
+            state is Load.Loading -> FoodsLoading()
+            state is Load.Failed -> FoodsLoadError(actions.retry)
+            day != null -> DayContent(day, busy, error, actions, onOpen = { itemOpen = it }, onCopy = {
+                actions.loadCopySources(it)
+                copyTo = it
+            }, onPickDate = { pickDate = true })
+        }
+    }
+
+    if (day == null) return
+    val diary = (day.diary as? Load.Ready)?.value
+
+    if (pickDate) {
+        DiaryDatePicker(day.date, max = null, onPick = { actions.go(it, null) }, onDismiss = { pickDate = false })
+    }
+
+    if (addOpen) {
+        MfpSheet(onDismiss = { addOpen = false }, title = stringResource(R.string.diary_add_to), closeLabel = stringResource(R.string.common_close)) {
+            Meal.entries.forEach { meal ->
+                val now = day.date == day.today && meal == day.meal
+                MfpListItem(
+                    title = DiaryFormat.mealName(res, meal),
+                    meta = if (now) "${stringResource(R.string.diary_now)} · ${DiaryFormat.clock(day.now.toLocalTime())}" else null,
+                    trailing = if (now) ({ MfpBadge(stringResource(R.string.diary_now), tone = MfpTone.Success) }) else null,
+                    onClick = {
+                        addOpen = false
+                        navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire))
+                    },
+                )
+            }
+            MfpListItem(
+                title = stringResource(R.string.diary_exercise),
+                meta = stringResource(R.string.diary_exercise_hint),
+                onClick = {
+                    addOpen = false
+                    navigator.navigate(MfpRoute.Workouts)
+                },
+            )
+        }
+    }
+
+    if (moreOpen) {
+        MfpSheet(onDismiss = { moreOpen = false }, title = stringResource(R.string.nav_diary), closeLabel = stringResource(R.string.common_close)) {
+            MfpListItem(title = stringResource(R.string.targets_title), onClick = {
+                moreOpen = false
+                navigator.navigate(MfpRoute.MacroTargets(day.memberId))
+            })
+            MfpListItem(title = stringResource(R.string.restrictions_title), onClick = {
+                moreOpen = false
+                navigator.navigate(MfpRoute.Restrictions(day.memberId))
+            })
+            MfpListItem(title = stringResource(R.string.diary_nutrients_today), onClick = {
+                moreOpen = false
+                navigator.navigate(MfpRoute.DiaryNutrients(day.memberId, day.date.toString()))
+            })
+            if (day.canLog) {
+                MfpListItem(title = stringResource(R.string.diary_copy_meal_from_other_day), onClick = {
+                    moreOpen = false
+                    actions.loadCopySources(day.meal)
+                    copyTo = day.meal
+                })
+            }
+        }
+    }
+
+    itemOpen?.let { entry ->
+        val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
+        val title = listOf(entry.name, DiaryFormat.entryMeta(res, entry).substringBefore(" · ")).filter { it.isNotEmpty() }.joinToString(" · ")
+        MfpSheet(onDismiss = { itemOpen = null }, title = title, closeLabel = stringResource(R.string.common_close)) {
+            MfpListItem(
+                title = stringResource(if (entry.kind == EntryKind.Quick || entry.sourceId == null) R.string.diary_edit_entry else R.string.diary_edit_entry_hint),
+                meta = stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(res, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
+                onClick = {
+                    itemOpen = null
+                    actions.startEdit(entry)
+                    editing = entry
+                },
+            )
+            if (entry.kind == EntryKind.Food && entry.sourceId != null) {
+                MfpListItem(title = stringResource(R.string.diary_view_food), onClick = {
+                    itemOpen = null
+                    navigator.navigate(MfpRoute.FoodDetail(entry.sourceId))
+                })
+            }
+            if (entry.sourceId != null) {
+                val favorite = day.isFavorite(entry)
+                MfpListItem(title = stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite), onClick = {
+                    itemOpen = null
+                    actions.setFavorite(entry, !favorite)
+                })
+            }
+            MfpListItem(title = stringResource(R.string.diary_remove), onClick = {
+                itemOpen = null
+                actions.remove(entry)
+            })
+        }
+    }
+
+    editing?.let { entry -> EditEntrySheet(entry, editFood, busy, error, onSave = actions.saveEdit, onClose = { editing = null }) }
+
+    copyTo?.let { meal ->
+        if (diary != null) {
+            CopyMealSheet(day, meal, copySources, busy, error, onCopy = actions.copy, onClose = {
+                copyTo = null
+                actions.clearError()
+            })
+        }
+    }
+}
+
+@Composable
+private fun DayContent(
+    day: DiaryViewModel.Day,
+    busy: Boolean,
+    error: ActionError?,
+    actions: DiaryActions,
+    onOpen: (DiaryEntry) -> Unit,
+    onCopy: (Meal) -> Unit,
+    onPickDate: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    val navigator = LocalMfpNavigator.current
+    val members = day.context.members
+    if (members.size > 1) {
+        val whose = stringResource(R.string.nutrition_whose_data)
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+            members.forEachIndexed { i, m ->
+                MfpChip(
+                    text = if (m.memberId == day.context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
+                    selected = m.memberId == day.memberId,
+                    onClick = { actions.go(null, m.memberId) },
+                    radio = true,
+                    avatar = { MfpMiniAvatar(m.displayName, tone = i % 4 + 1) },
+                )
+            }
+        }
+    }
+    val member = day.member
+    if (!day.self && member != null) {
+        MfpBanner(stringResource(if (member.dependent) R.string.diary_dependent_banner else R.string.diary_other_adult_banner, member.displayName))
+    }
+    DayNavigation(day, onPickDate, actions)
+    when (val load = day.diary) {
+        Load.Loading -> FoodsLoading()
+        is Load.Failed -> FoodsLoadError(actions.retry)
+        is Load.Ready -> {
+            val d = load.value
+            if (day.future && d.plannedMeals.isNotEmpty()) MfpBanner(stringResource(R.string.diary_planned_banner))
+            if (day.future && d.plannedMeals.isEmpty()) {
+                MfpBanner(stringResource(R.string.diary_no_menu_for_day), actions = {
+                    MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                })
+            }
+            if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+            DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) })
+            Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy) }
+            // Restriction notes of the day's items come after the meals (prototype Diario).
+            d.entries.forEach { e ->
+                e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DayNavigation(day: DiaryViewModel.Day, onPickDate: () -> Unit, actions: DiaryActions) {
+    val res = LocalContext.current.resources
+    val (title, subtitle) = DiaryFormat.dayTitle(res, day.date, day.today)
+    val pick = stringResource(R.string.diary_pick_another_date)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.diary_previous_day), { actions.go(day.date.minusDays(1), null) })
+        Column(
+            Modifier
+                .weight(1f)
+                .clickable(role = Role.Button, onClickLabel = pick, onClick = onPickDate)
+                .clearAndSetSemantics { contentDescription = "$title, $subtitle. $pick" }
+                .padding(vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(title, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+        }
+        MfpIconButton(MfpIcons.ChevronRight, stringResource(R.string.diary_next_day), { actions.go(day.date.plusDays(1), null) })
+    }
+    if (day.date != day.today) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            MfpButton(stringResource(R.string.nutrition_today), { actions.go(day.today, null) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        }
+    }
+}
+
+/** Resumo do dia (RF-ALI-DIARIO-014): ring, sides and macro bars with a target; consumed and "Definir meta" without. */
+@Composable
+internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> Unit) {
+    val res = LocalContext.current.resources
+    val n = DiaryFormat.summaryNumbers(d.targets, d.totals)
+    val consumedLabel = stringResource(if (d.estimated) R.string.diary_estimated else R.string.diary_consumed)
+    if (n.target == null) {
+        MfpEnergySummary(
+            label = stringResource(R.string.diary_day_summary),
+            progress = 0f,
+            centerLabel = consumedLabel,
+            centerValue = DiaryFormat.kcal(n.consumed),
+            centerUnit = if (day.date == day.today) stringResource(R.string.diary_kcal_today) else "kcal",
+            hint = stringResource(R.string.diary_set_target_hint),
+            action = { MfpButton(stringResource(R.string.diary_set_target), onTargets, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small) },
+        )
+        return
+    }
+    val remaining = n.remaining ?: 0.0
+    MfpEnergySummary(
+        label = stringResource(R.string.diary_day_summary),
+        progress = (n.consumed / n.target).toFloat(),
+        over = n.over,
+        ringLabel = if (d.estimated) {
+            "$consumedLabel ${stringResource(R.string.diary_kcal_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target))}"
+        } else {
+            stringResource(R.string.diary_consumed_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target))
+        },
+        centerLabel = stringResource(if (n.over) R.string.diary_above else R.string.diary_remaining),
+        centerValue = if (n.over) "+${DiaryFormat.kcal(-remaining)}" else DiaryFormat.kcal(remaining),
+        centerUnit = "kcal",
+        sides = (consumedLabel to DiaryFormat.kcal(n.consumed)) to (stringResource(R.string.diary_target) to DiaryFormat.kcal(n.target)),
+        macros = DiaryFormat.macroLines(res, d.targets, d.totals).map { m ->
+            MfpEnergyMacro(
+                kind = m.kind,
+                label = m.label,
+                text = "${DiaryFormat.kcal(m.consumed)} / ${DiaryFormat.kcal(m.target)} g",
+                percent = m.percent,
+                description = stringResource(R.string.diary_macro_of, m.label, DiaryFormat.kcal(m.consumed), DiaryFormat.kcal(m.target)),
+                short = m.label.take(1),
+            )
+        },
+        action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) },
+    )
+}
+
+@Composable
+private fun MealBlock(
+    day: DiaryViewModel.Day,
+    d: FoodDiary,
+    meal: Meal,
+    busy: Boolean,
+    actions: DiaryActions,
+    onOpen: (DiaryEntry) -> Unit,
+    onCopy: (Meal) -> Unit,
+) {
+    val res = LocalContext.current.resources
+    val navigator = LocalMfpNavigator.current
+    val summary = d.meals.firstOrNull { it.meal == meal }
+    val entries = d.entries.filter { it.meal == meal }
+    val planned = d.plannedMeals.filter { it.meal == meal }
+    val range = summary?.range?.let { stringResource(R.string.diary_recommended_range, DiaryFormat.kcal(it.minKcal), DiaryFormat.kcal(it.maxKcal)) }
+    // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
+    val status = summary?.status?.takeIf { entries.isNotEmpty() }?.let {
+        MfpMealStatus(
+            stringResource(
+                when (it) {
+                    MealStatus.Within -> R.string.diary_within_range
+                    MealStatus.Below -> R.string.diary_below_range
+                    MealStatus.Above -> R.string.diary_above_range
+                },
+            ),
+            it == MealStatus.Within,
+        )
+    }
+    val items = if (day.future) {
+        planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion)) }
+    } else {
+        entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) { onOpen(e) } }
+    }
+    // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
+    val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.kind == EntryKind.Planned } }
+    val onTheMenu = stringResource(R.string.diary_on_the_menu)
+    MfpMealLog(
+        name = DiaryFormat.mealName(res, meal),
+        total = DiaryFormat.kcal(summary?.totalKcal ?: 0.0),
+        unit = "kcal",
+        items = items,
+        range = range,
+        status = status,
+        onHeadClick = if (day.future) null else ({ navigator.navigate(MfpRoute.DiaryMeal(day.memberId, day.date.toString(), meal.wire)) }),
+        planned = plan?.let {
+            buildAnnotatedString {
+                append("$onTheMenu: ")
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(it.recipeName) }
+                append(" · ${DiaryFormat.plannedPortion(res, it.portion)} · ${DiaryFormat.kcal(it.kcal)} kcal")
+            }
+        },
+        plannedAction = plan?.let { p -> { MfpButton(stringResource(R.string.diary_ate_planned), { actions.atePlanned(p) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
+        actions = if (day.canLog) ({
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                MfpButton(stringResource(R.string.nutrition_add), { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                MfpButton(stringResource(R.string.diary_copy_from_other_day), { onCopy(meal) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+            }
+        }) else null,
+    )
+}

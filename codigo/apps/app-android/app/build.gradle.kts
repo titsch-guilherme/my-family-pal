@@ -205,8 +205,9 @@ aboutLibraries {
         strictMode = com.mikepenz.aboutlibraries.plugin.StrictMode.FAIL
         // Uma licença só entra aqui com o texto versionado em core/designsystem/src/main/assets/licenses/spdx/<SPDX>.txt
         // (o POM não traz o texto e o build não usa rede; o AboutTest confere). ASDKL: Play services e o conector do
-        // Firebase (só dev e prod), sob o contrato do Android SDK.
-        allowedLicenses.addAll("Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "ASDKL")
+        // Firebase (só dev e prod), sob o contrato do Android SDK. ML Kit: leitor de código de barras do
+        // diário (módulo 02, DEC-110), sob os termos do ML Kit.
+        allowedLicenses.addAll("Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "ASDKL", "ML Kit Terms of Service")
     }
     library {
         duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE

@@ -1,0 +1,269 @@
+import Foundation
+import MFPContracts
+import MFPNetworking
+
+/// HTTP adapter of `FoodsGateway` over `MFPNetworking`: servico-alimentacao (slug nutrition); the family and the role
+/// come from the identity service (QRY-GetMyContext), as the account module reads them.
+public actor HTTPFoodsGateway: FoodsGateway {
+    private let client: APIClient
+    private let encoder = JSONEncoder()
+
+    public init(client: APIClient) { self.client = client }
+
+    // MARK: Transport
+
+    private func mapped<T>(_ block: () async throws -> T) async throws -> T {
+        do { return try await block() } catch let error as APIError { throw Self.domainError(error) }
+    }
+
+    static func domainError(_ error: APIError) -> FoodsError {
+        switch error {
+        case .problem(let p):
+            let kind: FoodsError.Kind = switch p.status {
+            case 403: .forbidden
+            case 404: .notFound
+            case 409: .conflict
+            case 400, 422: .validation
+            default: .network
+            }
+            // A conflict lists what it is about in `errors[].detail` (`food-in-recipe`: the recipes' names).
+            return FoodsError(kind, p.code, details: kind == .conflict ? (p.errors ?? []).map(\.detail) : [])
+        case .unexpectedStatus(403): return FoodsError(.forbidden)
+        case .unexpectedStatus(404): return FoodsError(.notFound)
+        case .unexpectedStatus(409): return FoodsError(.conflict)
+        default: return FoodsError(.network)
+        }
+    }
+
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+        try await mapped {
+            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
+    }
+
+    @discardableResult
+    private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
+        let data = try encoder.encode(body)
+        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+    }
+
+    private func command<B: Encodable, R: Decodable>(_ path: String, _ body: B, as: R.Type) async throws -> R {
+        let data = try await command(path, body)
+        guard let r = try? JSONDecoder().decode(R.self, from: data) else { throw FoodsError(.network, "invalid-response") }
+        return r
+    }
+
+    // MARK: Context
+
+    public func context() async throws -> FoodsContext? {
+        let me: MyContextDTO
+        do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as FoodsError where e.kind == .notFound { return nil }
+        guard let family = me.family else { return nil }
+        let dependent = family.kind == "dependent"
+        // Names only decorate "cadastrado por" and the member chips; the screens work without them.
+        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"]) as ListFamilyMembersResponse)?.items) ?? []
+        let active = members.filter { $0.status == "active" && (!dependent || $0.memberId == family.memberId) }
+        return FoodsContext(familyId: family.familyId, memberId: family.memberId, canEdit: !dependent && family.role != nil,
+                            memberNames: Dictionary(members.map { ($0.memberId, $0.displayName) }, uniquingKeysWith: { a, _ in a }),
+                            members: active.map { FamilyMember($0.memberId, $0.displayName, dependent: $0.kind == "dependent") })
+    }
+
+    // MARK: Catalog
+
+    public func searchFoods(familyId: String, text: String?, category: String?, cursor: String?) async throws -> FoodPage {
+        var p = ["familyId": familyId]
+        if let text, !text.isEmpty { p["text"] = text }
+        if let category, !category.isEmpty { p["category"] = category }
+        if let cursor, !cursor.isEmpty { p["cursor"] = cursor }
+        let page: FoodPageDTO = try await query(NutritionContracts.searchFoods, p)
+        return FoodPage(items: page.items.map(Self.summary), nextCursor: page.nextCursor)
+    }
+
+    public func food(familyId: String, foodId: String) async throws -> FoodDetail {
+        Self.detail(try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId]))
+    }
+
+    public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
+        let r: BarcodeLookupDTO = try await query(NutritionContracts.lookupFoodByBarcode, ["familyId": familyId, "barcode": barcode])
+        return BarcodeLookup(foodId: r.foodId, canCreate: r.canCreate)
+    }
+
+    public func createFood(familyId: String, input: FoodInput) async throws -> String {
+        let body = CreateFoodBody(
+            familyId: familyId, name: input.name, state: input.liquid ? "liquid" : "solid",
+            basis: input.servingAmount.map { FoodBasisDTO(kind: "perServing", servingAmount: $0) } ?? FoodBasisDTO(kind: "per100"),
+            values: Self.dto(input.values), brand: input.brand, barcode: input.barcode, category: input.category,
+            nutrients: input.nutrients.isEmpty ? nil : input.nutrients, measures: input.measures.isEmpty ? nil : input.measures.map(Self.dto),
+            allergens: input.allergens.isEmpty ? nil : input.allergens, notForDiets: input.notForDiets.isEmpty ? nil : input.notForDiets)
+        return try await command(NutritionContracts.createFood, body, as: FoodIdResult.self).foodId
+    }
+
+    public func addFoodToFamily(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) async throws -> String {
+        try await command(NutritionContracts.addFoodToFamilyCatalog,
+                          AddFoodToFamilyCatalogBody(familyId: familyId, baseFoodId: baseFoodId, defaultMeasure: defaultMeasure.map(Self.dto)),
+                          as: FoodIdResult.self).foodId
+    }
+
+    public func updateFood(familyId: String, foodId: String, changes: FoodChanges) async throws {
+        try await command(NutritionContracts.updateFood, UpdateFoodBody(familyId: familyId, foodId: foodId, name: changes.name, category: changes.category,
+                                                                          values: changes.values.map(Self.dto), nutrients: changes.nutrients))
+    }
+
+    public func deleteFood(familyId: String, foodId: String) async throws {
+        try await command(NutritionContracts.deleteFood, FoodRefBody(familyId: familyId, foodId: foodId))
+    }
+
+    public func addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure) async throws {
+        try await command(NutritionContracts.addFoodMeasure, AddFoodMeasureBody(familyId: familyId, foodId: foodId, measure: Self.dto(measure)))
+    }
+
+    public func setFoodAllergens(familyId: String, foodId: String, allergens: [String], notForDiets: [String]) async throws {
+        try await command(NutritionContracts.setFoodAllergens, SetFoodAllergensBody(familyId: familyId, foodId: foodId, allergens: allergens, notForDiets: notForDiets))
+    }
+
+    // MARK: Diary
+
+    public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
+        Self.diary(try await query(NutritionContracts.getFoodDiary, ["familyId": familyId, "memberId": memberId, "date": date.iso]))
+    }
+
+    public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
+        let r: RecentAndFavoritesDTO = try await query(NutritionContracts.listRecentAndFavoriteItems, ["familyId": familyId, "memberId": memberId])
+        return RecentAndFavorites(recent: (r.recent ?? []).map(Self.quick), favorites: (r.favorites ?? []).map(Self.quick))
+    }
+
+    public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
+        let r = try await command(NutritionContracts.logFood, LogFoodBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
+                                                                           items: items.map(Self.dto)), as: EntryIdsResult.self)
+        return LogResult(entryIds: r.entryIds ?? [], warnings: r.warnings ?? [])
+    }
+
+    public func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) async throws {
+        try await command(NutritionContracts.updateDiaryEntry, UpdateDiaryEntryBody(familyId: familyId, entryId: entryId, meal: meal?.rawValue,
+                                                                                     measureId: measureId, quantity: quantity))
+    }
+
+    public func deleteEntry(familyId: String, entryId: String) async throws {
+        try await command(NutritionContracts.deleteDiaryEntry, DiaryEntryRefBody(familyId: familyId, entryId: entryId))
+    }
+
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
+        let r = try await command(NutritionContracts.logPlannedMeal, LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue),
+                                  as: EntryIdsResult.self)
+        return LogResult(entryIds: r.entryIds ?? [])
+    }
+
+    public func copyMeal(familyId: String, memberId: String, fromDate: DiaryDay, fromMeal: Meal, toDate: DiaryDay, toMeal: Meal) async throws -> LogResult {
+        let r = try await command(NutritionContracts.copyDiaryMeal,
+                                  CopyDiaryMealBody(familyId: familyId, memberId: memberId, fromDate: fromDate.iso, fromMeal: fromMeal.rawValue,
+                                                    toDate: toDate.iso, toMeal: toMeal.rawValue), as: EntryIdsResult.self)
+        return LogResult(entryIds: r.entryIds ?? [])
+    }
+
+    public func searchRecipes(familyId: String, text: String) async throws -> [RecipeHit] {
+        let page: RecipePageDTO = try await query(NutritionContracts.searchRecipes, ["familyId": familyId, "text": text])
+        return page.items.map(Self.recipe)
+    }
+
+    public func recipe(familyId: String, recipeId: String) async throws -> RecipeHit {
+        Self.recipe(try await query(NutritionContracts.getRecipe, ["familyId": familyId, "recipeId": recipeId]))
+    }
+
+    public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {
+        try await command(NutritionContracts.setFavoriteItem, SetFavoriteItemBody(familyId: familyId, memberId: memberId, itemKind: itemKind.rawValue,
+                                                                                   itemId: itemId, favorite: favorite))
+    }
+
+    public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
+        var p = ["familyId": familyId, "memberId": memberId]
+        if includeHistory { p["includeHistory"] = "true" }
+        let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
+        return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
+                             history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") })
+    }
+
+    public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {
+        let dto = TargetsDTO(kcal: t.kcal, proteinG: t.proteinG, carbsG: t.carbsG, fatG: t.fatG, mode: t.percentMode ? "percent" : "grams",
+                             percent: t.percent.map { PercentDTO(carbs: $0.carbs, protein: $0.protein, fat: $0.fat) }, origin: t.origin?.rawValue)
+        try await command(NutritionContracts.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId: familyId, memberId: memberId, targets: dto))
+    }
+
+    public func deleteTargets(familyId: String, memberId: String) async throws {
+        try await command(NutritionContracts.deleteMemberMacroTargets, MemberRefNutritionBody(familyId: familyId, memberId: memberId))
+    }
+
+    public func restrictions(familyId: String, memberId: String) async throws -> DietaryRestrictions {
+        let r: DietaryRestrictionsDTO = try await query(NutritionContracts.getDietaryRestrictions, ["familyId": familyId, "memberId": memberId])
+        return DietaryRestrictions(diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
+    }
+
+    public func setRestrictions(familyId: String, memberId: String, diet: String?, restrictions: [String]) async throws {
+        try await command(NutritionContracts.setDietaryRestrictions, SetDietaryRestrictionsBody(familyId: familyId, memberId: memberId, diet: diet, restrictions: restrictions))
+    }
+
+    // MARK: Mapping
+
+    static func macros(_ d: MacrosDTO) -> Macros { Macros(d.kcal, d.proteinG, d.carbsG, d.fatG) }
+    static func dto(_ m: Macros) -> MacrosDTO { MacrosDTO(kcal: m.kcal, proteinG: m.proteinG, carbsG: m.carbsG, fatG: m.fatG) }
+    static func dto(_ m: NewMeasure) -> NewMeasureDTO { NewMeasureDTO(kind: m.kind, baseAmount: m.baseAmount, name: m.name, measureId: m.measureId) }
+
+    static func dto(_ i: LogItem) -> LogItemDTO {
+        switch i {
+        case .food(let foodId, let measureId, let quantity): LogItemDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
+        case .recipe(let recipeId, let quantity): LogItemDTO(kind: "recipe", recipeId: recipeId, quantity: quantity)
+        case .quick(let values, let name): LogItemDTO(kind: "quick", quickName: name, quick: dto(values))
+        }
+    }
+
+    static func summary(_ d: FoodSummaryDTO) -> FoodSummary {
+        FoodSummary(foodId: d.foodId, source: d.source == "family" ? .family : .base, name: d.name, brand: d.brand, verified: d.verified == true,
+                    defaultMeasure: d.defaultMeasure, defaultQuantity: d.defaultQuantity, perDefault: macros(d.perDefault), baseAmount: d.baseAmount ?? 100,
+                    liquid: d.baseUnit == "mL", nutrients: d.nutrients ?? [:])
+    }
+
+    static func detail(_ d: FoodDetailDTO) -> FoodDetail {
+        FoodDetail(foodId: d.foodId, source: d.source == "family" ? .family : .base, name: d.name, brand: d.brand, liquid: d.state == "liquid",
+                   category: d.category, per100: macros(d.per100), nutrientsPer100: d.nutrientsPer100 ?? [:],
+                   measures: (d.measures ?? []).map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
+                   defaultMeasureId: d.defaultMeasureId, split: d.split.map { Split($0.carbs, $0.protein, $0.fat) } ?? Split(0, 0, 0),
+                   allergens: d.allergens ?? [], notForDiets: d.notForDiets ?? [], verified: d.verified == true, barcode: d.barcode,
+                   createdBy: d.createdBy, createdAt: d.createdAt)
+    }
+
+    static func targets(_ d: TargetsDTO) -> Targets {
+        Targets(kcal: d.kcal, proteinG: d.proteinG, carbsG: d.carbsG, fatG: d.fatG, percentMode: d.mode == "percent",
+                percent: d.percent.map { PercentSplit(carbs: $0.carbs, protein: $0.protein, fat: $0.fat) }, origin: d.origin.flatMap(TargetsOrigin.init(rawValue:)))
+    }
+
+    static func entry(_ d: DiaryEntryDTO) -> DiaryEntry {
+        DiaryEntry(entryId: d.entryId, meal: Meal(rawValue: d.meal) ?? .breakfast, kind: EntryKind(rawValue: d.kind) ?? .food, name: d.name, values: macros(d.values),
+                   recordedBy: d.recordedBy ?? "", recordedAt: d.recordedAt ?? "", sourceId: d.sourceId, quantity: d.quantity, measureName: d.measureName,
+                   measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL")
+    }
+
+    static func diary(_ d: FoodDiaryDTO) -> FoodDiary {
+        FoodDiary(
+            date: DiaryDay(iso: d.date) ?? DiaryDay(1970, 1, 1), entries: (d.entries ?? []).map(entry), totals: d.totals.map(macros) ?? .zero,
+            targets: d.targets.map(targets), remainingKcal: d.remainingKcal,
+            meals: (d.meals ?? []).compactMap { m in
+                Meal(rawValue: m.meal).map { meal in
+                    MealSummary(meal: meal, totalKcal: m.totalKcal ?? 0, range: m.range.map { KcalRange($0.minKcal, $0.maxKcal) },
+                                status: m.status == "below" ? .below : m.status == "within" ? .within : m.status == "above" ? .above : nil)
+                }
+            },
+            nutrients: d.nutrients ?? [:], partialNutrients: d.partialNutrients ?? [], estimated: d.estimated == true,
+            plannedMeals: (d.plannedMeals ?? []).compactMap { p in
+                Meal(rawValue: p.meal).map { PlannedMeal(meal: $0, recipeId: p.recipeId, recipeName: p.recipeName, portion: p.portion, kcal: p.kcal) }
+            })
+    }
+
+    static func quick(_ d: QuickItemDTO) -> QuickItem {
+        QuickItem(itemKind: d.itemKind == "recipe" ? .recipe : .food, itemId: d.itemId, name: d.name, values: macros(d.values), verified: d.verified == true,
+                  lastQuantity: d.lastQuantity, lastMeasureId: d.lastMeasureId, measureName: d.measureName, baseAmount: d.baseAmount,
+                  liquid: d.baseUnit == "mL", nutrients: d.nutrients ?? [:])
+    }
+
+    static func recipe(_ d: RecipeItemDTO) -> RecipeHit {
+        RecipeHit(recipeId: d.recipeId, name: d.name, perServing: macros(d.perServing), servings: d.servings, allergens: d.allergens ?? [])
+    }
+}

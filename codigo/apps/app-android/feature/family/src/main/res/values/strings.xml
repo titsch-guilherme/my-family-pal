@@ -22,9 +22,7 @@
     <string name="family_title">Family</string>
     <string name="family_loading">Loading members</string>
     <string name="family_admin_help">You manage every profile in the family. Dependents don\'t need a Google account.</string>
-    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
     <string name="family_add">Add member</string>
-    <string name="family_add_dependent">Add dependent</string>
     <string name="family_rename">Rename the family</string>
     <string name="family_rename_title">Family name</string>
     <string name="family_rename_help">Everyone in the family sees it, and so do the next invites.</string>
@@ -42,7 +40,6 @@
     <string name="family_meta_dependent">Minor</string>
     <string name="family_dependent_view_intro">The adults in your family manage your profile. You only see the members\' names.</string>
     <string name="family_meta_your_guardian">Admin · your guardian</string>
-    <string name="family_meta_member_guardian">Member · your guardian</string>
     <string name="family_meta_dependent_linked_self">Dependent · linked account</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
     <string name="family_list_label">Family members</string>
@@ -73,8 +70,6 @@
     <string name="member_not_found">Member not found</string>
 
     <string name="add_title">Add member</string>
-    <string name="add_dependent_title">Add dependent</string>
-    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
     <string name="add_list_new_title">New member</string>
     <string name="add_list_new_meta">Filling in on the right</string>
     <string name="add_placeholder">How the family will see them</string>
@@ -270,6 +265,13 @@
     <string name="data_offline_showing">Offline, showing data from %1$s</string>
     <string name="data_offline_pull">Offline. Data is from %1$s</string>
     <string name="data_offline_action">Offline. Try again when you\'re online</string>
+
+    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
+    <string name="family_add_dependent">Add dependent</string>
+    <string name="family_meta_member_guardian">Member · your guardian</string>
+
+    <string name="add_dependent_title">Add dependent</string>
+    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
 
     <string name="about_entry">About the app</string>
     <string name="about_entry_meta">FAQ, terms and licenses</string>

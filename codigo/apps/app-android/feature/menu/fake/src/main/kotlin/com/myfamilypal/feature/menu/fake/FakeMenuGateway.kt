@@ -1,0 +1,278 @@
+package com.myfamilypal.feature.menu.fake
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.Macros
+import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.Member
+import com.myfamilypal.feature.menu.domain.MemberRestrictions
+import com.myfamilypal.feature.menu.domain.MenuContext
+import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.MenuMeal
+import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.MenuServing
+import com.myfamilypal.feature.menu.domain.MenuStatus
+import com.myfamilypal.feature.menu.domain.RecipeInfo
+import com.myfamilypal.feature.menu.domain.RecipeOption
+import com.myfamilypal.feature.menu.domain.ServingChange
+import com.myfamilypal.feature.menu.domain.Slot
+import com.myfamilypal.feature.menu.domain.WeeklyMenu
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+// Fake MenuGateway (mock variant and tests), the web's `fake-menu-gateway.ts` in Kotlin: the example family of the
+// prototype Cardapio (Guilherme, Marina and Lia; "today" Saturday 12 December 2026), the approved week of 7 to 13
+// December, the past weeks and an empty next week. Generating plans the week from the family's recipes, as a draft,
+// with the coverage warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
+
+enum class FakeMenuPersona { Adult, Dependent, EmptyFamily }
+
+val FAKE_MENU_TODAY: LocalDate = LocalDate.of(2026, 12, 12)
+private const val FAMILY = "familia-exemplo"
+
+val FAKE_MENU_MEMBERS = listOf(
+    Member("guilherme", "Guilherme", dependent = false),
+    Member("marina", "Marina", dependent = false),
+    Member("lia", "Lia", dependent = true),
+)
+
+data class FakeMenuRecipe(
+    val recipeId: String,
+    val name: String,
+    val meals: List<Meal>,
+    val kcal: Double,
+    val protein: Double,
+    val carbs: Double,
+    val fat: Double,
+    val allergens: List<String> = emptyList(),
+    val notForDiets: List<String> = emptyList(),
+    val allergenSources: Map<String, List<String>> = emptyMap(),
+)
+
+private val MEAT = listOf("vegetarian", "vegan")
+
+val FAKE_MENU_RECIPES = listOf(
+    FakeMenuRecipe("receita-pao-com-ovos-mexidos", "Pão com ovos mexidos", listOf(Meal.Breakfast), 380.0, 20.0, 40.0, 15.0, listOf("egg", "wheat", "gluten-cereals")),
+    FakeMenuRecipe("receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", listOf(Meal.Lunch, Meal.Dinner), 620.0, 43.0, 65.0, 19.0, listOf("milk"), MEAT, mapOf("milk" to listOf("creme de leite"))),
+    FakeMenuRecipe("receita-iogurte-com-granola", "Iogurte com granola", listOf(Meal.AfternoonSnack), 234.0, 12.0, 30.0, 7.0, listOf("milk", "gluten-cereals"), allergenSources = mapOf("milk" to listOf("iogurte natural"))),
+    FakeMenuRecipe("receita-omelete-de-legumes", "Omelete de legumes", listOf(Meal.Breakfast, Meal.Dinner), 410.0, 27.0, 6.0, 31.0, listOf("egg")),
+    FakeMenuRecipe("receita-arroz-com-frango-grelhado", "Arroz com frango grelhado", listOf(Meal.Lunch, Meal.Dinner), 620.0, 46.0, 70.0, 14.0, notForDiets = MEAT),
+    FakeMenuRecipe("receita-sopa-de-legumes-com-frango", "Sopa de legumes com frango", listOf(Meal.Dinner), 350.0, 28.0, 32.0, 11.0, notForDiets = MEAT),
+    FakeMenuRecipe("receita-salada-de-grao-de-bico", "Salada de grão-de-bico", listOf(Meal.Lunch, Meal.Dinner), 350.0, 16.0, 44.0, 12.0),
+    FakeMenuRecipe("receita-mamao-com-aveia", "Mamão com aveia", listOf(Meal.Breakfast, Meal.AfternoonSnack), 210.0, 7.0, 38.0, 4.0, listOf("gluten-cereals")),
+)
+
+val FAKE_MENU_RESTRICTIONS = mapOf(
+    "guilherme" to MemberRestrictions("guilherme", null, listOf("lactose-intolerance", "allergy-peanut"), listOf("milk", "peanut")),
+    "marina" to MemberRestrictions("marina", "vegetarian", emptyList(), emptyList()),
+    "lia" to MemberRestrictions("lia", null, listOf("allergy-peanut"), listOf("peanut")),
+)
+
+private fun recipeOf(id: String) = FAKE_MENU_RECIPES.first { it.recipeId == id }
+
+fun fakeMeal(date: LocalDate, meal: Meal, recipeId: String, servings: List<Double>): MenuMeal {
+    val r = recipeOf(recipeId)
+    return MenuMeal(date, meal, recipeId, r.name, FAKE_MENU_MEMBERS.mapIndexed { i, m -> MenuServing(m.memberId, servings[i]) }, Macros(r.kcal, r.protein, r.carbs, r.fat))
+}
+
+/** The family's usual day (prototype Cardapio, state `semana`). */
+private fun usualDay(date: LocalDate) = listOf(
+    fakeMeal(date, Meal.Breakfast, "receita-pao-com-ovos-mexidos", listOf(2.0, 1.0, 1.0)),
+    fakeMeal(date, Meal.Lunch, "receita-frango-ao-curry-com-arroz", listOf(1.0, 1.0, 1.0)),
+    fakeMeal(date, Meal.AfternoonSnack, "receita-iogurte-com-granola", listOf(1.5, 1.75, 1.0)),
+    fakeMeal(date, Meal.Dinner, "receita-omelete-de-legumes", listOf(1.0, 1.0, 1.0)),
+)
+
+private fun coverageOf(weekStart: LocalDate) = MenuRules.weekDays(weekStart).flatMap { d ->
+    listOf(Coverage("guilherme", d, 97.0, 89.0, 79.0, 127.0), Coverage("marina", d, 101.0, 95.0, 82.0, 127.0))
+}
+
+private fun week(weekStart: LocalDate, menuId: String, mealCount: Int = 28): WeeklyMenu {
+    val days = MenuRules.weekDays(weekStart)
+    val meals = if (weekStart == LocalDate.of(2026, 12, 7)) {
+        days.take(6).flatMap(::usualDay) + fakeMeal(days[6], Meal.Lunch, "receita-arroz-com-frango-grelhado", listOf(1.5, 1.0, 1.0))
+    } else {
+        days.flatMap(::usualDay)
+    }
+    return WeeklyMenu(menuId, weekStart, MenuStatus.Approved, false, meals.take(mealCount), coverageOf(weekStart), emptyList())
+}
+
+/**
+ * The service's rule in small (DEC-104 items 2 and 5): per day and meal, the least used recipe compatible with every
+ * member's restrictions, then the name; none leaves the meal empty.
+ */
+private fun planWeek(recipes: List<FakeMenuRecipe>, days: List<LocalDate>, lateSnack: Boolean): Pair<List<MenuMeal>, List<String>> {
+    val excluded = FAKE_MENU_RESTRICTIONS.values.flatMap { it.excludedAllergens }.toSet()
+    val diets = FAKE_MENU_RESTRICTIONS.values.mapNotNull { it.diet }.toSet()
+    val limiting = linkedMapOf<String, Int>()
+    val eligible = recipes.filter { r ->
+        val allergens = r.allergens.filter { it in excluded }
+        val notFor = r.notForDiets.filter { it in diets }
+        allergens.forEach { limiting.merge("allergen:$it", 1, Int::plus) }
+        notFor.forEach { limiting.merge("diet:$it", 1, Int::plus) }
+        allergens.isEmpty() && notFor.isEmpty()
+    }
+    val uses = mutableMapOf<String, Int>()
+    val meals = mutableListOf<MenuMeal>()
+    val warnings = linkedSetOf<String>()
+    val slots = listOf(Meal.Breakfast, Meal.Lunch, Meal.AfternoonSnack, Meal.Dinner) + if (lateSnack) listOf(Meal.LateSnack) else emptyList()
+    for (date in days) {
+        for (meal in slots) {
+            val options = eligible.filter { meal in it.meals || (meal == Meal.LateSnack && Meal.AfternoonSnack in it.meals) }
+            if (options.isEmpty()) {
+                warnings += "no-recipes:${meal.wire}"
+                continue
+            }
+            val pick = options.sortedWith(compareBy<FakeMenuRecipe> { uses[it.recipeId] ?: 0 }.thenBy { it.name }).first()
+            val used = (uses[pick.recipeId] ?: 0) + 1
+            uses[pick.recipeId] = used
+            if (used > 2) warnings += "repeated-recipes"
+            meals += fakeMeal(date, meal, pick.recipeId, listOf(if (meal == Meal.Breakfast) 2.0 else 1.0, if (meal == Meal.AfternoonSnack) 1.75 else 1.0, 1.0))
+        }
+    }
+    if (warnings.isNotEmpty() && limiting.isNotEmpty()) {
+        warnings += "restrictions:" + limiting.entries.sortedByDescending { it.value }.take(3).joinToString(",") { it.key }
+    }
+    return meals to warnings.toList()
+}
+
+class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
+    var recipes: List<FakeMenuRecipe> = if (persona == FakeMenuPersona.EmptyFamily) emptyList() else FAKE_MENU_RECIPES
+    var menus: Map<LocalDate, WeeklyMenu> = if (persona == FakeMenuPersona.EmptyFamily) {
+        emptyMap()
+    } else {
+        listOf(
+            week(LocalDate.of(2026, 11, 16), "cardapio-2026-11-16", 26),
+            week(LocalDate.of(2026, 11, 23), "cardapio-2026-11-23"),
+            week(LocalDate.of(2026, 11, 30), "cardapio-2026-11-30"),
+            week(LocalDate.of(2026, 12, 7), "cardapio-2026-12-07"),
+        ).associateBy { it.weekStart }
+    }
+    var seq = 0
+
+    /** When set, every call fails with it (load error states). */
+    var failWith: MfpError? = null
+}
+
+class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway {
+    private val today = FAKE_MENU_TODAY
+    private fun isPast(weekStart: LocalDate) = weekStart.plusDays(6).isBefore(today.minusDays(1))
+
+    private class Refused(val error: MfpError) : Exception()
+
+    private fun refuse(code: String): Nothing = throw Refused(
+        when (code) {
+            "adult-required" -> MfpError.Forbidden(code)
+            "menu-not-found", "meal-not-found", "recipe-not-found" -> MfpError.NotFound(code)
+            "menu-exists", "already-approved" -> MfpError.Conflict(code)
+            else -> MfpError.Validation(code = code)
+        },
+    )
+
+    private inline fun <T> call(block: () -> T): MfpResult<T> {
+        state.failWith?.let { return MfpResult.Failure(it) }
+        return try {
+            MfpResult.Success(block())
+        } catch (e: Refused) {
+            MfpResult.Failure(e.error)
+        }
+    }
+
+    private fun adult() {
+        if (state.persona == FakeMenuPersona.Dependent) refuse("adult-required")
+    }
+
+    private fun find(menuId: String): WeeklyMenu {
+        val menu = state.menus.values.firstOrNull { it.menuId == menuId } ?: refuse("menu-not-found")
+        if (isPast(menu.weekStart)) refuse("past-week")
+        return menu
+    }
+
+    private fun save(menu: WeeklyMenu, meals: List<MenuMeal> = menu.meals) {
+        state.menus = state.menus + (menu.weekStart to menu.copy(meals = meals.sortedWith(compareBy<MenuMeal> { it.date }.thenBy { it.meal.ordinal })))
+    }
+
+    private fun same(a: MenuMeal, b: Slot) = a.date == b.date && a.meal == b.meal
+
+    override suspend fun getContext() = call<MenuContext?> {
+        val me = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
+        MenuContext(FAMILY, me, state.persona != FakeMenuPersona.Dependent, FAKE_MENU_MEMBERS)
+    }
+
+    override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) = call {
+        val menu = state.menus[MenuRules.mondayOf(weekStart)]
+        if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") })
+    }
+
+    override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) = call {
+        adult()
+        if (isPast(weekStart)) refuse("past-week")
+        if (state.recipes.isEmpty()) refuse("no-recipes")
+        if (state.menus[weekStart] != null && !replaceExisting) refuse("menu-exists")
+        val (meals, warnings) = planWeek(state.recipes, MenuRules.weekDays(weekStart), includeLateSnack)
+        val low = listOf(1L to 82, 3L to 85, 5L to 88).map { (d, p) -> "coverage:marina:${weekStart.plusDays(d)}:protein:$p" }
+        val menu = WeeklyMenu("cardapio-gerado-${++state.seq}", weekStart, MenuStatus.Draft, includeLateSnack, meals, coverageOf(weekStart), warnings + low)
+        save(menu)
+        menu.warnings
+    }
+
+    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>) = call {
+        adult()
+        val menu = find(menuId)
+        val current = menu.meals.firstOrNull { same(it, slot) }
+        var meals = menu.meals.filter { it !== current }
+        if (recipeId != null || servings.isNotEmpty()) {
+            if (recipeId != null && FAKE_MENU_RECIPES.none { it.recipeId == recipeId }) refuse("recipe-not-found")
+            val base = if (recipeId != null) fakeMeal(slot.date, slot.meal, recipeId, listOf(1.0, 1.0, 1.0)) else current ?: refuse("recipe-required")
+            val next = FAKE_MENU_MEMBERS.map { m ->
+                val manual = servings.firstOrNull { it.memberId == m.memberId }
+                val kept = current?.servings?.firstOrNull { it.memberId == m.memberId && it.manual }
+                val auto = if (recipeId != null) base.servings.first { it.memberId == m.memberId } else current?.servings?.firstOrNull { it.memberId == m.memberId } ?: MenuServing(m.memberId, 1.0)
+                if (manual != null) MenuServing(m.memberId, manual.servings, manual = true) else kept ?: auto
+            }
+            meals = meals + base.copy(servings = next)
+        } else if (current == null) {
+            refuse("meal-not-found")
+        }
+        save(menu, meals)
+    }
+
+    override suspend fun approveMenu(familyId: String, menuId: String) = call {
+        adult()
+        val menu = find(menuId)
+        if (menu.status == MenuStatus.Approved) refuse("already-approved")
+        save(menu.copy(status = MenuStatus.Approved))
+    }
+
+    override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) = call {
+        adult()
+        val menu = find(menuId)
+        val source = menu.meals.firstOrNull { same(it, from) } ?: refuse("meal-not-found")
+        val meals = menu.meals.filterNot { m -> to.any { same(m, it) } } + to.map { source.copy(date = it.date, meal = it.meal, servings = source.servings.map { s -> s.copy() }) }
+        save(menu, meals)
+    }
+
+    override suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean) = call {
+        adult()
+        if (isPast(targetWeekStart)) refuse("past-week")
+        val source = state.menus[sourceWeekStart] ?: refuse("menu-not-found")
+        if (state.menus[targetWeekStart] != null && !replaceExisting) refuse("menu-exists")
+        val offset = ChronoUnit.DAYS.between(sourceWeekStart, targetWeekStart)
+        save(
+            WeeklyMenu(
+                "cardapio-copia-${++state.seq}", targetWeekStart, MenuStatus.Draft, source.includeLateSnack,
+                source.meals.map { it.copy(date = it.date.plusDays(offset)) }, coverageOf(targetWeekStart), emptyList(),
+            ),
+        )
+    }
+
+    override suspend fun listRecipes(familyId: String) = call { state.recipes.map { RecipeOption(it.recipeId, it.name, it.meals, it.kcal) } }
+
+    override suspend fun getRecipe(familyId: String, recipeId: String) = call {
+        val r = state.recipes.firstOrNull { it.recipeId == recipeId } ?: refuse("recipe-not-found")
+        RecipeInfo(r.recipeId, r.name, r.meals, r.allergens, r.notForDiets, r.allergenSources)
+    }
+
+    override suspend fun getRestrictions(familyId: String, memberId: String) = call<MemberRestrictions?> { FAKE_MENU_RESTRICTIONS[memberId] }
+}

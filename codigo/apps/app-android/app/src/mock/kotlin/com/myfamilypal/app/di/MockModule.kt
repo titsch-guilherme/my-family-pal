@@ -9,12 +9,22 @@ import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
-import com.myfamilypal.feature.foods.domain.FoodRepository
-import com.myfamilypal.feature.foods.fake.FakeFoodRepository
-import com.myfamilypal.feature.menu.domain.MenuRepository
-import com.myfamilypal.feature.menu.fake.FakeMenuRepository
-import com.myfamilypal.feature.recipes.domain.RecipeRepository
-import com.myfamilypal.feature.recipes.fake.FakeRecipeRepository
+import com.myfamilypal.feature.foods.domain.FoodsClock
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
+import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
+import com.myfamilypal.feature.foods.fake.FakeFoodsState
+import com.myfamilypal.feature.foods.fake.FakePersona
+import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
+import com.myfamilypal.feature.menu.fake.FakeMenuGateway
+import com.myfamilypal.feature.menu.fake.FakeMenuPersona
+import com.myfamilypal.feature.menu.fake.FakeMenuState
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
+import com.myfamilypal.feature.recipes.fake.FakeRecipesGateway
+import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
+import com.myfamilypal.feature.recipes.fake.FakeRecipesState
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.home.domain.DayHighlightRepository
@@ -78,14 +88,49 @@ object MockModule {
     @Provides
     fun provideDayHighlightRepository(): DayHighlightRepository = FakeDayHighlightRepository()
 
+    /** O "agora" dos dados de exemplo: 12 de dezembro de 2026, 16:10. */
     @Provides
-    fun provideFoodRepository(): FoodRepository = FakeFoodRepository()
+    fun provideFoodsClock(): FoodsClock = FoodsClock { FAKE_DIARY_NOW }
+
+    /** Alimentação (02): a família semente; a Lia vê só o próprio diário e não edita o catálogo (DEC-101). */
+    @Provides
+    @Singleton
+    fun provideFoodsGateway(): FoodsGateway = FakeFoodsGateway(
+        FakeFoodsState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakePersona.Dependent
+                "familia-sem-alimentos" -> FakePersona.EmptyFamily
+                else -> FakePersona.Adult
+            },
+        ),
+    )
 
     @Provides
-    fun provideRecipeRepository(): RecipeRepository = FakeRecipeRepository()
+    @Singleton
+    fun provideRecipesGateway(): RecipesGateway = FakeRecipesGateway(
+        FakeRecipesState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakeRecipesPersona.Dependent
+                "familia-sem-alimentos" -> FakeRecipesPersona.EmptyFamily
+                else -> FakeRecipesPersona.Adult
+            },
+        ),
+    )
 
     @Provides
-    fun provideMenuRepository(): MenuRepository = FakeMenuRepository()
+    @Singleton
+    fun provideMenuGateway(): MenuGateway = FakeMenuGateway(
+        FakeMenuState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakeMenuPersona.Dependent
+                "familia-sem-alimentos" -> FakeMenuPersona.EmptyFamily
+                else -> FakeMenuPersona.Adult
+            },
+        ),
+    )
+
+    @Provides
+    fun provideMenuClock(): MenuClock = MenuClock { FAKE_MENU_TODAY }
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = FakeAssistantGateway()

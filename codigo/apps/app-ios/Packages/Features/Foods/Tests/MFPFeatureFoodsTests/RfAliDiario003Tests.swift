@@ -1,0 +1,65 @@
+import Foundation
+import Testing
+@testable import MFPFeatureFoods
+@testable import MFPFeatureFoodsFakes
+
+@MainActor @Suite struct RfAliDiario003Tests {
+    @Test("[RF-ALI-DIARIO-003] C01 Registro com a medida do alimento") func rfAliDiario003C01() async throws {
+        let w = FoodsWorld(now: at(8))
+        let m = await w.add()
+        #expect(m.current?.meal == .breakfast)
+        let bread = try await open(m, "pão it", "Pão italiano")
+        let h = HowMuch(bread, food: m.detailFood, quantity: "2")
+        #expect(DiaryFmt.kcal(h.values.kcal) == "228")
+        await m.log([h.chosen])
+        #expect(m.done)
+        let entry = try #require(await logged(w).last)
+        #expect(entry.name == "Pão italiano" && entry.meal == .breakfast && entry.quantity == 2 && entry.measureId == "medida-fatia")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C02 Trocar a medida") func rfAliDiario003C02() async throws {
+        let m = await FoodsWorld().add()
+        let bread = try await open(m, "pão it", "Pão italiano")
+        let grams = try #require(HowMuch(bread, food: m.detailFood, quantity: "1").measures.first { $0.measureId == "gram" })
+        let h = HowMuch(bread, food: m.detailFood, measureId: grams.measureId, quantity: "80")
+        #expect(DiaryFmt.kcal(h.values.kcal) == "182")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C03 Escolher outra refeição") func rfAliDiario003C03() async throws {
+        let w = FoodsWorld(now: at(8))
+        let m = await w.add()
+        m.setMeal(.afternoonSnack)
+        let banana = try await open(m, "banana", "Banana")
+        await m.log([HowMuch(banana, food: m.detailFood, quantity: "1").chosen])
+        #expect(await logged(w).last?.meal == .afternoonSnack)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca") func rfAliDiario003C04() {
+        T.portuguese = true
+        #expect(T.addFoodCreateWhat == "Cadastrar o quê?")
+        #expect(T.addFoodNewFood == "Novo alimento" && T.addFoodNewRecipe == "Nova receita")
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C05 Quantidade inválida") func rfAliDiario003C05() async throws {
+        let w = FoodsWorld()
+        let m = await w.add()
+        let banana = try await open(m, "banana", "Banana")
+        #expect(HowMuch(banana, food: m.detailFood, quantity: "0").quantity == nil)
+        #expect(HowMuch(banana, food: m.detailFood, quantity: "").quantity == nil)
+        #expect(T.addFoodQuantityInvalid == "Informe uma quantidade maior que 0.")
+        #expect(!m.done)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C06 Alimento com restrição do membro") func rfAliDiario003C06() async throws {
+        let w = FoodsWorld()
+        let m = await w.add(member: "lia")
+        let pacoca = try await open(m, "paçoca", "Paçoca")
+        let h = HowMuch(pacoca, food: m.detailFood, quantity: "1", excluded: m.current!.excluded)
+        let names = Fmt.lower(Fmt.joinNames(h.conflicts.map(Fmt.allergenName)))
+        #expect(T.diaryAllergyWarning(names, m.current!.memberName) == "Contém amendoim, que está nas alergias de Lia")
+        #expect(T.addFoodRestrictionConfirm(pacoca.name, names).contains("está marcado com amendoim"))
+        // The warning does not block: after the confirmation it is logged.
+        await m.log([h.chosen])
+        #expect(await logged(w, "lia").last?.name == "Paçoca")
+    }
+}

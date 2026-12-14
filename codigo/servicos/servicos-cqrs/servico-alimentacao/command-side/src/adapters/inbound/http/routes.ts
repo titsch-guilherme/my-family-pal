@@ -1,0 +1,85 @@
+import CopyDiaryMeal from '@mfp/contracts/nutrition/commands/CopyDiaryMeal.v1.json' with { type: 'json' };
+import DeleteDiaryEntry from '@mfp/contracts/nutrition/commands/DeleteDiaryEntry.v1.json' with { type: 'json' };
+import DeleteMemberMacroTargets from '@mfp/contracts/nutrition/commands/DeleteMemberMacroTargets.v1.json' with { type: 'json' };
+import LogFood from '@mfp/contracts/nutrition/commands/LogFood.v1.json' with { type: 'json' };
+import SetDietaryRestrictions from '@mfp/contracts/nutrition/commands/SetDietaryRestrictions.v1.json' with { type: 'json' };
+import SetFavoriteItem from '@mfp/contracts/nutrition/commands/SetFavoriteItem.v1.json' with { type: 'json' };
+import SetMemberMacroTargets from '@mfp/contracts/nutrition/commands/SetMemberMacroTargets.v1.json' with { type: 'json' };
+import UpdateDiaryEntry from '@mfp/contracts/nutrition/commands/UpdateDiaryEntry.v1.json' with { type: 'json' };
+import AddFoodMeasure from '@mfp/contracts/nutrition/commands/AddFoodMeasure.v1.json' with { type: 'json' };
+import AddFoodToFamilyCatalog from '@mfp/contracts/nutrition/commands/AddFoodToFamilyCatalog.v1.json' with { type: 'json' };
+import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' with { type: 'json' };
+import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
+import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
+import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
+import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
+import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
+import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeeklyMenu.v1.json' with { type: 'json' };
+import UpdateMenuMeal from '@mfp/contracts/nutrition/commands/UpdateMenuMeal.v1.json' with { type: 'json' };
+import LogPlannedMeal from '@mfp/contracts/nutrition/commands/LogPlannedMeal.v1.json' with { type: 'json' };
+import CreateRecipe from '@mfp/contracts/nutrition/commands/CreateRecipe.v1.json' with { type: 'json' };
+import DeleteRecipe from '@mfp/contracts/nutrition/commands/DeleteRecipe.v1.json' with { type: 'json' };
+import UpdateRecipe from '@mfp/contracts/nutrition/commands/UpdateRecipe.v1.json' with { type: 'json' };
+import UpdateFood from '@mfp/contracts/nutrition/commands/UpdateFood.v1.json' with { type: 'json' };
+import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
+import type {
+  AddFoodMeasureBody,
+  AddFoodToFamilyCatalogBody,
+  CreateFoodBody,
+  FoodCommands,
+  FoodRef,
+  SetFoodAllergensBody,
+  UpdateFoodBody,
+} from '../../../application/food-commands.ts';
+import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
+import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
+import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
+import type { DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
+import type { CommandEnvelope } from '../../../application/run.ts';
+import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
+import { routeSchema } from './contract-schema.ts';
+
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands;
+
+const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
+  actor,
+  correlationId: ctx.correlationId,
+  traceparent: ctx.traceparent,
+  idempotency,
+});
+
+/** HTTP input adapter: one route per contract in `codigo/contratos/nutrition/commands`. No business rule here. */
+export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers): void => {
+  const command = <B>(name: string, contract: Readonly<Record<string, unknown>>, handle: (envelope: CommandEnvelope, body: B) => Promise<CommandOutput>) =>
+    registerCommand<B, unknown>(app, {
+      slug: SERVICE_SLUG,
+      major: API_MAJOR,
+      name,
+      bodySchema: routeSchema(contract),
+      handler: (context) => handle(envelope(context as CommandContext<unknown>), context.body),
+    });
+
+  command<CreateFoodBody>('CreateFood', CreateFood, handlers.createFood);
+  command<AddFoodToFamilyCatalogBody>('AddFoodToFamilyCatalog', AddFoodToFamilyCatalog, handlers.addFoodToFamilyCatalog);
+  command<UpdateFoodBody>('UpdateFood', UpdateFood, handlers.updateFood);
+  command<FoodRef>('DeleteFood', DeleteFood, handlers.deleteFood);
+  command<AddFoodMeasureBody>('AddFoodMeasure', AddFoodMeasure, handlers.addFoodMeasure);
+  command<SetFoodAllergensBody>('SetFoodAllergens', SetFoodAllergens, handlers.setFoodAllergens);
+  command<LogFoodBody>('LogFood', LogFood, handlers.logFood);
+  command<UpdateDiaryEntryBody>('UpdateDiaryEntry', UpdateDiaryEntry, handlers.updateDiaryEntry);
+  command<EntryRef>('DeleteDiaryEntry', DeleteDiaryEntry, handlers.deleteDiaryEntry);
+  command<CopyDiaryMealBody>('CopyDiaryMeal', CopyDiaryMeal, handlers.copyDiaryMeal);
+  command<LogPlannedMealBody>('LogPlannedMeal', LogPlannedMeal, handlers.logPlannedMeal);
+  command<SetFavoriteItemBody>('SetFavoriteItem', SetFavoriteItem, handlers.setFavoriteItem);
+  command<SetMemberMacroTargetsBody>('SetMemberMacroTargets', SetMemberMacroTargets, handlers.setMemberMacroTargets);
+  command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
+  command<CreateRecipeBody>('CreateRecipe', CreateRecipe, handlers.createRecipe);
+  command<UpdateRecipeBody>('UpdateRecipe', UpdateRecipe, handlers.updateRecipe);
+  command<RecipeRef>('DeleteRecipe', DeleteRecipe, handlers.deleteRecipe);
+  command<GenerateWeeklyMenuBody>('GenerateWeeklyMenu', GenerateWeeklyMenu, handlers.generateWeeklyMenu);
+  command<UpdateMenuMealBody>('UpdateMenuMeal', UpdateMenuMeal, handlers.updateMenuMeal);
+  command<MenuRef>('ApproveWeeklyMenu', ApproveWeeklyMenu, handlers.approveWeeklyMenu);
+  command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
+  command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
+  command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
+};

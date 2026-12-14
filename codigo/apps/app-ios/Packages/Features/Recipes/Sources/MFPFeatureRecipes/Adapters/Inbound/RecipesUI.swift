@@ -1,0 +1,333 @@
+import MFPCommon
+import MFPDesignSystem
+import SwiftUI
+
+// Pieces shared by the recipe screens: frame, icons, panels and the texts of notices and refused commands (as the
+// Android `RecipesUi`).
+
+/// Line icons of the Receitas prototype (24x24, stroke 2).
+enum RecipeGlyph {
+    static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
+    static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
+    static let leaf = "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"
+    static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+    static let plus = "M12 5v14M5 12h14"
+    static let diary = "M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1zM9 8h6M9 12h6"
+}
+
+/// Frame of a recipe screen: large TopBar with the overline "Alimentação", optional section selector, the scrolling
+/// column (720 pt), the dock at the bottom, the floating action and the Snackbar above the dock.
+struct RecipesPage<Content: View, Dock: View>: View {
+    let title: String
+    var onBack: (() -> Void)?
+    var onMore: (() -> Void)?
+    var sectionNav: AnyView?
+    var fab: (label: String, action: () -> Void)?
+    var snackbar: MfpSnackbarCenter?
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder let dock: () -> Dock
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
+        VStack(spacing: 0) {
+            Group {
+                if let onMore {
+                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack) {
+                        Button(action: onMore) { MfpStrokeIcon(RecipeGlyph.more, size: 24, lineWidth: 2.5) }
+                            .buttonStyle(.mfpIcon())
+                            .accessibilityLabel(T.nutritionMoreActions)
+                    }
+                } else {
+                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack)
+                }
+            }
+            .frame(maxWidth: 720 + 2 * margin)
+            .frame(maxWidth: .infinity)
+            ScrollView {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    if let sectionNav { sectionNav }
+                    content()
+                }
+                .frame(maxWidth: 720, alignment: .leading)
+                .padding(.horizontal, margin)
+                .padding(.top, MfpSpace.s2)
+                .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.immediately)
+            .overlay(alignment: .bottomTrailing) {
+                if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
+                VStack(spacing: 0) { dock() }
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .top) {
+                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                    }
+            }
+        }
+        .background(MfpColor.bgApp)
+    }
+}
+
+extension RecipesPage where Dock == EmptyView {
+    init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+         fab: (label: String, action: () -> Void)? = nil, snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
+    }
+}
+
+struct RecipesLoading: View {
+    var body: some View {
+        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
+            .frame(maxWidth: .infinity).padding(.vertical, 48)
+            .accessibilityLabel(T.commonLoading)
+    }
+}
+
+struct RecipesLoadError: View {
+    var retry: (() -> Void)?
+    var body: some View {
+        MfpEmptyState(T.commonLoadError, tone: .danger) {
+            if let retry { MfpButton(T.commonRetry, variant: .outline, fullWidth: false, action: retry) }
+        }
+    }
+}
+
+/// Small note under a block: 13 pt, secondary.
+struct Note: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Group heading ("Ingredientes" in the form): 14 pt 600, secondary.
+struct GroupHeading: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        // `.mfp-nutri-group`: 700 12/1.3, .06em, upper case, secondary, 6 pt above.
+        Text(text.uppercased(with: Locale(identifier: "pt_BR"))).font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
+            .foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Surface block (mfp-nutri-panel): 16 pt corners, 1 pt border, padding 16, gap 12.
+struct Panel<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
+            .padding(MfpSpace.s4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
+struct PanelHeading: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(16, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A tappable row: the design system ListItem with the kcal on the right.
+struct IngredientRow: View {
+    let ingredient: RecipeIngredient
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            MfpListItem(ingredient.name, meta: RFmt.ingredientMeta(ingredient)) {
+                EmptyView()
+            } trailing: {
+                Text("\(RFmt.kcal(ingredient.values.kcal)) kcal").font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// A choice field: read-only field that opens a sheet with the options.
+struct PickerField: View {
+    let label: String
+    let value: String
+    let options: [(id: String, name: String)]
+    let open: () -> Void
+    var body: some View {
+        let shown = options.first { $0.id == value }?.name ?? ""
+        Button(action: open) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                HStack {
+                    Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                    Spacer(minLength: 0)
+                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 52)
+                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityValue(shown)
+    }
+}
+
+/// The options sheet of a PickerField.
+struct PickerSheet: View {
+    let label: String
+    let value: String
+    let options: [(id: String, name: String)]
+    let pick: (String) -> Void
+    let close: () -> Void
+    var body: some View {
+        MfpContainedSheet(label, closeLabel: T.commonClose, onDismiss: close) {
+            ScrollView {
+                VStack(spacing: 4) {
+                    ForEach(options, id: \.id) { o in
+                        Button { pick(o.id); close() } label: { MfpListItem(o.name, selected: o.id == value) }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(o.id == value ? .isSelected : [])
+                    }
+                }
+                .padding(.horizontal, MfpSpace.s4)
+            }
+            .frame(maxHeight: 420)
+        }
+    }
+}
+
+/// "620 kcal por porção" big number, a note on the right and, optionally, the calorie split.
+struct CaloriePanel: View {
+    let values: Macros
+    let note: String
+    var split = true
+    var body: some View {
+        Panel {
+            HStack(alignment: .lastTextBaseline) {
+                HStack(alignment: .lastTextBaseline, spacing: 4) {
+                    Text(RFmt.kcal(values.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(T.recipesPerServingUnit).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                }
+                Spacer(minLength: MfpSpace.s2)
+                Text(note).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+            }
+            if split { SplitOf(values: values) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.nutritionCalories)
+    }
+}
+
+struct SplitOf: View {
+    let values: Macros
+    var body: some View {
+        let s = RecipeRules.calorieSplit(values)
+        if s.any {
+            MfpMacroSplit([
+                MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: s.carbs, percentText: RFmt.percent(s.carbs), amount: "\(RFmt.grams(values.carbsG)) g"),
+                MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: s.protein, percentText: RFmt.percent(s.protein), amount: "\(RFmt.grams(values.proteinG)) g"),
+                MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: s.fat, percentText: RFmt.percent(s.fat), amount: "\(RFmt.grams(values.fatG)) g"),
+            ], label: splitLabel(values))
+        }
+    }
+}
+
+/// "Carboidrato 43%, proteína 29%, gordura 28% das calorias".
+func splitLabel(_ values: Macros) -> String {
+    let s = RecipeRules.calorieSplit(values)
+    return T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat))
+}
+
+/// RF-ALI-RESTRICAO-005 C02: "Contém leite · Guilherme" when the member avoids it, "Contém ovo" otherwise.
+func allergenBadgeTexts(_ allergens: [String], excluded: [String], member: String) -> [(text: String, avoided: Bool)] {
+    allergens.map { a in
+        let name = RFmt.lower(RFmt.allergenName(a))
+        return excluded.contains(a) ? (T.recipesContainsFor(name, member), true) : (T.nutritionContains(name), false)
+    }
+}
+
+struct AllergenBadges: View {
+    let allergens: [String]
+    let excluded: [String]
+    let member: String
+    var body: some View {
+        let badges = allergenBadgeTexts(allergens, excluded: excluded, member: member)
+        if !badges.isEmpty {
+            HStack(spacing: MfpSpace.s2) {
+                ForEach(badges, id: \.text) { MfpBadge($0.text, tone: .warning) }
+            }
+        }
+    }
+}
+
+/// RF-ALI-RESTRICAO-005 C01: "Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme."
+func restrictionWarnings(_ recipe: RecipeDetail, restrictions: MemberRestrictions?, member: String) -> [String] {
+    guard let restrictions else { return [] }
+    return RecipeRules.restrictionConflicts(recipe, excluded: restrictions.excludedAllergens).map { c in
+        let restriction = RFmt.restrictionFor(c.allergen, restrictions.restrictions)
+        let allergen = RFmt.lower(RFmt.allergenName(c.allergen)) + (c.ingredients.isEmpty ? "" : " (\(c.ingredients.map(RFmt.lower).joined(separator: ", ")))")
+        let what = RFmt.lower(restriction.map(RFmt.restrictionName) ?? RFmt.allergenName(c.allergen))
+        return T.nutritionRestrictionWarning(allergen, what, member) + "."
+    }
+}
+
+private let coreOrder = ["carbohydrate", "protein", "fat"]
+
+/// RF-ALI-RECEITA-009 C02: the facts of one serving; a nutrient some ingredient lacks gets "*".
+func factsRows(_ recipe: RecipeDetail) -> [MfpNutritionRow] {
+    let informed = recipe.nutrientsPerServing
+    let partial = Set(recipe.partialNutrients)
+    func label(_ id: String) -> String { partial.contains(id) ? "\(RFmt.nutrientName(id)) *" : RFmt.nutrientName(id) }
+    func value(_ id: String, _ n: Double) -> String { "\(RFmt.num(n)) \(RFmt.nutrientUnit(id))" }
+    let order = RFmt.nutrientOrder
+    let ids = informed.keys.sorted { (order.firstIndex(of: $0) ?? 999, $0) < (order.firstIndex(of: $1) ?? 999, $1) }
+    func children(_ parent: String) -> [MfpNutritionRow] {
+        ids.filter { RFmt.nutrientParent($0) == parent }.map { MfpNutritionRow(id: $0, label: label($0), value: value($0, informed[$0]!), level: .child) }
+    }
+    let p = recipe.perServing
+    let core = ["carbohydrate": p.carbsG, "protein": p.proteinG, "fat": p.fatG]
+    var rows = [MfpNutritionRow(id: "energy", label: T.nutritionCalories, value: "\(RFmt.kcal(p.kcal)) kcal", level: .core)]
+    for id in coreOrder {
+        rows.append(MfpNutritionRow(id: id, label: RFmt.nutrientName(id), value: value(id, core[id]!), level: .core))
+        rows += children(id)
+    }
+    for id in ids where RFmt.nutrientParent(id) == nil && !coreOrder.contains(id) && id != "energy" {
+        rows.append(MfpNutritionRow(id: id, label: label(id), value: value(id, informed[id]!)))
+    }
+    return rows
+}
+
+/// Text of a refused command (problem+json `code`), as the web's recipes `error-text.ts`.
+func commandErrorText(_ error: ActionError) -> String {
+    switch error.code {
+    case "network": T.commonNetwork
+    case "adult-required", "user-required": T.foodsErrorAdultRequired
+    case "ingredient-required": T.recipesAddOneIngredient
+    case "meal-required": T.recipesPickOneMeal
+    case "duplicate-ingredient": T.recipesDuplicateIngredient
+    case "recipe-not-found": T.recipesNotFound
+    default: T.foodsErrorGeneric
+    }
+}
+
+func noticeText(_ notice: RecipesNotice) -> String {
+    switch notice {
+    case .saved: T.recipesSaved
+    case .deleted: T.recipesDeleted
+    case .favorited: T.recipesMarkFavorite
+    case .unfavorited: T.recipesUnmarkFavorite
+    }
+}

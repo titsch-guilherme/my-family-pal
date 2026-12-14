@@ -94,7 +94,7 @@ async function localizar(page, alvo) {
   const nome = typeof alvo === 'string' ? alvo : alvo.texto;
   const exato = typeof alvo === 'object' && alvo.exato;
   const ultimo = typeof alvo === 'object' && alvo.ultimo;   // ex.: o botão de confirmar no diálogo, com o mesmo nome da ação
-  for (const papel of ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch']) {
+  for (const papel of ['button', 'link', 'tab', 'menuitem', 'checkbox', 'switch', 'radio']) {
     const l = page.getByRole(papel, { name: nome, exact: !!exato });
     if (await l.count()) return ultimo ? l.last() : l.first();
   }
@@ -103,7 +103,8 @@ async function localizar(page, alvo) {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox.
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());

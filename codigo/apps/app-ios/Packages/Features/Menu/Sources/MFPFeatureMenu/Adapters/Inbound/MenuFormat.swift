@@ -1,0 +1,193 @@
+import Foundation
+import MFPCommon
+
+// Words and numbers of the menu screens in the app language (RNF-I18N-001): meal and day names, the week range, servings,
+// the macro bar and the service's warning codes (DEC-104), as the web-app's menu `format.ts` and the Android `MenuFormat`.
+// The language follows the texts (`T.portuguese`), so tests can fix it.
+
+enum MFmt {
+    static var pt: Bool { T.portuguese }
+    static var locale: Locale { Locale(identifier: pt ? "pt_BR" : "en_US") }
+
+    private static func capital(_ s: String) -> String { s.prefix(1).uppercased(with: locale) + s.dropFirst() }
+    static func lower(_ s: String) -> String { s.lowercased(with: locale) }
+
+    /// Up to `digits` decimals, no trailing zeros ("1,75", "2").
+    static func num(_ value: Double, _ digits: Int = 2) -> String {
+        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+    }
+
+    static func kcal(_ value: Double) -> String { num(value.rounded(), 0) }
+    static func pct(_ value: Double?) -> String { String(Int((value ?? 0).rounded())) }
+
+    static func mealName(_ meal: Meal) -> String {
+        switch meal {
+        case .breakfast: T.nutritionBreakfast
+        case .lunch: T.nutritionLunch
+        case .afternoonSnack: T.nutritionAfternoonSnack
+        case .dinner: T.nutritionDinner
+        case .lateSnack: T.nutritionLateSnack
+        }
+    }
+
+    /// Meal name inside a sentence ("o almoço").
+    static func mealInText(_ meal: Meal) -> String { lower(mealName(meal)) }
+
+    private static func formatted(_ day: MenuDay, _ pattern: String) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = pattern
+        return f.string(from: day.date)
+    }
+
+    private static func weekday(_ day: MenuDay, long: Bool) -> String {
+        formatted(day, long ? "EEEE" : "EEE").replacingOccurrences(of: ".", with: "").replacingOccurrences(of: "-feira", with: "")
+    }
+
+    private static func month(_ day: MenuDay, long: Bool) -> String { lower(formatted(day, long ? "LLLL" : "LLL").replacingOccurrences(of: ".", with: "")) }
+
+    /// "Seg 7" (day chip).
+    static func dayChip(_ day: MenuDay) -> String { "\(capital(weekday(day, long: false))) \(day.day)" }
+
+    /// "Sábado, 12" (day group, the adjust note and the repeat list).
+    static func dayLong(_ day: MenuDay) -> String { T.menuDayGroup(capital(weekday(day, long: true)), String(day.day)) }
+
+    /// "terça" (inside a sentence).
+    static func weekdayInText(_ day: MenuDay) -> String { lower(weekday(day, long: true)) }
+
+    /// "7 a 13 de dezembro" or "30 de novembro a 6 de dezembro".
+    static func weekRange(_ weekStart: MenuDay) -> String {
+        let end = weekStart.adding(days: 6)
+        return weekStart.month == end.month
+            ? T.menuRangeSameMonth(String(weekStart.day), String(end.day), month(end, long: true))
+            : T.menuRangeTwoMonths(String(weekStart.day), month(weekStart, long: true), String(end.day), month(end, long: true))
+    }
+
+    /// "14 a 20 dez" or "30 nov a 6 dez" (sheet titles and snackbars).
+    static func weekRangeShort(_ weekStart: MenuDay) -> String {
+        let end = weekStart.adding(days: 6)
+        return weekStart.month == end.month
+            ? T.menuRangeShortSameMonth(String(weekStart.day), String(end.day), month(end, long: false))
+            : T.menuRangeShortTwoMonths(String(weekStart.day), month(weekStart, long: false), String(end.day), month(end, long: false))
+    }
+
+    /// "Hoje", "Amanhã", "Ontem" or nil.
+    static func relativeDay(_ day: MenuDay, today: MenuDay) -> String? {
+        switch today.days(until: day) {
+        case 0: T.nutritionToday
+        case 1: T.nutritionTomorrow
+        case -1: T.nutritionYesterday
+        default: nil
+        }
+    }
+
+    static func servingText(_ servings: Double) -> String { num(servings) }
+    static func servingUnit(_ servings: Double) -> String { servings == 1 ? T.nutritionServing : T.nutritionServings }
+
+    /// Share of the calories of protein, carbs and fat (the meal card's bar).
+    struct Shares: Equatable { let protein: Int, carbs: Int, fat: Int }
+
+    static func macroShares(_ m: Macros) -> Shares {
+        let p = m.proteinG * 4, c = m.carbsG * 4, f = m.fatG * 9
+        let total = p + c + f > 0 ? p + c + f : 1
+        let pp = Int((p / total * 100).rounded()), cp = Int((c / total * 100).rounded())
+        return Shares(protein: pp, carbs: cp, fat: max(0, 100 - pp - cp))
+    }
+
+    static func macroName(_ macro: String) -> String {
+        let name: String = switch macro {
+        case "protein": T.nutritionProtein
+        case "carbs": T.nutritionCarbs
+        case "fat": T.nutritionFat
+        default: T.nutritionCalories
+        }
+        return lower(name)
+    }
+
+    static func allergenName(_ id: String) -> String { lower(NutritionNames.allergens.nameOf(id, pt)) }
+    static func dietName(_ id: String) -> String { lower(NutritionNames.diets.nameOf(id, pt)) }
+    static func restrictionName(_ id: String) -> String { lower(NutritionNames.restrictions.first { $0.id == id }?.name(pt) ?? id) }
+
+    /// The restriction of the member that excludes the allergen ("lactose-intolerance").
+    static func restrictionFor(_ allergen: String, _ restrictions: [String]) -> String? {
+        restrictions.first { id in NutritionNames.restrictions.first { $0.id == id }?.allergens.contains(allergen) == true }
+    }
+
+    /// "alergia a amendoim", "dieta vegetariana" of `restrictions:allergen:x,diet:y`.
+    static func restrictionCodeName(_ code: String) -> String {
+        let parts = code.split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else { return code }
+        switch parts[0] {
+        case "allergen": return allergenName(parts[1])
+        case "diet": return dietName(parts[1])
+        default: return code
+        }
+    }
+
+    static func memberName(_ ctx: MenuContext, _ memberId: String, me: String) -> String {
+        memberId == me ? T.nutritionYou : ctx.name(memberId)
+    }
+
+    /// "Esta semana", "Próxima semana", "Semana passada" or "Semana de 21 a 27 dez".
+    static func weekTitle(_ weekStart: MenuDay, today: MenuDay) -> String {
+        switch MenuRules.weekPosition(weekStart, today: today) {
+        case .current: T.menuThisWeek
+        case .next: T.menuNextWeek
+        case .past: T.menuPastWeek
+        default: T.menuWeekOf(weekRangeShort(weekStart))
+        }
+    }
+
+    static func statusName(_ status: MenuStatus) -> String { lower(status == .approved ? T.menuStatusApproved : T.menuStatusDraft) }
+
+    /// "7 a 13 de dezembro · aprovado", or the range alone when the week has no menu.
+    static func weekLine(_ weekStart: MenuDay, menu: WeeklyMenu?) -> String {
+        guard let menu else { return weekRange(weekStart) }
+        return T.menuWeekLine(weekRange(weekStart), statusName(menu.status))
+    }
+}
+
+/// One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`).
+struct WarningView: Equatable, Identifiable {
+    let id: String, title: String, body: String
+    var targetOf: String? = nil
+    var recipes = false
+    var setTargets = false
+}
+
+func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
+    let warnings = codes.compactMap(MenuRules.parseWarning)
+    var out: [WarningView] = []
+    var lows: [(key: String, items: [(memberId: String, date: MenuDay, macro: String, percent: Double)])] = []
+    for case let .low(memberId, date, macro, percent) in warnings {
+        let key = "\(memberId):\(macro)"
+        if let i = lows.firstIndex(where: { $0.key == key }) { lows[i].items.append((memberId, date, macro, percent)) }
+        else { lows.append((key, [(memberId, date, macro, percent)])) }
+    }
+    for (key, list) in lows {
+        let first = list[0]
+        let name = context.name(first.memberId)
+        let macro = MFmt.macroName(first.macro)
+        let body = [T.menuTargetNotMetBody(macro, name, String(Int(first.percent.rounded())), MFmt.dayLong(first.date)),
+                    list.count > 1 ? T.menuMoreDaysNotMet(String(list.count - 1)) : nil,
+                    T.menuTargetNotMetHint].compactMap { $0 }.joined(separator: " ")
+        out.append(WarningView(id: "coverage:\(key)", title: T.menuTargetNotMetTitle(macro, name), body: body,
+                               targetOf: first.memberId != context.memberId ? first.memberId : nil, recipes: true))
+    }
+    let limiting = warnings.compactMap { w -> [String]? in if case .restrictions(let c) = w { c } else { nil } }
+    if let codes = limiting.first {
+        out.append(WarningView(id: "restrictions", title: T.menuFewCompatibleRecipes,
+                               body: T.menuRestrictionsLimited(codes.map(MFmt.restrictionCodeName).joined(separator: ", ")), recipes: true))
+    }
+    for case let .noRecipes(meal) in warnings {
+        out.append(WarningView(id: "no-recipes:\(meal.rawValue)", title: T.menuFewCompatibleRecipes, body: T.menuNoRecipesForMeal(MFmt.mealInText(meal)), recipes: true))
+    }
+    if warnings.contains(.repeatedRecipes) {
+        out.append(WarningView(id: "repeated", title: T.menuFewCompatibleRecipes, body: T.menuRepeatedRecipes, recipes: true))
+    }
+    if warnings.contains(.noTargets) {
+        out.append(WarningView(id: "no-targets", title: T.menuNoTargetsTitle, body: T.menuNoTargetsBody, setTargets: true))
+    }
+    return out
+}

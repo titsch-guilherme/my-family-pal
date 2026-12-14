@@ -23,9 +23,19 @@ public enum Route: Hashable, Sendable {
     case familyAboutFaq
     case familyAboutLicenses
     case familyAboutLicense(id: String)
+    /// Food diary of a member (RF-ALI-DIARIO-*), a Food section (Menu · Diary · Recipes · Foods).
+    case diary
     case foods
     case recipes
     case menu
+    /// Diário → Adicionar alimento with a recipe chosen ("Registrar no diário" of a recipe, RF-ALI-RECEITA-002).
+    case diaryLogRecipe(recipeId: String)
+    /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
+    case foodCreate
+    /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
+    case recipeCreate
+    /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
+    case memberTargets(memberId: String)
     case workouts
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).

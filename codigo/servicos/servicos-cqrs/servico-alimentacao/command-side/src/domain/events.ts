@@ -1,0 +1,59 @@
+// Domain events of the nutrition service. Thin: only references, never nutritional values, food names, targets
+// or restrictions (health data, RNF-PRIV-004; contracts in codigo/contratos/nutrition/events). The projector
+// reads the current state of the record the event points to (`kind` + `aggregateId`) from the write table.
+
+/** Kind of a write-model record; also the `subject` prefix of the CloudEvent and the sort-key prefix. */
+/**
+ * `food` is an aggregate; `guard` is a uniqueness marker written in the same transaction as the record it protects
+ * (`barcode:<code>`, `base:<baseFoodId>`), so two concurrent commands cannot both pass a list-then-put check.
+ */
+export type RecordKind =
+  | 'food'
+  | 'guard'
+  /** Diary entry, id `<memberId>#<date>#<entryId>` (a member's day is a prefix). */
+  | 'entry'
+  /** Pointer `entryId` -> member and day, for the commands that only carry the entry id. */
+  | 'entryref'
+  /** Current macro target of a member, id `<memberId>`. */
+  | 'targets'
+  /** One version of the target history, id `<memberId>#<changedAt>#<eventId>`. */
+  | 'targetsversion'
+  /** Diet and allergies of a member, id `<memberId>`. */
+  | 'restrictions'
+  /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */
+  | 'favorite'
+  | 'recipe'
+  | 'menu';
+
+export interface DomainEvent {
+  /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */
+  readonly type: string;
+  readonly major: 1;
+  readonly eventId: string;
+  readonly kind: RecordKind;
+  readonly aggregateId: string;
+  readonly familyId: string;
+  readonly occurredAt: string;
+  readonly data: Readonly<Record<string, unknown>>;
+}
+
+export const event = (
+  type: string,
+  input: {
+    readonly eventId: string;
+    readonly kind: RecordKind;
+    readonly aggregateId: string;
+    readonly familyId: string;
+    readonly now: Date;
+    readonly data: Readonly<Record<string, unknown>>;
+  },
+): DomainEvent => ({
+  type,
+  major: 1,
+  eventId: input.eventId,
+  kind: input.kind,
+  aggregateId: input.aggregateId,
+  familyId: input.familyId,
+  occurredAt: input.now.toISOString(),
+  data: input.data,
+});
