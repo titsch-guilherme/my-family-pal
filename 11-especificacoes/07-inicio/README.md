@@ -3,7 +3,7 @@ id: ESP-INI
 status: gerado
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Specs de implementação — 07-inicio

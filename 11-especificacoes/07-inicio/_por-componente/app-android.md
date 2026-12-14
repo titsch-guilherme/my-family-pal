@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-INI
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-android` — 07-inicio

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-001
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-INI-RESUMO-001 — Saudação com o nome e a data

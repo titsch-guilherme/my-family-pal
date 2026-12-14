@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-PASSOS-001
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-INI-PASSOS-001 — Sugerir os primeiros passos

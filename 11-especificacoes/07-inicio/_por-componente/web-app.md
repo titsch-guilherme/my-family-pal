@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-INI
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `web-app` — 07-inicio

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-ATALHO-002
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-INI-ATALHO-002 — Escolher os atalhos junto com a navegação
