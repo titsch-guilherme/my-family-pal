@@ -68,6 +68,7 @@ export MAESTRO_CLI_NO_ANALYTICS=1                                        # sem t
 
 Aparelhos em português (Brasil):
 
+- **Chrome do emulador:** a jornada 04 abre páginas na aba do navegador dentro do app. Num emulador novo, o Chrome mostra antes a tela de primeira execução, que não é do produto. Pule-a uma vez com a flag de teste do Chrome: `adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'` e `adb shell am set-debug-app --persistent com.android.chrome`; se aparecer o pedido de notificações do Chrome, responda "Agora não".
 - **Simulador iOS:** `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array pt-BR en-US`, `... defaults write -g AppleLocale pt_BR` e reinicie o simulador.
 - **Emulador Android:** imagens Google Play não têm root (`setprop` e `-change-locale` não valem); mude em Configurações → Sistema → Idioma e região → Adicionar idioma → Português (Brasil) e confirme "Mudar" (uma vez por emulador). O idioma por app (`cmd locale set-app-locales`) se perde no `clearState`.
 
