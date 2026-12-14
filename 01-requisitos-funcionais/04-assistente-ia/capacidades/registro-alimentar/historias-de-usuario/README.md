@@ -75,3 +75,22 @@ Cenário: Tudo ou nada
   Dado que o serviço recusa um dos itens ao registrar
   Então nenhum item é registrado e a conversa mostra "Não consegui registrar. Nada foi alterado."
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Descrição com medidas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Nada registrado sem o toque | — | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Registrar | agente, ali | and, ios, web | and, ios, web | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Valores vêm do catálogo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Quantidade não dita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Alimento não encontrado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Ambiguidade | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C08 Comi o planejado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C09 Para o dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C10 Aviso de restrição | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C11 Dia futuro | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C12 Dependente com conta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C13 Tudo ou nada | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+

@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-13T10:59:38",
+  "atualizado": "2026-12-13T19:07:57",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -2141,6 +2141,12 @@
         "em": "2026-12-13T09:38:25",
         "confirmado_por": "Guilherme, thread Escrever o módulo do assistente, 2026-12-13 14:34 UTC (mensagem Aprovado, em resposta ao pedido de propagar)"
       }
+    },
+    {
+      "rodada": "2026-12-13-r04",
+      "gerada_em": "2026-12-13T19:07:56",
+      "itens": 185,
+      "registrada_em": null
     }
   ],
   "auditorias": [

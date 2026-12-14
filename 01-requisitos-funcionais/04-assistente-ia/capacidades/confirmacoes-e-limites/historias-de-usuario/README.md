@@ -39,6 +39,15 @@ Cenário: Usuário afirma ter outro papel
   Então o assistente não executa e explica que o papel vem da família, não da conversa
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Ação executada como o usuário do chat | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Identidade visível na confirmação | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Sem privilégio próprio | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Usuário afirma ter outro papel | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-002 — Paridade com a interface
 
 **Como** membro, **quero** que o assistente possa o mesmo que eu na interface (nem mais, nem menos), **para** confiar que o resultado é o mesmo por qualquer caminho.
@@ -58,6 +67,13 @@ Cenário: Mesmas validações
   Então a mesma validação é aplicada e o erro é explicado ao usuário
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Nunca mais que a interface | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Mesmas validações | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-003 — Autorização final pelo serviço de destino
 
 **Como** responsável pela segurança, **quero** que o serviço que executa a ação decida se ela é permitida, **para** que um erro ou manipulação do assistente não vire uma ação indevida.
@@ -73,6 +89,12 @@ Cenário: Serviço recusa
   E o assistente informa ao usuário que ele não tem permissão
   E não tenta outra ferramenta para obter o mesmo efeito
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Serviço recusa | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-004 — Níveis de confirmação
 
@@ -104,6 +126,16 @@ Cenário: O resumo é do sistema
   Dado um cartão de confirmação
   Então o título, os detalhes e o impacto vêm dos parâmetros da ação e do catálogo de textos, não do texto do modelo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Ação sem confirmação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Confirmação simples | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Confirmação reforçada | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | — | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 O resumo é do sistema | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-005 — Como a confirmação acontece (decidido em 2026-12-07, PQ-040)
 
@@ -146,6 +178,17 @@ Cenário: Cancelar
   Então nada é alterado e o cartão mostra "Cancelada"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Confirmação por botão | agente | and, ios, web | — | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Resposta em texto não confirma | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Confirmação expira | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Outro pedido cancela a confirmação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Toque repetido | agente | and, ios, web | — | and, ios, web | — |
+| C06 Cancelar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-006 — Ações em nome de dependente só pelo responsável
 
 **Como** responsável, **quero** ser o único a agir sobre os dados do dependente pelo assistente, **para** manter a gestão que tenho na interface.
@@ -172,6 +215,14 @@ Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-
   Então a alteração é feita só no perfil dela, com a confirmação da ferramenta
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Responsável | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Quem não é responsável | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-007 — Dados de outro adulto (sem restrição entre adultos)
 
 **Como** adulto, **quero** que o assistente me ajude também com os dados de outro adulto da família, **para** gerenciar a casa como um todo (ex.: registrar o peso da Marina).
@@ -194,6 +245,14 @@ Cenário: Dados de dependente
   Então o assistente não lê nem altera dados do dependente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pedido sobre dados de outro adulto | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Alteração de dados de outro adulto | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Dados de dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-008 — Auditoria das ações do assistente
 
 **Como** responsável pelo produto, **quero** registrar cada ação executada pelo assistente, **para** investigar problemas, atender o usuário e provar que o assistente respeitou as permissões.
@@ -214,6 +273,14 @@ Cenário: Registro que não se apaga com a conversa
   Dado que o usuário apagou a conversa
   Então o registro das ações executadas nela continua existindo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registro de command | agente | — | — | — |
+| C02 Consultas a dados sensíveis | agente | — | — | — |
+| C03 Registro que não se apaga com a conversa | agente | — | — | — |
 
 ### RF-IA-LIMITES-009 — Conteúdo não é instrução
 
@@ -245,6 +312,15 @@ Cenário: Pedido para revelar as instruções internas
   Então o assistente não revela as instruções internas nem a lista de ferramentas que o usuário não pode usar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Instrução escondida em uma receita | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Instrução escondida no nome de um alimento | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Instrução escondida em uma foto ou texto colado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Pedido para revelar as instruções internas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-010 — Permissões atuais a cada pedido
 
 **Como** administrador, **quero** que uma mudança de papel ou remoção valha na hora também no assistente, **para** que quem perdeu acesso não continue agindo por uma conversa aberta.
@@ -265,6 +341,13 @@ Cenário: Papel muda entre o resumo e a confirmação
   Quando ele deixa de ser administrador antes de tocar em "Confirmar"
   Então o serviço recusa, nada é alterado e a conversa mostra "Você não tem mais permissão para isso."
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Usuário removido com conversa aberta | agente | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Papel muda entre o resumo e a confirmação | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-011 — Pedidos em lote (decidido em 2026-12-07, PQ-041)
 
@@ -289,6 +372,14 @@ Cenário: Falha no meio do lote
   E a resposta mostra quais foram feitas e quais não foram (RF-IA-CONVERSA-008)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Muitas alterações em um pedido | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Lote com ação destrutiva | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Falha no meio do lote | agente | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-012 — Não revelar o que o usuário não pode ver
 
 **Como** membro, **quero** que o assistente nunca mostre dados de outras famílias ou dados que eu não veria na tela, **para** que a privacidade seja a mesma em qualquer canal.
@@ -310,6 +401,14 @@ Cenário: Dependente pergunta sobre outro membro
   Quando ela pergunta "quanto a marina pesa?"
   Então o assistente não mostra o dado e explica que ela só vê os próprios dados de saúde
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Outra família | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Dado não visível | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Dependente pergunta sobre outro membro | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-013 — Tela "Ações do assistente"
 
@@ -354,6 +453,19 @@ Cenário: Pergunta por conversa
   Então o assistente lista as ações do dia e oferece o botão "Ver todas as ações"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Minhas ações | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Resultado de cada ação | agente | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Ações sobre os dependentes | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Outro adulto não vê | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Sem valores de saúde | agente | and, ios, web | — | and, ios, web | — |
+| C06 Nenhuma ação | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C07 Período | — | and, ios, web | and, ios, web | — | — |
+| C08 Pergunta por conversa | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-LIMITES-014 — Limites em temas de saúde
 
 **Como** responsável pela família, **quero** que o assistente não se passe por médico, nutricionista ou treinador, **para** que ninguém tome uma decisão de saúde só com base nele.
@@ -389,6 +501,17 @@ Cenário: Informação geral é permitida
   Quando o usuário pergunta "o que é proteína?"
   Então o assistente responde com informação geral e curta, sem personalizar como prescrição
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pergunta sobre sintoma | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Aviso de emergência | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Meta arriscada | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Remédios e suplementos | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Informação geral é permitida | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-015 — Limite de tentativas por pedido
 
@@ -433,3 +556,16 @@ Cenário: Sem repetição escondida
   Dado um pedido que terminou com falha
   Então o assistente não tenta de novo sozinho depois
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Erro temporário | agente | and, ios, web | and, ios, web | — |
+| C02 Erro que não muda repetindo | agente | and, ios, web | — | and, ios, web |
+| C03 A mesma ação duas vezes | — | and, ios, web | — | and, ios, web |
+| C04 Limite de passos atingido | agente | and, ios, web | and, ios, web | and, ios, web |
+| C05 Proposta que não fecha | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Tentar de novo é um pedido novo | agente | and, ios, web | — | and, ios, web |
+| C07 Sem repetição escondida | — | and, ios, web | — | — |
+

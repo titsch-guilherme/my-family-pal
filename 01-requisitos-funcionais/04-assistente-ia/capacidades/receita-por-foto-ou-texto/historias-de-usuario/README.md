@@ -72,3 +72,21 @@ Cenário: Dependente com conta
   Quando pede para criar uma receita
   Então o assistente explica que só adultos criam receitas
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Texto colado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Escolher a foto | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Foto de uma receita escrita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Ingrediente ligado ao catálogo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Ingrediente não encontrado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Quantidade ilegível ou ausente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Salvar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C08 Foto que não é receita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C09 Foto não é guardada | agente, ali | and, ios, web | and, ios, web | and, ios, web | — |
+| C10 Arquivo não aceito | agente, ali | and, ios, web | — | and, ios, web | — |
+| C11 Link de site | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C12 Dependente com conta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
