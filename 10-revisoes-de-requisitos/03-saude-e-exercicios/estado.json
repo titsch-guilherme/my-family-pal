@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-14T08:04:10",
+  "atualizado": "2026-12-14T08:24:08",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2306,14 +2306,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d6d57c67b9885096"
+        },
+        {
+          "rodada": "2026-12-14-r17",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "05203a04dc2e9bd7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-14-r17",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d6d57c67b9885096"
+      "hash": "05203a04dc2e9bd7"
     },
     "ART:catalogo-de-exercicios": {
       "tipo": "ART",
@@ -4211,7 +4219,15 @@
       "rodada": "2026-12-14-r17",
       "gerada_em": "2026-12-14T08:04:06",
       "itens": 172,
-      "registrada_em": null
+      "registrada_em": "2026-12-14T08:24:08",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T08:24:08",
+        "confirmado_por": "Guilherme, chat do projeto em 2026-12-14 13:23 UTC (\"Pode aprovar\")"
+      }
     }
   ],
   "auditorias": [
