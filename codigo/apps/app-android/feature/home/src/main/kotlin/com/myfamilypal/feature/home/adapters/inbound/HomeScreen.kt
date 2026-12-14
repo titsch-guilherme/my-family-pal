@@ -2,6 +2,7 @@ package com.myfamilypal.feature.home.adapters.inbound
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -59,6 +61,7 @@ import com.myfamilypal.core.designsystem.components.MfpCardOverline
 import com.myfamilypal.core.designsystem.components.MfpCardTitle
 import com.myfamilypal.core.designsystem.components.MfpCardVariant
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpModule
@@ -306,7 +309,7 @@ fun HomeScreen(state: HomeUiState, shortcuts: List<ShortcutOption>, actions: Hom
                         customActions = listOf(CustomAccessibilityAction(refreshLabel) { onRefresh(); true })
                     },
                 ) {
-                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp)) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)) {
                         HomeBody(state, shortcuts, actions, locale)
                     }
                 }
@@ -391,9 +394,12 @@ private fun stepsCard(state: HomeUiState, actions: HomeActions): (@Composable ()
                     MfpCardTitle(stringResource(R.string.home_steps_title), Modifier.weight(1f), display = true)
                     MfpButton(stringResource(R.string.home_dismiss), onClick = actions.dismissSteps, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
-                steps.filterNot { it.second }.forEachIndexed { i, (step, _) ->
-                    MfpListItem(stringResource(stepLabel(step)), chevron = true, compact = true, divided = i > 0, onClick = { actions.navigate(stepRoute(step)) })
-                }
+                MfpDividedList(
+                    Modifier.padding(top = 8.dp),
+                    items = steps.filterNot { it.second }.map { (step, _) ->
+                        @Composable { MfpListItem(stringResource(stepLabel(step)), chevron = true, compact = true, divided = true, onClick = { actions.navigate(stepRoute(step)) }) }
+                    },
+                )
             }
         }
     }
@@ -417,11 +423,11 @@ private fun noticesCard(state: HomeUiState, actions: HomeActions, locale: Locale
                 else -> null
             }
             MfpCard(Modifier.fillMaxWidth().testTag(HomeTags.NOTICE), variant = MfpCardVariant.Brand) {
-                overline?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, color = MfpTheme.colors.textOnBrand) }
+                overline?.let { MfpCardOverline(it, color = MfpTheme.colors.textOnBrand) }
                 MfpCardTitle(title, display = true)
                 MfpCardActions {
-                    MfpButton(action, onClick = { if (familyData && !state.online) actions.offlineAction() else actions.navigate(route) }, style = MfpButtonStyle.Secondary)
-                    MfpButton(stringResource(R.string.home_dismiss), onClick = { actions.dismissNotice(top.key) }, style = MfpButtonStyle.Text)
+                    MfpButton(action, onClick = { if (familyData && !state.online) actions.offlineAction() else actions.navigate(route) }, style = MfpButtonStyle.Secondary, onBrand = true)
+                    MfpButton(stringResource(R.string.home_dismiss), onClick = { actions.dismissNotice(top.key) }, style = MfpButtonStyle.Text, onBrand = true)
                 }
             }
         }
@@ -496,15 +502,17 @@ private fun AssistantEntry(open: () -> Unit) {
     val c = MfpTheme.colors
     val text = stringResource(R.string.home_assistant_entry)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag(HomeTags.ASSISTANT)
-            .background(c.bgSurfaceRaised, RoundedCornerShape(28.dp))
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag(HomeTags.ASSISTANT)
+            .background(c.bgSurface, RoundedCornerShape(26.dp))
+            .border(1.5.dp, c.borderControl, RoundedCornerShape(26.dp))
+            .clip(RoundedCornerShape(26.dp))
             .clickable(role = Role.Button, onClick = open)
-            .padding(start = 16.dp, end = 6.dp)
+            .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
             .semantics(mergeDescendants = true) { role = Role.Button },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(mfpStrokeIcon("assistant", MfpNavGlyphs.ASSISTANT), null, tint = c.moduleAssistenteFg, modifier = Modifier.size(22.dp))
+        Icon(mfpStrokeIcon("assistant", MfpNavGlyphs.ASSISTANT), null, tint = c.moduleAssistenteFg, modifier = Modifier.size(20.dp))
         Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = c.textSecondary)
         Box(Modifier.size(44.dp).background(c.bgBrand, RoundedCornerShape(22.dp)).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
             Icon(MfpGlyphs.ArrowUp, null, tint = c.textOnBrand, modifier = Modifier.size(20.dp))
