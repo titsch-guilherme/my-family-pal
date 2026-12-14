@@ -8,7 +8,7 @@ import { CognitoPasswordAccounts, mapCognitoError } from '../src/adapters/outbou
 import { SesAccountNotices } from '../src/adapters/outbound/ses/ses-account-notices.ts';
 import { accountExistsEmail } from '../src/domain/account-exists-email.ts';
 import { MemoryAccountNotices, MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
-import { MAX_CODE_REQUESTS_PER_HOUR } from '../src/application/password-sign-in.ts';
+import { MAX_CODE_REQUESTS_PER_HOUR, UNCONFIRMED_TTL_MS } from '../src/application/password-sign-in.ts';
 import { passwordProblem } from '../src/domain/password-policy.ts';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
@@ -38,7 +38,7 @@ const harness = async (options: { enabled?: boolean } = {}) => {
       'x-dev-actor': JSON.stringify({ userId: 'u-ana', memberships: {}, type: 'user', email, name: 'Ana' }),
     };
   };
-  return { app, accounts, counter, notices, clock, post, signedIn, setFlag: (value: boolean) => (flag = value) };
+  return { app, container, accounts, counter, notices, clock, post, signedIn, setFlag: (value: boolean) => (flag = value) };
 };
 
 const codeOf = (body: { code?: string; type?: string }) => body.code ?? body.type ?? '';
@@ -428,5 +428,43 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     const confirmed = await run('CONFIRMED');
     expect(confirmed.result).toBe('exists');
     expect(confirmed.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);
+  });
+});
+
+describe('RN-IDF-SENHA-005: limpeza diária das contas não confirmadas (cr01 IDF-014)', () => {
+  it('(RF-IDF-SENHA-002) apaga só as não confirmadas há mais de 7 dias, com o toggle ligado ou não', async () => {
+    const h = await harness({ enabled: false });
+    const now = new Date(START);
+    h.accounts.unconfirmed.set('velha@example.com', new Date(now.getTime() - UNCONFIRMED_TTL_MS - 60_000));
+    h.accounts.unconfirmed.set('nova@example.com', new Date(now.getTime() - UNCONFIRMED_TTL_MS + 60_000));
+    const result = await h.container.passwordSignIn.purgeUnconfirmed();
+    expect(result).toEqual({ listed: 2, deleted: 1, failed: 0 });
+    expect([...h.accounts.unconfirmed.keys()]).toEqual(['nova@example.com']);
+  });
+
+  it('o adaptador do pool lista só UNCONFIRMED, pagina, apaga as velhas e segue depois de uma falha', async () => {
+    const cutoff = new Date('2026-12-07T00:00:00Z');
+    const old = (name: string) => ({ Username: name, UserStatus: 'UNCONFIRMED', UserCreateDate: new Date(cutoff.getTime() - 1) });
+    const pages = [
+      { Users: [old('a'), { Username: 'b', UserStatus: 'UNCONFIRMED', UserCreateDate: new Date(cutoff.getTime() + 1) }, old('c')], PaginationToken: 'next' },
+      { Users: [old('d'), { Username: 'Google_1', UserStatus: 'EXTERNAL_PROVIDER', UserCreateDate: new Date(0) }, old('gone')] },
+    ];
+    const sent: [string, Record<string, unknown>][] = [];
+    const client = {
+      send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+        sent.push([command.constructor.name, command.input]);
+        if (command.constructor.name === 'ListUsersCommand') return pages.shift();
+        if (command.input.Username === 'c') throw Object.assign(new Error('boom'), { name: 'InternalErrorException' });
+        if (command.input.Username === 'gone') throw Object.assign(new Error('gone'), { name: 'UserNotFoundException' });
+        return {};
+      },
+    };
+    const result = await new CognitoPasswordAccounts('pool', 'client', client as never).purgeUnconfirmed(cutoff);
+    expect(result).toEqual({ listed: 6, deleted: 2, failed: 1 });
+    const lists = sent.filter(([name]) => name === 'ListUsersCommand').map(([, input]) => input);
+    expect(lists[0]).toMatchObject({ UserPoolId: 'pool', Filter: 'cognito:user_status = "UNCONFIRMED"' });
+    expect(lists[1]).toMatchObject({ PaginationToken: 'next' });
+    const deletes = sent.filter(([name]) => name === 'AdminDeleteUserCommand').map(([, input]) => input.Username);
+    expect(deletes).toEqual(['a', 'c', 'd', 'gone']);
   });
 });
