@@ -2,6 +2,7 @@ package com.myfamilypal.feature.goals
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.goals.adapters.inbound.HealthViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.Load
@@ -24,6 +25,8 @@ class World(viewer: String = "guilherme", prepare: FakeState.() -> Unit = {}) {
 
     init {
         Locale.setDefault(Locale.forLanguageTag("pt-BR"))
+        // The member chosen in a section of Saúde is shared by the screens (RN-APP-NAV-008): each world starts without one.
+        MfpDestinationMember.select(null)
     }
 
     suspend fun snapshot(): HealthSnapshot = (useCases.snapshot() as MfpResult.Success).value

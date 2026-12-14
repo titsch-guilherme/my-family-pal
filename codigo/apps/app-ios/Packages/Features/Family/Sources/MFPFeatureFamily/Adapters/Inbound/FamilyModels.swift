@@ -53,6 +53,83 @@ public final class FamilyFlash {
 
     func memberRemoved(_ memberId: String, now: Date = Date()) { removedMembers[memberId] = now.addingTimeInterval(Self.removedMemberWindow) }
 
+    /// A change an accepted command guarantees and that the read model may not show yet (code review of PR 139,
+    /// 2026-12-14: in dev the projection took longer than the late reload, and the read brought the old role back).
+    enum Change: Equatable {
+        case role(memberId: String, MemberRole)
+        case memberName(memberId: String, String)
+        case familyName(String)
+
+        /// What the change is about: a newer change to the same thing replaces the older one.
+        var subject: String {
+            switch self {
+            case let .role(memberId, _): "role:\(memberId)"
+            case let .memberName(memberId, _): "name:\(memberId)"
+            case .familyName: "family-name"
+            }
+        }
+
+        func holds(in data: FamilyData) -> Bool {
+            switch self {
+            case let .role(memberId, role):
+                data.members.first { $0.memberId == memberId }?.role == role && data.family.adminMemberIds.contains(memberId) == (role == .admin)
+            case let .memberName(memberId, name): data.members.first { $0.memberId == memberId }?.displayName == name
+            case let .familyName(name): data.family.name == name
+            }
+        }
+
+        func applied(to m: MemberItem) -> MemberItem {
+            switch self {
+            case let .role(memberId, role) where m.memberId == memberId:
+                MemberItem(memberId: m.memberId, displayName: m.displayName, kind: m.kind, role: role, status: m.status,
+                           hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
+            case let .memberName(memberId, name) where m.memberId == memberId:
+                MemberItem(memberId: m.memberId, displayName: name, kind: m.kind, role: m.role, status: m.status,
+                           hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
+            default: m
+            }
+        }
+
+        func applied(to f: FamilySummary) -> FamilySummary {
+            switch self {
+            case let .role(memberId, role):
+                FamilySummary(familyId: f.familyId, name: f.name,
+                              adminMemberIds: f.adminMemberIds.filter { $0 != memberId } + (role == .admin ? [memberId] : []),
+                              activeMemberCount: f.activeMemberCount)
+            case let .familyName(name):
+                FamilySummary(familyId: f.familyId, name: name, adminMemberIds: f.adminMemberIds, activeMemberCount: f.activeMemberCount)
+            case .memberName: f
+            }
+        }
+
+        func applied(to data: FamilyData) -> FamilyData {
+            FamilyData(context: data.context, viewer: data.viewer, family: applied(to: data.family), members: data.members.map(applied(to:)),
+                       invites: data.invites)
+        }
+    }
+
+    private var changes: [String: (change: Change, until: Date)] = [:]
+
+    /// The command was accepted: until a read shows the change, or the time passes, reads are shown with it applied.
+    func changed(_ change: Change, now: Date = Date()) {
+        changes[change.subject] = (change, now.addingTimeInterval(Self.removedMemberWindow))
+    }
+
+    /// Whether some change made on this device is still waiting for the read model.
+    var awaitingChanges: Bool { !changes.isEmpty }
+
+    /// What was read, with the changes the read model does not show yet applied over it. Forgets the changes the
+    /// read confirms and the ones whose time has passed.
+    func withChanges(_ data: FamilyData, now: Date = Date()) -> FamilyData {
+        changes = changes.filter { $0.value.until > now && !$0.value.change.holds(in: data) }
+        return changes.values.reduce(data) { $1.change.applied(to: $0) }
+    }
+
+    /// The profile read with the same pending changes (call after `withChanges` of the same read).
+    func withChanges(_ profile: MemberProfile) -> MemberProfile {
+        MemberProfile(member: changes.values.reduce(profile.member) { $1.change.applied(to: $0) }, email: profile.email)
+    }
+
     /// The members without the ones just removed; forgets the ones the read model no longer lists. Says whether any is still hidden.
     func withoutRemoved(_ members: [MemberItem], now: Date = Date()) -> (members: [MemberItem], hiding: Bool) {
         let listed = Set(members.map(\.memberId))
@@ -148,8 +225,16 @@ public class FamilyActionModel {
         return isOnline
     }
 
-    /// Reload after an optimistic write, once the projection has caught up.
+    /// How long the list waits to ask again while it still hides a member the read model has not dropped.
     var settledReloadDelay: Duration = .seconds(3)
+
+    /// Waits between the reloads that follow a write, while the read model has not shown it: short first, so a fast
+    /// projection costs one read, and longer after, so a slow one (dev under load) is still caught.
+    var settleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
+
+    /// Counts the reads that brought something different from what was on screen: a read that changed after a write
+    /// is the read model catching up.
+    var readChanges = 0
 
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
@@ -161,13 +246,19 @@ public class FamilyActionModel {
         defer { busy = false }
         do {
             let value = try await block()
-            // Without `optimistic` the reload is immediate. The read model may still be behind then, so a second
-            // reload always runs once it has had time to catch up (E2E journey 03 against dev, 2026-12-14).
+            // Without `optimistic` the reload is immediate. The read model may still be behind then, so the reload
+            // repeats with growing waits until a read shows the write (E2E journey 03 against dev, 2026-12-14).
+            let mark = readChanges
             if let optimistic { optimistic() } else { await refresh() }
-            let delay = settledReloadDelay
+            let waited = optimistic != nil
             Task { [weak self] in
-                try? await Task.sleep(for: delay)
-                await self?.refresh()
+                for delay in self?.settleDelays ?? [] {
+                    // Optimistic: done once no change is waiting for the read model. Otherwise: once a read differs
+                    // from what the screen had before the write.
+                    guard let self, waited ? self.flash.awaitingChanges : self.readChanges == mark else { return }
+                    try? await Task.sleep(for: delay)
+                    await self.refresh()
+                }
             }
             return value
         } catch {
@@ -210,9 +301,12 @@ public final class FamilyListModel: FamilyActionModel {
         do {
             if let loaded = try await useCases.loadFamily() {
                 let shown = flash.withoutRemoved(loaded.members)
-                let data = shown.hiding
+                let listed = shown.hiding
                     ? FamilyData(context: loaded.context, viewer: loaded.viewer, family: loaded.family, members: shown.members, invites: loaded.invites)
                     : loaded
+                // A read that still lacks a change made on this device does not undo it on screen.
+                let data = flash.withChanges(listed)
+                if state != .ready(data) { readChanges += 1 }
                 state = .ready(data)
                 if let env { savedAt = await env.write(data) }
                 if shown.hiding {
@@ -235,9 +329,9 @@ public final class FamilyListModel: FamilyActionModel {
         // (E2E journey 02 against dev, 2026-12-13).
         return await act({ try await useCases.renameFamily(id, name: name) }, optimistic: { [self] in
             guard let now = state.value else { return }
-            let family = FamilySummary(familyId: now.family.familyId, name: FamilyRules.normalizeName(name),
-                                       adminMemberIds: now.family.adminMemberIds, activeMemberCount: now.family.activeMemberCount)
-            state = .ready(FamilyData(context: now.context, viewer: now.viewer, family: family, members: now.members, invites: now.invites))
+            let change = FamilyFlash.Change.familyName(FamilyRules.normalizeName(name))
+            flash.changed(change)
+            state = .ready(change.applied(to: now))
         }) != nil
     }
 }
@@ -251,34 +345,9 @@ public final class MemberModel: FamilyActionModel {
         public var member: MemberItem { profile.member }
         public var own: Bool { member.memberId == data.viewer.memberId }
 
-        /// The same content with a member's new display name, in the profile and in the member list.
-        func renaming(memberId: String, to name: String) -> Content {
-            let rename = { (m: MemberItem) in
-                m.memberId == memberId
-                    ? MemberItem(memberId: m.memberId, displayName: name, kind: m.kind, role: m.role, status: m.status,
-                                 hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
-                    : m
-            }
-            let members = data.members.map(rename)
-            return Content(
-                data: FamilyData(context: data.context, viewer: data.viewer, family: data.family, members: members, invites: data.invites),
-                profile: MemberProfile(member: rename(profile.member), email: profile.email))
-        }
-
-        /// The same content with a member's new role: in the profile, in the member list and in the family's administrators.
-        func withRole(memberId: String, _ role: MemberRole) -> Content {
-            let change = { (m: MemberItem) in
-                m.memberId == memberId
-                    ? MemberItem(memberId: m.memberId, displayName: m.displayName, kind: m.kind, role: role, status: m.status,
-                                 hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
-                    : m
-            }
-            let admins = data.family.adminMemberIds.filter { $0 != memberId } + (role == .admin ? [memberId] : [])
-            let family = FamilySummary(familyId: data.family.familyId, name: data.family.name, adminMemberIds: admins,
-                                       activeMemberCount: data.family.activeMemberCount)
-            return Content(
-                data: FamilyData(context: data.context, viewer: data.viewer, family: family, members: data.members.map(change), invites: data.invites),
-                profile: MemberProfile(member: change(profile.member), email: profile.email))
+        /// The same content with a change made on this device: in the profile, in the member list and in the family.
+        func with(_ change: FamilyFlash.Change) -> Content {
+            Content(data: change.applied(to: data), profile: MemberProfile(member: change.applied(to: profile.member), email: profile.email))
         }
     }
 
@@ -308,9 +377,12 @@ public final class MemberModel: FamilyActionModel {
     override public func refresh() async {
         do {
             guard let data = try await useCases.loadFamily() else { noFamily = true; return }
-            let profile = try await profileOnceProjected(data.viewer.familyId)
-            state = .ready(Content(data: data, profile: profile))
-            if let env { savedAt = await env.write(data, profile: profile) }
+            let read = try await profileOnceProjected(data.viewer.familyId)
+            // A read that still lacks a change made on this device does not undo it on screen.
+            let content = Content(data: flash.withChanges(data), profile: flash.withChanges(read))
+            if state != .ready(content) { readChanges += 1 }
+            state = .ready(content)
+            if let env { savedAt = await env.write(content.data, profile: content.profile) }
         } catch {
             // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
             let e = asFamilyError(error)
@@ -344,7 +416,9 @@ public final class MemberModel: FamilyActionModel {
         // (manual test of 2026-12-13, B4).
         return await act({ try await useCases.rename(c.data.viewer.familyId, memberId: memberId, name: name) }, optimistic: { [self] in
             guard let now = content else { return }
-            state = .ready(now.renaming(memberId: memberId, to: FamilyRules.normalizeName(name)))
+            let change = FamilyFlash.Change.memberName(memberId: memberId, FamilyRules.normalizeName(name))
+            flash.changed(change)
+            state = .ready(now.with(change))
         }) != nil
     }
 
@@ -354,7 +428,9 @@ public final class MemberModel: FamilyActionModel {
         // (E2E journey 03 against dev, 2026-12-14: the profile kept "Membro" after the promotion was accepted).
         return await act({ try await useCases.changeRole(c.data.viewer.familyId, memberId: memberId, role: role) }, optimistic: { [self] in
             guard let now = content else { return }
-            state = .ready(now.withRole(memberId: memberId, role))
+            let change = FamilyFlash.Change.role(memberId: memberId, role)
+            flash.changed(change)
+            state = .ready(now.with(change))
         }) != nil
     }
 

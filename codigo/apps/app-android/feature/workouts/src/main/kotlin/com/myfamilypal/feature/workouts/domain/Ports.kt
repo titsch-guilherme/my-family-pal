@@ -52,7 +52,10 @@ enum class CopyScope { Workout, Plan }
 
 /** Who is looking and their family (outbound port, from the identity service). */
 fun interface HealthMembers {
-    suspend fun viewer(): MfpResult<HealthViewer>
+    /** `refresh`: reads the family again instead of answering with what was read before (a member added since then shows). */
+    suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer>
+
+    suspend fun viewer(): MfpResult<HealthViewer> = viewer(refresh = false)
 }
 
 /** A session that was started and not finished (RN-SAU-EXECUCAO-001: one at a time). */

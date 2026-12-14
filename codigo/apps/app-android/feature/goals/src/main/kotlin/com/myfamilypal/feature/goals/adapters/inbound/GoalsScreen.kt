@@ -108,10 +108,14 @@ fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel()) {
     CollectHealthEffects(viewModel.effect, snackbar)
     when (val s = snapshot) {
         is Load.Ready -> GoalsScreen(viewModel, s.value, snackbar)
+        // The section selector stays while the screen loads and when it fails: the way to the other sections is never lost.
         is Load.Failed -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
+            SectionTabs(HealthSection.Goals, null, null)
             MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
         }
-        Load.Loading -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {}
+        Load.Loading -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
+            SectionTabs(HealthSection.Goals, null, null)
+        }
     }
 }
 

@@ -69,7 +69,9 @@ class WorkoutUseCases(
     fun today(): LocalDate = LocalDate.now(clock)
 
     suspend fun overview(memberId: String?): MfpResult<WorkoutsOverview> {
-        val viewer = members.viewer().orFail { return it }
+        // The root screen reads the family again: a member added (or an account changed) since the last read shows
+        // (E2E journey of module 00 against dev, 2026-12-14: Treinos kept the family it had read before the dependent).
+        val viewer = members.viewer(refresh = true).orFail { return it }
         val id = memberId ?: viewer.memberId
         if (!HealthAccess.canManage(viewer, id)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
         val member = viewer.member(id) ?: return MfpResult.Failure(MfpError.NotFound())

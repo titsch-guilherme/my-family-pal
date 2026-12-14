@@ -7,7 +7,7 @@
 import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, type DestinationSectionsValue } from '@mfp/web-navigation/react';
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
 import { useDestinationBadges, useNavigationOrder } from '../navigation/navigation-context.tsx';
@@ -24,11 +24,15 @@ export const isBarePath = (pathname: string): boolean => BARE_PREFIXES.some((pre
 
 const MORE_ID = 'more';
 
+/** The elements of the current screen that scroll: the content host and the bodies and panes inside it. */
+const scrollers = (): HTMLElement[] => {
+  const main = document.getElementById('conteudo');
+  return main ? [main, ...main.querySelectorAll<HTMLElement>('.mfp-screen__body, .mfp-pane')] : [];
+};
+
 /** Rola a tela atual até o topo (tocar no destino atual já na raiz, RN-APP-NAV-005). */
 function scrollContentToTop() {
-  const main = document.getElementById('conteudo');
-  if (!main) return;
-  for (const el of [main, ...main.querySelectorAll<HTMLElement>('.mfp-screen__body, .mfp-pane')]) {
+  for (const el of scrollers()) {
     if (el.scrollTop > 0) el.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
@@ -44,6 +48,52 @@ function useDestinationMemory(current: Destination | null, pathname: string, sea
   return memory.current;
 }
 
+/** How long a destination that is being resumed may take to draw before the scroll position is given up. */
+const SCROLL_RESTORE_MS = 2000;
+
+/**
+ * Scroll position of each destination in this tab (RN-APP-NAV-004): kept while the person scrolls and put back when
+ * they come back to the destination at the place they left it. Going to another screen of the same destination is
+ * ordinary navigation and starts at the top.
+ */
+function useDestinationScroll(current: Destination | null, place: string): void {
+  const saved = useRef<Partial<Record<DestinationId, { readonly place: string; readonly tops: readonly number[] }>>>({});
+  const now = useRef<{ readonly id: DestinationId; readonly place: string } | null>(null);
+  now.current = current ? { id: current.id, place } : null;
+  const id = current?.id;
+
+  useEffect(() => {
+    const main = document.getElementById('conteudo');
+    if (!main) return;
+    const onScroll = () => {
+      const at = now.current;
+      if (at) saved.current = { ...saved.current, [at.id]: { place: at.place, tops: scrollers().map((el) => el.scrollTop) } };
+    };
+    main.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => main.removeEventListener('scroll', onScroll, { capture: true });
+  });
+
+  useLayoutEffect(() => {
+    const target = id ? saved.current[id] : undefined;
+    if (!id || !target || target.place !== place || !target.tops.some((top) => top > 0)) return;
+    const started = Date.now();
+    let frame = 0;
+    const restore = () => {
+      const list = scrollers();
+      target.tops.forEach((top, i) => {
+        const el = list[i];
+        if (el && top > 0 && el.scrollTop !== top) el.scrollTop = top;
+      });
+      // The screen may still be loading: tries again until every position holds or the time is over.
+      const done = target.tops.every((top, i) => top === 0 || Math.abs((list[i]?.scrollTop ?? 0) - top) < 2);
+      if (!done && Date.now() - started < SCROLL_RESTORE_MS) frame = requestAnimationFrame(restore);
+    };
+    restore();
+    return () => cancelAnimationFrame(frame);
+    // Only when the destination changes: `place` is read as it is at that moment.
+  }, [id]);
+}
+
 export function AppLayout() {
   const location = useLocation();
   const { pathname } = location;
@@ -57,6 +107,7 @@ export function AppLayout() {
   const current = destinationOf(pathname, destinations);
   const currentSection = current ? sectionOf(current, pathname) : null;
   const memory = useDestinationMemory(current, pathname, location.search);
+  useDestinationScroll(isBarePath(pathname) ? null : current, `${pathname}${location.search}`);
   const { bar, more } = arrangeDestinations(destinations);
   const drawer = sizeClass === 'large' || sizeClass === 'xlarge';
   const shown = drawer ? destinations : bar;
@@ -64,15 +115,22 @@ export function AppLayout() {
 
   useEffect(() => setMoreOpen(false), [pathname]);
 
+  // RN-APP-NAV-008: the member chosen in one section follows the person to the other sections of the destination.
+  const chosenMember = new URLSearchParams(location.search).get('member');
   const sectionsValue = useMemo<DestinationSectionsValue | null>(
     () =>
       current && current.sections.length > 1
         ? {
             label: sectionsLabel(current.id),
-            sections: current.sections.map((s) => ({ id: s.id, label: sectionLabel(s.id), to: s.to, current: s.id === currentSection?.id })),
+            sections: current.sections.map((s) => ({
+              id: s.id,
+              label: sectionLabel(s.id),
+              to: chosenMember ? `${s.to}?member=${encodeURIComponent(chosenMember)}` : s.to,
+              current: s.id === currentSection?.id,
+            })),
           }
         : null,
-    [current, currentSection],
+    [current, currentSection, chosenMember],
   );
 
   if (isBarePath(pathname)) {

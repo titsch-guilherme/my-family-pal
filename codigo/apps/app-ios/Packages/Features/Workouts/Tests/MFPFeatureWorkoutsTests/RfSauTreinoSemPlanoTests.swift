@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Testing
 @testable import MFPFeatureWorkouts
 @testable import MFPFeatureWorkoutsFakes
@@ -20,5 +21,24 @@ import Testing
         #expect(m.selectedDay == nil, "nada aberto ainda")
         m.tab = .day(d.looseDays[0].position)
         #expect(m.selectedDay?.workout?.id == created.id)
+    }
+}
+
+/// Seções de Saúde (RN-APP-NAV-008): o membro escolhido numa seção é o que as outras mostram.
+@Suite struct RfAppNav007Tests {
+    @Test("[RF-APP-NAV-007] C02 O membro escolhido acompanha a troca de seção")
+    @MainActor func chosenMemberFollowsTheSection() async throws {
+        let w = await World()
+        let destination = DestinationMember()
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(destination: destination))
+        await m.refresh()
+        #expect(m.data?.member.id == World.g && destination.memberId == nil, "sem escolha, quem está logado")
+        // Escolhido em Treinos: as outras seções leem a escolha.
+        await m.select(member: World.t)
+        #expect(m.data?.member.id == World.t && destination.memberId == World.t)
+        // Escolhido em outra seção: Treinos mostra esse membro ao ser aberta de novo.
+        destination.memberId = World.m
+        await m.refresh()
+        #expect(m.data?.member.id == World.m)
     }
 }

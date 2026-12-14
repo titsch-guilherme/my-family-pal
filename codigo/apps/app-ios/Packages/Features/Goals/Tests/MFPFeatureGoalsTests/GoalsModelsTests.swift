@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Testing
 @testable import MFPFeatureGoals
 @testable import MFPFeatureGoalsFakes
@@ -30,6 +31,36 @@ private let g = FakeGoalsGateway.self
         #expect(model.goals.count == 4)
         model.status = .completed
         #expect(model.goals.map(\.title) == ["Chegar a 82 kg"])
+    }
+
+    @Test("[RF-APP-NAV-007] C02 O membro escolhido acompanha a troca de seção")
+    func chosenMemberFollowsTheSection() async throws {
+        let w = World()
+        let destination = DestinationMember()
+        // Sem escolha, quem está logado.
+        let goals = GoalsListModel(useCases: w.useCases, session: GoalsSession(destination: destination))
+        await goals.refresh()
+        let viewer = try #require(goals.data?.member.memberId)
+        #expect(viewer != g.theo && destination.memberId == nil)
+        // Escolhido em Objetivos: Medidas, aberta depois, mostra o mesmo membro.
+        await goals.select(member: g.theo)
+        #expect(destination.memberId == g.theo)
+        let measures = MeasuresModel(useCases: w.useCases, session: GoalsSession(destination: destination))
+        await measures.refresh()
+        #expect(measures.data?.member.memberId == g.theo)
+        // Escolhido em outra seção (Treinos): Objetivos, já carregada com outro membro, sabe que precisa carregar de
+        // novo ao aparecer, e mostra esse membro.
+        #expect(!goals.showsAnotherMember)
+        destination.memberId = viewer
+        #expect(goals.showsAnotherMember)
+        await goals.refresh()
+        #expect(goals.data?.member.memberId == viewer)
+        #expect(!goals.showsAnotherMember)
+        // Fora das seções (sem destino), a tela fica com o membro dela.
+        let apart = GoalsListModel(useCases: w.useCases, session: GoalsSession(memberId: g.theo))
+        destination.memberId = viewer
+        await apart.refresh()
+        #expect(apart.data?.member.memberId == g.theo)
     }
 
     @Test("[RF-SAU-OBJETIVO-002] C02 Medida corporal: o valor de partida sugerido é o último registro")

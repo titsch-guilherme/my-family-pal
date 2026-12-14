@@ -523,6 +523,7 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     val s = (snapshot as? Load.Ready)?.value
     if (s == null) {
         HealthFrame(stringResource(R.string.nav_measurements), snackbar, overline = stringResource(R.string.nav_health)) {
+            SectionTabs(HealthSection.Measures, null, null)
             if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
         }
         return

@@ -66,7 +66,7 @@ class HttpHealthStoreTest {
     private var offline = false
 
     private val context = """{"userId":"u-1","displayName":"Marina","family":{"familyId":"f-1","name":"Silva","memberId":"m-mar","kind":"adult","role":"member"},"guardianOf":[]}"""
-    private val members = """{"items":[
+    private var members = """{"items":[
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-theo","displayName":"Theo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}"""
@@ -216,6 +216,21 @@ class HttpHealthStoreTest {
         assertValid("FinishWorkoutSession")
         assertEquals(JsonNull, command("FinishWorkoutSession").body!!.jsonObject["workoutId"])
         assertEquals("s-43", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+    }
+
+    @Test
+    fun `(RF-APP-NAV-007) C02 the member selector of Treinos shows a member added after the first read`() = runTest {
+        val noSession = object : com.myfamilypal.feature.workouts.domain.ActiveSessionProbe {
+            override suspend fun active(memberId: String) = null
+            override suspend fun discard(sessionId: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val useCases = com.myfamilypal.feature.workouts.application.WorkoutUseCases(store.workoutRepository, store.exercises, store.healthMembers, noSession, clock) { "id" }
+        assertFalse(useCases.overview(null).ok().members.any { it.id == "m-leo" })
+        // Another dependent is added in Família; Treinos, opened again, reads the family again and shows it.
+        members = members.replace("""],"nextToken":null}""", """,{"memberId":"m-leo","displayName":"Leo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}""")
+        assertTrue(useCases.overview(null).ok().members.any { it.id == "m-leo" })
+        // The other reads keep using what was read (no extra call to the family service on each of them).
+        assertEquals("m-leo", store.healthMembers.viewer().ok().member("m-leo")?.id)
     }
 
     @Test
