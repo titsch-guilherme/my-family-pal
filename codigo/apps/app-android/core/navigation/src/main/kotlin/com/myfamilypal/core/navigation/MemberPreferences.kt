@@ -107,11 +107,14 @@ class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
     private val mutex = Mutex()
     private var backend: PreferencesBackend? = null
     private var queued: PreferencesUpdate? = null
+    /** One per session: the backend instance can be the same for every account, so a read compares this instead. */
+    private var generation = 0L
 
     /** A new session (or none): forgets everything and, with a backend, reads the member's preferences. */
     suspend fun configure(backend: PreferencesBackend?) {
         mutex.withLock {
             this.backend = backend
+            generation++
             queued = null
             _state.value = PreferencesState()
         }
@@ -145,10 +148,11 @@ class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
 
     /** Reads the service and keeps, per field, what is newer than this device's (unsent changes stay on top). */
     suspend fun refresh() {
-        val source = mutex.withLock { backend } ?: return
+        val (source, session) = mutex.withLock { backend?.let { it to generation } } ?: return
         val remote = runCatching { source.load() }.getOrNull() ?: return
         mutex.withLock {
-            if (backend !== source) return
+            // Another session started while reading (A signs out and B signs in): A's preferences never reach B.
+            if (generation != session) return
             _state.update { s ->
                 val merged = remote.apply(s.preferences.asUpdate())
                 s.copy(preferences = queued?.let { merged.apply(it) } ?: merged, loaded = true)
