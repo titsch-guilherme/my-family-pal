@@ -1,8 +1,12 @@
 // The member's own preferences, shared by the shell and the modules (ADR-0070, DEC-311): navigation order
 // (RN-APP-NAV-013), Home shortcuts (RN-INI-ATALHO-002), first steps (RN-INI-PASSOS-003) and dismissed Home notices
 // (RN-INI-RESUMO-010). ADR-0042 preference pattern: a change applies at once in the tab and is sent to the service; without
-// a connection it waits and is sent when the connection returns, while the tab is open. The latest change wins per field,
-// by the time it was made. One store per page (the package is a Module Federation singleton).
+// a connection it waits and is sent when the connection returns. The latest change wins per field, by the time it was
+// made. One store per page (the package is a Module Federation singleton).
+//
+// Changes not yet accepted by the service are also kept on the device, per member, until the service accepts them: a
+// reload (or closing the tab) right after "Salvar" neither loses the change nor shows the old order (RF-APP-NAV-010 C01).
+// A failure that is not the lack of a connection is retried with a growing wait.
 
 export interface Timed<T> {
   readonly value: T;
@@ -22,6 +26,13 @@ export interface PreferencesUpdate {
   readonly homeShortcuts?: Timed<readonly string[] | null>;
   readonly firstStepsDismissed?: Timed<boolean>;
   readonly notices?: readonly { readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }[];
+}
+
+/** Where unsent changes wait on the device (localStorage in the browser; tests pass their own). */
+export interface PendingStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
 }
 
 /** Where the preferences live (QRY-GetMyPreferences / CMD-UpdateMyPreferences); set by the shell once there is a session. */
@@ -47,6 +58,63 @@ let queued: PreferencesUpdate | null = null;
 let sending: PreferencesUpdate | null = null;
 let flushing: Promise<void> | null = null;
 let clock: () => Date = () => new Date();
+/** Key of this member's unsent changes on the device (`null` without a session). */
+let pendingKey: string | null = null;
+let storage: PendingStorage | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryDelay = 0;
+/** First wait before resending after a failure that is not the lack of a connection; doubles up to the maximum. */
+const RETRY_FIRST_MS = 2_000;
+const RETRY_MAX_MS = 60_000;
+
+const PENDING_PREFIX = 'mfp.preferences.pending.';
+
+const browserStorage = (): PendingStorage | null => {
+  try {
+    return typeof globalThis.localStorage === 'undefined' ? null : globalThis.localStorage;
+  } catch {
+    return null;
+  }
+};
+
+/** Writes what this member still has to send (the update on its way and the queued one), or clears it. */
+function persistPending(): void {
+  if (!storage || !pendingKey) return;
+  const unsent = sending ? joinUpdates(sending, queued ?? {}) : queued;
+  try {
+    if (unsent) storage.setItem(pendingKey, JSON.stringify(unsent));
+    else storage.removeItem(pendingKey);
+  } catch {
+    // Storage full or blocked: the change still goes from this tab.
+  }
+}
+
+function readPending(): PreferencesUpdate | null {
+  if (!storage || !pendingKey) return null;
+  try {
+    const raw = storage.getItem(pendingKey);
+    return raw ? (JSON.parse(raw) as PreferencesUpdate) : null;
+  } catch {
+    return null;
+  }
+}
+
+const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+
+function cancelRetry(): void {
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+}
+
+/** After a failure with a connection (a 5xx, a timeout): resend later, waiting longer each time. */
+function scheduleRetry(): void {
+  if (retryTimer || offline()) return; // without a connection the `online` event resends
+  retryDelay = retryDelay ? Math.min(retryDelay * 2, RETRY_MAX_MS) : RETRY_FIRST_MS;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    void flush();
+  }, retryDelay);
+}
 
 const emit = (next: PreferencesState) => {
   state = next;
@@ -102,15 +170,21 @@ async function flush(): Promise<void> {
       try {
         await source.save(update);
       } catch {
-        // Offline or the service failed: keep it for the next connection (ADR-0042), unless the session changed
-        // meanwhile (another member's changes never go with this session).
-        if (backend === source) queued = joinUpdates(update, queued ?? {});
-        emit({ ...state, pending: backend === source || !!queued });
+        // Offline or the service failed: keep it (here and on the device) for the next try (ADR-0042), unless the
+        // session changed meanwhile (another member's changes never go with this session).
+        sending = null;
+        if (backend !== source) return;
+        queued = joinUpdates(update, queued ?? {});
+        persistPending();
+        emit({ ...state, pending: true });
+        scheduleRetry();
         return;
       } finally {
         sending = null;
       }
       if (backend !== source) return;
+      retryDelay = 0;
+      persistPending();
     }
     emit({ ...state, pending: false });
   })().finally(() => {
@@ -149,6 +223,8 @@ export function updateMemberPreferences(change: {
       : {}),
   };
   queued = joinUpdates(queued, update);
+  // On the device before anything else: a reload right now still has the change (RF-APP-NAV-010 C01).
+  persistPending();
   emit({ ...state, preferences: applyUpdate(state.preferences, update), pending: true });
   void flush();
 }
@@ -177,19 +253,48 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
  * Connects the store to the service (the shell does it when the session starts) and sends what waited. `null`
  * disconnects and forgets the preferences (sign out: they belong to the account).
  */
-export function configureMemberPreferences(next: PreferencesBackend | null, options: { readonly now?: () => Date } = {}): void {
+export function configureMemberPreferences(
+  next: PreferencesBackend | null,
+  options: {
+    readonly now?: () => Date;
+    /** The member the session belongs to: their unsent changes are kept on the device under this id. */
+    readonly member?: string;
+    readonly storage?: PendingStorage | null;
+  } = {},
+): void {
   const changed = next !== backend;
-  backend = next;
   if (options.now) clock = options.now;
+  if (!next && pendingKey && storage) {
+    // Sign-out: what this member had not sent stays with the account, not with the device.
+    try {
+      storage.removeItem(pendingKey);
+    } catch {
+      // ignore
+    }
+  }
+  backend = next;
   // Another session (sign-out, or one account straight to another): forget the previous member's preferences and
   // whatever of theirs was waiting to be sent.
   if (changed) {
+    cancelRetry();
+    // A request of the previous session that never answers must not hold this session's changes back (the old loop
+    // stops by itself when it sees the backend changed).
+    flushing = null;
+    sending = null;
+    retryDelay = 0;
     queued = null;
-    emit({ preferences: EMPTY, pending: false, loaded: false });
+    storage = next ? (options.storage === undefined ? browserStorage() : options.storage) : null;
+    pendingKey = next && options.member ? `${PENDING_PREFIX}${options.member}` : null;
+    // This member's changes that a reload interrupted: they show at once and are sent again.
+    queued = readPending();
+    emit({ preferences: queued ? applyUpdate(EMPTY, queued) : EMPTY, pending: !!queued, loaded: false });
   }
   if (!next) return;
   void refreshMemberPreferences().catch(() => undefined);
 }
 
 /** Sends what waited (the shell calls it when the browser is back online). */
-export const retryMemberPreferences = (): Promise<void> => flush();
+export const retryMemberPreferences = (): Promise<void> => {
+  cancelRetry();
+  return flush();
+};
