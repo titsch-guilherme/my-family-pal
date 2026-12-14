@@ -8,21 +8,53 @@ import Observation
 @MainActor
 public protocol ConnectivityMonitor: AnyObject {
     var isOnline: Bool { get }
-    /// Called each time the connection comes back.
-    func onReconnect(_ action: @escaping @MainActor () -> Void)
+    /// Called each time the connection comes back, while the returned registration is kept: dropping it (or calling
+    /// `cancel()`) stops the calls, so a screen that closed leaves nothing behind (CMP-006 of cr01).
+    @discardableResult
+    func onReconnect(_ action: @escaping @MainActor () -> Void) -> ReconnectRegistration
+}
+
+/// Keeps an `onReconnect` action registered; released or cancelled, the action is removed.
+@MainActor
+public final class ReconnectRegistration {
+    private var remove: (@MainActor () -> Void)?
+    init(remove: @escaping @MainActor () -> Void) { self.remove = remove }
+    public func cancel() {
+        remove?()
+        remove = nil
+    }
+    isolated deinit { cancel() }
+}
+
+/// The reconnect actions of a monitor, by registration.
+@MainActor
+final class ReconnectActions {
+    private var actions: [UUID: @MainActor () -> Void] = [:]
+    var count: Int { actions.count }
+
+    func add(_ action: @escaping @MainActor () -> Void) -> ReconnectRegistration {
+        let key = UUID()
+        actions[key] = action
+        return ReconnectRegistration { [weak self] in self?.actions[key] = nil }
+    }
+
+    func run() { actions.values.forEach { $0() } }
 }
 
 /// Fixed connection, for tests and previews; `set(_:)` simulates dropping and coming back.
 @Observable @MainActor
 public final class FixedConnectivity: ConnectivityMonitor {
     public private(set) var isOnline: Bool
-    @ObservationIgnored private var reconnect: [@MainActor () -> Void] = []
+    @ObservationIgnored private let reconnect = ReconnectActions()
     public init(online: Bool = true) { isOnline = online }
-    public func onReconnect(_ action: @escaping @MainActor () -> Void) { reconnect.append(action) }
+    @discardableResult
+    public func onReconnect(_ action: @escaping @MainActor () -> Void) -> ReconnectRegistration { reconnect.add(action) }
+    /// Actions still registered (tests: a closed screen leaves none).
+    public var reconnectActions: Int { reconnect.count }
     public func set(_ online: Bool) {
         let back = online && !isOnline
         isOnline = online
-        if back { reconnect.forEach { $0() } }
+        if back { reconnect.run() }
     }
 }
 
@@ -30,7 +62,7 @@ public final class FixedConnectivity: ConnectivityMonitor {
 @Observable @MainActor
 public final class SystemConnectivity: ConnectivityMonitor {
     public private(set) var isOnline = true
-    @ObservationIgnored private var reconnect: [@MainActor () -> Void] = []
+    @ObservationIgnored private let reconnect = ReconnectActions()
     @ObservationIgnored private let monitor = NWPathMonitor()
 
     public init() {
@@ -41,11 +73,12 @@ public final class SystemConnectivity: ConnectivityMonitor {
         monitor.start(queue: DispatchQueue(label: "mfp.connectivity"))
     }
 
-    public func onReconnect(_ action: @escaping @MainActor () -> Void) { reconnect.append(action) }
+    @discardableResult
+    public func onReconnect(_ action: @escaping @MainActor () -> Void) -> ReconnectRegistration { reconnect.add(action) }
 
     private func update(_ online: Bool) {
         let back = online && !isOnline
         isOnline = online
-        if back { reconnect.forEach { $0() } }
+        if back { reconnect.run() }
     }
 }
