@@ -55,6 +55,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Familia | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
+| Familia | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| Familia | expanded | NavigationRail | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+| Familia | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |

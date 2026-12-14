@@ -55,6 +55,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor`, `membro` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Convite | compact | sem navegação | 1 | — | botão de largura total | o próprio |
+| Convite | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| Convite | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+| Convite | large | rail expandido (gaveta) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |

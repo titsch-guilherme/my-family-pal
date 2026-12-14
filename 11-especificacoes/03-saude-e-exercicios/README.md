@@ -3,7 +3,7 @@ id: ESP-SAU
 status: gerado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Specs de implementação — 03-saude-e-exercicios

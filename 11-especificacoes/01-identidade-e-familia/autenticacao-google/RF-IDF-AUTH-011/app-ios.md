@@ -55,6 +55,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [Termos](../../../../05-design/telas/3-aprovado/identidade-e-familia/Termos/README.md) | `primeiroAcesso`, `novaVersao`, `recusou` | compact, medium, expanded, large | [Termos.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Termos/Termos.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Termos | compact | sem navegação | 1 | — | — | o próprio |
+| Termos | medium | sem navegação | 1 | — | — | o próprio |
+| Termos | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| Termos | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |

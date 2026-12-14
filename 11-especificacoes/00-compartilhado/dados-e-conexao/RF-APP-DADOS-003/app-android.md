@@ -49,6 +49,15 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | [DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) | `guardado`, `atualizando`, `primeiraVez`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` | compact, medium, expanded, large | [DadosEConexao.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| DadosEConexao | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
+| DadosEConexao | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |

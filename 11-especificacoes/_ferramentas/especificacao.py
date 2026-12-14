@@ -646,6 +646,9 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
         for t in r["telas"]:
             proto = link(t["prototipo"], saida, os.path.basename(t["prototipo"])) if t.get("prototipo") else "—"
             out.append(f"| {link(t['fontes'][0], saida, t['nome'])} | {', '.join(f'`{e}`' for e in t['estados']) or '—'} | {', '.join(t['tamanhos']) or '—'} | {proto} | {t['etapa']} |")
+        pt = secao_por_tamanho(r)
+        if pt:
+            out.append(pt)
     else:
         out.append("Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).")
     if r["ds"]:
@@ -667,6 +670,51 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
                f"quatro tamanhos de tela com ActionDock na ação primária ({link(ADAPT_DS, saida, 'adaptatividade')}), temas claro e escuro, "
                f"tokens de {link(PLATAFORMAS_DS, saida, 'plataformas.md')}.")
     return "\n".join(out)
+
+
+CONSISTENCIA_GLOB = "06-qualidade/auditorias-de-desenvolvimento/*/consistencia-prototipo.json"
+_ROTULO_NAV = {"barra": "TabBar (inferior)", "rail": "NavigationRail", "gaveta": "rail expandido (gaveta)", "sem": "sem navegação"}
+_ROTULO_DOCK = {"total": "botão de largura total", "fim": "botão alinhado ao fim", "": "—"}
+_por_tamanho_cache: dict | None = None
+
+
+def estrutura_por_tamanho() -> dict:
+    """tela → {hash, por_tamanho} de todos os `consistencia-prototipo.json` (gerados por `auditoria_dev.py consistencia`)."""
+    global _por_tamanho_cache
+    if _por_tamanho_cache is None:
+        _por_tamanho_cache = {}
+        for arq in sorted(glob.glob(os.path.join(R, CONSISTENCIA_GLOB))):
+            try:
+                dados = json.loads(open(arq, encoding="utf-8").read())
+            except (OSError, ValueError):
+                continue
+            for nome, t in (dados.get("telas") or {}).items():
+                _por_tamanho_cache.setdefault(nome, t)
+    return _por_tamanho_cache
+
+
+def secao_por_tamanho(r: dict) -> str:
+    """Estrutura de cada tela do RF em cada tamanho, medida no protótipo aprovado: o que muda de um tamanho para o outro."""
+    est = estrutura_por_tamanho()
+    linhas, notas = [], []
+    for t in r["telas"]:
+        e = est.get(t["nome"])
+        if not e or not e.get("por_tamanho"):
+            notas.append(f"- {t['nome']}: sem medição por tamanho (rode `auditoria_dev.py consistencia <modulo>`).")
+            continue
+        if t.get("prototipo") and e.get("hash") != hashlib.sha256(open(os.path.join(R, t["prototipo"]), "rb").read()).hexdigest()[:16]:
+            notas.append(f"- {t['nome']}: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).")
+        for z, l in e["por_tamanho"].items():
+            dif = f" ({l['estados_diferentes']} estado(s) diferem)" if l.get("estados_diferentes") else ""
+            linhas.append(f"| {t['nome']} | {z} | {_ROTULO_NAV.get(l['nav'], l['nav'])}{dif} | {l['paineis']}{' (lado a lado)' if l['paineis'] > 1 else ''} | "
+                          f"{str(l['grade']) + ' colunas' if l['grade'] > 1 else '—'} | {_ROTULO_DOCK.get(l['dock'], l['dock'])} | {l.get('segue') or 'o próprio'} |")
+    if not linhas and not notas:
+        return ""
+    out = ["\n**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; \"Protótipo que vale\" vem do "
+           "`design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):\n"]
+    if linhas:
+        out += ["| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |", "|---|---|---|---|---|---|---|", *linhas]
+    return "\n".join(out + ([""] if linhas and notas else []) + notas)
 
 
 def secao_mapa_da_tela(comp: str, r: dict, saida: str, ctx: dict) -> str:

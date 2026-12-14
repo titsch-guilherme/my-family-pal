@@ -48,6 +48,15 @@ Sem contrato próprio. Matriz: — (versão aceita de RN-IDF-AUTH-011).
 |---|---|---|---|---|
 | [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| SobreApp | compact | sem navegação | 1 | — | — | o próprio |
+| SobreApp | medium | NavigationRail | 1 | — | — | o próprio |
+| SobreApp | expanded | NavigationRail | 1 | — | — | o próprio |
+| SobreApp | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |

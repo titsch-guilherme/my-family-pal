@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-SAU
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-ios` — 03-saude-e-exercicios

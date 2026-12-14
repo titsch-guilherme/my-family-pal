@@ -54,6 +54,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [MembroPendente](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/README.md) | `valido`, `expirado`, `cancelar`, `corrigirNome` | compact, medium, expanded, large | [MembroPendente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html) | 3-aprovado |
 
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| MembroPendente | compact | sem navegação | 1 | — | botão de largura total | o próprio |
+| MembroPendente | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| MembroPendente | expanded | NavigationRail | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+| MembroPendente | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | FamiliaAdaptativa |
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
