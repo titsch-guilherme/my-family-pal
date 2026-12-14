@@ -66,6 +66,7 @@ function createSession(config: RuntimeConfig, origin: string, fetchImpl?: typeof
     logoutUri: new URL(auth.logoutPath, origin).toString(),
     scopes: auth.scopes,
     ...(auth.identityProvider ? { identityProvider: auth.identityProvider } : {}),
+    ...(auth.tokenHandlerPath ? { tokenHandlerUrl: new URL(auth.tokenHandlerPath, origin).toString() } : {}),
     ...(fetchImpl ? { fetch: fetchImpl } : {}),
   });
 }

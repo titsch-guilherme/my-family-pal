@@ -1,0 +1,170 @@
+// Token handler of the web-app (PQ-062, DEC-300): keeps the Cognito refresh token in an HttpOnly cookie scoped to
+// `/api/auth`, so a full page load (deep link, new tab, F5) restores the session without a new login
+// (RF-IDF-AUTH-006, RNF-WEB-SEG-001). The browser never sees the refresh token of a Google login: the code exchange
+// happens here. Access and ID tokens go back in the body and stay in memory in the browser.
+//
+// Routes (HTTP API, payload v2, no JWT authorizer: they authenticate by the cookie):
+//   POST /api/auth/v1/token    { code, codeVerifier, redirectUri } -> exchanges the code, sets the cookie
+//   POST /api/auth/v1/refresh  (cookie)                            -> new access/ID tokens
+//   POST /api/auth/v1/logout   (cookie)                            -> revokes the refresh token, clears the cookie
+//   POST /api/auth/v1/session  { refreshToken }                    -> only where E2E test accounts exist (ADR-0066)
+//
+// CSRF: SameSite=Strict cookie, plus the `x-mfp-auth` header (not in the CORS allow list, so a cross-site page cannot
+// send it) and, when the browser sends `Origin`, an exact match with the origin of one of the web-app callbacks.
+
+export const COOKIE_NAME = 'mfp_rt';
+export const COOKIE_PATH = '/api/auth';
+export const CSRF_HEADER = 'x-mfp-auth';
+/** Same as the refresh token validity of the app clients (identity-stack). */
+const COOKIE_MAX_AGE_S = 30 * 24 * 3600;
+
+export interface TokenSet {
+  readonly accessToken: string;
+  readonly idToken?: string;
+  readonly refreshToken?: string;
+  readonly expiresIn: number;
+}
+
+/** Cognito calls the handler needs (implemented with `fetch` in the Lambda entry, faked in tests). */
+export interface CognitoTokens {
+  exchangeCode(input: { code: string; codeVerifier: string; redirectUri: string }): Promise<TokenSet>;
+  refresh(refreshToken: string): Promise<TokenSet>;
+  revoke(refreshToken: string): Promise<void>;
+}
+
+export interface TokenHandlerOptions {
+  readonly cognito: CognitoTokens;
+  /** Callback URLs the code exchange accepts (the web-app client's); their origins are the only accepted `Origin`. */
+  readonly redirectUris: readonly string[];
+  /** `/session` exists only where E2E test accounts exist; never in prod. */
+  readonly allowSessionImport: boolean;
+}
+
+/** Subset of the API Gateway HTTP API v2 event the handler reads. */
+export interface HttpEvent {
+  readonly rawPath: string;
+  readonly headers?: Readonly<Record<string, string | undefined>>;
+  readonly cookies?: readonly string[];
+  readonly body?: string;
+  readonly isBase64Encoded?: boolean;
+  readonly requestContext: { readonly http: { readonly method: string } };
+}
+
+export interface HttpResult {
+  readonly statusCode: number;
+  readonly headers: Record<string, string>;
+  readonly cookies?: string[];
+  readonly body: string;
+}
+
+const json = (statusCode: number, body: object, cookies?: string[]): HttpResult => ({
+  statusCode,
+  headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+  ...(cookies ? { cookies } : {}),
+  body: JSON.stringify(body),
+});
+
+const error = (statusCode: number, code: string, cookies?: string[]) => json(statusCode, { error: code }, cookies);
+
+export const setCookie = (value: string): string =>
+  `${COOKIE_NAME}=${value}; Path=${COOKIE_PATH}; Max-Age=${COOKIE_MAX_AGE_S}; HttpOnly; Secure; SameSite=Strict`;
+export const clearCookie = (): string => `${COOKIE_NAME}=; Path=${COOKIE_PATH}; Max-Age=0; HttpOnly; Secure; SameSite=Strict`;
+
+export function readCookie(event: HttpEvent): string | null {
+  const all = [...(event.cookies ?? []), ...(header(event, 'cookie')?.split(';') ?? [])];
+  for (const raw of all) {
+    const [name, ...rest] = raw.trim().split('=');
+    if (name === COOKIE_NAME) {
+      const value = rest.join('=');
+      return value ? value : null;
+    }
+  }
+  return null;
+}
+
+function header(event: HttpEvent, name: string): string | undefined {
+  const headers = event.headers ?? {};
+  for (const [key, value] of Object.entries(headers)) if (key.toLowerCase() === name) return value;
+  return undefined;
+}
+
+function parseBody(event: HttpEvent): Record<string, unknown> | null {
+  if (!event.body) return {};
+  try {
+    const text = event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString('utf8') : event.body;
+    const value: unknown = JSON.parse(text);
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Body sent to the browser: never the refresh token. */
+const publicTokens = (tokens: TokenSet) => ({
+  accessToken: tokens.accessToken,
+  ...(tokens.idToken ? { idToken: tokens.idToken } : {}),
+  expiresIn: tokens.expiresIn,
+});
+
+export function createTokenHandler(options: TokenHandlerOptions) {
+  const allowedOrigins = new Set(options.redirectUris.map((uri) => new URL(uri).origin));
+
+  return async (event: HttpEvent): Promise<HttpResult> => {
+    if (event.requestContext.http.method !== 'POST') return error(405, 'method-not-allowed');
+    if (header(event, CSRF_HEADER) !== '1') return error(403, 'forbidden');
+    const requestOrigin = header(event, 'origin');
+    if (requestOrigin && !allowedOrigins.has(requestOrigin)) return error(403, 'forbidden');
+
+    const action = event.rawPath.replace(/\/+$/, '').split('/').pop();
+    switch (action) {
+      case 'token': {
+        const body = parseBody(event);
+        const code = body?.['code'];
+        const codeVerifier = body?.['codeVerifier'];
+        const redirectUri = body?.['redirectUri'];
+        if (typeof code !== 'string' || typeof codeVerifier !== 'string' || typeof redirectUri !== 'string' || !code || !codeVerifier) {
+          return error(400, 'invalid-request');
+        }
+        if (!options.redirectUris.includes(redirectUri)) return error(400, 'invalid-request');
+        let tokens: TokenSet;
+        try {
+          tokens = await options.cognito.exchangeCode({ code, codeVerifier, redirectUri });
+        } catch {
+          return error(400, 'token-exchange-failed');
+        }
+        return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
+      }
+      case 'refresh': {
+        const refreshToken = readCookie(event);
+        if (!refreshToken) return error(401, 'no-session');
+        try {
+          const tokens = await options.cognito.refresh(refreshToken);
+          // Rotation (when enabled in the pool) returns a new refresh token: the cookie follows it.
+          return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
+        } catch {
+          return error(401, 'no-session', [clearCookie()]);
+        }
+      }
+      case 'logout': {
+        const refreshToken = readCookie(event);
+        if (refreshToken) await options.cognito.revoke(refreshToken).catch(() => undefined);
+        return json(200, {}, [clearCookie()]);
+      }
+      case 'session': {
+        if (!options.allowSessionImport) return error(404, 'not-found');
+        const body = parseBody(event);
+        const refreshToken = body?.['refreshToken'];
+        if (typeof refreshToken !== 'string' || !refreshToken) return error(400, 'invalid-request');
+        try {
+          // Proves the token is valid for this client before keeping it.
+          const tokens = await options.cognito.refresh(refreshToken);
+          return json(200, publicTokens(tokens), [setCookie(tokens.refreshToken ?? refreshToken)]);
+        } catch {
+          return error(401, 'no-session');
+        }
+      }
+      default:
+        return error(404, 'not-found');
+    }
+  };
+}
