@@ -2,7 +2,7 @@
   "modulo": "01-identidade-e-familia",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-14T01:59:28",
+  "atualizado": "2026-12-14T02:03:47",
   "comparacoes": [
     {
       "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -8291,8 +8291,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:03"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:28"
     },
     {
       "arquivo": "web-familia-admin-expanded-escuro.png",
@@ -8337,8 +8337,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:04"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:29"
     },
     {
       "arquivo": "web-familia-admin-large-escuro.png",
@@ -8383,8 +8383,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:05"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:31"
     },
     {
       "arquivo": "web-familia-admin-medium-escuro.png",
@@ -8429,8 +8429,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:06"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:32"
     },
     {
       "arquivo": "web-familia-renomear-compact-escuro.png",
@@ -9188,8 +9188,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:27"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:33"
     },
     {
       "arquivo": "web-sobre-faq-aberta-medium.png",
@@ -9211,8 +9211,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:29"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:35"
     },
     {
       "arquivo": "web-sobre-faq-compact.png",
@@ -9234,8 +9234,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:30"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:36"
     },
     {
       "arquivo": "web-sobre-faq-medium.png",
@@ -9257,8 +9257,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:31"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:37"
     },
     {
       "arquivo": "web-sobre-inicio-compact.png",
@@ -9271,17 +9271,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "prototipo_img": "proto-SobreApp-inicio-compact-light-web.png",
       "diff_img": "diff-web-sobre-inicio-compact.png",
-      "ssim": 0.9707,
-      "layout": 0.9971,
+      "ssim": 0.9702,
+      "layout": 0.9968,
       "cor": 0.9997,
-      "conteudo": 0.3502,
-      "aderencia": 0.9844,
+      "conteudo": 0.3509,
+      "aderencia": 0.9841,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:32"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:38"
     },
     {
       "arquivo": "web-sobre-inicio-medium.png",
@@ -9294,8 +9294,8 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "prototipo_img": "proto-SobreApp-inicio-medium-light-web.png",
       "diff_img": "diff-web-sobre-inicio-medium.png",
-      "ssim": 0.975,
-      "layout": 0.9978,
+      "ssim": 0.9752,
+      "layout": 0.9976,
       "cor": 0.998,
       "conteudo": 0.2615,
       "aderencia": 0.9865,
@@ -9303,8 +9303,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:33"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:40"
     },
     {
       "arquivo": "web-sobre-licenca-detalhe-compact.png",
@@ -9326,8 +9326,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:34"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:41"
     },
     {
       "arquivo": "web-sobre-licenca-detalhe-medium.png",
@@ -9349,8 +9349,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:36"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:42"
     },
     {
       "arquivo": "web-sobre-licencas-compact.png",
@@ -9372,8 +9372,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:37"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:43"
     },
     {
       "arquivo": "web-sobre-licencas-medium.png",
@@ -9395,8 +9395,54 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:38"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:45"
+    },
+    {
+      "arquivo": "web-sobre-licencas-sem-conexao-compact.png",
+      "plataforma": "web",
+      "roteiro": "sobre-licencas-sem-conexao",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
+      "prototipo_img": "proto-SobreApp-licencas-compact-light-web.png",
+      "diff_img": "diff-web-sobre-licencas-sem-conexao-compact.png",
+      "ssim": 0.963,
+      "layout": 0.9971,
+      "cor": 0.9998,
+      "conteudo": 0.6469,
+      "aderencia": 0.9806,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:45"
+    },
+    {
+      "arquivo": "web-sobre-licencas-sem-conexao-medium.png",
+      "plataforma": "web",
+      "roteiro": "sobre-licencas-sem-conexao",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
+      "prototipo_img": "proto-SobreApp-licencas-medium-light-web.png",
+      "diff_img": "diff-web-sobre-licencas-sem-conexao-medium.png",
+      "ssim": 0.9554,
+      "layout": 0.9929,
+      "cor": 0.9992,
+      "conteudo": 0.4864,
+      "aderencia": 0.9754,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:45"
     },
     {
       "arquivo": "web-sobre-sem-conexao-compact.png",
@@ -9409,17 +9455,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "prototipo_img": "proto-SobreApp-semConexao-compact-light-web.png",
       "diff_img": "diff-web-sobre-sem-conexao-compact.png",
-      "ssim": 0.978,
-      "layout": 0.9978,
+      "ssim": 0.9775,
+      "layout": 0.9976,
       "cor": 0.9995,
-      "conteudo": 0.4658,
-      "aderencia": 0.9882,
+      "conteudo": 0.4664,
+      "aderencia": 0.9879,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:39"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:46"
     },
     {
       "arquivo": "web-sobre-sem-conexao-medium.png",
@@ -9432,8 +9478,8 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "prototipo_img": "proto-SobreApp-semConexao-medium-light-web.png",
       "diff_img": "diff-web-sobre-sem-conexao-medium.png",
-      "ssim": 0.9801,
-      "layout": 0.9982,
+      "ssim": 0.9802,
+      "layout": 0.9981,
       "cor": 0.9983,
       "conteudo": 0.3277,
       "aderencia": 0.9892,
@@ -9441,8 +9487,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "755b6091",
-      "comparado_em": "2026-12-13T23:21:40"
+      "sha": "ed9e3029",
+      "comparado_em": "2026-12-14T02:03:47"
     },
     {
       "arquivo": "web-termos-compact-escuro.png",

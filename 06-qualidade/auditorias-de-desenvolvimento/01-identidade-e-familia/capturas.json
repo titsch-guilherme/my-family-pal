@@ -7868,9 +7868,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:02:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:10",
       "origem": "playwright"
     },
     {
@@ -7914,9 +7914,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:02:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:16",
       "origem": "playwright"
     },
     {
@@ -7960,9 +7960,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:02:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:18",
       "origem": "playwright"
     },
     {
@@ -8006,9 +8006,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 42365); localhost:3300: servidor desta worktree (pid 42364)",
-      "sha": "755b6091",
-      "capturado_em": "2026-12-13T18:02:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:13",
       "origem": "playwright"
     },
     {
@@ -8779,9 +8779,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:37",
       "origem": "playwright"
     },
     {
@@ -8800,9 +8800,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:41",
       "origem": "playwright"
     },
     {
@@ -8822,9 +8822,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:29",
       "origem": "playwright"
     },
     {
@@ -8844,9 +8844,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:33",
       "origem": "playwright"
     },
     {
@@ -8870,9 +8870,9 @@
       "tema": "claro",
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:22",
       "origem": "playwright"
     },
     {
@@ -8896,9 +8896,9 @@
       "tema": "claro",
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:12:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:26",
       "origem": "playwright"
     },
     {
@@ -8917,9 +8917,9 @@
       "tema": "claro",
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:13:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:57",
       "origem": "playwright"
     },
     {
@@ -8938,9 +8938,9 @@
       "tema": "claro",
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:13:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:03:02",
       "origem": "playwright"
     },
     {
@@ -8964,9 +8964,9 @@
       "tema": "claro",
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:13:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:45",
       "origem": "playwright"
     },
     {
@@ -8990,9 +8990,51 @@
       "tema": "claro",
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:13:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:02:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licencas-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
+      "roteiro": "sobre-licencas-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:03:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licencas-sem-conexao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
+      "roteiro": "sobre-licencas-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:03:19",
       "origem": "playwright"
     },
     {
@@ -9002,20 +9044,22 @@
       "tela": "SobreApp",
       "estado": "semConexao",
       "rfs": [
+        "RF-IDF-SOBRE-002",
         "RF-IDF-SOBRE-003",
         "RF-IDF-SOBRE-005"
       ],
       "criterios": [
+        "RF-IDF-SOBRE-002:C04",
         "RF-IDF-SOBRE-003:C05",
         "RF-IDF-SOBRE-005:C04"
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:14:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:03:06",
       "origem": "playwright"
     },
     {
@@ -9025,20 +9069,22 @@
       "tela": "SobreApp",
       "estado": "semConexao",
       "rfs": [
+        "RF-IDF-SOBRE-002",
         "RF-IDF-SOBRE-003",
         "RF-IDF-SOBRE-005"
       ],
       "criterios": [
+        "RF-IDF-SOBRE-002:C04",
         "RF-IDF-SOBRE-003:C05",
         "RF-IDF-SOBRE-005:C04"
       ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 45925)",
-      "sha": "99141c05",
-      "capturado_em": "2026-12-13T20:17:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7838)",
+      "sha": "ed9e3029",
+      "capturado_em": "2026-12-13T21:03:11",
       "origem": "playwright"
     },
     {
@@ -9118,5 +9164,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T20:46:10"
+  "atualizado": "2026-12-13T21:03:19"
 }
