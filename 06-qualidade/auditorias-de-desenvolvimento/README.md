@@ -22,6 +22,8 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
 ├── .gitignore                      ignora */_local/
 ├── _ferramentas/
 │   ├── auditar-prototipo.cjs       testa o gabarito antes do código: cada tela × estado × tamanho (Playwright; sobe o próprio servidor)
+│   ├── estrutura-prototipo.cjs     extrai o que cada tela desenha por estado e tamanho (da árvore de trabalho ou de um commit)
+│   ├── consistencia_prototipo.py   compara a estrutura com a base: mudança parcial × escopo do RF e da capacidade
 │   ├── auditoria_dev.py            pronto [--carimbar] | pacote | pre-voo | testes | capturas | registrar-captura | importar-capturas | ligar | specs | auditar | gate [--fechamento] (só biblioteca padrão)
 │   ├── comparar-design.cjs         aderência de cada captura ao protótipo aprovado (Playwright)
 │   ├── capturar-web.cjs            capturas do web-app com Playwright, pelo roteiro; recusa servidor que não é desta worktree
@@ -31,6 +33,7 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
     ├── config.json                 suítes do módulo (comando, pasta, requisitos da máquina, pasta de capturas), aderencia_minima, telas_por_plataforma e adiamentos
     ├── roteiro-de-captura.json     o que capturar: tela, estado, RFs, critérios, rota e passos no web, como chegar nos apps
     ├── auditoria-prototipo.json    GERADO por auditar-prototipo.cjs: achados por tela e textos fora do catálogo
+    ├── consistencia-prototipo.json GERADO por `auditoria_dev.py consistencia`: achados e a tabela por tamanho de cada tela
     ├── prontidao.json              GERADO por `pronto`: o que falta para o código começar
     ├── pacote.json                 GERADO por `pronto --carimbar`: hash de cada input e as mudanças classificadas depois
     ├── aderencia-design.json       GERADO: nota de aderência de cada captura ao protótipo
@@ -112,6 +115,7 @@ O G0 compara o app com o protótipo. Se o protótipo tem defeito, as três plata
 
 ```sh
 node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py consistencia <modulo>      # mudança parcial × escopo do RF e da capacidade
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>              # sai com 1 se falta algo
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> --carimbar   # grava pacote.json
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo>              # durante o código: algum input mudou sem classe?

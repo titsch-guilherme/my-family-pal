@@ -178,6 +178,10 @@
                               "maximum": 3,
                               "multipleOf": 0.25,
                               "minimum": 0.5
+                            },
+                            "manual": {
+                              "type": "boolean",
+                              "description": "Porção ajustada à mão (RF-ALI-CARDAPIO-004 C02): fica quando a refeição é recalculada (DEC-104)."
                             }
                           },
                           "required": [
@@ -339,7 +343,24 @@
                     "description": "1 a 200 caracteres, sem espaços nas pontas."
                   },
                   "minItems": 0,
-                  "maxItems": 20
+                  "maxItems": 20,
+                  "description": "Códigos que o cliente escreve com o catálogo (DEC-104): no-targets, no-recipes:<refeição>, repeated-recipes, restrictions:<allergen:x|diet:y>,..., coverage:<memberId>:<data>:<macro>:<%>."
+                },
+                "includeLateSnack": {
+                  "type": "boolean",
+                  "description": "O cardápio planeja o lanche da noite (RN-ALI-CARDAPIO-003) (DEC-104)."
+                },
+                "approvedAt": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Quando foi aprovado; null em rascunho (DEC-104)."
                 }
               },
               "required": [

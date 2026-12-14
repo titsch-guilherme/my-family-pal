@@ -66,4 +66,8 @@ export class MemoryCodeRequestCounter implements CodeRequestCounter {
     this.hits.set(id, next);
     return next;
   }
+
+  async count(key: string, windowStart: Date): Promise<number> {
+    return this.hits.get(`${key}#${windowStart.getTime()}`) ?? 0;
+  }
 }

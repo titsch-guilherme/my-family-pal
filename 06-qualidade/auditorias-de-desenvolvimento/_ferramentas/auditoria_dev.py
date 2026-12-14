@@ -26,6 +26,7 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
         --plataforma and|ios|web --tela <Tela> [--estado <estado>] --rfs RF-..,RF-.. [--criterios C01,..] [--tamanho compact] [--descricao "..."]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo> [--publicar <pasta>]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pre-voo <modulo>
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py consistencia <modulo> [--base <ref>]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> [--carimbar]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo> [--registrar <item> --classe mecanica|decisao --ref DIV-NNN|DEC-NNN]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py ligar <modulo> [--aplicar --evidencia "PR ...#NN"]
@@ -39,9 +40,17 @@ a partir dos testes executados que citam o RF e o cenário. `specs` propõe o st
 todos os critérios provados. `gate --fechamento` é o portão do módulo inteiro: todos os RFs completos, ou adiados com
 decisão registrada.
 
+`consistencia` compara o que cada protótipo do módulo desenha em cada estado e tamanho (`estrutura-prototipo.cjs`) com
+a base (o merge-base com `origin/main`, ou `--base`): uma mudança parcial de layout que ficou para trás noutro tamanho
+do mesmo estado, noutro estado ou noutra tela da mesma capacidade, um texto de cenário que saiu de todos os protótipos,
+o protótipo irmão do roteiro (`design_por_tamanho`) que não mostra o que a tela mostra, e a navegação e o ActionDock
+fora do que `adaptatividade.md` pede para o tamanho. Grava `consistencia-prototipo.json` (versionado), com a tabela de
+navegação, painéis, grade e dock por tamanho de cada tela. Achado que é intenção do responsável:
+`consistencia.aceitos` na config.json, `[{"tela", "checagem", "contem", "motivo", "decisao": "DEC-NNN"}]`.
+
 `pronto` é o critério para começar o código de um módulo (DEC-053; AGENTS.md, seção 7, regra 20): passa só com os
-RFs prontos, a auditoria do protótipo (`auditar-prototipo.cjs`) sem bloqueio e feita sobre os protótipos atuais, todo
-texto visível no catálogo, a matriz cenário → estado → item do roteiro completa, os dados de exemplo do módulo válidos
+RFs prontos, a auditoria do protótipo (`auditar-prototipo.cjs`) sem bloqueio e feita sobre os protótipos atuais, a
+consistência dos protótipos (`consistencia`) sem bloqueio, todo texto visível no catálogo, a matriz cenário → estado → item do roteiro completa, os dados de exemplo do módulo válidos
 contra o contrato, as specs geradas, a tabela do que é nativo e nenhuma divergência aberta. Com `--carimbar`, grava
 `pacote.json`: o carimbo dos inputs com que o código começa. `pacote` compara os inputs com o carimbo; o que mudou
 precisa de classe (`mecanica` ou `decisao`) e referência, e o `gate` bloqueia mudança sem classe.
@@ -1616,6 +1625,144 @@ def cmd_pre_voo(a) -> None:
         sys.exit(1)
 
 
+# ------------------------------------------------------------------ consistência dos protótipos (mudança parcial × escopo)
+
+ESTRUTURA_JS = f"{PASTA}/_ferramentas/estrutura-prototipo.cjs"
+CONSISTENCIA_PY = f"{PASTA}/_ferramentas/consistencia_prototipo.py"
+# Mudança nestes caminhos muda o desenho de todas as telas: a base é extraída para o módulo inteiro.
+DESIGN_COMPARTILHADO = (f"{TELAS_DIR}/_compartilhado", "05-design/design-system/componentes/mfp-components.css", "05-design/design-system/tokens")
+
+
+def _consistencia():
+    spec = importlib.util.spec_from_file_location("consistencia_prototipo", os.path.join(R, CONSISTENCIA_PY))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def escopo_das_telas(ctx: dict) -> dict[str, dict]:
+    """tela → RFs que a citam, capacidades desses RFs e as outras telas das mesmas capacidades."""
+    por_cap: dict[str, set[str]] = {}
+    out: dict[str, dict] = {}
+    for r in ctx["rfs"]:
+        for t in r["telas"]:
+            por_cap.setdefault(r["cap"], set()).add(t["nome"])
+            e = out.setdefault(t["nome"], {"rfs": [], "capacidades": []})
+            e["rfs"].append(r["id"])
+            if r["cap"] not in e["capacidades"]:
+                e["capacidades"].append(r["cap"])
+    for nome, e in out.items():
+        e["telas"] = sorted({t for c in e["capacidades"] for t in por_cap[c]} - {nome})
+    return out
+
+
+def irmaos_do_roteiro(mod: str) -> list[dict]:
+    """Pares que o roteiro declara em `design_por_tamanho`: noutro tamanho a tela segue outro protótipo aprovado."""
+    out = []
+    for i in roteiro(mod).get("capturas", []):
+        dpt = i.get("design_por_tamanho") or {}
+        for z, v in dpt.items():
+            b = (v.get("tela") or i.get("tela", ""), v.get("estado") or i.get("estado") or "")
+            if b != (i.get("tela", ""), i.get("estado") or ""):
+                out.append({"item": i["id"], "a": (i.get("tela", ""), i.get("estado") or ""), "b": b, "tamanho": z, "cobertos": sorted(dpt),
+                            "navegacao": bool(v.get("navegacao"))})
+    return out
+
+
+def textos_dos_cenarios(ctx: dict) -> dict[str, list[tuple[str, str, str]]]:
+    """tela → [(RF, Cnn, texto entre aspas no cenário)] dos RFs que citam a tela."""
+    out: dict[str, list] = {}
+    for r in ctx["rfs"]:
+        if not r["telas"]:
+            continue
+        for n, (_, corpo) in enumerate(val.cenarios_texto(r["rf"].get("historia", "")), 1):
+            for linha in corpo.splitlines():
+                if linha.count('"') % 2:
+                    continue
+                for q in re.findall(r'"([^"]+)"', linha):
+                    q = " ".join(q.split())
+                    if len(q) >= 4 and (q[0].isupper() or q[0].isdigit()) and "@" not in q:
+                        for t in r["telas"]:
+                            out.setdefault(t["nome"], []).append((r["id"], f"C{n:02d}", q))
+    return out
+
+
+def _extrair_estrutura(mod: str, saida: str, ref: str = "", telas: list[str] | None = None) -> dict:
+    cmd = ["node", os.path.join(R, ESTRUTURA_JS), mod, "--saida", os.path.join(R, saida)]
+    if ref:
+        cmd += ["--ref", ref]
+    if telas is not None:
+        cmd += ["--telas", ",".join(telas)]
+    v = subprocess.run(cmd, cwd=R, capture_output=True, text=True)
+    if v.returncode:
+        sys.exit(f"estrutura-prototipo.cjs falhou: {(v.stdout + v.stderr).strip()[-400:]}")
+    return ler_json(saida, {"telas": {}})
+
+
+def _telas_mudadas(base: str, telas: dict[str, dict]) -> list[str] | None:
+    """Telas cujo protótipo difere da base. None = tudo (mudou CSS ou runtime compartilhado)."""
+    if subprocess.run(["git", "diff", "--quiet", base, "--", *DESIGN_COMPARTILHADO], cwd=R).returncode:
+        return None
+    out = []
+    for nome, t in telas.items():
+        antes = subprocess.run(["git", "show", f"{base}:{t['prototipo']}"], cwd=R, capture_output=True)
+        if antes.returncode == 0 and hashlib.sha256(antes.stdout).hexdigest()[:16] != _hash_arquivo(t["prototipo"]):
+            out.append(nome)
+    return sorted(out)
+
+
+def consistencia(mod: str, ctx: dict, base: str) -> dict:
+    cp = _consistencia()
+    cfg = config(mod)
+    local = f"{pasta_mod(mod)}/{LOCAL}/consistencia"
+    head = _extrair_estrutura(mod, f"{local}/head.json")
+    telas = {n: {"prototipo": t["prototipo"]} for n, t in head["telas"].items()}
+    mudadas = _telas_mudadas(base, telas) if base else []
+    antes = None
+    if base and (mudadas is None or mudadas):
+        antes = _extrair_estrutura(mod, f"{local}/base.json", base, mudadas)
+    esc_ = escopo_das_telas(ctx)
+    res = cp.Analise(head, antes, esc_, irmaos_do_roteiro(mod), textos_dos_cenarios(ctx)).tudo()
+    achados, aceitos = cp.aplicar_aceitos(res["achados"], (cfg.get("consistencia") or {}).get("aceitos", []))
+    saida = {"modulo": mod, "sha": sha_atual(), "base": base, "gerado_em": agora(), "telas": {}, "escopo": {}, "achados": achados, "aceitos": aceitos}
+    for nome, t in sorted(head["telas"].items()):
+        saida["telas"][nome] = {"hash": t["hash"], "por_tamanho": res["por_tamanho"].get(nome, {}), "mudou": res["mudou"].get(nome, {})}
+    for nome in sorted(res["mudou"]):
+        e = esc_.get(nome, {"rfs": [], "capacidades": [], "telas": []})
+        saida["escopo"][nome] = {"rfs": e["rfs"], "capacidades": e["capacidades"],
+                                 "telas_sem_mudanca": [t for t in e["telas"] if t not in res["mudou"]]}
+    saida["resumo"] = {"telas": len(head["telas"]), "celulas": sum(len(t["celulas"]) for t in head["telas"].values()),
+                       "telas_mudadas": len(res["mudou"]), "bloqueios": sum(1 for a in achados if a["bloqueia"]),
+                       "conferir": sum(1 for a in achados if not a["bloqueia"]), "aceitos": len(aceitos)}
+    return saida
+
+
+def cmd_consistencia(a) -> None:
+    """Consistência dos protótipos do módulo: mudança parcial contra o escopo do RF e da capacidade. Sai com 1 se bloqueia."""
+    mod = rr.resolver_modulo(a.modulo)
+    base = "" if a.sem_base else (a.base or git("merge-base", "HEAD", "origin/main").strip())
+    res = consistencia(mod, esp.contexto(mod), base)
+    gravar_json(f"{pasta_mod(mod)}/consistencia-prototipo.json", res)
+    rs = res["resumo"]
+    print(f"Consistência dos protótipos — {mod} @ {res['sha']}" + (f" (base {base[:9]})" if base else " (sem base: só regras e irmãos)")
+          + f": {rs['telas']} telas, {rs['celulas']} células, {rs['telas_mudadas']} tela(s) mudaram")
+    for nome, e in res["escopo"].items():
+        mud = res["telas"][nome]["mudou"]
+        print(f"\n  {nome}: mudou em {len(mud)} estado(s) ({', '.join(f'{k}@' + '/'.join(v) for k, v in list(mud.items())[:4])}{'…' if len(mud) > 4 else ''})")
+        print(f"     escopo: {len(e['rfs'])} RF(s) em {', '.join(e['capacidades']) or '—'}; telas do escopo sem mudança: {', '.join(e['telas_sem_mudanca']) or 'nenhuma'}")
+    for titulo, bloqueia in (("Bloqueiam", True), ("Para conferir", False)):
+        itens = [x for x in res["achados"] if x["bloqueia"] is bloqueia]
+        if itens:
+            print(f"\n  {titulo} ({len(itens)}):")
+            for x in itens:
+                print(f"    {'✗' if bloqueia else '!'} [{x['checagem']}] {x['tela']}: {x['detalhe'][:420]}")
+    print(f"\n{rs['bloqueios']} bloqueio(s), {rs['conferir']} para conferir, {rs['aceitos']} aceito(s) com decisão. "
+          f"Achado que é intenção do responsável: `consistencia.aceitos` na config.json, com a DEC.")
+    print(f"Gravado: {pasta_mod(mod)}/consistencia-prototipo.json")
+    if rs["bloqueios"]:
+        sys.exit(1)
+
+
 # ------------------------------------------------------------------ pronto: o pacote de implementação fechado (DEC-053)
 
 DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
@@ -1915,6 +2062,23 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
                     b.append(f"{nome}: achado aceito sem decisão registrada ({a_.get('decisao') or 'sem DEC'})")
     secao("prototipo", "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)", b,
           resumo="" if ap is None else f"{ap['resumo']['renderizacoes']} renderizações em {ap['resumo']['telas']} telas")
+
+    # 2b. Consistência dos protótipos: mudança parcial contra o escopo do RF e da capacidade
+    cp = ler_json(f"{pasta_mod(mod)}/consistencia-prototipo.json", None)
+    b, w = [], []
+    if cp is None:
+        b.append(f"consistência dos protótipos não rodada: `python3 -I {PASTA}/_ferramentas/auditoria_dev.py consistencia {mod}`")
+    else:
+        velhas = sorted(n for n, t in telas.items() if (cp["telas"].get(n) or {}).get("hash") != _hash_arquivo(t["prototipo"]))
+        if velhas:
+            b.append(f"a consistência dos protótipos é anterior ao protótipo atual de: {', '.join(velhas)} (rode de novo)")
+        for a_ in cp["achados"]:
+            (b if a_["bloqueia"] else w).append(f"{a_['tela']} [{a_['checagem']}] {a_['detalhe']}")
+        for a_ in cp.get("aceitos", []):
+            if a_.get("decisao") not in decisoes_registradas():
+                b.append(f"{a_['tela']}: achado de consistência aceito sem decisão registrada ({a_.get('decisao') or 'sem DEC'})")
+    secao("consistencia", "Protótipos: consistência entre tamanhos, estados e telas da capacidade", b, w[:8],
+          "" if cp is None else f"{cp['resumo']['celulas']} células em {cp['resumo']['telas']} telas")
 
     # 3. Textos
     grupos, regras = pre_voo(mod, ctx)
@@ -2272,6 +2436,11 @@ def main() -> None:
     pv.add_argument("modulo")
     pv.add_argument("--estrito", action="store_true", help="sai com erro se houver item a decidir")
     pv.set_defaults(f=cmd_pre_voo)
+    cs = sub.add_parser("consistencia", help="protótipos: mudança parcial contra o escopo do RF e da capacidade (sai com 1 se bloqueia)")
+    cs.add_argument("modulo")
+    cs.add_argument("--base", help="ref do git com os protótipos de antes da mudança (padrão: merge-base com origin/main)")
+    cs.add_argument("--sem-base", action="store_true", help="só as checagens que não comparam com a base (irmãos e regras por tamanho)")
+    cs.set_defaults(f=cmd_consistencia)
     lg = sub.add_parser("ligar", help="propõe as linhas cenário × componente que faltam no registro, pelos testes executados")
     lg.add_argument("modulo")
     lg.add_argument("--aplicar", action="store_true", help="escreve as linhas (e a execução, se preciso) nos registros")

@@ -22,9 +22,20 @@ Um módulo (`01-identidade-e-familia`) ou uma lista de telas. Sem argumento, per
    - **Protótipos irmãos:** o mesmo conteúdo em duas telas (FamiliaAdaptativa contra PerfilAdulto, MembroPendente e Dependente; Convite do celular contra o do web) mostra os mesmos campos, textos, regras de privacidade e tom de avatar? Qual vale em cada tamanho está decidido (DEC-002)?
    - **Dados de exemplo:** nomes, datas ("hoje" = 8 de dezembro) e ids iguais em todos os protótipos do módulo.
 3. **Atualizar** cada protótipo **uma vez para as três plataformas**, na casa dele (`.dc.html` e README: estados, tamanhos, requisitos). Mantenha em `3-aprovado` enquanto houver threads comparando com o caminho, e diga isso no resumo; caso contrário, `design_status.py` volta para `2-em-revisao`.
-4. **Rodada de reaprovação** só com o que mudou: `/revisar-requisito <modulo>`, entregue com `/preparar-revisao` (caminho absoluto e servidor no Mac).
-5. **Avisar** as threads de plataforma, com a branch e o SHA, e pedir que tragam com `/merge-seguro` depois do merge na branch de integração (ferramenta primeiro). Não circule por cherry-pick.
-6. Decisões do responsável na reaprovação viram `DEC-NNN` no mesmo turno.
+4. **Consistência antes da leitura humana.** Depois de mexer em qualquer protótipo, e antes de preparar a rodada, rode na branch da mudança:
+
+   ```sh
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py consistencia <modulo>
+   ```
+
+   O comando compara cada tela, em cada estado e nos quatro tamanhos, com a base (o merge-base com `origin/main`; `--base <ref>` para outra). Vale sobretudo para **mudança parcial de layout** (o responsável pede uma parte): ele mostra o escopo inteiro (RFs e capacidades que citam a tela, telas do escopo que não mudaram) e o que ficou para trás.
+   - **Bloqueia:** bloco, ordem ou texto que mudou num tamanho e não nos outros do mesmo estado; protótipo irmão do roteiro (`design_por_tamanho`) que ficou como era ou não mostra o que a tela mostra; texto citado num cenário que saiu de todos os protótipos; navegação ou ActionDock fora do que o tamanho pede. Corrija o protótipo (leve a mudança às outras células) e rode de novo.
+   - **Para conferir:** o mesmo bloco que continua como era em outro estado ou em outra tela da capacidade. Decida item por item: é a mesma coisa (leve a mudança) ou é diferente de propósito.
+   - **Diferença que é intenção do responsável** (só no celular, só nesse estado): não contorne. Leve no lote de decisões; com a `DEC-NNN`, registre em `consistencia.aceitos` na `config.json` da auditoria do módulo (`tela`, `checagem`, `contem`, `motivo`, `decisao`).
+   - No resumo da rodada, inclua uma seção "O que a máquina achou": os achados para conferir e a tabela por tamanho (navegação, painéis, grade, dock) das telas que mudaram, de `consistencia-prototipo.json`. O responsável lê só o que sobrou.
+5. **Rodada de reaprovação** só com o que mudou: `/revisar-requisito <modulo>`, entregue com `/preparar-revisao` (caminho absoluto e servidor no Mac).
+6. **Avisar** as threads de plataforma, com a branch e o SHA, e pedir que tragam com `/merge-seguro` depois do merge na branch de integração (ferramenta primeiro). Não circule por cherry-pick.
+7. Decisões do responsável na reaprovação viram `DEC-NNN` no mesmo turno.
 
 ## Fechar o pacote de implementação (antes do código de um módulo)
 
@@ -32,11 +43,12 @@ Esta skill é a dona do pacote (`AGENTS.md`, seção 7, regras 20 e 21). O módu
 
 ```sh
 node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo>      # testa o gabarito: estado × tamanho
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py consistencia <modulo>      # mudança parcial × escopo do RF e da capacidade
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> --carimbar   # quando passar
 ```
 
-1. **Auditoria do protótipo** sem bloqueio. Controle nativo do navegador vira componente do design system (ou entra em `nativos` com decisão); ícone sem tamanho, vazamento e classe inexistente se corrigem no protótipo.
+1. **Auditoria e consistência do protótipo** sem bloqueio, as duas feitas sobre os protótipos atuais (consistência: passo 4 acima). Controle nativo do navegador vira componente do design system (ou entra em `nativos` com decisão); ícone sem tamanho, vazamento e classe inexistente se corrigem no protótipo.
 2. **Catálogo de textos**: cada texto de `textos_fora` em `auditoria-prototipo.json` vira chave pt-BR e en-US, ou é dado de exemplo e passa a vir do arquivo de dados. Declare `catalogo_destinos` na config.
 3. **Dados de exemplo do módulo** em `01-requisitos-funcionais/_artefatos/dados-de-exemplo/<modulo>.json`: `data_de_referencia` e uma resposta por consulta do contrato, no formato do contrato (`respostas.<Query>[].result`). Os protótipos e os adaptadores simulados das três plataformas leem os mesmos valores. Valor calculado cita a regra (`RN-…`) que o calcula.
 4. **Matriz**: cada cenário de RF com tela ganha um item no roteiro com `criterios` (`C03`, ou `RF-…:C03`), ou uma entrada em `cenarios_sem_estado` com motivo; cada estado do protótipo ganha item ou entra em `estados_sem_captura`.

@@ -148,7 +148,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
     await expect(withTestAccountKey(config, async () => 'curta')).rejects.toThrow(/at least 32/);
     // Local e teste não leem segredo nenhum.
     expect(await withTestAccountKey(testConfig, async () => { throw new Error('não deve ler'); })).toBe(testConfig);
-    const container = await createLocalContainer({ ...testConfig, testAccounts: { key: '', keySecretId: 'arn:secret', directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token } });
+    const container = await createLocalContainer({ ...testConfig, testAccounts: { key: '', keySecretId: 'arn:secret', directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token, open: async (sealed) => sealed } });
     expect(() => buildApp(container)).toThrow(/not loaded/);
   });
 
@@ -157,7 +157,7 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
     const aws = {
       repo: new MemoryIdentityRepository(),
       idempotencyStore: new InMemoryIdempotencyStore(),
-      sealer: { seal: async (token: string) => token },
+      sealer: { seal: async (token: string) => token, open: async (sealed: string) => sealed },
       passwordAccounts: new MemoryPasswordAccounts(),
       codeRequestCounter: new MemoryCodeRequestCounter(),
     };
