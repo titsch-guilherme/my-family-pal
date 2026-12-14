@@ -33,6 +33,15 @@ Cenário: Sem conta de serviço
   Então a API não emite chave fixa nem token sem um operador por trás
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Token do operador | — | admin, mcp | — | — |
+| C02 Sem token | — | ali, id-fam, sau | — | — |
+| C03 Token das famílias | — | ali, id-fam, sau | — | — |
+| C04 Sem conta de serviço | ali, id-fam, sau | — | — | — |
+
 ### RF-BKO-API-002 — Consultar usuários, famílias e dados dos membros pela API
 
 **Como** operadora, **quero** ler pela API o mesmo que vejo nas fichas, **para** automatizar diagnósticos e relatórios de atendimento.
@@ -56,6 +65,15 @@ Cenário: Revelado
   Dado que "Bia" revelou os dados de "Marina" há 5 minutos
   Então o script recebe os valores da meta
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ficha da família | — | id-fam, ali, sau | — | — |
+| C02 Motivo obrigatório | id-fam | id-fam, ali, sau | — | — |
+| C03 Dado sensível escondido | ali | ali | — | — |
+| C04 Revelado | — | ali | — | — |
 
 ### RF-BKO-API-003 — Gerir o cardápio de uma família pela API
 
@@ -82,6 +100,15 @@ Cenário: Regra do domínio recusa
   Então recebe 422 com o mesmo motivo que o app daria
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ler o cardápio | — | ali | — | — |
+| C02 Trocar uma refeição | ali | ali | — | — |
+| C03 Gerar de novo | — | ali | — | — |
+| C04 Regra do domínio recusa | ali | ali | — | — |
+
 ### RF-BKO-API-004 — Gerir as receitas de uma família pela API
 
 **Como** operadora, **quero** criar, corrigir e excluir receitas de uma família pela API, **para** ajudar quem não consegue cadastrar sozinho.
@@ -101,6 +128,14 @@ Cenário: Excluir
   Quando o script exclui uma receita com motivo
   Então valem as mesmas regras de exclusão do módulo 02 e o efeito fica na trilha
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Corrigir ingrediente | — | ali | — | — |
+| C02 Criar receita em nome da equipe | — | ali | — | — |
+| C03 Excluir | ali | ali | — | — |
 
 ### RF-BKO-API-005 — Gerir alimentos, metas e restrições pela API
 
@@ -123,6 +158,14 @@ Cenário: Dependente
   Então a alteração vale como se um responsável a tivesse feito, com o autor "Equipe My Family Pal"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Corrigir um alimento da família | ali | ali | — | — |
+| C02 Meta de macros pede revelação | — | ali | — | — |
+| C03 Dependente | — | ali | — | — |
+
 ### RF-BKO-API-006 — Executar as ações de família pela API
 
 **Como** operadora, **quero** fazer pela API tudo o que os botões da ficha fazem, **para** automatizar atendimentos repetitivos.
@@ -138,6 +181,13 @@ Cenário: Irreversível pela API
   Quando o script chama "AdminRemoveMember"
   Então a API responde 401 com "reauth_required" até "Bia" usar a passkey no navegador
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Bloquear pela API | — | id-fam, mcp | — | — |
+| C02 Irreversível pela API | — | id-fam | — | — |
 
 ### RF-BKO-API-007 — Contrato publicado e versionado
 
@@ -159,6 +209,14 @@ Cenário: Sem documento público
   Então é levado ao login do backoffice
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Documento do contrato | — | admin | admin | admin | — |
+| C02 Mudança incompatível | ali, id-fam, sau, mcp | — | — | — | teste de contrato compara o schema publicado com o anterior |
+| C03 Sem documento público | — | admin | — | admin | — |
+
 ### RF-BKO-API-008 — Erros, limites e repetição segura
 
 **Como** desenvolvedor de uma integração, **quero** erros previsíveis e repetição segura, **para** que uma falha de rede não duplique uma alteração.
@@ -177,6 +235,14 @@ Cenário: Limite de chamadas
 Cenário: Formato de erro
   Então todo erro vem no formato de problema (tipo, título, código, detalhe e id de correlação)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Repetição com a mesma chave | — | ali, id-fam, sau | — | — |
+| C02 Limite de chamadas | — | ali, id-fam, sau | — | — |
+| C03 Formato de erro | ali, id-fam, sau | ali, id-fam, sau | — | — |
 
 ### RF-BKO-API-009 — Gerir treinos e objetivos de um membro pela API
 
@@ -197,3 +263,12 @@ Cenário: Sem revelação
 Cenário: Histórico de treinos não é editável
   Então a API não altera sessões de treino já registradas pelo membro, só as lê
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Corrigir um treino do plano | sau | sau | — | — |
+| C02 Sem revelação | — | sau | — | — |
+| C03 Histórico de treinos não é editável | sau | sau | — | — |
+

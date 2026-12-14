@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T14:20:01",
+  "atualizado": "2026-12-13T19:09:18",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -2177,6 +2177,12 @@
         "em": "2026-12-13T13:50:55",
         "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggy5sSFgMb53R3DwMnNkJcF9j), 2026-12-13 18:50 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-13-r03",
+      "gerada_em": "2026-12-13T19:09:17",
+      "itens": 177,
+      "registrada_em": null
     }
   ],
   "auditorias": [
