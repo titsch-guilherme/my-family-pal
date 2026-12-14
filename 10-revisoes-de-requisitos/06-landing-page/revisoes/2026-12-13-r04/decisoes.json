@@ -1,0 +1,347 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "06-landing-page",
+  "rodada": "2026-12-13-r04",
+  "gerado_em": "2026-12-13T19:10:20",
+  "exportado_em": "2026-12-14T00:12:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 00:12 UTC (\"Aprovado\", em resposta às rodadas de casos de teste dos módulos 00 a 07).",
+  "itens": {
+    "CT:RF-LND-COOKIES-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb5bb9425895cbdc",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-001 · casos de teste",
+      "titulo": "Aviso de cookies na primeira visita"
+    },
+    "CT:RF-LND-COOKIES-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66180016db9f8f27",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-002 · casos de teste",
+      "titulo": "Aceitar ou recusar com o mesmo esforço"
+    },
+    "CT:RF-LND-COOKIES-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5b367e3a62eca19f",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-003 · casos de teste",
+      "titulo": "Medição só depois do consentimento"
+    },
+    "CT:RF-LND-COOKIES-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2fbe6e45f691e6ff",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-004 · casos de teste",
+      "titulo": "Rever a escolha pelo rodapé"
+    },
+    "CT:RF-LND-COOKIES-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d8cc6312e85ea38d",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-005 · casos de teste",
+      "titulo": "Escolha lembrada e renovada"
+    },
+    "CT:RF-LND-COOKIES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8d22a4027ed2139c",
+      "tipo": "CT",
+      "id": "RF-LND-COOKIES-006 · casos de teste",
+      "titulo": "Landing completa sem consentimento"
+    },
+    "CT:RF-LND-LEGAL-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "84b613732d2177e3",
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-001 · casos de teste",
+      "titulo": "Política de privacidade pública"
+    },
+    "CT:RF-LND-LEGAL-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c808458c771da478",
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-002 · casos de teste",
+      "titulo": "Termos de uso públicos"
+    },
+    "CT:RF-LND-LEGAL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8302e5f52898e12d",
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-003 · casos de teste",
+      "titulo": "Versão e data de vigência dos textos legais"
+    },
+    "CT:RF-LND-LEGAL-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17f542f75bd90623",
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-004 · casos de teste",
+      "titulo": "Página pública de exclusão de conta"
+    },
+    "CT:RF-LND-LEGAL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8b6bdc82a2feb54b",
+      "tipo": "CT",
+      "id": "RF-LND-LEGAL-005 · casos de teste",
+      "titulo": "Endereços legais estáveis para apps e lojas"
+    },
+    "CT:RF-LND-IDIOMA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b1bdfe0450a41fb",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-001 · casos de teste",
+      "titulo": "Todo o conteúdo em en-US e pt-BR"
+    },
+    "CT:RF-LND-IDIOMA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dcad778cf2756df4",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-002 · casos de teste",
+      "titulo": "Idioma da primeira visita"
+    },
+    "CT:RF-LND-IDIOMA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9963aec64f0360a9",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-003 · casos de teste",
+      "titulo": "Trocar o idioma na mesma página"
+    },
+    "CT:RF-LND-IDIOMA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc9398155beac01f",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-004 · casos de teste",
+      "titulo": "Endereço por idioma e indicação aos buscadores"
+    },
+    "CT:RF-LND-IDIOMA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00744ed1d7989672",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-005 · casos de teste",
+      "titulo": "Idioma levado ao app"
+    },
+    "CT:RF-LND-IDIOMA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "55a87d48d91c5fe2",
+      "tipo": "CT",
+      "id": "RF-LND-IDIOMA-006 · casos de teste",
+      "titulo": "Selos das lojas e formatos por idioma"
+    },
+    "CT:RF-LND-ESPERA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4d7e1d9014688943",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-001 · casos de teste",
+      "titulo": "Modo lista de espera no lugar dos selos das lojas"
+    },
+    "CT:RF-LND-ESPERA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cec70474228f4dce",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-002 · casos de teste",
+      "titulo": "Inscrever o e-mail"
+    },
+    "CT:RF-LND-ESPERA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7bd56b7cb536c3af",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-003 · casos de teste",
+      "titulo": "Informar o uso do e-mail e registrar o consentimento"
+    },
+    "CT:RF-LND-ESPERA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d45c836b1022e850",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-004 · casos de teste",
+      "titulo": "Confirmar o e-mail"
+    },
+    "CT:RF-LND-ESPERA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2671436499b8a94c",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-005 · casos de teste",
+      "titulo": "Sair da lista"
+    },
+    "CT:RF-LND-ESPERA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0318ae80f47d6b8e",
+      "tipo": "CT",
+      "id": "RF-LND-ESPERA-006 · casos de teste",
+      "titulo": "Fim do modo lista de espera e retenção da inscrição"
+    },
+    "CT:RF-LND-INICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd730fdfa40fbe2e",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-001 · casos de teste",
+      "titulo": "Cabeçalho: logotipo, navegação, idioma e \"Entrar\""
+    },
+    "CT:RF-LND-INICIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d95213f24d69ea2e",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-002 · casos de teste",
+      "titulo": "Proposta de valor e chamada principal (hero)"
+    },
+    "CT:RF-LND-INICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8523d273251b4c68",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-003 · casos de teste",
+      "titulo": "Obter o app conforme o dispositivo"
+    },
+    "CT:RF-LND-INICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a646d2dbbadabdff",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-004 · casos de teste",
+      "titulo": "Como funciona em 3 passos"
+    },
+    "CT:RF-LND-INICIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3244d3c8ad25a7c1",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-005 · casos de teste",
+      "titulo": "Módulos do produto"
+    },
+    "CT:RF-LND-INICIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "93613f4f98a598d1",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-006 · casos de teste",
+      "titulo": "Destaque do assistente AI Native"
+    },
+    "CT:RF-LND-INICIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "275a742e6e2052a9",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-007 · casos de teste",
+      "titulo": "Privacidade e dependentes"
+    },
+    "CT:RF-LND-INICIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "962ab08d0f95e596",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-008 · casos de teste",
+      "titulo": "Em breve: módulos futuros"
+    },
+    "CT:RF-LND-INICIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e4f80f029ef88b75",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-009 · casos de teste",
+      "titulo": "Perguntas frequentes"
+    },
+    "CT:RF-LND-INICIO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd7bf915431b8b59",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-010 · casos de teste",
+      "titulo": "Chamada final"
+    },
+    "CT:RF-LND-INICIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db10c99a78aac352",
+      "tipo": "CT",
+      "id": "RF-LND-INICIO-011 · casos de teste",
+      "titulo": "Rodapé"
+    },
+    "CT:RF-LND-INEXISTENTE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fc08862145e6801d",
+      "tipo": "CT",
+      "id": "RF-LND-INEXISTENTE-001 · casos de teste",
+      "titulo": "Página 404 própria com caminhos de volta"
+    },
+    "CT:RF-LND-INEXISTENTE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a39c35d45f0f926c",
+      "tipo": "CT",
+      "id": "RF-LND-INEXISTENTE-002 · casos de teste",
+      "titulo": "Endereços reservados não usam o 404 da landing"
+    },
+    "CT:RF-LND-RECURSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bc89c024153f9030",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-001 · casos de teste",
+      "titulo": "Página de recursos com seções por módulo"
+    },
+    "CT:RF-LND-RECURSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e286a686cbda9ffa",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-002 · casos de teste",
+      "titulo": "Seção Família e convites"
+    },
+    "CT:RF-LND-RECURSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c4cadf1ba8a24e4",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-003 · casos de teste",
+      "titulo": "Seção Alimentação"
+    },
+    "CT:RF-LND-RECURSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "51408f92a6b0f9c1",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-004 · casos de teste",
+      "titulo": "Seção Saúde e exercícios"
+    },
+    "CT:RF-LND-RECURSOS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "91db0479b6508916",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-005 · casos de teste",
+      "titulo": "Seção Assistente"
+    },
+    "CT:RF-LND-RECURSOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fa53bb5bbde94dda",
+      "tipo": "CT",
+      "id": "RF-LND-RECURSOS-006 · casos de teste",
+      "titulo": "Chamada para obter o app no fim da página"
+    }
+  }
+}

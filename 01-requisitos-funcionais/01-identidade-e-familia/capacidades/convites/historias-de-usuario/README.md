@@ -52,6 +52,17 @@ Cenário: Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)
   E uma nota diz que convidar adultos é com um administrador (decidido em 2026-12-07, PQ-024)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Formulário de adicionar membro | — | — | and, ios, web | and, ios, web |
+| C02 Botão principal para adulto | — | — | and, ios, web | and, ios, web |
+| C03 Botão principal para dependente | — | — | and, ios, web | and, ios, web |
+| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | — | and, ios, web | and, ios, web |
+| C05 Nome obrigatório | — | and, ios, web | — | and, ios, web |
+| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | — | — | and, ios, web | and, ios, web |
+
 ### RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa
 
 **Como** administrador, **quero** enviar o convite pelo app que eu escolher no menu de compartilhamento do celular, **para** usar o canal que a pessoa já usa (WhatsApp, SMS, e-mail ou outro).
@@ -78,6 +89,14 @@ Cenário: Falha ao criar o convite
   E nenhum membro pendente é criado
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir a folha de compartilhamento | id-fam | and, ios | — | and, ios |
+| C02 O app não escolhe canal | — | — | — | and, ios |
+| C03 Falha ao criar o convite | — | and, ios | and, ios | — |
+
 ### RF-IDF-CONVITE-003 — Membro pendente após compartilhar
 
 **Como** administrador, **quero** ver quem eu convidei e ainda não entrou, **para** acompanhar e reenviar se preciso.
@@ -97,6 +116,13 @@ Cenário: Folha de compartilhamento fechada sem enviar
   Então "Pedro" continua na lista como "Pendente"
   E o convite pode ser compartilhado de novo (RF-IDF-CONVITE-006)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Membro pendente aparece na lista | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Folha de compartilhamento fechada sem enviar | — | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-CONVITE-004 — Abertura do link (decidido em 2026-12-07, PQ-021)
 
@@ -145,6 +171,17 @@ Cenário: Continuar no navegador ou link aberto no computador
   Então ele vê a tela de aceite no web-app e pode aceitar com a conta Google
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 App instalado | id-fam | and, ios | — | and, ios | — |
+| C02 App não instalado em celular | — | — | land | land | — |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | — | and, ios | — | — | depende de instalar o app, fora do E2E |
+| C04 O link funciona em qualquer ambiente | and, ios, land | — | — | and, ios, land | — |
+| C05 App de outro ambiente instalado | and, ios, land | — | land | — | — |
+| C06 Continuar no navegador ou link aberto no computador | — | — | land | land | — |
+
 ### RF-IDF-CONVITE-005 — Validade e uso único do convite (decidido em 2026-12-07, PQ-020)
 
 **Como** administrador, **quero** que o link expire e só possa ser usado uma vez, **para** que um link encaminhado ou esquecido não dê acesso à família.
@@ -168,6 +205,14 @@ Cenário: Uso único
   Então vê o estado "convite indisponível"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Validade exibida ao compartilhar | id-fam | id-fam | — | — |
+| C02 Convite expira | id-fam | id-fam | — | — |
+| C03 Uso único | id-fam | id-fam | — | — |
+
 ### RF-IDF-CONVITE-006 — Compartilhar de novo um convite pendente
 
 **Como** administrador, **quero** reenviar o convite de um membro pendente, **para** o caso de a pessoa não ter recebido ou de eu ter fechado a folha sem enviar.
@@ -181,6 +226,12 @@ Cenário: Reenviar convite válido
   Então a folha nativa abre com o mesmo link
   E a validade do convite não muda
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Reenviar convite válido | — | and, ios, web | — | and, ios, web |
 
 ### RF-IDF-CONVITE-007 — Cancelar convite pendente
 
@@ -201,6 +252,13 @@ Cenário: Link cancelado aberto depois
   Então vê o estado "convite indisponível"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cancelar convite | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Link cancelado aberto depois | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-IDF-CONVITE-008 — Gerar novo convite após expirar
 
 **Como** administrador, **quero** gerar um novo link para um membro pendente cujo convite expirou, **para** não precisar cadastrá-lo de novo.
@@ -215,6 +273,12 @@ Cenário: Gerar novo convite
   E a folha de compartilhamento nativa é aberta com o novo link
   E o link anterior continua indisponível
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Gerar novo convite | id-fam | and, ios, web | and, ios, web | — |
 
 ## Aceite
 
@@ -237,6 +301,13 @@ Cenário: Sem recusa explícita (decidido em 2026-12-08, PQ-034)
   Dado que o convidado está na tela de aceite
   Então não há botão "Recusar"; ele pode apenas fechar a tela
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Convite válido | — | and, ios, land, web | and, ios, land, web | and, ios, land, web |
+| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | — | — | and, ios, land, web | and, ios, land, web |
 
 ### RF-IDF-CONVITE-010 — Aceitar convite
 
@@ -266,6 +337,14 @@ Cenário: Convite expira entre a abertura e o aceite
   Então o app mostra o estado "convite indisponível" e ele não entra na família
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Aceite com login | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Aceite com sessão já aberta e sem família | — | and, ios, web | — | and, ios, web |
+| C03 Convite expira entre a abertura e o aceite | id-fam | and, ios, web | and, ios, web | — |
+
 ### RF-IDF-CONVITE-011 — Convite indisponível
 
 **Como** convidado, **quero** saber quando um convite não vale mais e o que fazer, **para** pedir um novo.
@@ -286,6 +365,13 @@ Cenário: Token inexistente não revela nada
   Então a mensagem não mostra nome de pessoa nem de família
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Convite expirado, usado, cancelado ou inexistente | — | and, ios, land, web | and, ios, land, web | and, ios, land, web |
+| C02 Token inexistente não revela nada | and, ios, land, web | — | and, ios, land, web | and, ios, land, web |
+
 ### RF-IDF-CONVITE-012 — Convidado já é membro desta família
 
 **Como** membro que abriu um link da própria família, **quero** ser levado ao app, **para** não ficar preso em um aceite que não se aplica.
@@ -299,6 +385,12 @@ Cenário: Conta já pertence à família do convite
   Então vê "Você já faz parte desta família" e o botão "Ir para o início"
   E o convite não é consumido
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conta já pertence à família do convite | id-fam | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-CONVITE-013 — Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)
 
@@ -324,6 +416,14 @@ Cenário: Saída bloqueada
   Então a opção de sair explica que ele precisa promover outro administrador antes
   E o convite continua válido até expirar
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conta participa de outra família | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Trocar de família | id-fam | — | and, ios, web | and, ios, web |
+| C03 Saída bloqueada | id-fam | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente
 
@@ -351,6 +451,14 @@ Cenário: Conta já participa de família
   Então o vínculo não é feito
   E a tela explica que essa conta já está em uma família e que é preciso usar outra conta ou pedir ajuda ao responsável
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Criar convite de vínculo | id-fam | and, ios | and, ios | and, ios |
+| C02 Aceitar convite de vínculo | id-fam | — | and, ios | and, ios |
+| C03 Conta já participa de família | — | — | and, ios | and, ios |
 
 ### RF-IDF-CONVITE-015 — Compartilhar convite no web-app (decidido em 2026-12-08, PQ-035)
 
@@ -383,3 +491,13 @@ Cenário: Falha ao copiar
   Quando o administrador toca em "Copiar link"
   Então o app seleciona o texto do link e mostra "Não foi possível copiar. Selecione o link e copie manualmente."
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Navegador com compartilhamento do sistema | — | web | web | — | folha do sistema fora do Playwright |
+| C02 Navegador sem compartilhamento do sistema | — | web | web | web | — |
+| C03 Feedback visual ao copiar o link | — | web | web | web | — |
+| C04 Falha ao copiar | — | web | web | — | — |
+

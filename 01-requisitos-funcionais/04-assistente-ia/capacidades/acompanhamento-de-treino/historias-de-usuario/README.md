@@ -52,6 +52,17 @@ Cenário: Só a pedido
   Então o assistente não começa sessão de treino por conta própria
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Começar por pedido | agente, sau | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Treino de hoje com botão | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Sessão já em andamento | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Sem plano ativo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Sair do modo | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C06 Só a pedido | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-TREINO-002 — Painel do treino em andamento
 
 **Como** membro no meio do treino, **quero** ver de relance o que fazer agora e registrar com um toque, **para** usar o celular por dois segundos entre uma série e outra.
@@ -92,6 +103,18 @@ Cenário: Treino de dependente
   Dado que "Guilherme" conduz o treino da "Lia"
   Então o painel mostra a faixa "Treino de Lia" o tempo todo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 O que o painel mostra | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sempre à vista | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Alvos grandes | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Tela acesa | — | and, ios, web | and, ios, web | and, ios, web |
+| C05 Painel recolhido com o teclado | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Mesma sessão da tela de execução | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C07 Treino de dependente | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IA-TREINO-003 — Registrar a série por toque, por fala ou por texto
 
@@ -151,6 +174,20 @@ Cenário: O treino mudou enquanto o assistente respondia
   E a conversa mostra "Nada foi registrado: o treino mudou enquanto eu respondia."
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Um toque | agente, sau | and, ios, web | — | and, ios, web | — |
+| C02 Ajustar antes de registrar | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Por fala ou texto | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Valor que falta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Sem sessão em andamento | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Fora dos limites | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Desfazer | agente, sau | and, ios, web | — | and, ios, web | — |
+| C08 O toque não chama o modelo | agente, sau | and, ios, web | — | and, ios, web | — |
+| C09 O treino mudou enquanto o assistente respondia | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+
 ### RF-IA-TREINO-004 — Descanso entre séries
 
 **Como** membro, **quero** que o descanso conte sozinho e apareça grande, **para** saber de longe quando voltar.
@@ -178,6 +215,15 @@ Cenário: Descanso só pelo painel
   Então o assistente diz que o descanso é controlado no painel
   E não altera o descanso
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Começa sozinho | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Ajustar e pular | — | and, ios, web | — | and, ios, web | — |
+| C03 Fim do descanso | agente, sau | and, ios, web | — | and, ios, web | — |
+| C04 Descanso só pelo painel | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-TREINO-005 — Tirar dúvida do exercício
 
@@ -215,6 +261,16 @@ Cenário: Carga sugerida
   E não recomenda carga para quem não tem histórico
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Como fazer | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Pergunta livre | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Sem informação na biblioteca | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Dor durante o treino | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Carga sugerida | agente, sau | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+
 ### RF-IA-TREINO-006 — Andamento do treino e troca de exercício
 
 **Como** membro, **quero** saber quanto falta e mudar de exercício, **para** adaptar o treino ao que a academia tem livre.
@@ -241,6 +297,15 @@ Cenário: Trocar ou acrescentar exercício
   Então o assistente diz que a troca é feita na tela do treino
   E mostra o botão "Abrir treino completo"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Quanto falta | agente, sau | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Ir para outro exercício | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Pular exercício | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Trocar ou acrescentar exercício | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-TREINO-007 — Concluir ou descartar o treino
 
@@ -282,6 +347,17 @@ Cenário: Opções de atualizar o treino
   E as opções de atualizar o treino com as mudanças do dia ficam na tela de resumo, desmarcadas
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Todas as séries feitas | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Concluir pelo painel | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Concluir com séries por fazer | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Descartar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Sem conexão ao concluir | — | and, ios, web | and, ios, web | — | — |
+| C06 Opções de atualizar o treino | — | and, ios, web | and, ios, web | and, ios, web | — |
+
 ### RF-IA-TREINO-008 — Modo treino sem conexão e retomada
 
 **Como** membro numa academia com sinal ruim, **quero** continuar registrando mesmo sem internet, **para** não perder o treino.
@@ -311,3 +387,13 @@ Cenário: No web-app
   Então cada série registrada é enviada ao serviço na hora
   E sem conexão o painel mostra que não consegue registrar
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Sem conexão | agente, sau | and, ios, web | and, ios, web | — |
+| C02 Reabrir o app | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Seis horas sem atividade | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 No web-app | agente, sau | and, ios, web | and, ios, web | — |
+

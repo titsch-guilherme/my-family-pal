@@ -37,6 +37,16 @@ Cenário: Busca registrada sem o termo na telemetria
   Então cada busca entra na trilha de auditoria e o termo buscado nunca vai para a telemetria
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Busca por e-mail | — | admin | admin | admin |
+| C02 Busca por nome | — | admin | admin | admin |
+| C03 Busca por identificador | — | admin | — | admin |
+| C04 Nada encontrado | — | admin | admin | admin |
+| C05 Busca registrada sem o termo na telemetria | ali, id-fam, mcp, sau | admin | — | admin |
+
 ### RF-BKO-VISAO-002 — Ficha do usuário
 
 **Como** operadora de suporte, **quero** ver o estado da conta de uma pessoa numa tela, **para** diagnosticar problemas de acesso.
@@ -59,6 +69,14 @@ Cenário: Papel sem acesso
   Então a busca e as fichas não aparecem
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ficha | ali, id-fam, mcp, sau | admin | admin | admin |
+| C02 Motivo pedido uma vez por atendimento | — | admin | — | admin |
+| C03 Papel sem acesso | — | admin | — | admin |
+
 ### RF-BKO-VISAO-003 — Ficha da família
 
 **Como** operadora de suporte, **quero** ver a família inteira de uma vez, **para** entender quem é quem antes de agir.
@@ -80,6 +98,14 @@ Cenário: Família sem administrador ativo
   Dado que o único administrador da família está bloqueado
   Então a ficha mostra o aviso "Família sem administrador ativo" e a ação "Promover administrador"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ficha | ali, id-fam, mcp, sau | admin | admin | admin |
+| C02 Dependente sem dado sensível à vista | — | admin | admin | admin |
+| C03 Família sem administrador ativo | ali, id-fam, mcp, sau | admin | admin | admin |
 
 ### RF-BKO-VISAO-004 — Dados do membro em cada módulo
 
@@ -107,6 +133,16 @@ Cenário: Conteúdo de conversa nunca aparece
   Então nenhuma aba mostra as conversas do membro com o assistente
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Alimentação da família | — | admin | admin | admin |
+| C02 Dados de saúde escondidos | ali, id-fam, mcp, sau | admin | admin | admin |
+| C03 Saúde e exercícios | — | admin | admin | admin |
+| C04 Só leitura | — | admin | — | admin |
+| C05 Conteúdo de conversa nunca aparece | — | admin | admin | admin |
+
 ### RF-BKO-VISAO-005 — Revelar dado sensível com motivo
 
 **Como** operadora de suporte, **quero** revelar um dado de saúde ou de dependente só quando preciso, **para** atender sem expor o que não é necessário.
@@ -132,6 +168,15 @@ Cenário: Prazo vencido
   Então os dados voltam a ficar escondidos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Revelar | ali, id-fam, mcp, sau | admin | — | admin |
+| C02 Dependente | ali, id-fam, mcp, sau | admin | — | admin |
+| C03 Papel Leitura | — | admin | admin | admin |
+| C04 Prazo vencido | — | admin | — | admin |
+
 ### RF-BKO-VISAO-006 — Linha do tempo da conta e da família
 
 **Como** operadora de suporte, **quero** ver o que aconteceu recentemente na família, **para** reconstruir o problema sem adivinhar.
@@ -153,3 +198,13 @@ Cenário: Filtro
 Cenário: Sem conteúdo sensível
   Então a linha do tempo diz o que aconteceu, mas não mostra valores de saúde (ex.: "Meta de macros alterada", sem os números)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Eventos da família | ali, id-fam, mcp, sau | admin | admin | admin |
+| C02 Ações da equipe | — | admin | — | admin |
+| C03 Filtro | ali, id-fam, mcp, sau | admin | admin | admin |
+| C04 Sem conteúdo sensível | ali, id-fam, mcp, sau | admin | admin | admin |
+

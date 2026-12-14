@@ -63,6 +63,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado), **ou aprovado e alterado depois** (a aprovação é invalidada mesmo que o documento ainda diga `aprovado`) |
 | | Sem sugestão a confirmar | O RF usa `[sugestão XXX-P-NN]` ainda não decidida |
 | | Uso via assistente | Documento vazio (invariante 5) |
+| | Casos de teste com camada | A tabela **Casos de teste** do RF é incoerente com os cenários: cenário sem linha, linha que não é cenário (`C99`) ou com título diferente, linha sem camada, componente que não é do RF, screenshot ou E2E num componente sem interface ([estratégia de testes §2.9](../06-qualidade/estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)). Também é **falha** (`DEC-265`): RF sem a tabela e casos ainda não aprovados numa rodada |
 | | Artefatos anexos aprovados | Algum artefato ligado ao RF não está `aprovado` (ou foi alterado depois de aprovado), tem JSON inválido ou não tem arquivo de dados, ou o RF cita `_artefatos/<artefato>` que não existe |
 | Arquitetura | Linha na matriz | RF ausente de `06-qualidade/rastreabilidade` |
 | | ADRs aprovados | Algum ADR da linha não está `aprovado` |
@@ -74,6 +75,10 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Layouts por tamanho de tela | Alguma tela do RF não declara, na linha "Tamanhos de tela" do README, os quatro tamanhos de referência (`compact` celular, `medium` foldable, `expanded` tablet, `large` web; [`adaptatividade.md` §3.6](../05-design/design-system/adaptatividade.md)) |
 
 Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado, RF sem ADR na matriz. Quando ficou decidido que nenhum ADR se aplica ao RF, a coluna ADR da matriz traz `n/a (decidido em AAAA-MM-DD, <rodada>)` e a verificação fica como "não se aplica", sem aviso (rodadas de ligação RF → ADR em [`_ligacoes-adr/`](_ligacoes-adr/), geradas por `_ligacoes-adr/_ferramentas/gerar.py`).
+
+### Casos de teste: aprovação própria (`DEC-260`)
+
+A tabela **Casos de teste** de cada RF é um item de revisão à parte (`CT:<RF>`, tipo "Casos de teste"), mostrado logo abaixo do RF na página da rodada. Ela não entra no hash do RF nem na base da validação: incluir ou mudar casos de teste **não** invalida a aprovação da história, e a rodada traz só os casos para aprovar. O hash dos casos cobre a tabela e os títulos dos cenários, então mudar um cenário (que já invalida o RF) também pede nova aprovação dos casos. Casos não têm status no documento: a aprovação vive no `estado.json` (`registrar` não precisa de `--propagar` para eles) e não aceitam correção mecânica (`recarimbar`). `casos_de_teste.py verificar <modulo>` confere as tabelas fora da auditoria e `casos_de_teste.py sugerir <modulo> [--aplicar]` escreve um rascunho nos RFs sem tabela.
 
 ## Ciclo de uma rodada de revisão
 

@@ -36,6 +36,14 @@ Cenário: Funcionalidade não lançada
   Então ela aparece com o selo "Em breve" (RN-LND-INICIO-003)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Estrutura da página | land | land | land | land |
+| C02 Chegada por âncora | — | land | land | land |
+| C03 Funcionalidade não lançada | — | land | land | land |
+
 ### RF-LND-RECURSOS-002 — Seção Família e convites
 
 **Como** quem organiza a casa, **quero** saber como a família entra no produto, **para** ver que trazer todo mundo é simples.
@@ -54,6 +62,12 @@ Cenário: Conteúdo da seção
   E lê que crianças e adolescentes entram como perfil gerenciado pelo responsável, sem precisar de conta
   E lê que os adultos da família veem e organizam as informações uns dos outros e que os dependentes ficam com os responsáveis
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da seção | — | land | land | land |
 
 ### RF-LND-RECURSOS-003 — Seção Alimentação
 
@@ -80,6 +94,14 @@ Cenário: Antes da fase 1
   Então a seção inteira mostra o selo "Em breve"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da seção | land | land | — | land |
+| C02 Sem prescrição | — | land | — | — |
+| C03 Antes da fase 1 | — | land | land | — |
+
 ### RF-LND-RECURSOS-004 — Seção Saúde e exercícios
 
 **Como** adulto que treina, **quero** ver como registro treinos, objetivos e progresso, **para** saber se posso deixar de usar outro app.
@@ -103,6 +125,14 @@ Cenário: Antes da fase 2
   Dado que o módulo de saúde e exercícios ainda não está em produção
   Então a seção inteira mostra o selo "Em breve"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da seção | land | land | — | land |
+| C02 Sem prescrição | — | land | — | — |
+| C03 Antes da fase 2 | — | land | land | — |
 
 ### RF-LND-RECURSOS-005 — Seção Assistente
 
@@ -131,6 +161,14 @@ Cenário: Idioma do assistente
   Então a seção só afirma que o assistente conversa em en-US e pt-BR depois que a PQ-219 for decidida
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conteúdo da seção | land | land | land | land |
+| C02 Exemplos por fase | land | land | — | — |
+| C03 Idioma do assistente | land | land | — | — |
+
 ### RF-LND-RECURSOS-006 — Chamada para obter o app no fim da página
 
 **Como** visitante convencido pelos recursos, **quero** obter o app sem voltar à página inicial, **para** começar logo.
@@ -150,3 +188,11 @@ Cenário: Chamada no modo lista de espera
   Dado que a landing está no modo lista de espera
   Então o fim da página oferece a inscrição por e-mail (RF-LND-ESPERA-001)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Chamada no modo lançamento | — | land, web | land, web | — |
+| C02 Chamada no modo lista de espera | — | land, web | land, web | — |
+

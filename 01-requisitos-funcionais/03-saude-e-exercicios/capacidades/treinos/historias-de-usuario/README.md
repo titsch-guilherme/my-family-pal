@@ -31,6 +31,14 @@ Cenário: Outro adulto
   Então Ana vê os treinos do Bruno (decidido em 2026-12-07, PQ-028 e PQ-144)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem treinos | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Outro adulto | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-TREINO-002 — Ver treino
 
 **Como** membro adulto, **quero** abrir um treino e ver os exercícios, **para** executá-lo.
@@ -43,6 +51,12 @@ Cenário: Detalhe
   Então vê os exercícios na ordem, cada um com séries × repetições (ou duração) e carga, quando houver
   E vê as ações "Iniciar treino" e "Editar"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhe | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-TREINO-003 — Criar treino
 
@@ -68,6 +82,15 @@ Cenário: Dependente com conta vinculada
   Então "Novo treino" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Treino válido | — | and, ios, web | — | and, ios, web |
+| C02 Exercício por duração | — | and, ios, web | — | and, ios, web |
+| C03 Treino sem exercícios | agente, sau | and, ios, web | — | and, ios, web |
+| C04 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-TREINO-004 — Editar treino
 
 **Como** dono do treino, **quero** alterar nome, exercícios, séries e cargas, **para** evoluir o plano.
@@ -82,6 +105,12 @@ Cenário: Atualizar carga
   E as sessões já registradas não mudam (RN-SAU-TREINO-006)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Atualizar carga | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-SAU-TREINO-005 — Excluir treino
 
 **Como** dono do treino, **quero** excluí-lo, **para** tirar o que não uso mais.
@@ -95,6 +124,12 @@ Cenário: Exclusão
   Então o treino sai da lista e do plano semanal
   E o histórico de sessões é mantido com o nome do treino de quando foi feito
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Exclusão | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-TREINO-006 — Plano semanal de treinos
 
@@ -119,6 +154,15 @@ Cenário: Sem lembrete
   Então nenhuma notificação é enviada nesta fase; lembretes vêm com o módulo de calendário (SAU-P-03)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Montar o plano | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Próximo treino | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Folga | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Sem lembrete | — | and, ios, web | — | — |
+
 ### RF-SAU-TREINO-007 — Registrar sessão de treino realizada
 
 **Como** membro, **quero** registrar que fiz um treino, **para** acompanhar minha regularidade.
@@ -139,6 +183,14 @@ Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
   Então ele pode registrar sessões dos próprios treinos (decidido em 2026-12-07, PQ-026)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Registrar sessão | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sessão com ajustes | — | and, ios, web | — | and, ios, web |
+| C03 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-TREINO-008 — Gerenciar os treinos de um dependente
 
@@ -162,6 +214,14 @@ Cenário: Quem não é responsável
   Então ele não acessa os treinos do Theo
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | sau | and, ios, web | — | and, ios, web |
+| C03 Quem não é responsável | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-TREINO-009 — Adulto vê e edita os treinos de outro adulto (sem delegação)
 
 **Como** adulto, **quero** montar e editar os treinos de outro adulto da família, **para** ajudar no planejamento sem pedir permissão.
@@ -175,6 +235,12 @@ Cenário: Adulto edita o treino de outro adulto
   Então o treino aparece na lista de Marina com o registro de quem o criou
   E nenhuma concessão prévia é necessária
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adulto edita o treino de outro adulto | agente, sau | — | — | — |
 
 ## Expansão de 2026-12-09 (plano com dias, alvo por série, superset, troca, cópia)
 
@@ -226,6 +292,19 @@ Cenário: Trocar o modelo do plano
   Então o app pede a atribuição de cada treino a um dia da semana (RF-SAU-TREINO-006) e mantém os treinos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Plano por estrutura com folgas | — | and, ios, web | and, ios, web | — |
+| C02 Exemplos de estrutura | — | and, ios, web | — | and, ios, web |
+| C03 ciclo de <tamanho> dias | agente, sau | and, ios, web | — | and, ios, web |
+| C04 Próximo treino pula a folga | sau | and, ios, web | and, ios, web | and, ios, web |
+| C05 Dias livres | sau | and, ios, web | — | — |
+| C06 Volta ao início | sau | and, ios, web | — | and, ios, web |
+| C07 Reordenar o ciclo | sau | and, ios, web | — | and, ios, web |
+| C08 Trocar o modelo do plano | — | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-TREINO-011 — Alvo por série
 
 **Como** membro adulto, **quero** definir repetições e carga diferentes para cada série de um exercício, **para** seguir pirâmides e séries de aquecimento.
@@ -245,6 +324,14 @@ Cenário: Ajuste em lote
   Quando o usuário altera a carga da primeira série e escolhe "Aplicar às séries seguintes"
   Então as séries seguintes recebem a mesma carga
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Séries diferentes | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Séries iguais | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Ajuste em lote | — | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-TREINO-012 — Reordenar exercícios do treino
 
@@ -266,6 +353,14 @@ Cenário: Superset se move junto
   Quando o usuário move o superset
   Então os dois exercícios se movem juntos
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Arrastar | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Reordenar sem arrastar (acessibilidade) | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Superset se move junto | — | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-TREINO-013 — Agrupar exercícios em superset
 
@@ -289,6 +384,14 @@ Cenário: Descanso do superset
   E dura 2:30, a soma dos descansos do grupo (RN-SAU-TREINO-013, RN-SAU-EXECUCAO-005)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Criar superset | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Desfazer superset | agente, sau | and, ios, web | — | and, ios, web |
+| C03 Descanso do superset | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente
 
 **Como** membro adulto, **quero** trocar um exercício por outro que trabalhe os mesmos músculos, **para** adaptar o treino ao equipamento que tenho.
@@ -307,6 +410,13 @@ Cenário: Troca mantém as séries
   E a carga alvo fica em branco, porque o equipamento mudou
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Sugestões de troca | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Troca mantém as séries | sau | and, ios, web | — | and, ios, web |
+
 ### RF-SAU-TREINO-015 — Descanso por exercício e duração estimada do treino
 
 **Como** membro adulto, **quero** definir o descanso entre séries de cada exercício e ver quanto tempo o treino deve durar, **para** caber o treino na minha agenda.
@@ -323,6 +433,13 @@ Cenário: Duração estimada
   Então a lista mostra a duração estimada calculada pelas séries, repetições e descansos (RN-SAU-TREINO-015)
   E, se o usuário informou a duração manualmente, vale a informada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Descanso padrão | — | and, ios, web | — | and, ios, web |
+| C02 Duração estimada | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família
 
@@ -349,3 +466,13 @@ Cenário: Cópia independente
 Cenário: Sem permissão
   Dado que o usuário é dependente com conta vinculada
   Então "Copiar para…" só oferece o próprio perfil (RN-SAU-TREINO-002)
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Copiar para outro adulto | agente, sau | and, ios, web | — | and, ios, web |
+| C02 Copiar para um dependente | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Cópia independente | — | and, ios, web | — | and, ios, web |
+| C04 Sem permissão | sau | and, ios, web | — | and, ios, web |
+

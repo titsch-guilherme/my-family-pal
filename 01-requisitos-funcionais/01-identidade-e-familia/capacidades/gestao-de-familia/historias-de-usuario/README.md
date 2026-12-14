@@ -34,6 +34,14 @@ Cenário: Desistir e usar um convite
   Então o aceite segue RF-IDF-CONVITE-010, sem conflito de família
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tela de primeira família | — | — | and, ios, web | and, ios, web |
+| C02 Criar a família | id-fam | — | and, ios, web | and, ios, web |
+| C03 Desistir e usar um convite | — | — | and, ios, web | and, ios, web |
+
 ### RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros)
 
 **Como** membro, **quero** ver todos os membros da família e o estado de cada um, **para** saber quem já está no app e quem eu gerencio.
@@ -68,6 +76,14 @@ Cenário: Abrir um membro
   Então abre o perfil do membro (RF-IDF-MEMBRO-008), o perfil do dependente (RF-IDF-MEMBRO-002) ou o convite pendente (FL-IDF-CONVITE-04)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Lista vista por um administrador | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Lista vista por um membro sem papel de administrador | id-fam | — | and, ios, web | and, ios, web |
+| C03 Abrir um membro | — | — | and, ios, web | and, ios, web |
+
 ### RF-IDF-FAMILIA-003 — Nome da família (decidido em 2026-12-08, PQ-032)
 
 **Como** administrador, **quero** dar um nome à família, **para** que convites e telas mostrem um nome que todos reconhecem.
@@ -84,6 +100,13 @@ Cenário: Sem permissão
   Dado que o usuário tem papel Membro
   Então o nome da família aparece sem opção de edição
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Renomear | id-fam | — | and, ios, web | and, ios, web |
+| C02 Sem permissão | id-fam | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-FAMILIA-004 — Promover membro a administrador (decidido em 2026-12-07, PQ-024)
 
@@ -104,6 +127,13 @@ Cenário: Alvo inválido
   Então a opção "Tornar administrador" não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Promover adulto ativo | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Alvo inválido | id-fam | — | and, ios, web | and, ios, web |
+
 ### RF-IDF-FAMILIA-005 — Deixar de ser administrador (decidido em 2026-12-07, PQ-024)
 
 **Como** administrador, **quero** retirar o papel de administrador de alguém (ou o meu), **para** ajustar quem gerencia a família.
@@ -121,6 +151,13 @@ Cenário: Último administrador
   Então a opção de deixar de ser administrador não aparece para ele
   E o app explica que a família precisa de pelo menos um administrador
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Rebaixar outro administrador | id-fam | — | — | and, ios, web |
+| C02 Último administrador | id-fam | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-FAMILIA-006 — Remover membro adulto
 
@@ -151,6 +188,15 @@ Cenário: Membro pendente
   Então a ação equivalente é "Cancelar convite" (RF-IDF-CONVITE-007)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Remover adulto ativo | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Não remove a si mesmo | — | and, ios, web | — | and, ios, web |
+| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | id-fam | — | — | and, ios, web |
+| C04 Membro pendente | — | and, ios, web | — | and, ios, web |
+
 ### RF-IDF-FAMILIA-007 — Remover perfil de dependente
 
 **Como** responsável, **quero** remover o perfil de um dependente, **para** tirar da família alguém que não deve mais estar nela.
@@ -166,6 +212,12 @@ Cenário: Remover dependente
   Então o perfil sai da lista e os dados do dependente deixam de existir para a família
   E, se havia conta Google vinculada, essa conta perde o acesso
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Remover dependente | id-fam | — | and, ios, web | and, ios, web |
 
 ### RF-IDF-FAMILIA-008 — Sair da família
 
@@ -198,3 +250,13 @@ Cenário: Dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
   Dado que o usuário é um dependente com conta vinculada
   Então a opção "Sair da família" não aparece; só o responsável pode removê-lo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Membro sai | id-fam | and, ios, web | and, ios, web | and, ios, web |
+| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | id-fam | — | and, ios, web | and, ios, web |
+| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | id-fam | — | and, ios, web | and, ios, web |
+| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | id-fam | and, ios, web | and, ios, web | — |
+

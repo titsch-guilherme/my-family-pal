@@ -523,6 +523,77 @@ def regras_de_cobranca(mod: str) -> dict:
     return {"telas": telas, "adiamentos": adiamentos, "sem_visual": sem_visual, "erros": erros}
 
 
+COBERTURA_E2E = "cobertura-e2e.json"
+PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "admin"}
+
+
+def cobertura_e2e(mod: str) -> set[tuple[str, str, str]]:
+    """{(RF, C01, plataforma)} cobertos pela matriz E2E do módulo (`cobertura-e2e.json`, ADR-0066, DEC-232).
+
+    A matriz tem uma linha por caso de teste de camada E2E da tabela do RF (DEC-263): `rf`, `cenario` (`C01`),
+    `plataforma` (`and`, `ios`, `web`), `situacao` (`coberto` ou `nao-coberto`), `jornada` e `motivo`.
+    """
+    j = ler_json(f"{pasta_mod(mod)}/{COBERTURA_E2E}", {}) or {}
+    linhas = j.get("linhas", j if isinstance(j, list) else [])
+    return {(l.get("rf", ""), l.get("cenario", ""), l.get("plataforma", "")) for l in linhas
+            if isinstance(l, dict) and l.get("situacao") == "coberto"}
+
+
+def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comps: list[str]) -> dict:
+    """Confere, para cada caso de teste × componente da tabela do RF, um teste na camada declarada.
+
+    unitário e mockado: linha do registro de validação no cenário e componente, com `Nível` dessa camada e teste
+    passando. screenshot: captura do roteiro na plataforma que cita o cenário (ou linha do registro com nível
+    screenshot). e2e: linha `coberto` na matriz E2E (ou linha do registro com nível E2E passando).
+    """
+    bloco = rf.get("casos_bloco") or ""
+    if not bloco:
+        return {"status": NA, "detalhe": "o RF ainda não tem a tabela de casos de teste", "faltas": []}
+    rid = rf["id"]
+    titulos = rr.titulos_cenarios(rf.get("historia", ""))
+    lidos = rr.ler_casos(bloco)
+    abrev_rf = {val.COMPONENTES.get(a, a) for a in rf.get("comps_abrev", [])}
+    faltas, total, tabela = [], 0, []
+
+    def passou(l: dict) -> bool:
+        t = l["teste"].strip("` ")
+        return bool(t) and not t.upper().startswith("N/A") and l["resultado"].lower().startswith("passou")
+
+    for ln in lidos["linhas"]:
+        cid = ln["id"]
+        tit = titulos[int(cid[1:]) - 1] if cid.startswith("C") and 0 < int(cid[1:]) <= len(titulos) else ln["titulo"]
+        linhas = [l for l in crit if val.normalizar_titulo(l["criterio"]) == val.normalizar_titulo(tit)]
+        linha_t = {"caso": cid, "titulo": tit, "camadas": {}}
+        tabela.append(linha_t)
+        for camada, abrevs in ln["camadas"].items():
+            for ab in abrevs:
+                comp = val.COMPONENTES.get(ab, ab)
+                if comps and comp not in comps and comp not in abrev_rf:
+                    continue
+                total += 1
+                no_reg = [l for l in linhas if (l["componente"] == ab or (l["componente"] == "apps" and ab in ("and", "ios", "web")))
+                          and val.camada_do_nivel(l["nivel"]) == camada and passou(l)]
+                ok = bool(no_reg)
+                if not ok and camada == "screenshot":
+                    ok = any(c["plataforma"] == PLAT_DE_ABREV.get(ab, ab) and c.get("tipo") == "imagem" and cid in c.get("criterios", []) for c in caps)
+                if not ok and camada == "e2e":
+                    ok = (rid, cid, PLAT_DE_ABREV.get(ab, ab)) in e2e
+                linha_t["camadas"].setdefault(camada, []).append((ab, ok))
+                if not ok:
+                    faltas.append({"caso": cid, "camada": camada, "abrev": ab, "componente": comp, "titulo": tit})
+    if not total:
+        return {"status": NA, "detalhe": "nenhum caso de teste neste componente", "faltas": [], "tabela": tabela}
+    aprovados = bool(rf.get("casos_aprovados"))
+    st = OK if not faltas else (AVISO if len(faltas) < total else FALHA)
+    rot = [f"{f['caso']} {rr.ROTULO_CAMADA[f['camada']]} × {f['abrev']}" for f in faltas]
+    det = (f"{total - len(faltas)}/{total} caso × componente com teste na camada"
+           + (f"; faltam: {', '.join(rot[:8])}" + ("…" if len(rot) > 8 else "") if rot else ""))
+    if not aprovados and st != OK:
+        # Antes da aprovação dos casos de teste na revisão, a verificação só informa (não conta no veredito nem no G0).
+        st, det = NA, "informativo até a aprovação dos casos de teste: " + det
+    return {"status": st, "detalhe": det, "faltas": faltas, "aprovados": aprovados, "tabela": tabela}
+
+
 def nivel_status(checks: list[dict]) -> str:
     sts = [c["status"] for c in checks if c["status"] not in (NA, ADIADO)]
     if not sts:
@@ -543,6 +614,7 @@ def coletar(mod: str) -> dict:
     comp_por_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     regras = regras_de_cobranca(mod)
     abrev_comp = {v: k for k, v in val.COMPONENTES.items()}
+    e2e = cobertura_e2e(mod)
     rfs = []
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
@@ -668,6 +740,12 @@ def coletar(mod: str) -> dict:
                                       + ("…" if len(abaixo) > 4 else "") if abaixo else "")
                                    + (f"; {len(sem_cmp)} captura(s) sem comparação" if sem_cmp else ""))})
 
+        # 10. Casos de teste do RF na camada declarada (estratégia de testes §2.9, DEC-260 a DEC-264)
+        ct = evidencia_casos(rf, crit, caps, e2e, comps)
+        checks.append({"chave": "casos", "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
+                       "status": ct["status"], "detalhe": ct["detalhe"]})
+        casos_faltas = ct["faltas"] if ct.get("aprovados") else []
+
         # Cenários: critérios do registro + testes executados + capturas, por cenário
         cens = []
         for i, (titulo, texto) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1):
@@ -695,7 +773,7 @@ def coletar(mod: str) -> dict:
             "registro": reg_p, "status_teste": st_teste, "execucoes": list((reg or {}).get("execucoes", {}).values()),
             "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
             "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
-            "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento,
+            "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento, "casos_faltas": casos_faltas, "casos_tabela": ct.get("tabela", []),
             "veredito": ("adiado" if adiamento else "completo") if veredito == OK
                         else ("não iniciado" if st_teste == "não iniciado" and not n_exec else "parcial"),
         })
@@ -954,6 +1032,15 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                                f'<td>{esc(e["resultado"])}</td><td>{esc(e["evidencia"])}</td></tr>')
                 out.append('</table>')
         out.append('</div></div>')
+        # casos de teste por camada (tabela do RF × evidência encontrada)
+        if r.get("casos_tabela"):
+            out.append('<h3>Casos de teste por camada</h3><table class="mx"><tr><th>Caso</th>'
+                       + "".join(f"<th>{esc(rr.ROTULO_CAMADA[c])}</th>" for c in rr.CAMADAS) + "</tr>")
+            for ct_l in r["casos_tabela"]:
+                cels = "".join("<td>" + (" ".join(f'<span class="tag {esc(ab)}">{"✓" if ok_ else "✗"} {esc(ab)}</span>' for ab, ok_ in ct_l["camadas"].get(c, [])) or "—") + "</td>"
+                               for c in rr.CAMADAS)
+                out.append(f'<tr><td><b>{esc(ct_l["caso"])}</b> {esc(ct_l["titulo"][:70])}</td>{cels}</tr>')
+            out.append('</table>')
         # cenários
         out.append(f'<h3>Critérios de aceite ({sum(1 for c in r["cenarios"] if c["status"] == OK)}/{len(r["cenarios"])} completos)</h3>')
         for c in r["cenarios"]:
@@ -1282,6 +1369,14 @@ def cmd_gate(a) -> None:
                 if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
                     bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
                                      f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
+        # Casos de teste aprovados: cada caso × componente afetado precisa do teste na camada declarada.
+        casos_adiado = ck.get("casos", {}).get("status") == ADIADO
+        for f in r.get("casos_faltas", []):
+            if f["componente"] in afetados and not casos_adiado:
+                bloqueios.append(f"{rid}: caso {f['caso']} ({f['titulo'][:50]}) sem teste {rr.ROTULO_CAMADA[f['camada']]} passando em "
+                                 f"{ROTULO_COMP.get(f['componente'], f['componente'])} (registro com `Nível` {f['camada']}"
+                                 + (", captura do roteiro que cite o cenário" if f["camada"] == "screenshot" else "")
+                                 + (", ou linha `coberto` na matriz E2E" if f["camada"] == "e2e" else "") + ")")
         for item in d["roteiro"]:
             if rid not in item.get("rfs", []):
                 continue
@@ -2021,7 +2116,12 @@ def propostas_de_ligacao(mod: str, d: dict) -> list[dict]:
                 if not p["arquivo"]:
                     p["motivo"] = f"não achei o arquivo do teste ({casos[0].get('classe', '')})"
                 u = usados.get(p["abrev"], {"nivel": {}, "onde": {}})
-                p["nivel"] = max(u["nivel"], key=u["nivel"].get) if u["nivel"] else "unidade"
+                p["nivel"] = max(u["nivel"], key=u["nivel"].get) if u["nivel"] else "unitário"
+                # A camada declarada nos casos de teste do RF vale mais que o costume dos vizinhos.
+                decl = [c for ct_l in r.get("casos_tabela", []) if ct_l["caso"] == cid for c, abs_ in ct_l["camadas"].items()
+                        if c in ("unitário", "mockado") and any(ab == p["abrev"] for ab, _ in abs_)]
+                if len(decl) == 1 and val.camada_do_nivel(p["nivel"]) != decl[0]:
+                    p["nivel"] = decl[0]
                 cmd = (suite or {}).get("comando", "")
                 p["onde"] = max(u["onde"], key=u["onde"].get) if u["onde"] else next((o for k, o in ONDE_PADRAO if k in cmd), "Local")
                 p["sha"] = casos[0].get("sha", "")

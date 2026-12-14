@@ -1,0 +1,123 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-13-r05",
+  "gerado_em": "2026-12-13T19:11:26",
+  "exportado_em": "2026-12-14T00:12:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 00:12 UTC (\"Aprovado\", em resposta às rodadas de casos de teste dos módulos 00 a 07).",
+  "itens": {
+    "CT:RF-INI-ATALHO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81c5f630f119ecb6",
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-001 · casos de teste",
+      "titulo": "Atalhos no Início"
+    },
+    "CT:RF-INI-ATALHO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9fd9ea7f2712c198",
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-002 · casos de teste",
+      "titulo": "Escolher os atalhos junto com a navegação"
+    },
+    "CT:RF-INI-ATALHO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33e12b6e94493d11",
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-003 · casos de teste",
+      "titulo": "Atalhos padrão"
+    },
+    "CT:RF-INI-PASSOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cbe973a8231dfb24",
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-001 · casos de teste",
+      "titulo": "Sugerir os primeiros passos"
+    },
+    "CT:RF-INI-PASSOS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17d46cb06c1c0493",
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-002 · casos de teste",
+      "titulo": "Passo feito some da lista"
+    },
+    "CT:RF-INI-PASSOS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "866dc326d7b4bca1",
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-003 · casos de teste",
+      "titulo": "Dispensar os primeiros passos"
+    },
+    "CT:RF-INI-RESUMO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9c3345cbd641956",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-001 · casos de teste",
+      "titulo": "Saudação com o nome e a data"
+    },
+    "CT:RF-INI-RESUMO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1dda8f94e840e653",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-002 · casos de teste",
+      "titulo": "Pilha de avisos que pedem ação"
+    },
+    "CT:RF-INI-RESUMO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cb93873a60272348",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-003 · casos de teste",
+      "titulo": "Próxima refeição da família"
+    },
+    "CT:RF-INI-RESUMO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6cca5155fdf8df3",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-004 · casos de teste",
+      "titulo": "Próximo treino de quem está usando"
+    },
+    "CT:RF-INI-RESUMO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b6c2855753b2ed6a",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-005 · casos de teste",
+      "titulo": "Atalho para o assistente"
+    },
+    "CT:RF-INI-RESUMO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2465116adb83ed3e",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-006 · casos de teste",
+      "titulo": "Sem módulos \"em breve\" no app"
+    },
+    "CT:RF-INI-RESUMO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bc44268d99f806d",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-007 · casos de teste",
+      "titulo": "Carregamento, erro e sem conexão"
+    },
+    "CT:RF-INI-RESUMO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "814c5780ef4baccc",
+      "tipo": "CT",
+      "id": "RF-INI-RESUMO-008 · casos de teste",
+      "titulo": "Layout por tamanho de tela"
+    }
+  }
+}

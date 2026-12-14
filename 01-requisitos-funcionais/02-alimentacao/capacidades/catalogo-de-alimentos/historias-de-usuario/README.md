@@ -33,6 +33,14 @@ Cenário: Busca curta demais
   Então a busca não é executada
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Busca encontra itens do catálogo base e da família | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Busca sem resultado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Busca curta demais | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
 **Como** membro adulto, **quero** apontar a câmera para o código de barras de uma embalagem, ou digitá-lo, **para** encontrar o alimento sem digitar nome e valores.
@@ -60,6 +68,15 @@ Cenário: Código inválido
   Então vê a mensagem de código inválido e nada é buscado
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Produto encontrado pela câmera | — | and, ios | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
+| C02 Código digitado | — | and, ios | — | and, ios | — |
+| C03 Acesso à câmera negado | — | and, ios | — | — | permissão da câmera fora do E2E |
+| C04 Código inválido | ali | and, ios | and, ios | and, ios | — |
+
 ## Consulta e catálogo da família
 
 ### RF-ALI-ALIMENTO-003 — Ver detalhes do alimento
@@ -78,6 +95,13 @@ Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada (decidido em 2026-12-07, PQ-026)
   Então ele pode ver os detalhes, mas não vê ações de cadastro, edição ou exclusão
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhes | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-004 — Adicionar alimento do catálogo base ao catálogo da família
 
@@ -100,6 +124,14 @@ Cenário: Porção inválida
   Quando a porção padrão é zero ou negativa
   Então o app recusa e indica o valor mínimo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adicionar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Já adicionado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Porção inválida | ali | and, ios, web | — | and, ios, web |
 
 ## Alimentos próprios
 
@@ -124,6 +156,14 @@ Cenário: Valores impossíveis
   Então o app recusa e explica o limite
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cadastro válido | ali | and, ios, web | — | and, ios, web |
+| C02 Dados obrigatórios ausentes | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Valores impossíveis | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-ALIMENTO-006 — Editar alimento próprio
 
 **Como** membro adulto, **quero** corrigir um alimento próprio, **para** manter os valores certos.
@@ -141,6 +181,13 @@ Cenário: Item do catálogo base
   Quando o usuário tenta editar um alimento do catálogo base
   Então a edição não é oferecida (RF-ALI-ALIMENTO-009)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Edição propaga para receitas | ali | and, ios, web | — | and, ios, web |
+| C02 Item do catálogo base | — | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-007 — Excluir alimento próprio
 
@@ -160,6 +207,13 @@ Cenário: Alimento em uso
   Então o app recusa e lista as receitas que o usam
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Exclusão de alimento sem uso | ali | and, ios, web | — | and, ios, web |
+| C02 Alimento em uso | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-ALIMENTO-008 — Código de barras não encontrado
 
 **Como** membro adulto, **quero** cadastrar o produto quando o código não é encontrado, **para** não perder a leitura que acabei de fazer.
@@ -173,6 +227,12 @@ Cenário: Código desconhecido
   Então o app mostra "Não encontramos o código 7890000000017" e oferece "Cadastrar com este código"
   E o formulário de RF-ALI-ALIMENTO-005 abre com o código preenchido
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Código desconhecido | — | ali, and, ios | and, ios | and, ios |
 
 ### RF-ALI-ALIMENTO-009 — Catálogo base somente leitura para a família
 
@@ -191,6 +251,13 @@ Cenário: Item desativado no catálogo base
   Quando o usuário busca por ele
   Então ele não aparece, mas continua válido onde já foi usado (RN-ALI-ALIMENTO-001)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tentativa de alterar item do base | ali | ali | — | — |
+| C02 Item desativado no catálogo base | ali | — | — | — |
 
 ### RF-ALI-ALIMENTO-010 — Medidas do alimento ("Quanto?")
 
@@ -215,6 +282,14 @@ Cenário: Adicionar uma medida a um alimento da família
   Então "fatia (40 g)" passa a aparecer em "Quanto?" para esse alimento
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Escolher a medida | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Medida de volume do catálogo | ali | and, ios, web | — | and, ios, web |
+| C03 Adicionar uma medida a um alimento da família | — | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-ALIMENTO-011 — Alimento líquido em mililitros
 
 **Como** membro adulto, **quero** cadastrar uma bebida em mililitros, **para** usar a medida do rótulo.
@@ -232,6 +307,13 @@ Cenário: Unidade imperial
   Então a porção aparece como "6,8 fl oz" (RN-ALI-ALIMENTO-011)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cadastrar em mL | ali | and, ios, web | — | and, ios, web |
+| C02 Unidade imperial | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-ALIMENTO-012 — Categoria do alimento
 
 **Como** membro adulto, **quero** dar uma categoria ao alimento, **para** filtrar a busca e excluir categorias ao gerar o cardápio.
@@ -247,6 +329,13 @@ Cenário: Filtrar a busca
   Quando "Marina" busca "filé" com o filtro "Aves"
   Então vê só os alimentos da categoria "Aves"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Escolher a categoria | — | and, ios, web | — | and, ios, web |
+| C02 Filtrar a busca | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-013 — Informação nutricional completa
 
@@ -269,6 +358,14 @@ Cenário: Cadastrar nutrientes opcionais
   Então pode informar os nutrientes do catálogo além dos macros, todos opcionais
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhe com nutrientes | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Nutriente não informado | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Cadastrar nutrientes opcionais | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-ALIMENTO-014 — Distribuição das calorias por macro
 
 **Como** membro, **quero** ver quanto das calorias do alimento vem de carboidrato, proteína e gordura, **para** comparar alimentos rapidamente.
@@ -287,6 +384,13 @@ Cenário: Alimento sem calorias de macros
   Então o detalhe não mostra a distribuição
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Distribuição no detalhe | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Alimento sem calorias de macros | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-ALIMENTO-015 — Selo de alimento verificado
 
 **Como** membro, **quero** saber quais valores foram conferidos pela equipe, **para** confiar mais neles.
@@ -303,6 +407,13 @@ Cenário: Alimento da família
   Então ele não mostra o selo
   E um alimento adicionado do base e depois editado perde o selo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Item curado do catálogo base | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Alimento da família | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-016 — Cadastrar alimento com os valores de uma porção do rótulo
 
@@ -327,6 +438,14 @@ Cenário: Nome da porção obrigatório na porção personalizada
   Dado que "Marina" escolheu porção personalizada
   Quando deixa o nome da porção em branco
   Então "Próximo" fica desativado
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Valores por porção | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Etapas | — | and, ios, web | — | and, ios, web |
+| C03 Nome da porção obrigatório na porção personalizada | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos (carga única)
 
@@ -358,4 +477,13 @@ Cenário: Depois da carga inicial
   Quando é preciso importar ou corrigir itens
   Então isso é feito no backoffice (RF-BKO-CATBASE-*), e o script de carga inicial não roda de novo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Gerar o artefato | ali | — | — | — |
+| C02 Open Food Facts em partição separada | ali | — | — | — |
+| C03 Carga no serviço | ali | ali | — | — |
+| C04 Depois da carga inicial | ali | — | — | — |
 

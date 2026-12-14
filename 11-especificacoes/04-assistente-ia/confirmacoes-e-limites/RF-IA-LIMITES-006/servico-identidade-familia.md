@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-LIMITES-006-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-LIMITES-006
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
-base: c7020bdc27fcb8bb
+base: 6ef382ba2c2158e1
 atualizado: 2026-12-13
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-03 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -56,16 +56,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
-| C02 Outro adulto da família (revisto em 2026-12-13, DIV-015) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
-| C03 Quem não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
-| C04 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
+| C01 Responsável | cobre | Mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
+| C02 Quem não é responsável | cobre | Mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
+| C03 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-ia-limites-006.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-LIMITES-006] <título do cenário>`, para `grep -r RF-IA-LIMITES-006 codigo/` achar todos.
 
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-006.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-LIMITES-006 --componentes id-fam,agente`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
@@ -78,8 +78,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-IA-LIMITES-006` | `c2252cc30cbd5958` |
 | Cenário | `O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)` | `a0d728eda0e53fe2` |
-| Cenário | `Outro adulto da família (revisto em 2026-12-13, DIV-015)` | `279c3b77ec2fba0c` |
-| Cenário | `Quem não é responsável` | `b9c94c2bbc0a4d06` |
+| Cenário | `Quem não é responsável` | `416e9e1f8ddc9196` |
 | Cenário | `Responsável` | `1ee94fd7ded8d0c6` |
 | RN | `RN-IA-LIMITES-008` | `081fb7c5065950a5` |
 <!-- gerado:fim -->
@@ -97,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-LIMITES-006` (6a8ea7f1→c2252cc3) |
 | 2026-12-13 | base alterada | Cenário `Outro adulto da família (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Quem não é responsável` (416e9e1f→b9c94c2b) |
+| 2026-12-13 | base alterada | Cenário `Outro adulto da família (revisto em 2026-12-13, DIV-015)` (removido); Cenário `Quem não é responsável` (b9c94c2b→416e9e1f) |

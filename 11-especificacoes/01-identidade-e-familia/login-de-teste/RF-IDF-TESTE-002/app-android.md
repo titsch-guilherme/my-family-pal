@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; ADRs aprovados: ADR-0066 (proposto); Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (sem estado no protótipo, `DEC-229`) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r17 (2026-12-13) |
+| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (sem estado no protótipo, `DEC-229`) |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
@@ -66,23 +66,24 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-SEG-019](../../../../02-requisitos-nao-funcionais/01-sistema/seguranca/README.md), [RNF-MANUT-016](../../../../02-requisitos-nao-funcionais/01-sistema/manutenibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0013](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md) (aprovado), [ADR-0015](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (aprovado), [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (proposto).
+- **ADRs:** [ADR-0013](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md) (aprovado), [ADR-0015](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (aprovado), [ADR-0066](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C02 Entrar com a conta de teste | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C03 Sessão igual à do login com Google | provável N/A | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C04 E-mail ou senha incorretos | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C05 Campos vazios | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C06 Toggle desligado | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C07 Build de prod | cobre | unidade + UI | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C01 Formulário visível na build de dev com o toggle ligado | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C02 Entrar com a conta de teste | cobre | Mockado, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C03 Sessão igual à do login com Google | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C04 E-mail ou senha incorretos | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C05 Campos vazios | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C06 Toggle desligado | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C07 Build de prod | cobre | Unitário, Mockado | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-TESTE-002] <título do cenário>`, para `grep -r RF-IDF-TESTE-002 codigo/` achar todos.
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-IDF-TESTE-002.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-TESTE-002 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.

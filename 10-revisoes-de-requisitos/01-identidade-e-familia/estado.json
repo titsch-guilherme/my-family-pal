@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T16:53:36",
+  "atualizado": "2026-12-13T19:15:56",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4683,6 +4683,1140 @@
       "revisor": "",
       "feedback": "",
       "hash": "5f56e99113fd306d"
+    },
+    "CT:RF-IDF-AUTH-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-001 · casos de teste",
+      "titulo": "Splash padrão do sistema operacional",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1a2a55403f7a623c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1a2a55403f7a623c"
+    },
+    "CT:RF-IDF-AUTH-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-002 · casos de teste",
+      "titulo": "Tela de introdução",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "33a2a6fd08ff572a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "33a2a6fd08ff572a"
+    },
+    "CT:RF-IDF-AUTH-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-003 · casos de teste",
+      "titulo": "Entrar com conta Google",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "be0b80fa000c7da1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "be0b80fa000c7da1"
+    },
+    "CT:RF-IDF-AUTH-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-004 · casos de teste",
+      "titulo": "Criação da conta no primeiro acesso",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8cb6ccb682fd73a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e8cb6ccb682fd73a"
+    },
+    "CT:RF-IDF-AUTH-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-005 · casos de teste",
+      "titulo": "Destino após o login",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2bbbc724d2395395"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2bbbc724d2395395"
+    },
+    "CT:RF-IDF-AUTH-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-006 · casos de teste",
+      "titulo": "Sessão mantida entre aberturas",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ce8940d7f3d0943e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ce8940d7f3d0943e"
+    },
+    "CT:RF-IDF-AUTH-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-007 · casos de teste",
+      "titulo": "Login cancelado ou com falha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "615189e83230cc5e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "615189e83230cc5e"
+    },
+    "CT:RF-IDF-AUTH-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-008 · casos de teste",
+      "titulo": "Sair da conta",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b7a8d1a5b1fdcc7f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b7a8d1a5b1fdcc7f"
+    },
+    "CT:RF-IDF-AUTH-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-009 · casos de teste",
+      "titulo": "Login no web-app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b86ee2446a4c2c71"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b86ee2446a4c2c71"
+    },
+    "CT:RF-IDF-AUTH-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-010 · casos de teste",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "92e919fc1d30d93d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "92e919fc1d30d93d"
+    },
+    "CT:RF-IDF-AUTH-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-011 · casos de teste",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6ac2a7a37e9d2f0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e6ac2a7a37e9d2f0"
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-001 · casos de teste",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c46190fa198bf836"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c46190fa198bf836"
+    },
+    "CT:RF-IDF-MEMBRO-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-002 · casos de teste",
+      "titulo": "Perfil do dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "16570b5ed2e7fbda"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "16570b5ed2e7fbda"
+    },
+    "CT:RF-IDF-MEMBRO-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-003 · casos de teste",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5e44abfcddeac403"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5e44abfcddeac403"
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-004 · casos de teste",
+      "titulo": "Conta Google opcional do dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6fd977648a8efd8b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6fd977648a8efd8b"
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-005 · casos de teste",
+      "titulo": "Uso do app pelo dependente com conta vinculada",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9d8086d911fea89b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9d8086d911fea89b"
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-006 · casos de teste",
+      "titulo": "Desvincular conta Google do dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b8e06b420caee781"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b8e06b420caee781"
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-007 · casos de teste",
+      "titulo": "Converter perfil de dependente em adulto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8112af38cc2b686f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8112af38cc2b686f"
+    },
+    "CT:RF-IDF-MEMBRO-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-008 · casos de teste",
+      "titulo": "Perfil de membro adulto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03062fd2df2e1d0e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03062fd2df2e1d0e"
+    },
+    "CT:RF-IDF-MEMBRO-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-009 · casos de teste",
+      "titulo": "Editar nome de exibição",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a34126a9b730d146"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a34126a9b730d146"
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-010 · casos de teste",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "169c89f8e3f6a9a7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "169c89f8e3f6a9a7"
+    },
+    "CT:RF-IDF-CONVITE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-001 · casos de teste",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9fd4d13147bb9b9d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9fd4d13147bb9b9d"
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-002 · casos de teste",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ff972dac00c2b675"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ff972dac00c2b675"
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-003 · casos de teste",
+      "titulo": "Membro pendente após compartilhar",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e7096e409a5046c6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e7096e409a5046c6"
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-004 · casos de teste",
+      "titulo": "Abertura do link (app instalado ou não)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f31b6858bc072fed"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f31b6858bc072fed"
+    },
+    "CT:RF-IDF-CONVITE-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-005 · casos de teste",
+      "titulo": "Validade e uso único do convite",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b6468ae849217c24"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b6468ae849217c24"
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-006 · casos de teste",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6b2de21f0cefe16"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e6b2de21f0cefe16"
+    },
+    "CT:RF-IDF-CONVITE-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-007 · casos de teste",
+      "titulo": "Cancelar convite pendente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "33d8a5b1bb186e16"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "33d8a5b1bb186e16"
+    },
+    "CT:RF-IDF-CONVITE-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-008 · casos de teste",
+      "titulo": "Gerar novo convite após expirar",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "94a74af1d410c3be"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "94a74af1d410c3be"
+    },
+    "CT:RF-IDF-CONVITE-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-009 · casos de teste",
+      "titulo": "Tela de aceite: convite válido",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "059303733547b5b6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "059303733547b5b6"
+    },
+    "CT:RF-IDF-CONVITE-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-010 · casos de teste",
+      "titulo": "Aceitar convite",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cbeb6446f990bb05"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cbeb6446f990bb05"
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-011 · casos de teste",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e27c58889581909"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8e27c58889581909"
+    },
+    "CT:RF-IDF-CONVITE-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-012 · casos de teste",
+      "titulo": "Convidado já é membro desta família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aae2dfc03468f076"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "aae2dfc03468f076"
+    },
+    "CT:RF-IDF-CONVITE-013": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-013 · casos de teste",
+      "titulo": "Convidado já é membro de outra família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fca570c02e18b1e6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fca570c02e18b1e6"
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-014 · casos de teste",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d2b8b464d1d23ada"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d2b8b464d1d23ada"
+    },
+    "CT:RF-IDF-CONVITE-015": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-015 · casos de teste",
+      "titulo": "Compartilhar convite no web-app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "256fdbe8a6c874f3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "256fdbe8a6c874f3"
+    },
+    "CT:RF-IDF-FAMILIA-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-001 · casos de teste",
+      "titulo": "Criar a primeira família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cfd6ecee7f2f860"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4cfd6ecee7f2f860"
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-002 · casos de teste",
+      "titulo": "Tela Família (gerenciar membros)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc1b40c922333d14"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dc1b40c922333d14"
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-003 · casos de teste",
+      "titulo": "Nome da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fdd60cca14f537c2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fdd60cca14f537c2"
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-004 · casos de teste",
+      "titulo": "Promover membro a administrador",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8cffa70972cc7b44"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8cffa70972cc7b44"
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-005 · casos de teste",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d388211e959ecd70"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d388211e959ecd70"
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-006 · casos de teste",
+      "titulo": "Remover membro adulto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a8589515591c6945"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a8589515591c6945"
+    },
+    "CT:RF-IDF-FAMILIA-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-007 · casos de teste",
+      "titulo": "Remover perfil de dependente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d9e012149851baa1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d9e012149851baa1"
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-008 · casos de teste",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4018644c2a048c6c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4018644c2a048c6c"
+    },
+    "CT:RF-IDF-TESTE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-001 · casos de teste",
+      "titulo": "Criar conta de teste por API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7a0d8cde2e797d10"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7a0d8cde2e797d10"
+    },
+    "CT:RF-IDF-TESTE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-002 · casos de teste",
+      "titulo": "Entrar com e-mail e senha na build de dev",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7e205076d2a24e25"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7e205076d2a24e25"
+    },
+    "CT:RF-IDF-TESTE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-003 · casos de teste",
+      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "927891c2872f945f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "927891c2872f945f"
+    },
+    "CT:RF-IDF-TESTE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-004 · casos de teste",
+      "titulo": "Apagar contas de teste",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "398534801d5d2610"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "398534801d5d2610"
+    },
+    "CT:RF-IDF-SOBRE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-001 · casos de teste",
+      "titulo": "Link \"Sobre o app\" na tela Família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c3bbacd4fe488de4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c3bbacd4fe488de4"
+    },
+    "CT:RF-IDF-SOBRE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-002 · casos de teste",
+      "titulo": "Tela Sobre o app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26f08ef5e3998199"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "26f08ef5e3998199"
+    },
+    "CT:RF-IDF-SOBRE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-003 · casos de teste",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ea266d81b8114e76"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ea266d81b8114e76"
+    },
+    "CT:RF-IDF-SOBRE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-004 · casos de teste",
+      "titulo": "Licenças de código aberto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b455494f1046051c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b455494f1046051c"
+    },
+    "CT:RF-IDF-SOBRE-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-005 · casos de teste",
+      "titulo": "Atribuições de dados e conteúdo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "59b0f124c84cc3fc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "59b0f124c84cc3fc"
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a63ea309433d32d2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r19",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a63ea309433d32d2"
     }
   },
   "rodadas": [
@@ -4863,6 +5997,16 @@
         "em": "2026-12-13T16:53:36",
         "confirmado_por": "Guilherme, thread Tornar E2E caixa preta com login de teste, 2026-12-13 21:50 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-13-r19",
+      "gerada_em": "2026-12-13T19:03:38",
+      "itens": 192,
+      "registrada_em": "2026-12-13T19:15:56",
+      "revisor": "Guilherme",
+      "aprovados": 54,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

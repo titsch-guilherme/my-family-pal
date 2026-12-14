@@ -43,6 +43,15 @@ Cenário: Módulo novo entra no fim da ordem
   E, na barra, ele aparece dentro de "Mais" (RF-APP-NAV-010)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Os cinco destinos de hoje, na ordem padrão | and, ios, web | — | and, ios, web | and, ios, web |
+| C02 Mesma ordem em todas as plataformas e formas | and, ios, web | — | and, ios, web | — |
+| C03 Módulo que ainda não existe não aparece | and, ios, web | — | and, ios, web | and, ios, web |
+| C04 Módulo novo entra no fim da ordem | and, ios, web | — | — | — |
+
 ### RF-APP-NAV-002 — Forma da navegação pela largura da janela
 
 **Como** membro que usa o app no celular, no foldable, no tablet ou no computador, **quero** que a navegação se ajuste ao espaço disponível, **para** ter mais área de conteúdo em telas grandes sem perder o acesso aos destinos.
@@ -78,6 +87,16 @@ Cenário: Mudar a largura não perde o lugar
   E ele continua na mesma tela, com Saúde como destino atual e o que tinha digitado preservado
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Celular em retrato | and, ios, web | — | and, ios, web | — |
+| C02 Foldable aberto, tablet ou celular em paisagem | and, ios, web | — | and, ios, web | — |
+| C03 Tela larga | and, ios, web | — | and, ios, web | — |
+| C04 A largura decide, não o tipo de aparelho | and, ios, web | — | and, ios, web | — |
+| C05 Mudar a largura não perde o lugar | — | and, ios, web | — | — |
+
 ### RF-APP-NAV-003 — Trocar de destino sem perder o lugar
 
 **Como** membro, **quero** voltar a um destino e encontrá-lo como deixei, **para** alternar entre áreas (ex.: cardápio e assistente) sem refazer o caminho.
@@ -110,6 +129,15 @@ Cenário: Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-1
   Quando ele toca em Início na navegação
   Então a tela rola até o topo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Voltar a um destino retoma onde parou | — | and, ios, web | — | and, ios, web |
+| C02 Rascunho não se perde ao trocar de destino | — | and, ios, web | — | and, ios, web |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | — | and, ios, web | — | and, ios, web |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | — | and, ios, web | — | — |
 
 ### RF-APP-NAV-004 — Destino atual visível e anunciado
 
@@ -144,6 +172,15 @@ Cenário: Fonte grande
   Então os rótulos da barra continuam legíveis em uma linha, sem ficar menores que 12 pt
   E no iOS segurar um item mostra o rótulo ampliado
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Destino atual destacado | — | — | and, ios, web | — |
+| C02 Leitor de tela | — | and, ios, web | — | — |
+| C03 Teclado no navegador | — | web | — | web |
+| C04 Fonte grande | — | ios | and, ios, web | — |
 
 ### RF-APP-NAV-005 — Onde a navegação aparece e onde some
 
@@ -182,6 +219,16 @@ Cenário: Teclado aberto
   Então a barra fica escondida enquanto o teclado está aberto
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Telas de entrada sem navegação | — | — | and, ios, web | and, ios, web |
+| C02 Telas raiz com navegação | — | — | and, ios, web | and, ios, web |
+| C03 Tela interna no celular | — | — | and, ios, web | and, ios, web |
+| C04 Tela interna em tela larga | — | — | and, ios, web | — |
+| C05 Teclado aberto | — | and, ios | — | — |
+
 ### RF-APP-NAV-006 — Selo de atenção num destino
 
 **Como** administrador, **quero** ver na navegação quando algo num destino falhou e precisa de mim, **para** resolver sem ter de entrar em cada área para conferir.
@@ -207,6 +254,14 @@ Cenário: Selo some quando resolvido
   Quando o administrador reenvia ou cancela esse convite
   Então o selo some
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Falha que exige ação | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Novidade comum não leva selo | and, ios, web | — | and, ios, web | — |
+| C03 Selo some quando resolvido | — | and, ios, web | — | — |
 
 ### RF-APP-NAV-007 — Seções dentro de um destino, com voltar entre seções
 
@@ -267,6 +322,20 @@ Cenário: Trocar de seção pelo seletor também empilha
   Então Saúde mostra Objetivos
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Seções de Saúde | — | — | and, ios, web | and, ios, web |
+| C02 O membro escolhido acompanha a troca de seção | — | and, ios, web | — | and, ios, web |
+| C03 Seção lembrada ao voltar ao destino | — | and, ios, web | — | and, ios, web |
+| C04 Seções na gaveta | — | and, ios, web | and, ios, web | — |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | — | — | and, ios, web | and, ios, web |
+| C06 Voltar do Android leva à seção anterior | — | and | — | and |
+| C07 Voltar do navegador leva à seção anterior | — | web | — | web |
+| C08 Na primeira seção aberta, vale o voltar da navegação principal | and | and | — | and |
+| C09 Trocar de seção pelo seletor também empilha | — | and | — | and |
+
 ### RF-APP-NAV-008 — Mesma navegação para o dependente
 
 **Como** dependente com conta vinculada, **quero** a mesma navegação dos adultos, **para** usar o app do mesmo jeito, vendo só o que posso ver.
@@ -287,6 +356,13 @@ Cenário: O conteúdo segue as permissões do módulo
   Quando ela toca em Família
   Então ela vê só os nomes dos membros e nenhuma ação de família (RF-IDF-MEMBRO-005)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Mesmos destinos | and, ios, web | — | and, ios, web | and, ios, web |
+| C02 O conteúdo segue as permissões do módulo | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-APP-NAV-009 — Endereços no navegador e "voltar"
 
@@ -326,6 +402,16 @@ Cenário: Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P
   Então ele vai ao Início
   E, no Início, o voltar seguinte fecha o app
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | web | — | — | web |
+| C02 Recarregar mantém o lugar | — | web | — | web |
+| C03 Voltar e avançar do navegador | — | — | — | web |
+| C04 Voltar do Android numa tela interna | — | and | — | and |
+| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | — | and | — | and |
 
 ### RF-APP-NAV-010 — Ordem dos destinos configurável e item "Mais"
 
@@ -378,3 +464,17 @@ Cenário: A ordem é de cada membro
   Quando a Jessica entra no app
   Então a navegação dela continua na ordem que ela escolheu ou na ordem padrão
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07) | and, ios, web | and, ios, web | — | and, ios, web |
+| C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07) | — | — | and, ios, web | — |
+| C03 Mais de cinco destinos na barra | and, ios, web | and, ios, web | — | — |
+| C04 Cinco destinos ou menos | — | — | and, ios, web | and, ios, web |
+| C05 Destino atual dentro de "Mais" | — | and, ios, web | and, ios, web | — |
+| C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08) | and, ios, web | and, ios, web | — | — |
+| C07 Restaurar a ordem padrão | and, ios, web | — | — | and, ios, web |
+| C08 A ordem é de cada membro | and, ios, web | — | — | and, ios, web |
+

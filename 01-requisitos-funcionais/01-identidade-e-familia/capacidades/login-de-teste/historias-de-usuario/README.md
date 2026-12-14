@@ -54,6 +54,17 @@ Cenário: Teto de contas de teste
   Então a resposta é 429
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Conta criada pelo pré-voo | id-fam, infra | id-fam | — | — |
+| C02 Conta nasce vazia | id-fam | — | — | — |
+| C03 Chave ausente ou errada | — | id-fam | — | — |
+| C04 Quem chama não escolhe o e-mail | — | id-fam | — | — |
+| C05 Senha fraca | id-fam | id-fam | — | — |
+| C06 Teto de contas de teste | id-fam | id-fam | — | — |
+
 ### RF-IDF-TESTE-002 — Entrar com e-mail e senha na build de dev
 
 **Como** teste automatizado, **quero** entrar no app com o e-mail e a senha da conta de teste, **para** percorrer o produto de verdade sem passar pela tela de login do Google.
@@ -102,6 +113,18 @@ Cenário: Build de prod
   Então a tela de entrada nunca mostra o formulário de e-mail e senha, qualquer que seja o valor dos toggles
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Formulário visível na build de dev com o toggle ligado | — | — | and, ios, web | and, ios, web | — |
+| C02 Entrar com a conta de teste | — | and, ios, web | — | and, ios, web | — |
+| C03 Sessão igual à do login com Google | id-fam | id-fam | — | — | — |
+| C04 E-mail ou senha incorretos | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C05 Campos vazios | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C06 Toggle desligado | — | and, ios, web | and, ios, web | — | o E2E roda em dev com o toggle ligado |
+| C07 Build de prod | and, ios, web | and, ios, web | — | — | E2E só roda em dev (ADR-0066) |
+
 ### RF-IDF-TESTE-003 — Recusa no servidor fora de dev ou com o toggle desligado
 
 **Como** responsável pelo produto, **quero** que o login por senha e a criação de conta por API sejam recusados pelo servidor quando não deveriam existir, **para** que esconder a interface não seja a única proteção.
@@ -139,6 +162,16 @@ Cenário: Conta Google não é afetada
   Então o login com Google e a lista de convidados de dev continuam valendo como antes
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Prod não tem o caminho | infra | id-fam | — | — | — |
+| C02 Toggle desligado em dev recusa a criação | — | id-fam | — | — | — |
+| C03 Toggle desligado em dev recusa o login e a renovação | id-fam, infra | and, ios, web | — | — | — |
+| C04 Senha só para contas de teste | id-fam, infra | — | — | — | — |
+| C05 Conta Google não é afetada | infra | — | — | — | login com Google fora do E2E; os apps não mudam neste RF |
+
 ### RF-IDF-TESTE-004 — Apagar contas de teste
 
 **Como** responsável pelo ambiente de dev, **quero** que as contas de teste e os dados que elas criaram sejam apagados, **para** que dev não acumule famílias de teste.
@@ -171,3 +204,13 @@ Cenário: Expurgo diário
   Então a conta e os dados dela são apagados
   E contas Google e contas de teste mais novas não são tocadas
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Teste apaga a conta que criou | id-fam | id-fam | — | — |
+| C02 Apagar duas vezes | — | id-fam | — | — |
+| C03 Só contas de teste | — | id-fam | — | — |
+| C04 Expurgo diário | id-fam, infra | — | — | — |
+

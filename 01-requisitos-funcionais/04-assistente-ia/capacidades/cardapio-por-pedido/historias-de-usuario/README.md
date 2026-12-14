@@ -56,3 +56,18 @@ Cenário: Restrições permanentes continuam valendo
   Quando o cardápio é gerado com qualquer pedido
   Então as refeições da Lia continuam sem amendoim, mesmo sem ninguém pedir
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Excluir um ingrediente ou uma categoria | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Fixar uma receita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Limitar o tempo de preparo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C04 Cartão do cardápio | agente, ali | and, ios, web | and, ios, web | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 Pedido que não pode ser atendido | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Receita pedida não existe | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C07 Pedido que o app não sabe aplicar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C08 Substituir um cardápio existente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C09 Restrições permanentes continuam valendo | agente, ali | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+

@@ -67,25 +67,26 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Descrição com medidas | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C02 Nada registrado sem o toque | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C03 Registrar | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C04 Valores vêm do catálogo | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C05 Quantidade não dita | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C06 Alimento não encontrado | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C07 Ambiguidade | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C08 Comi o planejado | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C09 Para o dependente | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C10 Aviso de restrição | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C11 Dia futuro | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C12 Dependente com conta | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
-| C13 Tudo ou nada | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C01 Descrição com medidas | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C02 Nada registrado sem o toque | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C03 Registrar | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C04 Valores vêm do catálogo | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C05 Quantidade não dita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C06 Alimento não encontrado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C07 Ambiguidade | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C08 Comi o planejado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C09 Para o dependente | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C10 Aviso de restrição | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C11 Dia futuro | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C12 Dependente com conta | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
+| C13 Tudo ou nada | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-registro-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-REGISTRO-001] <título do cenário>`, para `grep -r RF-IA-REGISTRO-001 codigo/` achar todos.
 
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/registro-alimentar/RF-IA-REGISTRO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-REGISTRO-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.

@@ -140,7 +140,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | Pasta | Recebe | Não recebe |
 |---|---|---|
 | `00-visao` | Intenção, personas, jornadas, termos do domínio, fases | Detalhe de funcionalidade ou tecnologia |
-| `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade; artefatos anexos (`_artefatos/` ou `<modulo>/artefatos/`): catálogos em JSON e o catálogo único de textos dos apps | Escolhas de tecnologia; metas de desempenho; texto de UI escrito direto no código dos apps |
+| `01-requisitos-funcionais` | Histórias (com cenários Gherkin e a tabela de casos de teste por camada), regras de negócio, fluxos e uso via assistente por capacidade; artefatos anexos (`_artefatos/` ou `<modulo>/artefatos/`): catálogos em JSON e o catálogo único de textos dos apps | Escolhas de tecnologia; metas de desempenho; texto de UI escrito direto no código dos apps |
 | `02-requisitos-nao-funcionais` | Atributos com métrica, meta e forma de verificação (sistema ou componente) | Comportamento de negócio |
 | `03-arquitetura` | Decisões estruturais (ADRs), catálogo de contratos, modelo de dados, fronteiras de confiança, infraestrutura; arquitetura interna de cada componente | Código; requisitos de negócio |
 | `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
@@ -178,7 +178,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 | De → Para | Critério para avançar | Artefato gerado no destino |
 |---|---|---|
 | Visão → Requisitos | Problema, persona e jornada definidos | Módulo/capacidade em `01`; atributos em `02` |
-| Requisitos → Arquitetura | Histórias com critério de aceite; RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
+| Requisitos → Arquitetura | Histórias com critério de aceite e **casos de teste com a camada** de cada um (unitário, mockado, screenshot, E2E; `06-qualidade/estrategia-de-testes` §2.9); RNF com métrica; campo "uso via assistente" preenchido | ADR, contrato de command/query/evento, atualização do modelo de dados |
 | Design → Componentes | Componente, tela ou fluxo em `05-design/**/3-aprovado/` (tela exige componentes aprovados; fluxo exige telas aprovadas) | Implementação do design system e das telas em `codigo/` |
 | Arquitetura → Componentes | ADR com status `aprovado`; contrato no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos` e schema em `codigo/contratos/` | Ficha atualizada em `04-componentes/<c>`, depois código e testes em `codigo/` |
 | Revisão → Especificação | RF pronto para desenvolvimento em `10-revisoes-de-requisitos` (aprovado e sem mudança depois) | Specs em `11-especificacoes/<modulo>/` (`especificacao.py gerar`), com `prontidao: pronta` |
@@ -299,6 +299,7 @@ atualizado: 2026-12-07
 - [ ] Os documentos têm front matter com `id`, `status`, `deriva_de` e `afeta`?
 - [ ] Os níveis superiores continuam consistentes com o que foi feito?
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
+- [ ] RF novo ou com cenário novo: tabela **Casos de teste** com a camada de cada caso e `casos_de_teste.py verificar <modulo>` sem erro?
 - [ ] RNF afetados revisados (sistema e componente)?
 - [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou um RF: spec em `11-especificacoes` com o status certo e `especificacao.py verificar` sem erro? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
 - [ ] Se mudou ou criou texto visível ao usuário nos apps: mudou no catálogo de textos (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`), nos dois idiomas, e rodou `catalogo_de_textos.py gerar` e `verificar`?
