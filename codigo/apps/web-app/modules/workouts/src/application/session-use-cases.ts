@@ -11,15 +11,22 @@ import type { Call } from '../domain/household-gateway.ts';
 
 const newSessionId = (): string => globalThis.crypto.randomUUID();
 
+/**
+ * Sessions this visit saved or discarded, and until when a read that still brings one is ignored: the read model is
+ * eventual, and the list said "Treino em andamento" for a workout just saved (E2E journey 06 against dev,
+ * 2026-12-14). Kept for the page, not per instance of the use cases: the screen that saves and the list that reads
+ * may be mounted under different providers. The same 30 s window of DEC-372.
+ */
+const ended = new Map<string, number>();
+
+/** A new page starts with nothing ended (the tests render one page after another in the same process). */
+export const forgetEndedSessions = (): void => ended.clear();
+
 /** For how long a read that still brings a session saved or discarded here is ignored. */
 export const ENDED_HOLD_MS = 30_000;
 
 export function createSessionUseCases(session: SessionGateway, library: LibraryGateway, household: HouseholdGateway, device: SessionDevice) {
   const iso = () => new Date(household.now()).toISOString();
-  // Sessions this visit saved or discarded, and until when a read that still brings one is ignored: the read model is
-  // eventual, and the list said "Treino em andamento" for a workout just saved (E2E journey 06 against dev,
-  // 2026-12-14). The same 30 s window of DEC-372.
-  const ended = new Map<string, number>();
   const end = <R>(s: ActiveSession, result: R): R => {
     ended.set(s.sessionId, household.now() + ENDED_HOLD_MS);
     return result;

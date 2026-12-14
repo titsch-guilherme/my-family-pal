@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-016
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: 974a5d693f4feecc
-atualizado: 2026-12-13
+base: 11a311ac5661cece
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-016 · servico-saude — Cartões de visualização
@@ -94,7 +94,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem dados` | `be0c9710d1cac29f` |
 | Cenário | `Treino de hoje` | `672870b60cba6508` |
 | RN | `RN-IA-CONVERSA-021` | `5b19ce85448229cf` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

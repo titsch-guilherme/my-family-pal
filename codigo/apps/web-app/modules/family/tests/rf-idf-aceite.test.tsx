@@ -92,6 +92,24 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
     fireEvent.click(within(box).getByRole('button', { name: 'Sair e aceitar' }));
     await waitFor(() => expect(state.users.get('u-pedro')?.familyId).toBe('f-1'));
   });
+
+  // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
+  it('[RF-IDF-CONVITE-013] C01 convite cancelado durante a troca: o único adulto continua na família atual', async () => {
+    const state = withOtherFamily();
+    const f2 = state.families.get('f-2')!;
+    f2.members = f2.members.filter((m) => m.memberId !== 'm-q');
+    state.users.get('u-quinn')!.familyId = undefined;
+    await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
+    const leave = await button('Sair da família atual e aceitar');
+    await waitFor(() => expect((leave as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(leave);
+    const box = await dialog();
+    state.families.get('f-1')!.invites.find((i) => i.token === TOKEN)!.status = 'revoked';
+    fireEvent.click(within(box).getByRole('button', { name: 'Excluir a Família Alves e aceitar' }));
+    expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
+    expect(state.families.has('f-2')).toBe(true);
+    expect(state.users.get('u-pedro')?.familyId).toBe('f-2');
+  });
 });
 
 describe('RF-IDF-CONVITE-010 Convite expira entre a abertura e o aceite', () => {

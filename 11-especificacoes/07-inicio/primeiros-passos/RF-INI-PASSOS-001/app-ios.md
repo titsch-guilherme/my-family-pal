@@ -7,8 +7,8 @@ rf: RF-INI-PASSOS-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: 8fcd5d7170c027b4
-atualizado: 2026-12-13
+base: 82673191c8ed5d34
+atualizado: 2026-12-14
 ---
 
 # RF-INI-PASSOS-001 · app-ios — Sugerir os primeiros passos
@@ -130,6 +130,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 - **DEC-310** (2026-12-14): Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do `Main.dc.html` arquivado e do padrão de cartões da InicioDependente (estados família nova, pilha de avisos, nada pendente, cartão com erro, sem conexão, carregando e sem atalhos; qua…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -176,7 +177,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-INI-PASSOS-001` | `7b2ea9be126dab99` |
 | RN | `RN-INI-PASSOS-002` | `741153c5e4261406` |
 | Contrato | `codigo/contratos/agent/queries/ListConversations.v1.json` | `824af32d7973bf2e` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
 | Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `e97b21aa77eaa0f8` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
@@ -208,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/ListConversations.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (novo); Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (novo); Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

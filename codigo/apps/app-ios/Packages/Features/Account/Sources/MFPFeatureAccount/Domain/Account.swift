@@ -11,13 +11,17 @@ public struct AccountContext: Equatable, Sendable {
     public let memberId: String?
     /// Accepted terms version (GetMyContext). `nil` = unknown: does not ask for acceptance again.
     public let termsAcceptedVersion: String?
-    public init(userId: String, displayName: String, familyName: String?, memberId: String? = nil, termsAcceptedVersion: String? = nil) {
+    /// Version in force on the service (GetMyContext, cr01 IDF-003). `nil` from services older than that field.
+    public let currentTermsVersion: String?
+    public init(userId: String, displayName: String, familyName: String?, memberId: String? = nil, termsAcceptedVersion: String? = nil, currentTermsVersion: String? = nil) {
         self.userId = userId; self.displayName = displayName; self.familyName = familyName; self.memberId = memberId
         self.termsAcceptedVersion = termsAcceptedVersion
+        self.currentTermsVersion = currentTermsVersion
     }
 }
 
-/// Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined).
+/// Version of the legal texts this build knows (`legal-versions.json`). Only a fallback: the service says which version is
+/// in force (GetMyContext.currentTermsVersion, cr01 IDF-003); this one is used before the account exists or against an older service.
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 /// Where the person goes after login (RF-IDF-AUTH-005).
@@ -30,10 +34,16 @@ public struct AccountError: Error, Equatable, Sendable {
 }
 
 public enum AccountRules {
+    /// The version in force (RN-IDF-AUTH-011): the service's, or this build's when it does not say.
+    public static func termsInForce(_ context: AccountContext?) -> String {
+        guard let served = context?.currentTermsVersion, !served.isEmpty else { return currentTermsVersion }
+        return served
+    }
+
     public static func startDestination(_ context: AccountContext?) -> StartDestination {
         guard let context else { return .terms }
         // New version of the terms (RF-IDF-AUTH-011 C03): must accept again to continue.
-        if let accepted = context.termsAcceptedVersion, accepted != currentTermsVersion { return .terms }
+        if let accepted = context.termsAcceptedVersion, accepted != termsInForce(context) { return .terms }
         return context.familyName == nil ? .createFamily : .home
     }
 

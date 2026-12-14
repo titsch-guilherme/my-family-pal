@@ -21,7 +21,17 @@ private final class FakeEndpoint: TokenEndpoint, @unchecked Sendable {
 /// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
+    var ephemeralSeen: (@Sendable (Bool) -> Void)? = nil
     func authenticate(url: URL, callbackScheme: String) async throws -> URL? { reply(URLComponents(url: url, resolvingAgainstBaseURL: false)!) }
+    func authenticate(url: URL, callbackScheme: String, ephemeral: Bool) async throws -> URL? {
+        ephemeralSeen?(ephemeral)
+        return reply(URLComponents(url: url, resolvingAgainstBaseURL: false)!)
+    }
+}
+
+private final class Seen: @unchecked Sendable {
+    var prompts: [String] = []
+    var ephemeral: [Bool] = []
 }
 
 private func jwt(_ claims: String) -> String { "e30.\(PKCE.base64URL(Data(claims.utf8))).sig" }
@@ -46,6 +56,22 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await provider.currentSession() == Session(userId: "u-ana", familyId: "f-1", role: "admin", name: "Ana Souza", email: "ana@example.test"))
         #expect(endpoint.forms.first?["code"] == "abc")
         #expect(await provider.accessToken() == access)
+    }
+
+    @Test("[RF-IDF-AUTH-010] a reautenticação pede login de novo, com prompt=login e sessão efêmera (cr01 IDF-002)")
+    func reauthenticationForcesAFreshSignIn() async {
+        let access = jwt(#"{"sub":"s-1","mfp:uid":"u-ana","exp":4102444800}"#)
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: access, idToken: nil, refreshToken: "r-1", expiresIn: 3600))
+        let seen = Seen()
+        let browser = FakeBrowser(reply: { login in
+            seen.prompts.append(login.queryItems!.first { $0.name == "prompt" }?.value ?? "")
+            return URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))")
+        }, ephemeralSeen: { seen.ephemeral.append($0) })
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(), authenticator: browser)
+        #expect(await provider.signIn() == .success)
+        #expect(await provider.reauthenticate() == .success)
+        #expect(seen.prompts == ["", "login"])
+        #expect(seen.ephemeral == [false, true])
     }
 
     @Test func cancelAndNotInvited() async {

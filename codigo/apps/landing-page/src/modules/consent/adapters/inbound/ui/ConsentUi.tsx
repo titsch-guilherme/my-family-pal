@@ -2,7 +2,7 @@
 // RN-LND-COOKIES-004). Decline and Accept take one tap each; nothing is pre-selected.
 
 import { Checkbox, ConsentBanner } from '@mfp/ui';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useConsent } from '../../../di/consent-context.tsx';
 import { CONSENT_TEXTS, formatDecisionDate, type ConsentLocale as Locale } from '@mfp/web-consent';
 
@@ -49,7 +49,20 @@ function PreferencesPanel({ locale, policyHref }: ConsentUiProps) {
   const titleId = useId();
   const [analyticsOn, setAnalyticsOn] = useState(consent.choice?.status === 'accepted');
   const heading = useRef<HTMLParagraphElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  // Focus goes to the title on open and back to whoever opened the panel (the footer link) when it closes by
+  // Close, Cancel, Save or Esc (cr01 LND-002).
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+    heading.current?.focus();
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, []);
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    consent.closePanel();
+  };
 
   const current = consent.choice
     ? (consent.choice.status === 'accepted' ? t.current.accepted : t.current.rejected).replace('{date}', formatDecisionDate(consent.choice.decidedAt, locale))
@@ -57,7 +70,7 @@ function PreferencesPanel({ locale, policyHref }: ConsentUiProps) {
 
   return (
     <div className="lp-consent">
-      <section className="mfp-banner mfp-banner--info" role="dialog" aria-modal="false" aria-labelledby={titleId}>
+      <section className="mfp-banner mfp-banner--info" role="dialog" aria-modal="false" aria-labelledby={titleId} onKeyDown={onKeyDown}>
         <div className="mfp-banner__content">
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--mfp-space-2)' }}>
             <p className="mfp-banner__title" id={titleId} tabIndex={-1} ref={heading}>

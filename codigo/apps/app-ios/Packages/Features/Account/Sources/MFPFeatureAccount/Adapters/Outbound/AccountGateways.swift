@@ -16,7 +16,7 @@ public struct HTTPAccountGateway: AccountGateway {
     public func getMyContext() async throws -> AccountContext? {
         do {
             let d: MyContextDTO = try await client.send(.query(FamilyContracts.getMyContextPath))
-            return AccountContext(userId: d.userId, displayName: d.displayName, familyName: d.family?.name, memberId: d.family?.memberId, termsAcceptedVersion: d.termsAcceptedVersion)
+            return AccountContext(userId: d.userId, displayName: d.displayName, familyName: d.family?.name, memberId: d.family?.memberId, termsAcceptedVersion: d.termsAcceptedVersion, currentTermsVersion: d.currentTermsVersion)
         } catch let APIError.problem(p) where p.status == 404 {
             return nil
         } catch APIError.unexpectedStatus(404) {

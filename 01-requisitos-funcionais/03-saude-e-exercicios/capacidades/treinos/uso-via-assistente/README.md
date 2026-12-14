@@ -19,18 +19,16 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | `create_workout` | command | Cria treino com exercícios | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-003, -008 |
 | `update_workout` | command | Altera nome, exercícios, séries e alvos por série, ordem, supersets, trocas, descanso | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-004, -008, -011 a -015 |
 | `delete_workout` | command | Exclui treino (mantém sessões) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples | RF-SAU-TREINO-005 |
-| `get_workout_schedule` | query | Plano semanal e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006 |
-| `set_workout_schedule` | command | Atribui treinos a dias da semana | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-006 |
 | `log_workout_session` | command | Registra sessão realizada | qualquer adulto (inclusive sobre outro adulto); dependente com conta (o próprio); responsável (dependente) | nenhuma | RF-SAU-TREINO-007 |
-| `get_workout_plan` | query | Plano ativo do membro-alvo: modelo (semanal ou por estrutura), ciclo ou dias da semana com folgas, e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
-| `set_workout_plan` | command | Cria ou altera o plano (nome, modelo, posições do ciclo com treinos e folgas, ou treino por dia da semana) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-010 |
+| `get_workout_plan` | query | Plano ativo do membro-alvo: modelo (semanal ou por estrutura), ciclo ou dias da semana com folgas, e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| `set_workout_plan` | command | Cria ou altera o plano (nome, modelo, posições do ciclo com treinos e folgas, ou treino por dia da semana) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | `copy_workout` | command | Copia um treino ou o plano para outro membro | quem pode alterar o destino (`RN-SAU-TREINO-016`) | simples | RF-SAU-TREINO-016 |
 
 ## Exemplos de pedidos
 
 | Pedido do usuário | Comportamento esperado |
 |---|---|
-| "Qual meu treino de hoje?" | `get_workout_schedule` e `get_workout`; responde com os exercícios. |
+| "Qual meu treino de hoje?" | `get_workout_plan` e `get_workout`; responde com os exercícios. |
 | "Cria o treino B: agachamento 4x8 com 80 kg, leg press 3x12 com 150 kg" | `create_workout`; mostra o cartão do treino. Dado faltando: pergunta. |
 | "Coloca 30 minutos de bicicleta no treino do Theo" | Responsável: `update_workout` com membro-alvo Theo. Não responsável: explica. |
 | "Fiz o treino A hoje" | `log_workout_session`; confirma a sessão. |

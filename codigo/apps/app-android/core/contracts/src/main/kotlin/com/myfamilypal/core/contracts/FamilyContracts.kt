@@ -25,6 +25,8 @@ data class MyContextDto(
     val termsAcceptedVersion: String? = null,
     /** When the accepted version was accepted (ISO 8601), for About the app (RF-IDF-SOBRE-003). */
     val termsAcceptedAt: String? = null,
+    /** Version in force on the service (RN-IDF-AUTH-011, cr01 IDF-003); absent from older services. */
+    val currentTermsVersion: String? = null,
 )
 
 @Serializable
@@ -111,7 +113,8 @@ data class InviteLinkDto(
 @Serializable data class UpdateMemberProfileBody(val familyId: String, val memberId: String, val displayName: String)
 @Serializable data class CreateInviteBody(val familyId: String, val invitedName: String)
 @Serializable data class RevokeInviteBody(val familyId: String, val inviteId: String)
-@Serializable data class AcceptInviteBody(val inviteToken: String)
+/** [leaveCurrentFamily]: leave the current family in the same transaction (RF-IDF-CONVITE-013, cr01 IDF-006); omitted when null. */
+@Serializable data class AcceptInviteBody(val inviteToken: String, val leaveCurrentFamily: Boolean? = null)
 @Serializable data class AcceptInviteResult(val familyId: String, val memberId: String)
 @Serializable data class RegisterUserAccountBody(val termsVersion: String)
 @Serializable class EmptyBody

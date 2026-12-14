@@ -34,6 +34,7 @@ export interface Ga4Environment {
   readonly window: GtagWindow & { readonly location: { readonly origin: string; readonly hostname: string } };
   readonly document: CookieJar & {
     readonly title: string;
+    readonly referrer?: string;
     createElement(tag: 'script'): HTMLScriptElement;
     readonly head: { appendChild(node: Node): unknown };
   };
@@ -60,7 +61,19 @@ export function createGa4Analytics(measurementId: string, env: Ga4Environment): 
   const { window: win, document: doc } = env;
   let loaded = false;
   let enabled = false;
+  /** Last route template seen, even before consent, so the first hit after "Accept" already has it. */
+  let route = '/';
   const gtag = (...args: unknown[]) => win.gtag?.(...args);
+  const pageLocation = () => `${win.location.origin}${route}`;
+
+  /**
+   * Every hit (our events and GA4's automatic ones: user_engagement and, if the property turns on enhanced
+   * measurement, scroll and outbound clicks) takes `page_location` and `page_referrer` from here, never from
+   * `document.location.href`, which may carry an invite token or query parameters (cr01 LND-001).
+   */
+  function setPage() {
+    gtag('set', { page_location: pageLocation(), page_referrer: originOf(doc.referrer), page_title: doc.title });
+  }
 
   function load() {
     win.dataLayer = win.dataLayer ?? [];
@@ -71,7 +84,8 @@ export function createGa4Analytics(measurementId: string, env: Ga4Environment): 
     };
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    gtag('config', measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+    setPage();
+    gtag('config', measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: pageLocation() });
     const script = doc.createElement('script');
     script.async = true;
     script.src = `${GA4_SCRIPT_ORIGIN}/gtag/js?id=${encodeURIComponent(measurementId)}`;
@@ -99,8 +113,10 @@ export function createGa4Analytics(measurementId: string, env: Ga4Environment): 
       }
     },
     pageView(routeTemplate) {
+      route = routeTemplate;
       if (!enabled) return;
-      gtag('event', 'page_view', { page_location: `${win.location.origin}${routeTemplate}`, page_title: doc.title });
+      setPage();
+      gtag('event', 'page_view', { page_location: pageLocation(), page_title: doc.title });
     },
     event(name, params) {
       if (enabled) gtag('event', name, params ?? {});
@@ -108,3 +124,12 @@ export function createGa4Analytics(measurementId: string, env: Ga4Environment): 
   };
 }
 
+/** Only the origin of the previous page: a same-site referrer may be `/invite/<token>`. */
+function originOf(referrer: string | undefined): string {
+  if (!referrer) return '';
+  try {
+    return `${new URL(referrer).origin}/`;
+  } catch {
+    return '';
+  }
+}

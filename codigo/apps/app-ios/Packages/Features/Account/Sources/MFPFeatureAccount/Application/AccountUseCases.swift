@@ -19,9 +19,10 @@ public struct AccountUseCases: Sendable {
     /// and "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read
     /// model has the account, then go on anyway.
     public func acceptTerms() async throws {
-        try await gateway.registerUserAccount(termsVersion: currentTermsVersion)
+        let accepted = AccountRules.termsInForce((try? await gateway.getMyContext()) ?? nil)
+        try await gateway.registerUserAccount(termsVersion: accepted)
         for pause in Self.settleDelays {
-            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? currentTermsVersion) == currentTermsVersion { return }
+            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted { return }
             await wait(pause)
         }
     }

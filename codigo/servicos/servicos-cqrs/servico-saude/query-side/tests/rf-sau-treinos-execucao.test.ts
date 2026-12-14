@@ -209,6 +209,8 @@ describe('RF-SAU-EXECUCAO (leitura)', () => {
     h.source.put(session('S-OPEN', 'guilherme', when, [sessionExercise('dumbbell-pullover', sets(when, [14, 12], [14, 12], [14, 12]))], { status: 'in_progress', finishedAt: null, durationMinutes: null, lastActivityAt: when }));
     const active = await h.ok<{ session: { sessionId: string; exercises: Array<{ sets: unknown[] }>; stale: boolean } }>(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme' });
     expect(active.session).toMatchObject({ sessionId: 'S-OPEN', stale: false });
+    // The draft revision comes too: another browser resumes from it without stale-draft (cr01 SAU-008).
+    expect(active.session).toMatchObject({ revision: expect.any(Number) });
     expect(active.session.exercises[0]?.sets).toHaveLength(3);
     expect((await h.ok<{ session: null }>(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'marina' })).session).toBeNull();
   });

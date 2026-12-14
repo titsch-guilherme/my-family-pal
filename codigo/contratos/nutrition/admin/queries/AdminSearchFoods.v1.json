@@ -13,7 +13,14 @@
       "RF-BKO-API-005"
     ],
     "status": "proposto",
-    "mirrorOf": "QRY-SearchFoods"
+    "mirrorOf": "QRY-SearchFoods",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [
@@ -59,7 +66,7 @@
           "minLength": 1,
           "maxLength": 80,
           "pattern": "^\\S(.*\\S)?$",
-          "description": "1 a 80 caracteres, sem espaços nas pontas."
+          "description": "1 a 80 caracteres, sem espaços nas pontas. Sem texto, a consulta lista o catálogo (família primeiro, depois o base), como a seção Alimentos abre (DEC-071); com texto, exige ao menos 2 caracteres (RN-ALI-ALIMENTO-007)."
         },
         "category": {
           "type": "string",
@@ -101,7 +108,6 @@
       },
       "required": [
         "familyId",
-        "text",
         "reason"
       ],
       "description": "Parâmetros da query string."
