@@ -49,6 +49,8 @@ MOTIVOS = (
     "plataforma",
     "so-visual",
 )
+# A landing roda no navegador: a auditoria lê `land` como `web`, e uma linha `web` cobre as duas.
+ABREV = {"land": "web"}
 SITUACOES = ("coberto", "nao-coberto", "a-cobrir")
 RE_RF = re.compile(r"^### (RF-[A-Z]+-[A-Z]+-\d{3})\b")
 RE_CASO = re.compile(r"^\**`?([CT]\d{2})`?\**\s*[—–:-]?\s*(.*)$")
@@ -73,7 +75,7 @@ def celulas(linha: str) -> list[str]:
 def cenarios(modulo: str) -> list[tuple[str, str, str, tuple[str, ...]]]:
     """(RF, caso, título, plataformas) de cada caso com camada E2E na tabela **Casos de teste** do RF (DEC-263).
 
-    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`); caso sem E2E não tem linha na matriz.
+    Só entram as plataformas escritas na coluna E2E (`and`, `ios`, `web`; `land` conta como `web`); caso sem E2E não tem linha na matriz.
     """
     saida: list[tuple[str, str, str, tuple[str, ...]]] = []
     for historia in sorted((PASTA_RF / modulo / "capacidades").glob("*/historias-de-usuario/README.md")):
@@ -86,7 +88,8 @@ def cenarios(modulo: str) -> list[tuple[str, str, str, tuple[str, ...]]]:
                 if cel and cel[0].lower() == "caso de teste":
                     coluna = next((k for k, c in enumerate(cel) if c.upper() == "E2E"), None)
                 elif coluna is not None and (m := RE_CASO.match(cel[0])) and coluna < len(cel):
-                    plats = tuple(p for p in PLATAFORMAS if p in re.split(r"[,;\s]+", cel[coluna].replace("`", "").lower()))
+                    escritas = {ABREV.get(x, x) for x in re.split(r"[,;\s]+", cel[coluna].replace("`", "").lower())}
+                    plats = tuple(p for p in PLATAFORMAS if p in escritas)
                     if plats:
                         saida.append((rf, m.group(1), m.group(2).strip(), plats))
             elif coluna is not None and linha.strip() and not linha.startswith("|"):

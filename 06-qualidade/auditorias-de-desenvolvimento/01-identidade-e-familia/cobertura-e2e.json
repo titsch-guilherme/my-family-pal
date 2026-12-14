@@ -1020,6 +1020,14 @@
     },
     {
       "rf": "RF-IDF-CONVITE-004",
+      "cenario": "C02",
+      "titulo": "App não instalado em celular",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas"
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
       "cenario": "C04",
       "titulo": "O link funciona em qualquer ambiente",
       "plataforma": "and",
@@ -1031,6 +1039,22 @@
       "cenario": "C04",
       "titulo": "O link funciona em qualquer ambiente",
       "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas"
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "C04",
+      "titulo": "O link funciona em qualquer ambiente",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas"
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "C06",
+      "titulo": "Continuar no navegador ou link aberto no computador",
+      "plataforma": "web",
       "situacao": "a-cobrir",
       "jornada": "03-convites-entre-duas-contas"
     },
