@@ -24,8 +24,9 @@ onFlowComplete:
 #   RF-APP-DADOS-001 · C01 Abrir com o que está guardado
 #   RF-APP-DADOS-002 · C01 Puxar para atualizar no celular
 #   RF-APP-DADOS-003 · C03 Com conexão, sem aviso de dado antigo
-# O app de dev tem três destinos (Início, Saúde e Família): Alimentação e Assistente não foram lançados nele. A jornada
-# confere que não aparecem; os casos que precisam deles ficam sem cobertura aqui, com o motivo na matriz. No celular a
+# O app de dev tem quatro destinos (Início, Alimentação, Saúde e Família; DEC-342 no Android, DEC-343 no iOS); o
+# Assistente não foi lançado nele. A jornada confere
+# o que aparece e o que não aparece; os casos que precisam deles ficam sem cobertura aqui, com o motivo na matriz. No celular a
 # barra some nas telas internas, então trocar de destino a partir de uma tela interna (RF-APP-NAV-003) só existe em
 # janela larga e também fica fora.
 
@@ -79,7 +80,7 @@ onFlowComplete:
 - assertVisible:
     text: "Família"
     rightOf: "Saúde"
-- assertNotVisible: "Alimentação"
+- assertVisible: "Alimentação"
 - assertNotVisible: "Assistente"
 - assertNotVisible: "Mais"
 - takeScreenshot: ${PLAT}-e2e-00-raiz
@@ -412,7 +413,7 @@ onFlowComplete:
 - assertVisible:
     text: "Saúde"
     leftOf: "Família"
-- assertNotVisible: "Alimentação"
+- assertVisible: "Alimentação"
 - takeScreenshot: ${PLAT}-e2e-00-dependente-raiz
 # O conteúdo segue as permissões: em Família, só os nomes; nada de administrar.
 - tapOn: "Família"

@@ -95,7 +95,7 @@
       "plataforma": "and",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "Os apps de dev não mostram os cinco destinos à jornada: os do celular têm três (sem Alimentação e Assistente), e no web-app a jornada não conta com o Assistente, que está sendo escondido na build de dev (PR 174). A jornada confere a ordem padrão dos demais: Início, Alimentação, Saúde e Família no web; Início, Saúde e Família no celular."
+      "nota": "O app Android de dev mostra quatro dos cinco destinos (Início, Alimentação, Saúde e Família, DEC-342); o Assistente não foi lançado nele. A jornada confere Início à esquerda e Família à direita de Saúde, que Alimentação aparece e que Assistente e \"Mais\" não aparecem; a posição de Alimentação na barra não é conferida."
     },
     {
       "rf": "RF-APP-NAV-001",
@@ -375,9 +375,8 @@
       "cenario": "C05",
       "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)",
       "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O destino Alimentação não foi lançado nos apps de dev."
+      "situacao": "a-cobrir",
+      "nota": "O app Android de dev mostra o destino Alimentação desde a DEC-342, mas a jornada 00 só confere que ele aparece na barra: ainda não abre o destino nem percorre as seções."
     },
     {
       "rf": "RF-APP-NAV-007",
