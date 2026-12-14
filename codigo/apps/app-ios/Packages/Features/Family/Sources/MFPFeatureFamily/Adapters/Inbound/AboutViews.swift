@@ -252,8 +252,8 @@ struct AboutLicensesView: View {
                 VStack(spacing: MfpSpace.s3) {
                     ForEach(DataSource.allCases, id: \.self) { source in
                         MfpCard {
-                            Text(source == .openFoodFacts ? T.aboutOffName : T.aboutUsdaName).font(MfpFont.title)
-                            Text(source == .openFoodFacts ? T.aboutOffBody : T.aboutUsdaBody)
+                            Text(source.name).font(MfpFont.title)
+                            Text(source.body)
                                 .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
                             HStack(spacing: MfpSpace.s2) {
                                 MfpButton(T.aboutSourceLink, variant: .text, size: .small, fullWidth: false) { model.open(source.source) }
@@ -326,5 +326,22 @@ func aboutDestination(_ route: Route, model: AboutModel, navigator: any Navigato
     case .familyAboutLicenses: AboutLicensesView(model: model)
     case .familyAboutLicense(let id): AboutLicenseView(model: model, licenseId: id)
     default: AboutView(model: model)
+    }
+}
+
+/// Texts of each data source (RF-IDF-SOBRE-005 C05): a new source does not compile until it has its name and text.
+extension DataSource {
+    var name: String {
+        switch self {
+        case .openFoodFacts: T.aboutOffName
+        case .usda: T.aboutUsdaName
+        }
+    }
+
+    var body: String {
+        switch self {
+        case .openFoodFacts: T.aboutOffBody
+        case .usda: T.aboutUsdaBody
+        }
     }
 }

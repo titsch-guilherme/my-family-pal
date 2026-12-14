@@ -4218,13 +4218,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-265: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)",
+          "regra": "DEC-290: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)",
           "divergencias": [
             "DIV-151"
           ],
           "hash": "01f121e06b1edd44",
           "hash_anterior": "13f97b8aead9aff0",
-          "feedback": "correção mecânica (DEC-265: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)); DIV-151"
+          "feedback": "correção mecânica (DEC-290: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)); DIV-151"
         }
       ],
       "decisao": "aprovado",

@@ -284,6 +284,23 @@ struct AboutWorld {
         #expect(a.w.flash.toast == T.aboutOffline)
     }
 
+    @Test("[RF-IDF-SOBRE-005] C05 Nova fonte de dados: every source has its name and text in both languages and https links")
+    func everySourceHasItsItem() {
+        defer { T.portuguese = true }
+        for portuguese in [true, false] {
+            T.portuguese = portuguese
+            for source in DataSource.allCases {
+                #expect(!source.name.isEmpty)
+                #expect(!source.body.isEmpty)
+            }
+            #expect(Set(DataSource.allCases.map(\.name)).count == DataSource.allCases.count)
+        }
+        for source in DataSource.allCases {
+            #expect(source.source.scheme == "https")
+            #expect(source.license.scheme == "https")
+        }
+    }
+
     // MARK: RF-IDF-SOBRE-006 Perguntas frequentes
 
     @Test("[RF-IDF-SOBRE-006] C01 Perguntas agrupadas por assunto")
