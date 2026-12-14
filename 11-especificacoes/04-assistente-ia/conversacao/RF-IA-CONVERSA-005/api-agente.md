@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-005
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 4467c240575e7121
-atualizado: 2026-12-13
+base: 2d1e57f38fb13d61
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-005 · api-agente — Resultado da ação com cartão e atalho
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Desfazer um registro simples` | `094fe1c96438f430` |
 | RN | `RN-IA-CONVERSA-006` | `27d2b29ff344bbbc` |
 | Contrato | `codigo/contratos/agent/commands/UndoAssistantAction.v1.json` | `3578aad46e28313c` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-005` (87fee9f0→24475f68) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

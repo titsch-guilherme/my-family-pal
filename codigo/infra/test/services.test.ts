@@ -97,9 +97,28 @@ describe('mfp-<env>-svc-saude', () => {
     }
     const command = functionNamed('mfp-dev-saude-command')[1].Properties.Environment?.Variables ?? {};
     expect(command).toMatchObject({ SERVICE_ENV: 'dev', STORE: 'dynamodb', SERVICE_VERSION: 'test' });
-    expect(Object.keys(command)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'PSEUDONYM_SECRET']));
+    expect(Object.keys(command)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'PSEUDONYM_SECRET_ID']));
     const query = functionNamed('mfp-dev-saude-query')[1].Properties.Environment?.Variables ?? {};
-    expect(Object.keys(query)).toEqual(expect.arrayContaining(['TABLE_NAME', 'WRITE_TABLE_NAME', 'PSEUDONYM_SECRET']));
+    expect(Object.keys(query)).toEqual(expect.arrayContaining(['TABLE_NAME', 'WRITE_TABLE_NAME', 'PSEUDONYM_SECRET_ID']));
+  });
+
+  it('passes only the name of the pseudonymization secret and lets each service function read it (TRV-009, TRV-010)', () => {
+    for (const name of ['command', 'query', 'projector']) {
+      const [, fn] = functionNamed(`mfp-dev-saude-${name}`);
+      const variables = fn.Properties.Environment?.Variables ?? {};
+      expect(variables).toMatchObject({ PSEUDONYM_SECRET_ID: 'mfp/dev/observability/pseudonym-secret' });
+      expect(variables).not.toHaveProperty('PSEUDONYM_SECRET');
+      const roleId = fn.Properties.Role['Fn::GetAtt'][0];
+      const statements = Object.values(t.findResources('AWS::IAM::Policy'))
+        .filter((p) => JSON.stringify(p.Properties.Roles).includes(roleId))
+        .flatMap((p) => p.Properties.PolicyDocument.Statement as Array<{ Action: unknown; Condition?: unknown }>);
+      expect(statements).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ Action: expect.arrayContaining(['secretsmanager:GetSecretValue']) }),
+          expect.objectContaining({ Action: 'kms:Decrypt', Condition: { StringEquals: { 'kms:ViaService': 'secretsmanager.us-east-1.amazonaws.com' } } }),
+        ]),
+      );
+    }
   });
 
   it('traces every function with X-Ray (ADR-0014)', () => {

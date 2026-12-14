@@ -1,0 +1,24 @@
+# Shared setup of the Node jobs that do not talk to AWS (ci-web-admin-app, ci-contratos, ci-servicos, ci-web):
+# pinned Node and pnpm, toolchain check and frozen install of the codigo/ workspace. No secret, no .env.
+name: node-setup
+description: Node, pnpm and the frozen install of the codigo/ workspace
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      with:
+        package_json_file: codigo/package.json
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: codigo/.nvmrc
+        cache: pnpm
+        cache-dependency-path: codigo/pnpm-lock.yaml
+    - name: Toolchain
+      shell: bash
+      run: |
+        test "$(node --version)" = "v$(cat codigo/.nvmrc)"
+        echo "node $(node --version), pnpm $(pnpm --version)"
+    - name: Install
+      shell: bash
+      working-directory: codigo
+      run: pnpm install --frozen-lockfile
