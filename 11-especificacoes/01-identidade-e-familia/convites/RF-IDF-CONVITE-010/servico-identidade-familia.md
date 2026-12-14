@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-010-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-010
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: d12d3a333fa2de08
-atualizado: 2026-12-09
+base: c685e0adcd545940
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-CONVITE-010 · servico-identidade-familia — Aceitar convite
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Convite expira entre a abertura e o aceite` | `7b4b5391464b111c` |
 | RN | `RN-IDF-CONVITE-013` | `f68e767a602b7a2b` |
 | RN | `RN-IDF-CONVITE-014` | `17df2631bdb2197c` |
-| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `e1b297f5a9fd0c31` |
+| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` |
 | Contrato | `codigo/contratos/family/events/InviteAccepted.v1.json` | `80d1e006eecb5ed0` |
 | Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` |
 <!-- gerado:fim -->
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |

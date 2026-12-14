@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "fc043716",
-  "gerado_em": "2026-12-13T19:40:47",
+  "sha": "753234b5",
+  "gerado_em": "2026-12-14T12:41:45",
   "tamanhos": [
     "compact",
     "medium",
@@ -9,10 +9,271 @@
     "large"
   ],
   "telas": {
+    "AceitarConvite": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "2afdb0cd774a4d9c",
+      "estados": [
+        "carregando",
+        "valido",
+        "validoComSenha",
+        "validoConectado",
+        "indisponivel",
+        "jaMembro",
+        "outraFamilia",
+        "trocarConfirmar",
+        "trocarUnicoAdulto",
+        "saidaBloqueada",
+        "vinculo",
+        "vinculoContaEmFamilia",
+        "erroRede"
+      ],
+      "renderizacoes": 52,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 49,
+        "dado": 2,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "CodigoEmail": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "63bd435be639637d",
+      "estados": [
+        "padrao",
+        "preenchido",
+        "confirmando",
+        "senhaNaoConfere",
+        "codigoErrado",
+        "codigoVencido",
+        "reenviado",
+        "limite",
+        "novaSenha",
+        "novaSenhaComum",
+        "salvandoSenha"
+      ],
+      "renderizacoes": 44,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 21,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Compartilhar": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "53a8b069af7a5003",
+      "estados": [
+        "nativo",
+        "web",
+        "webCopiado",
+        "webErroCopiar"
+      ],
+      "renderizacoes": 16,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "my-family-pal.com/invite/k7Q2xR…",
+          "estado": "nativo"
+        }
+      ],
+      "textos": {
+        "catalogo": 44,
+        "dado": 4,
+        "fora": 1
+      },
+      "bloqueios": 0
+    },
+    "Convite": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e34cebc125e4a1d6",
+      "estados": [
+        "vazio",
+        "vazioWeb",
+        "adulto",
+        "dependente",
+        "enviando",
+        "erroAdulto",
+        "erroMenor",
+        "membro"
+      ],
+      "renderizacoes": 32,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `vazio`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
+          "onde": [
+            "adulto@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 44,
+        "dado": 5,
+        "fora": 0
+      },
+      "bloqueios": 1
+    },
+    "ConviteWeb": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e3da4d6974a6d917",
+      "estados": [
+        "android",
+        "ios",
+        "indisponivel"
+      ],
+      "renderizacoes": 12,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "my-family-pal.com/invite/",
+          "estado": "android"
+        },
+        {
+          "texto": "k7Q2xR",
+          "estado": "android"
+        },
+        {
+          "texto": "zz81Qa",
+          "estado": "indisponivel"
+        }
+      ],
+      "textos": {
+        "catalogo": 20,
+        "dado": 1,
+        "fora": 3
+      },
+      "bloqueios": 0
+    },
+    "CriarConta": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CriarConta/CriarConta.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "0f4b497380e82488",
+      "estados": [
+        "preenchido",
+        "vazio",
+        "semAceite",
+        "digitando",
+        "criando",
+        "emailInvalido",
+        "senhaCurta",
+        "senhaIgualEmail",
+        "senhaComum",
+        "limite",
+        "erroRede",
+        "devRestrito"
+      ],
+      "renderizacoes": 48,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 26,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "CriarFamilia": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "c848188070e2cd54",
+      "estados": [
+        "padrao",
+        "vazio",
+        "criando",
+        "erro",
+        "removido",
+        "sairConta"
+      ],
+      "renderizacoes": 24,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `padrao`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
+          "onde": [
+            "vazio@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 17,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 1
+    },
+    "Dependente": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "d54e82b53c7cd05c",
+      "estados": [
+        "criado",
+        "semConta",
+        "vinculoPendente",
+        "vinculada",
+        "confirmarCancelarVinculo",
+        "confirmarDesvincular",
+        "confirmarConverter",
+        "confirmarRemover",
+        "editarNome"
+      ],
+      "renderizacoes": 36,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 52,
+        "dado": 1,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "EsqueciSenha": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/EsqueciSenha/EsqueciSenha.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "c99ab760850a4fdb",
+      "estados": [
+        "preenchido",
+        "enviando",
+        "emailInvalido",
+        "limite",
+        "erroRede",
+        "aposConfirmar"
+      ],
+      "renderizacoes": 24,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 10,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
     "Familia": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0ca9a4d39b94138f",
+      "hash": "f40109da1289ed56",
       "estados": [
         "admin",
         "membro",
@@ -49,33 +310,200 @@
       "achados": [
         {
           "checagem": "estado",
-          "detalhe": "a página não desenhou `.proto-screen`",
-          "ocorrencias": 32,
+          "detalhe": "desenha o mesmo que `nenhum`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
           "onde": [
-            "nenhum@compact",
-            "nenhum@expanded",
-            "nenhum@medium",
-            "nenhum@large",
-            "guilherme@compact",
-            "guilherme@medium",
-            "marina@medium",
-            "guilherme@large"
+            "&pane=detail@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "guilherme@example.test",
+          "estado": "guilherme"
+        }
+      ],
+      "textos": {
+        "catalogo": 67,
+        "dado": 5,
+        "fora": 1
+      },
+      "bloqueios": 1
+    },
+    "InicioDependente": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "ff26a0437dc53e43",
+      "estados": [
+        "inicio",
+        "salvo",
+        "familia",
+        "editarMeta",
+        "semPermissao"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 43,
+        "dado": 4,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Login": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "c779fc9595559c67",
+      "estados": [
+        "primeiro",
+        "comFamilia",
+        "carregando",
+        "erro",
+        "sessao",
+        "bloqueada",
+        "devRestrito"
+      ],
+      "renderizacoes": 28,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `primeiro`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
+          "onde": [
+            "comFamilia@compact"
           ]
         }
       ],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 0,
+        "catalogo": 13,
         "dado": 0,
         "fora": 0
       },
       "bloqueios": 1
     },
+    "LoginComSenha": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/LoginComSenha.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "5b0af13c7987fa19",
+      "estados": [
+        "padrao",
+        "preenchido",
+        "senhaVisivel",
+        "vazio",
+        "entrando",
+        "incorretos",
+        "bloqueio",
+        "naoConfirmada",
+        "senhaCriada",
+        "erroRede",
+        "devRestrito",
+        "convite"
+      ],
+      "renderizacoes": 48,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `padrao`: o protótipo não trata esse estado?",
+          "ocorrencias": 3,
+          "onde": [
+            "preenchido@compact",
+            "senhaVisivel@compact",
+            "naoConfirmada@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 24,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 1
+    },
+    "MembroPendente": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "3cb4674d6ec93e78",
+      "estados": [
+        "valido",
+        "expirado",
+        "cancelar",
+        "corrigirNome"
+      ],
+      "renderizacoes": 16,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "verá",
+          "estado": "valido"
+        }
+      ],
+      "textos": {
+        "catalogo": 37,
+        "dado": 2,
+        "fora": 1
+      },
+      "bloqueios": 0
+    },
+    "PerfilAdulto": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "229b991fe99d31c4",
+      "estados": [
+        "adminVeMembro",
+        "adminVeAdmin",
+        "membroVeOutro",
+        "proprioAdmin",
+        "proprioUltimoAdmin",
+        "proprioUnicoAdulto",
+        "proprioMembro",
+        "semFamilia",
+        "proprioComSenha",
+        "confirmarPromover",
+        "confirmarRebaixar",
+        "confirmarRemover",
+        "confirmarSair",
+        "sairBloqueado",
+        "confirmarSairUnico",
+        "confirmarSairConta",
+        "confirmarSairContaUltimoAdmin",
+        "confirmarExcluirConta",
+        "confirmarExcluirContaUnico",
+        "confirmarExcluirContaUltimoAdmin",
+        "proprioUltimoAdmin",
+        "editarNome"
+      ],
+      "renderizacoes": 88,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [
+        {
+          "texto": "guilherme@example.test",
+          "estado": "proprioAdmin"
+        },
+        {
+          "texto": "marina@example.test",
+          "estado": "proprioMembro"
+        }
+      ],
+      "textos": {
+        "catalogo": 74,
+        "dado": 2,
+        "fora": 2
+      },
+      "bloqueios": 0
+    },
     "SobreApp": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html",
       "etapa": "3-aprovado",
-      "hash": "046685766a6054c0",
+      "hash": "191845bd061605be",
       "estados": [
         "inicio",
         "faq",
@@ -103,37 +531,77 @@
         {
           "texto": "Lucide",
           "estado": "licencas"
-        },
-        {
-          "texto": "Licença",
-          "estado": "licencaDetalhe"
         }
       ],
       "textos": {
-        "catalogo": 68,
+        "catalogo": 69,
         "dado": 0,
-        "fora": 5
+        "fora": 4
+      },
+      "bloqueios": 0
+    },
+    "Termos": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Termos/Termos.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "d2379822873cecfa",
+      "estados": [
+        "primeiroAcesso",
+        "novaVersao",
+        "recusou"
+      ],
+      "renderizacoes": 12,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 20,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "TrocarSenha": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/TrocarSenha.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9e3cb2a8bf8cd659",
+      "estados": [
+        "preenchido",
+        "salvando",
+        "atualErrada",
+        "senhaCurta",
+        "senhaComum",
+        "limite",
+        "trocada"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 14,
+        "dado": 0,
+        "fora": 0
       },
       "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 3,
-    "estados": 19,
-    "renderizacoes": 76,
-    "bloqueios": 1,
+    "telas": 19,
+    "estados": 151,
+    "renderizacoes": 604,
+    "bloqueios": 5,
     "aceitos": 0,
     "por_checagem": {
       "nativo": 0,
       "tamanho": 0,
       "vazamento": 0,
       "classe": 0,
-      "estado": 1
+      "estado": 5
     },
     "textos": {
-      "catalogo": 102,
-      "dado": 5,
-      "fora": 5
+      "catalogo": 678,
+      "dado": 31,
+      "fora": 12
     }
   }
 }

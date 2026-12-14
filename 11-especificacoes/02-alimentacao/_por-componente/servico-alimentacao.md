@@ -2,7 +2,7 @@
 id: ESP-FILA-ALI-ALI
 status: gerado
 afeta: [servico-alimentacao]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `servico-alimentacao` — 02-alimentacao
