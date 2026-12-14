@@ -22,6 +22,12 @@ export interface FeatureModule<TId extends string = ModuleId> {
   readonly title: string;
   readonly routes: readonly RouteObject[];
   readonly navItems: readonly NavItem[];
+  /**
+   * Optional: drawn once by the host while there is a session, whatever screen is open, and draws nothing. For work
+   * that must not wait for the person to open the module, such as publishing a destination badge (RF-APP-NAV-006,
+   * RN-APP-NAV-007; CMP-007 of cr01). It brings its own providers.
+   */
+  readonly sessionEffects?: ReactNode;
 }
 
 export class FeatureModuleContractError extends Error {

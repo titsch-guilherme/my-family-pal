@@ -1,0 +1,121 @@
+{
+  "modulo": "04-assistente-ia",
+  "sha": "35a67d03",
+  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
+  "gerado_em": "2026-12-14T07:26:56",
+  "telas": {
+    "AcoesDoAssistente": {
+      "hash": "e329f89d7c2cb382",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Assistente": {
+      "hash": "f26b65382459d97c",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 18
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "HistoricoConversas": {
+      "hash": "5acddb7a9ea44bc4",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
+  "resumo": {
+    "telas": 3,
+    "celulas": 408,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 0,
+    "aceitos": 0
+  }
+}

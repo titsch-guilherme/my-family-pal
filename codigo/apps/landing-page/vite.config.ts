@@ -6,6 +6,9 @@ import { releaseTwins } from '../scripts/vite-release.ts';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../..');
 
+/** Release reported to CloudWatch RUM: `LANDING_VERSION`, else the commit built by the CI (cr01 LND-015). */
+const VERSION = process.env['LANDING_VERSION'] || process.env['GITHUB_SHA']?.slice(0, 12) || 'local';
+
 /**
  * In production the CloudFront Function rewrites `/invite/<token>` to `/invite/index.html` (ADR-0023).
  * Dev and preview reproduce the rule (in dev it serves the root template, which renders on the client).
@@ -36,6 +39,7 @@ export default defineConfig({
     // @mfp/ui/styles.css @imports 05-design/ (outside codigo/): allows the repository root.
     fs: { allow: [REPO_ROOT] },
   },
+  define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(VERSION) },
   ssr: { noExternal: [/^@mfp\//] },
   build: { outDir: 'dist', emptyOutDir: true },
   test: { environment: 'node', include: ['tests/**/*.test.{ts,tsx}'] },

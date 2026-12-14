@@ -1,5 +1,5 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/lambda/index.mjs and dist/test-account-purge/index.mjs (+ sourcemaps). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/lambda, dist/test-account-purge and dist/account-erasure (index.mjs + sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
@@ -8,6 +8,10 @@ import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 const functions = {
   lambda: 'src/main/lambda.ts',
   'test-account-purge': 'src/main/test-account-purge-lambda.ts',
+  // Deletes the sign-in of an erased account from the user pool (EVT-UserAccountDeleted, cr01 IDF-001).
+  'account-erasure': 'src/main/account-erasure-lambda.ts',
+  // Expires the open invites past their validity, on a schedule (CMD-ExpireInvite, cr01 IDF-007).
+  'invite-expiry': 'src/main/invite-expiry-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.

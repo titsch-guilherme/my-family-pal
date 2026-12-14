@@ -151,6 +151,12 @@
                     "pattern": "^\\S(.*\\S)?$",
                     "description": "1 a 120 caracteres, sem espaços nas pontas."
                   },
+                  "sourceId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Alimento (kind food) ou receita (kind recipe ou planned) de origem; ausente em calorias rápidas. Abre o alimento, marca favorito e lista as medidas ao editar (DEC-102)."
+                  },
                   "quantity": {
                     "type": "number",
                     "maximum": 10000,
@@ -164,6 +170,12 @@
                     "maxLength": 60,
                     "pattern": "^\\S(.*\\S)?$",
                     "description": "1 a 60 caracteres, sem espaços nas pontas."
+                  },
+                  "measureId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Medida do alimento usada no registro; ausente em gramas ou mililitros, receita e calorias rápidas (DEC-102)."
                   },
                   "values": {
                     "type": "object",
@@ -546,7 +558,7 @@
             "plannedMeals": {
               "type": "array",
               "maxItems": 5,
-              "description": "Dia futuro: refeições do cardápio com a porção do membro. Não são registros.",
+              "description": "Refeições do cardápio no dia, com a porção do membro. Não são registros. Vêm em qualquer dia coberto pelo cardápio, para hoje oferecer \"Comi o planejado\" (RF-ALI-DIARIO-006; DEC-104); no dia futuro formam o consumo estimado.",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
