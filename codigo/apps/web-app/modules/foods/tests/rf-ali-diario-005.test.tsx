@@ -10,9 +10,9 @@ const CURRY = 'receita-frango-ao-curry-com-arroz';
 describe('RF-ALI-DIARIO-005 Registrar uma receita da família', () => {
   it('[RF-ALI-DIARIO-005] C01 Registrar porções de uma receita', async () => {
     const h = await renderFoods(`/diary/add?meal=lunch&recipe=${CURRY}`);
-    const sheet = await screen.findByRole('dialog', { name: 'Quanto?' });
+    const sheet = await screen.findByRole('textbox', { name: 'Quanto?' }).then(() => document.body);
     expect(within(sheet).getByText('Frango ao curry com arroz')).toBeTruthy();
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '1,5' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '1,5' } });
     expect(within(sheet).getByText('930')).toBeTruthy();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
     // Guilherme avoids lactose: the recipe asks for confirmation first (RF-ALI-RESTRICAO-005).

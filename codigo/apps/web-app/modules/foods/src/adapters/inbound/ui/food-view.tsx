@@ -89,7 +89,7 @@ export function RestrictionBadges({ food }: { readonly food: FoodDetail }) {
 }
 
 /** The restriction of the member that names the allergen ("intolerância à lactose" for milk), when there is one. */
-const restrictionOf = (allergen: string, restrictions: readonly string[]) =>
+export const restrictionOf = (allergen: string, restrictions: readonly string[]) =>
   restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
 
 /**

@@ -14,10 +14,10 @@ describe('RF-ALI-DIARIO-009 Favoritos e recentes', () => {
     type('Buscar alimento ou receita', 'banana');
     const item = (await screen.findByText('Banana', { selector: '.mfp-food-item__name' })).closest('.mfp-food-item') as HTMLElement;
     fireEvent.click(within(item).getAllByRole('button')[0]!);
-    const sheet = await screen.findByRole('dialog', { name: 'Quanto?' });
+    const sheet = await screen.findByRole('textbox', { name: 'Quanto?' }).then(() => document.body);
     fireEvent.click(within(sheet).getByRole('button', { name: 'Marcar como favorito' }));
     await waitFor(() => expect(h.calls.setFavoriteItem).toHaveBeenCalledWith('familia-guilherme', 'guilherme', 'food', 'alimento-banana', true));
-    fireEvent.click(within(sheet).getByRole('button', { name: 'Fechar' }));
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Voltar' }));
     type('Buscar alimento ou receita', '');
     fireEvent.click(screen.getByRole('tab', { name: 'Favoritos' }));
     await waitFor(() => expect(names()).toContain('Banana'));

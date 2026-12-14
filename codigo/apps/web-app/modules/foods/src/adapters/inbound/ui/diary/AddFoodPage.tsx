@@ -16,6 +16,7 @@ import {
   FoodItem,
   IconButton,
   ListItem,
+  MacroSplit,
   Screen,
   SelectField,
   Sheet,
@@ -28,11 +29,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
-import type { FoodSummary, Macros } from '../../../../domain/food.ts';
+import { calorieSplit, hasSplit, type FoodSummary, type Macros } from '../../../../domain/food.ts';
+import { FactsPanel, restrictionOf } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
-import { allergenName, joinNames, lower, num } from '../format.ts';
+import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, num, percent } from '../format.ts';
 import { SearchIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
@@ -55,6 +57,8 @@ export interface Chosen {
   readonly measureName?: string;
   /** Allergens of a recipe (a food's come from GetFood in "Quanto?"). */
   readonly allergens?: readonly string[];
+  /** Servings a recipe yields, for its line in "Quanto?". */
+  readonly servings?: number;
 }
 
 const HeartIcon = ({ filled }: { readonly filled: boolean }) => (
@@ -100,6 +104,7 @@ export const chosenFromRecipe = (item: RecipeHit): Chosen => ({
   quantity: 1,
   measureName: 'serving',
   allergens: item.allergens ?? [],
+  ...(item.servings ? { servings: item.servings } : {}),
 });
 
 export const chosenFromSearch = (item: FoodSummary): Chosen => {
@@ -375,6 +380,29 @@ export function AddFoodPage() {
       </ActionDock>
     ) : undefined;
 
+  if (detail) {
+    return (
+      <HowMuchScreen
+        key={detail.key}
+        item={detail}
+        meal={meal}
+        memberName={memberName}
+        excluded={restrictions.data?.excludedAllergens ?? []}
+        restrictions={restrictions.data?.restrictions ?? []}
+        favorite={favorites.has(detail.key)}
+        busy={action.busy}
+        error={action.error}
+        onFavorite={(on) => void action.run(() => gateway.setFavoriteItem(context.familyId, memberId, detail.kind, detail.id, on))}
+        onChoose={(c) => {
+          setChosen((list) => (list.some((x) => x.key === c.key) ? list.map((x) => (x.key === c.key ? c : x)) : [...list, c]));
+          setDetail(null);
+        }}
+        onLog={(c) => void log([c]).then((ok) => ok && setDetail(null))}
+        onClose={() => setDetail(null)}
+      />
+    );
+  }
+
   return (
     <Screen
       centered
@@ -383,26 +411,6 @@ export function AddFoodPage() {
       dock={dock}
       overlays={
         <>
-          {detail ? (
-            <HowMuchSheet
-              key={detail.key}
-              item={detail}
-              familyId={context.familyId}
-              memberName={memberName}
-              excluded={restrictions.data?.excludedAllergens ?? []}
-              favorite={favorites.has(detail.key)}
-              busy={action.busy}
-              error={action.error}
-              chosen={isChosen(detail.key)}
-              onFavorite={(on) => void action.run(() => gateway.setFavoriteItem(context.familyId, memberId, detail.kind, detail.id, on))}
-              onChoose={(c) => {
-                setChosen((list) => (list.some((x) => x.key === c.key) ? list.map((x) => (x.key === c.key ? c : x)) : [...list, c]));
-                setDetail(null);
-              }}
-              onLog={(c) => void log([c]).then((ok) => ok && setDetail(null))}
-              onClose={() => setDetail(null)}
-            />
-          ) : null}
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
@@ -454,15 +462,15 @@ export function AddFoodPage() {
 
 /* ------------------------------------------------------------------------------------------ Quanto? */
 
-function HowMuchSheet(props: {
+function HowMuchScreen(props: {
   readonly item: Chosen;
-  readonly familyId: string;
+  readonly meal: Meal;
   readonly memberName: string;
   readonly excluded: readonly string[];
+  readonly restrictions: readonly string[];
   readonly favorite: boolean;
   readonly busy: boolean;
   readonly error: string | undefined;
-  readonly chosen: boolean;
   readonly onFavorite: (on: boolean) => void;
   readonly onChoose: (c: Chosen) => void;
   readonly onLog: (c: Chosen) => void;
@@ -489,75 +497,129 @@ function HowMuchSheet(props: {
     quantity: q ?? item.quantity,
     ...(measure ? { measureId: measure.measureId, measureName: measure.name ?? measure.kind } : {}),
   });
+  const amountLine = measure ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureName(measure)), amount(measure.baseAmount * (q ?? 0), unit)) : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
+  const split = food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
+  // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
+  const recipeConflict = item.kind === 'recipe' && item.servings && conflicts.length > 0 ? conflicts[0]! : null;
+  const recipeRestriction = recipeConflict ? restrictionOf(recipeConflict, props.restrictions) : undefined;
+  const note =
+    item.kind === 'recipe'
+      ? recipeConflict
+        ? t.addFood.recipeSubtitle(String(item.servings), lower(allergenName(recipeConflict)), recipeRestriction ? lower(restrictionName(recipeRestriction)) : lower(allergenName(recipeConflict)), memberName)
+        : null
+      : food.data
+        ? [food.data.category ? categoryName(food.data.category) : null, food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
+        : null;
+
+  // "Quanto?" of one item is a screen of its own, as the prototype AdicionarAlimento (detalhe, liquido, receita):
+  // the meal above the name, the quantity and measure, the calories with the split and, for a food, its facts.
+  const topBar = (
+    <header className="mfp-top-bar mfp-top-bar--large mfp-top-bar--centered">
+      <IconButton label={t.common.back} variant="outline" onClick={props.onClose}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </IconButton>
+      <div className="mfp-top-bar__titles">
+        <p className="mfp-top-bar__overline">{mealName(props.meal)}</p>
+        <h1 className="mfp-top-bar__title">{item.name}</h1>
+      </div>
+    </header>
+  );
+  const dock = (
+    <ActionDock>
+      <div className="mfp-nutri-dock">
+        <Button variant="outline" disabled={q === null} onClick={() => props.onChoose(next())}>
+          {t.addFood.chooseOne}
+        </Button>
+        <Button busy={props.busy} disabled={q === null} onClick={() => (conflicts.length > 0 ? setConfirm(true) : props.onLog(next()))}>
+          {t.nutrition.log}
+        </Button>
+      </div>
+    </ActionDock>
+  );
 
   return (
-    <Sheet
-      open
-      title={t.addFood.howMuch}
-      onClose={props.onClose}
-      closeLabel={t.common.close}
-      actions={
-        <>
-          <Button variant="outline" disabled={q === null} onClick={() => props.onChoose(next())}>
-            {t.addFood.chooseOne}
-          </Button>
-          <Button busy={props.busy} disabled={q === null} onClick={() => (conflicts.length > 0 ? setConfirm(true) : props.onLog(next()))}>
-            {t.nutrition.log}
-          </Button>
-        </>
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      dock={dock}
+      overlays={
+        <Dialog
+          open={confirm}
+          alert
+          title={t.addFood.restrictionConfirm(item.name, lower(joinNames(conflicts.map(allergenName))))}
+          onClose={() => setConfirm(false)}
+          actions={
+            <>
+              <Button variant="text" onClick={() => setConfirm(false)}>
+                {t.common.cancel}
+              </Button>
+              <Button
+                onClick={() => {
+                  setConfirm(false);
+                  props.onLog(next());
+                }}
+              >
+                {t.nutrition.log}
+              </Button>
+            </>
+          }
+        />
       }
     >
-      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
+      <div className="mfp-nutri-stack">
         <div className="mfp-nutri-row">
-          <h3 style={{ margin: 0, font: '700 16px/1.3 var(--mfp-font-sans)' }}>{item.name}</h3>
+          <p className="mfp-nutri-note mfp-nutri-note--inline">
+            {note}
+            {food.data?.verified ? (
+              <>
+                {note ? ' · ' : null}
+                <FoodBadge kind="verified">{t.foods.verified}</FoodBadge>
+              </>
+            ) : null}
+          </p>
           <IconButton label={props.favorite ? t.nutrition.unmarkFavorite : t.nutrition.markFavorite} aria-pressed={props.favorite} onClick={() => props.onFavorite(!props.favorite)}>
             <HeartIcon filled={props.favorite} />
           </IconButton>
         </div>
-        {conflicts.length > 0 ? <Banner tone="warning">{t.diary.allergyWarning(lower(joinNames(conflicts.map(allergenName))), memberName)}</Banner> : null}
+        {conflicts.length > 0 && !recipeConflict ? <Banner tone="warning">{t.diary.allergyWarning(lower(joinNames(conflicts.map(allergenName))), memberName)}</Banner> : null}
         <div className="mfp-nutri-qty">
-          <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
+          <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
           {measures.length > 0 ? (
             <SelectField label={t.nutrition.measure} value={chosenMeasureId} onChange={(e) => setMeasureId(e.target.value)} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} />
           ) : (
-            <Field label={t.nutrition.measure} value={measureLabel(item.measureName, item.quantity)} readOnly />
+            <SelectField label={t.nutrition.measure} value="one" onChange={() => undefined} options={[{ value: 'one', label: measureLabel(item.measureName, 1) }]} />
           )}
         </div>
-        <p className="mfp-nutri-big" aria-live="polite">
-          {kcal(values.kcal)}
-          <small>kcal</small>
-        </p>
-        <p className="mfp-nutri-note">
-          {t.foods.carbsShort(num(values.carbsG, 0))} · {t.foods.proteinShort(num(values.proteinG, 0))} · {t.foods.fatShort(num(values.fatG, 0))}
-        </p>
+        <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
+          <div className="mfp-nutri-row">
+            <p className="mfp-nutri-big" aria-live="polite">
+              {kcal(values.kcal)}
+              <small>kcal</small>
+            </p>
+            <span className="mfp-nutri-note">{amountLine}</span>
+          </div>
+          {split.carbs + split.protein + split.fat > 0 ? (
+            <MacroSplit
+              label={t.nutrition.splitLabel(String(split.carbs), String(split.protein), String(split.fat))}
+              rows={[
+                { kind: 'carbs', label: t.nutrition.carbs, percent: split.carbs, percentText: percent(split.carbs), amount: `${grams(values.carbsG)} g` },
+                { kind: 'protein', label: t.nutrition.protein, percent: split.protein, percentText: percent(split.protein), amount: `${grams(values.proteinG)} g` },
+                { kind: 'fat', label: t.nutrition.fat, percent: split.fat, percentText: percent(split.fat), amount: `${grams(values.fatG)} g` },
+              ]}
+            />
+          ) : null}
+        </section>
+        {food.data ? <FactsPanel food={food.data} note={food.data.source === 'base' ? (food.data.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase) : undefined} /> : null}
         {props.error ? (
           <Banner tone="danger" role="alert">
             {commandErrorText(props.error)}
           </Banner>
         ) : null}
       </div>
-      <Dialog
-        open={confirm}
-        alert
-        title={t.addFood.restrictionConfirm(item.name, lower(joinNames(conflicts.map(allergenName))))}
-        onClose={() => setConfirm(false)}
-        actions={
-          <>
-            <Button variant="text" onClick={() => setConfirm(false)}>
-              {t.common.cancel}
-            </Button>
-            <Button
-              onClick={() => {
-                setConfirm(false);
-                props.onLog(next());
-              }}
-            >
-              {t.nutrition.log}
-            </Button>
-          </>
-        }
-      />
-    </Sheet>
+    </Screen>
   );
 }
 

@@ -21,12 +21,12 @@ describe('RF-ALI-ALIMENTO-010 Medidas do alimento', () => {
     type('Buscar alimento ou receita', 'suco');
     const item = (await screen.findByText('Suco de laranja', { selector: '.mfp-food-item__name' })).closest('.mfp-food-item') as HTMLElement;
     fireEvent.click(within(item).getAllByRole('button')[0]!);
-    const sheet = await screen.findByRole('dialog', { name: 'Quanto?' });
+    const sheet = await screen.findByRole('textbox', { name: 'Quanto?' }).then(() => document.body);
     const measure = (await within(sheet).findByRole('combobox', { name: 'Medida' })) as HTMLSelectElement;
     const spoon = [...measure.options].find((o) => o.textContent === 'colher de sopa (15 mL)')!;
     expect(spoon).toBeTruthy();
     fireEvent.change(measure, { target: { value: spoon.value } });
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '2' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '2' } });
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
     expect(h.calls.logFood.mock.calls[0]![1]).toMatchObject({ items: [{ kind: 'food', foodId: 'alimento-suco-de-laranja', quantity: 2, measureId: spoon.value }] });

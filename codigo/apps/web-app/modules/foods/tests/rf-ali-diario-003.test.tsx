@@ -11,7 +11,7 @@ const openFood = async (text: string, name: string) => {
   type('Buscar alimento ou receita', text);
   const item = (await screen.findByText(name, { selector: '.mfp-food-item__name' })).closest('.mfp-food-item') as HTMLElement;
   fireEvent.click(within(item).getAllByRole('button')[0]!);
-  return screen.findByRole('dialog', { name: 'Quanto?' });
+  return screen.findByRole('textbox', { name: 'Quanto?' }).then(() => document.body);
 };
 
 describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
@@ -19,7 +19,7 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     const h = await renderFoods('/diary/add', { now: () => new Date(2026, 11, 12, 8, 0) });
     expect(((await screen.findByLabelText('Refeição')) as HTMLSelectElement).value).toBe('breakfast');
     const sheet = await openFood('pão it', 'Pão italiano');
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '2' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '2' } });
     expect(within(sheet).getByText('228')).toBeTruthy();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
@@ -30,7 +30,7 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     await renderFoods('/diary/add');
     const sheet = await openFood('pão it', 'Pão italiano');
     fireEvent.change(await within(sheet).findByRole('combobox', { name: 'Medida' }), { target: { value: 'gram' } });
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '80' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '80' } });
     expect(within(sheet).getByText('182')).toBeTruthy();
   });
 
@@ -54,9 +54,9 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
   it('[RF-ALI-DIARIO-003] C05 Quantidade inválida', async () => {
     await renderFoods('/diary/add');
     const sheet = await openFood('banana', 'Banana');
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '0' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '0' } });
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '' } });
+    fireEvent.change(within(sheet).getByLabelText('Quanto?'), { target: { value: '' } });
     expect((within(sheet).getByRole('button', { name: 'Registrar' }) as HTMLButtonElement).disabled).toBe(true);
   });
 

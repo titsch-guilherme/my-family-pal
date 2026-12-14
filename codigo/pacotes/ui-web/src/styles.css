@@ -154,6 +154,9 @@ body,
 .mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
 .mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
 .mfp-nutri-segmented { width: 100%; }
+/* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */
+.mfp-nutri-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.mfp-nutri-dock > .mfp-button--primary { flex: 1; }
 .mfp-nutri-segmented > .mfp-segmented__item { flex: 1; }
 /* Group of checkboxes laid out as direct items of the stack (the prototype has no wrapper): the fieldset keeps the
    accessible grouping without adding a box. */
@@ -162,6 +165,8 @@ body,
 @media (min-width: 600px) {
   .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mfp-pane .mfp-action-dock > .mfp-button--primary { min-width: 280px; }
+  .mfp-nutri-dock { justify-content: flex-end; }
+  .mfp-nutri-dock > .mfp-button--primary { flex: none; min-width: 280px; }
 }
 /* Diary (prototype Diario, `sx-day`, `sx-members`, `sx-split`): day navigation, member chips and, from expanded,
    the summary on the left of the meals. */

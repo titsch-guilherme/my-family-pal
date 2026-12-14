@@ -325,7 +325,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
@@ -370,7 +370,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
@@ -416,7 +416,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=lunch&recipe=receita-frango-ao-curry-com-arroz",
+    "rota": "diary/add?meal=afternoon_snack&recipe=receita-frango-ao-curry-com-arroz",
     "tamanhos": [
      "compact",
      "medium",
