@@ -105,6 +105,8 @@ export class IdentidadeFamiliaStack extends Stack {
       USER_POOL_ID: props.userPool.userPoolId,
       PASSWORD_APP_CLIENT_ID: props.webAppClient.userPoolClientId,
       SIGN_UP_KEY_SECRET_ID: signUpSigningKeySecretName(config.name),
+      // Sender of the "you already have an account" e-mail (RN-IDF-SENHA-003): the SES domain of the environment.
+      MAIL_FROM: config.mail.from,
       ...props.flags.variables,
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
@@ -119,6 +121,10 @@ export class IdentidadeFamiliaStack extends Stack {
     // AdminDeleteUser replaces an unconfirmed password user when the owner of the e-mail signs up (pre-account takeover).
     command.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    // Only the environment's verified domain, the same one the code e-mails go out from.
+    command.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['ses:SendEmail'], resources: [`arn:aws:ses:${this.region}:${this.account}:identity/${config.mail.domain}`] }),
     );
     if (testAccounts) grantTestAccounts(command);
     if (testAccountKey) {
