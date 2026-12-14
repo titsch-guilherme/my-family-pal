@@ -2,8 +2,9 @@
 // The account id comes from `.env` (MFP_AWS_ACCOUNT_<ENV>) or the CLI profile; it is never committed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
+import { App, AspectPriority, Aspects, Tags, Validations } from 'aws-cdk-lib';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import { AwsSolutionsChecks } from 'cdk-nag';
 import { NoLocalModeGuard } from '../aspects/no-local-mode-guard.ts';
 import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
@@ -15,6 +16,7 @@ import { EdgeStack } from '../lib/edge-stack.ts';
 import { FlagsStack } from '../lib/flags-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
+import { acknowledgeNagFindings } from '../lib/nag.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
 import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
@@ -257,3 +259,6 @@ Tags.of(app).add('repo', 'myfamilypal');
 Aspects.of(app).add(new RequiredTags(), { priority: AspectPriority.READONLY });
 Aspects.of(app).add(new ObservabilityGuard(), { priority: AspectPriority.READONLY });
 Aspects.of(app).add(new NoLocalModeGuard(), { priority: AspectPriority.READONLY });
+// cdk-nag (cr01 TRV-012): an unacknowledged finding fails the synth; the accepted ones and why are in lib/nag.ts.
+Validations.of(app).addPlugins(new AwsSolutionsChecks(app));
+acknowledgeNagFindings(app, config.name);

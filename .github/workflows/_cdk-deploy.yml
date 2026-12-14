@@ -82,7 +82,12 @@ jobs:
         working-directory: codigo/infra
         env:
           TARGET: ${{ inputs.environment }}
-        run: node scripts/verificar-sem-mock.ts --env "$TARGET" cdk.out
+        # The support apps (org, security, shared) have no test login: only the simulated-code check applies there.
+        run: |
+          case "$TARGET" in
+            dev|prod) node scripts/verificar-sem-mock.ts --env "$TARGET" cdk.out ;;
+            *) node scripts/verificar-sem-mock.ts cdk.out ;;
+          esac
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-deploy

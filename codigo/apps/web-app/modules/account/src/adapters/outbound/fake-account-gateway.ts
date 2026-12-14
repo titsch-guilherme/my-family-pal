@@ -1,6 +1,6 @@
 // In-memory AccountGateway (local dev with `dev.fakeAdapters`, standalone remote and tests). Synthetic data.
 import { HttpError } from '@mfp/web-networking';
-import { CURRENT_TERMS_VERSION, type AccountContext } from '../../domain/account.ts';
+import { termsInForce, type AccountContext } from '../../domain/account.ts';
 import type { AccountGateway } from '../../domain/account-gateway.ts';
 
 export interface FakeAccountState {
@@ -28,7 +28,7 @@ export function createFakeAccountGateway(state: FakeAccountState = createFakeAcc
     },
     async registerUserAccount(termsVersion) {
       await wait();
-      if (termsVersion !== CURRENT_TERMS_VERSION) fail(422, 'terms-version-outdated');
+      if (termsVersion !== termsInForce(state.account)) fail(422, 'terms-version-outdated');
       state.acceptedTerms = termsVersion;
       state.account = state.account ? { ...state.account, termsAcceptedVersion: termsVersion } : { userId: 'u-new', displayName: 'Pessoa de Teste', family: null, termsAcceptedVersion: termsVersion };
     },

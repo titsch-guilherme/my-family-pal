@@ -22,8 +22,6 @@
 .ini-skeleton--row { height: 76px; }
 .ini-skeleton--entry { height: 52px; }
 /* "Atualizar" in the top bar from 600 px, as the prototype renders it (proto-only-wide); below, pull to refresh. */
-.ini-only-wide { display: none; }
-@media (min-width: 600px) { .ini-only-wide { display: inline-flex; } }
 /* From expanded up the Home is a centered 720 px column, bar and body together (prototype Inicio, proto-center). */
 @media (min-width: 840px) {
   .mfp-top-bar:has(+ .ini-body),

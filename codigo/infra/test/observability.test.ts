@@ -34,6 +34,10 @@ describe('environment config', () => {
     expect(() => validate({ ...configs.prod, observability: { ...configs.prod.observability, dataProtection: false } })).toThrow(/data protection/);
     expect(() => validate({ ...configs.dev, observability: { ...configs.dev.observability, rumSessionSampleRate: 2 } })).toThrow(/between 0 and 1/);
   });
+
+  it('refuses prod without the alarm e-mail, so the critical alarms reach someone (TRV-018)', () => {
+    expect(() => validate({ ...configs.prod, observability: { ...configs.prod.observability, alarmEmail: '' } })).toThrow(/alarm e-mail/);
+  });
 });
 
 describe('observability stack', () => {
@@ -87,7 +91,14 @@ describe('monitoring stack', () => {
     const template = Template.fromStack(monitoring);
     template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-critical-api-5xx', Threshold: 5 });
     template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-medium-api-latency-p95' });
-    template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-high-lambda-identidade-familia-pretoken-errors' });
+    for (const trigger of ['presignup', 'pretoken', 'preauth', 'custommessage']) {
+      for (const kind of ['errors', 'throttles']) {
+        template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: `mfp-dev-high-lambda-identidade-familia-${trigger}-${kind}` });
+      }
+    }
+    // Every CQRS service on the dashboards, not only identity (TRV-018).
+    const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-visao-geral' });
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-mensageria-e-dados' });
   });

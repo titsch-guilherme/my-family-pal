@@ -34,4 +34,10 @@ describe('DynamoWriteStore (tabela -write, uma TransactWriteItems)', () => {
   it('outros erros seguem como estão', async () => {
     await expect(new DynamoWriteStore(failing(new Error('ThrottlingException')), 't').commit(commit)).rejects.toThrow('ThrottlingException');
   });
+
+  it('um commit de continuação (DEC-338) vai sem o item de idempotência', async () => {
+    const sent: Array<{ input: { TransactItems: Array<{ Put?: { Item: { PK: string } } }> } }> = [];
+    await new DynamoWriteStore({ send: (c) => (sent.push(c as never), Promise.resolve({})) }, 't').commit({ ...commit, idempotency: undefined } as unknown as Commit);
+    expect(sent[0]!.input.TransactItems.map((i) => i.Put?.Item.PK)).toEqual(['FAMILY#F1']);
+  });
 });

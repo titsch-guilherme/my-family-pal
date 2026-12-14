@@ -43,7 +43,9 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await signInWithPassword(page, admin);
     await page.getByRole('button', { name: 'Aceitar e criar conta' }).click();
     await page.getByRole('button', { name: 'Criar família' }).click();
-    await expect(page.getByRole('heading', { name: 'Início', level: 1 })).toBeVisible();
+    // Início greets the person by name since module 07; the address says it is the home screen.
+    await expect(page).toHaveURL(/\/home$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Leo');

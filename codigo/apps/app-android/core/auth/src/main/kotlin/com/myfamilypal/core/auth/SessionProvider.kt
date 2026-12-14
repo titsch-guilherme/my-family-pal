@@ -23,6 +23,12 @@ interface SessionProvider {
     /** Login with the Google account (RF-IDF-AUTH-003). Cancelling is not an error (RF-IDF-AUTH-007). */
     suspend fun signIn(): SignInOutcome
 
+    /**
+     * Signs in again even with a live session, so the new token carries a fresh `auth_time`: the reauthentication of
+     * destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Defaults to [signIn].
+     */
+    suspend fun reauthenticate(): SignInOutcome = signIn()
+
     suspend fun signOut()
 }
 

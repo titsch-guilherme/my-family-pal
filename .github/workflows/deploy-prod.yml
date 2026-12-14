@@ -1,7 +1,9 @@
 # Deploy to prod (07-devops/ci-cd §4, ADR-0009): manual, with the SHA that went through deploy-dev. Deploys the very
 # assembly synthesized by that run (no rebuild) after approval in the GitHub Environment `prod` (required reviewer: the
 # product owner). Needs envs/prod.ts: until it exists, deploy-dev produces no prod assembly and this workflow stops at
-# the check.
+# the check. Before the approval, the `diff` job publishes in the run summary the `cdk diff` of that assembly against
+# prod (read-only role `mfp-ci-plan`, account ids removed), so the approver sees what changes; after the deploy, a smoke
+# test of prod runs (code review cr01, TRV-011).
 name: deploy-prod
 
 on:
@@ -44,9 +46,69 @@ jobs:
           if [ "$count" != "1" ]; then echo "::error::Run ${id} has no prod assembly (envs/prod.ts missing or artifact expired)."; exit 1; fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
+  diff:
+    name: diff (prod)
+    needs: [check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/infra-setup
+        with:
+          bundles: 'false'
+      - id: account
+        name: Account
+        env:
+          DOTENV: ${{ secrets.MFP_DOTENV }}
+        run: |
+          id=$(printf '%s\n' "$DOTENV" | sed -n 's/^MFP_AWS_ACCOUNT_PROD=//p')
+          test -n "$id"
+          echo "::add-mask::$id"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cdk-out-prod-${{ inputs.sha }}
+          path: codigo/infra
+          run-id: ${{ needs.check.outputs.run-id }}
+          github-token: ${{ github.token }}
+      - name: Decrypt the assembly
+        working-directory: codigo/infra
+        env:
+          KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:KEY -in cdk.out.tar.enc | tar -x
+          test -f cdk.out/manifest.json
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-plan
+          aws-region: us-east-1
+          mask-aws-account-id: true
+      - name: cdk diff
+        working-directory: codigo/infra
+        run: |
+          set -o pipefail
+          npx cdk diff --app cdk.out --all --method template --no-color 2>&1 \
+            | sed -E 's/[0-9]{12}/<account>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g' \
+            | tee diff.txt
+      - name: Summary
+        if: always()
+        working-directory: codigo/infra
+        run: |
+          {
+            echo "### cdk diff: prod (${{ inputs.sha }})"
+            echo
+            echo '```'
+            if [ -f diff.txt ]; then tail -c 60000 diff.txt; else echo '(no diff output)'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     name: deploy
-    needs: [check]
+    needs: [check, diff]
     permissions:
       contents: read
       actions: read
@@ -60,3 +122,13 @@ jobs:
     secrets:
       MFP_DOTENV: ${{ secrets.MFP_DOTENV }}
       MFP_ARTIFACT_KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
+
+  smoke:
+    name: smoke (prod)
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Landing, web-app, config and API of prod
+        run: python3 -I 07-devops/ci-cd/_ferramentas/fumaca.py https://my-family-pal.com --env prod

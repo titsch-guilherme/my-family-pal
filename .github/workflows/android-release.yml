@@ -69,13 +69,13 @@ jobs:
         env:
           GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: mkdir -p app/src/dev && echo "$GOOGLE_SERVICES" | base64 --decode > app/src/dev/google-services.json
-      - name: Build devRelease
+      - name: JVM tests and build devRelease
         env:
           MFP_DEV_SIGNING_STORE_FILE: ${{ runner.temp }}/upload.jks
           MFP_DEV_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_DEV_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_DEV_SIGNING_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
-        run: ./gradlew verifyArchitecture :app:assembleDevRelease -Pmfp.versionCode=${{ github.run_number }}
+        run: ./gradlew verifyArchitecture testDevDebugUnitTest :app:assembleDevRelease -Pmfp.versionCode=${{ github.run_number }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: codigo/.nvmrc
@@ -134,13 +134,13 @@ jobs:
       # sources and dependencies decide it; unit tests run on the debug build type only (AGP default).
       - name: No test login in prod
         run: ./gradlew :app:testProdDebugUnitTest --tests 'com.myfamilypal.app.NoTestSignInInProdTest'
-      - name: Build prodRelease bundle and APK
+      - name: JVM tests, prodRelease bundle and APK
         env:
           MFP_PROD_SIGNING_STORE_FILE: ${{ runner.temp }}/upload.jks
           MFP_PROD_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_PROD_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_PROD_SIGNING_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
-        run: ./gradlew verifyArchitecture :app:bundleProdRelease :app:assembleProdRelease -Pmfp.versionCode=${{ github.run_number }}
+        run: ./gradlew verifyArchitecture testDevDebugUnitTest :app:bundleProdRelease :app:assembleProdRelease -Pmfp.versionCode=${{ github.run_number }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: codigo/.nvmrc

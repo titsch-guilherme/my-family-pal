@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-008
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino

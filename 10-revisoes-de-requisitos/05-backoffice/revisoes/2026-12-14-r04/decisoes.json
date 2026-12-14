@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-14-r04",
+  "gerado_em": "2026-12-14T08:06:49",
+  "exportado_em": "2026-12-14T13:39:45Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 13:39 UTC (\"Pode aprovar de 1 a 4\", item 2 era a rodada r04 do 05).",
+  "itens": {
+    "CAP:acoes-de-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0bc4217d3552d46",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACAO",
+      "titulo": "acoes-de-familia"
+    }
+  }
+}

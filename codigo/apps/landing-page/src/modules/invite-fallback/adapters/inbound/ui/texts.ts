@@ -8,6 +8,10 @@ export interface InviteTexts {
   readonly overline: (inviter: string) => string;
   readonly title: (inviter: string) => string;
   readonly leadNamed: (name: string) => readonly [string, string, string];
+  /** Link invite (RF-IDF-CONVITE-014): the same wording as the web-app accept screen. */
+  readonly linkOverline: (inviter: string) => string;
+  readonly linkTitle: (name: string) => string;
+  readonly linkLeadNamed: (inviter: string, name: string) => readonly [string, string, string];
   readonly lead: string;
   readonly web: string;
   readonly installedHint: string;
@@ -30,6 +34,9 @@ export const INVITE_TEXTS: Readonly<Record<SiteLocale, InviteTexts>> = {
     overline: (inviter) => `Invite from ${inviter}`,
     title: (inviter) => `Join ${inviter}'s family`,
     leadNamed: (name) => ["You'll appear as ", name, '. To accept, install the app or continue here in the browser.'],
+    linkOverline: (inviter) => `Link invite from ${inviter}`,
+    linkTitle: (name) => `Link your Google account to ${name}'s profile`,
+    linkLeadNamed: (inviter, name) => [`In ${inviter}'s family, you appear as `, name, '. To link your account, install the app or continue here in the browser.'],
     lead: 'To accept, install the app or continue here in the browser.',
     web: 'Continue in the browser',
     installedHint: "After installing, if the app doesn't open the invite by itself, tap the link again.",
@@ -53,6 +60,9 @@ export const INVITE_TEXTS: Readonly<Record<SiteLocale, InviteTexts>> = {
     overline: (inviter) => `Convite de ${inviter}`,
     title: (inviter) => `Entre na família de ${inviter}`,
     leadNamed: (name) => ['Você aparecerá como ', name, '. Para aceitar, instale o app ou continue aqui no navegador.'],
+    linkOverline: (inviter) => `Convite de vínculo de ${inviter}`,
+    linkTitle: (name) => `Vincular sua conta Google ao perfil de ${name}`,
+    linkLeadNamed: (inviter, name) => [`Na família de ${inviter}, você aparece como `, name, '. Para vincular sua conta, instale o app ou continue aqui no navegador.'],
     lead: 'Para aceitar, instale o app ou continue aqui no navegador.',
     web: 'Continuar no navegador',
     installedHint: 'Depois de instalar, se o app não abrir o convite sozinho, toque no link de novo.',

@@ -65,7 +65,8 @@ public final class AboutModel: FamilyActionModel {
     }
 
     override public func refresh() async {
-        guard let data = try? await useCases.loadFamily() else { return }
+        guard let data = try? await useCases.loadFamily() else { refreshFailed = family != nil; return }
+        refreshFailed = false
         family = data
         if let env { savedAt = await env.write(data) }
     }

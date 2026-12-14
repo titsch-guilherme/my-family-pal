@@ -7,6 +7,7 @@ import { createRumTelemetryFromConfig } from '@mfp/web-telemetry/rum';
 import { createHttpInvitePreviewGateway, type InvitePreviewGateway } from '../modules/invite-fallback/index.ts';
 import { createHttpWaitlistGateway, type WaitlistGateway } from '../modules/waitlist/index.ts';
 import { analyticsFor, deferredAnalytics } from './analytics.ts';
+import { BUILD_VERSION } from './build-info.ts';
 import { localAdapters } from './local-adapters.local.ts';
 import { settingsFromConfig, type LandingSettings } from './settings.ts';
 
@@ -45,7 +46,7 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
   const telemetryReady = config.then((c): Telemetry => {
     if (c?.telemetry.sink === 'console') return createConsoleTelemetry();
     // CloudWatch RUM (ADR-0012): technical, no cookies; the SDK is only downloaded when config.json has the app monitor.
-    if (c?.telemetry.sink === 'rum') return createRumTelemetryFromConfig(c, 'landing-page', 'dev') ?? noopTelemetry;
+    if (c?.telemetry.sink === 'rum') return createRumTelemetryFromConfig(c, 'landing-page', BUILD_VERSION) ?? noopTelemetry;
     return noopTelemetry;
   });
   const waitlistReady = settings.then((s) => (s.fakeWaitlist && localAdapters ? localAdapters.waitlist() : createHttpWaitlistGateway(http)));

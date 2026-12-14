@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-017
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: e8103f6667ad633b
-atualizado: 2026-12-13
+base: e31ffa0d97f736be
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-017 · api-agente — Avaliar a resposta
@@ -94,8 +94,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem obrigação` | `4f0e08a449d36dad` |
 | Cenário | `Trocar ou retirar` | `80deb74413b3a591` |
 | RN | `RN-IA-CONVERSA-022` | `ea768ca97593ed91` |
-| Contrato | `codigo/contratos/agent/commands/RateAssistantMessage.v1.json` | `18a3e22a8f61a4e1` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/commands/RateAssistantMessage.v1.json` | `bcd2580ff0e01c52` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/RateAssistantMessage.v1.json` (18a3e22a→bcd2580f); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

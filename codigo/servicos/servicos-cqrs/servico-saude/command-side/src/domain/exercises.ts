@@ -152,6 +152,9 @@ export const updateCustomExercise = (work: Work, actor: DirectoryMember, exercis
  * read every workout of the family) and keeps sessions, history and records with the name of the time.
  */
 export const deleteCustomExercise = (work: Work, actor: DirectoryMember, exerciseId: string) => {
+  // RN-SAU-EXERCICIO-003: a dependent creates and edits own exercises but does not delete; deleting changes the
+  // workouts of every member (cr01 SAU-015).
+  if (actor.kind === 'dependent') throw new ForbiddenError('Só um adulto exclui exercícios da família.', 'dependent-not-allowed');
   editableCustom(work, actor, exerciseId);
   const removedFrom: string[] = [];
   for (const workout of work.all('WORKOUT')) {
