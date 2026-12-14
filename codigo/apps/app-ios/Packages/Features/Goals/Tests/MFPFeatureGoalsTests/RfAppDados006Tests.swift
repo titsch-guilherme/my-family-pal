@@ -117,6 +117,12 @@ extension FakeGoalsGateway {
         #expect(shown.data == before)
     }
 
+    @Test("[RF-APP-DADOS-006] C03 Voltar sem criar: with nothing saved the read passes through unchanged")
+    func nothingSavedPassesThrough() async throws {
+        let d = try await load()
+        #expect(session.withSaved(d) == d)
+    }
+
     @Test("[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: saved until the read lists it, then once")
     func savedUntilRead() async throws {
         let id = try #require(await createRun())

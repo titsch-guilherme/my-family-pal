@@ -50,6 +50,20 @@ private struct NoNavigation: Navigator {
         #expect(first.skeleton.rows == 5)
     }
 
+    @Test("[RF-APP-DADOS-001] C01 Abrir com o que está guardado: without network the screen opens with the stored list, no skeleton")
+    func opensStoredWithoutSkeleton() async throws {
+        let w = World()
+        let cache = InMemoryCacheStore()
+        let env = FamilyDataEnvironment(connectivity: FixedConnectivity(online: true), cache: cache, now: { World.now })
+        await FamilyListModel(useCases: w.useCases, flash: w.flash, env: env).load()
+        await w.gateway.setNetworkDown(true)
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash, env: env)
+        await model.load()
+        #expect(model.state.value?.members.contains { $0.displayName.hasPrefix("Marina") } == true)
+        let screen = try FamilyListView(model: model, navigator: NoNavigation()).inspect()
+        #expect(throws: (any Error).self) { try screen.find(MfpFirstLoad<MfpSkeletonList>.self) }
+    }
+
     @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: one VoiceOver label for the skeleton, the shapes hidden")
     func skeletonAccessibility() throws {
         let list = MfpSkeletonList(label: "Carregando membros", motion: .shine)
@@ -136,6 +150,22 @@ private struct NoNavigation: Navigator {
         let list = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await list.refresh()
         #expect(list.state.value?.members.contains { $0.displayName == "Bia" } == false)
+    }
+
+    @Test("[RF-APP-DADOS-006] C02 A lista já tinha itens: the saved member goes after the others, once, and only for who added it")
+    func flashAddsAfterOthers() async throws {
+        let w = World()
+        let list = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await list.refresh()
+        let data = try #require(list.state.value)
+        let bia = MemberItem(memberId: "m-bia", displayName: "Bia", kind: .dependent, role: nil, status: .active, isGuardianOf: true)
+        w.flash.changed(.memberAdded(bia, invite: nil, by: data.viewer.memberId), now: World.now)
+        let shown = w.flash.withChanges(data, now: World.now)
+        #expect(shown.members == data.members + [bia])
+        #expect(w.flash.withChanges(shown, now: World.now).members.filter { $0.memberId == "m-bia" }.count == 1, "never twice")
+        let other = MemberItem(memberId: "m-x", displayName: "X", kind: .dependent, role: nil, status: .active, isGuardianOf: true)
+        w.flash.changed(.memberAdded(other, invite: nil, by: "m-marina1"), now: World.now)
+        #expect(!w.flash.withChanges(data, now: World.now).members.contains(other), "added by another account")
     }
 
     @Test("[RF-APP-DADOS-006] C02 A lista já tinha itens: what was saved leaves after 60 s without the read")
