@@ -35,7 +35,7 @@ public final class FamilyFlash {
     /// 2026-12-13: the list showed the dependent that had just been removed). Each one stays hidden until the read
     /// model drops it or the time passes.
     private(set) var removedMembers: [String: Date] = [:]
-    static let removedMemberWindow: TimeInterval = 30
+    nonisolated static let removedMemberWindow: TimeInterval = 30
     /// The family the person has just left on this device, which the read model may still report for a moment
     /// (E2E journey 03 against dev, 2026-12-14: after "Sair da família" the app opened "Início" of the family left).
     private var familyJustLeft: (id: String, until: Date)?
@@ -73,6 +73,10 @@ public final class FamilyFlash {
         case role(memberId: String, MemberRole)
         case memberName(memberId: String, String)
         case familyName(String)
+        /// A member just added (dependent, or adult invited with the invite): the family list shows it after the
+        /// others on the way back while the read model does not list it yet (RN-APP-DADOS-008, FL-APP-DADOS-03).
+        /// `by` = the member signed in who added it: another account on the same device never sees it (review of PR 230).
+        case memberAdded(MemberItem, invite: PendingInvite?, by: String)
 
         /// What the change is about: a newer change to the same thing replaces the older one.
         var subject: String {
@@ -80,6 +84,7 @@ public final class FamilyFlash {
             case let .role(memberId, _): "role:\(memberId)"
             case let .memberName(memberId, _): "name:\(memberId)"
             case .familyName: "family-name"
+            case let .memberAdded(m, _, _): "added:\(m.memberId)"
             }
         }
 
@@ -89,6 +94,7 @@ public final class FamilyFlash {
                 data.members.first { $0.memberId == memberId }?.role == role && data.family.adminMemberIds.contains(memberId) == (role == .admin)
             case let .memberName(memberId, name): data.members.first { $0.memberId == memberId }?.displayName == name
             case let .familyName(name): data.family.name == name
+            case let .memberAdded(m, _, _): data.members.contains { $0.memberId == m.memberId }
             }
         }
 
@@ -112,13 +118,25 @@ public final class FamilyFlash {
                               activeMemberCount: f.activeMemberCount)
             case let .familyName(name):
                 FamilySummary(familyId: f.familyId, name: name, adminMemberIds: f.adminMemberIds, activeMemberCount: f.activeMemberCount)
-            case .memberName: f
+            case .memberName, .memberAdded: f
             }
         }
 
         func applied(to data: FamilyData) -> FamilyData {
-            FamilyData(context: data.context, viewer: data.viewer, family: applied(to: data.family), members: data.members.map(applied(to:)),
-                       invites: data.invites)
+            if case let .memberAdded(m, invite, by) = self {
+                guard data.viewer.memberId == by, !data.members.contains(where: { $0.memberId == m.memberId }) else { return data }
+                let invites = invite.map { i in data.invites.contains { $0.inviteId == i.inviteId } ? data.invites : data.invites + [i] }
+                return FamilyData(context: data.context, viewer: data.viewer, family: data.family, members: data.members + [m],
+                                  invites: invites ?? data.invites)
+            }
+            return FamilyData(context: data.context, viewer: data.viewer, family: applied(to: data.family), members: data.members.map(applied(to:)),
+                              invites: data.invites)
+        }
+
+        /// How long the change waits for the read model: a member added, as long as on the web and Android (60 s).
+        var window: TimeInterval {
+            if case .memberAdded = self { return FamilyFlash.addedMemberWindow }
+            return FamilyFlash.removedMemberWindow
         }
     }
 
@@ -126,11 +144,16 @@ public final class FamilyFlash {
 
     /// The command was accepted: until a read shows the change, or the time passes, reads are shown with it applied.
     func changed(_ change: Change, now: Date = Date()) {
-        changes[change.subject] = (change, now.addingTimeInterval(Self.removedMemberWindow))
+        changes[change.subject] = (change, now.addingTimeInterval(change.window))
     }
+
+    nonisolated static let addedMemberWindow: TimeInterval = 60
 
     /// Whether some change made on this device is still waiting for the read model.
     var awaitingChanges: Bool { !changes.isEmpty }
+
+    /// Whether a member added on this device is still shown from what was saved here (no read has listed it).
+    var awaitingAddedMembers: Bool { changes.values.contains { if case .memberAdded = $0.change { true } else { false } } }
 
     /// What was read, with the changes the read model does not show yet applied over it. Forgets the changes the
     /// read confirms and the ones whose time has passed.
@@ -364,8 +387,9 @@ public final class FamilyListModel: FamilyActionModel {
                 state = .ready(data)
                 refreshFailed = false
                 if let env { savedAt = await env.write(data) }
-                if shown.hiding {
-                    // The read model has not caught up: ask again once it has had time to.
+                if shown.hiding || flash.awaitingAddedMembers {
+                    // The read model has not caught up (a member removed still listed, or one added not yet listed):
+                    // ask again once it has had time to.
                     let delay = settledReloadDelay
                     Task { [weak self] in
                         try? await Task.sleep(for: delay)
@@ -661,10 +685,16 @@ public final class AddMemberModel: FamilyActionModel {
         guard let context = current, let viewer = FamilyRules.viewer(of: context) else { return nil }
         if dependent || !viewer.isAdmin {
             guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
+            flash.changed(.memberAdded(MemberItem(memberId: id, displayName: clean, kind: .dependent, role: nil, status: .active, isGuardianOf: true),
+                                       invite: nil, by: viewer.memberId))
             flash.toast = T.addDependentCreated(clean)
             return .dependent(memberId: id)
         }
         guard let link = await act({ try await useCases.inviteAdult(viewer.familyId, name: clean) }) else { return nil }
+        flash.changed(.memberAdded(MemberItem(memberId: link.memberId, displayName: clean, kind: .adult, role: .member, status: .pending),
+                                   invite: PendingInvite(inviteId: link.inviteId, type: link.type, targetMemberId: link.memberId,
+                                                         invitedName: clean, state: .open, expiresAt: link.expiresAt),
+                                   by: viewer.memberId))
         flash.toast = T.familyAfterShare(clean)
         return .shared(ShareRequest(name: clean, url: link.url, inviter: FamilyRules.firstName(context.displayName)))
     }
