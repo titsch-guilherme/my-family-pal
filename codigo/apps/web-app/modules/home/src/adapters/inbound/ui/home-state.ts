@@ -36,12 +36,16 @@ export interface HomeLaunched {
   readonly workouts: boolean;
 }
 
+// A card that fails shows its error in its own place at once, with "Tentar de novo" (RF-INI-RESUMO-007 C01): no silent
+// retries that would keep the placeholder for seconds.
+const NO_RETRY = false;
+
 export function useHomeData(now: Date, launched: HomeLaunched) {
   const assistantLaunched = launched.assistant;
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
-  const context = useQuery({ queryKey: [KEY, 'context'], queryFn: ({ signal }) => gateway.myContext({ signal }) });
+  const context = useQuery({ queryKey: [KEY, 'context'], retry: NO_RETRY, queryFn: ({ signal }) => gateway.myContext({ signal }) });
   const family = context.data?.family ?? null;
   const familyId = family?.familyId;
   const memberId = family?.memberId;
@@ -53,23 +57,23 @@ export function useHomeData(now: Date, launched: HomeLaunched) {
   const weeks = [...new Set([weekStartOf(windowDate), weekStartOf(addDays(windowDate, 1)), thisWeek])];
 
   const menus = useQuery({
-    queryKey: [KEY, 'menus', familyId, weeks.join()],
+    queryKey: [KEY, 'menus', familyId, weeks.join()], retry: NO_RETRY,
     enabled: !!familyId && launched.menu,
     queryFn: ({ signal }) => Promise.all(weeks.map(async (w) => [w, await gateway.weekMenu(familyId!, w, { signal })] as const)),
   });
   const invites = useQuery({
-    queryKey: [KEY, 'failed-invites', familyId],
+    queryKey: [KEY, 'failed-invites', familyId], retry: NO_RETRY,
     enabled: !!familyId && isAdmin,
     queryFn: ({ signal }) => gateway.failedInvites(familyId!, { signal }),
   });
   const plan = useQuery({
-    queryKey: [KEY, 'workout-plan', familyId, memberId],
+    queryKey: [KEY, 'workout-plan', familyId, memberId], retry: NO_RETRY,
     enabled: !!familyId && !!memberId && launched.workouts,
     queryFn: ({ signal }) => gateway.workoutPlan(familyId!, memberId!, { signal }),
   });
   const stepsDismissed = prefs.preferences.firstStepsDismissed?.value === true;
   const steps = useQuery({
-    queryKey: [KEY, 'first-steps', familyId, memberId, isAdmin, launched.recipes, launched.workouts],
+    queryKey: [KEY, 'first-steps', familyId, memberId, isAdmin, launched.recipes, launched.workouts], retry: NO_RETRY,
     enabled: !!familyId && !!memberId && !stepsDismissed,
     queryFn: async ({ signal }) => {
       const [otherMembers, recipes, ownWorkouts, ownConversations] = await Promise.all([

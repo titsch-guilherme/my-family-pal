@@ -24,3 +24,8 @@
 /* "Atualizar" in the top bar only from expanded on (prototype); below, pull to refresh. */
 .ini-only-wide { display: none; }
 @media (min-width: 840px) { .ini-only-wide { display: inline-flex; } }
+/* From expanded up the Home is a centered 720 px column, bar and body together (prototype Inicio, proto-center). */
+@media (min-width: 840px) {
+  .mfp-top-bar:has(+ .ini-body),
+  .ini-body { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
+}

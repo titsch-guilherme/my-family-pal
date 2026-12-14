@@ -19,6 +19,7 @@ import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-n
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
+import { useOptionalSession } from '@mfp/web-auth/react';
 import { Link } from 'react-router';
 import { weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
@@ -192,7 +193,10 @@ export function HomePage() {
   const { refresh, refreshing, announcement } = useScreenRefresh({ refetch, online, onOffline, doneText: t.data.refreshed });
   const offlineAction = useCallback(() => snackbar({ text: t.data.offlineAction }), [snackbar]);
 
-  const name = firstName(data.context.data?.displayName ?? '');
+  // While GetMyContext loads, the name the session already has (the greeting shows from the first frame, as in the
+  // prototype's "carregando" state).
+  const session = useOptionalSession();
+  const name = firstName(data.context.data?.displayName ?? session.session?.user.name ?? '');
   const period = greetingPeriod(now);
   const greeting = name ? (period === 'morning' ? t.home.greetingMorning(name) : period === 'afternoon' ? t.home.greetingAfternoon(name) : t.home.greetingEvening(name)) : '';
   const firstLoad = data.context.isPending;
