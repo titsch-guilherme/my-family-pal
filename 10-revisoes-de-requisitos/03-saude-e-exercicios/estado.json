@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-14T16:50:36",
+  "atualizado": "2026-12-14T17:05:12",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2343,14 +2343,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "39e41a907c6dfe63"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5cba142ba9d60a3a",
+          "confirmado_por": "Guilherme, thread do projeto, \"pode seguir com o r18, aprovado\", 2026-12-14 22:05 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-12-r09 (39e41a90 → 5cba142b)"
+        },
+        {
+          "rodada": "2026-12-14-r18",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5cba142ba9d60a3a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r09",
-      "data": "2026-12-12",
+      "rodada": "2026-12-14-r18",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "39e41a907c6dfe63"
+      "hash": "5cba142ba9d60a3a"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -4233,7 +4250,15 @@
       "rodada": "2026-12-14-r18",
       "gerada_em": "2026-12-14T16:50:36",
       "itens": 172,
-      "registrada_em": null
+      "registrada_em": "2026-12-14T17:05:12",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T17:05:12",
+        "confirmado_por": "Guilherme, thread do projeto, \"pode seguir com o r18, aprovado\", 2026-12-14 22:05 UTC"
+      }
     }
   ],
   "auditorias": [

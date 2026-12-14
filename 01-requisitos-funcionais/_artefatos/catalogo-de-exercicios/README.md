@@ -7,7 +7,7 @@ requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, R
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
 atualizado: 2026-12-14
-aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
+aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
 # Catálogo base de exercícios

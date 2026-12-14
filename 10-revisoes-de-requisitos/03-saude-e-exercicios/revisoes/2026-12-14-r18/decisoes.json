@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-14-r18",
+  "gerado_em": "2026-12-14T16:50:36",
+  "exportado_em": "2026-12-14T22:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 22:05 UTC (\"pode seguir com o r18, aprovado\"), depois da comparação do free-exercise-db com wger e ExerciseDB.",
+  "itens": {
+    "ART:catalogo-de-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5cba142ba9d60a3a",
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios"
+    }
+  }
+}
