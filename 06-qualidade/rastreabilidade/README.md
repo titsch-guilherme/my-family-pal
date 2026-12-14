@@ -609,7 +609,7 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 3/3 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 7/7 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | NI |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | NI |
 
@@ -617,14 +617,14 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 8/8 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 12/12 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
 | RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | NI |
 | RF-INI-RESUMO-003 | Próxima refeição da família | apps | QRY-GetWeeklyMenu | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `lancheDaNoite` | NI |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 3/3 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
-| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 1/1 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-005.md)) |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 1/1 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | EA 5/5 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-007.md)) |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | Inicio `inicio` (`?size=`) | EA 2/2 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-008.md)) |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 5/5 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 2/2 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-005.md)) |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 3/3 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | EA 11/11 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-007.md)) |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | Inicio `inicio` (`?size=`) | EA 4/4 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-008.md)) |
 
 #### Atalhos (`atalhos`)
 
