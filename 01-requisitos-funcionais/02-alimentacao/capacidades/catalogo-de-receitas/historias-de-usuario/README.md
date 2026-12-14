@@ -33,9 +33,9 @@ Cenário: Catálogo vazio
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Lista com filtro | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Busca por nome | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Catálogo vazio | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Lista com filtro | ali | — | and, ios, web | and, ios, web |
+| C02 Busca por nome | — | — | and, ios, web | and, ios, web |
+| C03 Catálogo vazio | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-RECEITA-002 — Ver receita
 
@@ -57,8 +57,8 @@ Cenário: Dependente com conta vinculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Detalhe | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Detalhe | ali | — | and, ios, web | and, ios, web |
+| C02 Dependente com conta vinculada | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-RECEITA-003 — Criar receita
 
@@ -103,12 +103,12 @@ Cenário: Sem permissão
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Receita válida | ali | and, ios, web | — | and, ios, web |
-| C02 Sem ingredientes | ali | and, ios, web | — | and, ios, web |
-| C03 Sem refeição marcada | ali | and, ios, web | — | and, ios, web |
-| C04 Receita em mais de uma refeição | — | and, ios, web | — | and, ios, web |
-| C05 Ingrediente inexistente | — | and, ios, web | — | and, ios, web |
-| C06 Sem permissão | ali | and, ios, web | — | and, ios, web |
+| C01 Receita válida | ali | — | — | and, ios, web |
+| C02 Sem ingredientes | ali | — | — | and, ios, web |
+| C03 Sem refeição marcada | ali | — | — | and, ios, web |
+| C04 Receita em mais de uma refeição | — | — | — | and, ios, web |
+| C05 Ingrediente inexistente | — | — | — | and, ios, web |
+| C06 Sem permissão | ali | — | — | and, ios, web |
 
 ### RF-ALI-RECEITA-004 — Editar receita
 
@@ -133,8 +133,8 @@ Cenário: Cardápios existentes
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Alterar ingrediente | ali | and, ios, web | — | and, ios, web |
-| C02 Cardápios existentes | — | and, ios, web | — | and, ios, web |
+| C01 Alterar ingrediente | ali | — | — | and, ios, web |
+| C02 Cardápios existentes | — | — | — | and, ios, web |
 
 ### RF-ALI-RECEITA-005 — Excluir receita
 
@@ -158,8 +158,8 @@ Cenário: Receita em cardápio vigente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Exclusão confirmada | ali | and, ios, web | — | and, ios, web |
-| C02 Receita em cardápio vigente | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Exclusão confirmada | ali | — | — | and, ios, web |
+| C02 Receita em cardápio vigente | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-RECEITA-006 — Macros calculados da receita
 
@@ -204,8 +204,8 @@ Cenário: Medida que o alimento não tem
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Ingrediente em colher de sopa | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Medida que o alimento não tem | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Ingrediente em colher de sopa | ali | — | and, ios, web | and, ios, web |
+| C02 Medida que o alimento não tem | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-RECEITA-009 — Valores por ingrediente e nutrientes por porção
 
@@ -228,6 +228,6 @@ Cenário: Nutrientes por porção
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conteúdo por porção | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Nutrientes por porção | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Conteúdo por porção | ali | — | and, ios, web | and, ios, web |
+| C02 Nutrientes por porção | ali | — | and, ios, web | and, ios, web |
 
