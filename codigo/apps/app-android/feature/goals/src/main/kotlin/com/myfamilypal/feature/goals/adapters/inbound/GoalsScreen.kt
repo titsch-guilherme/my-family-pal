@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpCard
@@ -113,8 +115,10 @@ fun GoalsRoute(memberId: String?, viewModel: GoalsViewModel = hiltViewModel()) {
             SectionTabs(HealthSection.Goals, null, null)
             MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
         }
+        // First load with nothing stored: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
         Load.Loading -> HealthFrame(stringResource(R.string.goals_title), snackbar, overline = stringResource(R.string.nav_health)) {
             SectionTabs(HealthSection.Goals, null, null)
+            MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
         }
     }
 }

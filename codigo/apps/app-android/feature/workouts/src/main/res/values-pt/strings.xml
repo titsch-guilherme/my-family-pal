@@ -6,6 +6,7 @@
     <string name="common_close">Fechar</string>
     <string name="common_back">Voltar</string>
     <string name="common_name">Nome</string>
+    <string name="common_loading">Carregando…</string>
     <string name="workouts_error">Não foi possível carregar. Tente de novo em instantes.</string>
     <string name="common_main_action">Ação principal</string>
 
