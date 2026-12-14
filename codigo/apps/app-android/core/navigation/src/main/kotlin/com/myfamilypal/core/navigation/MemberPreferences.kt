@@ -7,14 +7,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 // The member's own preferences, the same model as the web-app (`@mfp/web-navigation`, member-preferences.ts) and the
 // service (ADR-0070, DEC-311): navigation order (RN-APP-NAV-013), Home shortcuts (RN-INI-ATALHO-002), first steps
 // (RN-INI-PASSOS-003) and dismissed Home notices (RN-INI-RESUMO-010). ADR-0042 preference pattern: a change applies at
 // once and is sent to the service; without a connection it waits and goes when the app retries. The latest change wins
-// per field, by the time it was made on the device.
+// per field, by the time it was made on the device. Changes the service has not accepted yet also wait on the device, per
+// member, until it accepts them: closing the app right after "Salvar" neither loses the change nor shows the old order
+// (RF-APP-NAV-010 C01).
 
 /** A value and the moment it was chosen on a device (ISO 8601 UTC). */
+@Serializable
 data class Timed<T>(val value: T, val updatedAt: String)
 
 data class DismissedNotice(val key: String, val dismissedAt: String)
@@ -31,8 +36,10 @@ data class MemberPreferences(
     fun isDismissed(key: String): Boolean = dismissedNotices.any { it.key == key }
 }
 
+@Serializable
 data class NoticeChange(val key: String, val dismissed: Boolean, val updatedAt: String)
 
+@Serializable
 data class PreferencesUpdate(
     val navigationOrder: Timed<List<String>?>? = null,
     val homeShortcuts: Timed<List<String>?>? = null,
@@ -46,6 +53,12 @@ data class PreferencesUpdate(
         firstStepsDismissed = later.firstStepsDismissed ?: firstStepsDismissed,
         notices = (notices.associateBy { it.key } + later.notices.associateBy { it.key }).values.toList(),
     )
+}
+
+/** Where a member's unsent changes wait on the device (one entry per member; `null` clears it). */
+interface PendingPreferencesStorage {
+    fun read(member: String): String?
+    fun write(member: String, value: String?)
 }
 
 /** Where the preferences live (QRY-GetMyPreferences / CMD-UpdateMyPreferences). */
@@ -100,7 +113,10 @@ private fun MemberPreferences.asUpdate() = PreferencesUpdate(
  * The member's preferences on this device: one per signed-in member (the app sets the backend on sign-in and clears it
  * on sign-out, so nobody inherits another member's). `now` is the device clock.
  */
-class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
+class MemberPreferencesStore(
+    private val storage: PendingPreferencesStorage? = null,
+    private val now: () -> Instant = Instant::now,
+) {
     private val _state = MutableStateFlow(PreferencesState())
     val state: StateFlow<PreferencesState> = _state.asStateFlow()
 
@@ -109,16 +125,34 @@ class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
     private var queued: PreferencesUpdate? = null
     /** One per session: the backend instance can be the same for every account, so a read compares this instead. */
     private var generation = 0L
+    /** The signed-in member: their unsent changes wait on the device under this id. */
+    private var member: String? = null
 
-    /** A new session (or none): forgets everything and, with a backend, reads the member's preferences. */
-    suspend fun configure(backend: PreferencesBackend?) {
+    /**
+     * A new session (or none): forgets everything and, with a backend, reads the member's preferences. The member's
+     * changes that closing the app interrupted show at once and are sent again; signing out clears them from the device.
+     */
+    suspend fun configure(backend: PreferencesBackend?, member: String? = null) {
         mutex.withLock {
+            if (backend == null) this.member?.let { storage?.write(it, null) }
             this.backend = backend
+            this.member = member.takeIf { backend != null }
             generation++
-            queued = null
-            _state.value = PreferencesState()
+            queued = readPending()
+            _state.value = PreferencesState(preferences = queued?.let { MemberPreferences().apply(it) } ?: MemberPreferences(), pending = queued != null)
         }
         refresh()
+    }
+
+    private fun readPending(): PreferencesUpdate? {
+        val id = member ?: return null
+        return storage?.read(id)?.let { runCatching { json.decodeFromString(PreferencesUpdate.serializer(), it) }.getOrNull() }
+    }
+
+    /** Writes what this member still has to send (the update on its way and the queued one), or clears it. */
+    private fun persist(unsent: PreferencesUpdate?) {
+        val id = member ?: return
+        runCatching { storage?.write(id, unsent?.let { json.encodeToString(PreferencesUpdate.serializer(), it) }) }
     }
 
     /** Changes preferences now and sends them; each field gets the current time. */
@@ -141,6 +175,8 @@ class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
         )
         mutex.withLock {
             queued = queued?.plus(update) ?: update
+            // On the device before sending: closing the app now still keeps the change (RF-APP-NAV-010 C01).
+            persist(queued)
             _state.update { it.copy(preferences = it.preferences.apply(update), pending = true) }
         }
         flush()
@@ -173,12 +209,18 @@ class MemberPreferencesStore(private val now: () -> Instant = Instant::now) {
                 val sent = runCatching { source.save(sending) }.isSuccess
                 if (!sent) {
                     queued = queued?.let { sending + it } ?: sending
+                    persist(queued)
                     _state.update { it.copy(pending = true) }
                     return
                 }
+                persist(queued)
             }
             _state.update { it.copy(pending = false) }
         }
+    }
+
+    private companion object {
+        val json = Json { ignoreUnknownKeys = true }
     }
 
     sealed interface Change<out T> {

@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
             // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
-            androidx.compose.runtime.LaunchedEffect(session?.userId) { preferencesSync.onSession(session != null) }
+            androidx.compose.runtime.LaunchedEffect(session?.userId) { preferencesSync.onSession(session?.userId) }
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,

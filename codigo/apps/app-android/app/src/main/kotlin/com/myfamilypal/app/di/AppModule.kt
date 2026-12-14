@@ -37,7 +37,8 @@ object AppModule {
     /** Preferences of the signed-in member (ADR-0070): navigation order, Home shortcuts, first steps and notices. */
     @Provides
     @Singleton
-    fun provideMemberPreferencesStore(): com.myfamilypal.core.navigation.MemberPreferencesStore = com.myfamilypal.core.navigation.MemberPreferencesStore()
+    fun provideMemberPreferencesStore(@dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context): com.myfamilypal.core.navigation.MemberPreferencesStore =
+        com.myfamilypal.core.navigation.MemberPreferencesStore(com.myfamilypal.app.preferences.SharedPreferencesPendingStorage(context))
 
     @Provides
     @Singleton
