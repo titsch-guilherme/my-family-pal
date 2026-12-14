@@ -20,7 +20,7 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 2 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-002/servico-alimentacao.md) | a fazer | bloqueada |  |
+| 2 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-002/servico-alimentacao.md) | a fazer | pronta |  |
 | 3 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 4 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 5 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
@@ -65,7 +65,7 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 44 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 45 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 46 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 47 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/servico-alimentacao.md) | a fazer | bloqueada |  |
+| 47 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/servico-alimentacao.md) | a fazer | pronta |  |
 | 48 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/servico-alimentacao.md) | a fazer | pronta |  |
 | 49 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/servico-alimentacao.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 50 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |

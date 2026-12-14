@@ -17,9 +17,9 @@ Requisito: [RF-ALI-ALIMENTO-002](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

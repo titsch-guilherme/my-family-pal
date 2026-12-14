@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T10:36:51",
+  "atualizado": "2026-12-14T10:38:15",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4222,14 +4222,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1233dad2aedd6399"
+        },
+        {
+          "rodada": "2026-12-14-r14",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8373b41d3d2440dd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
+      "rodada": "2026-12-14-r14",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1233dad2aedd6399"
+      "hash": "8373b41d3d2440dd"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -4599,14 +4607,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5041a361826cd6c1"
+        },
+        {
+          "rodada": "2026-12-14-r14",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "430d22443c783987"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
+      "rodada": "2026-12-14-r14",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5041a361826cd6c1"
+      "hash": "430d22443c783987"
     },
     "CT:RF-ALI-ALIMENTO-003": {
       "tipo": "CT",
@@ -5374,14 +5390,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2847b608ce1115fc"
+        },
+        {
+          "rodada": "2026-12-14-r14",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "489a62883b7f0ca0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
+      "rodada": "2026-12-14-r14",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2847b608ce1115fc"
+      "hash": "489a62883b7f0ca0"
     },
     "CT:RF-ALI-DIARIO-005": {
       "tipo": "CT",
@@ -6492,7 +6516,15 @@
       "rodada": "2026-12-14-r14",
       "gerada_em": "2026-12-14T10:36:50",
       "itens": 243,
-      "registrada_em": null
+      "registrada_em": "2026-12-14T10:38:15",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T10:38:15",
+        "confirmado_por": "Guilherme, thread do projeto, 'aprovado' em 2026-12-14 15:38 UTC"
+      }
     }
   ],
   "auditorias": [
