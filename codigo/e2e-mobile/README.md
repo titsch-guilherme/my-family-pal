@@ -36,6 +36,8 @@ sh scripts/rodar.sh ios 01-identidade-e-familia     # iOS
 node scripts/check-black-box.mjs                    # só a verificação de caixa preta
 ```
 
+**Trava de caixa preta (CI, job `caixa-preta` de `ci-e2e.yml`):** todo PR roda `check-black-box.mjs`. Fluxo novo é jornada real (entra por `subflows/entrar-conta-de-teste.yaml`) ou vira teste nativo com dados simulados no app; fluxo na variante Mock não entra. A lista `LEGACY` do verificador é a dívida dos fluxos mock que ainda existem, arquivo por arquivo: só diminui (o PR falha se ela crescer em relação à base, ou se listar arquivo que já saiu).
+
 O emulador e o simulador são divididos com outras threads no Mac: confira que estão livres antes de rodar.
 
 # Fluxos antigos (variante `mock`, em remoção)
