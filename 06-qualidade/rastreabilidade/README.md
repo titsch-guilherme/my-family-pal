@@ -104,15 +104,15 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | and, ios, web, id-fam | — | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0071 | 11 Login (com o toggle ligado, telas novas a desenhar) | EA 13/13 ⚠ revalidar (13) ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md)) |
 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | id-fam, infra, and, ios, web | CMD-CreateTestAccount, QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0066, ADR-0071, ADR-0013 | — (sem tela) | EA 8/8 ⚠ revalidar (6) ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-003.md)) |
 | RF-IDF-TESTE-004 | Apagar contas de teste | id-fam, infra | CMD-DeleteTestAccount | RNF-SEG-019 | ADR-0066 | — (sem tela) | EA 8/8 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-004.md)) |
-| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (a publicar) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-002 | Confirmar o e-mail com código | and, ios, web, id-fam, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-003 | Entrar com e-mail e senha | and, ios, web, id-fam | — (Cognito) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-004 | Esqueci minha senha | and, ios, web, id-fam, infra | CMD-ConfirmPasswordReset (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-005 | Regras de senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword, CMD-ConfirmPasswordReset, CMD-ChangePassword (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-006 | Bloqueio por tentativas | and, ios, web, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login | — |
-| RF-IDF-SENHA-007 | Trocar a senha no perfil | and, ios, web, infra | CMD-ChangePassword (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | Perfil e tela nova (a desenhar) | — |
+| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (a publicar) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha, 16 CriarConta, 17 CodigoEmail | — |
+| RF-IDF-SENHA-002 | Confirmar o e-mail com código | and, ios, web, id-fam, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 17 CodigoEmail; 15 LoginComSenha | — |
+| RF-IDF-SENHA-003 | Entrar com e-mail e senha | and, ios, web, id-fam | — (Cognito) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha; 11 AceitarConvite | — |
+| RF-IDF-SENHA-004 | Esqueci minha senha | and, ios, web, id-fam, infra | CMD-ConfirmPasswordReset (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 18 EsqueciSenha, 17 CodigoEmail, 15 LoginComSenha | — |
+| RF-IDF-SENHA-005 | Regras de senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword, CMD-ConfirmPasswordReset, CMD-ChangePassword | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 16 CriarConta, 17 CodigoEmail, 19 TrocarSenha | — |
+| RF-IDF-SENHA-006 | Bloqueio por tentativas | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (limite de códigos); resto no Cognito | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha; 16, 17, 18 | — |
+| RF-IDF-SENHA-007 | Trocar a senha no perfil | and, ios, web, id-fam, infra | CMD-ChangePassword | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 7 PerfilAdulto, 19 TrocarSenha | — |
 | RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | id-fam, infra | — (gatilhos do Cognito) | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | — (sem tela) | — |
-| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | and, ios, web, id-fam, infra | QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | 11 Login | — |
+| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | and, ios, web, id-fam, infra | QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | 1 Login (desligado); 15 LoginComSenha (ligado) | — |
 
 #### Cadastro de membros (`cadastro-de-membros`)
 

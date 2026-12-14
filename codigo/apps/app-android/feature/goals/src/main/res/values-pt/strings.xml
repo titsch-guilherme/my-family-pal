@@ -7,6 +7,16 @@
     <string name="common_back">Voltar</string>
     <string name="goals_error">Não foi possível carregar. Tente de novo em instantes.</string>
     <string name="common_main_action">Ação principal</string>
+
+    <string name="goals_title">Objetivos</string>
+    <string name="nav_health">Saúde</string>
+    <string name="nav_workouts_section">Treinos</string>
+    <string name="nav_measurements">Medidas</string>
+
+    <string name="navigation_health_sections">Seções de saúde</string>
+
+    <string name="goals_measurements_empty">Nenhuma medida registrada</string>
+
     <string name="common_delete">Excluir</string>
     <string name="common_undo">Desfazer</string>
     <string name="common_continue">Continuar</string>
@@ -17,9 +27,6 @@
     <string name="common_optional">(opcional)</string>
     <string name="common_more_actions">Mais ações</string>
     <string name="common_got_it">Entendi</string>
-
-    <string name="goals_title">Objetivos</string>
-    <string name="nav_health">Saúde</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
     <string name="health_join_and">%1$s e %2$s</string>
@@ -231,11 +238,4 @@
     <string name="assessment_delete_items_measures">as %1$s medidas</string>
     <string name="assessment_delete_body">Os %1$s registros dela também saem do histórico: %2$s.</string>
     <string name="assessment_delete_items_skinfolds_estimate">as %1$s dobras e a gordura estimada</string>
-
-    <string name="nav_workouts_section">Treinos</string>
-    <string name="nav_measurements">Medidas</string>
-
-    <string name="navigation_health_sections">Seções de saúde</string>
-
-    <string name="goals_measurements_empty">Nenhuma medida registrada</string>
 </resources>

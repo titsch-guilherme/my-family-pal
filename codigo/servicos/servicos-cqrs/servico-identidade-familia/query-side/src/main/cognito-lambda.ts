@@ -13,7 +13,7 @@ import { CognitoUserDirectory } from '../adapters/outbound/cognito/cognito-user-
 import { createSecretReader } from '../adapters/outbound/secrets/secrets-manager.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
-import { passwordSignInGate, signUpVerifier } from './password-sign-in.ts';
+import { codeRequestVerifier, passwordSignInGate, signUpVerifier } from './password-sign-in.ts';
 import { testAccountGate } from './test-account-gate.ts';
 
 const CACHE_MS = 60_000;
@@ -53,4 +53,4 @@ export const preSignUp = createPreSignUpHandler(allowlist, testAccounts, {
 });
 export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts, passwordSignIn);
 export const preAuthentication = createPreAuthenticationHandler(testAccounts, passwordSignIn);
-export const customMessage = createCustomMessageHandler(passwordSignIn);
+export const customMessage = createCustomMessageHandler(passwordSignIn, codeRequestVerifier(signingKey(process.env.SIGN_UP_KEY_SECRET_ID)));

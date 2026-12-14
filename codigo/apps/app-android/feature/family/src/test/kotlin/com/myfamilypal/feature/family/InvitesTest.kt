@@ -142,12 +142,31 @@ class InvitesTest {
                 if (staleReads < 2) com.myfamilypal.core.common.MfpResult.Success(stale).also { staleReads += 1 } else w.gateway.listMembers(familyId)
         }
         val vm = FamilyViewModel(FamilyUseCases(lagging), w.data)
+        FamilyBaseViewModel.commandDone() // the profile's command, as `act` records it
         vm.refreshOnReturn()
         runCurrent()
         assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.any { it.memberId == "m-marina1" })
-        advanceTimeBy(FamilyBaseViewModel.REFRESH_SETTLED_MS + 1)
+        advanceTimeBy(FamilyBaseViewModel.SETTLE_DELAYS_MS.take(2).sum() + 1)
         runCurrent()
         assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.none { it.memberId == "m-marina1" })
+    }
+
+    // Review of PR 147: back to the list with nothing done on the other screen, the list is read once.
+    @Test
+    fun `(RF-IDF-FAMILIA-002) C01 de volta a lista sem nenhum comando, uma leitura so`() = runTest(main.dispatcher) {
+        val w = World()
+        var reads = 0
+        val counting = object : com.myfamilypal.feature.family.domain.FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = w.gateway.listMembers(familyId).also { reads += 1 }
+        }
+        val vm = FamilyViewModel(FamilyUseCases(counting), w.data)
+        vm.refreshOnReturn()
+        advanceUntilIdle()
+        assertIs<Load.Ready<FamilyData>>(vm.state.value)
+        val first = reads
+        vm.refreshOnReturn()
+        advanceUntilIdle()
+        assertEquals(first + 1, reads)
     }
 
     @Test

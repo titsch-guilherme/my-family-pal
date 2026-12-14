@@ -11,14 +11,28 @@ import type { Call } from '../domain/household-gateway.ts';
 
 const newSessionId = (): string => globalThis.crypto.randomUUID();
 
+/** For how long a read that still brings a session saved or discarded here is ignored. */
+export const ENDED_HOLD_MS = 30_000;
+
 export function createSessionUseCases(session: SessionGateway, library: LibraryGateway, household: HouseholdGateway, device: SessionDevice) {
   const iso = () => new Date(household.now()).toISOString();
+  // Sessions this visit saved or discarded, and until when a read that still brings one is ignored: the read model is
+  // eventual, and the list said "Treino em andamento" for a workout just saved (E2E journey 06 against dev,
+  // 2026-12-14). The same 30 s window of DEC-372.
+  const ended = new Map<string, number>();
+  const end = <R>(s: ActiveSession, result: R): R => {
+    ended.set(s.sessionId, household.now() + ENDED_HOLD_MS);
+    return result;
+  };
   return {
     getHousehold: household.getHousehold,
     now: () => household.now(),
     device,
 
-    getActiveSession: (memberId: string, call?: Call) => session.getActiveSession(memberId, call),
+    async getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null> {
+      const read = await session.getActiveSession(memberId, call);
+      return read && (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
+    },
 
     /** RF-SAU-EXECUCAO-001: from the plan's next day, any workout of the member, or empty (`null`, treino livre). */
     startSession: (memberId: string, workoutId: string | null) => session.startSession(memberId, workoutId, newSessionId()),
@@ -46,9 +60,9 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     change: (s: ActiveSession) => session.saveDraft({ ...s, lastActivityAt: iso() }),
 
     /** RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" (RF-SAU-EXECUCAO-009). */
-    finish: (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => session.finishSession(s, { ...options, finishedAt: iso() }),
+    finish: async (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => end(s, await session.finishSession(s, { ...options, finishedAt: iso() })),
 
-    discard: (s: ActiveSession) => session.discardSession(s),
+    discard: async (s: ActiveSession) => end(s, await session.discardSession(s)),
 
     /** Name of a workout of the library (the conflict dialog of RF-SAU-EXECUCAO-001 C04); null when unknown. */
     async workoutName(workoutId: string): Promise<string | null> {

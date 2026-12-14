@@ -79,6 +79,11 @@
         <a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
       </sc-if>
 
+      <sc-if value="{{hasPasswordItem}}">
+        <!-- Só para conta com senha (RF-IDF-SENHA-007, ADR-0071), com o login por e-mail e senha ligado -->
+        <a class="mfp-list-item" href="{{changePasswordHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Trocar senha</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+      </sc-if>
+
       <sc-if value="{{hasPrivacy}}">
         <p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{privacy}}</p>
       </sc-if>
@@ -166,6 +171,7 @@ class Component extends DCLogic {
       ['proprioUnicoAdulto', 'Próprio perfil · único adulto da família'],
       ['proprioMembro', 'Próprio perfil · Membro (Marina)'],
       ['semFamilia', 'Próprio perfil · ainda sem família'],
+      ['proprioComSenha', 'Próprio perfil · conta com senha (item "Trocar senha", RF-IDF-SENHA-007)'],
       ['confirmarPromover', 'Confirmar: tornar administrador'],
       ['confirmarRebaixar', 'Confirmar: remover papel de administrador'],
       ['confirmarRemover', 'Confirmar: remover Marina da família'],
@@ -194,7 +200,8 @@ class Component extends DCLogic {
       proprioUltimoAdmin: { who: gui, own: true, role: 'Administrador', note: 'Você é o único administrador. A família precisa de pelo menos um; para deixar o papel ou sair, torne outro adulto administrador antes.', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('sairBloqueado')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirContaUltimoAdmin'))], tbc: ''},
       proprioUnicoAdulto: { who: gui, own: true, role: 'Administrador', note: 'Você é o único adulto da família. Se sair, a família é excluída.', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSairUnico')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirContaUnico'))], tbc: '' },
       proprioMembro: { who: marina, own: true, role: 'Membro', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../Familia/Familia.dc.html?state=membro', tbc: '' },
-      semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''}
+      semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''},
+      proprioComSenha: { who: gui, own: true, role: 'Administrador', password: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''}
     };
     const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin' };
     const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
@@ -240,13 +247,15 @@ class Component extends DCLogic {
       avatarClass: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + who.tone,
       init: displayName[0] || who.init,
       name: displayName + (p.own ? ' (você)' : ''),
-      meta: p.noFamily ? 'Conta Google' : 'Conta Google · ' + p.role,
+      meta: (p.password ? 'E-mail e senha' : 'Conta Google') + (p.noFamily ? '' : ' · ' + p.role),
       hasBadge: !p.noFamily,
       facts,
       hasNote: !!p.note, note: p.note || '',
       hasActions: actions.length > 0, actions,
       hasPrivacy: !!p.privacy,
       hasPreferences: !!p.own && !p.noFamily,
+      hasPasswordItem: !!p.password,
+      changePasswordHref: keep('../TrocarSenha/TrocarSenha.dc.html'),
       privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.',
       hasDialog: !!d,
       dialogDanger: !!(d && d.danger),

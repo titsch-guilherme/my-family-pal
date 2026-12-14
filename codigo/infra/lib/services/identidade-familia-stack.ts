@@ -191,10 +191,10 @@ export class IdentidadeFamiliaStack extends Stack {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 
-    // No JWT: creating an account and the new password with the e-mailed code happen before any session (ADR-0071).
+    // No JWT: creating an account, asking for a code and the new password with it happen before any session (ADR-0071).
     // The stage throttling caps them; the service limits codes per e-mail (RN-IDF-SENHA-008). ChangePassword stays on
     // the `{name}` route behind the JWT authorizer.
-    for (const name of ['SignUpWithPassword', 'ConfirmPasswordReset']) {
+    for (const name of ['SignUpWithPassword', 'ConfirmPasswordReset', 'ResendSignUpCode', 'RequestPasswordCode']) {
       props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
     }
 

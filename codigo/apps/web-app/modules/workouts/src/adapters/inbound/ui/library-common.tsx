@@ -3,7 +3,7 @@
 
 import { Avatar, Banner, EmptyState, ProgressBar, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
@@ -69,11 +69,60 @@ export function useHousehold() {
   return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 60_000 });
 }
 
-/** Runs a command and refreshes what the module shows. */
+/** After a command, the waits before each new read while no read has shown a change (DEC-372, as in the app do iOS). */
+export const SETTLE_DELAYS_MS: readonly number[] = [1000, 2000, 4000, 8000];
+
+/** What the module's queries hold, to tell a read that brought something new from one that is still behind. */
+const shownBy = (client: QueryClient): Map<string, string> =>
+  new Map(
+    client
+      .getQueriesData({ queryKey: [ROOT] })
+      .filter(([, data]) => data !== undefined)
+      .map(([key, data]) => [JSON.stringify(key), JSON.stringify(data, (_k, v: unknown) => (v instanceof Map ? [...v] : v))]),
+  );
+
+/** True when a query that was on screen before the command now holds something else. */
+const changedSince = (before: Map<string, string>, client: QueryClient): boolean => {
+  const now = shownBy(client);
+  for (const [key, data] of before) if (now.has(key) && now.get(key) !== data) return true;
+  return false;
+};
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Runs a command and refreshes what the module shows. The read model is eventually consistent: a read right after the
+ * command may still lack it (E2E journey 05 against dev, 2026-12-14: the list said "Nenhum treino ainda" after the
+ * workout was saved). So the module is read now and, while no read differs from what was on screen before the command,
+ * again after 1, 2, 4 and 8 s (review of PR 141 and PR 146). After the read that shows the change comes one more, a
+ * wait later, because a command changes several read models and they do not arrive together; a query in error keeps
+ * the reads going; and they stop when no screen of the module is open any more (review of PR 147).
+ */
 export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<R>) {
   const client = useQueryClient();
-  return useMutation({ mutationFn: (args: A) => run(...args), onSuccess: () => client.invalidateQueries({ queryKey: [ROOT] }) });
+  return useMutation({
+    mutationFn: (args: A) => run(...args),
+    onMutate: () => shownBy(client),
+    onSuccess: async (_result, _args, before) => {
+      await client.invalidateQueries({ queryKey: [ROOT] });
+      void (async () => {
+        const queries = () => client.getQueryCache().findAll({ queryKey: [ROOT] });
+        let seen = false;
+        for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
+          if (index > 0 && !queries().some((query) => query.getObserversCount() > 0)) return;
+          if (seen && !queries().some((query) => query.state.status === 'error')) return;
+          seen = seen || changedSince(before, client);
+          await wait(delay);
+          await client.invalidateQueries({ queryKey: [ROOT] });
+        }
+      })();
+    },
+  });
 }
+
+/** How many times, and how far apart, the detail of an exercise that was just created is asked again while it is not found. */
+export const CREATED_RETRIES = 5;
+export const CREATED_RETRY_MS = 800;
 
 /** The member whose workouts the screen shows (`?member=`), the viewer by default. */
 export function useMember(household: Household | undefined, fallback?: Member): Member | undefined {

@@ -4,7 +4,7 @@ import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { createFakeFamilyGateway, createFakeState, type FakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
 import { createFakeLicenseSource } from '../src/adapters/outbound/fake-license-source.ts';
 import { AboutDependenciesProvider } from '../src/di/about-dependencies.tsx';
@@ -53,7 +53,7 @@ export async function renderFamily(
         <AboutDependenciesProvider source={options.licenses ?? createFakeLicenseSource()} modules={options.modules ?? ALL_MODULES}>
         <MemoryRouter initialEntries={[path]}>
           <Routes>
-            <Route path="/home" element={<p>Início</p>} />
+            <Route path="/home" element={<><p>Início</p><Link to="/family">Abrir a família</Link></>} />
             <Route path="/account/*" element={<p>Conta</p>} />
             <Route path="/assistant" element={<p>Assistente</p>} />
             <Route path="*" element={<StandaloneModuleRoutes module={familyModule} />} />

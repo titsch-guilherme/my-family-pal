@@ -24,17 +24,15 @@ export const isBarePath = (pathname: string): boolean => BARE_PREFIXES.some((pre
 
 const MORE_ID = 'more';
 
-/** The elements of the current screen that scroll: the content host and the bodies and panes inside it. */
-const scrollers = (): HTMLElement[] => {
+/** The elements of the current screen that are scrolled: the content host and whatever scrolls inside it. */
+const scrolled = (): HTMLElement[] => {
   const main = document.getElementById('conteudo');
-  return main ? [main, ...main.querySelectorAll<HTMLElement>('.mfp-screen__body, .mfp-pane')] : [];
+  return main ? [main, ...main.querySelectorAll<HTMLElement>('*')].filter((el) => el.scrollTop > 0) : [];
 };
 
 /** Rola a tela atual até o topo (tocar no destino atual já na raiz, RN-APP-NAV-005). */
 function scrollContentToTop() {
-  for (const el of scrollers()) {
-    if (el.scrollTop > 0) el.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  for (const el of scrolled()) el.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /**
@@ -51,13 +49,33 @@ function useDestinationMemory(current: Destination | null, pathname: string, sea
 /** How long a destination that is being resumed may take to draw before the scroll position is given up. */
 const SCROLL_RESTORE_MS = 2000;
 
+/** Where an element sits under the content host: the index of each child on the way down ("" is the host itself). */
+function pathUnder(main: HTMLElement, el: Element): string | null {
+  const steps: number[] = [];
+  for (let node: Element = el; node !== main; ) {
+    const parent: Element | null = node.parentElement;
+    if (!parent) return null;
+    steps.unshift(Array.prototype.indexOf.call(parent.children, node));
+    node = parent;
+  }
+  return steps.join('.');
+}
+
+function elementAt(main: HTMLElement, path: string): HTMLElement | null {
+  let node: Element | undefined = main;
+  for (const step of path === '' ? [] : path.split('.')) node = node?.children[Number(step)];
+  return node instanceof HTMLElement ? node : null;
+}
+
 /**
  * Scroll position of each destination in this tab (RN-APP-NAV-004): kept while the person scrolls and put back when
  * they come back to the destination at the place they left it. Going to another screen of the same destination is
- * ordinary navigation and starts at the top.
+ * ordinary navigation and starts at the top. Whatever scrolls inside the content host is remembered, by where it sits
+ * in the screen: each screen scrolls its own element (a pane, a body, a column), and a list of class names missed some
+ * (E2E journey of module 00 against dev, 2026-12-14: the wide Family layout scrolls `.mfp-family-wide__panes`).
  */
 function useDestinationScroll(current: Destination | null, place: string): void {
-  const saved = useRef<Partial<Record<DestinationId, { readonly place: string; readonly tops: readonly number[] }>>>({});
+  const saved = useRef<Partial<Record<DestinationId, { readonly place: string; readonly tops: Readonly<Record<string, number>> }>>>({});
   const now = useRef<{ readonly id: DestinationId; readonly place: string } | null>(null);
   now.current = current ? { id: current.id, place } : null;
   const id = current?.id;
@@ -65,27 +83,34 @@ function useDestinationScroll(current: Destination | null, place: string): void 
   useEffect(() => {
     const main = document.getElementById('conteudo');
     if (!main) return;
-    const onScroll = () => {
+    const onScroll = (event: Event) => {
       const at = now.current;
-      if (at) saved.current = { ...saved.current, [at.id]: { place: at.place, tops: scrollers().map((el) => el.scrollTop) } };
+      const el = event.target instanceof Element ? event.target : null;
+      const path = el && main.contains(el) ? pathUnder(main, el) : null;
+      if (!at || !el || path === null) return;
+      const before = saved.current[at.id];
+      const tops = before?.place === at.place ? before.tops : {};
+      saved.current = { ...saved.current, [at.id]: { place: at.place, tops: { ...tops, [path]: el.scrollTop } } };
     };
     main.addEventListener('scroll', onScroll, { capture: true, passive: true });
     return () => main.removeEventListener('scroll', onScroll, { capture: true });
   });
 
   useLayoutEffect(() => {
+    const main = document.getElementById('conteudo');
     const target = id ? saved.current[id] : undefined;
-    if (!id || !target || target.place !== place || !target.tops.some((top) => top > 0)) return;
+    const wanted = Object.entries(target?.tops ?? {}).filter(([, top]) => top > 0);
+    if (!main || !id || !target || target.place !== place || wanted.length === 0) return;
     const started = Date.now();
     let frame = 0;
     const restore = () => {
-      const list = scrollers();
-      target.tops.forEach((top, i) => {
-        const el = list[i];
-        if (el && top > 0 && el.scrollTop !== top) el.scrollTop = top;
-      });
+      let done = true;
+      for (const [path, top] of wanted) {
+        const el = elementAt(main, path);
+        if (el && Math.abs(el.scrollTop - top) >= 2) el.scrollTop = top;
+        if (!el || Math.abs(el.scrollTop - top) >= 2) done = false;
+      }
       // The screen may still be loading: tries again until every position holds or the time is over.
-      const done = target.tops.every((top, i) => top === 0 || Math.abs((list[i]?.scrollTop ?? 0) - top) < 2);
       if (!done && Date.now() - started < SCROLL_RESTORE_MS) frame = requestAnimationFrame(restore);
     };
     restore();

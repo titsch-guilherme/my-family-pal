@@ -76,6 +76,8 @@ describe('HTTP library gateway follows the health contract', () => {
     await gateway.deleteWorkout('w-9');
     await gateway.copyWorkout('workout', 'w-9', 'm-2');
     await gateway.setWorkoutPlan('m-1', { name: 'Plano A', model: 'cycle', cycle: [{ workoutId: 'w-9' }, { workoutId: null }] });
+    // [RF-SAU-TREINO-006] C03: a rest day added to the plan as it was read, with its id and who built it (400 on dev).
+    await gateway.setWorkoutPlan('m-1', { planId: 'p-1', createdBy: 'm-1', name: 'Plano A', model: 'cycle', cycle: [{ workoutId: 'w-9' }, { workoutId: null }] } as never, 'p-1');
     await gateway.setWorkoutPlan('m-1', { name: 'Semana', model: 'weekly', days: (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((weekday) => (weekday === 'mon' ? { weekday, workoutId: 'w-9', time: '18:00' } : { weekday, workoutId: null })) }, 'p-1');
     const checked = expectCommandsFollowContract(calls);
     expect(new Set(checked)).toEqual(new Set(['CreateCustomExercise', 'UpdateCustomExercise', 'DeleteCustomExercise', 'CreateWorkout', 'UpdateWorkout', 'DeleteWorkout', 'CopyWorkout', 'SetWorkoutPlan']));

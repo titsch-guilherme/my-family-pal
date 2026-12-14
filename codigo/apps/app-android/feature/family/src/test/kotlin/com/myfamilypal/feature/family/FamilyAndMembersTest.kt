@@ -20,6 +20,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -365,6 +366,68 @@ class FamilyAndMembersTest {
         runCurrent()
         assertEquals("Mari", content(vm).member.displayName)
         assertEquals("Mari", content(vm).data.members.first { it.memberId == "m-marina1" }.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C01 a leitura atrasada não traz o nome antigo de volta, e a projeção em dia fica`() = runTest(main.dispatcher) {
+        // DEC-372 brought to Android (review of PR 141 and PR 146): backoff with confirmation, no fixed wait. The
+        // projection takes 5 s here, longer than the old single wait of 3 s, which brought the old name back.
+        val w = World("u-marina")
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val vm = MemberViewModel(FamilyUseCases(lagging), w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.rename("Mari") {}
+        runCurrent()
+        advanceTimeBy(1_001) // first new read: still the old name
+        runCurrent()
+        assertEquals("Mari", content(vm).member.displayName)
+        advanceTimeBy(2_000) // second: still behind
+        runCurrent()
+        assertEquals("Mari", content(vm).member.displayName)
+        assertEquals("Mari", content(vm).data.members.first { it.memberId == "m-marina1" }.displayName)
+        w.gateway.updateMemberProfile("f-1", "m-marina1", "Mari T.") // the projection catches up, as the service keeps it
+        advanceTimeBy(4_000)
+        runCurrent()
+        assertEquals("Mari T.", content(vm).member.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C01 com a projeção em dia, uma leitura só depois do comando`() = runTest(main.dispatcher) {
+        val w = World()
+        var reads = 0
+        val counting = object : FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = w.gateway.listMembers(familyId).also { reads += 1 }
+        }
+        val vm = FamilyViewModel(FamilyUseCases(counting), w.data)
+        advanceUntilIdle()
+        val opened = reads
+        vm.rename("Casa nova") {}
+        advanceUntilIdle()
+        assertEquals(opened + 1, reads)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C01 com a projeção atrasada, lê de novo em 1, 2, 4 e 8 s e para`() = runTest(main.dispatcher) {
+        val w = World()
+        var reads = 0
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = w.gateway.listMembers(familyId).also { reads += 1 }
+            override suspend fun renameFamily(familyId: String, name: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val vm = FamilyViewModel(FamilyUseCases(lagging), w.data)
+        advanceUntilIdle()
+        val opened = reads
+        vm.rename("Casa nova") {}
+        runCurrent()
+        assertEquals(opened + 1, reads)
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(opened + 2, reads)
+        advanceUntilIdle()
+        assertEquals(opened + 1 + com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.SETTLE_DELAYS_MS.size, reads)
     }
 
     @Test

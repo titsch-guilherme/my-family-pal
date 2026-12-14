@@ -19,6 +19,65 @@ describe('RF-SAU-TREINO-011', () => {
     expect(list.getByText('Cadeira extensora').closest('li')!.textContent).toContain('3 × 12 · 45 kg');
   });
 
+  it('[RF-SAU-TREINO-011] C03 uma leitura atrasada não desfaz o ajuste na alteração seguinte', async () => {
+    // E2E journey 05 against dev (2026-12-14): the read after the command still had the old sets, the screen went back
+    // to them, and the next change (a superset) was saved without the load just set.
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    await button('Ações de Agachamento livre');
+    const before = structuredClone(fake.state.library.workouts.get('w-legs-1')!);
+    const read = fake.library.getWorkout.bind(fake.library);
+    let stale = 0;
+    fake.library.getWorkout = async (id, options) => (id === 'w-legs-1' && stale-- > 0 ? before : read(id, options));
+    fireEvent.click(await button('Ações de Agachamento livre'));
+    fireEvent.click(await button(/Editar séries e descanso/));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Agachamento livre · séries' }));
+    fireEvent.change(sheet.getByRole('textbox', { name: 'Carga da série 1' }), { target: { value: '70' } });
+    stale = 1;
+    fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
+    await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.sets[0]!.loadKg).toBe(70));
+    await waitFor(() => expect(stale).toBeLessThanOrEqual(0));
+    fireEvent.click(await button('Ações de Agachamento livre'));
+    fireEvent.click(await button('Mover para baixo'));
+    await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[1]!.exerciseId).toBe('back-squat'));
+    expect(fake.state.library.workouts.get('w-legs-1')!.exercises[1]!.sets[0]!.loadKg).toBe(70);
+  });
+
+  it('[RF-SAU-TREINO-011] C03 duas alterações seguidas vão ao serviço uma de cada vez, e a que falha não fica na tela', async () => {
+    // E2E journey 05 against dev (2026-12-14): two changes in a row reached the service together, one failed with 500
+    // and the screen kept showing it as if it had been saved.
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    await button('Ações de Agachamento livre');
+    const first = fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.exerciseName;
+    const second = fake.state.library.workouts.get('w-legs-1')!.exercises[1]!.exerciseName;
+    const update = fake.library.updateWorkout.bind(fake.library);
+    let running = 0;
+    let together = 0;
+    let fail = false;
+    fake.library.updateWorkout = async (...args) => {
+      running += 1;
+      together = Math.max(together, running);
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      running -= 1;
+      if (fail) throw new Error('refused');
+      return update(...args);
+    };
+    const names = () => within(screen.getByRole('list', { name: 'Exercícios do dia' })).getAllByRole('listitem').map((li) => li.querySelector('p')?.textContent);
+    fireEvent.click(await button(`Ações de ${first}`));
+    fireEvent.click(await button('Mover para baixo'));
+    fireEvent.click(await button(`Ações de ${first}`));
+    fireEvent.click(await button('Mover para cima'));
+    await waitFor(() => expect(running).toBe(0));
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(together).toBe(1);
+    expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.exerciseName).toBe(first);
+    // A refused change goes back to what is saved.
+    fail = true;
+    fireEvent.click(await button(`Ações de ${first}`));
+    fireEvent.click(await button('Mover para baixo'));
+    await waitFor(() => expect(names()[0]).toBe(second));
+    await waitFor(() => expect(names()[0]).toBe(first));
+  });
+
   it('[RF-SAU-TREINO-011] C03 Ajuste em lote', async () => {
     const fake = await renderWorkouts('/workouts?workout=w-legs-1');
     fireEvent.click(await button('Ações de Agachamento livre'));

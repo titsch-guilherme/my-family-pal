@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-APP
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-android` — 00-compartilhado
@@ -22,6 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |

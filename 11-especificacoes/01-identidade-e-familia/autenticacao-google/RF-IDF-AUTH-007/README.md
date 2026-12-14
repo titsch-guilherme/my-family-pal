@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-007
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-AUTH-007 — Login cancelado ou com falha
@@ -17,8 +17,8 @@ Requisito: [RF-IDF-AUTH-007](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -30,4 +30,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`) são independentes entre
 
 ## Design
 
-[Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md) · fluxos: [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md) · componentes do design system: Banner, Button
+[Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md), [LoginComSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/README.md) · fluxos: [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md) · componentes do design system: Banner, Button, Field

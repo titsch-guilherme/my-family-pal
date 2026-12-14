@@ -53,9 +53,6 @@ export const PT_BR = {
     shortcutsTitle: 'Atalhos',
     assistantEntry: 'Peça algo ao assistente…',
   },
-  workouts: {
-    nextWorkout: (when: string) => `Próximo treino · ${when}`,
-  },
   data: {
     refresh: 'Atualizar',
     refreshing: 'Atualizando',
@@ -77,6 +74,9 @@ export const PT_BR = {
     statusDraft: 'Rascunho',
     rangeSameMonth: (start: string, end: string, month: string) => `${start} a ${end} de ${month}`,
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
+  },
+  workouts: {
+    nextWorkout: (when: string) => `Próximo treino · ${when}`,
   },
 };
 
@@ -134,9 +134,6 @@ export const EN_US: Texts = {
     shortcutsTitle: 'Shortcuts',
     assistantEntry: 'Ask the assistant something…',
   },
-  workouts: {
-    nextWorkout: (when: string) => `Next workout · ${when}`,
-  },
   data: {
     refresh: 'Refresh',
     refreshing: 'Refreshing',
@@ -158,5 +155,8 @@ export const EN_US: Texts = {
     statusDraft: 'Draft',
     rangeSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
+  },
+  workouts: {
+    nextWorkout: (when: string) => `Next workout · ${when}`,
   },
 };

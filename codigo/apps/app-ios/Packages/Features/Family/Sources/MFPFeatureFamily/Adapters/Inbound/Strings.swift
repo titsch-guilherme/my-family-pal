@@ -26,9 +26,7 @@ enum T {
     static var familyTitle: String { pick("Família", "Family") }
     static var familyLoading: String { pick("Carregando membros", "Loading members") }
     static var familyAdminHelp: String { pick("Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.", "You manage every profile in the family. Dependents don't need a Google account.") }
-    static var familyMemberHelp: String { pick("Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.", "You manage the dependents' profiles. Dependents don't need a Google account.") }
     static var familyAdd: String { pick("Adicionar membro", "Add member") }
-    static var familyAddDependent: String { pick("Adicionar dependente", "Add dependent") }
     static var familyRename: String { pick("Renomear a família", "Rename the family") }
     static var familyRenameTitle: String { pick("Nome da família", "Family name") }
     static var familyRenameHelp: String { pick("Aparece para todos os membros e nos próximos convites.", "Everyone in the family sees it, and so do the next invites.") }
@@ -46,7 +44,6 @@ enum T {
     static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
     static var familyDependentViewIntro: String { pick("Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.", "The adults in your family manage your profile. You only see the members' names.") }
     static var familyMetaYourGuardian: String { pick("Administrador · seu responsável", "Admin · your guardian") }
-    static var familyMetaMemberGuardian: String { pick("Membro · seu responsável", "Member · your guardian") }
     static var familyMetaDependentLinkedSelf: String { pick("Dependente · conta vinculada", "Dependent · linked account") }
     static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }
     static var familyListLabel: String { pick("Membros da família", "Family members") }
@@ -72,8 +69,6 @@ enum T {
     static var roleMember: String { pick("Membro", "Member") }
     static var memberNotFound: String { pick("Membro não encontrado", "Member not found") }
     static var addTitle: String { pick("Adicionar membro", "Add member") }
-    static var addDependentTitle: String { pick("Adicionar dependente", "Add dependent") }
-    static var addAdultsByAdmin: String { pick("Para convidar um adulto, peça a um administrador.", "To invite an adult, ask an admin.") }
     static var addPlaceholder: String { pick("Como a família vai ver", "How the family will see them") }
     static var addDependent: String { pick("É dependente", "Dependent") }
     static var addDependentHelp: String { pick("Menor de idade; você gerencia o perfil com total autonomia", "A minor; you manage the profile with full autonomy") }
@@ -263,6 +258,11 @@ enum T {
     static func dataOfflineShowing(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time)", "Offline, showing data from \(time)") }
     static func dataOfflinePull(_ time: String) -> String { pick("Sem conexão. Os dados são de \(time)", "Offline. Data is from \(time)") }
     static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
+    static var familyMemberHelp: String { pick("Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.", "You manage the dependents' profiles. Dependents don't need a Google account.") }
+    static var familyAddDependent: String { pick("Adicionar dependente", "Add dependent") }
+    static var familyMetaMemberGuardian: String { pick("Membro · seu responsável", "Member · your guardian") }
+    static var addDependentTitle: String { pick("Adicionar dependente", "Add dependent") }
+    static var addAdultsByAdmin: String { pick("Para convidar um adulto, peça a um administrador.", "To invite an adult, ask an admin.") }
     static var aboutEntry: String { pick("Sobre o app", "About the app") }
     static var aboutEntryMeta: String { pick("Perguntas frequentes, termos e licenças", "FAQ, terms and licenses") }
     static var aboutTitle: String { pick("Sobre o app", "About the app") }
@@ -277,8 +277,11 @@ enum T {
     static var aboutLibrariesSection: String { pick("Bibliotecas de código aberto", "Open source libraries") }
     static var aboutLibrariesLead: String { pick("Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.", "Third-party components included in this version of the app, with each one's license.") }
     static func aboutLibraryMeta(_ version: String, _ license: String) -> String { pick("\(version) · \(license)", "\(version) · \(license)") }
+    static var aboutLicenseTitle: String { pick("Licença", "License") }
     static var aboutOffBody: String { pick("Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.", "Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.") }
     static var aboutUsdaBody: String { pick("Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).", "Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).") }
+    static var aboutOffName: String { pick("Open Food Facts", "Open Food Facts") }
+    static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
     static var aboutSourceLink: String { pick("Ver a fonte", "View source") }
     static var aboutLicenseLink: String { pick("Ver a licença", "View license") }
     static var aboutOffline: String { pick("Sem conexão. Esta página abre quando a internet voltar.", "No connection. This page opens when you're back online.") }
@@ -314,7 +317,5 @@ enum T {
     static var aboutFaqMore: String { pick("Não encontrou o que procurava?", "Didn't find what you were looking for?") }
     static var aboutFaqAskAssistant: String { pick("Pergunte ao assistente", "Ask the assistant") }
     static var aboutFaqContact: String { pick("Escreva para support@my-family-pal.com", "Email support@my-family-pal.com") }
-    static var aboutLicenseTitle: String { pick("Licença", "License") }
-    static var aboutOffName: String { pick("Open Food Facts", "Open Food Facts") }
-    static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
+    static func familyMetaAdultPassword(_ role: String) -> String { pick("E-mail e senha · \(role)", "E-mail and password · \(role)") }
 }

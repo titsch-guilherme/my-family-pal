@@ -3,12 +3,12 @@ id: REV-APP-2026-12-13-r10
 status: registrado
 deriva_de: [10-revisoes-de-requisitos/00-compartilhado/revisoes/2026-12-13-r10/decisoes.json]
 afeta: [01-requisitos-funcionais/00-compartilhado]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Rodada 2026-12-13-r10 — 00-compartilhado
 
-Revisor: **Guilherme** · exportado em 2026-12-14T02:00:02Z · registrado em 2026-12-13T23:35:27
+Revisor: **Guilherme** · exportado em 2026-12-14T02:00:02Z · registrado em 2026-12-14T07:18:02
 
 Resultado: **2 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2 itens.
 

@@ -22,9 +22,7 @@
     <string name="family_title">Family</string>
     <string name="family_loading">Loading members</string>
     <string name="family_admin_help">You manage every profile in the family. Dependents don\'t need a Google account.</string>
-    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
     <string name="family_add">Add member</string>
-    <string name="family_add_dependent">Add dependent</string>
     <string name="family_rename">Rename the family</string>
     <string name="family_rename_title">Family name</string>
     <string name="family_rename_help">Everyone in the family sees it, and so do the next invites.</string>
@@ -42,7 +40,6 @@
     <string name="family_meta_dependent">Minor</string>
     <string name="family_dependent_view_intro">The adults in your family manage your profile. You only see the members\' names.</string>
     <string name="family_meta_your_guardian">Admin · your guardian</string>
-    <string name="family_meta_member_guardian">Member · your guardian</string>
     <string name="family_meta_dependent_linked_self">Dependent · linked account</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
     <string name="family_list_label">Family members</string>
@@ -73,8 +70,6 @@
     <string name="member_not_found">Member not found</string>
 
     <string name="add_title">Add member</string>
-    <string name="add_dependent_title">Add dependent</string>
-    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
     <string name="add_list_new_title">New member</string>
     <string name="add_list_new_meta">Filling in on the right</string>
     <string name="add_placeholder">How the family will see them</string>
@@ -271,6 +266,13 @@
     <string name="data_offline_pull">Offline. Data is from %1$s</string>
     <string name="data_offline_action">Offline. Try again when you\'re online</string>
 
+    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
+    <string name="family_add_dependent">Add dependent</string>
+    <string name="family_meta_member_guardian">Member · your guardian</string>
+
+    <string name="add_dependent_title">Add dependent</string>
+    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
+
     <string name="about_entry">About the app</string>
     <string name="about_entry_meta">FAQ, terms and licenses</string>
     <string name="about_title">About the app</string>
@@ -285,8 +287,11 @@
     <string name="about_libraries_section">Open source libraries</string>
     <string name="about_libraries_lead">Third-party components included in this version of the app, with each one\'s license.</string>
     <string name="about_library_meta">%1$s · %2$s</string>
+    <string name="about_license_title">License</string>
     <string name="about_off_body">Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.</string>
     <string name="about_usda_body">Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).</string>
+    <string name="about_off_name">Open Food Facts</string>
+    <string name="about_usda_name">USDA FoodData Central</string>
     <string name="about_source_link">View source</string>
     <string name="about_license_link">View license</string>
     <string name="about_offline">No connection. This page opens when you\'re back online.</string>
@@ -322,7 +327,6 @@
     <string name="about_faq_more">Didn\'t find what you were looking for?</string>
     <string name="about_faq_ask_assistant">Ask the assistant</string>
     <string name="about_faq_contact">Email support@my-family-pal.com</string>
-    <string name="about_license_title">License</string>
-    <string name="about_off_name">Open Food Facts</string>
-    <string name="about_usda_name">USDA FoodData Central</string>
+
+    <string name="family_meta_adult_password">E-mail and password · %1$s</string>
 </resources>

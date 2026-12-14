@@ -13,6 +13,6 @@ O responsável aprovou a [rodada r07](../../10-revisoes-de-requisitos/07-inicio/
 | Item | Decisão | Efeito |
 |---|---|---|
 | ADR-0070 (preferências do membro) | Aprovado | Status `aprovado` no front matter e no índice de ADRs. Responde também a PQ-344 (ordem da navegação só no aparelho). |
-| INI-P-10 (PQ-341) | Aceita a sugestão | O passo "Falar com o assistente" aparece **não feito** até o `api-agente` servir `QRY-ListConversations`; some com o destino Assistente fora do ambiente. |
-| INI-P-11 (PQ-342) | Aceita a sugestão | De 0h até 4h vale o lanche da noite **de ontem**; sem ele, a próxima refeição é o café da manhã de hoje. |
+| INI-P-10 (PQ-347) | Aceita a sugestão | O passo "Falar com o assistente" aparece **não feito** até o `api-agente` servir `QRY-ListConversations`; some com o destino Assistente fora do ambiente. |
+| INI-P-11 (PQ-348) | Aceita a sugestão | De 0h até 4h vale o lanche da noite **de ontem**; sem ele, a próxima refeição é o café da manhã de hoje. |
 | Catálogo de textos (`ART-TEXTOS`) | Aprovado | O catálogo mudou depois que a página foi gerada (chaves de Android e iOS em `menu.rangeSameMonth` e `menu.rangeTwoMonths`, mais o que veio da `main`). A aprovação vale para a versão da rodada; a auditoria reabre o artefato na próxima rodada. |

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios na biblioteca.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { catalogExercises, searchLibrary } from '../src/domain/exercises.ts';
 import { button, renderWorkouts } from './harness.tsx';
@@ -30,6 +30,19 @@ describe('RF-SAU-EXERCICIO-001', () => {
     for (const meta of list.getAllByText(/Costas/)) expect(meta.textContent).toMatch(/halter/);
   });
 
+  it('[RF-SAU-EXERCICIO-001] C02 um filtro escolhido logo depois de outro não desfaz o primeiro', async () => {
+    // E2E journey 05 against dev (2026-12-14): the second change was built from the address as it was before the first.
+    await renderWorkouts('/workouts/exercises');
+    const groups = within(await screen.findByRole('group', { name: 'Filtrar por grupo muscular' }));
+    const equipment = within(screen.getByRole('group', { name: 'Filtrar por equipamento' }));
+    act(() => {
+      groups.getByRole('button', { name: /Costas/ }).click();
+      equipment.getByRole('button', { name: /Halteres/ }).click();
+    });
+    await waitFor(() => expect(equipment.getByRole('button', { name: /Halteres/ }).getAttribute('aria-pressed')).toBe('true'));
+    expect(groups.getByRole('button', { name: /Costas/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app', () => {
     const en = searchLibrary(catalogExercises('en-US'), { text: 'squat' }, 'en-US').map((e) => e.name);
     expect(en).toContain('Barbell back squat');
@@ -55,6 +68,23 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await waitFor(() => {
       const ids = fake.state.library.workouts.get('w-legs-1')!.exercises.map((e) => e.exerciseId);
       expect(ids.slice(-2).sort()).toEqual(['barbell-bent-over-row', 'one-arm-dumbbell-row']);
+    });
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C05 as escolhas ficam quando a busca muda, e entram com um alvo que o serviço aceita', async () => {
+    // E2E journey 05 against dev (2026-12-14): after another search the button said "Adicionar 0", and the exercises
+    // went in with sets without target, which the service refuses (RN-SAU-TREINO-003).
+    const fake = await renderWorkouts('/workouts/exercises?add=w-legs-1&day=3');
+    await search('remada curvada');
+    fireEvent.click(await waitFor(async () => (await results()).getByRole('checkbox', { name: 'Escolher Remada curvada com barra' })));
+    await search('prancha');
+    fireEvent.click(await waitFor(async () => (await results()).getByRole('checkbox', { name: 'Escolher Prancha' })));
+    fireEvent.click(await button('Adicionar 2 ao Dia 3'));
+    await waitFor(() => {
+      const added = fake.state.library.workouts.get('w-legs-1')!.exercises.slice(-2);
+      expect(added.map((e) => e.exerciseId)).toEqual(['barbell-bent-over-row', 'plank']);
+      expect(added[0]!.sets).toEqual([{ reps: 12 }, { reps: 12 }, { reps: 12 }]);
+      expect(added[1]!.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }, { durationSeconds: 60 }]);
     });
   });
 });

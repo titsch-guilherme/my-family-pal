@@ -19,7 +19,6 @@ enum T {
     static var homeGoals: String { pick("Objetivos", "Goals") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }
     static var homePlaceholderBody: String { pick("Painel do dia da família.", "The family's daily dashboard.") }
-    static func workoutsNextWorkout(_ when: String) -> String { pick("Próximo treino · \(when)", "Next workout · \(when)") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navMenuSection: String { pick("Cardápio", "Menu") }
@@ -65,4 +64,5 @@ enum T {
     static var homeAssistantEntry: String { pick("Peça algo ao assistente…", "Ask the assistant something…") }
     static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
     static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
+    static func workoutsNextWorkout(_ when: String) -> String { pick("Próximo treino · \(when)", "Next workout · \(when)") }
 }

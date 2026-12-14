@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-13T22:41:07",
+  "atualizado": "2026-12-14T07:18:56",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -5884,6 +5884,27 @@
         "FLUXO": 3,
         "COMP": 28,
         "ADR": 11
+      }
+    },
+    {
+      "data": "2026-12-14",
+      "gerado_em": "2026-12-14T07:18:56",
+      "total_rf": 71,
+      "prontos": 71,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-14-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 36,
+        "RF": 71,
+        "CAP": 6,
+        "ART": 7,
+        "CT": 71,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 28,
+        "ADR": 12
       }
     }
   ]

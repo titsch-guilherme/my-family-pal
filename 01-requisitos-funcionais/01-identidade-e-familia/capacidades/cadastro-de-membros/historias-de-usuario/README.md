@@ -70,7 +70,7 @@ Cenário: Conteúdo do perfil
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conteúdo do perfil | — | and, web | and, ios, web | and, ios, web |
+| C01 Conteúdo do perfil | id-fam | and, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
 
@@ -256,8 +256,8 @@ Cenário: Usuário abre o próprio perfil
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Administrador abre perfil de adulto | — | web | and, ios, web | and, ios, web |
-| C02 Usuário abre o próprio perfil | — | web | and, ios, web | and, ios, web |
+| C01 Administrador abre perfil de adulto | id-fam | web | and, ios, web | and, ios, web |
+| C02 Usuário abre o próprio perfil | id-fam | web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição
 

@@ -82,5 +82,13 @@ export const SIGN_UP_SIGNATURE = 'mfpSignUpSignature';
 export const SIGN_UP_SIGNATURE_TTL_MS = 5 * 60_000;
 /** Text the HMAC-SHA256 (base64url) is computed over. */
 export const signUpSignaturePayload = (email: string, issuedAt: string): string => `mfp-sign-up:v1:${email.trim().toLowerCase()}:${issuedAt}`;
+/** Code e-mails the service asks for besides `SignUp` (RN-IDF-SENHA-008, DEC-353): resend the confirmation, reset the password. */
+export type CodeRequestKind = 'resend' | 'reset';
+/**
+ * Text signed for `ResendConfirmationCode` and `ForgotPassword`, sent in the same client metadata keys: the custom message
+ * trigger refuses those e-mails without it, so calling Cognito directly does not skip the service's code limit.
+ */
+export const codeRequestSignaturePayload = (kind: CodeRequestKind, email: string, issuedAt: string): string =>
+  `mfp-code-request:v1:${kind}:${email.trim().toLowerCase()}:${issuedAt}`;
 /** Secret with the HMAC key (`mfp/<env>/identity/sign-up-signing-key`). */
 export const signUpSigningKeySecretName = (env: string): string => `mfp/${env}/identity/sign-up-signing-key`;

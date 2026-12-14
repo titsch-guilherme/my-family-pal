@@ -3,7 +3,7 @@ id: TELAS-IDF
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 00-visao/glossario, 05-design/design-system, 05-design/design-system/componentes, 05-design/design-system/adaptatividade.md, 05-design/fluxos, 98-prompt/2026-12-07-001-initial-review.md (terceira iteração, item 8)]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Telas de identidade e família (antigo protótipo 1)
@@ -46,6 +46,11 @@ Cada tela fica na pasta da sua etapa (`1-rascunho`, `2-em-revisao` ou `3-aprovad
 | 12 | [Termos](3-aprovado/identidade-e-familia/Termos/README.md) | **Nova (r01).** Aceite dos Termos de Uso e da Política de Privacidade | `primeiroAcesso`, `novaVersao`, `recusou` | RF-IDF-AUTH-011 |
 | 13 | [InicioDependente](3-aprovado/identidade-e-familia/InicioDependente/README.md) | **Nova (r01).** Início do dependente com conta vinculada | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | RF-IDF-MEMBRO-005 |
 | 14 | [SobreApp](3-aprovado/identidade-e-familia/SobreApp/README.md) | **Nova (2026-12-13).** Sobre o app: versão, perguntas frequentes, Termos de Uso e Política de Privacidade (abrem a landing), licenças de código aberto e atribuições de dados. Aberta pelo item "Sobre o app" no fim da tela Família | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | RF-IDF-SOBRE-001 a -006 |
+| 15 | [LoginComSenha](3-aprovado/identidade-e-familia/LoginComSenha/README.md) | **Nova (2026-12-14).** Tela 1 com o login por e-mail e senha ligado (ADR-0071): Google no topo, "ou", e-mail e senha | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` | RF-IDF-SENHA-002, -003, -004, -006, -009 |
+| 16 | [CriarConta](3-aprovado/identidade-e-familia/CriarConta/README.md) | **Nova (2026-12-14).** Criar conta com nome, e-mail, senha e aceite dos termos | `preenchido`, `vazio`, `semAceite`, `digitando`, `criando`, `emailInvalido`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`, `limite`, `erroRede`, `devRestrito` | RF-IDF-SENHA-001, -005, -009 |
+| 17 | [CodigoEmail](3-aprovado/identidade-e-familia/CodigoEmail/README.md) | **Nova (2026-12-14).** Código por e-mail: confirmar o e-mail ou criar nova senha | `padrao`, `preenchido`, `confirmando`, `codigoErrado`, `codigoVencido`, `reenviado`, `limite`, `novaSenha`, `novaSenhaComum`, `salvandoSenha` | RF-IDF-SENHA-002, -004, -005 |
+| 18 | [EsqueciSenha](3-aprovado/identidade-e-familia/EsqueciSenha/README.md) | **Nova (2026-12-14).** Pedir o código de nova senha | `preenchido`, `enviando`, `emailInvalido`, `limite`, `erroRede` | RF-IDF-SENHA-004 |
+| 19 | [TrocarSenha](3-aprovado/identidade-e-familia/TrocarSenha/README.md) | **Nova (2026-12-14).** Trocar a senha, aberta pelo perfil | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite`, `trocada` | RF-IDF-SENHA-005, -007 |
 
 Não desenhadas (de propósito): a **splash** (padrão do sistema, RF-IDF-AUTH-001), a **tela de escolha de conta do Google** (do sistema/Cognito) e a **folha de compartilhamento real** (do sistema; a tela 5 é só um marcador).
 
@@ -111,6 +116,15 @@ Em `medium`/`expanded` a tela 3 vira a 9: a lista fica à esquerda e o perfil (6
 | PQ-030 Excluir conta (e dados do usuário na família) | 7 `proprio*` (botão "Excluir conta"), `confirmarExcluirConta` (confirmação reforçada) |
 | PQ-051 Aviso ao marcar "É dependente" | 4 `dependente`, `erroMenor` (Banner `--warning` com link para a Política de privacidade; texto a confirmar) |
 | RF-IDF-AUTH-009 Login no web-app | Mesma tela 1, sem splash |
+| RF-IDF-SENHA-001 Criar conta com e-mail e senha | 15 "Criar conta com e-mail" → 16 → 17 |
+| RF-IDF-SENHA-002 Confirmar o e-mail com código | 17 `padrao` a `limite`; 15 `naoConfirmada` |
+| RF-IDF-SENHA-003 Entrar com e-mail e senha | 15; 11 `validoComSenha` → 15 `convite` |
+| RF-IDF-SENHA-004 Esqueci minha senha | 15 → 18 → 17 `novaSenha` → 15 `senhaCriada` |
+| RF-IDF-SENHA-005 Regras de senha | 16 `digitando`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`; 17 `novaSenhaComum`; 19 |
+| RF-IDF-SENHA-006 Bloqueio por tentativas | 15 `bloqueio`; 16, 17 e 18 `limite` |
+| RF-IDF-SENHA-007 Trocar a senha no perfil | 7 `proprioComSenha` → 19 |
+| RF-IDF-SENHA-008 Mesmo e-mail com Google e com senha | Sem tela própria: 15 `incorretos` e 16 `preenchido` respondem igual (e-mail de aviso) |
+| RF-IDF-SENHA-009 Toggle | Ligado: 15, 11 `validoComSenha`, 7 `proprioComSenha`; desligado: tela 1 como está |
 | RF-IDF-CONVITE-001 Adicionar membro | 4 |
 | RF-IDF-CONVITE-002 Folha nativa | 5 `nativo` |
 | RF-IDF-CONVITE-003 Membro pendente | 3 `admin`, `aposCompartilhar` |

@@ -117,6 +117,9 @@ export class IdentityStack extends Stack {
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');
+    // Resend and reset codes only go out with the service's signature, so its code limit holds for direct calls (DEC-353).
+    customMessage.addEnvironment('SIGN_UP_KEY_SECRET_ID', this.signUpKey.secretArn);
+    this.signUpKey.grantRead(customMessage);
 
     this.userPool = new cognito.UserPool(this, 'Users', {
       userPoolName: `mfp-${config.name}-users`,

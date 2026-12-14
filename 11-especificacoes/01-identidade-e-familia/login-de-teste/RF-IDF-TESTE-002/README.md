@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-TESTE-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-TESTE-002 — Conta de teste entra pelo login de e-mail e senha do produto
@@ -17,10 +17,10 @@ Requisito: [RF-IDF-TESTE-002](../../../../01-requisitos-funcionais/01-identidade
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -32,4 +32,4 @@ Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-
 
 ## Design
 
-Sem tela.
+[LoginComSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/README.md) · componentes do design system: Banner, Button, Field

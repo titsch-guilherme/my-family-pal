@@ -15,9 +15,9 @@ Protótipo: [`AceitarConvite.dc.html`](AceitarConvite.dc.html) (abrir por um ser
 
 | | |
 |---|---|
-| Estados (`?state=`) | `carregando`, `valido`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` |
+| Estados (`?state=`) | `carregando`, `valido`, `validoComSenha` (com o login por e-mail e senha ligado), `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): layout de entrada (`proto-entry`) com a arte da capa ao lado a partir do foldable |
-| Requisitos | RF-IDF-CONVITE-004, -009 a -014 |
+| Requisitos | RF-IDF-CONVITE-004, -009 a -014; RF-IDF-SENHA-003 ("Entrar a partir do convite", com o toggle) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md) |
 | Classes usadas | `mfp-avatar--xl` + `--placeholder`, `mfp-button--google|primary|secondary|outline|danger`, `mfp-empty-state` (`--danger|--success`), `mfp-banner--warning`, `mfp-progress--indeterminate`, `mfp-dialog` |
 
