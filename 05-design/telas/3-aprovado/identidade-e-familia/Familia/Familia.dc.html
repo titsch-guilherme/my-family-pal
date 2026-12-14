@@ -50,7 +50,10 @@
         </sc-if>
       </header>
       <sc-if value="{{isLoading}}">
-        <div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="Carregando membros" style="margin:0 16px"><div class="mfp-progress__fill"></div></div>
+        <!-- Faixa de 4 dp sobreposta ao topo do conteúdo, sem ocupar espaço (DEC-170, DEC-295) -->
+        <div style="position:relative;height:0;z-index:1">
+          <div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="Carregando membros" style="position:absolute;top:0;left:16px;right:16px"><div class="mfp-progress__fill"></div></div>
+        </div>
       </sc-if>
 
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
