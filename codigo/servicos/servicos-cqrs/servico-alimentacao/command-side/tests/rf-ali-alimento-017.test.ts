@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { type ArtifactItem, applyBaseCatalog, itemHash } from '../src/application/apply-base-catalog.ts';
 import { readBaseCatalogArtifact } from '../src/main/base-catalog-load.ts';
 import { ALLERGENS, CATEGORIES, DIETS, OPTIONAL_NUTRIENTS } from '../src/domain/reference-data.ts';
-import { allergensOf, isDiscard, mapFood } from '../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
+import { allergensOf, isDiscard, mapFood } from '../../../../../ferramentas-de-carga/alimentos/mapeamento.ts';
 import type { BaseCatalogLoadStore, StoredBaseItem } from '../src/ports/base-catalog-load.ts';
 
 /** The base catalog partition in memory, with what each call wrote. */
