@@ -298,6 +298,25 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
   }
 });
 
+describe('account erasure (RF-IDF-AUTH-010, cr01 IDF-001)', () => {
+  it('in every environment, UserAccountDeleted reaches a function that may only list and delete users of the pool', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-accounterasure`)).toHaveProperty('USER_POOL_ID');
+      service.hasResourceProperties('AWS::Events::Rule', {
+        Name: `mfp-${name}-identidade-familia-account-erasure`,
+        EventPattern: { 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] },
+      });
+      service.hasResourceProperties('AWS::SQS::Queue', { QueueName: `mfp-${name}-identidade-familia-account-erasure-dlq` });
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]),
+        },
+      });
+    }
+  });
+});
+
 describe('invite expiry (RF-IDF-CONVITE-005, cr01 IDF-007)', () => {
   it('in every environment, a schedule runs the sweep every 6 hours', () => {
     for (const name of ['dev', 'prod'] as const) {
