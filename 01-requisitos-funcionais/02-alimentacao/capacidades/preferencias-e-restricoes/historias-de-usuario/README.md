@@ -32,6 +32,14 @@ Cenário: Sem dieta
   Então ela volta a não ter dieta
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Escolher uma dieta | ali | and, ios, web | — | and, ios, web |
+| C02 Uma dieta por vez | — | and, ios, web | — | and, ios, web |
+| C03 Sem dieta | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-RESTRICAO-002 — Definir alergias e intolerâncias do membro
 
 **Como** membro adulto, **quero** marcar que sou intolerante à lactose, **para** ser avisado e não receber receitas com leite no cardápio.
@@ -52,6 +60,14 @@ Cenário: Aviso de saúde
   Então o app avisa que os avisos dependem dos dados dos alimentos e não substituem orientação médica
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar alergias | ali | and, ios, web | — | and, ios, web |
+| C02 Salvar só quando muda | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Aviso de saúde | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-RESTRICAO-003 — Restrições de um dependente
 
 **Como** responsável, **quero** marcar a alergia a amendoim da minha filha, **para** que a família toda planeje sem amendoim nas refeições dela.
@@ -68,6 +84,13 @@ Cenário: Outro adulto da família
   Dado que "Marina" é adulta sem papel de administrador
   Então ela também vê e altera as alergias da Lia (decidido em 2026-12-12, revisão r01 do 02)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Responsável define | ali | and, ios, web | — | and, ios, web |
+| C02 Outro adulto da família | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-RESTRICAO-004 — Cardápio respeita as restrições de quem come
 
@@ -99,6 +122,15 @@ Cenário: Troca manual de receita
   Então o app avisa que "Lia" tem alergia a amendoim e pede confirmação antes de trocar
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Receita com alérgeno fica de fora | ali | and, ios, web | — | and, ios, web |
+| C02 Dieta de um membro | ali | and, ios, web | — | and, ios, web |
+| C03 Poucas receitas compatíveis | ali | and, ios, web | and, ios, web | and, ios, web |
+| C04 Troca manual de receita | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
 
 **Como** membro, **quero** ver o aviso quando um alimento tem algo que eu não posso comer, **para** decidir antes de usar.
@@ -120,6 +152,14 @@ Cenário: Alimento sem informação
   Então o detalhe mostra "Alérgenos não informados" e nenhum aviso
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Detalhe do alimento | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Receita | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Alimento sem informação | ali | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-RESTRICAO-006 — Marcar alérgenos e dietas de um alimento da família
 
 **Como** membro adulto, **quero** marcar que o pão da padaria tem trigo e ovo, **para** que os avisos e o cardápio funcionem com os alimentos que cadastro.
@@ -135,3 +175,11 @@ Cenário: Alimento do catálogo base
   Dado um item do catálogo base com alérgenos informados pela fonte
   Quando é adicionado ao catálogo da família
   Então os alérgenos são copiados com os valores (RN-ALI-ALIMENTO-003)
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar ao cadastrar | — | and, ios, web | — | and, ios, web |
+| C02 Alimento do catálogo base | ali | and, ios, web | — | and, ios, web |
+

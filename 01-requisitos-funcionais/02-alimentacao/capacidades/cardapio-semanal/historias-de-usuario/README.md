@@ -27,6 +27,13 @@ Cenário: Semana sem cardápio
   Então o app mostra "Ainda não há cardápio para esta semana" e a ação "Gerar cardápio" (adultos)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ver um dia | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Semana sem cardápio | — | and, ios, web | and, ios, web | and, ios, web |
+
 ### RF-ALI-CARDAPIO-002 — Gerar o cardápio da semana
 
 **Como** membro adulto, **quero** que o app monte o cardápio da semana, **para** não planejar refeição por refeição.
@@ -52,6 +59,14 @@ Cenário: Sem receitas
   Então o app explica que é preciso cadastrar receitas e leva a "Nova receita" (RF-ALI-CARDAPIO-009)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Geração | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Sem permissão | ali | and, ios, web | — | and, ios, web |
+| C03 Sem receitas | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-CARDAPIO-003 — Ver a cobertura das metas por membro e por dia
 
 **Como** membro adulto, **quero** ver quanto das metas de cada pessoa o cardápio atende em cada dia, **para** saber se o plano é bom.
@@ -73,6 +88,14 @@ Cenário: Membro sem meta
   Dado que "Lia" não tem meta
   Então ele aparece como "sem meta" e sem cobertura
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cobertura do dia | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Valores da meta não aparecem | ali | and, ios, web | and, ios, web | and, ios, web |
+| C03 Membro sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-CARDAPIO-004 — Ajustar uma refeição
 
@@ -96,6 +119,14 @@ Cenário: Receita de categoria incompatível
   Então o app avisa que a categoria não combina e pede confirmação (permitido)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Trocar a receita | ali | and, ios, web | — | and, ios, web |
+| C02 Ajustar porção manualmente | ali | and, ios, web | — | and, ios, web |
+| C03 Receita de categoria incompatível | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-CARDAPIO-005 — Aprovar o cardápio
 
 **Como** membro adulto, **quero** aprovar o cardápio, **para** que ele passe a ser o plano oficial da família.
@@ -114,6 +145,13 @@ Cenário: Edição de cardápio aprovado
   Quando o usuário ajusta uma refeição
   Então o cardápio continua Aprovado e a alteração é registrada (decidido em 2026-12-12, ALI-P-05)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Aprovação | ali | and, ios, web | — | and, ios, web |
+| C02 Edição de cardápio aprovado | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-006 — Gerar de novo, substituindo o cardápio existente
 
@@ -134,6 +172,13 @@ Cenário: Cancelar
   Então o cardápio atual permanece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Substituição com confirmação | ali | and, ios, web | — | and, ios, web |
+| C02 Cancelar | — | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas
 
 **Como** membro, **quero** ver outras semanas, **para** planejar adiante e consultar o que foi servido.
@@ -149,6 +194,13 @@ Cenário: Semana passada
   Quando o usuário abre uma semana que já terminou
   Então vê o cardápio em modo somente leitura
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Navegação | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Semana passada | ali | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-ALI-CARDAPIO-009 — Avisos quando não é possível atender as metas
 
@@ -172,6 +224,14 @@ Cenário: Poucas receitas
   Então o app repete receitas acima do limite de variedade e avisa
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cobertura baixa | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Ninguém tem meta | ali | and, ios, web | — | and, ios, web |
+| C03 Poucas receitas | ali | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-CARDAPIO-010 — Replicar (duplicar) uma refeição
 
 **Como** membro adulto, **quero** copiar a refeição de ontem (por exemplo, a janta) para outra refeição de hoje (por exemplo, o almoço), **para** cozinhar uma vez só e planejar mais rápido.
@@ -191,6 +251,13 @@ Cenário: Cópia independente
   Então o almoço de terça não muda
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Replicar uma refeição | ali | and, ios, web | — | and, ios, web |
+| C02 Cópia independente | — | and, ios, web | — | and, ios, web |
+
 ### RF-ALI-CARDAPIO-012 — Replicar (duplicar) um cardápio semanal anterior
 
 **Como** membro adulto, **quero** copiar o cardápio de uma semana anterior para outra semana, **para** repetir uma semana que funcionou.
@@ -204,6 +271,12 @@ Cenário: Replicar a semana passada
   Então a semana atual recebe as refeições copiadas, em Rascunho, com cobertura recalculada
   E, se a semana atual já tinha cardápio, o app pede confirmação simples antes de substituí-lo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Replicar a semana passada | ali | and, ios, web | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-011 — Consultar o cardápio de hoje
 
@@ -221,3 +294,11 @@ Cenário: Cardápio em rascunho
   Dado que o cardápio da semana está em Rascunho
   Então o app mostra o conteúdo com o selo "Rascunho"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Hoje | ali | and, ios, web | and, ios, web | and, ios, web |
+| C02 Cardápio em rascunho | — | and, ios, web | and, ios, web | and, ios, web |
+
