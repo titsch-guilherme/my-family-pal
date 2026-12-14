@@ -34,10 +34,26 @@ object AppModule {
     @Singleton
     fun provideFeatureFlags(): FeatureFlags = StaticFeatureFlags()
 
+    /** Preferences of the signed-in member (ADR-0070): navigation order, Home shortcuts, first steps and notices. */
     @Provides
     @Singleton
-    fun provideNavigationOrderStore(preferences: com.myfamilypal.core.storage.UserPreferences): com.myfamilypal.core.navigation.NavigationOrderStore =
-        com.myfamilypal.app.ui.PreferencesNavigationOrderStore(preferences, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+    fun provideMemberPreferencesStore(): com.myfamilypal.core.navigation.MemberPreferencesStore = com.myfamilypal.core.navigation.MemberPreferencesStore()
+
+    @Provides
+    @Singleton
+    fun provideMemberPreferencesSync(
+        store: com.myfamilypal.core.navigation.MemberPreferencesStore,
+        backend: com.myfamilypal.core.navigation.PreferencesBackend,
+        connectivity: com.myfamilypal.core.networking.ConnectivityMonitor,
+    ): com.myfamilypal.app.preferences.MemberPreferencesSync =
+        com.myfamilypal.app.preferences.MemberPreferencesSync(store, backend, connectivity, appScope)
+
+    @Provides
+    @Singleton
+    fun provideNavigationOrderStore(store: com.myfamilypal.core.navigation.MemberPreferencesStore): com.myfamilypal.core.navigation.NavigationOrderStore =
+        com.myfamilypal.app.preferences.MemberPreferencesNavigationOrderStore(store, appScope)
+
+    private val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 }
 
 /** Opções lidas do intent que abriu o app. Em dev e prod não há nenhuma; na variante mock, as dos testes E2E. */

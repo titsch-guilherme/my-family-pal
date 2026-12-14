@@ -32,6 +32,10 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
+    @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
+
+    @Inject lateinit var preferencesSync: com.myfamilypal.app.preferences.MemberPreferencesSync
+
     /** Destinos da variante (ADR-0051). */
     @Inject lateinit var availableDestinations: AvailableDestinations
 
@@ -50,6 +54,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
+            // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
+            androidx.compose.runtime.LaunchedEffect(session?.userId) { preferencesSync.onSession(session != null) }
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
@@ -57,6 +63,7 @@ class MainActivity : ComponentActivity() {
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
                     navigationOrderStore = navigationOrderStore,
+                    memberPreferences = memberPreferences,
                     available = availableDestinations,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },

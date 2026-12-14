@@ -159,6 +159,11 @@ object MockModule {
     fun provideSessionArchive(store: FakeHealthStore): SessionArchive = FakeSessionArchive(SessionSeed.apply(store))
 
     /** Todos os destinos, como nos protótipos aprovados. */
+    /** Member preferences (ADR-0070). */
+    @Provides
+    @Singleton
+    fun providePreferencesBackend(): com.myfamilypal.core.navigation.PreferencesBackend = InMemoryPreferencesBackend()
+
     @Provides
     fun provideAvailableDestinations(): AvailableDestinations = AvailableDestinations.All
 

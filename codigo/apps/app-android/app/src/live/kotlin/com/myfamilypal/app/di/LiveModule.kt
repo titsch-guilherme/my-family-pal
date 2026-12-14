@@ -140,6 +140,11 @@ object LiveModule {
      * e o adaptador HTTP de cada um existirem.
      * Health joins with module 03 (phase 2 of ADR-0051): the health service and its HTTP adapters exist.
      */
+    /** Member preferences (ADR-0070). */
+    @Provides
+    @Singleton
+    fun providePreferencesBackend(http: com.myfamilypal.app.preferences.HttpPreferencesBackend): com.myfamilypal.core.navigation.PreferencesBackend = http
+
     @Provides
     fun provideAvailableDestinations(): AvailableDestinations =
         AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Health, MfpDestination.Family))
