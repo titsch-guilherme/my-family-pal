@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-13T22:17:33",
+  "atualizado": "2026-12-13T22:24:50",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -5789,7 +5789,7 @@
     },
     {
       "rodada": "2026-12-13-r10",
-      "gerada_em": "2026-12-13T22:17:32",
+      "gerada_em": "2026-12-13T22:24:50",
       "itens": 243,
       "registrada_em": null
     }
