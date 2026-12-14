@@ -42,7 +42,7 @@
       "cenario": "C01",
       "titulo": "Entrar",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -50,7 +50,7 @@
       "cenario": "C01",
       "titulo": "Entrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -58,7 +58,7 @@
       "cenario": "C01",
       "titulo": "Entrar",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -66,7 +66,7 @@
       "cenario": "C02",
       "titulo": "Sessão igual à do login com Google",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -74,7 +74,7 @@
       "cenario": "C02",
       "titulo": "Sessão igual à do login com Google",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -82,7 +82,7 @@
       "cenario": "C02",
       "titulo": "Sessão igual à do login com Google",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -90,7 +90,7 @@
       "cenario": "C03",
       "titulo": "E-mail ou senha incorretos",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -98,7 +98,7 @@
       "cenario": "C03",
       "titulo": "E-mail ou senha incorretos",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -106,7 +106,7 @@
       "cenario": "C03",
       "titulo": "E-mail ou senha incorretos",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -114,7 +114,7 @@
       "cenario": "C04",
       "titulo": "Campos vazios",
       "plataforma": "and",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -122,7 +122,7 @@
       "cenario": "C04",
       "titulo": "Campos vazios",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -130,7 +130,7 @@
       "cenario": "C04",
       "titulo": "Campos vazios",
       "plataforma": "web",
-      "situacao": "a-cobrir",
+      "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
     },
     {
@@ -2218,392 +2218,405 @@
       "cenario": "C01",
       "titulo": "Link visto por qualquer membro",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido com a administradora; o item não depende do papel."
     },
     {
       "rf": "RF-IDF-SOBRE-001",
       "cenario": "C01",
       "titulo": "Link visto por qualquer membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido com a administradora; o item não depende do papel."
     },
     {
       "rf": "RF-IDF-SOBRE-001",
       "cenario": "C01",
       "titulo": "Link visto por qualquer membro",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido com a administradora; o item não depende do papel."
     },
     {
       "rf": "RF-IDF-SOBRE-001",
       "cenario": "C02",
       "titulo": "Abrir a tela Sobre o app",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-001",
       "cenario": "C02",
       "titulo": "Abrir a tela Sobre o app",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-001",
       "cenario": "C02",
       "titulo": "Abrir a tela Sobre o app",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-002",
       "cenario": "C01",
       "titulo": "Conteúdo da tela",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-002",
       "cenario": "C01",
       "titulo": "Conteúdo da tela",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-002",
       "cenario": "C01",
       "titulo": "Conteúdo da tela",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-002",
       "cenario": "C02",
       "titulo": "Versão no web-app",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C01",
       "titulo": "Versão aceita visível",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C01",
       "titulo": "Versão aceita visível",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C01",
       "titulo": "Versão aceita visível",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C02",
       "titulo": "Abrir os Termos de Uso",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido no ambiente de dev: abre a página de dev em pt-BR, no navegador dentro do app (nova aba no web), e fechar volta à tela."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C02",
       "titulo": "Abrir os Termos de Uso",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido no ambiente de dev: abre a página de dev em pt-BR, no navegador dentro do app (nova aba no web), e fechar volta à tela."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C02",
       "titulo": "Abrir os Termos de Uso",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "Conferido no ambiente de dev: abre a página de dev em pt-BR, no navegador dentro do app (nova aba no web), e fechar volta à tela."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C03",
       "titulo": "Abrir a Política de Privacidade no idioma primário",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "Pede o aparelho em en-US; a jornada roda com o aparelho em pt-BR. Coberto no web, com o navegador em en-US."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C03",
       "titulo": "Abrir a Política de Privacidade no idioma primário",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "sistema-operacional",
+      "nota": "Pede o aparelho em en-US; a jornada roda com o aparelho em pt-BR. Coberto no web, com o navegador em en-US."
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C03",
       "titulo": "Abrir a Política de Privacidade no idioma primário",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C04",
       "titulo": "Mesmo ambiente",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C04",
       "titulo": "Mesmo ambiente",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C04",
       "titulo": "Mesmo ambiente",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C01",
       "titulo": "Lista de bibliotecas",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C01",
       "titulo": "Lista de bibliotecas",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C01",
       "titulo": "Lista de bibliotecas",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C02",
       "titulo": "Fontes e ícones empacotados",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C02",
       "titulo": "Fontes e ícones empacotados",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C02",
       "titulo": "Fontes e ícones empacotados",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C03",
       "titulo": "Texto completo da licença",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C03",
       "titulo": "Texto completo da licença",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-004",
       "cenario": "C03",
       "titulo": "Texto completo da licença",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C01",
       "titulo": "Seção de dados acima das bibliotecas",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C01",
       "titulo": "Seção de dados acima das bibliotecas",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C01",
       "titulo": "Seção de dados acima das bibliotecas",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C02",
       "titulo": "Open Food Facts",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C02",
       "titulo": "Open Food Facts",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C02",
       "titulo": "Open Food Facts",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C03",
       "titulo": "USDA FoodData Central",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C03",
       "titulo": "USDA FoodData Central",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-005",
       "cenario": "C03",
       "titulo": "USDA FoodData Central",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C01",
       "titulo": "Perguntas agrupadas por assunto",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "O ambiente de dev não tem o módulo de alimentação (no app, nem o do assistente): a jornada confere os grupos que existem e que os desligados não aparecem (C03)."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C01",
       "titulo": "Perguntas agrupadas por assunto",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "O ambiente de dev não tem o módulo de alimentação (no app, nem o do assistente): a jornada confere os grupos que existem e que os desligados não aparecem (C03)."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C01",
       "titulo": "Perguntas agrupadas por assunto",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app",
+      "nota": "O ambiente de dev não tem o módulo de alimentação (no app, nem o do assistente): a jornada confere os grupos que existem e que os desligados não aparecem (C03)."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C02",
       "titulo": "Abrir uma resposta",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C02",
       "titulo": "Abrir uma resposta",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C02",
       "titulo": "Abrir uma resposta",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C05",
       "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O app de dev não tem o módulo do assistente, então o botão \"Pergunte ao assistente\" não aparece (C03); a jornada confere o contato por e-mail. Coberto no web."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C05",
       "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O app de dev não tem o módulo do assistente, então o botão \"Pergunte ao assistente\" não aparece (C03); a jornada confere o contato por e-mail. Coberto no web."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C05",
       "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "04-navegacao-e-dados"
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     }
   ],
   "atualizado": "2026-12-14"

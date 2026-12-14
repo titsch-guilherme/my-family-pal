@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: fechar o navegador aberto dentro do app
+---
+# Fecha a aba do navegador que o app abriu por cima da tela (Custom Tab no Android, Safari dentro do app no iOS) pelo
+# botão de fechar da própria aba, como a pessoa faz.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Fechar guia"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Fechar"

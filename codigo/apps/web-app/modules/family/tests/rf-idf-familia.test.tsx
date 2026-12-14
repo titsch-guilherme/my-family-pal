@@ -126,6 +126,15 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     await renderFamily('/family/members/m-nao-existe');
     expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');
   });
+  // Revisão do PR 136: o 403 (quem acabou de ser removido da família) oferecia "Tentar de novo", que nunca daria certo.
+  it('[RF-IDF-FAMILIA-002] C03 perfil que o servidor recusa (403) termina como o 404, sem "Tentar de novo"', async () => {
+    const { HttpError } = await import('@mfp/web-networking');
+    await renderFamily('/family/members/m-lia1', {
+      gateway: { getMemberProfile: () => Promise.reject(new HttpError({ kind: 'http', status: 403, correlationId: 'c' })) },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
 });
 
 describe('RF-IDF-FAMILIA-003 Nome da família', () => {
