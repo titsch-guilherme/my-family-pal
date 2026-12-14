@@ -91,10 +91,6 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
   const change = (patch: Partial<RecipeForm>) => setForm((f) => ({ ...f, ...patch }));
   const errors = validateForm(form);
   const shown = (field: FormField) => (showErrors && errors[field] ? FIELD_TEXT[field]() : undefined);
-  const leave = () => {
-    clearDraft(draftId);
-    void navigate(back);
-  };
 
   const save = async () => {
     setShowErrors(true);
@@ -146,15 +142,12 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
   return (
     <Screen
       centered
-      gap={5}
-      topBar={<RecipeBar title={title} back={back} />}
+      gap={4}
+      topBar={<RecipeBar title={title} back={back} onBack={() => clearDraft(draftId)} />}
       bodyAs="form"
       bodyProps={{ id: 'recipe-form', noValidate: true, onSubmit: (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); void save(); } } as never}
       dock={
         <ActionDock>
-          <Button variant="text" type="button" onClick={leave}>
-            {t.common.cancel}
-          </Button>
           <Button type="submit" form="recipe-form" busy={action.busy}>
             {recipeId ? t.recipes.saveChanges : t.recipes.save}
           </Button>
@@ -164,8 +157,10 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
       {error ? <Banner tone="danger" role="alert">{error}</Banner> : null}
       {/* RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version. */}
       {props.menuWeeks.length > 0 ? <Banner tone="info">{t.recipes.inMenuEditNote(weeksText(props.menuWeeks))}</Banner> : null}
+      {/* The form itself is a 12 dp stack (prototype `sx-stack`); the notices above it keep the body's 16 dp. */}
+      <div className="mfp-nutri-stack">
       <Field label={t.nutrition.name} value={form.name} maxLength={80} error={shown('name')} onChange={(e) => change({ name: e.target.value })} />
-      <fieldset className="mfp-nutri-checks" aria-describedby={mealsHelpId} aria-invalid={shown('meals') ? true : undefined}>
+      <fieldset className="mfp-nutri-fieldset" aria-describedby={mealsHelpId} aria-invalid={shown('meals') ? true : undefined}>
         <legend className="mfp-field__label">{t.recipes.mealsQuestion}</legend>
         {MEAL_GROUPS.map((g) => (
           <Checkbox
@@ -225,6 +220,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
         </label>
         <textarea className="mfp-field__input" id="recipe-instructions" rows={3} maxLength={4000} placeholder={t.recipes.instructionsPlaceholder} value={form.instructions} onChange={(e) => change({ instructions: e.target.value })} />
       </div>
+      </div>
     </Screen>
   );
 }
@@ -248,7 +244,7 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
   const items = search.data?.items ?? [];
   const searching = searchText(text) !== '';
   return (
-    <Screen centered gap={4} topBar={<RecipeBar title={t.recipes.chooseIngredient} actions={<Button variant="text" onClick={props.onBack}>{t.common.back}</Button>} />}>
+    <Screen centered gap={4} topBar={<RecipeBar title={t.recipes.chooseIngredient} onBack={props.onBack} />}>
       <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       {!searching ? null : search.isPending ? (
         <Loading />
@@ -287,7 +283,7 @@ function IngredientQuantity(props: {
 }) {
   const context = useRecipesContext();
   const food = useFood(context.data, props.foodId);
-  const topBar = <RecipeBar title={props.editing?.name ?? t.recipes.ingredient} actions={<Button variant="text" onClick={props.onBack}>{t.common.back}</Button>} />;
+  const topBar = <RecipeBar title={props.editing?.name ?? t.recipes.ingredient} onBack={props.onBack} />;
   if (!food.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
@@ -329,7 +325,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   return (
     <Screen
       centered
-      gap={4}
+      gap={3}
       topBar={props.topBar}
       dock={
         <ActionDock>

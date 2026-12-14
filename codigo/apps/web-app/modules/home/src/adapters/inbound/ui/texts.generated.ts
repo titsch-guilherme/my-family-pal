@@ -75,6 +75,8 @@ export const PT_BR = {
   },
   menu: {
     statusDraft: 'Rascunho',
+    rangeSameMonth: (start: string, end: string, month: string) => `${start} a ${end} de ${month}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
   },
 };
 
@@ -154,5 +156,7 @@ export const EN_US: Texts = {
   },
   menu: {
     statusDraft: 'Draft',
+    rangeSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
+    rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
   },
 };

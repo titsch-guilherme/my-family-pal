@@ -38,17 +38,16 @@ function longDate(now: Date): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** "7 a 13 de dezembro" (pt-BR) / "December 7–13" (en-US), as the prototype writes the menu week. */
+/** "7 a 13 de dezembro" / "December 7 to 13": the menu week, with the menu module's catalog texts. */
 function weekRange(weekStart: string): string {
   const start = new Date(`${weekStart}T12:00:00`);
   const end = new Date(start);
   end.setDate(end.getDate() + 6);
   const month = (d: Date) => new Intl.DateTimeFormat(locale(), { month: 'long' }).format(d);
-  const sameMonth = start.getMonth() === end.getMonth();
-  if (locale().startsWith('pt')) {
-    return sameMonth ? `${start.getDate()} a ${end.getDate()} de ${month(end)}` : `${start.getDate()} de ${month(start)} a ${end.getDate()} de ${month(end)}`;
-  }
-  return sameMonth ? `${month(start)} ${start.getDate()}–${end.getDate()}` : `${month(start)} ${start.getDate()} – ${month(end)} ${end.getDate()}`;
+  const day = (d: Date) => String(d.getDate());
+  return start.getMonth() === end.getMonth()
+    ? t.menu.rangeSameMonth(day(start), day(end), month(end))
+    : t.menu.rangeTwoMonths(day(start), month(start), day(end), month(end));
 }
 
 const MEAL_LABEL: Record<MealSlot, () => string> = {

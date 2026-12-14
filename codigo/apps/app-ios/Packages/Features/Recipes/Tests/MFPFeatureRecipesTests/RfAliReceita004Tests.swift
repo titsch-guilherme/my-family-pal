@@ -25,6 +25,6 @@ import Testing
         let m = await RecipesWorld().form(RecipesWorld.curry)
         let weeks = try #require(m.current?.menuWeeks)
         #expect(T.recipesInMenuEditNote(RFmt.weeksText(weeks))
-            == "Esta receita está no cardápio de 7 a 13 dez. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.")
+            == "Esta receita está no cardápio de 7 a 13 de dezembro. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.")
     }
 }

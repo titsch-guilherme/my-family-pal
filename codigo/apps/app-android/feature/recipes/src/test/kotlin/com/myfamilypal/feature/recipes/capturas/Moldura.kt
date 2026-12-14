@@ -119,6 +119,11 @@ object Moldura {
         captureScreenRoboImage("build/outputs/roborazzi/${v.arquivo}.png")
     }
 
+    /**
+     * compact, medium and expanded, as the Android captures of modules 01 and 03: the `large` drawer of the design system
+     * (MfpNavigationSuite) has no brand header and is 360 dp wide, so it cannot be compared with the prototypes' drawer
+     * until the component gets them (DEC-332).
+     */
     fun <S> variantes(casos: List<Caso<S>>): List<Array<Any>> =
-        casos.flatMap { c -> Tamanho.entries.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
+        casos.flatMap { c -> Tamanho.entries.filter { it != Tamanho.large }.flatMap { t -> listOf(false, true).map { e -> arrayOf<Any>(Variante(c, t, e)) } } }
 }

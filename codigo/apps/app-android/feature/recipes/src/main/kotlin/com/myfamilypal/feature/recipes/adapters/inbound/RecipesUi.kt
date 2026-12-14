@@ -18,14 +18,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -54,6 +58,7 @@ import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.recipes.R
@@ -74,6 +79,8 @@ internal object RecipeIcons {
     val Heart: ImageVector by lazy { mfpStrokeIcon("RecipeHeart", "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z") }
     val Plus: ImageVector by lazy { mfpStrokeIcon("RecipePlus", "M12 5v14M5 12h14") }
     val Diary: ImageVector by lazy { mfpStrokeIcon("RecipeDiary", "M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1zM9 8h6M9 12h6") }
+    /** Warning triangle of the restriction banner (prototype Receitas, `detalhe`). */
+    val Warning: ImageVector by lazy { mfpStrokeIcon("RecipeWarning", "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z") }
 }
 
 internal const val RECIPES_SPINNER_TAG = "recipes-spinner"
@@ -96,22 +103,30 @@ internal fun RecipesFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
+    Box(modifier.fillMaxSize()) {
     Scaffold(
-        modifier = modifier,
+        modifier = Modifier.fillMaxSize(),
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            MfpTopBar(
-                title = title,
-                overline = stringResource(R.string.nav_nutrition),
-                large = true,
-                onBack = if (back) onBack ?: navigator::back else null,
-                backLabel = stringResource(R.string.common_back),
-                actions = actions,
-            )
+            // The bar lines up with the 720 dp reading column, as the prototype's top bar does on wide windows.
+            val barMargin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                MfpTopBar(
+                    title = title,
+                    overline = stringResource(R.string.nav_nutrition),
+                    large = true,
+                    onBack = if (back) onBack ?: navigator::back else null,
+                    backLabel = stringResource(R.string.common_back),
+                    actions = actions,
+                    modifier = Modifier.widthIn(max = 720.dp + barMargin * 2),
+                )
+            }
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        // With a dock the Snackbar sits above it; without one it floats over the content and the FAB, as proto.css
+        // `.proto-snackbar` (84 dp from the bottom, 20 dp above the tab bar on the phone's root screens).
+        snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
@@ -122,6 +137,11 @@ internal fun RecipesFrame(
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
             }
         }
+    }
+    if (dock == null) {
+        val bottom = if (!back && mfpCompactWindow()) 20.dp else 84.dp
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
+    }
     }
 }
 
@@ -145,13 +165,17 @@ internal fun RecipesLoadError(onRetry: (() -> Unit)?) {
 /** Small note under a block: 13 sp, secondary. */
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+    Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
 }
 
-/** Group heading ("Ingredientes" in the form): 14 sp 600, secondary. */
+/** Group heading ("INGREDIENTES" in the form, sx-group): 12 sp 700 uppercase, 0.06 em tracking, secondary, 6 dp above. */
 @Composable
 internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.fillMaxWidth().padding(top = 4.dp).semantics { heading() }, color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    Text(
+        text.uppercase(),
+        modifier.fillMaxWidth().padding(top = 6.dp).semantics { heading() },
+        color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
+    )
 }
 
 /** Surface block (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12. */
@@ -168,7 +192,7 @@ internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnSco
 
 @Composable
 internal fun PanelHeading(text: String) {
-    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, lineHeight = 20.8.sp, fontWeight = FontWeight.Bold)
 }
 
 /** "620 kcal por porção" big number, a note on the right and, optionally, the calorie split. */
@@ -176,10 +200,16 @@ internal fun PanelHeading(text: String) {
 internal fun CaloriePanel(values: Macros, note: String, split: Boolean = true) {
     val caloriesLabel = stringResource(R.string.nutrition_calories)
     Panel(Modifier.semantics(mergeDescendants = false) { contentDescription = caloriesLabel }) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(RecipesFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
-                Text(stringResource(R.string.recipes_per_serving_unit), Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                // sx-big: Fraunces 600 34/1.1, the unit in DM Sans 500 14.
+                Text(
+                    RecipesFormat.kcal(values.kcal),
+                    Modifier.cssLineBox(37.4.sp),
+                    style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.4.sp, fontFeatureSettings = "tnum"),
+                    color = MfpTheme.colors.textPrimary,
+                )
+                Text(stringResource(R.string.recipes_per_serving_unit), Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             }
             Text(note, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
         }
@@ -238,7 +268,10 @@ internal fun factsRows(recipe: RecipeDetail): List<MfpNutritionRow> {
 @Composable
 internal fun SheetAction(icon: ImageVector, title: String, danger: Boolean = false, onClick: () -> Unit) {
     val tint = if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
-    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint) }, onClick = onClick)
+    // The danger action is red as a whole, title included (prototype Receitas, `acoes`).
+    CompositionLocalProvider(LocalContentColor provides tint) {
+        MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp)) }, onClick = onClick)
+    }
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */
@@ -290,4 +323,18 @@ internal fun commandErrorText(code: String): String = when (code) {
     "duplicate-ingredient" -> stringResource(R.string.recipes_duplicate_ingredient)
     "recipe-not-found" -> stringResource(R.string.recipes_not_found)
     else -> stringResource(R.string.foods_error_generic)
+}
+
+/**
+ * Lays the content out [amount] shorter at the top and at the bottom: the 48 dp touch targets around 40 dp chips take no
+ * room in the prototype (`.mfp-chip::before { inset: -4px 0 }`), so the row keeps the 16 dp gaps of the stack around it.
+ */
+internal fun Modifier.trimVertical(amount: Dp): Modifier = trimVertical(amount, amount)
+
+/** As [trimVertical], with a different trim at the [top] and at the [bottom]. */
+internal fun Modifier.trimVertical(top: Dp, bottom: Dp): Modifier = layout { measurable, constraints ->
+    val t = top.roundToPx()
+    val placeable = measurable.measure(constraints)
+    val height = (placeable.height - t - bottom.roundToPx()).coerceAtLeast(0)
+    layout(placeable.width, height) { placeable.place(0, -t) }
 }
