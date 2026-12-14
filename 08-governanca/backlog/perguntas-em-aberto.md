@@ -509,8 +509,8 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ-155 | ADR-0031 (task Gradle `verifyArchitecture`, registrada na revisão holística) | — |
 | PQ-157 | ADR-0033 (Ajv + JSON Schema, registrado na revisão holística) | — |
 | PQ-340 <a id="pq-340"></a> | Os **textos do e-mail de confirmação** da lista de espera (assunto, corpo, botão, aviso de 7 dias e "Sair da lista", em en-US e pt-BR) estão bons? Os RFs fixam só o que o e-mail precisa ter; a thread escreveu uma proposta em `servico-lista-de-espera/command-side/src/application/confirmation-email.ts` (DEC-161). | `RF-LND-ESPERA-004`, `RN-LND-ESPERA-006`, `RN-LND-ESPERA-007`; ADR-0037 §2 | Manter a proposta e levá-la ao catálogo de textos na próxima rodada do módulo 06 | VIS-FASE-0 | Baixa |
-| PQ-341 <a id="pq-341"></a> | Até o `api-agente` servir `QRY-ListConversations`, o passo "Falar com o assistente" do Início fica não feito? | INI-P-10; `RN-INI-PASSOS-002` | Aparece não feito até a consulta existir; some com o destino Assistente fora do ambiente | VIS-JOR-01 | Baixa |
-| PQ-342 <a id="pq-342"></a> | De 0h até 4h, a próxima refeição considera o lanche da noite de ontem ou o de hoje? | INI-P-11; `RN-INI-RESUMO-003` | O de ontem; sem ele, o café da manhã de hoje | VIS-JOR-01 | Baixa |
+| PQ-341 <a id="pq-341"></a> | **[respondida — Aceita a sugestão (INI-P-10). Decidido em 2026-12-14 pelo responsável, revisão r07 do módulo 07.]** Até o `api-agente` servir `QRY-ListConversations`, o passo "Falar com o assistente" do Início fica não feito? | INI-P-10; `RN-INI-PASSOS-002` | Aparece não feito até a consulta existir; some com o destino Assistente fora do ambiente | VIS-JOR-01 | Baixa |
+| PQ-342 <a id="pq-342"></a> | **[respondida — Aceita a sugestão (INI-P-11). Decidido em 2026-12-14 pelo responsável, revisão r07 do módulo 07.]** De 0h até 4h, a próxima refeição considera o lanche da noite de ontem ou o de hoje? | INI-P-11; `RN-INI-RESUMO-003` | O de ontem; sem ele, o café da manhã de hoje | VIS-JOR-01 | Baixa |
 
 ## Observações sobre este registro
 

@@ -1,0 +1,2034 @@
+{
+  "modulo": "07-inicio",
+  "titulo": "07-inicio",
+  "sigla": "INI",
+  "data": "2026-12-14",
+  "gerado_em": "2026-12-14T07:15:55",
+  "total_rf": 14,
+  "prontos": 14,
+  "percentual": 100.0,
+  "rfs": [
+    {
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "capacidade": "atalhos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 3, Screenshot 1, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-ATALHO-001, RN-INI-ATALHO-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0070"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyPreferences"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-ATALHO-002",
+      "titulo": "Escolher os atalhos junto com a navegação",
+      "capacidade": "atalhos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Unitário 2, Mockado 3, Screenshot 2, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-ATALHO-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0070"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMyPreferences, QRY-GetMyPreferences"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "NavegacaoPrincipal (tela de compartilhado, DEC-314)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": "aprovadas no módulo dono"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": "conferidos na revisão do módulo dono da tela"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "capacidade": "atalhos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r06; cenários por camada: Mockado 3, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-ATALHO-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0070"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMyPreferences, QRY-GetMyPreferences"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos",
+      "capacidade": "primeiros-passos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 3, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-PASSOS-001, RN-INI-PASSOS-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext, QRY-ListConversations, QRY-ListFamilyMembers, QRY-ListWorkouts, QRY-SearchRecipes"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista",
+      "capacidade": "primeiros-passos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 3, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-PASSOS-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-ListConversations, QRY-ListFamilyMembers, QRY-ListWorkouts, QRY-SearchRecipes"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos",
+      "capacidade": "primeiros-passos",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 2, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-PASSOS-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0070"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMyPreferences, QRY-GetMyPreferences"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Unitário 5, Mockado 8, Screenshot 7, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-001"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 6, Screenshot 6, E2E 5"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-002, RN-INI-RESUMO-009, RN-INI-RESUMO-010"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042, ADR-0070"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UpdateMyPreferences, QRY-GetMyPreferences, QRY-GetWeeklyMenu, QRY-ListPendingInvites"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Unitário 6, Mockado 8, Screenshot 8, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-003, RN-INI-RESUMO-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetWeeklyMenu"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 3, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-004, RN-INI-RESUMO-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetWorkoutPlan"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 1, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-005, RN-INI-RESUMO-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "na",
+          "detalhe": "n/a (decidido em 2026-12-11, _ligacoes-adr r01)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-012"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 1, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "na",
+          "detalhe": "n/a (decidido em 2026-12-11, _ligacoes-adr r01)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-007",
+      "titulo": "Carregamento, erro e sem conexão",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 5, Screenshot 5, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-007, RNF-USAB-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-INI-RESUMO-008",
+      "titulo": "Layout por tamanho de tela",
+      "capacidade": "resumo-do-dia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r05; cenários por camada: Mockado 2, Screenshot 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-RESUMO-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0028"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-COMPAT-004, RNF-USAB-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Inicio"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    }
+  ],
+  "bloqueios": [],
+  "por_tipo": {
+    "MOD": {
+      "total": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "PQ": {
+      "total": 11,
+      "aprovado": 3,
+      "em_revisao": 8,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0,
+      "invalidado": 8
+    },
+    "RF": {
+      "total": 14,
+      "aprovado": 14,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 14
+    },
+    "CAP": {
+      "total": 3,
+      "aprovado": 3,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 3
+    },
+    "ART": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0,
+      "invalidado": 1
+    },
+    "CT": {
+      "total": 14,
+      "aprovado": 14,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 14
+    },
+    "TELA": {
+      "total": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "COMP": {
+      "total": 12,
+      "aprovado": 12,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 12
+    },
+    "ADR": {
+      "total": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 3
+    }
+  },
+  "falhas_por_check": {},
+  "pqs_abertas": [],
+  "adiadas": [
+    {
+      "id": "ADI-008",
+      "item": "PQ-063: administradores e IdP do backoffice",
+      "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
+      "estado": "respondido (2026-12-13): ADR-0060 aprovado e BKO-P-16/BKO-P-18 decididas na rodada r01 do 05",
+      "retomar": "`IMPL:web-admin-app`"
+    },
+    {
+      "id": "REV-006",
+      "item": "ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001` a `-005` (`proposto`; módulo `00-compartilhado` ainda `rascunho`)",
+      "falta": "Criados depois das rodadas r01 a r03 do `00-compartilhado`; os protótipos aprovados ainda não mostram puxar para atualizar nem o botão \"Atualizar\"",
+      "estado": "`REVISAO` (antes de implementar RF-APP-DADOS)",
+      "retomar": "ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001` a `-005` (`proposto`; módulo `00-compartilhado` ainda `rascunho`)"
+    }
+  ],
+  "avisos": [],
+  "revisao_adiada": false,
+  "alterados_desde_decisao": [
+    {
+      "chave": "PQ:INI-P-01",
+      "tipo": "PQ",
+      "id": "INI-P-01",
+      "titulo": "Quais são os primeiros passos e quando somem?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:INI-P-02",
+      "tipo": "PQ",
+      "id": "INI-P-02",
+      "titulo": "Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:INI-P-03",
+      "tipo": "PQ",
+      "id": "INI-P-03",
+      "titulo": "A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-10-r01",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:INI-P-10",
+      "tipo": "PQ",
+      "id": "INI-P-10",
+      "titulo": "O passo \"Falar com o assistente\" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do membro (`QRY-ListConversations`), mas o `api-agente` ainda não serve essa consulta. O que fazer até ele existir?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r07",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "PQ:INI-P-11",
+      "tipo": "PQ",
+      "id": "INI-P-11",
+      "titulo": "De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite **de ontem** (a noite que começou às 22h01) ou o de hoje?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r07",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r24",
+      "invalida_aprovacao": true
+    }
+  ],
+  "telas_a_atualizar": [],
+  "resolvidos": {
+    "MOD:07-inicio": "aprovado na rodada 2026-12-10-r02",
+    "PQ:INI-P-01": "decidida (registrada no módulo)",
+    "PQ:INI-P-02": "decidida (registrada no módulo)",
+    "PQ:INI-P-03": "decidida (registrada no módulo)",
+    "PQ:INI-P-04": "decidida (registrada no módulo)",
+    "PQ:INI-P-05": "decidida (registrada no módulo)",
+    "PQ:INI-P-06": "decidida (registrada no módulo)",
+    "PQ:INI-P-07": "decidida (registrada no módulo)",
+    "PQ:INI-P-08": "decidida (registrada no módulo)",
+    "PQ:INI-P-09": "decidida (registrada no módulo)",
+    "PQ:INI-P-10": "decidida (registrada no módulo)",
+    "PQ:INI-P-11": "decidida (registrada no módulo)",
+    "RF:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-10-r02",
+    "CAP:atalhos": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-10-r02",
+    "CAP:primeiros-passos": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-001": "aprovado na rodada 2026-12-11-r04",
+    "RF:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-003": "aprovado na rodada 2026-12-11-r04",
+    "RF:RF-INI-RESUMO-004": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-INI-RESUMO-005": "aprovado na rodada 2026-12-10-r01",
+    "RF:RF-INI-RESUMO-006": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-10-r02",
+    "CAP:resumo-do-dia": "aprovado na rodada 2026-12-11-r04",
+    "CT:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-13-r06",
+    "CT:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-001": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-003": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-004": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-005": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-006": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-13-r05",
+    "TELA:inicio/Inicio": "aprovado na rodada 2026-12-13-r06",
+    "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Card": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Composer": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:NavigationRail": "aprovado na rodada 2026-12-12-r11 de 03-saude-e-exercicios",
+    "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:TabBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:TopBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "ADR:ADR-0015": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
+    "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04",
+    "ADR:ADR-0070": "aprovado na rodada 2026-12-13-r07"
+  }
+}

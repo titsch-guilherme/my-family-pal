@@ -3,7 +3,7 @@ id: REV-INI
 status: ativo
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/07-inicio, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Revisões — 07-inicio (`07-inicio`)
@@ -16,31 +16,28 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:55:51. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T07:15:55. Não edite à mão._
 
-## Prontidão atual (2026-12-13)
+## Prontidão atual (2026-12-14)
 
-**9 de 14 RFs prontos para desenvolvimento (64.3%)**; 4 artefatos bloqueando.
+**14 de 14 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 14 | 14 | 0 |
 | Pergunta em aberto | 11 | 3 | 0 |
-| ADR | 4 | 3 | 0 |
+| ADR | 4 | 4 | 0 |
 | Componente | 12 | 12 | 0 |
 | Tela | 1 | 1 | 0 |
 
 Principais bloqueios:
 
-- ADR-0070 — Preferências do membro no servidor — proposto (5 RF)
-- INI-P-10 — O passo "Falar com o assistente" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do m — a confirmar (1 RF)
-- INI-P-11 — De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite — a confirmar (1 RF)
-- Telas da capacidade atalhos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-14 | 14 / 14 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 9 / 14 | 64.3% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-10 | 0 / 14 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
@@ -48,7 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r07](revisoes/2026-12-13-r07/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r07](revisoes/2026-12-13-r07/) | 2026-12-13 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r06](revisoes/2026-12-13-r06/) | 2026-12-13 | 2026-12-13 | Guilherme | 3 | 0 | 0 |
 | [2026-12-13-r05](revisoes/2026-12-13-r05/) | 2026-12-13 | 2026-12-13 | Guilherme | 14 | 0 | 0 |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 5 | 0 | 0 |

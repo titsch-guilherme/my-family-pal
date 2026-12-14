@@ -184,7 +184,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 |---|---|---|
 | [ADR-0067](0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md) | Nenhum código simulado em artefatos de dev e prod: exclusão no build (serviços, web, apps) e checagem do que foi gerado antes de publicar | `aprovado` |
 | [ADR-0069](0069-catalogo-administrativo-unico-funcoes-do-backoffice-e-espelho-gerado.md) | Catálogo administrativo único, funções próprias do backoffice (`/api/backoffice/v1`) e espelho administrativo gerado (complementa o ADR-0061) | `aprovado` (2026-12-14, no chat do projeto) |
-| [ADR-0070](0070-preferencias-do-membro-no-servidor.md) | Preferências do membro no servidor: ordem da navegação, atalhos do Início, primeiros passos e avisos dispensados na conta, no serviço de identidade e família; vale a mais recente por campo | `proposto` |
+| [ADR-0070](0070-preferencias-do-membro-no-servidor.md) | Preferências do membro no servidor: ordem da navegação, atalhos do Início, primeiros passos e avisos dispensados na conta, no serviço de identidade e família; vale a mais recente por campo | `aprovado` (2026-12-14, revisão holística) |
 
 ## Relações importantes entre ADRs
 

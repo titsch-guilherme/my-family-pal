@@ -1,10 +1,11 @@
 ---
 id: ADR-0070
-status: proposto
+status: aprovado
 deriva_de: [DEC-311, ADR-0042, ADR-0038, ADR-0033, RN-INI-RESUMO-010, RN-INI-PASSOS-003, RN-INI-ATALHO-002, RN-APP-NAV-013]
 relaciona: [ADR-0018 (contratos em JSON Schema), ADR-0028 (navegação adaptativa)]
 afeta: [servico-identidade-familia, codigo/contratos/family, app-android, app-ios, web-app]
 atualizado: 2026-12-14
+aprovado_em: 2026-12-14   # revisão holística (07-inicio)
 ---
 
 # ADR-0070 — Preferências do membro no servidor
