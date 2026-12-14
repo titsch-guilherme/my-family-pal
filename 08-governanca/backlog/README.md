@@ -71,7 +71,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
 | EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
 | EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
-| EP-14 E-mail e senha | login por e-mail e senha virou requisito e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs | criar senha para quem entrou com Google; Sign in with Apple |
+| EP-14 E-mail e senha | em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs | criar senha para quem entrou com Google; Sign in with Apple |
 | EP-15 Custos | em progresso | Budgets e anomalia feitos; dashboard de custos a fazer |
 | EP-16 i18n e unidades | em progresso | unidade configurável geral; catálogo dos EUA no PR 67 |
 | EP-17 Perfil e termos | em progresso | "Sair da família", "Excluir conta" e aviso de dependente feitos no 01; textos legais finais (PQ-179, PQ-205) |
