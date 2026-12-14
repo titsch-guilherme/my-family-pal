@@ -14,12 +14,22 @@ export class MemoryPasswordAccounts implements PasswordAccounts {
   /** Access token -> e-mail of a signed-in password session. */
   readonly sessions = new Map<string, string>();
   readonly signUps: NewPasswordAccount[] = [];
+  /** Code e-mails asked for, with the metadata the trigger would check. */
+  readonly codeRequests: { kind: 'resend' | 'reset'; email: string; clientMetadata: Readonly<Record<string, string>> }[] = [];
 
   async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
     this.signUps.push(account);
     if (this.accounts.has(account.email)) return 'exists';
     this.accounts.set(account.email, { password: account.password, account, signedOut: 0 });
     return 'created';
+  }
+
+  async resendSignUpCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    this.codeRequests.push({ kind: 'resend', email, clientMetadata });
+  }
+
+  async requestPasswordCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    this.codeRequests.push({ kind: 'reset', email, clientMetadata });
   }
 
   async confirmReset(email: string, code: string, password: string): Promise<void> {

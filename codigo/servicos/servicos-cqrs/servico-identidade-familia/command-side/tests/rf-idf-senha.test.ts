@@ -1,7 +1,8 @@
 // RF-IDF-SENHA-001 (criar conta), -004 (esqueci a senha), -005 (regras de senha), -007 (trocar a senha) e -009
-// (toggle no servidor): CMD-SignUpWithPassword, CMD-ConfirmPasswordReset e CMD-ChangePassword (ADR-0071).
+// (toggle no servidor): CMD-SignUpWithPassword, CMD-ResendSignUpCode, CMD-RequestPasswordCode, CMD-ConfirmPasswordReset
+// e CMD-ChangePassword (ADR-0071).
 import { createHmac } from 'node:crypto';
-import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, signUpSignaturePayload } from '@mfp/contracts';
+import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, codeRequestSignaturePayload, signUpSignaturePayload } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
 import { CognitoPasswordAccounts, mapCognitoError } from '../src/adapters/outbound/cognito/cognito-password-accounts.ts';
 import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
@@ -82,6 +83,74 @@ describe('RF-IDF-SENHA-001: criar conta com e-mail e senha', () => {
     expect((await h.post('SignUpWithPassword', { ...body, email: 'rui@example.com' })).status).toBe(200);
     h.clock.current = new Date(START.getTime() + 60 * 60 * 1000);
     expect((await h.post('SignUpWithPassword', body)).status).toBe(200);
+  });
+});
+
+describe('RF-IDF-SENHA-002 e -004: reenviar o código e esqueci a senha passam pelo serviço (DEC-353)', () => {
+  it('(RF-IDF-SENHA-004) C01 C02 pede o código assinado, com a mesma resposta exista ou não a conta', async () => {
+    const h = await harness();
+    for (const [name, kind] of [['RequestPasswordCode', 'reset'], ['ResendSignUpCode', 'resend']] as const) {
+      const reply = await h.post(name, { email: 'Ana@Example.com' });
+      expect(reply.status, JSON.stringify(reply.body)).toBe(200);
+      expect(reply.body.result).toEqual({ codeSent: true });
+      expect(reply.cache).toBe('no-store');
+      const request = h.accounts.codeRequests.at(-1);
+      expect(request).toMatchObject({ kind, email: 'ana@example.com' });
+      // The custom message trigger verifies exactly this HMAC (query-side/src/main/password-sign-in.ts).
+      const issuedAt = request?.clientMetadata[SIGN_UP_ISSUED_AT] as string;
+      expect(request?.clientMetadata[SIGN_UP_SIGNATURE]).toBe(
+        createHmac('sha256', KEY).update(codeRequestSignaturePayload(kind, 'ana@example.com', issuedAt)).digest('base64url'),
+      );
+    }
+  });
+
+  it('(RF-IDF-SENHA-006) C05 criar conta, reenviar e esqueci a senha somam no mesmo limite por e-mail', async () => {
+    const h = await harness();
+    expect((await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' })).status).toBe(200);
+    for (let i = 1; i < MAX_CODE_REQUESTS_PER_HOUR; i += 1) {
+      expect((await h.post(i % 2 ? 'ResendSignUpCode' : 'RequestPasswordCode', { email: 'ana@example.com' })).status).toBe(200);
+    }
+    for (const name of ['ResendSignUpCode', 'RequestPasswordCode']) {
+      const refused = await h.post(name, { email: 'ana@example.com' });
+      expect(refused.status).toBe(429);
+      expect(codeOf(refused.body)).toContain('too-many-attempts');
+    }
+    expect(h.accounts.codeRequests).toHaveLength(MAX_CODE_REQUESTS_PER_HOUR - 1);
+  });
+
+  it('(RF-IDF-SENHA-004) C02 o domínio reservado das contas de teste nunca recebe código, com a mesma resposta', async () => {
+    const h = await harness();
+    const reply = await h.post('RequestPasswordCode', { email: 'e2e-0123456789abcdef@e2e.my-family-pal.test' });
+    expect(reply.status).toBe(200);
+    expect(reply.body.result).toEqual({ codeSent: true });
+    expect(h.accounts.codeRequests).toHaveLength(0);
+  });
+
+  it('o adaptador do pool chama ResendConfirmationCode e ForgotPassword com a assinatura e cala conta inexistente', async () => {
+    const named = (name: string) => Object.assign(new Error(''), { name });
+    const sent: [string, Record<string, unknown>][] = [];
+    let failWith: Error | undefined;
+    const client = {
+      send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+        sent.push([command.constructor.name, command.input]);
+        if (failWith) throw failWith;
+        return {};
+      },
+    };
+    const pool = new CognitoPasswordAccounts('pool', 'client', client as never);
+    await pool.resendSignUpCode('ana@example.com', { a: 'b' });
+    await pool.requestPasswordCode('ana@example.com', { a: 'b' });
+    expect(sent).toEqual([
+      ['ResendConfirmationCodeCommand', { ClientId: 'client', Username: 'ana@example.com', ClientMetadata: { a: 'b' } }],
+      ['ForgotPasswordCommand', { ClientId: 'client', Username: 'ana@example.com', ClientMetadata: { a: 'b' } }],
+    ]);
+    for (const name of ['UserNotFoundException', 'InvalidParameterException', 'NotAuthorizedException']) {
+      failWith = named(name);
+      await expect(pool.requestPasswordCode('rui@example.com', {})).resolves.toBeUndefined();
+      await expect(pool.resendSignUpCode('rui@example.com', {})).resolves.toBeUndefined();
+    }
+    failWith = named('LimitExceededException');
+    await expect(pool.requestPasswordCode('ana@example.com', {})).rejects.toMatchObject({ code: 'too-many-attempts' });
   });
 });
 
@@ -169,9 +238,11 @@ describe('RF-IDF-SENHA-007: trocar a senha no perfil', () => {
 });
 
 describe('RF-IDF-SENHA-009: toggle no servidor', () => {
-  it('(RF-IDF-SENHA-009) C02 com o toggle desligado os três comandos recusam, sem chamar o pool', async () => {
+  it('(RF-IDF-SENHA-009) C02 com o toggle desligado os comandos recusam, sem chamar o pool', async () => {
     const h = await harness({ enabled: false });
     const replies = [
+      await h.post('ResendSignUpCode', { email: 'ana@example.com' }),
+      await h.post('RequestPasswordCode', { email: 'ana@example.com' }),
       await h.post('SignUpWithPassword', { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' }),
       await h.post('ConfirmPasswordReset', { email: 'ana@example.com', code: '123456', password: GOOD }),
       await h.post('ChangePassword', { currentPassword: GOOD, newPassword: 'nova frase bem comprida' }, h.signedIn('ana@example.com', 't')),
@@ -181,6 +252,7 @@ describe('RF-IDF-SENHA-009: toggle no servidor', () => {
       expect(JSON.stringify(reply.body)).toContain('password-sign-in-disabled');
     }
     expect(h.accounts.signUps).toHaveLength(0);
+    expect(h.accounts.codeRequests).toHaveLength(0);
   });
 });
 
