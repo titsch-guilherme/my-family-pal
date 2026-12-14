@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-005
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 79a4446265593237
-atualizado: 2026-12-13
+base: bfa4702ee436be90
+atualizado: 2026-12-14
 ---
 
 # RF-IA-LIMITES-005 · api-agente — Como a confirmação acontece
@@ -97,7 +97,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Toque repetido` | `1216073ab4841220` |
 | RN | `RN-IA-LIMITES-007` | `160b2fbdc123f24c` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-LIMITES-005` (b60a1035→63958272) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

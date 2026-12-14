@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-015
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 8e91a5c355dec724
-atualizado: 2026-12-13
+base: c2bb66eb48160317
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-015 · api-agente — Ditado por voz
@@ -97,7 +97,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Resposta em texto` | `65e4f2f2edfe5ae0` |
 | Cenário | `Revisar antes de enviar` | `7d37973643edc485` |
 | RN | `RN-IA-CONVERSA-020` | `e35e626a4ea8f68c` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6) |
