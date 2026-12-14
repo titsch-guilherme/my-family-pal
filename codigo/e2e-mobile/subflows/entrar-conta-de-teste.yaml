@@ -28,7 +28,18 @@ name: entrar com a conta de teste
       - eraseText: 120
       - inputText: ${EMAIL}
       # O teclado cobre o campo da senha em telas menores.
-      - hideKeyboard
+      # Fechar o teclado: no Android pelo comando; no iOS pela tecla de retorno (o comando do Maestro toca na tela
+      # e pode acertar "Continuar com Google").
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - hideKeyboard
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - pressKey: Enter
 - runFlow:
     when:
       platform: Android
@@ -43,5 +54,26 @@ name: entrar com a conta de teste
       - tapOn: "Senha"
 - eraseText: 120
 - inputText: ${SENHA}
-- hideKeyboard
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
 - tapOn: "Entrar com e-mail"
+# iOS: depois de um login aceito o sistema oferece guardar a senha; a oferta cobre a tela seguinte.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Agora Não"
+          timeout: 10000
+          optional: true
+      - tapOn:
+          text: "Agora Não"
+          optional: true
