@@ -11,6 +11,7 @@
 //   RF-IDF-AUTH-002  · Conteúdo da introdução
 //   RF-IDF-AUTH-004  · Primeiro login de uma conta Google (no extra form, no family created)
 //   RF-IDF-AUTH-005  · Usuário sem família e sem convite; Usuário que já participa de uma família
+//   RF-IDF-AUTH-006  · Reabrir o app com sessão válida; Abrir um endereço do web-app com sessão válida
 //   RF-IDF-AUTH-008  · Sair da conta; Sair da conta não é sair da família
 //   RF-IDF-AUTH-009  · Introdução no web-app; Mesma regra de destino
 //   RF-IDF-AUTH-010  · Itens no perfil; Único administrador ou único adulto ativo
@@ -25,7 +26,7 @@ const FAMILY = 'Família de Lia';
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const intro = (page) => page.getByRole('button', { name: 'Continuar com Google' });
 
-test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF-IDF-AUTH-003][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-008][RF-IDF-AUTH-009][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso', async ({ page, env, accounts, request, browser }) => {
+test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF-IDF-AUTH-003][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-009][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso', async ({ page, env, accounts, request, browser }) => {
   const command = (name) => `${env.baseUrl}/api/family/v1/commands/${name}`;
   const withKey = { [TEST_KEY_HEADER]: env.testKey };
 
@@ -112,6 +113,24 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
     await expect(page.getByText(`${NAME} (você)`)).toBeVisible();
     await expect(page.getByText('Administrador').first()).toBeVisible();
     await expect(page.getByText('Adicionar membro').first()).toBeVisible();
+  });
+
+  await test.step('abrir um endereço direto (aba nova, recarga e o login com returnTo): a sessão continua', async () => {
+    // The session lives in the HttpOnly cookie of the token handler (PQ-062, DEC-300): any full page load keeps it.
+    const tab = await page.context().newPage();
+    try {
+      await tab.goto(`${env.appUrl}family`);
+      await expect(tab.getByText(`${NAME} (você)`)).toBeVisible();
+      await expect(intro(tab)).toBeHidden();
+      await tab.reload();
+      await expect(tab.getByText(`${NAME} (você)`)).toBeVisible();
+      // The address of the bug report: the sign-in page with returnTo sends a signed-in person to the destination.
+      await tab.goto(`${env.appUrl}auth/sign-in?returnTo=${encodeURIComponent('/family')}`);
+      await expect(tab.getByText(`${NAME} (você)`)).toBeVisible();
+      await expect(tab).toHaveURL(/\/app\/family$/);
+    } finally {
+      await tab.close();
+    }
   });
 
   await test.step('mesma conta em outro navegador: mesma pessoa, mesma família', async () => {

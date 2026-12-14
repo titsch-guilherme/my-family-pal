@@ -296,9 +296,11 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       : {}),
 
     async signOut() {
+      // The cookie is cleared before the session leaves the screen: the intro must only show once the page is about
+      // to leave for the managed login logout, or someone could sign in again on a page that is about to reload.
+      if (handlerUrl) await callHandler('logout').catch(() => null);
       refreshToken = null;
       store.set(null);
-      if (handlerUrl) await callHandler('logout').catch(() => null);
       const url = new URL('/logout', options.domain);
       url.searchParams.set('client_id', options.clientId);
       url.searchParams.set('logout_uri', options.logoutUri);

@@ -248,10 +248,20 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
   });
 
   it('[RF-IDF-AUTH-008] sign out clears the cookie before leaving through the managed login logout', async () => {
-    const fetchMock = vi.fn<typeof fetch>(async () => Response.json({}));
+    let statusDuringLogout: string | undefined;
+    let provider: ReturnType<typeof createCognitoSessionProvider>;
+    const fetchMock = vi.fn<typeof fetch>(async (url) => {
+      if (String(url).endsWith('/logout')) statusDuringLogout = provider.getSnapshot().status;
+      return String(url).endsWith('/refresh') ? tokens('Ana') : Response.json({});
+    });
     const navigate = vi.fn<(url: string) => void>();
-    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate, fetch: fetchMock });
+    provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate, fetch: fetchMock });
+    await provider.initialize();
     await provider.signOut();
+    // The intro only shows when the page is about to leave: no sign-in on a page that is going to reload.
+    expect(statusDuringLogout).toBe('authenticated');
+    expect(provider.getSnapshot().status).toBe('anonymous');
+    fetchMock.mock.calls.shift();
     expect(String(fetchMock.mock.calls[0]![0])).toBe('https://dev.my-family-pal.com/api/auth/v1/logout');
     expect(navigate.mock.calls[0]![0]).toContain('/logout');
   });

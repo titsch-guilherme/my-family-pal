@@ -24,7 +24,7 @@ e2e-web/
 - **Seletores:** papel e nome acessível, com os textos do catálogo em pt-BR.
 - **Cobertura:** cada cenário percorrido é marcado na matriz `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json`; o que não dá para cobrir leva um motivo da lista fechada (`cobertura_e2e.py verificar`).
 - **Sem segredo no repositório:** `MFP_E2E_TEST_KEY` vem do ambiente ou do `.env` da raiz.
-- A sessão do web-app fica só na memória da página: recarregar ou navegar por URL pede novo login. Dentro da jornada, navegue pelos elementos da tela.
+- A sessão do web-app sobrevive a recarga, aba nova e endereço aberto direto (cookie `HttpOnly` do token handler, PQ-062, DEC-300). Um contexto novo do navegador (`browser.newContext()`) começa sem sessão.
 
 ## Rodar
 
