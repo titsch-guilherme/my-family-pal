@@ -52,8 +52,13 @@ private struct AppMark: View {
 
 private struct RestClock: View {
     let state: WorkoutActivityAttributes.ContentState
+    /// A fixed instant draws the countdown as it stands then (capture tests); `nil` follows the system clock.
+    var at: Date? = nil
     var body: some View {
-        if let ends = state.restEndsAt, ends > .now {
+        if let at, let ends = state.restEndsAt, ends > at {
+            let left = Int(ends.timeIntervalSince(at).rounded(.up))
+            Text(String(format: "%d:%02d", left / 60, left % 60))
+        } else if at == nil, let ends = state.restEndsAt, ends > .now {
             Text(timerInterval: Date.now...ends, countsDown: true)
         } else {
             Text(T.sessionRestDone).font(.caption)
@@ -63,8 +68,9 @@ private struct RestClock: View {
 
 private struct Actions: View {
     let state: WorkoutActivityAttributes.ContentState
+    var at: Date? = nil
     var body: some View {
-        if state.restEndsAt.map({ $0 > .now }) == true {
+        if state.restEndsAt.map({ $0 > (at ?? .now) }) == true {
             HStack(spacing: 8) {
                 Button(intent: SkipRestIntent()) { Text(T.sessionSkipRest).frame(maxWidth: .infinity) }
                 Button(intent: AddRestIntent()) { Text(T.sessionPlusSeconds(15)).frame(maxWidth: .infinity) }
@@ -81,6 +87,8 @@ private struct Actions: View {
 struct LockScreenView: View {
     let attributes: WorkoutActivityAttributes
     let state: WorkoutActivityAttributes.ContentState
+    /// A fixed instant instead of the system clock, so a capture does not depend on when it runs.
+    var at: Date? = nil
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
@@ -92,14 +100,16 @@ struct LockScreenView: View {
                 Spacer(minLength: 0)
                 VStack(alignment: .trailing, spacing: 0) {
                     Text(T.sessionRest).font(.system(size: 13)).opacity(0.8)
-                    RestClock(state: state).font(.system(size: 30, weight: .semibold).monospacedDigit()).multilineTextAlignment(.trailing)
+                    RestClock(state: state, at: at).font(.system(size: 30, weight: .semibold).monospacedDigit()).multilineTextAlignment(.trailing)
                 }
             }
-            if let ends = state.restEndsAt, let total = state.restTotalSeconds, ends > .now {
+            if let at, let ends = state.restEndsAt, let total = state.restTotalSeconds, total > 0, ends > at {
+                ProgressView(value: min(1, max(0, ends.timeIntervalSince(at) / TimeInterval(total)))).tint(MfpColor.progressFill)
+            } else if at == nil, let ends = state.restEndsAt, let total = state.restTotalSeconds, ends > .now {
                 ProgressView(timerInterval: ends.addingTimeInterval(-TimeInterval(total))...ends, countsDown: true) { EmptyView() } currentValueLabel: { EmptyView() }
                     .tint(MfpColor.progressFill)
             }
-            Actions(state: state)
+            Actions(state: state, at: at)
         }
         .foregroundStyle(.white)
         .padding(14)

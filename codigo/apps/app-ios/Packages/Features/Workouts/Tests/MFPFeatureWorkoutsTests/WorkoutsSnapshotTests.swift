@@ -325,24 +325,20 @@ import UIKit
     #if canImport(ActivityKit)
     /// Outside the app the rest shows as a Live Activity on the lock screen (ADR-0039). The system draws it there, so a
     /// test cannot reach the real lock screen: this draws the same view with the state the session publishes, on the
-    /// tint the widget asks for. Evidence only (the script marks it so); the wallpaper and the clock are the system's.
+    /// tint the widget asks for. Evidence only (the script marks it so); the wallpaper is the system's.
     @Test("[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano")
     func execucaoSegundoPlano() async throws {
         let w = await World()
         let f = try await sessaoPullover(w, logFirst: true)
         let local = try #require(f.session)
         let glance = try #require(SessionGlance(local, language: .ptBR))
-        // The countdown of the view follows the real clock, so the rest of the prototype's state ends from now.
-        var state = WorkoutActivityAttributes.ContentState(glance)
-        if let total = state.restTotalSeconds, let ends = glance.restEndsAt {
-            state.restEndsAt = Date.now.addingTimeInterval(ends.timeIntervalSince(w.clock.now))
-            state.restTotalSeconds = total
-        }
+        // The view is drawn at the instant of the test clock, not the system's: the capture is the same at any time.
+        let state = WorkoutActivityAttributes.ContentState(glance)
         let attributes = WorkoutActivityAttributes(sessionId: local.id, workoutName: local.workoutName)
         try await Captura.gravar("execucao-treino-segundo-plano", moldura: .nenhuma, tamanhos: [.compact]) {
             VStack {
                 Spacer()
-                LockScreenView(attributes: attributes, state: state)
+                LockScreenView(attributes: attributes, state: state, at: w.clock.now)
                     .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 24))
                     .padding(.horizontal, 12)
                     .padding(.bottom, 96)

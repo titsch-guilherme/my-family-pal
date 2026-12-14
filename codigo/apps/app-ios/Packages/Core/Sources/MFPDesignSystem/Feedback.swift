@@ -381,7 +381,9 @@ public struct MfpDialog<Content: View>: View {
                     .accessibilityAddTraits(.isHeader)
                 content
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: MfpSpace.s2) { Spacer(minLength: 0); buttons }
+                    // No Spacer here: it would add one more 8 pt gap to the width the row needs, and two actions that
+                    // fit side by side (as in the prototype) would stack.
+                    HStack(spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
                     VStack(alignment: .trailing, spacing: MfpSpace.s2) { buttons }.frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
