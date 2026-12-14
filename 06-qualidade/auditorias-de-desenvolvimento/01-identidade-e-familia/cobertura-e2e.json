@@ -171,6 +171,22 @@
       "jornada": "01-primeiro-acesso"
     },
     {
+      "rf": "RF-IDF-AUTH-006",
+      "cenario": "C01",
+      "titulo": "Reabrir o app com sessão válida",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
+      "rf": "RF-IDF-AUTH-006",
+      "cenario": "C03",
+      "titulo": "Abrir um endereço do web-app com sessão válida",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-primeiro-acesso"
+    },
+    {
       "rf": "RF-IDF-AUTH-008",
       "cenario": "C01",
       "titulo": "Sair da conta",
