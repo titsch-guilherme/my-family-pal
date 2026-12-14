@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T19:16:03. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T20:50:27. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
@@ -27,13 +27,15 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T19:16:03. Não edite �
 | Requisito | 14 | 14 | 0 |
 | Pergunta em aberto | 9 | 3 | 0 |
 | ADR | 3 | 3 | 0 |
+| Componente | 12 | 12 | 0 |
+| Tela | 1 | 0 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade resumo-do-dia (não desenhadas) — ausentes (8 RF)
+- Tela Inicio — em revisão (13 RF)
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
-- Telas da capacidade atalhos (não desenhadas) — ausentes (3 RF)
-- Telas da capacidade primeiros-passos (não desenhadas) — ausentes (3 RF)
+- Casos de teste de RF-INI-ATALHO-003 — alterados depois da aprovação (1 RF)
+- Telas da capacidade atalhos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -45,6 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r06](revisoes/2026-12-13-r06/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-13-r05](revisoes/2026-12-13-r05/) | 2026-12-13 | 2026-12-13 | Guilherme | 14 | 0 | 0 |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 5 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |

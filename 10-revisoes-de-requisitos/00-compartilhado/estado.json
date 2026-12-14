@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-13T19:16:05",
+  "atualizado": "2026-12-13T20:50:44",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1274,6 +1274,12 @@
       "aprovados": 15,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-13-r10",
+      "gerada_em": "2026-12-13T20:50:43",
+      "itens": 67,
+      "registrada_em": null
     }
   ],
   "auditorias": [

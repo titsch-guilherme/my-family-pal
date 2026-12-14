@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T19:15:56",
+  "atualizado": "2026-12-13T20:50:21",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4203,14 +4203,23 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b06f0b4da5aaa12d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "4caa3fbec3816e94",
+          "confirmado_por": "Guilherme, 'Pode seguir' na thread Implementar os reqs de início, 2026-12-14 01:41 UTC (DEC-310, DEC-312)",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r17 (b06f0b4d → 4caa3fbe)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-13-r17",
       "data": "2026-12-13",
       "revisor": "",
-      "feedback": "",
-      "hash": "b06f0b4da5aaa12d"
+      "feedback": "aprovação de 2026-12-13-r17 invalidada por alteração",
+      "hash": "4caa3fbec3816e94"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

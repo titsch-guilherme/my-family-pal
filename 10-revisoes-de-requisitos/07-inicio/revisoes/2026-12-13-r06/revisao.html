@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão 2026-12-13-r06 — 07-inicio</title><style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1f2a27;--muted:#5d6b66;--line:#e2ded4;--brand:#2f5d50;--brand-soft:#e3eee9;
+--rose:#c97b7b;--rose-soft:#f8e9e7;--ok:#2e7d4f;--ok-soft:#e1f2e7;--warn:#a26a00;--warn-soft:#fbf0d9;--fail:#b3261e;--fail-soft:#fbe4e2;
+--na:#8a948f;--na-soft:#eef0ef;--radius:12px;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--surface:#1d2522;--ink:#e7ece9;--muted:#9fb0a9;--line:#2f3a36;--brand:#8cc3b0;
+--brand-soft:#23352f;--rose:#e3a3a3;--rose-soft:#3a2828;--ok:#7fd3a0;--ok-soft:#1f3328;--warn:#f0c06a;--warn-soft:#3a3020;--fail:#ff9c94;
+--fail-soft:#3d2422;--na:#8a948f;--na-soft:#252c29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--brand)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--na-soft);padding:.05em .35em;border-radius:5px}
+pre.code{background:var(--na-soft);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}pre.code code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700}header.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px}
+h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--na-soft);overflow:hidden;display:flex}.bar>span{display:block;height:100%}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--surface);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--na-soft);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ok{background:var(--ok-soft);color:var(--ok)}.aviso{background:var(--warn-soft);color:var(--warn)}.falha{background:var(--fail-soft);color:var(--fail)}
+.na{background:var(--na-soft);color:var(--na)}.brand{background:var(--brand-soft);color:var(--brand)}.rose{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+td.c{text-align:center;width:34px;padding:4px}td.c span{display:inline-block;width:18px;height:18px;border-radius:5px}
+td.c .ok{background:var(--ok)}td.c .aviso{background:var(--warn)}td.c .falha{background:var(--fail)}td.c .na{background:var(--line)}
+details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.rf>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.rf>div{padding:0 14px 12px}
+.legend span{margin-right:10px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--rose);background:var(--rose-soft);border-radius:0 8px 8px 0}
+
+details.resolvidos{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.resolvidos summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.resolvidos td{vertical-align:top}
+details.resolvidos tr:target{outline:2px solid var(--brand)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;font-size:13.5px}
+nav.side h1{font-size:15px;margin:0 0 4px}nav.side .grp{margin-top:14px;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
+nav.side a{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:6px}
+nav.side a:hover{background:var(--na-soft)}nav.side a .d{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;background:var(--line)}
+nav.side a .d.aprovado{background:var(--ok)}nav.side a .d.rejeitado{background:var(--fail)}
+.content{padding:0 24px 80px;min-width:0}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type=text]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1513}}
+.prog{flex:1;min-width:200px}
+section.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;scroll-margin-top:80px}
+section.item.dec-aprovado{border-left:6px solid var(--ok)}section.item.dec-rejeitado{border-left:6px solid var(--fail)}
+section.item>header{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+section.item>header h3{margin:0;font-size:16px}
+.ibody{padding:4px 16px 8px}
+.ibody details{margin:8px 0}.ibody details>summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.doc{border:1px solid var(--line);border-radius:8px;padding:4px 14px;margin-top:6px;max-height:640px;overflow:auto}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rel a{text-decoration:none}
+.decide{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 16px;background:var(--na-soft);border-radius:0 0 var(--radius) var(--radius)}
+.decide .opts{display:flex;gap:6px;flex-wrap:wrap}.decide label.opt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.decide label.opt input{accent-color:var(--brand)}
+.decide label.opt.sel-aprovado{border-color:var(--ok);color:var(--ok)}.decide label.opt.sel-rejeitado{border-color:var(--fail);color:var(--fail)}
+.decide textarea{width:100%;min-height:62px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.prev{font-size:12.5px;color:var(--muted)}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.frame iframe{width:100%;height:1000px;border:0;display:block}.frame.comp iframe{height:640px}
+.frame.proto{background:var(--bg,#f6f6f6);overflow:hidden}.frame.proto iframe{transform-origin:0 0;width:390px;height:1104px}
+.states{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.states button{padding:2px 10px;font-size:12.5px}.states button.on{background:var(--brand-soft);border-color:var(--brand)}
+.hide{display:none!important}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}}
+</style></head><body><div class="layout"><nav class="side"><h1>Revisão holística</h1><div class="small muted">07-inicio<br>Rodada 2026-12-13-r06</div><div class="grp">Módulo</div><a href="#res-MOD" class="small muted"><span>✓ 1 já aprovado(s) ou decidido(s)</span></a><div class="grp">Requisitos (capacidades, RFs e casos de teste)</div><a href="#i-CAP_atalhos"><span><strong>atalhos</strong></span><span class="d "></span></a><a href="#i-CT_RF-INI-ATALHO-003" style="padding-left:18px"><span>ATALHO-003 <span class="muted small">casos de teste</span></span><span class="d "></span></a><a href="#res-CAP" class="small muted"><span>✓ 30 já aprovado(s) ou decidido(s)</span></a><div class="grp">Artefatos anexos aos requisitos</div><a href="#i-ART_catalogo-de-textos"><span>catalogo-de-textos</span><span class="d "></span></a><div class="grp">Perguntas em aberto</div><a href="#res-PQ" class="small muted"><span>✓ 9 já aprovado(s) ou decidido(s)</span></a><div class="grp">ADRs relacionados</div><a href="#res-ADR" class="small muted"><span>✓ 3 já aprovado(s) ou decidido(s)</span></a><div class="grp">Componentes do design system</div><a href="#res-COMP" class="small muted"><span>✓ 12 já aprovado(s) ou decidido(s)</span></a><div class="grp">Telas</div><a href="#i-TELA_inicio_Inicio"><span>Inicio</span><span class="d "></span></a></nav><div class="content"><div class="toolbar"><input type="text" id="revisor" placeholder="Seu nome (revisor)" style="width:180px"><select id="ftipo"><option value="">Todos os tipos</option><option value="MOD">Módulo</option><option value="CAP">Capacidade</option><option value="RF">Requisito</option><option value="CT">Casos de teste</option><option value="ART">Artefato</option><option value="PQ">Pergunta em aberto</option><option value="ADR">ADR</option><option value="COMP">Componente</option><option value="TELA">Tela</option><option value="FLUXO">Fluxo</option></select><select id="fdec"><option value="">Todas as decisões</option><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="rejeitado">Rejeitados</option><option value="alterado">Alterados desde a última decisão</option></select><input type="text" id="fq" placeholder="Buscar…" style="width:150px"><div class="prog"><div class="small" id="progtxt"></div><div class="bar"><span id="pa" style="background:var(--ok)"></span><span id="pr" style="background:var(--fail)"></span></div><div class="small muted" id="salvo"></div></div><button class="primary" id="bexp">Exportar decisões</button><button id="bcopy">Copiar JSON</button><label class="small"><input type="file" id="bimp" accept="application/json" class="hide"><span class="pill na" style="cursor:pointer" onclick="this.previousElementSibling.click()">Importar</span></label><button id="blimpar">Limpar</button></div><h2>Como revisar</h2><p>Esta página reúne, para revisão de uma só vez, o requisito, os artefatos anexos, as perguntas em aberto, os ADRs, os componentes, as telas e os fluxos do módulo. Para cada item, escolha <strong>Aprovar</strong>, <strong>Rejeitar (retrabalho)</strong> ou deixe <strong>Pendente</strong> e escreva o feedback. 55 item(ns) já aprovados ou decididos (numa rodada anterior, deste ou de outro módulo, ou no próprio documento) aparecem em listas recolhidas "Já aprovados ou decididos", com o status, e não pedem decisão: só voltam se o conteúdo mudar. As decisões ficam salvas neste navegador; ao terminar, clique em <strong>Exportar decisões</strong> e salve o arquivo como <code>10-revisoes-de-requisitos/07-inicio/revisoes/2026-12-13-r06/decisoes.json</code> (ou peça ao Claude para registrar o arquivo baixado).</p><p class="small muted">Prontidão no momento da geração: 0 de 14 RFs prontos para desenvolvimento (0.0%). Lembre: tela só pode ser aprovada com os componentes aprovados; fluxo, com as telas aprovadas (<code>05-design/README.md</code>).</p><label class="small"><strong>Comentário geral da rodada</strong></label><textarea id="comentario" style="width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></textarea><h2 id="sec-MOD">Módulo</h2><details class="resolvidos" id="res-MOD"><summary>Já aprovados ou decididos: 1 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-MOD_07-inicio"><td><span class="pill na">Módulo</span></td><td><strong>MOD-INI</strong> — 07-inicio</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-CAP">Requisitos (capacidades, RFs e casos de teste)</h2><h3 class="small muted">Capacidade atalhos (já aprovada; abaixo, os RFs que pedem decisão)</h3><section class="item" id="i-CT_RF-INI-ATALHO-003" data-key="CT:RF-INI-ATALHO-003" data-hash="77cb61e674e15f93" data-tipo="CT" data-id="RF-INI-ATALHO-003 · casos de teste" data-titulo="Atalhos padrão" data-alterado="0"><header><span class="pill rose">Casos de teste</span><h3>RF-INI-ATALHO-003 · casos de teste — Atalhos padrão</h3><span class="pill na">doc: proposto</span> <span class="pill ok">coerente com os cenários</span></header><div class="ibody"><div class="small muted">Casos de teste de <a href="#i-RF_RF-INI-ATALHO-003">RF-INI-ATALHO-003</a> e a camada em que cada um é implementado: <strong>unitário</strong> (regra, caso de uso, view model, sem interface), <strong>mockado</strong> (interface ou integração com dados simulados), <strong>screenshot</strong> (captura de estado comparada ao protótipo) e <strong>E2E</strong> (Maestro ou Playwright, caixa preta contra dev, sem mock). Aprovar aqui não muda a aprovação do RF.</div><details><summary>Cenários do RF</summary><ol class="small" style="list-style:none;padding-left:0"><li><code>C01</code> Destinos em &quot;Mais&quot; viram atalhos</li><li><code>C02</code> Cinco destinos ou menos</li><li><code>C03</code> Restaurar padrão</li></ol></details><div class="doc"><p><strong>Casos de teste</strong></p>
+<div class='tw'><table><thead><tr><th>Caso de teste</th><th>Unitário</th><th>Mockado</th><th>Screenshot</th><th>E2E</th><th>Observação</th></tr></thead><tbody><tr><td>C01 Destinos em "Mais" viram atalhos</td><td>—</td><td>and, ios, web</td><td>and, ios, web</td><td>—</td><td>o dev tem cinco destinos, sem "Mais" não há atalho padrão para o E2E ver (DEC-312)</td></tr><tr><td>C02 Cinco destinos ou menos</td><td>—</td><td>and, ios, web</td><td>and, ios, web</td><td>and, ios, web</td><td>—</td></tr><tr><td>C03 Restaurar padrão</td><td>—</td><td>and, ios, web</td><td>—</td><td>and, ios, web</td><td>—</td></tr></tbody></table></div></div><div class="small muted">Unitário: 0 de 3 cenário(s) · Mockado: 3 de 3 cenário(s) · Screenshot: 2 de 3 cenário(s) · E2E: 2 de 3 cenário(s)</div><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-13-r05 por Guilherme (2026-12-13)<br>Feedback: aprovação de 2026-12-13-r05 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-CT_RF-INI-ATALHO-003" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-CT_RF-INI-ATALHO-003" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-CT_RF-INI-ATALHO-003" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><details class="resolvidos" id="res-CAP"><summary>Já aprovados ou decididos: 30 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-CAP_atalhos"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-INI-ATALHO</strong> — atalhos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-CAP_primeiros-passos"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-INI-PASSOS</strong> — primeiros-passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-CAP_resumo-do-dia"><td><span class="pill na">Capacidade</span></td><td><strong>CAP-INI-RESUMO</strong> — resumo-do-dia</td><td><span class="pill ok">aprovado na rodada 2026-12-11-r04</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-001</strong> — Atalhos no Início</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-002</strong> — Escolher os atalhos junto com a navegação</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-ATALHO-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-ATALHO-003</strong> — Atalhos padrão</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-001</strong> — Sugerir os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-002</strong> — Passo feito some da lista</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-PASSOS-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-PASSOS-003</strong> — Dispensar os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-001"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-001</strong> — Saudação com o nome e a data</td><td><span class="pill ok">aprovado na rodada 2026-12-11-r04</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-002"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-002</strong> — Pilha de avisos que pedem ação</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-003"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-003</strong> — Próxima refeição da família</td><td><span class="pill ok">aprovado na rodada 2026-12-11-r04</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-004"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-004</strong> — Próximo treino de quem está usando</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-005"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-005</strong> — Atalho para o assistente</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r01</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-006"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-006</strong> — Sem módulos &quot;em breve&quot; no app</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-007"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-007</strong> — Carregamento, erro e sem conexão</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-RF_RF-INI-RESUMO-008"><td><span class="pill na">Requisito</span></td><td><strong>RF-INI-RESUMO-008</strong> — Layout por tamanho de tela</td><td><span class="pill ok">aprovado na rodada 2026-12-10-r02</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-ATALHO-001"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-ATALHO-001 · casos de teste</strong> — Atalhos no Início</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-ATALHO-002"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-ATALHO-002 · casos de teste</strong> — Escolher os atalhos junto com a navegação</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-PASSOS-001"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-PASSOS-001 · casos de teste</strong> — Sugerir os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-PASSOS-002"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-PASSOS-002 · casos de teste</strong> — Passo feito some da lista</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-PASSOS-003"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-PASSOS-003 · casos de teste</strong> — Dispensar os primeiros passos</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-001"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-001 · casos de teste</strong> — Saudação com o nome e a data</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-002"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-002 · casos de teste</strong> — Pilha de avisos que pedem ação</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-003"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-003 · casos de teste</strong> — Próxima refeição da família</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-004"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-004 · casos de teste</strong> — Próximo treino de quem está usando</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-005"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-005 · casos de teste</strong> — Atalho para o assistente</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-006"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-006 · casos de teste</strong> — Sem módulos &quot;em breve&quot; no app</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-007"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-007 · casos de teste</strong> — Carregamento, erro e sem conexão</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr><tr id="i-CT_RF-INI-RESUMO-008"><td><span class="pill na">Casos de teste</span></td><td><strong>RF-INI-RESUMO-008 · casos de teste</strong> — Layout por tamanho de tela</td><td><span class="pill ok">aprovado na rodada 2026-12-13-r05</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ART">Artefatos anexos aos requisitos</h2><section class="item" id="i-ART_catalogo-de-textos" data-key="ART:catalogo-de-textos" data-hash="4caa3fbec3816e94" data-tipo="ART" data-id="ART-TEXTOS" data-titulo="Catálogo de textos dos apps" data-alterado="0"><header><span class="pill rose">Artefato</span><h3>ART-TEXTOS — Catálogo de textos dos apps</h3><span class="pill na">doc: proposto</span> <span class="pill aviso">proposto</span></header><div class="ibody"><div class="small muted">Requisitos que o artefato atende:</div><div class="rel"><span class="pill na">nenhum RF do módulo no front matter</span></div><div class="small muted">Arquivos de dados:</div><ul class="small"><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank">catalogo-de-textos/catalogo-de-textos.json</a> <span class="muted">(417 KB; objeto com <code>$schema</code>, <code>id</code>, <code>versao</code>, <code>idiomas</code>: 3, <code>destinos</code>: 30, <code>grupos</code>: 41, <code>textos</code>: 1528)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;./catalogo-de-textos.schema.json&quot;,
+  &quot;id&quot;: &quot;ART-TEXTOS&quot;,
+  &quot;versao&quot;: 2,
+  &quot;idiomas&quot;: {
+    &quot;padrao&quot;: &quot;en-US&quot;,
+    &quot;traducoes&quot;: [
+      &quot;pt-BR&quot;
+    ],
+    &quot;android&quot;: {
+      &quot;en-US&quot;: &quot;&quot;,
+      &quot;pt-BR&quot;: &quot;pt&quot;
+    }
+  },
+  &quot;destinos&quot;: {
+    &quot;android:app&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/app/src/main/res&quot;,
+      &quot;comentario&quot;: &quot;app_name vem dos flavors (resValue).&quot;
+    },
+    &quot;android:home&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/home/src/main/res&quot;
+    },
+    &quot;android:menu&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/menu/src/main/res&quot;
+    },
+    &quot;android:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/workouts/src/main/res&quot;
+    },
+    &quot;android:goals&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/goals/src/main/res&quot;
+    },
+    &quot;android:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/recipes/src/main/res&quot;
+    },
+    &quot;android:foods&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/foods/src/main/res&quot;
+    },
+    &quot;android:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/assistant/src/main/res&quot;
+    },
+    &quot;android:family&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/family/src/main/res&quot;
+    },
+    &quot;android:account&quot;: {
+      &quot;plataforma&quot;: &quot;android&quot;,
+      &quot;res&quot;: &quot;codigo/apps/app-android/feature/account/src/main/res&quot;
+    },
+    &quot;ios:app&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/MyFamilyPal/App/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;AppText&quot;
+    },
+    &quot;ios:home&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Home/Sources/MFPFeatureHome/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:menu&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Menu/Sources/MFPFeatureMenu/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:goals&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Goals/Sources/MFPFeatureGoals/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:recipes&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Recipes/Sources/MFPFeatureRecipes/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:foods&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Foods/Sources/MFPFeatureFoods/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:assistant&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Assistant/Sources/MFPFeatureAssistant/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:family&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Family/Sources/MFPFeatureFamily/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;T&quot;
+    },
+    &quot;ios:account&quot;: {
+      &quot;plataforma&quot;: &quot;ios&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/app-ios/Packages/Features/Account/Sources/MFPFeatureAccount/Adapters/Inbound/Strings.swift&quot;,
+      &quot;enum&quot;: &quot;A&quot;
+    },
+    &quot;web:shell&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/shell/src/texts.generated.ts&quot;
+    },
+    &quot;web:home&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/home/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:menu&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,
+      &quot;arquivo&quot;: &quot;codigo/apps/web-app/modules/menu/src/adapters/inbound/ui/texts.generated.ts&quot;
+    },
+    &quot;web:workouts&quot;: {
+      &quot;plataforma&quot;: &quot;web&quot;,</pre><div class='small muted'>… 16259 linha(s) a mais.</div></details></li><li><a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank">catalogo-de-textos/catalogo-de-textos.schema.json</a> <span class="muted">(4 KB; objeto com <code>$schema</code>, <code>$id</code>, <code>title</code>, <code>description</code>, <code>type</code>, <code>required</code>: 6, <code>additionalProperties</code>, <code>properties</code>: 7 …)</span><details><summary>Prévia</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;catalogo-de-textos.schema.json&quot;,
+  &quot;title&quot;: &quot;Catálogo de textos dos apps (ART-TEXTOS)&quot;,
+  &quot;description&quot;: &quot;Cada texto visível ao usuário nos apps frontend, com a tradução de cada idioma e os destinos (plataforma e módulo) que o usam. Gera os recursos de Android, iOS e web-app (catalogo_de_textos.py gerar).&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;versao&quot;,
+    &quot;idiomas&quot;,
+    &quot;destinos&quot;,
+    &quot;grupos&quot;,
+    &quot;textos&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;$schema&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;id&quot;: {
+      &quot;const&quot;: &quot;ART-TEXTOS&quot;
+    },
+    &quot;versao&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;idiomas&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;padrao&quot;,
+        &quot;traducoes&quot;,
+        &quot;android&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;padrao&quot;: {
+          &quot;const&quot;: &quot;en-US&quot;,
+          &quot;description&quot;: &quot;Idioma primário (RNF-I18N-001): o texto que a pessoa vê quando o idioma do aparelho ou do navegador não é suportado.&quot;
+        },
+        &quot;traducoes&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/idioma&quot;
+          },
+          &quot;uniqueItems&quot;: true
+        },
+        &quot;android&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;description&quot;: &quot;Qualificador da pasta values-&lt;q&gt; de cada idioma no Android (&#x27;&#x27; para a pasta values padrão).&quot;,
+          &quot;additionalProperties&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      }
+    },
+    &quot;destinos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Onde os textos são gerados. A chave é &lt;plataforma&gt;:&lt;módulo&gt;.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^(android|ios|web):[a-z]+$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/destino&quot;
+      }
+    },
+    &quot;grupos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;description&quot;: &quot;Primeiro segmento do id de cada texto: o que o grupo cobre e de que capacidades e telas vem.&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;descricao&quot;
+        ],
+        &quot;additionalProperties&quot;: false,
+        &quot;properties&quot;: {
+          &quot;descricao&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;capacidades&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^CAP-[A-Z]+-[A-Z]+$&quot;
+            }
+          },
+          &quot;telas&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          }
+        }
+      }
+    },
+    &quot;textos&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;propertyNames&quot;: {
+        &quot;pattern&quot;: &quot;^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$&quot;
+      },
+      &quot;additionalProperties&quot;: {
+        &quot;$ref&quot;: &quot;#/$defs/texto&quot;
+      }
+    }
+  },
+  &quot;$defs&quot;: {
+    &quot;idioma&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z]{2}-[A-Z]{2}$&quot;
+    },
+    &quot;destino&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;plataforma&quot;
+      ],
+      &quot;properties&quot;: {
+        &quot;plataforma&quot;: {
+          &quot;enum&quot;: [</pre><div class='small muted'>… 90 linha(s) a mais.</div></details></li></ul><details open><summary>Descrição do artefato (README)</summary><div class="small muted">Fonte: <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md" target="_blank">01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md</a></div><div class="doc"><h2>Catálogo de textos dos apps</h2>
+<p>Uma fonte para todos os textos visíveis ao usuário nos apps frontend (Android, iOS e web-app) e para as suas traduções: <strong>en-US</strong> (idioma primário) e <strong>pt-BR</strong>. Os recursos de cada plataforma são gerados a partir de <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json" target="_blank" rel="noopener"><code>catalogo-de-textos.json</code></a> e não se editam à mão. Pedido na revisão r01 do módulo 03 (<code>SAU-P-17</code>): "padronizar todas as strings usadas nas apps frontend derivando desse catálogo único, também centralizando a tradução".</p>
+<p>Hoje o catálogo cobre o que já está implementado: identidade e família (módulo 01), o shell e a navegação de cada app e as telas esqueleto dos módulos ainda não implementados. A landing page e o web-admin-app ainda têm os textos no próprio código (próximos passos, abaixo).</p>
+<h3>Formato</h3>
+<pre class="code lang-jsonc"><code>&quot;textos&quot;: {
+  &quot;family.metaAdult&quot;: {
+    &quot;en-US&quot;: &quot;Google account · {role}&quot;,
+    &quot;pt-BR&quot;: &quot;Conta Google · {role}&quot;,
+    &quot;parametros&quot;: [&quot;role&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  },
+  &quot;adult.leaveItems&quot;: {                       // lista: itens de um diálogo
+    &quot;en-US&quot;: [&quot;You lose access…&quot;, &quot;…&quot;],
+    &quot;pt-BR&quot;: [&quot;Você perde o acesso…&quot;, &quot;…&quot;],
+    &quot;destinos&quot;: [&quot;android:family&quot;, &quot;ios:family&quot;, &quot;web:family&quot;]
+  }
+}</code></pre>
+<div class='tw'><table><thead><tr><th>Campo</th><th>O que é</th></tr></thead><tbody><tr><td>id (chave do objeto)</td><td><code>&lt;grupo&gt;.&lt;nome&gt;</code> em camelCase, em inglês. O grupo (primeiro segmento) está descrito em <code>grupos</code>, com as capacidades e telas de onde vem</td></tr><tr><td><code>en-US</code>, <code>pt-BR</code></td><td>O texto em cada idioma. Texto ou lista de textos do mesmo tamanho nos dois</td></tr><tr><td><code>parametros</code></td><td><code>{nome}</code> no texto, na ordem da chamada. <code>nome:number</code> só muda o tipo no web-app</td></tr><tr><td><code>destinos</code></td><td><code>&lt;plataforma&gt;:&lt;módulo&gt;</code> onde o texto é gerado (lista em <code>destinos</code> no topo do arquivo)</td></tr><tr><td><code>chaves</code></td><td>Só quando a chave no destino não é a derivada do id (ex.: <code>{&quot;web:account&quot;: &quot;start.retry&quot;}</code>)</td></tr><tr><td><code>nota</code></td><td>Contexto para quem traduz ou revisa</td></tr></tbody></table></div>
+<p>O <a href="../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.schema.json" target="_blank" rel="noopener">JSON Schema</a> descreve o formato completo.</p>
+<h3>O que é gerado</h3>
+<div class='tw'><table><thead><tr><th>Plataforma</th><th>Arquivo</th><th>Chave</th><th>Parâmetro</th></tr></thead><tbody><tr><td>Android</td><td><code>&lt;módulo&gt;/src/main/res/values/strings.xml</code> (en-US) e <code>values-pt/strings.xml</code> (pt-BR)</td><td>id em snake_case (<code>family_meta_adult</code>); item de lista <code>&lt;base&gt;_item&lt;n&gt;</code></td><td><code>%1$s</code>, <code>%2$s</code>…</td></tr><tr><td>iOS</td><td><code>Strings.swift</code> do pacote (<code>enum T</code>; <code>A</code> em Account; <code>AppText</code> no app)</td><td>chave Android em camelCase (<code>familyMetaAdult</code>)</td><td>função <code>(_ role: String)</code></td></tr><tr><td>web-app</td><td><code>texts.generated.ts</code> do módulo ou do shell (<code>PT_BR</code>, <code>EN_US</code>, tipo <code>Texts</code>)</td><td>o id como caminho (<code>t.family.metaAdult</code>)</td><td>função <code>(role: string) =&gt;</code></td></tr></tbody></table></div>
+<p>No web-app, o <code>texts.ts</code> de cada módulo só escolhe o idioma (<code>localized</code>, segue o <code>&lt;html lang&gt;</code>). O da família também monta os dois textos que escolhem uma variante em tempo de execução (<code>dependent.linkedBody</code> e <code>adult.deleteFamilyItems</code>).</p>
+<h3>Como mudar um texto</h3>
+<ol><li>Edite <code>catalogo-de-textos.json</code>: o texto nos <strong>dois</strong> idiomas, os parâmetros e os destinos. Texto novo de tela vem do protótipo aprovado em <code>05-design/telas/3-aprovado/</code>.</li><li>Gere e confira (da raiz do repositório):</li></ol>
+<pre class="code lang-bash"><code>   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar
+   python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar</code></pre>
+<ol><li>Faça commit do catálogo junto com os arquivos gerados. <code>verificar</code> falha se faltar um idioma, se os parâmetros divergirem entre idiomas, se uma chave se repetir num destino ou se algum arquivo gerado estiver diferente do catálogo.</li></ol>
+<p><code>status</code> lista quantos textos cada destino tem e os textos iguais com ids diferentes.</p>
+<h3>Divergências encontradas na migração</h3>
+<p>O catálogo nasceu dos textos que já estavam nos apps (branch de en-US e pt-BR), sem mudar o que a pessoa vê, com uma exceção:</p>
+<ul><li><strong>Aba e título de Treinos no Android em pt-BR:</strong> eram "Exercícios" (com en-US "Workouts"), enquanto o iOS e o web-app usam "Treinos". Passaram a "Treinos" (<code>nav.workouts</code>).</li></ul>
+<p>Ficaram como estão, para decisão:</p>
+<ul><li>O web-app quebra alguns textos em pedaços para pôr um link ou um nome em negrito no meio (<code>add.dependentWarningBodyLead</code>, <code>accept.leadPrefix</code>, <code>accept.linkLeadPrefix</code>, <code>accept.legalParts</code>, <code>common.youSuffix</code>); Android e iOS usam a frase inteira. O ideal é uma frase só, com marcação para o trecho destacado.</li><li>Textos com a mesma redação em mais de um id (26 grupos, ex.: <code>profile.deleteTitle</code> e <code>adult.deleteTitle</code>). Alguns são o mesmo texto em telas diferentes e podem continuar separados; outros podem virar um só (<code>status</code> lista todos).</li><li>Itens de diálogo diferentes entre plataformas: <code>adult.deleteFamilyItems</code> e <code>accept.switchItems</code> têm mais itens no web-app do que no Android e no iOS.</li><li><code>add.adultNoteBodyCopyLink</code> (web, "Você copia o link…") e <code>add.adultNoteBody</code> (apps, "Você envia o link…"): o web-app copia o link, os apps abrem o compartilhamento do sistema.</li><li>Telas esqueleto: o web-app mostra "(esqueleto)" no texto e o iOS não; os textos saem quando as telas forem implementadas.</li></ul>
+<h3>Próximos passos</h3>
+<ul><li>Landing page (<code>codigo/apps/landing-page</code>): migrar os textos de <code>src/modules/*/domain</code> para o catálogo (destinos <code>web:landing-*</code>).</li><li>web-admin-app: hoje só em pt-BR.</li><li>Rodar <code>verificar</code> na CI e no hook de pre-commit quando os workflows de verificação forem criados (ADR-0036).</li><li>Módulo 03 (treinos): os textos das telas aprovadas entram no catálogo quando forem implementados; o catálogo de exercícios (ART-EXERCICIOS) guarda os nomes dos exercícios.</li></ul></div></details><div class="prev">Última decisão: <strong>aprovação invalidada (conteúdo alterado depois de aprovado)</strong> na rodada 2026-12-13-r17 (2026-12-13)<br>Feedback: aprovação de 2026-12-13-r17 invalidada por alteração</div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-ART_catalogo-de-textos" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section><h2 id="sec-PQ">Perguntas em aberto</h2><details class="resolvidos" id="res-PQ"><summary>Já aprovados ou decididos: 9 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-PQ_INI-P-01"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-01</strong> — Quais são os primeiros passos e quando somem?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-02"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-02</strong> — Que avisos que pedem ação o Início mostra, e em que ordem, se houver mais de um?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-03"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-03</strong> — A próxima refeição mostra o horário? O cardápio hoje não tem horário de refeição</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-04"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-04</strong> — O Início mostra &quot;Módulos da família&quot; com os módulos futuros &quot;em breve&quot;, como no protótipo?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-05"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-05</strong> — Sem conexão, o Início mostra o último conteúdo carregado?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-06"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-06</strong> — O avatar no topo leva aonde?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-07"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-07</strong> — Um aviso dispensado volta? Quando?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-08"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-08</strong> — Como se chama a refeição de 22h01 a 4h, e ela entra no cardápio? O cardápio hoje tem só café da manhã, almoço, lanche e jantar (`RN-ALI-CARDAPIO-003`)</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr><tr id="i-PQ_INI-P-09"><td><span class="pill na">Pergunta em aberto</span></td><td><strong>INI-P-09</strong> — Quais são os atalhos padrão do Início e quantos cabem?</td><td><span class="pill ok">decidida (registrada no módulo)</span></td><td class="small"><a href="../../../../01-requisitos-funcionais/07-inicio/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-ADR">ADRs relacionados</h2><details class="resolvidos" id="res-ADR"><summary>Já aprovados ou decididos: 3 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-ADR_ADR-0015"><td><span class="pill na">ADR</span></td><td><strong>ADR-0015</strong> — Identidade com Amazon Cognito, Google federado e claims de família</td><td><span class="pill ok">aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0028"><td><span class="pill na">ADR</span></td><td><strong>ADR-0028</strong> — Layout adaptativo por classes de largura de janela</td><td><span class="pill ok">aprovado (status <code>aprovado</code> no documento)</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md" target="_blank">fonte</a></td></tr><tr id="i-ADR_ADR-0042"><td><span class="pill na">ADR</span></td><td><strong>ADR-0042</strong> — Offline first para exibir, online first para agir</td><td><span class="pill ok">aprovado na rodada 2026-12-11-r04</span></td><td class="small"><a href="../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-COMP">Componentes do design system</h2><details class="resolvidos" id="res-COMP"><summary>Já aprovados ou decididos: 12 (não pedem nova decisão; voltam só se o conteúdo mudar)</summary><div class="tw"><table><tbody><tr id="i-COMP_Avatar"><td><span class="pill na">Componente</span></td><td><strong>Avatar</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Avatar/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Badge"><td><span class="pill na">Componente</span></td><td><strong>Badge</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Badge/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Banner"><td><span class="pill na">Componente</span></td><td><strong>Banner</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Banner/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Button"><td><span class="pill na">Componente</span></td><td><strong>Button</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Button/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Card"><td><span class="pill na">Componente</span></td><td><strong>Card</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Card/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Composer"><td><span class="pill na">Componente</span></td><td><strong>Composer</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Composer/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_IconButton"><td><span class="pill na">Componente</span></td><td><strong>IconButton</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/IconButton/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_ListItem"><td><span class="pill na">Componente</span></td><td><strong>ListItem</strong> — ListItem (e MemberRow)</td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 06-landing-page</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/ListItem/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_NavigationRail"><td><span class="pill na">Componente</span></td><td><strong>NavigationRail</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-12-r11 de 03-saude-e-exercicios</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_Snackbar"><td><span class="pill na">Componente</span></td><td><strong>Snackbar</strong> — Snackbar (toast)</td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/Snackbar/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_TabBar"><td><span class="pill na">Componente</span></td><td><strong>TabBar</strong></td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/TabBar/README.md" target="_blank">fonte</a></td></tr><tr id="i-COMP_TopBar"><td><span class="pill na">Componente</span></td><td><strong>TopBar</strong> — TopBar (AppBar)</td><td><span class="pill ok">aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia</span></td><td class="small"><a href="../../../../05-design/design-system/componentes/3-aprovado/TopBar/README.md" target="_blank">fonte</a></td></tr></tbody></table></div></details><h2 id="sec-TELA">Telas</h2><section class="item" id="i-TELA_inicio_Inicio" data-key="TELA:inicio/Inicio" data-hash="86b205edbcf5097f" data-tipo="TELA" data-id="inicio/Inicio" data-titulo="Início (adulto)" data-alterado="0"><header><span class="pill rose">Tela</span><h3>inicio/Inicio — Início (adulto)</h3><span class="pill na">doc: em revisão</span> <span class="pill aviso">2-em-revisao</span></header><div class="ibody"><div class="small muted">Requisitos: RF-INI-RESUMO-001 a RF-INI-RESUMO-008; RF-INI-PASSOS-001 a RF-INI-PASSOS-003; RF-INI-ATALHO-001, RF-INI-ATALHO-003</div><div class="rel"><a class="pill brand" href="#i-RF_RF-INI-ATALHO-001">ATALHO-001</a><a class="pill brand" href="#i-RF_RF-INI-ATALHO-003">ATALHO-003</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-001">PASSOS-001</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-002">PASSOS-002</a><a class="pill brand" href="#i-RF_RF-INI-PASSOS-003">PASSOS-003</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-001">RESUMO-001</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-002">RESUMO-002</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-003">RESUMO-003</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-004">RESUMO-004</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-005">RESUMO-005</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-006">RESUMO-006</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-007">RESUMO-007</a><a class="pill brand" href="#i-RF_RF-INI-RESUMO-008">RESUMO-008</a></div><div class="small muted">Componentes (verde = aprovado):</div><div class="rel"><a class="pill ok" href="#i-COMP_Button">Button</a><a class="pill ok" href="#i-COMP_Badge">Badge</a><a class="pill ok" href="#i-COMP_Avatar">Avatar</a><a class="pill ok" href="#i-COMP_ListItem">ListItem</a><a class="pill ok" href="#i-COMP_Card">Card</a><a class="pill ok" href="#i-COMP_Banner">Banner</a><a class="pill ok" href="#i-COMP_Snackbar">Snackbar</a><a class="pill ok" href="#i-COMP_Composer">Composer</a><a class="pill ok" href="#i-COMP_TopBar">TopBar</a><a class="pill ok" href="#i-COMP_IconButton">IconButton</a><a class="pill ok" href="#i-COMP_TabBar">TabBar</a><a class="pill ok" href="#i-COMP_NavigationRail">NavigationRail</a></div><details class="lazy" open><summary>Protótipo navegável</summary><div class="states"><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=inicio">inicio</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=avisoDispensado">avisoDispensado</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=nadaPendente">nadaPendente</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=familiaNova">familiaNova</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=passoFeito">passoFeito</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=lancheDaNoite">lancheDaNoite</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=comAtalhos">comAtalhos</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=erroTreino">erroTreino</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=semConexao">semConexao</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=acaoSemConexao">acaoSemConexao</button><button data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?state=carregando">carregando</button><a class="pill na" href="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html" target="_blank">abrir em nova aba</a></div><div class="states sizes"><span class="small muted">Tamanho de tela:</span><button data-size="compact" data-w="390" data-h="844" class=on>Celular</button><button data-size="medium" data-w="673" data-h="841">Foldable</button><button data-size="expanded" data-w="1024" data-h="768">Tablet</button><button data-size="large" data-w="1440" data-h="900">Web</button></div><div class="frame proto" data-size="compact"><iframe loading="lazy" data-src="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html?size=compact" data-base="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html" title="Protótipo Inicio"></iframe></div></details><details><summary>Estados e critérios da tela</summary><div class="small muted">Fonte: <a href="../../../../05-design/telas/2-em-revisao/inicio/Inicio/README.md" target="_blank">05-design/telas/2-em-revisao/inicio/Inicio/README.md</a></div><div class="doc"><h2>Início (adulto)</h2>
+<p>Protótipo: <a href="../../../../05-design/telas/2-em-revisao/inicio/Inicio/Inicio.dc.html" target="_blank" rel="noopener"><code>Inicio.dc.html</code></a> (abrir por um servidor local, ver <a href="../../../../05-design/telas/README.md#como-abrir" target="_blank" rel="noopener">como abrir</a>).</p>
+<p>Primeira tela do app depois do login e tela raiz do destino Início (<code>RN-APP-NAV-001</code>). Desenhada com o design system a partir do protótipo inicial arquivado (<a href="../../../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html" target="_blank" rel="noopener"><code>Main.dc.html</code></a>) e do padrão de cartões da <a href="../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md" target="_blank" rel="noopener">InicioDependente</a>, por decisão do responsável (<code>DEC-310</code>). Os dados seguem os <a href="../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/README.md" target="_blank" rel="noopener">dados de exemplo canônicos</a>: hoje é terça-feira, 8 de dezembro; Guilherme é administrador; o convite da Ana expirou (o mesmo item do selo de Família); o cardápio de terça tem "Frango ao curry com arroz" no almoço e "Salada de grão-de-bico" no jantar.</p>
+<div class='tw'><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Estados (<code>?state=</code>)</td><td><code>inicio</code>, <code>avisoDispensado</code>, <code>nadaPendente</code>, <code>familiaNova</code>, <code>passoFeito</code>, <code>lancheDaNoite</code>, <code>comAtalhos</code>, <code>erroTreino</code>, <code>semConexao</code>, <code>acaoSemConexao</code>, <code>carregando</code></td></tr><tr><td>Tamanhos de tela</td><td><code>compact</code> (TabBar, uma coluna), <code>medium</code> (NavigationRail, uma coluna), <code>expanded</code> e <code>large</code> (duas colunas, mesma ordem de leitura; botão "Atualizar" no topo)</td></tr><tr><td>Requisitos</td><td>RF-INI-RESUMO-001 a RF-INI-RESUMO-008; RF-INI-PASSOS-001 a RF-INI-PASSOS-003; RF-INI-ATALHO-001, RF-INI-ATALHO-003</td></tr><tr><td>Componentes do design system</td><td><a href="../../../../05-design/design-system/componentes/3-aprovado/Button/README.md" target="_blank" rel="noopener">Button</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Badge/README.md" target="_blank" rel="noopener">Badge</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Avatar/README.md" target="_blank" rel="noopener">Avatar</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/ListItem/README.md" target="_blank" rel="noopener">ListItem</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Card/README.md" target="_blank" rel="noopener">Card</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Banner/README.md" target="_blank" rel="noopener">Banner</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Snackbar/README.md" target="_blank" rel="noopener">Snackbar</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/Composer/README.md" target="_blank" rel="noopener">Composer</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/TopBar/README.md" target="_blank" rel="noopener">TopBar</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/IconButton/README.md" target="_blank" rel="noopener">IconButton</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/TabBar/README.md" target="_blank" rel="noopener">TabBar</a>, <a href="../../../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md" target="_blank" rel="noopener">NavigationRail</a></td></tr><tr><td>Classes usadas</td><td><code>mfp-top-bar--large</code> (data e saudação, avatar que leva ao próprio perfil), <code>mfp-card</code> (primeiros passos, próxima refeição, próximo treino, atalhos), <code>mfp-card--brand</code> (pilha de avisos, um por tela), <code>mfp-badge--warning</code> ("Rascunho"), <code>mfp-banner--danger</code> (cartão que falhou), <code>mfp-banner--warning</code> (sem conexão), <code>mfp-composer--entry</code> (atalho do assistente), <code>mfp-snackbar</code></td></tr></tbody></table></div>
+<h3>Estado por requisito</h3>
+<div class='tw'><table><thead><tr><th>Estado</th><th>O que mostra</th><th>Requisitos</th></tr></thead><tbody><tr><td><code>inicio</code></td><td>19:30: "Boa noite, Guilherme" e "Terça-feira, 8 de dezembro"; pilha com dois avisos, "1 de 2" e no topo "O convite para Ana não foi entregue" ("Ver convite", "Dispensar"); "Próxima refeição · Jantar" com "Salada de grão-de-bico" e o selo "Rascunho"; "Próximo treino · Amanhã 18:00" com "Treino A — Peito e tríceps"; "Peça algo ao assistente…"</td><td>RF-INI-RESUMO-001 (C03, C07, C08), -002 (C02), -003 (C03, C07), -004 (C01), -005, -006</td></tr><tr><td><code>avisoDispensado</code></td><td>Depois de dispensar ou resolver o convite: o aviso do cardápio sobe ("Semana de 7 a 13 de dezembro", "O rascunho do cardápio está pronto para você revisar", "Revisar cardápio")</td><td>RF-INI-RESUMO-002 (C01, C03, C04, C05)</td></tr><tr><td><code>nadaPendente</code></td><td>12:30: "Boa tarde"; sem pilha de avisos; "Próxima refeição · Almoço", cardápio aprovado, sem selo</td><td>RF-INI-RESUMO-001 (C02), -002 (C06), -003 (C01)</td></tr><tr><td><code>familiaNova</code></td><td>9:00: "Bom dia"; "Primeiros passos" com os quatro passos e "Dispensar"; aviso "Ainda não há cardápio para esta semana" ("Gerar cardápio"); sem cartão de refeição (semana sem cardápio) nem de treino (sem plano)</td><td>RF-INI-PASSOS-001 (C01, C02), -003 (C01); RF-INI-RESUMO-001 (C01), -003 (C08), -004 (C02)</td></tr><tr><td><code>passoFeito</code></td><td>A primeira receita foi cadastrada: "Cadastrar a primeira receita" sai da lista</td><td>RF-INI-PASSOS-002 (C01, C02)</td></tr><tr><td><code>lancheDaNoite</code></td><td>23:00: "Próxima refeição · Lanche da noite" com "Iogurte com granola"</td><td>RF-INI-RESUMO-001 (C04), -003 (C06)</td></tr><tr><td><code>comAtalhos</code></td><td>Área "Atalhos" com Receitas e Medidas (seções), entre o próximo treino e o atalho do assistente</td><td>RF-INI-ATALHO-001 (C02), RF-INI-ATALHO-002 (C01)</td></tr><tr><td><code>erroTreino</code></td><td>O serviço de saúde não responde: no lugar do treino, "Não foi possível carregar o treino" e "Tentar de novo"; o resto aparece</td><td>RF-INI-RESUMO-007 (C01)</td></tr><tr><td><code>semConexao</code></td><td>Resumo guardado com "Sem conexão, mostrando dados de 18:42"</td><td>RF-INI-RESUMO-007 (C02, C03)</td></tr><tr><td><code>acaoSemConexao</code></td><td>Sem conexão, tocar em "Gerar cardápio": Snackbar "Sem conexão. Tente quando estiver online"</td><td>RF-INI-RESUMO-007 (C04)</td></tr><tr><td><code>carregando</code></td><td>Primeira abertura no aparelho: um espaço reservado do tamanho de cada cartão</td><td>RF-INI-RESUMO-007 (C05)</td></tr></tbody></table></div>
+<p>Sem estado visual próprio, verificados nos testes: a saudação que muda com a tela aberta e o fuso de onde o membro está (RF-INI-RESUMO-001 C05, C06), a troca de janela de refeição (RF-INI-RESUMO-003 C02, C04, C05), "só o próprio treino" (RF-INI-RESUMO-004 C03), dispensa que vale em todos os aparelhos e só para quem dispensou (RF-INI-PASSOS-003 C02), a família já organizada sem primeiros passos (RF-INI-PASSOS-001 C03, igual a <code>nadaPendente</code>), atalhos padrão e a ausência deles com cinco destinos (RF-INI-ATALHO-003, igual a <code>inicio</code>), e as duas colunas (RF-INI-RESUMO-008, tamanhos <code>expanded</code> e <code>large</code>). A escolha dos atalhos está na <a href="../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md" target="_blank" rel="noopener">NavegacaoPrincipal</a> (<code>personalizarAtalhos</code>, <code>atalhosLimite</code>).</p>
+<h3>Leituras do requisito (para confirmar na revisão)</h3>
+<ul><li><strong>"1 de 2" só com mais de um aviso.</strong> <code>RN-INI-RESUMO-002</code> pede o aviso do topo e quantos há na pilha; com um aviso só, o contador some.</li><li><strong>"Adicionar membros" só para administradores</strong> (<code>RN-INI-PASSOS-001</code>); um membro comum vê os outros três passos. O estado <code>familiaNova</code> é do Guilherme, administrador.</li><li><strong>"Dispensar" sobre o cartão de marca</strong> usa o Button <code>text</code> com a cor <code>text-on-brand</code>, que o Button ainda não tem como variante. Se aprovado assim, a variante entra no Card (<code>mfp-card--brand .mfp-button--text</code>) na mesma rodada.</li><li><strong>Atalhos</strong> usam o Card interativo com ícone e rótulo, dois por linha no celular e quatro de 600 px em diante.</li><li><strong>Composer <code>--entry</code> na grade</strong> perde a margem lateral de barra fixa e segue a largura dos cartões.</li></ul>
+<h3>Critério para aprovar</h3>
+<ul><li>Todos os componentes acima estão em <code>design-system/componentes/3-aprovado/</code>.</li><li>Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.</li><li>As leituras acima foram aceitas ou corrigidas.</li></ul></div></details></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-i-TELA_inicio_Inicio" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-i-TELA_inicio_Inicio" value="rejeitado"> Rejeitar (retrabalho)</label><label class="opt"><input type="radio" name="d-i-TELA_inicio_Inicio" value="pendente"> Pendente</label></div><textarea placeholder="Feedback: o que ajustar, dúvidas, condições da aprovação…"></textarea></div></section></div></div><script type="application/json" id="meta">{"modulo": "07-inicio", "rodada": "2026-12-13-r06", "gerado_em": "2026-12-13T20:50:24", "revisor": "Guilherme"}</script><script>
+const META = JSON.parse(document.getElementById('meta').textContent);
+const KEY = 'mfp-revisao:' + META.modulo + ':' + META.rodada;
+const itens = [...document.querySelectorAll('section.item')];
+let st = {revisor: META.revisor || '', comentario_geral: '', itens: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = s; } catch (e) {}
+let semStorage = false;
+function salvar(){
+  st.salvo_em = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { semStorage = true; }
+  atualizar();
+}
+function aplicar(sec){
+  const k = sec.dataset.key, d = st.itens[k] || {};
+  const v = d.decisao || 'pendente';
+  sec.querySelectorAll('input[type=radio]').forEach(r => { r.checked = (r.value === v); r.closest('label').className = 'opt' + (r.checked && v !== 'pendente' ? ' sel-' + v : ''); });
+  sec.querySelector('textarea').value = d.feedback || '';
+  sec.classList.remove('dec-aprovado', 'dec-rejeitado');
+  if (v !== 'pendente') sec.classList.add('dec-' + v);
+  const dot = document.querySelector('nav.side a[href="#' + CSS.escape(sec.id) + '"] .d');
+  if (dot) dot.className = 'd ' + (v !== 'pendente' ? v : '');
+}
+itens.forEach(sec => {
+  sec.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].decisao = r.value; aplicar(sec); salvar();
+  }));
+  sec.querySelector('textarea').addEventListener('input', e => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].feedback = e.target.value; salvar();
+  });
+  aplicar(sec);
+});
+const rev = document.getElementById('revisor'); rev.value = st.revisor || ''; rev.addEventListener('input', e => { st.revisor = e.target.value; salvar(); });
+const cg = document.getElementById('comentario'); cg.value = st.comentario_geral || ''; cg.addEventListener('input', e => { st.comentario_geral = e.target.value; salvar(); });
+function atualizar(){
+  let a = 0, r = 0; itens.forEach(s => { const d = (st.itens[s.dataset.key] || {}).decisao; if (d === 'aprovado') a++; else if (d === 'rejeitado') r++; });
+  const t = itens.length;
+  document.getElementById('progtxt').textContent = `${a} aprovados · ${r} rejeitados · ${t - a - r} pendentes de ${t}`;
+  document.getElementById('pa').style.width = (100 * a / t) + '%'; document.getElementById('pr').style.width = (100 * r / t) + '%';
+  document.getElementById('salvo').textContent = semStorage ? 'este navegador não guarda as decisões: exporte antes de fechar' :
+    (st.salvo_em ? 'salvo no navegador ' + new Date(st.salvo_em).toLocaleTimeString() : '');
+}
+atualizar();
+function filtrar(){
+  const tipo = document.getElementById('ftipo').value, dec = document.getElementById('fdec').value, q = document.getElementById('fq').value.toLowerCase();
+  itens.forEach(s => {
+    const d = (st.itens[s.dataset.key] || {}).decisao || 'pendente';
+    const ok = (!tipo || s.dataset.tipo === tipo) && (!dec || d === dec || (dec === 'alterado' && s.dataset.alterado === '1')) && (!q || s.textContent.toLowerCase().includes(q));
+    s.classList.toggle('hide', !ok);
+  });
+}
+['ftipo','fdec'].forEach(id => document.getElementById(id).addEventListener('change', filtrar));
+document.getElementById('fq').addEventListener('input', filtrar);
+function exportar(){
+  const out = {formato: 'mfp-revisao/1', modulo: META.modulo, rodada: META.rodada, gerado_em: META.gerado_em, exportado_em: new Date().toISOString(),
+    revisor: st.revisor || '', comentario_geral: st.comentario_geral || '', itens: {}};
+  itens.forEach(s => { const d = st.itens[s.dataset.key]; if (d && ((d.decisao && d.decisao !== 'pendente') || (d.feedback || '').trim()))
+    out.itens[s.dataset.key] = {decisao: d.decisao || 'pendente', feedback: (d.feedback || '').trim(), hash: s.dataset.hash, tipo: s.dataset.tipo, id: s.dataset.id, titulo: s.dataset.titulo}; });
+  return out;
+}
+// Publicada como artefato (celular), o arquivo sai pelo `downloads` do visualizador; fora dele, pelo link.
+let salvarArquivo = null;
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { salvarArquivo = d; }, () => {});
+document.getElementById('bexp').addEventListener('click', async () => {
+  const json = JSON.stringify(exportar(), null, 2);
+  if (salvarArquivo) {
+    try { await salvarArquivo.save({filename: 'decisoes.json', data: json}); return; }
+    catch (e) { alert('O arquivo não foi salvo. Use "Copiar JSON" e cole a resposta.'); return; }
+  }
+  const blob = new Blob([json], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisoes.json'; a.click();
+});
+document.getElementById('bcopy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(exportar(), null, 2)); alert('JSON das decisões copiado.');
+});
+document.getElementById('bimp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text());
+  st.revisor = j.revisor || st.revisor; st.comentario_geral = j.comentario_geral || st.comentario_geral;
+  Object.entries(j.itens || {}).forEach(([k, v]) => st.itens[k] = {decisao: v.decisao, feedback: v.feedback}); itens.forEach(aplicar); salvar();
+  rev.value = st.revisor; cg.value = st.comentario_geral;
+});
+document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+
+const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
+  return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
+const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
+  const w = +(box.dataset.w || 390), h = +(box.dataset.h || 844) + 260, sc = Math.min(1, box.clientWidth / w);
+  fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + sc + ')'; box.style.height = (h * sc) + 'px'; };
+document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = comSize(b.dataset.src, fr); fr.dataset.cur = b.dataset.src;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'), box = fr.parentElement;
+  box.dataset.size = b.dataset.size; box.dataset.w = b.dataset.w; box.dataset.h = b.dataset.h;
+  fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}); });
+function abrirAlvo(){ const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (el){ const d = el.closest('details'); if (d && !d.open){ d.open = true; el.scrollIntoView(); } } }
+window.addEventListener('hashchange', abrirAlvo); abrirAlvo();
+window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
+document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
+  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
+}));
+// details que já vêm abertos: o "toggle" do parser pode disparar antes deste script
+document.querySelectorAll('details.lazy[open]').forEach(d => d.dispatchEvent(new Event('toggle')));
+</script></body></html>
