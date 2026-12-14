@@ -3,6 +3,8 @@ import {
   createPreSignUpHandler,
   createPreTokenHandler,
   NotInvitedError,
+  createCustomMessageHandler,
+  createPreAuthenticationHandler,
   PasswordSignInDisabledError,
   ReservedEmailError,
   TestAccountsDisabledError,
@@ -299,5 +301,59 @@ describe('Cognito triggers: e-mail and password sign-in (RF-IDF-SENHA-001, -008,
     expect(await verify('ana@example.com', signed)).toBe(true);
     expect(reads).toBe(1);
     expect(await signUpVerifier(undefined)('ana@example.com', signed)).toBe(false);
+  });
+});
+
+// Review of PR 124: the flag must also close the password path of linked users and the code e-mails of
+// ForgotPassword and ResendConfirmationCode called directly on Cognito (RN-IDF-SENHA-011).
+describe('Cognito triggers: the flag closes every password path (RF-IDF-SENHA-009, RF-IDF-SENHA-002)', () => {
+  const on = async () => true;
+  const off = async () => false;
+  const TEST_EMAIL = 'e2e-01j0000000000000000000abcd@e2e.my-family-pal.test';
+  const preAuth = (email: string, extra: Record<string, string> = {}) => ({
+    triggerSource: 'PreAuthentication_Authentication',
+    request: { userAttributes: { email, ...extra } },
+    response: {},
+  });
+  const message = (triggerSource: string, email: string, locale?: string) => ({
+    triggerSource,
+    request: { userAttributes: { email, ...(locale ? { locale } : {}) }, codeParameter: '{####}' },
+    response: {},
+  });
+
+  it('(RF-IDF-SENHA-009) C02 pre authentication refuses a password sign-in while the flag is off, a user linked to Google included', async () => {
+    const linked = { identities: '[{"providerName":"Google"}]' };
+    await expect(createPreAuthenticationHandler(off, off)(preAuth('ana@example.com', linked))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
+    await expect(createPreAuthenticationHandler(off, off)(preAuth('ana@example.com'))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
+    await expect(createPreAuthenticationHandler(off, on)(preAuth('ana@example.com', linked))).resolves.toBeTruthy();
+    // Default: off.
+    await expect(createPreAuthenticationHandler()(preAuth('ana@example.com'))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
+  });
+
+  it('(RF-IDF-TESTE-003) C03 pre authentication holds test accounts to their own gate', async () => {
+    await expect(createPreAuthenticationHandler(on, off)(preAuth(TEST_EMAIL))).resolves.toBeTruthy();
+    await expect(createPreAuthenticationHandler(off, on)(preAuth(TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);
+  });
+
+  it('(RF-IDF-SENHA-009) C02 no code e-mail while the flag is off, even for ForgotPassword or a resend called directly', async () => {
+    for (const source of ['CustomMessage_SignUp', 'CustomMessage_ResendCode', 'CustomMessage_ForgotPassword']) {
+      await expect(createCustomMessageHandler(off)(message(source, 'ana@example.com'))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
+    }
+  });
+
+  it('(RF-IDF-SENHA-002) C01 the code e-mail goes in the language of the account, with the code placeholder', async () => {
+    const pt = await createCustomMessageHandler(on)(message('CustomMessage_SignUp', 'ana@example.com', 'pt-BR'));
+    expect(pt.response.emailSubject).toBe('Seu código do My Family Pal');
+    expect(pt.response.emailMessage).toContain('{####}');
+    expect(pt.response.emailMessage).toContain('24 horas');
+    const en = await createCustomMessageHandler(on)(message('CustomMessage_ForgotPassword', 'ana@example.com'));
+    expect(en.response.emailSubject).toBe('Reset your My Family Pal password');
+    expect(en.response.emailMessage).toContain('1 hour');
+  });
+
+  it('leaves other messages to Cognito and sends nothing to the reserved test domain', async () => {
+    const admin = message('CustomMessage_AdminCreateUser', TEST_EMAIL);
+    await expect(createCustomMessageHandler(off)(admin)).resolves.toEqual(admin);
+    await expect(createCustomMessageHandler(on)(message('CustomMessage_ForgotPassword', TEST_EMAIL))).rejects.toBeInstanceOf(ReservedEmailError);
   });
 });

@@ -226,3 +226,89 @@ export const createPreTokenHandler =
   event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToAddOrOverride: claims } } };
   return event;
 };
+
+export interface PreAuthenticationEvent {
+  readonly triggerSource: string;
+  readonly request: { readonly userAttributes: UserAttributes };
+  response: Record<string, unknown>;
+}
+
+/**
+ * Pre authentication: Cognito runs it only for a password sign-in (never for Google), so it closes the password
+ * path of every user, a password user linked to Google included, while the flag is off (RN-IDF-SENHA-011). The
+ * Google path of a linked user goes on. Test accounts follow their own gate (RN-IDF-TESTE-009).
+ */
+export const createPreAuthenticationHandler =
+  (testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  async (event: PreAuthenticationEvent) => {
+    if (isTestAccountEmail(event.request.userAttributes.email)) {
+      if (!(await testAccounts())) throw new TestAccountsDisabledError();
+    } else if (!(await passwordSignIn())) {
+      throw new PasswordSignInDisabledError();
+    }
+    return event;
+  };
+
+export interface CustomMessageEvent {
+  readonly triggerSource: string;
+  readonly request: {
+    readonly userAttributes: UserAttributes;
+    readonly codeParameter?: string;
+  };
+  response: { smsMessage?: string | null; emailMessage?: string | null; emailSubject?: string | null };
+}
+
+type Locale = 'en-US' | 'pt-BR';
+type CodeKind = 'sign-up' | 'reset';
+
+// Provisional texts (RN-IDF-SENHA-006); the final ones move to the text catalog with the prototypes of the new screens.
+const CODE_EMAILS: Readonly<Record<Locale, Readonly<Record<CodeKind, { subject: string; body: (code: string) => string }>>>> = {
+  'en-US': {
+    'sign-up': {
+      subject: 'Your My Family Pal code',
+      body: (code) => `<p>Your code to confirm your e-mail is <strong>${code}</strong>.</p><p>It expires in 24 hours. If you did not create an account, ignore this e-mail.</p>`,
+    },
+    reset: {
+      subject: 'Reset your My Family Pal password',
+      body: (code) => `<p>Your code to set a new password is <strong>${code}</strong>.</p><p>It expires in 1 hour. If you did not ask for it, ignore this e-mail: your password stays the same.</p>`,
+    },
+  },
+  'pt-BR': {
+    'sign-up': {
+      subject: 'Seu código do My Family Pal',
+      body: (code) => `<p>Seu código para confirmar o e-mail é <strong>${code}</strong>.</p><p>Ele vale por 24 horas. Se você não criou uma conta, ignore este e-mail.</p>`,
+    },
+    reset: {
+      subject: 'Nova senha do My Family Pal',
+      body: (code) => `<p>Seu código para criar uma nova senha é <strong>${code}</strong>.</p><p>Ele vale por 1 hora. Se você não pediu, ignore este e-mail: sua senha continua a mesma.</p>`,
+    },
+  },
+};
+
+const CODE_KIND: Readonly<Record<string, CodeKind>> = {
+  CustomMessage_SignUp: 'sign-up',
+  CustomMessage_ResendCode: 'sign-up',
+  CustomMessage_ForgotPassword: 'reset',
+};
+
+const localeOf = (attributes: UserAttributes): Locale => ((attributes.locale ?? '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US');
+
+/**
+ * Custom message: the code e-mails in the user's language (`locale` attribute). It is also the only hook on
+ * `ForgotPassword` and `ResendConfirmationCode`, which have no other trigger: while the flag is off it fails, so no code
+ * e-mail goes out even when Cognito is called directly (RN-IDF-SENHA-011). Test accounts get no e-mail at all.
+ */
+export const createCustomMessageHandler =
+  (passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  async (event: CustomMessageEvent) => {
+    const kind = CODE_KIND[event.triggerSource];
+    // AdminCreateUser (test accounts, message suppressed), attribute updates and others: Cognito's default.
+    if (!kind) return event;
+    if (isTestAccountEmail(event.request.userAttributes.email)) throw new ReservedEmailError();
+    if (!(await passwordSignIn())) throw new PasswordSignInDisabledError();
+    const code = event.request.codeParameter;
+    if (!code) throw new Error('missing code parameter');
+    const text = CODE_EMAILS[localeOf(event.request.userAttributes)][kind];
+    event.response = { ...event.response, emailSubject: text.subject, emailMessage: text.body(code) };
+    return event;
+  };

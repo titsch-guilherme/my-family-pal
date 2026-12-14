@@ -111,6 +111,9 @@ export class IdentityStack extends Stack {
       }),
     );
     const preToken = triggerFunction('PreToken', 'index.preTokenGeneration');
+    // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
+    const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
+    const customMessage = triggerFunction('CustomMessage', 'index.customMessage');
 
     this.userPool = new cognito.UserPool(this, 'Users', {
       userPoolName: `mfp-${config.name}-users`,
@@ -135,7 +138,7 @@ export class IdentityStack extends Stack {
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
       deletionProtection: config.data.deletionProtection,
       removalPolicy: retain ? RemovalPolicy.RETAIN : RemovalPolicy.DESTROY,
-      lambdaTriggers: { preSignUp },
+      lambdaTriggers: { preSignUp, preAuthentication, customMessage },
     });
     this.userPool.addTrigger(cognito.UserPoolOperation.PRE_TOKEN_GENERATION_CONFIG, preToken, cognito.LambdaVersion.V2_0);
 

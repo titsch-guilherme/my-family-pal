@@ -2,7 +2,13 @@
 // table, the feature flags and, in `dev`, the allowlist parameter (`ALLOWLIST_PARAMETER`, PQ-073). The pre sign-up
 // role also reads the sign-up signing key and may list, link and delete users of its pool (ADR-0071).
 import { flagsFromEnvironment } from '@mfp/service-kit/flags';
-import { createPreSignUpHandler, createPreTokenHandler, type AllowlistSource } from '../adapters/inbound/cognito/triggers.ts';
+import {
+  createCustomMessageHandler,
+  createPreAuthenticationHandler,
+  createPreSignUpHandler,
+  createPreTokenHandler,
+  type AllowlistSource,
+} from '../adapters/inbound/cognito/triggers.ts';
 import { CognitoUserDirectory } from '../adapters/outbound/cognito/cognito-user-directory.ts';
 import { createSecretReader } from '../adapters/outbound/secrets/secrets-manager.ts';
 import { loadConfig } from './config.ts';
@@ -46,3 +52,5 @@ export const preSignUp = createPreSignUpHandler(allowlist, testAccounts, {
   directory: new CognitoUserDirectory(),
 });
 export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts, passwordSignIn);
+export const preAuthentication = createPreAuthenticationHandler(testAccounts, passwordSignIn);
+export const customMessage = createCustomMessageHandler(passwordSignIn);
