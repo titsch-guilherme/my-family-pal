@@ -37,7 +37,7 @@ Usuário do chat, assistente.
 | RF-IA-CONVERSA-015 | Ditado por voz | pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0064 | aprovado |
 | RF-IA-CONVERSA-016 | Cartões de visualização | pedido (2026-12-13, rodada r01 do módulo 04, item 2) (decidido em 2026-12-13, IA-P-23) | aprovado |
 | RF-IA-CONVERSA-017 | Avaliar a resposta | pedido (2026-12-13, rodada r01 do módulo 04, ADR-0053) (decidido em 2026-12-13, IA-P-20) | aprovado |
-| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | pedido do responsável (2026-12-14, DEC-500); ADR-0072 | proposto |
+| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | pedido do responsável (2026-12-14, DEC-500); ADR-0072 | aprovado |
 
 ## Documentos
 

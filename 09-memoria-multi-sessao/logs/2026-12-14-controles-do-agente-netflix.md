@@ -12,4 +12,5 @@ status: ativo
   - `SIN-IA-17` (detecções) e leitura de fadiga no `SIN-IA-03`; kill switch em `feature-toggles.md`; `PQ-349` (suspensão automática).
 - Achado: o `@mfp/service-kit` declara `ActorType = 'assistant'`, mas nada o preenche fora da composição local e `X-Conversation-Id` não é lido; o ADR-0072 fixa que a origem vai em `actor.via`, com o tipo `user`.
 - Não editados (aprovados): ADR-0017, ADR-0007 e `assistente-com-capacidades-do-usuario.md`; o ADR-0072 os complementa. As capacidades `conversacao` e `uso-do-assistente` mudaram e voltam à próxima rodada dos módulos 04 e 05 com os RFs novos.
+- Rodadas 04 r07 (4 itens) e 05 r05 (6 itens) aprovadas pelo Guilherme em 2026-12-14 20:13 UTC ("ambos aprovados") e propagadas: ADR-0072, RF-IA-CONVERSA-018, RF-BKO-USOIA-007 e -008 `aprovado`. Os RNF novos não entram nas rodadas e seguem `proposto`.
 - Pendente: textos novos no catálogo e o estado "pausado" no protótipo `Assistente`; telas do backoffice; contratos administrativos no catálogo (ADR-0061).

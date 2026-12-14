@@ -1,0 +1,59 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-14-r05",
+ "gerado_em": "2026-12-14T14:52:45",
+ "exportado_em": "2026-12-14T20:13:34Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado no chat da thread do projeto em 2026-12-14 20:13 UTC (\"ambos aprovados\", em resposta às rodadas 04 r07 e 05 r05 do ADR-0072).",
+ "itens": {
+  "RF:RF-BKO-USOIA-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a941c3b7ea9d83f1",
+   "tipo": "RF",
+   "id": "RF-BKO-USOIA-007",
+   "titulo": "Pausar e retomar o assistente de uma pessoa ou de uma família"
+  },
+  "RF:RF-BKO-USOIA-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a815c0088699ef3b",
+   "tipo": "RF",
+   "id": "RF-BKO-USOIA-008",
+   "titulo": "Exigir confirmação a mais numa ferramenta do assistente"
+  },
+  "CAP:uso-do-assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "de52c4835a181b35",
+   "tipo": "CAP",
+   "id": "CAP-BKO-USOIA",
+   "titulo": "uso-do-assistente"
+  },
+  "CT:RF-BKO-USOIA-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "58fadb846468ed07",
+   "tipo": "CT",
+   "id": "RF-BKO-USOIA-007 · casos de teste",
+   "titulo": "Pausar e retomar o assistente de uma pessoa ou de uma família"
+  },
+  "CT:RF-BKO-USOIA-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "740cd2cc4cee1cbb",
+   "tipo": "CT",
+   "id": "RF-BKO-USOIA-008 · casos de teste",
+   "titulo": "Exigir confirmação a mais numa ferramenta do assistente"
+  },
+  "ADR:ADR-0072": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "8b8825b4140fb793",
+   "tipo": "ADR",
+   "id": "ADR-0072",
+   "titulo": "Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece"
+  }
+ }
+}

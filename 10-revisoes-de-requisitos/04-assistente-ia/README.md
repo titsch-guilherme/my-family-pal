@@ -16,25 +16,22 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T14:52:45. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T15:14:03. Não edite à mão._
 
 ## Prontidão atual (2026-12-14)
 
-**50 de 51 RFs prontos para desenvolvimento (98.0%)**; 4 artefatos bloqueando.
+**50 de 51 RFs prontos para desenvolvimento (98.0%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 51 | 50 | 0 |
+| Requisito | 51 | 51 | 0 |
 | Pergunta em aberto | 25 | 25 | 0 |
-| ADR | 24 | 23 | 0 |
+| ADR | 24 | 24 | 0 |
 | Componente | 22 | 22 | 0 |
 | Tela | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Aprovação dos RFs da capacidade conversacao — não aprovados (1 RF)
-- Aprovação dos casos de teste da capacidade conversacao — não aprovados (1 RF)
-- ADR-0072 — Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece — proposto (1 RF)
 - Telas da capacidade conversacao (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
@@ -48,7 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-14-r07](revisoes/2026-12-14-r07/) | 2026-12-14 | — | — | — | — | — |
+| [2026-12-14-r07](revisoes/2026-12-14-r07/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r04](revisoes/2026-12-13-r04/) | 2026-12-13 | 2026-12-13 | Guilherme | 50 | 0 | 0 |
 | [2026-12-13-r03](revisoes/2026-12-13-r03/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r02](revisoes/2026-12-13-r02/) | 2026-12-13 | 2026-12-13 | Guilherme | 74 | 1 | 0 |

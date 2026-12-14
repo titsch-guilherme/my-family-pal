@@ -26,8 +26,8 @@ Administrador da plataforma (altera); Suporte e Leitura (consultam).
 | RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | IA-P-25; ADR-0063 | aprovado |
 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | IA-P-17; sinais `SIN-IA-14` e `SIN-IA-15` | aprovado |
 | RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | IA-P-17 ("com registro de quem mudou") | aprovado |
-| RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | DEC-500; ADR-0072 | proposto |
-| RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | DEC-500; ADR-0072 | proposto |
+| RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | DEC-500; ADR-0072 | aprovado |
+| RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | DEC-500; ADR-0072 | aprovado |
 
 ## Documentos
 

@@ -190,7 +190,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0072](0072-controles-de-plataforma-do-assistente.md) | Controles de plataforma do assistente: origem `actor.via` nos serviços, suspensão por pessoa ou família, confirmação que só endurece sem deploy, detecções de segurança, fadiga de confirmação e dois critérios a mais para a PoC do ADR-0007 | `proposto` |
+| [ADR-0072](0072-controles-de-plataforma-do-assistente.md) | Controles de plataforma do assistente: origem `actor.via` nos serviços, suspensão por pessoa ou família, confirmação que só endurece sem deploy, detecções de segurança, fadiga de confirmação e dois critérios a mais para a PoC do ADR-0007 | `aprovado` (2026-12-14, revisão holística) |
 
 ## Relações importantes entre ADRs
 

@@ -1,9 +1,10 @@
 ---
 id: ADR-0072
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-14-020-controles-do-agente-netflix.md, ADR-0007, ADR-0013, ADR-0017, ADR-0052, ADR-0053, ADR-0061, ADR-0063, 02-requisitos-nao-funcionais/02-por-componente/api-agente, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [api-agente, servicos-cqrs, web-admin-app, mcp-backoffice, app-android, app-ios, web-app, codigo/infra]
 atualizado: 2026-12-14
+aprovado_em: 2026-12-14   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0072 — Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece
