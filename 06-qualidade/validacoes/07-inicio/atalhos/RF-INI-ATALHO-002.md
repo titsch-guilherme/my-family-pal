@@ -1,0 +1,75 @@
+---
+id: VAL-RF-INI-ATALHO-002
+status: rascunho
+deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario]
+afeta: []
+rf: RF-INI-ATALHO-002
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-14
+---
+
+# Validação — RF-INI-ATALHO-002 Escolher os atalhos junto com a navegação
+
+Requisito: [RF-INI-ATALHO-002](../../../../01-requisitos-funcionais/07-inicio/capacidades/atalhos/historias-de-usuario/README.md#rf-ini-atalho-002--escolher-os-atalhos-junto-com-a-navegação-decidido-em-2026-12-10-app-p-07) · capacidade `atalhos` · matriz: [RF-INI-ATALHO-002](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-INI-ATALHO-002` | `8ad40eff737e37bd` | — |
+| Cenário | `Escolher atalhos` | `255f6aeb40b650b8` | — |
+| Cenário | `Limite de atalhos (decidido em 2026-12-10, INI-P-09)` | `e8f479c4f9ffb1c3` | — |
+| Cenário | `Atalhos valem em todos os aparelhos do membro` | `0aeae091df476353` | — |
+| RN | `RN-INI-ATALHO-002` | `5d0e6c0755a48835` | — |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `8326bd9ee85b4bd2` | — |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `90f17324bd02ff5d` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-INI-ATALHO-002` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Escolher atalhos | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Escolher atalhos | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | and | mockado | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Limite de atalhos (decidido em 2026-12-10, INI-P-09) | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Atalhos valem em todos os aparelhos do membro | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Atalhos valem em todos os aparelhos do membro | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-14 | `56646e923` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E2 | 2026-12-14 | `448c6ca8` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E3 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

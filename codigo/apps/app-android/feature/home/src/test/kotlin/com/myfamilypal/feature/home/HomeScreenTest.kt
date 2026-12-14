@@ -62,8 +62,9 @@ class HomeScreenTest {
         launched: HomeLaunched = HomeLaunched(),
         shortcuts: List<ShortcutOption> = emptyList(),
         gateway: HomeGateway = FakeHomeGateway(state),
+        clock: HomeClock = HomeClock { FakeHomeGateway.timeOf(state) },
     ): HomeViewModel {
-        val vm = HomeViewModel(gateway, preferences, online, HomeClock { FakeHomeGateway.timeOf(state) }, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
+        val vm = HomeViewModel(gateway, preferences, online, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
         vm.setLaunched(launched)
         compose.setContent {
             MfpTheme {
@@ -83,18 +84,18 @@ class HomeScreenTest {
     private var offline by androidx.compose.runtime.mutableIntStateOf(0)
     private fun text(t: String) = compose.onNodeWithText(t, useUnmergedTree = true)
 
-    @Test fun `RF-INI-RESUMO-001 C01 saudação com o primeiro nome e a data do aparelho`() {
+    @Test fun `RF-INI-RESUMO-001 C03 C07 boa noite com o primeiro nome e a data por extenso`() {
         show()
         text("Boa noite, Guilherme").assertIsDisplayed()
         text("Terça-feira, 8 de dezembro").assertIsDisplayed()
     }
 
-    @Test fun `RF-INI-RESUMO-001 C02 de manhã a saudação é bom dia`() {
+    @Test fun `RF-INI-RESUMO-001 C01 de manhã a saudação é bom dia`() {
         show("familiaNova")
         text("Bom dia, Guilherme").assertIsDisplayed()
     }
 
-    @Test fun `RF-INI-RESUMO-002 C01 o aviso do topo mostra a posição e dispensar mostra o próximo`() {
+    @Test fun `RF-INI-RESUMO-002 C02 C03 a pilha mostra a posição e dispensar mostra o próximo`() {
         show()
         text("1 DE 2").assertIsDisplayed()
         text("O convite para Ana não foi entregue").assertIsDisplayed()
@@ -104,13 +105,13 @@ class HomeScreenTest {
         text("Semana de 7 a 13 de dezembro".uppercase()).assertIsDisplayed()
     }
 
-    @Test fun `RF-INI-RESUMO-002 C04 ver convite abre o membro`() {
+    @Test fun `RF-INI-RESUMO-002 C04 resolver o convite abre o membro`() {
         show()
         text("Ver convite").performClick()
         assertEquals(listOf<MfpRoute>(MfpRoute.FamilyMember("m-ana3")), navigated)
     }
 
-    @Test fun `RF-INI-RESUMO-003 C01 próxima refeição com o selo de rascunho abre a refeição no cardápio`() {
+    @Test fun `RF-INI-RESUMO-003 C01 C07 refeição da janela com o selo de rascunho abre a refeição no cardápio`() {
         show()
         text("Salada de grão-de-bico").assertIsDisplayed()
         text("Rascunho").assertIsDisplayed()
@@ -118,7 +119,7 @@ class HomeScreenTest {
         assertEquals(listOf<MfpRoute>(MfpRoute.MenuMeal("2026-12-08", "dinner")), navigated)
     }
 
-    @Test fun `RF-INI-RESUMO-003 C04 às 23h é o lanche da noite`() {
+    @Test fun `RF-INI-RESUMO-003 C06 às 23h é o lanche da noite do cardápio`() {
         show("lancheDaNoite")
         text("Iogurte com granola").assertIsDisplayed()
         text("Próxima refeição · Lanche da noite".uppercase()).assertIsDisplayed()
@@ -175,7 +176,7 @@ class HomeScreenTest {
         text("Sem conexão. Tente quando estiver online").assertIsDisplayed()
     }
 
-    @Test fun `RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos e cada um leva à tela certa`() {
+    @Test fun `RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos`() {
         show("familiaNova")
         text("Primeiros passos").assertIsDisplayed()
         listOf("Adicionar membros", "Cadastrar a primeira receita", "Cadastrar o primeiro treino", "Falar com o assistente").forEach { text(it).assertIsDisplayed() }
@@ -198,7 +199,7 @@ class HomeScreenTest {
         assertEquals(true, preferences.state.value.preferences.firstStepsDismissed?.value)
     }
 
-    @Test fun `RF-INI-ATALHO-001 C01 os atalhos escolhidos aparecem e abrem a seção`() {
+    @Test fun `RF-INI-ATALHO-001 C02 os atalhos escolhidos aparecem e o de seção abre a seção`() {
         val shortcuts = HomeShortcuts.resolve(listOf("nutrition/recipes", "health/measurements"), MfpDestination.defaultOrder)
         show("comAtalhos", shortcuts = shortcuts)
         text("Atalhos").performScrollTo().assertIsDisplayed()
@@ -211,5 +212,134 @@ class HomeScreenTest {
         show()
         val y = listOf(HomeTags.NOTICE, HomeTags.MEAL, HomeTags.WORKOUT).map { compose.onNodeWithTag(it).fetchSemanticsNode().boundsInRoot.top }
         assertEquals(y.sorted(), y)
+    }
+
+    private fun at(h: Int, m: Int = 0) = HomeClock { java.time.LocalDate.of(2026, 12, 8).atTime(h, m) }
+
+    @Test fun `RF-INI-RESUMO-001 C02 à tarde a saudação é boa tarde`() {
+        show("nadaPendente")
+        text("Boa tarde, Guilherme").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-001 C04 de madrugada ainda é boa noite`() {
+        show(clock = at(3))
+        text("Boa noite, Guilherme").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-001 C05 vale o horário do aparelho, onde o membro está`() {
+        // 8:00 no relógio do aparelho (Lisboa, 5:00 em São Paulo): manhã, pela hora local.
+        show(clock = at(8))
+        text("Bom dia, Guilherme").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-001 C08 o avatar leva ao próprio perfil`() {
+        show()
+        compose.onNode(androidx.compose.ui.test.SemanticsMatcher("abre o perfil") { it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsActions.OnClick) { null }?.label == "Seu perfil" }).performClick()
+        assertEquals(listOf<MfpRoute>(MfpRoute.Account), navigated)
+    }
+
+    @Test fun `RF-INI-RESUMO-002 C01 cardápio da semana em rascunho vira aviso que abre o cardápio`() {
+        show("avisoDispensado")
+        text("O rascunho do cardápio está pronto para você revisar").assertIsDisplayed()
+        text("Revisar cardápio").performClick()
+        assertEquals(1, navigated.size)
+    }
+
+    @Test fun `RF-INI-RESUMO-002 C05 aviso dispensado não volta ao atualizar enquanto o item for o mesmo`() {
+        val vm = show()
+        text("Dispensar").performClick()
+        compose.waitForIdle()
+        vm.refresh()
+        compose.waitForIdle()
+        text("O convite para Ana não foi entregue").assertDoesNotExist()
+        text("O rascunho do cardápio está pronto para você revisar").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-002 C06 nada pendente não mostra aviso`() {
+        show("nadaPendente")
+        compose.onNodeWithTag(HomeTags.NOTICE).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C02 ao trocar de janela mostra o almoço`() {
+        show(clock = at(12, 30))
+        text("Frango ao curry com arroz").assertIsDisplayed()
+        text("Salada de grão-de-bico").assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C03 às 21h59 ainda é o jantar`() {
+        show(clock = at(21, 59))
+        text("Salada de grão-de-bico").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C04 a janela que não está no cardápio mostra a próxima do cardápio`() {
+        // 16:00, lanche da tarde: o cardápio só tem almoço e jantar; vem o jantar.
+        show(clock = at(16))
+        text("Salada de grão-de-bico").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-RESUMO-003 C08 semana sem cardápio não mostra a refeição`() {
+        show("familiaNova")
+        compose.onNodeWithTag(HomeTags.MEAL).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-RESUMO-004 C02 sem plano de treino não mostra o cartão`() {
+        show("familiaNova")
+        compose.onNodeWithTag(HomeTags.WORKOUT).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-RESUMO-004 C03 o treino lido é só o do próprio membro`() {
+        val members = mutableListOf<String>()
+        val fake = FakeHomeGateway(null)
+        val counting = object : HomeGateway by fake {
+            override suspend fun workoutPlan(familyId: String, memberId: String) = fake.workoutPlan(familyId, memberId).also { members += memberId }
+        }
+        show(gateway = counting)
+        text("Treino A — Peito e tríceps").performScrollTo().assertIsDisplayed()
+        assertEquals(setOf("M-GUILHERME"), members.toSet())
+    }
+
+    @Test fun `RF-INI-RESUMO-007 C05 carregando pela primeira vez mostra os marcadores`() {
+        show("carregando")
+        compose.onNodeWithTag(HomeTags.LOADING).assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-PASSOS-001 C02 cada passo leva à tela certa`() {
+        show("familiaNova")
+        listOf("Adicionar membros", "Cadastrar a primeira receita", "Cadastrar o primeiro treino", "Falar com o assistente").forEach { text(it).performClick() }
+        assertEquals(listOf(MfpRoute.Family, MfpRoute.RecipeCreate, MfpRoute.Workouts, MfpRoute.Assistant), navigated)
+    }
+
+    @Test fun `RF-INI-PASSOS-002 C02 treino cadastrado tira o passo do treino`() {
+        val fake = FakeHomeGateway("familiaNova")
+        show("familiaNova", gateway = object : HomeGateway by fake {
+            override suspend fun ownWorkouts(familyId: String, memberId: String) = com.myfamilypal.core.common.MfpResult.Success(1)
+        })
+        text("Cadastrar o primeiro treino").assertDoesNotExist()
+        text("Adicionar membros").assertIsDisplayed()
+    }
+
+    @Test fun `RF-INI-PASSOS-002 C03 todos os passos concluídos escondem a área`() {
+        show()
+        compose.onNodeWithTag(HomeTags.STEPS).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-PASSOS-003 C02 dispensar vale só para quem dispensou`() {
+        // Guilherme dispensou nas preferências dele; Ana, com as próprias preferências (ADR-0070), ainda vê os passos.
+        kotlinx.coroutines.runBlocking { MemberPreferencesStore { Instant.parse("2026-12-08T22:30:00Z") }.update(firstStepsDismissed = true) }
+        show("familiaNova")
+        compose.onNodeWithTag(HomeTags.STEPS).assertIsDisplayed()
+        assertEquals(null, preferences.state.value.preferences.firstStepsDismissed?.value)
+    }
+
+    @Test fun `RF-INI-ATALHO-001 C01 atalho de destino abre o destino`() {
+        val shortcuts = HomeShortcuts.resolve(listOf("assistant"), MfpDestination.defaultOrder)
+        show("comAtalhos", shortcuts = shortcuts)
+        compose.onNode(hasText("Assistente") and hasAnyAncestor(hasTestTag(HomeTags.SHORTCUTS)), useUnmergedTree = true).performScrollTo().performClick()
+        assertEquals(listOf<MfpRoute>(MfpRoute.Assistant), navigated)
+    }
+
+    @Test fun `RF-INI-ATALHO-001 C03 sem atalhos não há a área`() {
+        show()
+        compose.onNodeWithTag(HomeTags.SHORTCUTS).assertDoesNotExist()
     }
 }
