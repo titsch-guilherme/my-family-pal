@@ -15,11 +15,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
 /**
- * The permission rule is the same in the assistant (RN-IDF-MEMBRO-012): the service (api-agente) decides; the app shows
- * its answer. Here, the assistant refused a request the matrix does not grant (Marina, Member role, asking to
- * remove someone) and the app shows the explanation, without any action of its own.
+ * Skeleton of the Assistant screen: it shows the conversation the gateway returns and makes no other call. This is not
+ * evidence of RF-IDF-MEMBRO-010 C03 (the same permission rule in the assistant): that needs the api-agente, and the
+ * scenario stays N/A in the validation record until then (code review cr01, AST-003).
  */
-class AssistantPermissionTest {
+class AssistantSkeletonTest {
     @get:Rule val main = MainDispatcherRule()
 
     private val conversation = listOf(
@@ -36,7 +36,7 @@ class AssistantPermissionTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-010) C03 the assistant does not run the denied action and the app shows the reason`() = runTest(main.dispatcher) {
+    fun `the skeleton shows the conversation the gateway returns, without calling anything else`() = runTest(main.dispatcher) {
         val gateway = RefusingGateway(conversation)
         val vm = AssistantViewModel(ListAssistantMessages(gateway))
         advanceUntilIdle()
