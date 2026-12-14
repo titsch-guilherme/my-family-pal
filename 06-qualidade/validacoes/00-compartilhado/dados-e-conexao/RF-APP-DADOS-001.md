@@ -50,18 +50,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Abrir com o que está guardado | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Abrir com o que está guardado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Abrir com o que está guardado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Abrir com o que está guardado | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Abrir com o que está guardado | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Primeira vez no aparelho | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Primeira vez no aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Primeira vez no aparelho | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `primeiraVez` de DadosEConexao (dono: design); pendente | — | — | pendente |
-| C03 Primeira vez com movimento reduzido | and | mockado | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C03 Primeira vez com movimento reduzido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
 | C03 Primeira vez com movimento reduzido | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Primeira vez com movimento reduzido | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `primeiraVez` com movimento reduzido (dono: design); pendente | — | — | pendente |
-| C04 Carga rápida não pisca | and | unidade | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C04 Carga rápida não pisca | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 Carga rápida não pisca | ios | unidade | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
 | C04 Carga rápida não pisca | web | unitário (Vitest) | `codigo/pacotes/ui-web/tests/skeleton.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Carga rápida não pisca | web | unitário (tela, Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E3 | passou |
@@ -79,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-12 | `338c0cf8` | Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS) | passou | PR titsch-guilherme/my-family-pal#48; suítes do 00 todas verdes (Android 246 + Maestro 10, iOS 42 + 87 + Maestro 10, web 86 + 60 + 28 + 25); anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E3 | 2026-12-14 | `f21243c49` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; web: family 152, ui-web 61 (esqueleto, C02 a C05) |
+| E4 | 2026-12-14 | `45ecea59e` | Local (JVM, Gradle) | passou | PR do Android do lote 1 (branch `claude/project-thread-uf5doc`); `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture` verde; DataAndConnectionTest 18 (esqueleto C02 a C04) |
 
 ## 3. RNF verificados junto
 

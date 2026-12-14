@@ -12,7 +12,6 @@ enum T {
     static var commonSave: String { pick("Salvar", "Save") }
     static var commonClose: String { pick("Fechar", "Close") }
     static var commonBack: String { pick("Voltar", "Back") }
-    static var commonLoading: String { pick("Carregando…", "Loading…") }
     static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var navHealth: String { pick("Saúde", "Health") }

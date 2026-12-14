@@ -756,9 +756,7 @@
         "ios:recipes",
         "ios:menu",
         "android:goals",
-        "android:workouts",
-        "ios:goals",
-        "ios:workouts"
+        "android:workouts"
       ]
     },
     "common.signOut": {
