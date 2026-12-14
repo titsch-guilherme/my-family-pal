@@ -154,7 +154,8 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
   it('has no test account route, key, pool permission or purge', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
-    service.resourceCountIs('AWS::Events::Rule', 1);
+    // The projector and the account erasure; no purge schedule.
+    service.resourceCountIs('AWS::Events::Rule', 2);
     // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
     expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
@@ -294,4 +295,23 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       });
     });
   }
+});
+
+describe('account erasure (RF-IDF-AUTH-010, cr01 IDF-001)', () => {
+  it('in every environment, UserAccountDeleted reaches a function that may only list and delete users of the pool', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-accounterasure`)).toHaveProperty('USER_POOL_ID');
+      service.hasResourceProperties('AWS::Events::Rule', {
+        Name: `mfp-${name}-identidade-familia-account-erasure`,
+        EventPattern: { 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] },
+      });
+      service.hasResourceProperties('AWS::SQS::Queue', { QueueName: `mfp-${name}-identidade-familia-account-erasure-dlq` });
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]),
+        },
+      });
+    }
+  });
 });

@@ -111,7 +111,7 @@ Regras de domínio que o handler garante:
 | `EVT-MemberRoleChanged` | Papel alterado | `memberId`, `role` | projeções |
 | `EVT-MemberRemoved` | Membro removido por um administrador ou responsável (`CMD-RemoveMember`) | `memberId`, `kind` | alimentação, saúde (excluem ou retiram da família os dados do membro conforme `RN-IDF-FAMILIA-008`/`-011`) |
 | `EVT-MemberLeft` | Adulto saiu da família por conta própria (`CMD-LeaveFamily` ou exclusão de conta) | `memberId`, `kind` | alimentação, saúde (mesma regra de `EVT-MemberRemoved`) |
-| `EVT-UserAccountDeleted` | Conta excluída (PQ-030; `RNF-PRIV-006`) | `userId` | todos os serviços e `api-agente` (apagam, de forma idempotente, os dados do usuário, inclusive os que estavam na família — ver `03-arquitetura/01-sistema/04-dados`) |
+| `EVT-UserAccountDeleted` | Conta excluída (PQ-030; `RNF-PRIV-006`) | `userId` | todos os serviços e `api-agente` (apagam, de forma idempotente, os dados do usuário, inclusive os que estavam na família — ver `03-arquitetura/01-sistema/04-dados`); o próprio serviço, pela reação `account-erasure`, apaga o usuário no Cognito (`AdminDeleteUser`, fila com DLQ; cr01 IDF-001) |
 
 ## Perguntas em aberto
 
