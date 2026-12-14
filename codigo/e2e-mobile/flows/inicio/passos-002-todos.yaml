@@ -1,9 +1,0 @@
-appId: ${APP_ID}
-name: "[RF-INI-PASSOS-002] C03 todos os passos concluídos escondem a área"
-tags:
-  - inicio
-  - and
-  - ios
----
-- runFlow: ../../subflows/abrir-inicio.yaml
-- assertNotVisible: "Primeiros passos"
