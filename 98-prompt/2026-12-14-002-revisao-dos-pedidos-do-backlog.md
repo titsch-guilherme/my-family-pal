@@ -13,3 +13,9 @@ Contexto passado pelo coordenador: HTML no molde das revisões de requisitos (st
 > um exemplo: moro no EUA, mas sou brasileiro, minhas medidas vou tirar em mm, peso em KG, ja na academia quero fazer o log dos pesos em lb
 
 Registrado como `BL-IDF-UNIDADES-01` em `08-governanca/backlog/README.md`; a revisão do backlog foi regerada com ele.
+
+## Pedido seguinte (2026-12-14)
+
+> adcione um improvement no backlog na tela de membro, criar uma destinçao de "danger zone" nas açoes de apagar conta e excluir familia
+
+Registrado como `BL-IDF-PERFIL-01` em `08-governanca/backlog/README.md`; a revisão do backlog foi regerada com ele.
