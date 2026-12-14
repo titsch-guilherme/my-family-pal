@@ -3,7 +3,7 @@ id: DEVOPS-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-11
+atualizado: 2026-12-14
 ---
 
 # CI/CD
@@ -150,7 +150,7 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 | Environment `org` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da conta de gerenciamento |
 | Environment `platform` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-security` e da `mfp-shared` |
 
-As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, objetos S3 fora dos assets do CDK); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
+As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM fora da versão do bootstrap do CDK, que o `cdk diff` lê, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
 
 ## 6. Checagens locais do fluxo de trabalho
 

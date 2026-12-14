@@ -140,10 +140,45 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     await waitFor(() => expect(profileReads).toBe(before + 1));
   });
 
-  it('[RF-APP-DADOS-002] the phone has no "Atualizar" button (uses the gesture)', async () => {
-    await renderFamily('/family');
+  // cr01 CMP-004: on the phone the gesture is the visible way; screen readers and the keyboard keep the action.
+  it('[RF-APP-DADOS-002] C03 the phone keeps "Atualizar" for screen readers and the keyboard, hidden on screen', async () => {
+    const c = controlledMembers();
+    await renderFamily('/family', { state: c.state, gateway: c.gateway });
     await list();
-    expect(screen.queryByRole('button', { name: 'Atualizar' })).toBeNull();
+    const button = screen.getByRole('button', { name: 'Atualizar' });
+    expect(button.classList.contains('mfp-assistive-only')).toBe(true);
+    const before = c.calls();
+    fireEvent.click(button);
+    await waitFor(() => expect(c.calls()).toBe(before + 1));
+    expect(await screen.findByText('Atualizado')).toBeTruthy();
+  });
+
+  // cr01 CMP-003 (APP-P-10): a refresh that fails is not announced as "Atualizado"; the list stays with the banner.
+  it('[RF-APP-DADOS-002] C03 a refresh that fails keeps the list, says so and is not announced as done', async () => {
+    setWidth(1300);
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let failing = false;
+    await renderFamily('/family', {
+      state,
+      gateway: {
+        listMembers: async (...args) => {
+          if (failing) throw new Error('503');
+          return real.listMembers(...args);
+        },
+      },
+    });
+    await list();
+    failing = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    const notices = await screen.findAllByText(/^Não foi possível atualizar, mostrando dados de \d{2}:\d{2}$/);
+    expect(notices.length).toBeGreaterThan(0);
+    expect(screen.queryByText('Atualizado')).toBeNull();
+    expect(screen.getByRole('list', { name: 'Membros da família' })).toBeTruthy();
+    failing = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    expect(await screen.findByText('Atualizado')).toBeTruthy();
+    expect(screen.queryByText(/Não foi possível atualizar/)).toBeNull();
   });
 
   it('[RF-APP-DADOS-002] C05 puxar sem conexão mostra a hora dos dados e mantém a lista', async () => {
@@ -179,6 +214,18 @@ describe('RF-APP-DADOS-003 Sem conexão: a tela continua legível', () => {
     setOnline(true);
     await waitFor(() => expect(screen.queryByText(/mostrando dados de/)).toBeNull());
     await waitFor(() => expect(c.calls()).toBeGreaterThan(before));
+  });
+
+  // cr01 CMP-005: the web keeps nothing between reloads, so opening offline used to load forever.
+  it('[RF-APP-DADOS-003] opening offline says so instead of loading forever, and loads when the connection is back', async () => {
+    setOnline(false);
+    onlineManager.setOnline(false);
+    await renderFamily('/family');
+    expect(await screen.findByText('Sem conexão. Tente quando estiver online')).toBeTruthy();
+    expect(screen.queryByRole('progressbar', { name: 'Carregando membros' })).toBeNull();
+    setOnline(true);
+    onlineManager.setOnline(true);
+    expect(await list()).toBeTruthy();
   });
 
   it('[RF-APP-DADOS-003] C03 online there is no stale data notice', async () => {

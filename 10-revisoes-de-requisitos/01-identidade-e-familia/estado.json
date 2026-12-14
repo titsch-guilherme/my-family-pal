@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-14T07:18:56",
+  "atualizado": "2026-12-14T07:49:37",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4435,6 +4435,20 @@
           "hash": "731b892c7ca41c45",
           "hash_anterior": "69e6919910aa7757",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-435: RN-IA-LIMITES-007 e IA-P-19 já decidem o prazo do cartão pendente",
+          "divergencias": [
+            "DIV-154"
+          ],
+          "hash": "01ce53f4e9af5be9",
+          "hash_anterior": "731b892c7ca41c45",
+          "feedback": "correção mecânica (DEC-435: RN-IA-LIMITES-007 e IA-P-19 já decidem o prazo do cartão pendente); DIV-154"
         }
       ],
       "decisao": "aprovado",
@@ -4442,7 +4456,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "731b892c7ca41c45"
+      "hash": "01ce53f4e9af5be9"
     },
     "PQ:IDF-P-19": {
       "tipo": "PQ",

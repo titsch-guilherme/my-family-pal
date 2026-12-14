@@ -14,6 +14,8 @@ export interface EventMetadata {
 export interface Snapshot {
   readonly family: Family | undefined;
   readonly users: ReadonlyMap<string, UserAccount>;
+  /** The family the actor leaves in the same command, read first (RF-IDF-CONVITE-013, cr01 IDF-006). */
+  readonly leaving?: Family | undefined;
 }
 
 export interface Commit {
@@ -36,9 +38,11 @@ export interface IdentityRepository {
   getFamily(familyId: string): Promise<Family | undefined>;
   findInviteByTokenHash(tokenHash: string): Promise<InviteLocation | undefined>;
   findInviteById(inviteId: string): Promise<InviteLocation | undefined>;
+  /** Open invites whose validity ended before `now`: what the expiry sweep turns into `expired` (RF-IDF-CONVITE-005). */
+  listOverdueInvites(now: Date): Promise<InviteLocation[]>;
   /**
    * @throws DuplicateRequestError if the Idempotency-Key was written by another request.
-   * @throws ConcurrentUpdateError if the family or an account changed since it was read.
+   * @throws ConcurrentUpdateError if the family, a family in `change.otherFamilies` or an account changed since it was read.
    */
   commit(commit: Commit): Promise<void>;
 }
@@ -64,6 +68,8 @@ export interface IdGenerator {
 /** Encrypts the invite token for storage (ADR-0041); `@mfp/service-kit/crypto` provides KMS and local adapters. */
 export interface InviteTokenSealer {
   seal(token: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
+  /** Opens a sealed token with the same context; only to rebuild a replayed link (cr01 IDF-005). */
+  open(ciphertext: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
 }
 
 export interface InviteTokens {

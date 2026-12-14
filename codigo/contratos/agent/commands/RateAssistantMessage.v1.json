@@ -46,11 +46,11 @@
         "unrequested_action",
         "other"
       ],
-      "description": "Motivo, só com `not_helped`."
+      "description": "Motivo, só com `rating` = `not_helped` (o schema recusa nos outros casos)."
     },
     "shareConversation": {
       "type": "boolean",
-      "description": "A pessoa escolheu enviar esta conversa para a equipe analisar. Falso por padrão."
+      "description": "A pessoa escolheu enviar esta conversa para a equipe analisar; só pode ser verdadeiro com `rating` = `not_helped` (IA-P-20, ADR-0053). Falso por padrão."
     }
   },
   "required": [
@@ -68,5 +68,36 @@
     "required": [
       "ok"
     ]
+  },
+  "if": {
+    "properties": {
+      "rating": {
+        "const": "not_helped"
+      }
+    },
+    "required": [
+      "rating"
+    ]
+  },
+  "else": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "reason"
+          ]
+        },
+        {
+          "properties": {
+            "shareConversation": {
+              "const": true
+            }
+          },
+          "required": [
+            "shareConversation"
+          ]
+        }
+      ]
+    }
   }
 }

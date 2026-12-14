@@ -1,7 +1,7 @@
 import { InMemoryIdempotencyStore, LOCAL_DEVELOPMENT_KEY, assertLocalEnv, createLocalFieldCipher, devHeaderIdentity } from '@mfp/service-kit/local';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
 import { MemoryIdentityRepository } from '../adapters/outbound/memory/memory-identity-repository.ts';
-import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../adapters/outbound/memory/memory-password-accounts.ts';
+import { MemoryAccountNotices, MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../adapters/outbound/memory/memory-password-accounts.ts';
 import { MemoryTestAccountDirectory } from '../adapters/outbound/memory/memory-test-account-directory.ts';
 import type { Config } from './config.ts';
 import { createContainer, type Container, type Overrides } from './container.ts';
@@ -20,6 +20,7 @@ export const createLocalContainer = async (config: Config, overrides: Overrides 
   // E-mail and password sign-in (ADR-0071) outside AWS: an in-memory pool where there is none, and the flag on.
   const passwords = {
     ...(config.passwordSignIn.accounts === 'memory' ? { passwordAccounts: new MemoryPasswordAccounts() } : {}),
+    ...(config.passwordSignIn.mailFrom ? {} : { accountNotices: new MemoryAccountNotices() }),
     passwordSignInFlag: async () => true,
   };
   const cipher =

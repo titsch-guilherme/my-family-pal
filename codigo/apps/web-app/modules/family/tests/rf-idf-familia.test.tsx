@@ -156,6 +156,25 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     expect(await screen.findByText('Você controla tudo')).toBeTruthy();
   });
 
+  it('[RF-IDF-FAMILIA-002] C03 perfil que falha uma vez por serviço ocupado (503) é lido de novo sem a pessoa pedir', async () => {
+    // Found by the E2E journeys against dev under load: the profile was the one read of the app that never tried
+    // again, so a single busy answer left "Não foi possível carregar os membros" on screen.
+    const { HttpError } = await import('@mfp/web-networking');
+    let failures = 1;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    await renderFamily('/family/members/m-lia1', {
+      state,
+      appRetries: true,
+      gateway: {
+        getMemberProfile: (...args) =>
+          failures-- > 0 ? Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'c' })) : real.getMemberProfile(...args),
+      },
+    });
+    expect(await screen.findByText('Você controla tudo', undefined, { timeout: 4000 })).toBeTruthy();
+    expect(screen.queryByText('Não foi possível carregar os membros')).toBeNull();
+  });
+
   it('[RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz "Membro não encontrado"', async () => {
     await renderFamily('/family/members/m-nao-existe');
     expect((await screen.findByRole('alert')).textContent).toContain('Membro não encontrado');

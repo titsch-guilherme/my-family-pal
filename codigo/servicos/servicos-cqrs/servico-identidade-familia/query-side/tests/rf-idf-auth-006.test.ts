@@ -13,6 +13,15 @@ const fakeCognito = (overrides: Partial<CognitoTokens> = {}): CognitoTokens => (
     return { accessToken: 'at-2', idToken: 'id-2', expiresIn: 3600 };
   }),
   revoke: vi.fn(async () => undefined),
+  signInWithPassword: vi.fn(async (email: string, password: string) => {
+    const fail = (name: string, message = '') => Object.assign(new Error(message), { name });
+    if (email === 'pendente@example.com') throw fail('UserNotConfirmedException');
+    if (email === 'bloqueada@example.com') throw fail('NotAuthorizedException', 'Password attempts exceeded');
+    if (email === 'desligado@example.com') throw fail('UserLambdaValidationException', 'PreAuthentication failed with error E-mail and password sign-in is disabled in this environment.');
+    if (email !== 'ana@example.com') throw fail('UserNotFoundException');
+    if (password !== 'cavalo bateria grampo') throw fail('NotAuthorizedException', 'Incorrect username or password.');
+    return { accessToken: 'at-p', idToken: 'id-p', refreshToken: 'rt-p', expiresIn: 3600 };
+  }),
   ...overrides,
 });
 
@@ -76,5 +85,34 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(result.statusCode).toBe(200);
     expect(result.cookies?.[0]).toContain(`${COOKIE_NAME}=rt-1;`);
     expect((await make(fakeCognito(), true)(event('session', { body: { refreshToken: 'forged' } }))).statusCode).toBe(401);
+  });
+
+  it('[RF-IDF-SENHA-003] (cr01 IDF-012) the password sign-in keeps the refresh token in the cookie in every environment', async () => {
+    const cognito = fakeCognito();
+    // allowSessionImport = false: as in prod.
+    const result = await make(cognito)(event('password', { body: { email: ' Ana@Example.com ', password: 'cavalo bateria grampo' } }));
+    expect(result.statusCode).toBe(200);
+    expect(cognito.signInWithPassword).toHaveBeenCalledWith('ana@example.com', 'cavalo bateria grampo');
+    expect(JSON.parse(result.body)).toEqual({ accessToken: 'at-p', idToken: 'id-p', expiresIn: 3600 });
+    expect(result.body).not.toContain('rt-p');
+    expect(result.cookies?.[0]).toContain(`${COOKIE_NAME}=rt-p;`);
+    expect(result.cookies?.[0]).toContain('HttpOnly');
+    // The cookie then restores the session like a Google one.
+    expect(result.headers['cache-control']).toBe('no-store');
+  });
+
+  it('[RF-IDF-SENHA-003] wrong password and unknown e-mail answer the same; the other refusals have stable codes', async () => {
+    const answer = async (email: string, password = 'cavalo bateria grampo') => {
+      const result = await make()(event('password', { body: { email, password } }));
+      return [result.statusCode, JSON.parse(result.body).error, result.cookies];
+    };
+    expect(await answer('ana@example.com', 'errada errada')).toEqual([401, 'incorrect-credentials', undefined]);
+    expect(await answer('ninguem@example.com')).toEqual([401, 'incorrect-credentials', undefined]);
+    expect(await answer('pendente@example.com')).toEqual([403, 'not-confirmed', undefined]);
+    expect(await answer('bloqueada@example.com')).toEqual([429, 'too-many-attempts', undefined]);
+    expect(await answer('desligado@example.com')).toEqual([403, 'password-sign-in-disabled', undefined]);
+    expect((await make()(event('password', { body: { email: 'ana@example.com' } }))).statusCode).toBe(400);
+    // Same CSRF rules as the other routes.
+    expect((await make()(event('password', { body: { email: 'ana@example.com', password: 'x' }, headers: { 'x-mfp-auth': '' } }))).statusCode).toBe(403);
   });
 });

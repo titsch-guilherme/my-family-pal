@@ -78,10 +78,10 @@ public struct FamilyUseCases: Sendable {
         try await gateway.acceptInvite(token: token)
     }
 
-    /// RF-IDF-CONVITE-013: leave the current family and accept (each account belongs to one family at a time).
-    public func switchFamilyAndAccept(currentFamilyId: String, token: String) async throws {
-        try await gateway.leaveFamily(currentFamilyId)
-        try await gateway.acceptInvite(token: token)
+    /// RF-IDF-CONVITE-013: leave the current family and accept in one command (cr01 IDF-006). Two commands left the sole
+    /// adult without any family when the accept failed after the leave had deleted theirs.
+    public func switchFamilyAndAccept(token: String) async throws {
+        try await gateway.acceptInvite(token: token, leaveCurrentFamily: true)
     }
 
     /// RF-IDF-AUTH-010 (pede login recente: `reauthentication-required`).

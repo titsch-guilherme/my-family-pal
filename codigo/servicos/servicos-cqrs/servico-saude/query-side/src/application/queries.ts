@@ -288,6 +288,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           workoutName: session.workoutName,
           startedAt: session.startedAt,
           lastActivityAt: session.lastActivityAt,
+          // Base of the next draft revision, so another browser resumes without stale-draft (cr01 SAU-008).
+          revision: session.revision,
           exercises: session.exercises.map(sessionExerciseView),
           ...(session.note ? { note: session.note } : {}),
           recordedBy: session.recordedBy,

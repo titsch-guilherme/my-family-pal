@@ -44,7 +44,8 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     renewInvite: (familyId, memberId) => invite('RenewInvite', { familyId, memberId }),
     createAccountLinkInvite: (familyId, memberId) => invite('CreateAccountLinkInvite', { familyId, memberId }),
     revokeInvite: async (familyId, inviteId) => void (await send('RevokeInvite', { familyId, inviteId })),
-    acceptInvite: (inviteToken) => send<{ familyId: string; memberId: string }>('AcceptInvite', { inviteToken }),
+    acceptInvite: (inviteToken, options) =>
+      send<{ familyId: string; memberId: string }>('AcceptInvite', options?.leaveCurrentFamily ? { inviteToken, leaveCurrentFamily: true } : { inviteToken }),
     registerUserAccount: async (termsVersion) => void (await send('RegisterUserAccount', { termsVersion })),
     deleteUserAccount: async () => void (await send('DeleteUserAccount', {})),
   };

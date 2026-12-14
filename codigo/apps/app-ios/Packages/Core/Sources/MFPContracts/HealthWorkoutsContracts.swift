@@ -353,4 +353,21 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
         self.updateWorkout = updateWorkout; self.useTodayLoadsAsTargets = useTodayLoadsAsTargets
         self.saveAsNewWorkoutName = saveAsNewWorkoutName; self.recordedBy = recordedBy
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case familyId, memberId, sessionId, workoutId, startedAt, finishedAt, exercises, note, updateWorkout, useTodayLoadsAsTargets
+        case saveAsNewWorkoutName, recordedBy
+    }
+
+    /// `workoutId` is required by the contract and is `null` for a free workout: it is never left out (found by the
+    /// shared fixture of cr01 SAU-017). The other optionals are left out when absent.
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(familyId, forKey: .familyId); try c.encode(memberId, forKey: .memberId); try c.encode(sessionId, forKey: .sessionId)
+        try c.encode(workoutId, forKey: .workoutId)
+        try c.encode(startedAt, forKey: .startedAt); try c.encode(finishedAt, forKey: .finishedAt); try c.encode(exercises, forKey: .exercises)
+        try c.encodeIfPresent(note, forKey: .note); try c.encodeIfPresent(updateWorkout, forKey: .updateWorkout)
+        try c.encodeIfPresent(useTodayLoadsAsTargets, forKey: .useTodayLoadsAsTargets)
+        try c.encodeIfPresent(saveAsNewWorkoutName, forKey: .saveAsNewWorkoutName); try c.encodeIfPresent(recordedBy, forKey: .recordedBy)
+    }
 }

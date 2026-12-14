@@ -28,6 +28,17 @@ export interface Plan {
   readonly events: ReadonlyArray<DomainEvent>;
   readonly aggregateId: string;
   readonly result?: unknown;
+  /**
+   * Work that did not fit in the command's transaction (DynamoDB: 100 items), committed right after it in follow-up
+   * commits of their own (DEC-338). It reads fresh state, so running it again does no harm.
+   */
+  readonly followUp?: (commit: (plan: FollowUpPlan) => Promise<void>) => Promise<void>;
+}
+
+/** A follow-up commit: state and events, no idempotency record (the command's own commit has it). */
+export interface FollowUpPlan {
+  readonly puts: ReadonlyArray<Put>;
+  readonly events: ReadonlyArray<DomainEvent>;
 }
 
 const MAX_ATTEMPTS = 3;
@@ -85,6 +96,10 @@ export async function run(deps: RunDeps, envelope: CommandEnvelope, decide: () =
         },
         idempotency: envelope.idempotency.recordFor(output),
       });
+      if (plan.followUp) {
+        const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: envelope.idempotency.key, actorType: envelope.actor.type };
+        await plan.followUp((next) => deps.store.commit({ puts: next.puts, deletes: [], events: next.events, meta }));
+      }
       return output;
     } catch (error) {
       if (!(error instanceof ConcurrentUpdateError)) throw error;
