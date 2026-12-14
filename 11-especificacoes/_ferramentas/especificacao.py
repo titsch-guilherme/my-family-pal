@@ -752,9 +752,21 @@ def secao_criterios(comp: str, r: dict, saida: str, mod: str) -> str:
         lado = "query-side"
     nivel, teste = nivel_e_teste(comp, r, lado)
     cens = val.cenarios_texto(r["rf"]["historia"])
-    l = ["| Critério | Sugestão | Nível | Teste esperado |", "|---|---|---|---|"]
+    # Casos de teste do RF (estratégia de testes §2.9): a camada declarada para este componente em cada cenário
+    casos = {ln["id"]: ln["camadas"] for ln in rr.ler_casos(r["rf"].get("casos_bloco") or "")["linhas"]} if r["rf"].get("casos_bloco") else None
+    ab = SIGLA.get(comp, comp)
+    l = ["| Critério | Sugestão | " + ("Camada (casos de teste do RF)" if casos is not None else "Nível") + " | Teste esperado |", "|---|---|---|---|"]
     for i, (tit, txt) in enumerate(cens, 1):
-        l.append(f"| C{i:02d} {cel(tit)} | {sugestao_criterio(comp, txt)} | {nivel} | `{teste}` |")
+        if casos is not None:
+            cams = [rr.ROTULO_CAMADA[c] for c, comps in casos.get(f"C{i:02d}", {}).items() if ab in comps]
+            niv = ", ".join(cams) or "— (sem caso neste componente: `N/A — motivo` no registro)"
+        else:
+            niv = nivel
+        l.append(f"| C{i:02d} {cel(tit)} | {sugestao_criterio(comp, txt)} | {niv} | `{teste}` |")
+    if casos is not None:
+        for cid, cams_ in casos.items():
+            if cid.startswith("T") and any(ab in comps for comps in cams_.values()):
+                l.append(f"| {cid} (caso a mais) | — | " + ", ".join(rr.ROTULO_CAMADA[c] for c, comps in cams_.items() if ab in comps) + f" | `{teste}` |")
     if not cens:
         l.append("| (RF sem cenário Gherkin) | — | — | — |")
     reg = val.caminho_registro_rf(mod, r["cap"], r["id"])
@@ -765,6 +777,9 @@ def secao_criterios(comp: str, r: dict, saida: str, mod: str) -> str:
     txt += (f"\n\n\"Sugestão\" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. "
             f"Cada teste se chama `[{r['id']}] <título do cenário>`, para `grep -r {r['id']} codigo/` achar todos.\n\n")
     txt += f"- **Níveis:** {p['niveis']}. Onde roda: {p['onde']} ({link(ESTRATEGIA, saida, 'estratégia de testes')}).\n"
+    if casos is not None:
+        txt += ("- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste "
+                "nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.\n")
     txt += f"- **Verificar antes do PR:** {p['verificar']} ({link(COMANDOS, saida, 'comandos de verificação', 'comandos-de-verificação-o-mesmo-que-o-ci-roda')}).\n"
     txt += f"- **Registro de validação:** {link(reg, saida, os.path.basename(reg)) if existe else '`' + reg + '` (ainda não criado)'}. "
     txt += (f"Se não existir, o primeiro PR de código do RF cria com todos os componentes: "
