@@ -33,11 +33,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Criar e voltar | and, ios, web |  |  |  |  |  |
-| C02 A lista já tinha itens | and, ios, web |  |  |  |  |  |
-| C03 Voltar sem criar | and, ios, web |  |  |  |  |  |
-| C04 O serviço ainda não mostra o item novo | and, ios, web |  |  |  |  |  |
-| C05 Criação feita por outro caminho | and, ios, web |  |  |  |  |  |
+| C01 Criar e voltar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C01 Criar e voltar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C01 Criar e voltar | web | mockado (React + gateway em memória) e unidade | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 A lista já tinha itens | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C02 A lista já tinha itens | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Voltar sem criar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C03 Voltar sem criar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C03 Voltar sem criar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 O serviço ainda não mostra o item novo | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C04 O serviço ainda não mostra o item novo | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) e unidade | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Criação feita por outro caminho | and | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
+| C05 Criação feita por outro caminho | ios | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
+| C05 Criação feita por outro caminho | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 
 ## 2. Execuções
 
@@ -45,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-14 | `f21243c49` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 

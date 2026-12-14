@@ -10,18 +10,18 @@ atualizado: 2026-12-14
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 15 de 16 RFs; a revalidar: 14.
+Registros: 16 de 16 RFs; a revalidar: 14.
 
 ### `dados-e-conexao`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | automatizado ⚠ revalidar (8 artefato(s)) | 15/15 | E2 2026-12-12 `338c0cf` Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS): passou | [RF-APP-DADOS-001.md](dados-e-conexao/RF-APP-DADOS-001.md) |
+| RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | automatizado ⚠ revalidar (8 artefato(s)) | 18/18 | E3 2026-12-14 `f21243c` Local (Vitest): passou | [RF-APP-DADOS-001.md](dados-e-conexao/RF-APP-DADOS-001.md) |
 | RF-APP-DADOS-002 | Puxar para atualizar | automatizado ⚠ revalidar (3 artefato(s)) | 18/18 | E3 2026-12-12 `338c0cf` Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS): passou | [RF-APP-DADOS-002.md](dados-e-conexao/RF-APP-DADOS-002.md) |
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | automatizado ⚠ revalidar (3 artefato(s)) | 11/11 | E3 2026-12-14 `1ad8d99` Local (JVM e Gradle; swift test no macOS): passou | [RF-APP-DADOS-003.md](dados-e-conexao/RF-APP-DADOS-003.md) |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | automatizado ⚠ revalidar (3 artefato(s)) | 12/12 | E3 2026-12-14 `1ad8d99` Local (JVM e Gradle; swift test no macOS): passou | [RF-APP-DADOS-004.md](dados-e-conexao/RF-APP-DADOS-004.md) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento | 0/3 | — | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
-| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | não iniciado | — | — | — |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento | 15/15 | E1 2026-12-14 `f21243c` Local (Vitest): passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
 
 ### `navegacao-principal`
 
