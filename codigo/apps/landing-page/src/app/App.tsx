@@ -24,6 +24,7 @@ function useLanguagePreference(page: PageDefinition) {
       saved: savedLanguage(document),
       browserLanguages: navigator.languages ?? [navigator.language],
       hintDismissed: hintDismissed(document),
+      personalLink: page.personalLink === true,
     });
     if (decision.kind === 'redirect') window.location.replace(decision.to + window.location.search + window.location.hash);
     else setShowHint(decision.hint);
