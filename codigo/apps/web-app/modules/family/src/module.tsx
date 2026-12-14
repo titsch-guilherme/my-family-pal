@@ -8,6 +8,7 @@ import { AboutFaqPage, AboutLicensePage, AboutLicensesPage, AboutPage } from './
 import { AcceptInvitePage } from './adapters/inbound/ui/AcceptInvitePage.tsx';
 import { AddMemberPage } from './adapters/inbound/ui/AddMemberPage.tsx';
 import { CreateFamilyPage } from './adapters/inbound/ui/CreateFamilyPage.tsx';
+import { FamilyBadgeEffect } from './adapters/inbound/ui/FamilyBadge.tsx';
 import { FamilyPage } from './adapters/inbound/ui/FamilyPage.tsx';
 import { MemberPage } from './adapters/inbound/ui/MemberPage.tsx';
 import { AboutDependenciesProvider } from './di/about-dependencies.tsx';
@@ -57,6 +58,12 @@ const familyModule: FeatureModule<'family'> = {
     },
     { path: 'invite', element: layout, children: [{ path: ':token', element: <AcceptInvitePage /> }] },
   ],
+  // The Family badge from the moment the person enters the app (RF-APP-NAV-006; CMP-007 of cr01).
+  sessionEffects: (
+    <FamilyDependenciesProvider>
+      <FamilyBadgeEffect />
+    </FamilyDependenciesProvider>
+  ),
   navItems: [
     { id: 'family', moduleId: 'family', get label() { return t.nav.family; }, to: routes.family.root(), icon: 'family', order: 50, placement: 'primary' },
   ],
