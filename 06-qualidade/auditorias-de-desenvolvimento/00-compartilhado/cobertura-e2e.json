@@ -89,6 +89,59 @@
       "jornada": "01-navegacao-e-dados"
     },
     {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C01",
+      "titulo": "Criar e voltar",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "O RF-APP-DADOS-006 só foi implementado no web-app (PR 228); a jornada do celular ganha o passo quando o app implementar."
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C01",
+      "titulo": "Criar e voltar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "O RF-APP-DADOS-006 só foi implementado no web-app (PR 228); a jornada do celular ganha o passo quando o app implementar."
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C01",
+      "titulo": "Criar e voltar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C05",
+      "titulo": "Criação feita por outro caminho",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C05",
+      "titulo": "Criação feita por outro caminho",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "cenario": "C05",
+      "titulo": "Criação feita por outro caminho",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
+    },
+    {
       "rf": "RF-APP-NAV-001",
       "cenario": "C01",
       "titulo": "Os cinco destinos de hoje, na ordem padrão",
