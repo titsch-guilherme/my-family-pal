@@ -1,0 +1,90 @@
+---
+id: VAL-RF-INI-RESUMO-001
+status: rascunho
+deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario]
+afeta: [web-app]
+rf: RF-INI-RESUMO-001
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-14
+---
+
+# Validação — RF-INI-RESUMO-001 Saudação com o nome e a data
+
+Requisito: [RF-INI-RESUMO-001](../../../../01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario/README.md#rf-ini-resumo-001--saudação-com-o-nome-e-a-data) · capacidade `resumo-do-dia` · matriz: [RF-INI-RESUMO-001](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-INI-RESUMO-001` | `cff74554eec15815` | — |
+| Cenário | `Bom dia` | `b9afd70125821a8e` | — |
+| Cenário | `Boa tarde` | `d36e3914dc52acfc` | — |
+| Cenário | `Boa noite` | `86f6594594866559` | — |
+| Cenário | `Madrugada ainda é noite` | `987ff06f8efd6d93` | — |
+| Cenário | `Vale o horário de onde o membro está` | `7146cf8ce86dc7ea` | — |
+| Cenário | `A saudação muda com o Início aberto` | `ac75a3d7b056b8b5` | — |
+| Cenário | `Data por extenso no idioma do app` | `fdec3b7205633146` | — |
+| Cenário | `Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)` | `6830004c185717e6` | — |
+| RN | `RN-INI-RESUMO-001` | `636430a29788a3d5` | — |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` | — |
+| Tela | `inicio/Inicio` | `86b205edbcf5097f` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `b02205848c0fef54` | — |
+| Componente | `Composer` | `87b07821f778a31d` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-INI-RESUMO-001` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Bom dia | web |  |  |  |  |  |
+| C02 Boa tarde | web |  |  |  |  |  |
+| C03 Boa noite | web |  |  |  |  |  |
+| C04 Madrugada ainda é noite | web |  |  |  |  |  |
+| C05 Vale o horário de onde o membro está | web |  |  |  |  |  |
+| C06 A saudação muda com o Início aberto | web |  |  |  |  |  |
+| C07 Data por extenso no idioma do app | web |  |  |  |  |  |
+| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
