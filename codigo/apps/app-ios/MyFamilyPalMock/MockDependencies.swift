@@ -28,8 +28,6 @@ extension AppDependencies {
         let config = AppConfig.fromBundle(bundle)
         let environment = config.environment
         let persona = launchArgument("mfp.persona") ?? "admin"
-        // Estado do protótipo Inicio nos testes E2E e nas demonstrações (`mfp.inicio`, ex. `familiaNova`).
-        let homeState = launchArgument("mfp.inicio")
         // The prototypes' clock (8 Dec 2026, 8:14) so the health screens match the sample data.
         let clock = FakeWorkoutsGateway.prototypeClock()
         let sessionProvider = InMemorySessionProvider(defaultsKey: "mfp.session.user")
@@ -41,7 +39,7 @@ extension AppDependencies {
             FeatureModules(
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
-                home: HomeModule(gateway: FakeHomeGateway(state: homeState), clock: { FakeHomeGateway.timeOf(homeState) }),
+                home: HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) }),
                 foods: .fake(),
                 recipes: .fake(),
                 menu: .fake(),

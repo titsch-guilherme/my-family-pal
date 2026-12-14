@@ -52,8 +52,6 @@ export const LEGACY = [
   'flows/identidade-e-familia/remover-membro.yaml',
   'flows/identidade-e-familia/sair-conta.yaml',
   'flows/identidade-e-familia/termos.yaml',
-  'flows/inicio/atalho-002-escolher.yaml',
-  'flows/inicio/resumo-004-treino.yaml',
   'flows/saude-e-exercicios/01-montar-plano.yaml',
   'flows/saude-e-exercicios/02-fazer-treino-guiado.yaml',
   'flows/saude-e-exercicios/fazer-treino-guiado.yaml',
@@ -61,7 +59,6 @@ export const LEGACY = [
   'flows/saude-e-exercicios/segundo-plano.yaml',
   'subflows/abrir-convite.yaml',
   'subflows/abrir-familia.yaml',
-  'subflows/abrir-inicio.yaml',
   'subflows/abrir-treinos.yaml',
   'subflows/entrar.yaml',
 ];

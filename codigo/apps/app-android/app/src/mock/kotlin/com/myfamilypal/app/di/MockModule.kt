@@ -88,10 +88,10 @@ object MockModule {
 
     /** Início (07): os dados do protótipo Inicio, no dia dele (terça, 8 de dezembro, 19:30). */
     @Provides
-    fun provideHomeGateway(): HomeGateway = FakeHomeGateway(MockLaunch.inicio)
+    fun provideHomeGateway(): HomeGateway = FakeHomeGateway()
 
     @Provides
-    fun provideHomeClock(): HomeClock = HomeClock { FakeHomeGateway.timeOf(MockLaunch.inicio) }
+    fun provideHomeClock(): HomeClock = HomeClock { FakeHomeGateway.timeOf(null) }
 
     /** O "agora" dos dados de exemplo: 12 de dezembro de 2026, 16:10. */
     @Provides
@@ -180,14 +180,11 @@ object MockModule {
  */
 object MockLaunch {
     @Volatile var persona: String = "admin"
-    /** Estado do protótipo Inicio (`mfp.inicio`, ex. `familiaNova`); sem ele, o Início do protótipo. */
-    @Volatile var inicio: String? = null
 }
 
 /** Lida pela MainActivity antes de o Hilt criar os adaptadores. */
 object VariantLaunchOptions : LaunchOptions {
     override fun read(intent: android.content.Intent?) {
         intent?.getStringExtra("mfp.persona")?.let { MockLaunch.persona = it }
-        intent?.getStringExtra("mfp.inicio")?.let { MockLaunch.inicio = it.ifBlank { null } }
     }
 }

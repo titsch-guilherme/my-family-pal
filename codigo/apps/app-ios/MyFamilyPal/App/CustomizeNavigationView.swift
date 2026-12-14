@@ -19,6 +19,9 @@ struct CustomizeNavigationView: View {
     @State private var picked: [String]
     private let shownShortcuts: [String]
     @Environment(\.dismiss) private var dismiss
+    #if DEBUG
+    let inspection = ViewInspection<Self>()
+    #endif
 
     init(router: AppRouter) {
         self.router = router
@@ -64,6 +67,9 @@ struct CustomizeNavigationView: View {
         } message: {
             Text(AppText.navigationRestoreBody)
         }
+        #if DEBUG
+        .onReceive(inspection.notice) { inspection.visit(self, $0) }
+        #endif
     }
 
     /// "Atalhos no Início" (RF-INI-ATALHO-002): each section of a destination with sections, the destination otherwise, at

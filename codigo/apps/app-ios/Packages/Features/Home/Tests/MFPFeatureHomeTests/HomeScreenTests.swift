@@ -189,6 +189,13 @@ private struct Spying: HomeGateway {
 
     // MARK: RF-INI-RESUMO-004 Próximo treino
 
+    @Test("[RF-INI-RESUMO-004] C01 o próximo treino com o dia e a hora")
+    func nextWorkout() async throws {
+        let all = try texts(await screen().0)
+        #expect(all.contains("Treino A — Peito e tríceps"))
+        #expect(all.contains { $0.uppercased().contains("AMANHÃ 18:00") })
+    }
+
     @Test("[RF-INI-RESUMO-004] C02 sem plano de treino não mostra o cartão")
     func noPlan() async throws {
         #expect(!has(await screen("familiaNova").0, HomeTags.workout))
