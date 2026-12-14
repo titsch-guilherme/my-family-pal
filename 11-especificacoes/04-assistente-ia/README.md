@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**169 specs** em 50 RFs, **167 prontas** para implementar (169 a fazer).
+**169 specs** em 50 RFs, **169 prontas** para implementar (169 a fazer).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -38,7 +38,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IA-LIMITES-003](confirmacoes-e-limites/RF-IA-LIMITES-003/README.md) | Autorização final pelo serviço de destino | [AF](confirmacoes-e-limites/RF-IA-LIMITES-003/servico-identidade-familia.md) |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-003/api-agente.md) |  |  |  |
 | [RF-IA-LIMITES-004](confirmacoes-e-limites/RF-IA-LIMITES-004/README.md) | Níveis de confirmação |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-004/api-agente.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-004/app-android.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-004/app-ios.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-004/web-app.md) |
 | [RF-IA-LIMITES-005](confirmacoes-e-limites/RF-IA-LIMITES-005/README.md) | Como a confirmação acontece |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-005/api-agente.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-005/app-android.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-005/app-ios.md) | [AF](confirmacoes-e-limites/RF-IA-LIMITES-005/web-app.md) |
-| [RF-IA-LIMITES-006](confirmacoes-e-limites/RF-IA-LIMITES-006/README.md) | Ações em nome de dependente só pelo responsável | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) |  |  | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) |  |  |  |
+| [RF-IA-LIMITES-006](confirmacoes-e-limites/RF-IA-LIMITES-006/README.md) | Ações em nome de dependente só pelo responsável | [AF](confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) |  |  |  |
 | [RF-IA-LIMITES-007](confirmacoes-e-limites/RF-IA-LIMITES-007/README.md) | Dados de outro adulto (sem restrição entre adultos) |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-007/api-agente.md) |  |  |  |
 | [RF-IA-LIMITES-008](confirmacoes-e-limites/RF-IA-LIMITES-008/README.md) | Auditoria das ações do assistente |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-008/api-agente.md) |  |  |  |
 | [RF-IA-LIMITES-009](confirmacoes-e-limites/RF-IA-LIMITES-009/README.md) | Conteúdo não é instrução |  |  |  | [AF](confirmacoes-e-limites/RF-IA-LIMITES-009/api-agente.md) |  |  |  |

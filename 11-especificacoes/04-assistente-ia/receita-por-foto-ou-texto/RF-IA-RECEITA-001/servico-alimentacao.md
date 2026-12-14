@@ -68,24 +68,25 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 6. Critérios de aceite → testes
 
-| Critério | Sugestão | Nível | Teste esperado |
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Texto colado | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C02 Escolher a foto | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C03 Foto de uma receita escrita | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C04 Ingrediente ligado ao catálogo | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C05 Ingrediente não encontrado | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C06 Quantidade ilegível ou ausente | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C07 Salvar | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C08 Foto que não é receita | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C09 Foto não é guardada | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C10 Arquivo não aceito | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C11 Link de site | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
-| C12 Dependente com conta | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C01 Texto colado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C02 Escolher a foto | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C03 Foto de uma receita escrita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C04 Ingrediente ligado ao catálogo | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C05 Ingrediente não encontrado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C06 Quantidade ilegível ou ausente | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C07 Salvar | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C08 Foto que não é receita | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C09 Foto não é guardada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C10 Arquivo não aceito | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C11 Link de site | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
+| C12 Dependente com conta | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-receita-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-RECEITA-001] <título do cenário>`, para `grep -r RF-IA-RECEITA-001 codigo/` achar todos.
 
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/receita-por-foto-ou-texto/RF-IA-RECEITA-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-RECEITA-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
