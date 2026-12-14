@@ -1,6 +1,6 @@
 // GitHub Actions access to one AWS account through OIDC (ADR-0009, contas-e-isolamento §4): the identity provider and
 // two roles, never an access key.
-// - `mfp-ci-plan`: pull requests and `main`; reads what `cdk diff` needs and nothing with user data.
+// - `mfp-ci-plan`: pull requests and `main`; reads what `cdk diff` needs and nothing with user data or secrets.
 // - `mfp-ci-deploy`: only the GitHub Environment of the account (approval rules live there); it can only assume the
 //   CDK bootstrap roles of its own account, which do the deploy.
 import { Aws, Duration, Fn, Validations } from 'aws-cdk-lib';
@@ -20,12 +20,18 @@ export interface CiAccessProps {
   readonly deployEnvironment: string;
 }
 
-/** Data-plane reads that ReadOnlyAccess allows but a CI plan never needs (personal and health data, logs). */
+/**
+ * Data-plane reads that ReadOnlyAccess allows but a CI plan never needs: personal and health data, logs, traces, RUM
+ * sessions, function configuration and parameters (the dev allowlist holds e-mails; TRV-019 of code review cr01).
+ * `cdk diff --method template` reads only CloudFormation templates.
+ */
 export const PLAN_DENIED_READS = [
   'dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:Scan', 'dynamodb:GetRecords',
   'dynamodb:PartiQLSelect', 'logs:GetLogEvents', 'logs:FilterLogEvents', 'logs:StartQuery', 'logs:StartLiveTail',
   'cognito-idp:ListUsers', 'cognito-idp:AdminGetUser', 'cognito-idp:ListUsersInGroup', 'sqs:ReceiveMessage',
-  'lambda:GetFunction', 'ssm:GetParameterHistory', 'secretsmanager:GetSecretValue', 'kms:Decrypt',
+  'lambda:GetFunction', 'lambda:GetFunctionConfiguration', 'ssm:GetParameter', 'ssm:GetParameters',
+  'ssm:GetParametersByPath', 'ssm:GetParameterHistory', 'secretsmanager:GetSecretValue', 'kms:Decrypt',
+  'rum:GetAppMonitorData', 'rum:BatchGetRumMetricDefinitions', 'xray:BatchGetTraces', 'xray:GetTraceSummaries',
 ];
 
 export class CiAccess extends Construct {
@@ -74,7 +80,8 @@ export class CiAccess extends Construct {
           policyDocument: {
             Version: '2012-10-17',
             Statement: [
-              { Sid: 'CdkLookup', Effect: 'Allow', Action: 'sts:AssumeRole', Resource: cdkRole('lookup') },
+              // No `sts:AssumeRole` on the CDK lookup role: the apps use no context lookup, and that role carries
+              // ReadOnlyAccess without these denials, so it would reopen every read denied here (TRV-019).
               { Sid: 'NoUserData', Effect: 'Deny', Action: PLAN_DENIED_READS, Resource: '*' },
               {
                 Sid: 'NoObjectReadsOutsideCdkAssets',
