@@ -7,19 +7,35 @@ import { createHttpHomeGateway } from '../adapters/outbound/http-home-gateway.ts
 import type { HomeGateway } from '../domain/home-gateway.ts';
 import { useLocalAdapters } from './local-adapters.local.ts';
 
-const HomeContext = createContext<HomeGateway | null>(null);
+interface HomeDependencies {
+  readonly gateway: HomeGateway;
+  /** Device clock (the local build's fake runs the prototype's clock). */
+  readonly clock: () => Date;
+}
+
+const systemClock = () => new Date();
+const HomeContext = createContext<HomeDependencies | null>(null);
 
 /** `gateway` lets tests inject a fake. */
-export function HomeDependenciesProvider(props: { readonly gateway?: HomeGateway; readonly children?: ReactNode }) {
+export function HomeDependenciesProvider(props: { readonly gateway?: HomeGateway; readonly clock?: () => Date; readonly children?: ReactNode }) {
   const http = useHttpClient('api');
   const fakes = useLocalAdapters();
-  const { gateway } = props;
-  const value = useMemo(() => gateway ?? (fakes ? fakes.gateway() : createHttpHomeGateway(http)), [gateway, fakes, http]);
+  const { gateway, clock } = props;
+  const value = useMemo(
+    () => ({
+      gateway: gateway ?? (fakes ? fakes.gateway() : createHttpHomeGateway(http)),
+      clock: clock ?? (gateway ? systemClock : fakes?.clock ?? systemClock),
+    }),
+    [gateway, clock, fakes, http],
+  );
   return <HomeContext.Provider value={value}>{props.children}</HomeContext.Provider>;
 }
 
-export function useHomeGateway(): HomeGateway {
+function useHomeDependencies(): HomeDependencies {
   const value = useContext(HomeContext);
   if (!value) throw new Error('HomeDependenciesProvider ausente');
   return value;
 }
+
+export const useHomeGateway = (): HomeGateway => useHomeDependencies().gateway;
+export const useHomeClock = (): (() => Date) => useHomeDependencies().clock;

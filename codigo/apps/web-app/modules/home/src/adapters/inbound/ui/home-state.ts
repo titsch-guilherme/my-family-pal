@@ -10,16 +10,17 @@ import { msUntilNextGreeting } from '../../../domain/greeting.ts';
 import { currentWindow, nextMeal } from '../../../domain/meals.ts';
 import { nextWorkout } from '../../../domain/next-workout.ts';
 import { noticeStack } from '../../../domain/notices.ts';
-import { useHomeGateway } from '../../../di/home-dependencies.tsx';
+import { useHomeClock, useHomeGateway } from '../../../di/home-dependencies.tsx';
 
 /** Device clock, re-read at each minute boundary (meal windows change by the minute, the greeting at its limits). */
 export function useNow(): Date {
-  const [now, setNow] = useState(() => new Date());
+  const clock = useHomeClock();
+  const [now, setNow] = useState(clock);
   useEffect(() => {
     const untilMinute = 60_000 - (now.getTime() % 60_000);
-    const timer = setTimeout(() => setNow(new Date()), Math.min(untilMinute, msUntilNextGreeting(now)));
+    const timer = setTimeout(() => setNow(clock()), Math.min(untilMinute, msUntilNextGreeting(now)));
     return () => clearTimeout(timer);
-  }, [now]);
+  }, [now, clock]);
   return now;
 }
 

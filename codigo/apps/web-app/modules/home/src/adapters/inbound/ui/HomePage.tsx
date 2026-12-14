@@ -106,7 +106,8 @@ const SHORTCUT_ICON: Record<string, string> = {
   nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
   health: 'M3 12h4l2-6 4 12 2-6h6',
   assistant: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
-  family: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
+  family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+  measurements: 'M4 17 17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2',
 };
 
 const Glyph = ({ d }: { readonly d: string }) => (
@@ -328,7 +329,7 @@ export function HomePage() {
                   {shortcuts.map((s) => (
                     <Link key={s.id} className="mfp-card ini-shortcut" to={s.to}>
                       <span className={`mfp-list-item__icon${ACCENT[s.destination] ? ` mfp-list-item__icon--${ACCENT[s.destination]}` : ''}`} aria-hidden="true">
-                        <Glyph d={SHORTCUT_ICON[s.destination] ?? SHORTCUT_ICON.family!} />
+                        <Glyph d={SHORTCUT_ICON[s.section ?? ''] ?? SHORTCUT_ICON[s.destination] ?? SHORTCUT_ICON.family!} />
                       </span>
                       <span className="mfp-card__title">{shortcutLabel(s)}</span>
                     </Link>
