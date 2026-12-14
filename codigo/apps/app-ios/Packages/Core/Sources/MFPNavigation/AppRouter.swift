@@ -87,6 +87,10 @@ public final class AppRouter: Navigator {
         case .intro, .accountStart, .accountTerms, .familyCreate:
             entry = route
             showingAccount = false
+            // The main area is left behind (signed out, or no family any more): its stacks pointed at screens of the
+            // previous family and must not come back when the person enters again.
+            familyPath = []
+            selectedTab = .home
             return
         case .invite(let token):
             pendingInviteToken = token

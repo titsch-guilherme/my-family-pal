@@ -25,4 +25,5 @@ dependencies {
 dependencies {
     // Adaptadores em memória dos testes e das capturas (ADR-0051).
     testImplementation(project(":feature:family:fake"))
+    testImplementation(libs.ktor.client.mock)
 }

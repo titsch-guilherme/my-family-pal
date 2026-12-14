@@ -2,10 +2,10 @@
 id: VAL-RF-IDF-AUTH-006
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario]
-afeta: [app-android, app-ios]
+afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 rf: RF-IDF-AUTH-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Validação — RF-IDF-AUTH-006 Sessão mantida entre aberturas
@@ -19,9 +19,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-AUTH-006` | `449703508c89d67f` | E2 |
+| RF | `RF-IDF-AUTH-006` | `b5012c289dcab3b2` | E3 |
 | Cenário | `Reabrir o app com sessão válida` | `6ff087149d13f9eb` | E2 |
 | Cenário | `Sessão expirada ou revogada` | `011ccef8da137a05` | E2 |
+| Cenário | `Abrir um endereço do web-app com sessão válida` | `3e96c4a7c49d0749` | E3 |
 | RN | `RN-IDF-AUTH-006` | `1fd1206297267fc0` | E2 |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -38,6 +39,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Reabrir o app com sessão válida | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Sessão expirada ou revogada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Sessão expirada ou revogada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Reabrir o app com sessão válida | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest, macOS) | E3 | passou |
+| C01 Reabrir o app com sessão válida | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest, macOS) | E3 | passou |
+| C02 Sessão expirada ou revogada | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest, macOS) | E3 | passou |
+| C02 Sessão expirada ou revogada | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest, macOS) | E3 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | unidade (Vitest, `initialize()` restaura a sessão pelo cookie) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest, macOS) | E3 | passou |
+| C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev) | N/A — jornada de deep link entra com a thread do E2E caixa preta depois do deploy em dev (DEC-238) | dev | — | — |
 
 ## 2. Execuções
 
@@ -47,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
+| E3 | 2026-12-14 | `a8e455fb` | Local macOS: Vitest (web-auth 18, serviço identidade query 56, web-config 9, web-runtime 7, web-app shell 67, infra 80) | passou | PR titsch-guilherme/my-family-pal#107 (branch `claude/project-thread-bmkxwn`); token handler da PQ-062 (DEC-300 a DEC-304) |
 
 ## 3. RNF verificados junto
 
@@ -60,6 +68,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
+| V2 | 2026-12-13 | RF `RF-IDF-AUTH-006` 44970350→b5012c28; Cenário `Abrir um endereço do web-app com sessão válida` novo | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 

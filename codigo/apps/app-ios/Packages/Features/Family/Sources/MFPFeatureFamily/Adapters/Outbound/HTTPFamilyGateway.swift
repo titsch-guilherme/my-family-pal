@@ -48,7 +48,12 @@ public actor HTTPFamilyGateway: FamilyGateway {
 
     private func command<T: Decodable>(_ path: String, _ body: [String: String], as: T.Type) async throws -> T {
         let data = try await command(path, body)
-        return try JSONDecoder().decode(T.self, from: data)
+        return try JSONDecoder().decode(CommandReply<T>.self, from: data).result
+    }
+
+    /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
+    private struct CommandReply<T: Decodable>: Decodable {
+        let result: T
     }
 
     // MARK: Mapping (unknown values fall back to the most restrictive default)

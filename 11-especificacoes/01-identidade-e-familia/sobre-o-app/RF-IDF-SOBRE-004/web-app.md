@@ -92,6 +92,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|---|---|
 | `sobre-licencas` | SobreApp `licencas` | compact, medium | — |
 | `sobre-licenca-detalhe` | SobreApp `licencaDetalhe` | compact, medium | — |
+| `sobre-licencas-sem-conexao` | SobreApp `licencas` | compact, medium | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

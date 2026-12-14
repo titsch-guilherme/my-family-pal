@@ -11,6 +11,8 @@ packages:
   - servicos/api-agente
   - servicos/servicos-cqrs/*/command-side
   - servicos/servicos-cqrs/*/query-side
+  # Black-box E2E of the web-app against dev (ADR-0066). Maestro (e2e-mobile) has no Node package.
+  - e2e-web
 
 # Dependency install scripts: blocked by default in pnpm 12; allow only what is needed.
 # @swc/core and esbuild bring the native binary through an optional dependency — the postinstall is not needed.

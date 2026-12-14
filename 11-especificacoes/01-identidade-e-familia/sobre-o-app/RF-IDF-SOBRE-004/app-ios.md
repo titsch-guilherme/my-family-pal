@@ -92,6 +92,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `sobre-licencas` | SobreApp `licencas` | compact | — |
 | `sobre-licenca-detalhe` | SobreApp `licencaDetalhe` | compact | — |
+| `sobre-licencas-sem-conexao` | SobreApp `licencas` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

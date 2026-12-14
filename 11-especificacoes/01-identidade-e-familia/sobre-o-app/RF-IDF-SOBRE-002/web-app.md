@@ -90,6 +90,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `sobre-inicio` | SobreApp `inicio` | compact, medium | — |
+| `sobre-sem-conexao` | SobreApp `semConexao` | compact, medium | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

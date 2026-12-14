@@ -7,6 +7,7 @@ import com.myfamilypal.core.contracts.AcceptInviteBody
 import com.myfamilypal.core.contracts.AddDependentBody
 import com.myfamilypal.core.contracts.ChangeMemberRoleBody
 import com.myfamilypal.core.contracts.CommandAck
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CreateFamilyBody
 import com.myfamilypal.core.contracts.CreateInviteBody
 import com.myfamilypal.core.contracts.EmptyBody
@@ -102,18 +103,19 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
     private suspend inline fun <reified B : Any> ack(path: String, body: B): MfpResult<Unit> = api.command<B, CommandAck>(path, body).map { }
 
     private suspend inline fun <reified B : Any> invite(path: String, body: B): MfpResult<InviteLink> =
-        api.command<B, InviteLinkDto>(path, body).map {
+        api.command<B, CommandResult<InviteLinkDto>>(path, body).map { reply ->
+            val it = reply.result
             InviteLink(it.inviteId, it.memberId, inviteType(it.type), it.url, it.expiresAt, it.validityDays)
         }
 
-    override suspend fun createFamily(name: String) = api.command<CreateFamilyBody, FamilyIdResult>(C.createFamily, CreateFamilyBody(name)).map { it.familyId }
+    override suspend fun createFamily(name: String) = api.command<CreateFamilyBody, CommandResult<FamilyIdResult>>(C.createFamily, CreateFamilyBody(name)).map { it.result.familyId }
     override suspend fun renameFamily(familyId: String, name: String) = ack(C.renameFamily, RenameFamilyBody(familyId, name))
     override suspend fun changeMemberRole(familyId: String, memberId: String, role: MemberRole) =
         ack(C.changeMemberRole, ChangeMemberRoleBody(familyId, memberId, if (role == MemberRole.Admin) "admin" else "member"))
     override suspend fun removeMember(familyId: String, memberId: String) = ack(C.removeMember, MemberRefBody(familyId, memberId))
     override suspend fun leaveFamily(familyId: String) = ack(C.leaveFamily, FamilyRefBody(familyId))
     override suspend fun addDependent(familyId: String, displayName: String) =
-        api.command<AddDependentBody, MemberIdResult>(C.addDependent, AddDependentBody(familyId, displayName)).map { it.memberId }
+        api.command<AddDependentBody, CommandResult<MemberIdResult>>(C.addDependent, AddDependentBody(familyId, displayName)).map { it.result.memberId }
     override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String) =
         ack(C.updateMemberProfile, UpdateMemberProfileBody(familyId, memberId, displayName))
     override suspend fun unlinkAccount(familyId: String, memberId: String) = ack(C.unlinkAccount, MemberRefBody(familyId, memberId))

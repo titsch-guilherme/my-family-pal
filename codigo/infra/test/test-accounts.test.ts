@@ -46,6 +46,8 @@ const synth = (name: 'dev' | 'prod') => {
     alarms: observability.alarms,
     flags,
     userPool: identity.userPool,
+    webAppClient: identity.clients['web-app'],
+    managedLoginDomain: identity.domainUrl,
   });
   return { api: Template.fromStack(api), flags: Template.fromStack(flags), identity: Template.fromStack(identity), service: Template.fromStack(service) };
 };
@@ -164,5 +166,25 @@ describe('prod has no test account and no password sign-in (RF-IDF-TESTE-003)', 
   it('serves the public flags query in both environments', () => {
     expect(routeKeys(api)).toContain('GET /api/family/v1/queries/GetFeatureFlags');
     expect(variablesOf(service, 'mfp-prod-identidade-familia-query').FLAGS_APPCONFIG_PROFILE).toBeDefined();
+  });
+});
+
+// PQ-062, DEC-300: the web-app keeps its session across page loads through the token handler (RF-IDF-AUTH-006).
+describe('web-app token handler (RF-IDF-AUTH-006)', () => {
+  it('routes /api/auth/v1/* without the JWT authorizer to a function without AWS permissions', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { api, service } = synth(name);
+      const keys = routeKeys(api);
+      for (const action of ['token', 'refresh', 'logout']) {
+        expect(keys).toContain(`POST /api/auth/v1/${action}`);
+        api.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: `POST /api/auth/v1/${action}`, AuthorizationType: 'NONE' });
+      }
+      // Importing the refresh token of a password sign-in exists only where test accounts exist.
+      expect(keys.includes('POST /api/auth/v1/session')).toBe(name === 'dev');
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-tokenhandler`);
+      expect(variables.REDIRECT_URIS).toBe(configs[name].auth.callbacks.web.join(','));
+      expect(variables.REDIRECT_URIS).toContain(`${configs[name].domain.origin}/app/auth/callback`);
+      expect(variables.TEST_ACCOUNTS).toBe(name === 'dev' ? 'enabled' : undefined);
+    }
   });
 });
