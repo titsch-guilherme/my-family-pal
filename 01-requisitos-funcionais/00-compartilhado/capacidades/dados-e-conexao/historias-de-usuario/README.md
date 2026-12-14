@@ -40,6 +40,14 @@ Cenário: Navegador
   E, depois de recarregar a página, os dados são buscados de novo (nada de saúde fica guardado no navegador)
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir com o que está guardado | and, ios, web | and, ios, web | — | and, ios, web |
+| C02 Primeira vez no aparelho | — | and, ios, web | and, ios, web | — |
+| C03 Navegador | web | web | — | — |
+
 ### RF-APP-DADOS-002 — Puxar para atualizar (decidido em 2026-12-10, APP-P-09)
 
 **Como** membro, **quero** puxar a tela para baixo para forçar a atualização, **para** ter certeza de que estou vendo o mais recente quando desconfio que algo está desatualizado.
@@ -86,6 +94,17 @@ Cenário: Tela de tarefa em andamento não tem puxar
   Então nada é atualizado e a sessão continua como está
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Puxar para atualizar no celular | — | and, ios | and, ios | and, ios |
+| C02 Puxar no meio da lista não atualiza | — | and, ios | — | — |
+| C03 Leitor de tela | — | and, ios, web | — | — |
+| C04 Computador (decidido em 2026-12-10, APP-P-09) | — | web | web | web |
+| C05 Puxar sem conexão | — | and, ios, web | and, ios, web | — |
+| C06 Tela de tarefa em andamento não tem puxar | — | and, ios | — | — |
+
 ### RF-APP-DADOS-003 — Sem conexão: a tela continua legível (decidido em 2026-12-10, APP-P-10)
 
 **Como** membro, **quero** continuar vendo minhas informações sem conexão e saber de quando elas são, **para** usar o app mesmo com rede ruim.
@@ -112,6 +131,14 @@ Cenário: Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-
   Dado que o Guilherme está com conexão e a atualização está em andamento
   Então a tela mostra só um indicador discreto de progresso no topo, sem texto
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir sem conexão | — | and, ios, web | and, ios, web | — |
+| C02 A conexão volta | — | and, ios, web | — | — |
+| C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10) | — | — | and, ios, web | and, ios, web |
 
 ### RF-APP-DADOS-004 — Sem conexão: ações da família ficam indisponíveis
 
@@ -140,6 +167,14 @@ Cenário: A ação volta com a conexão
   Então a ação fica disponível sem o Guilherme sair da tela
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ação que muda dados da família | — | and, ios, web | and, ios, web | — |
+| C02 Nada é enfileirado | and, ios, web | and, ios, web | — | — |
+| C03 A ação volta com a conexão | — | and, ios, web | — | — |
+
 ### RF-APP-DADOS-005 — Preferências e trabalho em andamento sem conexão
 
 **Como** membro, **quero** que minhas preferências e o trabalho que o app já permite fazer offline valham na hora, **para** não perder o que fiz quando a rede cai.
@@ -167,3 +202,12 @@ Cenário: Trabalho em andamento previsto em requisito
   Dado que o Guilherme registra séries de um treino em andamento sem conexão
   Então as séries ficam guardadas e são enviadas quando a conexão voltar (RN-SAU-EXECUCAO-010)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Preferência sem conexão | and, ios, web | and, ios, web | — | — |
+| C02 Conflito de preferência entre aparelhos | and, ios, web | — | — | — |
+| C03 Trabalho em andamento previsto em requisito | and, ios, web | — | — | — |
+
