@@ -14,6 +14,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import java.time.Instant
 import java.time.ZoneOffset
@@ -21,74 +22,108 @@ import java.time.temporal.ChronoUnit
 
 /**
  * Finished sessions to the health service (FinishWorkoutSession, B1 of the PR 68 review). The session id is the
- * idempotency key (RN-SAU-EXECUCAO-010): without network the body waits in the device cache as "Não sincronizada" and
- * [flush] sends it once. The service also moves the plan on and keeps the records.
+ * idempotency key (RN-SAU-EXECUCAO-010): when it cannot go now the body waits in the device cache as "Não sincronizada"
+ * and [flush] sends it once, when the app comes back to the front or the network returns (cr01 SAU-003). The body is
+ * built on the device, so it is kept even when the family could not be read (cr01 SAU-004); it is sent by the
+ * same user only (DEC-445), and leaves the queue on success or on a refusal that a retry cannot change.
  */
-class HttpSessionArchive(private val store: HttpHealthStore, private val cache: LocalCache) : SessionArchive {
+class HttpSessionArchive(
+    private val store: HttpHealthStore,
+    private val cache: LocalCache,
+    /** The signed-in user; the queue is kept per user, so another account on the device never sends it. */
+    private val currentUser: () -> String?,
+) : SessionArchive {
     private val mutex = Mutex()
 
     override suspend fun save(session: CompletedSession): MfpResult<SaveReceipt> {
-        val body = when (val r = body(session)) {
-            is MfpResult.Failure -> return if (r.error is MfpError.Network) keep(session.id, null).let { MfpResult.Success(SaveReceipt(synced = false)) } else r
-            is MfpResult.Success -> r.value
+        val body = body(session)
+        val familyId = when (val f = store.familyId()) {
+            is MfpResult.Failure -> return if (retryable(f.error)) waiting(session.id, body) else f
+            is MfpResult.Success -> f.value
         }
-        return when (val sent = store.send(NAME, body, key = session.id)) {
+        return when (val sent = store.send(NAME, withFamily(familyId, body), key = session.id)) {
             is MfpResult.Success -> MfpResult.Success(SaveReceipt(synced = true))
-            is MfpResult.Failure -> if (sent.error is MfpError.Network) {
-                keep(session.id, body)
-                MfpResult.Success(SaveReceipt(synced = false))
-            } else sent
+            is MfpResult.Failure -> if (retryable(sent.error)) waiting(session.id, body) else sent
         }
     }
 
     override suspend fun flush(): Int = mutex.withLock {
-        val waiting = pending()
+        val user = currentUser() ?: return@withLock 0
+        val all = pending()
+        val mine = all.filterValues { it.userId == user || it.userId == LEGACY }
+        if (mine.isEmpty()) return@withLock 0
+        val familyId = (store.familyId() as? MfpResult.Success)?.value ?: return@withLock 0
+        val left = all.toMutableMap()
         var sent = 0
-        val left = waiting.toMutableMap()
-        for ((id, body) in waiting) {
-            if (body == null) continue
-            when (val r = store.send(NAME, body, key = id)) {
+        for ((id, entry) in mine) {
+            when (val r = store.send(NAME, withFamily(familyId, entry.body), key = id)) {
                 is MfpResult.Success -> { left.remove(id); sent++ }
-                is MfpResult.Failure -> if (r.error is MfpError.Network) break else left.remove(id)
+                // Kept for the next try; without network the others would fail the same way.
+                is MfpResult.Failure -> if (r.error is MfpError.Network) break else if (!retryable(r.error)) left.remove(id)
             }
         }
         persist(left)
         sent
     }
 
-    private suspend fun keep(id: String, body: JsonObject?) = mutex.withLock {
-        val map = pending().toMutableMap()
-        if (body != null) map[id] = body
-        persist(map)
+    private suspend fun waiting(id: String, body: JsonObject): MfpResult<SaveReceipt> {
+        val user = currentUser() ?: return MfpResult.Failure(MfpError.Unauthorized)
+        mutex.withLock { persist(pending() + (id to Pending(user, body))) }
+        return MfpResult.Success(SaveReceipt(synced = false))
     }
 
-    private suspend fun pending(): Map<String, JsonObject?> {
+    private suspend fun pending(): Map<String, Pending> {
         val text = cache.get(KEY) ?: return emptyMap()
         val obj = runCatching { Json.parseToJsonElement(text) as JsonObject }.getOrNull() ?: return emptyMap()
-        return obj.mapValues { it.value as? JsonObject }
+        return obj.mapNotNull { (id, value) ->
+            val entry = value as? JsonObject ?: return@mapNotNull null
+            val body = entry["body"] as? JsonObject
+                // Kept by an older build: the body itself, of whoever is signed in (the cache was never cleared then).
+                ?: return@mapNotNull id to Pending(LEGACY, JsonObject(entry - "familyId"))
+            val user = (entry["userId"] as? JsonPrimitive)?.contentOrNull ?: return@mapNotNull null
+            id to Pending(user, body)
+        }.toMap()
     }
 
-    private suspend fun persist(map: Map<String, JsonObject?>) =
-        cache.put(KEY, JsonObject(map.filterValues { it != null }.mapValues { it.value!! }).toString())
+    private suspend fun persist(map: Map<String, Pending>) =
+        cache.put(KEY, JsonObject(map.mapValues { (_, p) -> buildJsonObject { put("userId", p.userId); put("body", p.body) } }).toString())
 
-    private suspend fun body(s: CompletedSession): MfpResult<JsonObject> = when (val f = store.familyId()) {
-        is MfpResult.Failure -> f
-        is MfpResult.Success -> MfpResult.Success(body(f.value, s))
-    }
+    private class Pending(val userId: String, val body: JsonObject)
 
     companion object {
         const val NAME = "FinishWorkoutSession"
+        /** Kept when the session ends (DEC-445): see `SessionDataCleanup` in the app. */
         const val KEY = "health.pending-sessions"
+
+        private const val LEGACY = ""
+
+        /**
+         * Failures a later try may fix: no network, the session expired, the service failed, a concurrent write.
+         * A refusal of the body itself (validation, not found, forbidden) would come back the same.
+         */
+        fun retryable(e: MfpError): Boolean = when (e) {
+            is MfpError.Network, MfpError.Unauthorized, is MfpError.Server, is MfpError.Unknown -> true
+            is MfpError.Conflict -> e.code == "concurrent-update"
+            else -> false
+        }
+
+        private fun withFamily(familyId: String, body: JsonObject) = JsonObject(mapOf("familyId" to JsonPrimitive(familyId)) + body)
 
         private fun instant(i: Instant): String = i.truncatedTo(ChronoUnit.SECONDS).toString()
 
-        /** The FinishWorkoutSession body of a finished session (only the sets that were done, in order). */
-        fun body(familyId: String, s: CompletedSession): JsonObject {
+        /** The FinishWorkoutSession body with the family (as the service receives it). */
+        fun body(familyId: String, s: CompletedSession): JsonObject = withFamily(familyId, body(s))
+
+        /**
+         * The FinishWorkoutSession body of a finished session, without the family: every exercise, only the sets that
+         * were done, each with its own position and the instant it was logged (cr01 SAU-001, SAU-010), and the options
+         * of the summary (cr01 SAU-005).
+         */
+        fun body(s: CompletedSession): JsonObject {
             val finished = s.finishedAt ?: s.date.atTime(12, 0).toInstant(ZoneOffset.UTC)
             val started = s.startedAt?.takeIf { !it.isAfter(finished) } ?: finished.minus(s.durationMinutes.toLong(), ChronoUnit.MINUTES)
             val groups = HttpHealthStore.supersetNumbers(s.exercises.map { it.item.supersetGroup })
             return buildJsonObject {
-                put("familyId", familyId)
                 put("memberId", s.memberId)
                 put("sessionId", s.id)
                 put("workoutId", s.workoutId?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
@@ -104,12 +139,15 @@ class HttpSessionArchive(private val store: HttpHealthStore, private val cache: 
                                 put(
                                     "sets",
                                     JsonArray(
-                                        e.sets.take(20).mapIndexed { index, set ->
+                                        e.sets.take(20).mapIndexedNotNull { index, set ->
+                                            if (!set.done) return@mapIndexedNotNull null
                                             buildJsonObject {
                                                 put("setIndex", index)
                                                 set.reps?.takeIf { it > 0 }?.let { put("reps", it) }
                                                 set.durationSeconds?.takeIf { it > 0 }?.let { put("durationSeconds", it) }
                                                 set.loadKg?.let { put("loadKg", JsonPrimitive(HttpHealthStore.load(it))) }
+                                                // Sets logged before this field existed count at the end of the session.
+                                                put("completedAt", instant((set.completedAt ?: finished).coerceIn(started, finished)))
                                             }
                                         },
                                     ),
@@ -125,6 +163,13 @@ class HttpSessionArchive(private val store: HttpHealthStore, private val cache: 
                 s.note?.takeIf { it.isNotBlank() }?.let { put("note", it.take(500)) }
                 // Logged by a guardian for the dependent (RN-SAU-EXECUCAO-008).
                 if (s.loggedBy != s.memberId) put("recordedBy", s.loggedBy)
+                // RN-SAU-EXECUCAO-006: applied by the service with the session, atomically and once (cr01 SAU-005).
+                if (s.workoutId != null) {
+                    if (s.options.updateWorkout) put("updateWorkout", true)
+                    if (s.options.useTodayLoads) put("useTodayLoadsAsTargets", true)
+                } else {
+                    s.options.saveAsNewWorkout?.trim()?.takeIf { it.isNotEmpty() }?.let { put("saveAsNewWorkoutName", it.take(60).trim()) }
+                }
             }
         }
     }

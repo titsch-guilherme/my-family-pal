@@ -65,6 +65,12 @@ class HttpHealthStoreTest {
     private val calls = mutableListOf<Call>()
     private var offline = false
 
+    /** The status FinishWorkoutSession answers with (null: accepted). */
+    private var finishRefusal: HttpStatusCode? = null
+
+    /** The family read fails without network while the commands still go (contexts are read once). */
+    private var contextOffline = false
+
     private val context = """{"userId":"u-1","displayName":"Marina","family":{"familyId":"f-1","name":"Silva","memberId":"m-mar","kind":"adult","role":"member"},"guardianOf":[]}"""
     private var members = """{"items":[
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
@@ -80,6 +86,7 @@ class HttpHealthStoreTest {
         val path = request.url.encodedPath
         val name = path.substringAfterLast('/')
         val body = (request.body as? OutgoingContent.ByteArrayContent)?.bytes()?.decodeToString()?.let(Json::parseToJsonElement)
+        if (contextOffline && name == "GetMyContext") throw IOException("no network")
         if (path.startsWith("/api/health/")) {
             if (offline) throw IOException("no network")
             calls += Call(request, name, body)
@@ -88,6 +95,8 @@ class HttpHealthStoreTest {
         when {
             name == "GetMyContext" -> respond(context, HttpStatusCode.OK, json)
             name == "ListFamilyMembers" -> respond(members, HttpStatusCode.OK, json)
+            request.method == HttpMethod.Post && name == "FinishWorkoutSession" && finishRefusal != null ->
+                respond("""{"title":"Refused","status":${finishRefusal!!.value},"code":"x"}""", finishRefusal!!, headersOf(HttpHeaders.ContentType, "application/problem+json"))
             request.method == HttpMethod.Post && name == "CopyWorkout" ->
                 respond("""{"commandId":"c-1","status":"accepted","aggregateId":"w-9","result":{"workoutIds":["w-9"],"planId":null}}""", HttpStatusCode.OK, json)
             request.method == HttpMethod.Post -> respond("""{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""", HttpStatusCode.OK, json)
@@ -117,7 +126,10 @@ class HttpHealthStoreTest {
         override suspend fun get(key: String) = map[key]
         override suspend fun put(key: String, json: String) { map[key] = json }
         override suspend fun clear() = map.clear()
+        override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
     }
+
+    private var user: String? = "u-1"
 
     private fun command(name: String): Call = calls.last { it.name == name && it.request.method == HttpMethod.Post }
 
@@ -189,13 +201,13 @@ class HttpHealthStoreTest {
 
     @Test
     fun `B1 a finished session goes with FinishWorkoutSession, once, and waits offline`() = runTest {
-        val archive = HttpSessionArchive(store, cache)
+        val archive = HttpSessionArchive(store, cache) { user }
         val session = CompletedSession(
             id = "s-42", memberId = "m-theo", loggedBy = "m-mar", workoutId = "w-1", workoutName = "Pull 1", date = LocalDate.of(2026, 12, 8),
             durationMinutes = 38,
             exercises = listOf(
-                SessionExercise(item("pull-up", 3), listOf(SessionSet(reps = 8, loadKg = 0.0, done = true), SessionSet(reps = 6, done = true)), note = "boa"),
-                SessionExercise(item("dumbbell-fly", 3), listOf(SessionSet(reps = 10, loadKg = 12.5, done = true))),
+                SessionExercise(item("pull-up", 3), listOf(SessionSet(reps = 8, loadKg = 0.0, done = true, completedAt = Instant.parse("2026-12-08T11:25:00Z")), SessionSet(reps = 6, done = true, completedAt = Instant.parse("2026-12-08T11:30:00Z"))), note = "boa"),
+                SessionExercise(item("dumbbell-fly", 3), listOf(SessionSet(reps = 10, loadKg = 12.5, done = true, completedAt = Instant.parse("2026-12-08T11:40:00Z")))),
             ),
             note = "Treino leve",
             startedAt = Instant.parse("2026-12-08T11:20:00.123Z"),
@@ -216,6 +228,113 @@ class HttpHealthStoreTest {
         assertValid("FinishWorkoutSession")
         assertEquals(JsonNull, command("FinishWorkoutSession").body!!.jsonObject["workoutId"])
         assertEquals("s-43", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+    }
+
+    /** The fixed session of the shared fixture `codigo/contratos/health/fixtures` (cr01 SAU-017). */
+    private val fixtureSession = CompletedSession(
+        id = "S-FIXTURE-ANDROID", memberId = "guilherme", loggedBy = "guilherme", workoutId = null, workoutName = "Treino livre",
+        date = LocalDate.of(2026, 12, 8), durationMinutes = 40,
+        exercises = listOf(
+            SessionExercise(
+                item("barbell-bench-press").copy(restSeconds = 90, supersetGroup = null, note = null, name = ""),
+                listOf(
+                    SessionSet(reps = 10, loadKg = 60.0, done = true, completedAt = Instant.parse("2026-12-08T10:05:00Z")),
+                    SessionSet(reps = 10, loadKg = 60.0),
+                    SessionSet(reps = 8, loadKg = 62.5, done = true, completedAt = Instant.parse("2026-12-08T10:12:00Z")),
+                ),
+            ),
+            SessionExercise(
+                item("plank").copy(restSeconds = 60, supersetGroup = null, note = null, name = ""),
+                listOf(SessionSet(durationSeconds = 45, done = true, completedAt = Instant.parse("2026-12-08T10:20:00Z"))),
+            ),
+        ),
+        note = null,
+        startedAt = Instant.parse("2026-12-08T10:00:00Z"),
+        finishedAt = Instant.parse("2026-12-08T10:40:00Z"),
+    )
+
+    /** Same JSON value whatever the spelling of a number (60, 60.0, 6E+1). */
+    private fun canonical(e: JsonElement): Any? = when (e) {
+        is kotlinx.serialization.json.JsonObject -> e.mapValues { canonical(it.value) }
+        is kotlinx.serialization.json.JsonArray -> e.map(::canonical)
+        is JsonNull -> null
+        is JsonPrimitive -> if (e.isString) e.content else e.content.toBigDecimalOrNull()?.stripTrailingZeros() ?: e.content
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 the Finish body is the shared fixture the service accepts`() {
+        val file = java.io.File(ContractSchemas.root, "health/fixtures/FinishWorkoutSession.android.json")
+        val fixture = Json.parseToJsonElement(file.readText()).jsonObject["body"]!!.jsonObject
+        val body = HttpSessionArchive.body(fixtureSession)
+        assertEquals(
+            canonical(fixture), canonical(body),
+            "The body changed: if the service accepts the new one (rf-sau-execucao-contrato.test.ts), write it to ${file.path}",
+        )
+        assertTrue(ContractSchemas.commandErrors("health", "FinishWorkoutSession", HttpSessionArchive.body("f-1", fixtureSession)).isEmpty())
+    }
+
+    @Test
+    fun `cr01 SAU-001 SAU-010 only done sets go, each with its own position and when it was logged`() {
+        val sets = HttpSessionArchive.body(fixtureSession)["exercises"]!!.let { it as kotlinx.serialization.json.JsonArray }[0].jsonObject["sets"].toString()
+        assertTrue("\"setIndex\":0" in sets && "\"setIndex\":2" in sets && "\"setIndex\":1" !in sets, sets)
+        assertTrue("\"completedAt\":\"2026-12-08T10:12:00Z\"" in sets, sets)
+    }
+
+    @Test
+    fun `cr01 SAU-005 the options of the summary go in the Finish itself`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        val options = com.myfamilypal.feature.workouts.domain.session.SaveOptions(updateWorkout = true, useTodayLoads = true)
+        assertTrue(archive.save(fixtureSession.copy(id = "s-50", workoutId = "w-1", options = options)).ok().synced)
+        assertValid("FinishWorkoutSession")
+        val body = command("FinishWorkoutSession").body!!.jsonObject
+        assertEquals(JsonPrimitive(true), body["updateWorkout"])
+        assertEquals(JsonPrimitive(true), body["useTodayLoadsAsTargets"])
+        archive.save(fixtureSession.copy(id = "s-51", options = com.myfamilypal.feature.workouts.domain.session.SaveOptions(saveAsNewWorkout = " Peito leve "))).ok()
+        assertEquals(JsonPrimitive("Peito leve"), command("FinishWorkoutSession").body!!.jsonObject["saveAsNewWorkoutName"])
+        assertTrue(calls.none { it.name == "UpdateWorkout" || it.name == "CreateWorkout" })
+    }
+
+    @Test
+    fun `cr01 SAU-004 a session saved before the family was read waits with its body`() = runTest {
+        contextOffline = true
+        val archive = HttpSessionArchive(store, cache) { user }
+        assertFalse(archive.save(fixtureSession).ok().synced)
+        contextOffline = false
+        assertEquals(1, archive.flush(), "sent once the family is read")
+        assertValid("FinishWorkoutSession")
+        assertEquals(0, archive.flush())
+    }
+
+    @Test
+    fun `cr01 SAU-004 the queue keeps a session the service could not take now and drops one it refused`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        finishRefusal = HttpStatusCode.ServiceUnavailable
+        assertFalse(archive.save(fixtureSession).ok().synced, "a failure of the service waits")
+        assertEquals(0, archive.flush())
+        finishRefusal = HttpStatusCode.UnprocessableEntity
+        assertEquals(0, archive.flush(), "a refusal of the body itself would come back the same")
+        finishRefusal = null
+        assertEquals(0, archive.flush(), "and left the queue")
+    }
+
+    @Test
+    fun `DEC-445 another account on the device does not send the queue, its owner does`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        offline = true
+        assertFalse(archive.save(fixtureSession).ok().synced)
+        offline = false
+        user = "u-2"
+        assertEquals(0, archive.flush())
+        user = "u-1"
+        assertEquals(1, archive.flush())
+    }
+
+    @Test
+    fun `cr01 SAU-004 a queue kept by an older build is still sent`() = runTest {
+        cache.put(HttpSessionArchive.KEY, """{"s-old":${HttpSessionArchive.body("f-1", fixtureSession.copy(id = "s-old"))}}""")
+        val archive = HttpSessionArchive(store, cache) { user }
+        assertEquals(1, archive.flush())
+        assertEquals("s-old", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
     }
 
     @Test

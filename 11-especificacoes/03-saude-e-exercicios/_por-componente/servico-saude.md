@@ -41,7 +41,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 20 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/servico-saude.md) | implementada | pronta |  |
 | 21 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/servico-saude.md) | implementada | pronta |  |
 | 22 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/servico-saude.md) | implementada | pronta |  |
-| 23 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | implementada | pronta |  |
+| 23 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | a atualizar | pronta |  |
 | 24 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/servico-saude.md) | implementada | pronta |  |
 | 25 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/servico-saude.md) | implementada | pronta |  |
 | 26 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/servico-saude.md) | implementada | pronta |  |
@@ -49,7 +49,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 28 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/servico-saude.md) | implementada | pronta |  |
 | 29 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/servico-saude.md) | implementada | pronta |  |
 | 30 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/servico-saude.md) | implementada | pronta |  |
-| 31 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/servico-saude.md) | implementada | pronta |  |
+| 31 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/servico-saude.md) | a atualizar | pronta |  |
 | 32 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/servico-saude.md) | implementada | pronta |  |
 | 33 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/servico-saude.md) | implementada | pronta |  |
 | 34 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/servico-saude.md) | implementada | pronta |  |
