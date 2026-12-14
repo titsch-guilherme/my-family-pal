@@ -61,6 +61,7 @@ onFlowComplete:
     env:
       ATUAL: "Família de Lia"
       NOVO: "Casa Teste"
+- takeScreenshot: ${PLAT}-e2e-02-renomear
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Casa Teste"
