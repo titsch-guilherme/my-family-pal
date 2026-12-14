@@ -139,18 +139,16 @@ export function WeekPage() {
   } else {
     body = (
       <>
-        {past ? null : (
-          <ChipGroup label={t.menu.day} single className="mfp-nutri-chips">
-            {weekDays(weekStart).map((d) => (
-              <Chip key={d} mode="radio" selected={d === day} onClick={() => go(weekStart, d)}>
-                {dayChip(d)}
-              </Chip>
-            ))}
-          </ChipGroup>
-        )}
+        <ChipGroup label={t.menu.day} single className="mfp-nutri-chips">
+          {weekDays(weekStart).map((d) => (
+            <Chip key={d} mode="radio" selected={d === day} onClick={() => go(weekStart, d)}>
+              {dayChip(d)}
+            </Chip>
+          ))}
+        </ChipGroup>
         {past ? (
-          // A past week is for consulting what was served: the meals, without the day chips and the coverage (prototype
-          // Cardapio, `semanaPassada`; picking another day of a past week goes to the prototype sync list).
+          // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
+          // (prototype Cardapio, `semanaPassada`, r11 / DEC-337).
           <div className="mfp-nutri-stack">
             {dayMeals.length === 0 ? <p className="mfp-nutri-note">{t.menu.noMealsDay}</p> : null}
             {dayMeals.map((m) => (
@@ -312,7 +310,7 @@ function GenerateSheet(props: {
 }) {
   const { context, menu } = props;
   const [lateSnack, setLateSnack] = useState(menu?.includeLateSnack ?? false);
-  const [replaceIt, setReplaceIt] = useState(false);
+  const [replaceIt, setReplaceIt] = useState(true);
   const restrictions = useRestrictions(props.open ? context : null, context.members.map((m) => m.memberId));
   // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects.
   const loaded = (restrictions.data ?? []).some((r) => r.diet || r.excludedAllergens.length > 0);
