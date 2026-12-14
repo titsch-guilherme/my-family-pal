@@ -3,6 +3,7 @@
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
 import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
@@ -16,7 +17,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { alarm, lambdaAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
@@ -193,6 +194,8 @@ export class IdentidadeFamiliaStack extends Stack {
       REDIRECT_URIS: config.auth.callbacks.web.join(','),
       ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
     });
+    // A failing token handler signs every web-app user out on a full page load (TRV-017).
+    lambdaAlarms(this, props.alarms, 'TokenHandlerAlarms', tokenHandler, `${SERVICE}-tokenhandler`);
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
     for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
@@ -220,6 +223,14 @@ export class IdentidadeFamiliaStack extends Stack {
         300,
       );
       props.writeTable.grantReadWriteData(purge);
+      // Once a day, so the error rate of lambdaAlarms (5 invocations at least) never applies: any failed run alarms.
+      alarm(this, props.alarms, 'TestAccountPurgeErrors', 'medium', 'Lambda test account purge: a daily run failed.', {
+        alarmName: `lambda-${SERVICE}-testaccountpurge-errors`,
+        metric: purge.metricErrors({ period: Duration.days(1), statistic: 'Sum' }),
+        threshold: 0,
+        evaluationPeriods: 1,
+        comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+      });
       props.key.grantEncrypt(purge);
       grantTestAccounts(purge);
       new events.Rule(this, 'TestAccountPurgeSchedule', {
