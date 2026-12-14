@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T03:14:24Z",
-  "commit": "2eb9da12abe523ab0c591d8e468827ac2c9d3aa7",
+  "gerado_em": "2026-12-14T12:17:15Z",
+  "commit": "d4a3490ecbb6ebd264f03b3d26e9a21540406221",
   "itens": [
     {
       "grupo": "PROD",
@@ -53,7 +53,7 @@
       "modulo": "01-identidade-e-familia (capacidades autenticacao-google e gestao-de-familia, tela PerfilAdulto)",
       "origem": "Pedido do responsável (2026-12-14, project chat)",
       "data": "2026-12-14",
-      "descricao": "**Área \"zona de perigo\" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram \"Excluir conta\" (`RF-IDF-AUTH-010`) e \"Sair da família\" (`RF-IDF-FAMILIA-008`). O pedido cita \"excluir família\", que hoje não existe como ação própria: a família só some quando o último administrador exclui a conta (estado `ExcluirContaUltimoAdmin`). A rodada decide se a zona ganha também uma ação \"Excluir família\" para o administrador. Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual",
+      "descricao": "**Área \"zona de perigo\" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram \"Excluir conta\" (`RF-IDF-AUTH-010`) e \"Sair da família\" (`RF-IDF-FAMILIA-008`). O pedido citava \"excluir família\", que não existe como ação própria (a família só some quando o último administrador exclui a conta, estado `ExcluirContaUltimoAdmin`). **Decidido pelo responsável em 2026-12-14:** a zona fica só com as ações que já existem; não se cria a ação \"Excluir família\". Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual",
       "estado": "proposto",
       "estado_texto": "proposto; entra na próxima rodada do módulo 01",
       "links": [
@@ -65,7 +65,7 @@
       "criterio": "",
       "notas": [],
       "chave": "BKL:BL-IDF-PERFIL-01",
-      "hash": "10c07908c65452e8"
+      "hash": "be1fc7b4f1efd5f8"
     },
     {
       "grupo": "PROD",
@@ -129,6 +129,27 @@
       ],
       "chave": "BKL:EP-10.5",
       "hash": "073791416e3e0060"
+    },
+    {
+      "grupo": "CAP",
+      "id": "BL-IDF-AUTH-04",
+      "titulo": "Entrar com Apple (Sign in with Apple)",
+      "modulo": "01-identidade-e-familia (autenticacao-google)",
+      "origem": "Aberto em 2026-12-14. A Diretriz 4.8, conferida em 2026-12-14, pede um login equivalente que limite os dados a nome e e-mail, **deixe a pessoa esconder o e-mail** e não rastreie para anúncios. O e-mail e senha próprio atende o primeiro e o terceiro; o segundo depende de leitura do revisor (ver [RISCO-001](../../../../08-governanca/riscos/README.md)). Decidir antes da primeira submissão (PQ-221)",
+      "data": "2026-12-14",
+      "descricao": "Entrar com Apple (Sign in with Apple)",
+      "estado": "proposto",
+      "estado_texto": "fora do escopo atual (capacidade futura)",
+      "links": [
+        [
+          "01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/README.md",
+          44
+        ]
+      ],
+      "criterio": "",
+      "notas": [],
+      "chave": "BKL:BL-IDF-AUTH-04",
+      "hash": "6105b119a5ae548f"
     },
     {
       "grupo": "CAP",
@@ -258,52 +279,10 @@
     },
     {
       "grupo": "CAP",
-      "id": "BL-IDF-AUTH-01",
-      "titulo": "Criar usuário com e-mail e senha",
-      "modulo": "01-identidade-e-familia (autenticacao-google)",
-      "origem": "Mitigar a Diretriz 4.8 da App Store (app que oferece só login de terceiro pode precisar de login equivalente com proteção de privacidade). Hoje o login só com Google (`RN-IDF-AUTH-001`) segue como invariante da fase",
-      "data": "",
-      "descricao": "Criar usuário com e-mail e senha",
-      "estado": "proposto",
-      "estado_texto": "fora do escopo atual (capacidade futura)",
-      "links": [
-        [
-          "01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/README.md",
-          41
-        ]
-      ],
-      "criterio": "",
-      "notas": [],
-      "chave": "BKL:BL-IDF-AUTH-01",
-      "hash": "3583cbf72a1b7ef4"
-    },
-    {
-      "grupo": "CAP",
-      "id": "BL-IDF-AUTH-02",
-      "titulo": "Vincular uma conta Google a um usuário existente",
-      "modulo": "01-identidade-e-familia (autenticacao-google)",
-      "origem": "Mesmo motivo; permite a quem já tem usuário com e-mail e senha usar o Google depois",
-      "data": "",
-      "descricao": "Vincular uma conta Google a um usuário existente",
-      "estado": "proposto",
-      "estado_texto": "fora do escopo atual (capacidade futura)",
-      "links": [
-        [
-          "01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/README.md",
-          42
-        ]
-      ],
-      "criterio": "",
-      "notas": [],
-      "chave": "BKL:BL-IDF-AUTH-02",
-      "hash": "36c49d8d79ad0708"
-    },
-    {
-      "grupo": "CAP",
       "id": "BL-IDF-AUTH-03",
       "titulo": "Criar senha para usuário autenticado via Google",
       "modulo": "01-identidade-e-familia (autenticacao-google)",
-      "origem": "Mesmo motivo; dá a quem entrou só com Google um meio de login próprio",
+      "origem": "Continua no backlog. Dá a quem entrou só com Google um meio de login próprio",
       "data": "",
       "descricao": "Criar senha para usuário autenticado via Google",
       "estado": "proposto",
@@ -385,14 +364,14 @@
     {
       "grupo": "REV07",
       "id": "EP-14.1",
-      "titulo": "Criar usuário com e-mail e senha (Cognito) em todas as plataformas",
+      "titulo": "Criar senha para usuário autenticado via Google",
       "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059; RISCO-001",
+      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059",
       "data": "2026-12-07",
-      "descricao": "Criar usuário com e-mail e senha (Cognito) em todas as plataformas",
+      "descricao": "Criar senha para usuário autenticado via Google",
       "criterio": "",
-      "estado": "a fazer",
-      "estado_texto": "situação do épico: a fazer",
+      "estado": "em progresso",
+      "estado_texto": "situação do épico: em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
       "notas": [
         "Mesmo pedido que BL-IDF-AUTH-01 (capacidade futura da autenticação)."
       ],
@@ -403,19 +382,19 @@
         ]
       ],
       "chave": "BKL:EP-14.1",
-      "hash": "f2d251f0b5e42686"
+      "hash": "af6dead200d5c9c3"
     },
     {
       "grupo": "REV07",
       "id": "EP-14.2",
-      "titulo": "Vincular conta Google a usuário existente",
+      "titulo": "Entrar com Apple (Sign in with Apple), BL-IDF-AUTH-04",
       "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059",
+      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); RISCO-001; PQ-221; ADR-0071, seção 8",
       "data": "2026-12-07",
-      "descricao": "Vincular conta Google a usuário existente",
+      "descricao": "Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04`",
       "criterio": "",
-      "estado": "a fazer",
-      "estado_texto": "situação do épico: a fazer",
+      "estado": "em progresso",
+      "estado_texto": "situação do épico: em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs; falta: criar senha para quem entrou com Google; Sign in with Apple",
       "notas": [
         "Mesmo pedido que BL-IDF-AUTH-02."
       ],
@@ -426,51 +405,7 @@
         ]
       ],
       "chave": "BKL:EP-14.2",
-      "hash": "4957322831f18ecd"
-    },
-    {
-      "grupo": "REV07",
-      "id": "EP-14.3",
-      "titulo": "Criar senha para usuário autenticado via Google",
-      "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059",
-      "data": "2026-12-07",
-      "descricao": "Criar senha para usuário autenticado via Google",
-      "criterio": "",
-      "estado": "a fazer",
-      "estado_texto": "situação do épico: a fazer",
-      "notas": [
-        "Mesmo pedido que BL-IDF-AUTH-03."
-      ],
-      "links": [
-        [
-          "08-governanca/backlog/README.md",
-          304
-        ]
-      ],
-      "chave": "BKL:EP-14.3",
-      "hash": "83f63d69a1b87248"
-    },
-    {
-      "grupo": "REV07",
-      "id": "EP-14.4",
-      "titulo": "Rever RF-IDF-AUTH-003 (\"login só Google\") e as telas de login com o login equivalente",
-      "modulo": "01-identidade-e-familia",
-      "origem": "EP-14 Autenticação com e-mail e senha (mitigação da Diretriz 4.8); PQ-059; RISCO-001",
-      "data": "2026-12-07",
-      "descricao": "Rever `RF-IDF-AUTH-003` (\"login só Google\") e as telas de login com o login equivalente",
-      "criterio": "",
-      "estado": "a fazer",
-      "estado_texto": "situação do épico: a fazer",
-      "notas": [],
-      "links": [
-        [
-          "08-governanca/backlog/README.md",
-          305
-        ]
-      ],
-      "chave": "BKL:EP-14.4",
-      "hash": "cb41eefaf2ecbc48"
+      "hash": "7c2f93b5c5c1fd16"
     },
     {
       "grupo": "REV07",
