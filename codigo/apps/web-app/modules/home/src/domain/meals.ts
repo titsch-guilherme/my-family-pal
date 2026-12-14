@@ -1,7 +1,8 @@
 // RN-INI-RESUMO-003: meal windows by the device's local time and the next meal of the family menu.
 // Breakfast 4:01-11:00, lunch 11:01-14:00, afternoon snack 14:01-17:00, dinner 17:01-22:00, late-night snack
 // 22:01-4:00. The next meal is the one of the current window; if today's menu does not have it, the next one it has
-// (moving on to tomorrow after the last). From midnight to 4:00 the late-night snack is still the previous evening's.
+// (moving on to tomorrow after the last). From midnight to 4:00 the late-night snack is still the previous evening's
+// (suggestion INI-P-11, awaiting the owner).
 
 import { addDays, localDate, minuteOfDay } from './calendar.ts';
 

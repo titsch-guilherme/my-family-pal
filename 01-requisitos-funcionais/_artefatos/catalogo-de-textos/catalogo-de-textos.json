@@ -977,7 +977,10 @@
         "ios:menu",
         "web:shell",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
@@ -990,7 +993,10 @@
         "ios:app",
         "ios:workouts",
         "web:shell",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:workouts": "workouts_title"
@@ -10237,7 +10243,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.refreshed": {
@@ -10247,7 +10256,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineShowing": {
@@ -10276,7 +10288,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineAction": {

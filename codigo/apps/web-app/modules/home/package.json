@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Remote do web-app: Painel do dia da família (RF 05-design/_arquivo/0-prototipo-inicial (Main)).",
+  "description": "Remote do web-app: Início (07-inicio, tela aprovada inicio/Inicio).",
   "scripts": {
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production",

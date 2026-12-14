@@ -9,6 +9,8 @@ export const PT_BR = {
   },
   nav: {
     home: 'Início',
+    menu: 'Alimentação',
+    workouts: 'Saúde',
     assistant: 'Assistente',
     family: 'Família',
     foods: 'Alimentos',
@@ -56,7 +58,10 @@ export const PT_BR = {
   },
   data: {
     refresh: 'Atualizar',
+    refreshing: 'Atualizando',
+    refreshed: 'Atualizado',
     offlineShowing: (time: string) => `Sem conexão, mostrando dados de ${time}`,
+    offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
     offlineAction: 'Sem conexão. Tente quando estiver online',
   },
   nutrition: {
@@ -83,6 +88,8 @@ export const EN_US: Texts = {
   },
   nav: {
     home: 'Home',
+    menu: 'Food',
+    workouts: 'Health',
     assistant: 'Assistant',
     family: 'Family',
     foods: 'Foods',
@@ -130,7 +137,10 @@ export const EN_US: Texts = {
   },
   data: {
     refresh: 'Refresh',
+    refreshing: 'Refreshing',
+    refreshed: 'Updated',
     offlineShowing: (time: string) => `Offline, showing data from ${time}`,
+    offlinePull: (time: string) => `Offline. Data is from ${time}`,
     offlineAction: "Offline. Try again when you're online",
   },
   nutrition: {

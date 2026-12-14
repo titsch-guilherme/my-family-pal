@@ -135,12 +135,12 @@ describe('RF-INI-RESUMO-004 Próximo treino de quem está usando', () => {
 });
 
 describe('RF-INI-PASSOS-001 e -002 Primeiros passos', () => {
-  const fresh = { isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0 };
+  const fresh = { isAdmin: true, otherMembers: 0, recipes: 0, ownWorkouts: 0, ownConversations: 0, assistantLaunched: true };
   it('[RF-INI-PASSOS-001] C01 Família recém-criada: quatro passos, na ordem', () => {
     expect(firstSteps(fresh, false)?.map((s) => s.id)).toEqual(['add-members', 'first-recipe', 'first-workout', 'talk-to-assistant']);
   });
   it('[RF-INI-PASSOS-001] C03 Membro que entra numa família já organizada não vê os primeiros passos', () => {
-    expect(firstSteps({ isAdmin: false, otherMembers: 2, recipes: 5, ownWorkouts: 1, ownConversations: 1 }, false)).toBeNull();
+    expect(firstSteps({ isAdmin: false, otherMembers: 2, recipes: 5, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true }, false)).toBeNull();
     // Without admin rights "Adicionar membros" is not a step (RN-INI-PASSOS-001).
     expect(firstSteps({ ...fresh, isAdmin: false }, false)?.map((s) => s.id)).toEqual(['first-recipe', 'first-workout', 'talk-to-assistant']);
   });
@@ -149,7 +149,13 @@ describe('RF-INI-PASSOS-001 e -002 Primeiros passos', () => {
     expect(steps.filter((s) => s.done).map((s) => s.id)).toEqual(['first-recipe', 'first-workout']);
   });
   it('[RF-INI-PASSOS-002] C03 Todos os passos concluídos: a área some', () => {
-    expect(firstSteps({ isAdmin: true, otherMembers: 1, recipes: 1, ownWorkouts: 1, ownConversations: 1 }, false)).toBeNull();
+    expect(firstSteps({ isAdmin: true, otherMembers: 1, recipes: 1, ownWorkouts: 1, ownConversations: 1, assistantLaunched: true }, false)).toBeNull();
+  });
+  it('[RF-INI-RESUMO-006] C01 sem o Assistente lançado, o passo do assistente não aparece', () => {
+    expect(firstSteps({ ...fresh, assistantLaunched: false }, false)?.map((s) => s.id)).toEqual(['add-members', 'first-recipe', 'first-workout']);
+    // INI-P-10: while QRY-ListConversations is not served, the step is not done.
+    const { ownConversations: _unknown, ...noConversations } = fresh;
+    expect(firstSteps(noConversations, false)?.at(-1)).toEqual({ id: 'talk-to-assistant', done: false });
   });
   it('[RF-INI-PASSOS-003] C01 Dispensar esconde a área', () => {
     expect(firstSteps(fresh, true)).toBeNull();

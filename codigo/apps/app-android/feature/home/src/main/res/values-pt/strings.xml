@@ -5,6 +5,8 @@
     <string name="home_error">Não foi possível carregar. Tente de novo em instantes.</string>
 
     <string name="home_title">Início</string>
+    <string name="nav_menu">Alimentação</string>
+    <string name="nav_workouts">Saúde</string>
     <string name="nav_assistant">Assistente</string>
     <string name="nav_family">Família</string>
     <string name="home_account">Conta</string>
@@ -23,7 +25,10 @@
     <string name="nav_menu_section">Cardápio</string>
 
     <string name="data_refresh">Atualizar</string>
+    <string name="data_refreshing">Atualizando</string>
+    <string name="data_refreshed">Atualizado</string>
     <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
+    <string name="data_offline_pull">Sem conexão. Os dados são de %1$s</string>
     <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
 
     <string name="nutrition_breakfast">Café da manhã</string>
