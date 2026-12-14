@@ -13,7 +13,14 @@
       "RF-BKO-API-005"
     ],
     "status": "proposto",
-    "mirrorOf": "QRY-GetMemberMacroTargets"
+    "mirrorOf": "QRY-GetMemberMacroTargets",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [

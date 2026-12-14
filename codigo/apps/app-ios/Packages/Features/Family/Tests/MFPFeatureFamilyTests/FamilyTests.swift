@@ -44,6 +44,15 @@ struct World {
         await #expect(throws: FamilyError.invalidName) { _ = try await w.useCases.createFamily(name: "   ") }
     }
 
+    @Test("[RF-IDF-FAMILIA-001] o limite de 60 conta unidades UTF-16, como o serviço (cr01 IDF-011)")
+    func nameLimitCountsUTF16() {
+        let family = "👨‍👩‍👧"  // 1 grapheme, 8 UTF-16 units
+        #expect(FamilyRules.isValidName(String(repeating: "a", count: 60)))
+        #expect(!FamilyRules.isValidName(String(repeating: "a", count: 61)))
+        #expect(!FamilyRules.isValidName(String(repeating: "a", count: 53) + family))
+        #expect(FamilyRules.isValidName(String(repeating: "a", count: 52) + family))
+    }
+
     @Test("[RF-IDF-FAMILIA-001] quem já tem família vai para o início; sem conta, para os termos")
     func createRedirects() async {
         let w = World()
@@ -303,8 +312,11 @@ struct World {
         lagging.reads = reads
         let useCases = FamilyUseCases(gateway: lagging)
         let model = MemberModel(memberId: "m-marina1", useCases: useCases, flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        // The waits pass at once and are written down: the test follows the reloads, not the clock.
+        let waits = Waits()
+        model.settleSleep = { await waits.add($0) }
         await model.refresh()
+        let start = await reads.count
         #expect(await model.changeRole(.admin))
         // A read that still has the old role is shown with the new one.
         await model.refresh()
@@ -315,11 +327,12 @@ struct World {
         await list.refresh()
         #expect(list.state.value?.members.first { $0.memberId == "m-marina1" }?.role == .admin)
         #expect(list.state.value?.family.adminMemberIds.contains("m-marina1") == true)
-        // The reloads after the write stop after the last wait, even with the read model still behind.
-        try await Task.sleep(for: .milliseconds(300))
-        let asked = await reads.count
-        try await Task.sleep(for: .milliseconds(150))
-        #expect(await reads.count == asked)
+        // The reloads after the write stop after the last wait, even with the read model still behind: the four
+        // waits of the backoff, one reload after each, and nothing after.
+        await model.settling?.value
+        #expect(await waits.all == [.seconds(1), .seconds(2), .seconds(4), .seconds(8)])
+        // Six reads since the write: one after each wait, the reload the test asked of the profile and the list's.
+        #expect(await reads.count == start + 6)
         #expect(w.flash.awaitingChanges)
         // The read model catches up: the read confirms the change and nothing is left waiting.
         let familyId = try #require(model.state.value?.data.viewer.familyId)
@@ -336,12 +349,14 @@ struct World {
         let reads = Counter()
         counting.reads = reads
         let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: counting), flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        let waits = Waits()
+        model.settleSleep = { await waits.add($0) }
         await model.refresh()
         let before = await reads.count
         #expect(await model.changeRole(.admin))
-        try await Task.sleep(for: .milliseconds(300))
+        await model.settling?.value
         // One reload after the first wait: it shows the role, so the three others never run.
+        #expect(await waits.all == [.seconds(1)])
         #expect(await reads.count == before + 1)
         #expect(!w.flash.awaitingChanges)
     }
@@ -356,11 +371,14 @@ struct World {
         var lagging = LaggingRenameGateway(base: w.gateway)
         lagging.lateConvert = late
         let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(50), count: 4)
+        // The first wait is held until the test has looked at the screen; the others pass at once.
+        let gate = Gate()
+        model.settleSleep = { _ in await gate.pass() }
         await model.refresh()
         await model.convertToAdult()
         #expect(model.state.value?.member.kind == .dependent)
-        for _ in 0..<100 where model.state.value?.member.kind != .adult { try await Task.sleep(for: .milliseconds(20)) }
+        await gate.open()
+        await model.settling?.value
         #expect(model.state.value?.member.kind == .adult)
     }
 
@@ -518,6 +536,31 @@ struct World {
         #expect(await w.gateway.families[created ?? ""] == nil)
     }
 
+    // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
+    @Test("[RF-IDF-CONVITE-013] C01 convite cancelado durante a troca: o único adulto continua na família atual")
+    func switchKeepsFamilyWhenInviteIsGone() async throws {
+        let w = World("u-casey")
+        let created = try await w.useCases.createFamily(name: "Família de Casey")
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        guard case .otherFamily(_, _, _, true) = model.state else { Issue.record("esperava outra família, único adulto"); return }
+        let invite = try #require(await w.gateway.families["f-1"]?.invites.first { $0.token == FakeFamilyGateway.pedroToken })
+        invite.status = "revoked"
+        await model.switchAndAccept()
+        #expect(model.state == .unavailable)
+        #expect(!model.accepted)
+        #expect(await w.gateway.families[created] != nil)
+        #expect(await w.gateway.familyId(ofUser: "u-casey") == created)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] o corpo do AcceptInvite só leva leaveCurrentFamily na troca")
+    func acceptInviteBody() throws {
+        let plain = String(data: try JSONEncoder().encode(AcceptInviteBody(inviteToken: "t", leaveCurrentFamily: nil)), encoding: .utf8)
+        #expect(plain == #"{"inviteToken":"t"}"#)
+        let switching = try JSONSerialization.jsonObject(with: JSONEncoder().encode(AcceptInviteBody(inviteToken: "t", leaveCurrentFamily: true))) as? [String: Any]
+        #expect(switching?["leaveCurrentFamily"] as? Bool == true)
+    }
+
     @Test("[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado")
     func blocked() async throws {
         let w = World()
@@ -610,6 +653,27 @@ private actor LateCommand {
     }
 }
 
+/// Writes down the waits between reloads, which pass at once.
+private actor Waits {
+    private(set) var all: [Duration] = []
+    func add(_ wait: Duration) { all.append(wait) }
+}
+
+/// Holds whoever passes until it is opened.
+private actor Gate {
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+    func pass() async {
+        if isOpen { return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+}
+
 /// Counts the reads of the member list.
 private actor Counter {
     private(set) var count = 0
@@ -659,7 +723,7 @@ private struct LaggingRenameGateway: FamilyGateway {
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.renewInvite(familyId, memberId: memberId) }
     func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.createAccountLinkInvite(familyId, memberId: memberId) }
     func revokeInvite(_ familyId: String, inviteId: String) async throws { try await base.revokeInvite(familyId, inviteId: inviteId) }
-    func acceptInvite(token: String) async throws { try await base.acceptInvite(token: token) }
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try await base.registerUserAccount(termsVersion: termsVersion) }
     func deleteUserAccount() async throws { try await base.deleteUserAccount() }
 }

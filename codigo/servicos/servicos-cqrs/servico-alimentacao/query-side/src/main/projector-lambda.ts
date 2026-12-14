@@ -3,10 +3,11 @@ import { createProjectorHandler } from '../adapters/inbound/sqs/projector-handle
 import { SERVICE_NAME } from '../service-info.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
+import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 
 // Projector Lambda entry point (SQS -> `-read` table). Its own IAM role: read/write on `-read`, read on `-write`.
 // JSON logs and EMF metrics of the service kit (padroes-obrigatorios §1 and §6): no payload, no exception message.
-const config = loadConfig(process.env);
+const config = loadConfig(await resolveSecretVariables(process.env));
 const container = await createContainer(config);
 const worker = createWorker({
   service: `${SERVICE_NAME}-projector`,

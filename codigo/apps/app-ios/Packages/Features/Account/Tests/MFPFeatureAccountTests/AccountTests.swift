@@ -28,6 +28,20 @@ import MFPAuthFakes
         #expect(AccountRules.startDestination(current) == .createFamily)
     }
 
+    // cr01 IDF-003: the service says which version is in force; this build's constant is only a fallback.
+    @Test("[RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço")
+    func servedTermsVersion() async throws {
+        let served = "terms-0.2+privacy-0.2"
+        let context = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: currentTermsVersion, currentTermsVersion: served)
+        #expect(AccountRules.startDestination(context) == .terms)
+        let gateway = FakeAccountGateway(context: context)
+        try await AccountUseCases(gateway: gateway).acceptTerms()
+        #expect(await gateway.acceptedVersion == served)
+        #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
+        #expect(AccountRules.termsInForce(nil) == currentTermsVersion)
+        #expect(AccountRules.termsInForce(noFamily) == currentTermsVersion)
+    }
+
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
     func acceptWaitsForTheReadModel() async throws {
         // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.

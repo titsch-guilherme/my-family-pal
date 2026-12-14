@@ -1,3 +1,4 @@
+import LEGAL from '@mfp/contracts/legal/legal-versions.json' with { type: 'json' };
 export type StoreKind = 'memory' | 'dynamodb';
 
 export interface Config {
@@ -12,6 +13,11 @@ export interface Config {
   readonly pseudonymSecret: string | undefined;
   /** Command side's table, read by the projector (`WRITE_TABLE_NAME`, injected by the IaC). */
   readonly writeTableName: string | undefined;
+  /**
+   * Terms of Use / Privacy Policy version in force (RN-IDF-AUTH-011), the same one the command side accepts in
+   * RegisterUserAccount (`TERMS_VERSION`, default `legal-versions.json`). GetMyContext returns it so the apps decide by it.
+   */
+  readonly termsVersion: string;
   /** Origin of invite links (RN-IDF-CONVITE-006), the same as the command side's. */
   readonly inviteBaseUrl: string;
   /** Invite token decryption (ADR-0041): `kms` in AWS, `local` only in local/test. */
@@ -55,6 +61,7 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
     writeTableName,
+    termsVersion: vars.TERMS_VERSION ?? LEGAL.acceptanceVersion,
     inviteBaseUrl: vars.INVITE_BASE_URL ?? INVITE_ORIGINS[env] ?? INVITE_ORIGINS.dev ?? '',
     ...tokenCipherConfig(vars, local),
   };

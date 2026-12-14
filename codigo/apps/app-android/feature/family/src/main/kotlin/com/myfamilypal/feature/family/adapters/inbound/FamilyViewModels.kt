@@ -733,8 +733,8 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun switchAndAccept() {
         val t = token ?: return
-        val current = (state.value as? State.OtherFamily)?.data?.viewer?.familyId ?: return
-        act({ useCases.switchFamilyAndAccept(current, t) }, onFailure = ::handle) {
+        if (state.value !is State.OtherFamily) return
+        act({ useCases.switchFamilyAndAccept(t) }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

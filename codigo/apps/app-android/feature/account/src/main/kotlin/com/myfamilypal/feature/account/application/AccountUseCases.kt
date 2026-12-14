@@ -3,7 +3,6 @@ package com.myfamilypal.feature.account.application
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.account.domain.AccountRules
-import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.account.domain.StartDestination
 import kotlinx.coroutines.delay
 
@@ -27,11 +26,13 @@ class AccountUseCases(
      * has the account, then go on anyway.
      */
     suspend fun acceptTerms(): MfpResult<Unit> {
-        val r = gateway.registerUserAccount(CURRENT_TERMS_VERSION)
+        val before = (gateway.getMyContext() as? MfpResult.Success)?.value
+        val accepted = AccountRules.termsInForce(before)
+        val r = gateway.registerUserAccount(accepted)
         if (r is MfpResult.Failure) return r
         for (pause in ACCOUNT_SETTLE_DELAYS_MS) {
             val now = gateway.getMyContext()
-            if (now is MfpResult.Success && now.value?.let { (it.termsAcceptedVersion ?: CURRENT_TERMS_VERSION) == CURRENT_TERMS_VERSION } == true) break
+            if (now is MfpResult.Success && now.value?.let { (it.termsAcceptedVersion ?: accepted) == accepted } == true) break
             wait(pause)
         }
         return r

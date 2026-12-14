@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-004
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 44046be02af5b901
-atualizado: 2026-12-13
+base: 8b5d7375997ed7ad
+atualizado: 2026-12-14
 ---
 
 # RF-IA-FERRAMENTAS-004 · api-agente — Ferramentas visíveis conforme o papel do usuário
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Membro não vê ferramentas de administrador` | `aafc428ac713758d` |
 | Cenário | `Mudança de papel durante a conversa` | `c1f0e526ec26d69e` |
 | RN | `RN-IA-FERRAMENTAS-004` | `f709521a3ca53840` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-004` (7885cfd2→72f7852e) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

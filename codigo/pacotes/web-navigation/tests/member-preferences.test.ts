@@ -117,4 +117,91 @@ describe('ADR-0070 preferências do membro no web-app', () => {
     expect(b.saved).toEqual([]);
     expect(getMemberPreferences().preferences.homeShortcuts).toBeUndefined();
   });
+
+  describe('mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01)', () => {
+    const memoryStorage = () => {
+      const data = new Map<string, string>();
+      return {
+        data,
+        getItem: (k: string) => data.get(k) ?? null,
+        setItem: (k: string, v: string) => void data.set(k, v),
+        removeItem: (k: string) => void data.delete(k),
+      };
+    };
+
+    it('[RF-APP-NAV-010] C01 recarregar logo depois de salvar mantém a nova ordem e a reenvia', async () => {
+      const storage = memoryStorage();
+      // The service has not answered yet when the page reloads.
+      const slow: PreferencesBackend = { load: async () => ({ dismissedNotices: [] }), save: () => new Promise<void>(() => undefined) };
+      configureMemberPreferences(slow, { now: () => at(3), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'family', 'health'] });
+      expect(storage.data.has('mfp.preferences.pending.u-1')).toBe(true);
+      // The reloaded page: a new connection for the same member reads what waited on the device.
+      const f = fakeBackend();
+      configureMemberPreferences(f.backend, { member: 'u-1', storage });
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+      await tick();
+      await tick();
+      expect(f.saved.at(-1)?.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+      expect(storage.data.has('mfp.preferences.pending.u-1')).toBe(false);
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+    });
+
+    it('[RF-APP-NAV-010] C01 sair da conta apaga do aparelho o que não foi enviado', async () => {
+      const storage = memoryStorage();
+      const f = fakeBackend();
+      f.setOnline(false);
+      configureMemberPreferences(f.backend, { now: () => at(3), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'health'] });
+      configureMemberPreferences(null);
+      expect(storage.data.size).toBe(0);
+    });
+
+    it('[RF-APP-NAV-010] C01 a mudança fica guardada até o serviço aceitar, só para o mesmo membro', async () => {
+      const storage = memoryStorage();
+      const f = fakeBackend();
+      f.setOnline(false);
+      configureMemberPreferences(f.backend, { now: () => at(4), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'health'] });
+      await tick();
+      expect(JSON.parse(storage.data.get('mfp.preferences.pending.u-1') ?? '{}').navigationOrder.value).toEqual(['home', 'health']);
+      // Another member on the same device does not see it.
+      const other = fakeBackend();
+      configureMemberPreferences(other.backend, { member: 'u-2', storage });
+      expect(getMemberPreferences().preferences.navigationOrder).toBeUndefined();
+      await tick();
+      expect(other.saved).toEqual([]);
+    });
+
+    it('[RF-APP-NAV-010] C01 falha do serviço com conexão é reenviada sozinha, esperando mais a cada vez', async () => {
+      vi.useFakeTimers();
+      try {
+        let failures = 2;
+        const saved: PreferencesUpdate[] = [];
+        const flaky: PreferencesBackend = {
+          load: async () => ({ dismissedNotices: [] }),
+          save: async (u) => {
+            if (failures-- > 0) throw new Error('503');
+            saved.push(u);
+          },
+        };
+        configureMemberPreferences(flaky, { now: () => at(6), member: 'u-1', storage: memoryStorage() });
+        await vi.advanceTimersByTimeAsync(0);
+        updateMemberPreferences({ navigationOrder: ['home', 'family'] });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(saved).toEqual([]);
+        await vi.advanceTimersByTimeAsync(2_000); // first retry, fails again
+        expect(saved).toEqual([]);
+        await vi.advanceTimersByTimeAsync(4_000); // second retry waits twice as long
+        expect(saved.at(-1)?.navigationOrder?.value).toEqual(['home', 'family']);
+        expect(getMemberPreferences().pending).toBe(false);
+      } finally {
+        configureMemberPreferences(null);
+        vi.useRealTimers();
+      }
+    });
+  });
 });

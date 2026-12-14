@@ -192,6 +192,14 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       state.families.delete(family.familyId);
     }
   };
+  /** RN-IDF-FAMILIA-009: who may leave; returns the leaving member. */
+  const mayLeave = (family: FakeFamily): FakeMember => {
+    const viewer = viewerIn(family);
+    if (viewer.kind === 'dependent') fail(409, 'dependent-cannot-leave');
+    const otherAdults = family.members.filter((m) => m !== viewer && m.kind === 'adult' && m.status === 'active');
+    if (isAdmin(viewer) && family.members.filter(isAdmin).length === 1 && otherAdults.length > 0) fail(409, 'last-admin-must-promote');
+    return viewer;
+  };
   const findByToken = (token: string) => {
     for (const family of state.families.values()) {
       const invite = family.invites.find((i) => i.token === token);
@@ -335,11 +343,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async leaveFamily(familyId) {
       await wait();
       const family = familyOf(familyId);
-      const viewer = viewerIn(family);
-      if (viewer.kind === 'dependent') fail(409, 'dependent-cannot-leave');
-      const otherAdults = family.members.filter((m) => m !== viewer && m.kind === 'adult' && m.status === 'active');
-      if (isAdmin(viewer) && family.members.filter(isAdmin).length === 1 && otherAdults.length > 0) fail(409, 'last-admin-must-promote');
-      leave(family, viewer);
+      leave(family, mayLeave(family));
     },
     async addDependent(familyId, displayName) {
       await wait();
@@ -416,7 +420,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       invite.status = 'revoked';
       if (invite.type === 'join') family.members = family.members.filter((m) => m.memberId !== invite.targetMemberId);
     },
-    async acceptInvite(token) {
+    async acceptInvite(token, options) {
       await wait();
       const user = me();
       const found = findByToken(token);
@@ -425,6 +429,11 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       if (user.familyId === family.familyId) fail(409, 'already-member-of-this-family');
       if (invite.status === 'accepted') fail(409, 'invite-already-used');
       if (!isOpen(invite)) fail(422, 'invite-unavailable');
+      // Like the service: every check passes before the current family changes (cr01 IDF-006).
+      if (user.familyId && options?.leaveCurrentFamily) {
+        const current = familyOf(user.familyId);
+        leave(current, mayLeave(current));
+      }
       if (user.familyId) fail(409, 'already-in-family');
       const target = memberOf(family, invite.targetMemberId);
       target.userId = user.userId;

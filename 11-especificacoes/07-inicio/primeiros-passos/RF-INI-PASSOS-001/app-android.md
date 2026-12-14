@@ -7,8 +7,8 @@ rf: RF-INI-PASSOS-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
-base: 8fcd5d7170c027b4
-atualizado: 2026-12-13
+base: 82673191c8ed5d34
+atualizado: 2026-12-14
 ---
 
 # RF-INI-PASSOS-001 · app-android — Sugerir os primeiros passos
@@ -169,7 +169,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-INI-PASSOS-001` | `7b2ea9be126dab99` |
 | RN | `RN-INI-PASSOS-002` | `741153c5e4261406` |
 | Contrato | `codigo/contratos/agent/queries/ListConversations.v1.json` | `824af32d7973bf2e` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
 | Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `e97b21aa77eaa0f8` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
@@ -201,3 +201,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/ListConversations.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (novo); Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (novo); Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

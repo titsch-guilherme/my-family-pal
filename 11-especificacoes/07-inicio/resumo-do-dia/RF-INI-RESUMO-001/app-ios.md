@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: ae8cf7bb4a354ccf
-atualizado: 2026-12-13
+base: f32e734ac426bcb5
+atualizado: 2026-12-14
 ---
 
 # RF-INI-RESUMO-001 · app-ios — Saudação com o nome e a data
@@ -174,7 +174,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Madrugada ainda é noite` | `987ff06f8efd6d93` |
 | Cenário | `Vale o horário de onde o membro está` | `7146cf8ce86dc7ea` |
 | RN | `RN-INI-RESUMO-001` | `636430a29788a3d5` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Tela | `inicio/Inicio` | `86b205edbcf5097f` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -202,3 +202,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f); Tela `inicio/Inicio` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

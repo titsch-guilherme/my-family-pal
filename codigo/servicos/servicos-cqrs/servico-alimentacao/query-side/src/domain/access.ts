@@ -35,3 +35,16 @@ export const assertMemberAccess = (directory: FamilyDirectory, actor: DirectoryM
   }
   return target;
 };
+
+/**
+ * The member acting on the family, decided on the directory the projector keeps (DEC-070 item 5), not on the token: a
+ * removed member or one who became a dependent changes at once (cr01 ALI-011, DEC-338).
+ */
+export async function memberOf(
+  directories: { getDirectory(familyId: string): Promise<{ directory: FamilyDirectory } | undefined> },
+  actor: { readonly type: string; readonly userId: string },
+  familyId: string,
+): Promise<DirectoryMember> {
+  if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
+  return actingMember((await directories.getDirectory(familyId))?.directory, actor.userId);
+}

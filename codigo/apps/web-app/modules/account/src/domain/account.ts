@@ -8,11 +8,19 @@ export interface AccountContext {
   readonly family: { readonly familyId: string; readonly name: string; readonly memberId: string } | null;
   /** Version of the legal texts the account accepted (GetMyContext); an older one asks for a new acceptance. */
   readonly termsAcceptedVersion?: string | null;
+  /** Version in force on the service (GetMyContext, cr01 IDF-003); absent from older services. */
+  readonly currentTermsVersion?: string | null;
 }
 
-/** Version of the Terms of Use and Privacy Policy accepted when the account is created (PQ-051: texts pending). */
-/** Version of the legal texts accepted at the first access (RN-IDF-AUTH-011), the one the landing publishes (RN-LND-LEGAL-004). */
+/**
+ * Version of the legal texts the landing publishes (RN-LND-LEGAL-004). Only a fallback: the service says which version
+ * is in force (GetMyContext.currentTermsVersion, cr01 IDF-003); this one is used before the account exists (404) or
+ * against a service older than that field.
+ */
 export const CURRENT_TERMS_VERSION: string = LEGAL.acceptanceVersion;
+
+/** The version in force (RN-IDF-AUTH-011): the service's, or the bundled one when it does not say. */
+export const termsInForce = (context: AccountContext | null | undefined): string => context?.currentTermsVersion || CURRENT_TERMS_VERSION;
 
 /** Where the person lands after signing in (RF-IDF-AUTH-005). */
 export type StartDestination = 'terms' | 'create-family' | 'home';
@@ -22,7 +30,7 @@ export const startDestination = (context: AccountContext | null): StartDestinati
 
 /** A newer version of the terms is in force than the one the account accepted (RF-IDF-AUTH-011 C03). */
 export const needsNewAcceptance = (context: AccountContext): boolean =>
-  !!context.termsAcceptedVersion && context.termsAcceptedVersion !== CURRENT_TERMS_VERSION;
+  !!context.termsAcceptedVersion && context.termsAcceptedVersion !== termsInForce(context);
 
 /** Where the person goes once the terms in force are accepted. */
 export const afterTerms = (context: AccountContext | null): Exclude<StartDestination, 'terms'> => (context?.family ? 'home' : 'create-family');

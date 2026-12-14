@@ -21,11 +21,12 @@ export interface Harness {
 
 export async function renderGoals(
   path: string,
-  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void } = {},
+  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway> } = {},
 ): Promise<Harness> {
   const state = options.state ?? createFakeState(options.variant ?? 'default');
   options.edit?.(state);
-  const gateway = createFakeHealthGateway(state);
+  const real = createFakeHealthGateway(state);
+  const gateway: HealthGateway = { ...real, ...options.gateway?.(real) };
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });

@@ -174,6 +174,22 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
 
 // PQ-062, DEC-300: the web-app keeps its session across page loads through the token handler (RF-IDF-AUTH-006).
 describe('web-app token handler (RF-IDF-AUTH-006)', () => {
+  it('alarms when the token handler fails, and when a daily test account purge fails in dev (TRV-017)', () => {
+    const alarms = (name: 'dev' | 'prod') =>
+      Object.values(synth(name).service.findResources('AWS::CloudWatch::Alarm'))
+        .map((a) => (a as { Properties: { AlarmName: unknown } }).Properties.AlarmName)
+        .filter((n): n is string => typeof n === 'string');
+    expect(alarms('dev')).toEqual(
+      expect.arrayContaining([
+        'mfp-dev-high-lambda-identidade-familia-tokenhandler-errors',
+        'mfp-dev-high-lambda-identidade-familia-tokenhandler-throttles',
+        'mfp-dev-medium-lambda-identidade-familia-testaccountpurge-errors',
+      ]),
+    );
+    expect(alarms('prod')).toContain('mfp-prod-high-lambda-identidade-familia-tokenhandler-errors');
+    expect(alarms('prod').filter((n) => n.includes('testaccountpurge'))).toEqual([]);
+  });
+
   it('routes /api/auth/v1/* without the JWT authorizer to a function without AWS permissions', () => {
     for (const name of ['dev', 'prod'] as const) {
       const { api, service } = synth(name);
@@ -268,6 +284,22 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
       });
     }
   });
+
+  it('keeps the pre sign-up trigger to the families pool by its tag, never another pool of the account (BKO-003)', () => {
+    for (const identity of Object.values(pools)) {
+      identity.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminLinkProviderForUser', 'cognito-idp:AdminDeleteUser'],
+              Condition: { StringEquals: { 'aws:ResourceTag/mfp:pool': 'users' } },
+            }),
+          ]),
+        },
+      });
+      identity.hasResourceProperties('AWS::Cognito::UserPool', { UserPoolTags: Match.objectLike({ 'mfp:pool': 'users' }) });
+    }
+  });
 });
 
 // Commands of e-mail and password sign-in in both environments (ADR-0071).
@@ -293,6 +325,16 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
       service.hasResourceProperties('AWS::IAM::Policy', {
         PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
+      });
+    });
+
+    it(`(RF-IDF-SENHA-002) ${name}: a daily schedule purges unconfirmed password accounts, with list and delete only`, () => {
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-unconfirmed-purge`, ScheduleExpression: 'rate(1 day)' });
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-unconfirmedpurge`);
+      expect(variables.USER_POOL_ID).toBeDefined();
+      expect(variables.TEST_ACCOUNTS).toBeUndefined();
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]) },
       });
     });
 

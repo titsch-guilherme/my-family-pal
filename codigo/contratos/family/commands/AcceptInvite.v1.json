@@ -11,7 +11,9 @@
     "events": [
       "EVT-InviteAccepted",
       "EVT-MemberJoined",
-      "EVT-AccountLinkedToMember"
+      "EVT-AccountLinkedToMember",
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted"
     ],
     "requirements": [
       "RF-IDF-CONVITE-010",
@@ -32,6 +34,11 @@
       "minLength": 22,
       "maxLength": 128,
       "description": "Token opaco do link de convite (nunca registrado em log)."
+    },
+    "leaveCurrentFamily": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sair da família atual e aceitar na mesma transação (RF-IDF-CONVITE-013, RN-IDF-FAMILIA-009, cr01 IDF-006). Segue as regras do LeaveFamily: o único adulto ativo apaga a família atual; dependente e último administrador com outros adultos são recusados. Se o convite não puder ser aceito, nada muda na família atual. Sem efeito para conta sem família."
     }
   },
   "required": [

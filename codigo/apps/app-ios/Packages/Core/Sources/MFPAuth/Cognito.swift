@@ -69,6 +69,15 @@ public protocol TokenEndpoint: Sendable {
 /// Opens the login in the system browser and returns the callback URL; `nil` when the person cancels.
 public protocol WebAuthenticator: Sendable {
     func authenticate(url: URL, callbackScheme: String) async throws -> URL?
+    /// `ephemeral`: a browser session that shares no cookies, so a live Google or managed login session is not reused
+    /// (reauthentication, cr01 IDF-002).
+    func authenticate(url: URL, callbackScheme: String, ephemeral: Bool) async throws -> URL?
+}
+
+extension WebAuthenticator {
+    public func authenticate(url: URL, callbackScheme: String, ephemeral: Bool) async throws -> URL? {
+        try await authenticate(url: url, callbackScheme: callbackScheme)
+    }
 }
 
 enum PKCE {
@@ -141,7 +150,8 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
         self.tokens = store.load()
     }
 
-    func authorizeURL(challenge: String, state: String) -> URL {
+    /// `reauthenticate` adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session.
+    func authorizeURL(challenge: String, state: String, reauthenticate: Bool = false) -> URL {
         var components = URLComponents(url: config.domain.appending(path: "oauth2/authorize"), resolvingAgainstBaseURL: false)!
         components.queryItems = [
             .init(name: "response_type", value: "code"),
@@ -152,17 +162,22 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
             .init(name: "code_challenge", value: challenge),
             .init(name: "code_challenge_method", value: "S256"),
             .init(name: "state", value: state),
-        ]
+        ] + (reauthenticate ? [.init(name: "prompt", value: "login")] : [])
         return components.url!
     }
 
     public func currentSession() async -> Session? { tokens.flatMap { Claims.session($0.accessToken, idToken: $0.idToken) } }
 
-    public func signIn() async -> SignInOutcome {
+    public func signIn() async -> SignInOutcome { await authorize(reauthenticate: false) }
+
+    public func reauthenticate() async -> SignInOutcome { await authorize(reauthenticate: true) }
+
+    private func authorize(reauthenticate: Bool) async -> SignInOutcome {
         let verifier = PKCE.random(32)
         let state = PKCE.random(16)
-        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state)
-        guard let callback = try? await authenticator.authenticate(url: url, callbackScheme: config.callbackScheme) else { return .cancelled }
+        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state, reauthenticate: reauthenticate)
+        guard let callback = try? await authenticator.authenticate(url: url, callbackScheme: config.callbackScheme, ephemeral: reauthenticate)
+        else { return .cancelled }
         let query = Dictionary(
             (URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { ($0.name, $0.value ?? "") },
             uniquingKeysWith: { first, _ in first },

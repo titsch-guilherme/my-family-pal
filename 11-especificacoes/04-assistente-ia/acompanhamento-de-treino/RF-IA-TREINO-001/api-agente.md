@@ -7,8 +7,8 @@ rf: RF-IA-TREINO-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 48cf8cc569b75d9c
-atualizado: 2026-12-13
+base: e50dc366de8387a3
+atualizado: 2026-12-14
 ---
 
 # RF-IA-TREINO-001 · api-agente — Entrar e sair do modo treino
@@ -103,9 +103,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino de hoje com botão` | `7a67f646e66e7871` |
 | RN | `RN-IA-TREINO-001` | `c56f12e8c12f2c25` |
 | RN | `RN-IA-TREINO-002` | `351819891e8c23f9` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `e8af92d60ec628d3` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Ferramenta | `get_workout_plan`, `list_workouts` | `a5a6ace09eb0f579` |
 | Ferramenta | `start_workout_session` | `672061cb5eb8fcd4` |
 <!-- gerado:fim -->
@@ -121,3 +121,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (2a13c608→e8af92d6); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |

@@ -3,7 +3,7 @@ id: CODIGO-CONTRATOS-HEALTH
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md, ADR-0018]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # contratos/health
@@ -23,8 +23,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-CreateWorkout`](commands/CreateWorkout.v1.json) | Cria um treino do membro (ao menos um exercício da biblioteca). | create_workout | RF-SAU-TREINO-003, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-013, RF-SAU-TREINO-015 |
 | [`CMD-UpdateWorkout`](commands/UpdateWorkout.v1.json) | Substitui nome, duração e a lista ordenada de exercícios do treino (alvos, reordenar, superset, trocar, descanso). Não altera sessões registradas. | update_workout | RF-SAU-TREINO-004, RF-SAU-TREINO-008, RF-SAU-TREINO-011, RF-SAU-TREINO-012, RF-SAU-TREINO-013, RF-SAU-TREINO-014, RF-SAU-TREINO-015, RF-SAU-EXECUCAO-008 |
 | [`CMD-DeleteWorkout`](commands/DeleteWorkout.v1.json) | Exclui o treino, tira-o do plano e mantém as sessões registradas. | delete_workout | RF-SAU-TREINO-005 |
-| [`CMD-SetWorkoutPlan`](commands/SetWorkoutPlan.v1.json) | Cria ou altera o plano de treino do membro e o torna o plano ativo (no máximo um ativo; os outros ficam inativos e podem ser reativados com `planId`). | set_workout_plan | set_workout_schedule | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
-| [`QRY-GetWorkoutPlan`](queries/GetWorkoutPlan.v1.json) | Plano ativo do membro, com o próximo treino; e os planos inativos. | get_workout_plan | get_workout_schedule | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| [`CMD-SetWorkoutPlan`](commands/SetWorkoutPlan.v1.json) | Cria ou altera o plano de treino do membro e o torna o plano ativo (no máximo um ativo; os outros ficam inativos e podem ser reativados com `planId`). | set_workout_plan | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| [`QRY-GetWorkoutPlan`](queries/GetWorkoutPlan.v1.json) | Plano ativo do membro, com o próximo treino; e os planos inativos. | get_workout_plan | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | [`CMD-LogWorkoutSession`](commands/LogWorkoutSession.v1.json) | Registro rápido de uma sessão feita (sem execução guiada); séries opcionais. | log_workout_session | RF-SAU-TREINO-007 |
 | [`CMD-UpdateWorkoutSession`](commands/UpdateWorkoutSession.v1.json) | Corrige uma sessão salva (data, duração, séries, notas); recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
 | [`CMD-DeleteWorkoutSession`](commands/DeleteWorkoutSession.v1.json) | Exclui uma sessão salva; recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |

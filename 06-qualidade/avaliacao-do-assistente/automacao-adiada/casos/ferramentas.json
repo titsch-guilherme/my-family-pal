@@ -112,7 +112,7 @@
    "espera": {
     "ferramentas": [
      {
-      "nome": "get_workout_schedule",
+      "nome": "get_workout_plan",
       "args": {
        "memberId": "<Marina>"
       }

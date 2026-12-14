@@ -2,12 +2,12 @@
 // included (RN-ALI-RECEITA-001; RF-ALI-RECEITA-002 C02): the screens hide the actions, the service does not filter.
 
 import type { Actor } from '@mfp/service-kit';
-import { assertFamilyMember } from '@mfp/service-kit/authz';
+import { memberOf } from '../domain/access.ts';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { normalize } from '../domain/food-view.ts';
 import { byRecipeName, recipeDetail, recipeItem, recipeMatches, type Meal, type RecipeRecord } from '../domain/recipe-view.ts';
 import { addDays, utcDate } from '../domain/dates.ts';
-import type { RecordMirror } from '../ports/read-model.ts';
+import type { DirectoryStore, RecordMirror } from '../ports/read-model.ts';
 import type { Clock } from './member-queries.ts';
 import type { MenuRecord } from './menu-queries.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
@@ -28,11 +28,11 @@ export interface RecipeQuery {
   readonly recipeId: string;
 }
 
-export function createRecipeQueries(views: RecordMirror, clock: Clock = { now: () => new Date() }) {
+export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, 'getDirectory'>, clock: Clock = { now: () => new Date() }) {
   return {
     /** QRY-SearchRecipes (RF-ALI-RECEITA-001; RN-ALI-RECEITA-008): ordered by name; no text lists them all. */
     searchRecipes: async (q: SearchRecipesQuery) => {
-      assertFamilyMember(q.actor, q.familyId);
+      await memberOf(views, q.actor, q.familyId);
       const needle = q.text === undefined ? '' : normalize(q.text);
       const all = (await views.listRecords<RecipeRecord>(q.familyId, 'recipe', '')).filter((r) => recipeMatches(r, needle, q.meal)).sort(byRecipeName);
       const search = `${needle}|${q.meal ?? ''}`;
@@ -50,7 +50,7 @@ export function createRecipeQueries(views: RecordMirror, clock: Clock = { now: (
 
     /** QRY-GetRecipe (RF-ALI-RECEITA-002, -006, -009). */
     getRecipe: async (q: RecipeQuery) => {
-      assertFamilyMember(q.actor, q.familyId);
+      await memberOf(views, q.actor, q.familyId);
       const recipe = await views.getRecord<RecipeRecord>(q.familyId, 'recipe', q.recipeId);
       if (!recipe) throw new NotFoundError('Recipe not found.', 'recipe-not-found');
       // RF-ALI-RECEITA-004 C02 and -005 C02: the weeks not over yet whose menu uses the recipe (Sunday on or after

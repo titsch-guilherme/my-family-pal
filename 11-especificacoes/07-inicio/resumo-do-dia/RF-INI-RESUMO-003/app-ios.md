@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: 968741a5c7320ddb
-atualizado: 2026-12-13
+base: 81122ea1db6268de
+atualizado: 2026-12-14
 ---
 
 # RF-INI-RESUMO-003 · app-ios — Próxima refeição da família
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r08 (2026-12-14) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Inicio |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -173,7 +173,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Refeição da janela atual` | `3bf7ef77028c1a29` |
 | Cenário | `Refeição da janela que não está no cardápio` | `ab236f55adaf0798` |
 | Cenário | `Semana sem cardápio` | `398146fc046a991a` |
-| Cenário | `Troca de janela` | `3315af7bccd80e19` |
+| Cenário | `Troca de janela` | `d2b2bb5fbb21b314` |
 | RN | `RN-INI-RESUMO-003` | `0050c22150d5063f` |
 | RN | `RN-INI-RESUMO-009` | `6473a19073948800` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
@@ -205,3 +205,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (novo) |
+| 2026-12-14 | base alterada | Cenário `Troca de janela` (3315af7b→d2b2bb5f) |

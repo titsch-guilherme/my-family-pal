@@ -10,13 +10,13 @@ atualizado: 2026-12-10
 
 ## Ferramentas
 
-**Nenhuma nova.** O resumo do dia é uma composição de consultas que já são ferramentas dos módulos donos: `get_weekly_menu` (cardápio da semana ou do dia, módulo 02) e `get_workout_schedule` (plano e próximo treino, módulo 03). O assistente responde as mesmas perguntas com essas ferramentas, com as permissões de quem está no chat.
+**Nenhuma nova.** O resumo do dia é uma composição de consultas que já são ferramentas dos módulos donos: `get_weekly_menu` (cardápio da semana ou do dia, módulo 02) e `get_workout_plan` (plano e próximo treino, módulo 03). O assistente responde as mesmas perguntas com essas ferramentas, com as permissões de quem está no chat.
 
 ## Exemplos de pedidos
 
 | Pedido do usuário | Comportamento esperado |
 |---|---|
-| "O que tenho hoje?" | Chama `get_weekly_menu` (hoje) e `get_workout_schedule` (próprio membro); responde com a próxima refeição e o próximo treino, como o Início |
+| "O que tenho hoje?" | Chama `get_weekly_menu` (hoje) e `get_workout_plan` (próprio membro); responde com a próxima refeição e o próximo treino, como o Início |
 | "O que tem para o jantar?" | `RF-ALI-CARDAPIO-011` |
 | "Tem alguma coisa pendente para mim?" | Informa os mesmos avisos que pedem ação do Início (cardápio em Rascunho, convite que falhou para administrador), com atalho para a tela |
 
