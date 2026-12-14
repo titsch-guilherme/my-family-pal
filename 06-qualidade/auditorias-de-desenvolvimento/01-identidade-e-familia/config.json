@@ -28,6 +28,12 @@
     },
     {
       "componente": "web-app",
+      "nome": "web-auth",
+      "pasta": "codigo/pacotes/web-auth",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "shell",
       "pasta": "codigo/apps/web-app/shell",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"

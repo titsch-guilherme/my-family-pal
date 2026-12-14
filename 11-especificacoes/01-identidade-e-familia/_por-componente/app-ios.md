@@ -50,8 +50,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-ios.md) | implementada | pronta |  |
 | 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-ios.md) | a atualizar | pronta |  |
 | 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-ios.md) | implementada | pronta |  |
-| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-ios.md) | a atualizar | bloqueada |  |
-| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-ios.md) | a atualizar | bloqueada |  |
+| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-ios.md) | a atualizar | pronta |  |
+| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-ios.md) | a atualizar | pronta |  |
 | 13 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/app-ios.md) | implementada | pronta |  |
 | 14 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/app-ios.md) | implementada | pronta |  |
 | 15 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/app-ios.md) | implementada | pronta |  |
@@ -68,7 +68,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | implementada | pronta |  |
 | 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | implementada | pronta |  |
-| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | a atualizar | bloqueada |  |
+| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | a atualizar | pronta |  |
 | 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-ios.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | implementada | pronta |  |
@@ -79,7 +79,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | implementada | pronta |  |
 | 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | implementada | pronta |  |
 | 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | implementada | pronta |  |
-| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | bloqueada |  |
+| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | pronta |  |
 | 41 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | a fazer | pronta |  |
 | 42 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | a fazer | pronta |  |
 | 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-ios.md) | a fazer | pronta |  |

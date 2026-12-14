@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T21:00:29",
+  "gerado_em": "2026-12-13T21:32:35",
   "total_rf": 54,
-  "prontos": 49,
-  "percentual": 90.7,
+  "prontos": 53,
+  "percentual": 98.1,
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -3075,8 +3075,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3100,9 +3100,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-004",
@@ -4881,8 +4881,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4906,9 +4906,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-003",
@@ -5010,8 +5010,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5035,9 +5035,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-004",
@@ -6300,8 +6300,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Familia (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6325,9 +6325,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-002",
@@ -6977,20 +6977,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "TELA:identidade-e-familia/Familia",
-      "tipo": "TELA",
-      "rotulo": "Tela Familia",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-IDF-CONVITE-003",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-003",
-        "RF-IDF-SOBRE-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:login-de-teste",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade login-de-teste (não desenhadas)",
@@ -7055,12 +7041,11 @@
     },
     "TELA": {
       "total": 14,
-      "aprovado": 13,
-      "em_revisao": 1,
+      "aprovado": 14,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 13,
-      "invalidado": 1
+      "rev_aprovado": 14
     },
     "FLUXO": {
       "total": 4,
@@ -7088,7 +7073,6 @@
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 4,
     "Tela desenhada": 1
   },
   "pqs_abertas": [],
@@ -7117,17 +7101,7 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "TELA:identidade-e-familia/Familia",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/Familia",
-      "titulo": "3. Família: lista de membros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [
     {
       "chave": "TELA:identidade-e-familia/AceitarConvite",
@@ -7324,6 +7298,7 @@
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
     "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",

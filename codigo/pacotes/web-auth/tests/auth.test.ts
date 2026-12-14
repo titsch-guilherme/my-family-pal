@@ -206,7 +206,7 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
   };
   const tokens = (name: string) => Response.json({ accessToken: jwt({ sub: 'u-1' }), idToken: jwt({ sub: 'u-1', name }), expiresIn: 900 });
 
-  it('[RF-IDF-AUTH-006] Reabrir o app com sessão válida: initialize restores the session from the cookie', async () => {
+  it('[RF-IDF-AUTH-006] C01 C03 Reabrir o app com sessão válida e abrir um endereço do web-app: initialize restores the session from the cookie', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => tokens('Ana'));
     const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
     await provider.initialize();
@@ -218,7 +218,7 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     expect((init?.headers as Record<string, string>)['x-mfp-auth']).toBe('1');
   });
 
-  it('[RF-IDF-AUTH-006] Sessão expirada ou revogada: initialize ends anonymous', async () => {
+  it('[RF-IDF-AUTH-006] C02 Sessão expirada ou revogada: initialize ends anonymous', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ error: 'no-session' }, { status: 401 }));
     const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
     await provider.initialize();
@@ -229,7 +229,7 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     expect(offline.getSnapshot().status).toBe('anonymous');
   });
 
-  it('[RF-IDF-AUTH-006] the callback exchanges the code through the handler; the refresh token never reaches JS', async () => {
+  it('[RF-IDF-AUTH-006] C01 the callback exchanges the code through the handler; the refresh token never reaches JS', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();
     let now = 1_000_000;
@@ -306,5 +306,28 @@ describe('RF-IDF-AUTH-009 o login web não depende do token handler (fallback)',
     const { fetchMock, result } = await signInThrough(async () => Response.json({ error: 'token-exchange-failed' }, { status: 400 }));
     await expect(result).rejects.toMatchObject({ name: 'AuthError', code: 'token-exchange-failed' });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('token handler time limit', () => {
+  it('[RF-IDF-AUTH-008] a stuck handler does not hold the sign-out: it leaves after the time limit', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    // Never answers on its own; only the abort signal ends it.
+    const fetchMock = vi.fn<typeof fetch>((_url, init) => new Promise((_resolve, reject) => init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))));
+    const provider = createCognitoSessionProvider({
+      domain: 'https://auth.dev.my-family-pal.com',
+      clientId: 'web-app',
+      redirectUri: 'https://dev.my-family-pal.com/app/auth/callback',
+      logoutUri: 'https://dev.my-family-pal.com/app/',
+      scopes: ['openid'],
+      tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1',
+      tokenHandlerTimeoutMs: 20,
+      transientStorage: memoryStorage(),
+      navigate,
+      fetch: fetchMock,
+    });
+    await provider.signOut();
+    expect(navigate.mock.calls[0]![0]).toContain('/logout');
+    expect(provider.getSnapshot().status).toBe('anonymous');
   });
 });

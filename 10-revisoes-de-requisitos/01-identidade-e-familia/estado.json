@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T21:30:39",
+  "atualizado": "2026-12-13T21:32:35",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -6152,11 +6152,11 @@
     },
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T21:00:29",
+      "gerado_em": "2026-12-13T21:32:35",
       "total_rf": 54,
-      "prontos": 49,
-      "percentual": 90.7,
-      "bloqueios": 2,
+      "prontos": 53,
+      "percentual": 98.1,
+      "bloqueios": 1,
       "arquivo": "2026-12-13-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -6165,7 +6165,7 @@
         "CAP": 6,
         "ART": 2,
         "CT": 54,
-        "TELA": 13,
+        "TELA": 14,
         "FLUXO": 4,
         "COMP": 18,
         "ADR": 19
