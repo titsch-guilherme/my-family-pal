@@ -2,12 +2,14 @@ package com.myfamilypal.feature.family.di
 
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.core.navigation.SessionObserver
 import com.myfamilypal.feature.family.adapters.inbound.AboutFaqRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicenseRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicensesRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutRoute
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyRoute
+import com.myfamilypal.feature.family.adapters.inbound.FamilyBadgePublisher
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
@@ -25,6 +27,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -43,6 +48,13 @@ object FamilyModule {
     @Provides
     @Singleton
     fun provideLicenseSource(@ApplicationContext context: Context): LicenseSource = AboutLibrariesLicenseSource(context)
+
+    /** Family badge from the moment the person enters the app (RF-APP-NAV-006; CMP-007 of cr01). */
+    @Provides
+    @Singleton
+    @IntoSet
+    fun provideBadgePublisher(gateway: FamilyGateway, @ApplicationContext context: Context): SessionObserver =
+        FamilyBadgePublisher(gateway, context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
     /** Registra as telas deste módulo na navegação do app (multibinding). */
     @Provides

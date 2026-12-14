@@ -30,6 +30,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var sessionProvider: SessionProvider
 
+    /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
+    @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
+
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
     @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
@@ -55,7 +58,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
             // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
-            androidx.compose.runtime.LaunchedEffect(session?.userId) { preferencesSync.onSession(session != null) }
+            androidx.compose.runtime.LaunchedEffect(session?.userId) {
+                preferencesSync.onSession(session != null)
+                sessionObservers.forEach { it.onSession(session != null) }
+            }
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,

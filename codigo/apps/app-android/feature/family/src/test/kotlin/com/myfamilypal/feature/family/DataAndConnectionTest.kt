@@ -150,6 +150,29 @@ class DataAndConnectionTest {
         compose.mainClock.autoAdvance = true
     }
 
+    // cr01 CMP-003 (APP-P-10, DEC-415): online, a refresh that fails (server down, network without internet) keeps the
+    // list with the notice and the time, and is announced as a failure, never as "Atualizado".
+    @Test
+    fun `(RF-APP-DADOS-002) C04 a refresh that fails keeps the list, shows the notice and is not announced as done`() {
+        val w = World()
+        val g = Controlled(w.gateway)
+        val vm = family(w, g)
+        g.networkDown = true
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { vm.userRefresh() }
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
+        assertEquals(0, count("Atualizado"))
+        assertTrue(count("Não foi possível atualizar, mostrando dados de") > 0, "the failure notice with the time")
+        assertTrue(count("Marina") > 0, "the list stays on screen")
+        compose.mainClock.autoAdvance = true
+        g.networkDown = false
+        compose.runOnIdle { vm.userRefresh() }
+        compose.waitForIdle()
+        assertEquals(0, count("Não foi possível atualizar"))
+        assertEquals(false, vm.refreshFailed.value)
+    }
+
     @Test
     fun `(RF-APP-DADOS-002) a refresh in progress does not start another one`() {
         val w = World()
