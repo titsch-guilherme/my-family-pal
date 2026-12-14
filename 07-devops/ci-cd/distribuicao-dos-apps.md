@@ -48,11 +48,11 @@ export MFP_PROD_SIGNING_STORE_PASSWORD="$(security find-generic-password -a mfp 
 
 | | `dev` | `prod` |
 |---|---|---|
-| `GCP_WIF_PROVIDER` | `projects/969619362715/locations/global/workloadIdentityPools/github/providers/my-family-pal` | `projects/540724368760/locations/global/workloadIdentityPools/github/providers/my-family-pal` (a criar, com o sim do responsável) |
-| `GCP_APP_DISTRIBUTION_SA` | `mfp-ci-app-distribution@my-family-pal-dev.iam.gserviceaccount.com` | `mfp-ci-app-distribution@my-family-pal.iam.gserviceaccount.com` (a criar) |
+| `GCP_WIF_PROVIDER` | `projects/969619362715/locations/global/workloadIdentityPools/github/providers/my-family-pal` | `projects/540724368760/locations/global/workloadIdentityPools/github/providers/my-family-pal` |
+| `GCP_APP_DISTRIBUTION_SA` | `mfp-ci-app-distribution@my-family-pal-dev.iam.gserviceaccount.com` | `mfp-ci-app-distribution@my-family-pal.iam.gserviceaccount.com` |
 | `FIREBASE_ANDROID_APP_ID` | `1:969619362715:android:da80dc44901db89e75473e` | `1:540724368760:android:e36a18feb8d8803cbbe48d` |
 
-O provedor de prod aceita só tokens do repositório `titsch-guilherme/my-family-pal` no Environment `prod` (condição `assertion.repository == 'titsch-guilherme/my-family-pal' && assertion.environment == 'prod'`), e a conta de serviço tem só o papel `roles/firebaseappdistro.admin` no projeto.
+O provedor de prod aceita só tokens do repositório `titsch-guilherme/my-family-pal` no Environment `prod` (condição `assertion.repository == 'titsch-guilherme/my-family-pal' && assertion.environment == 'prod'`), e a conta de serviço tem só o papel `roles/firebaseappdistro.admin` no projeto. Criados em 2026-12-14 com o sim do responsável, junto com o grupo `prod-testers` (os 3 testadores do `dev-testers`) e as variáveis do Environment `prod`.
 
 ## 3a. iOS (`scripts/distribute.sh`)
 
