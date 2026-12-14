@@ -47,6 +47,23 @@
       }
     },
     {
+      "id": "familia-carregando",
+      "tela": "Familia",
+      "estado": "carregando",
+      "rfs": [
+        "RF-IDF-SOBRE-001"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C04"
+      ],
+      "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web fica pendente (DEC-294)"
+    },
+    {
       "id": "familia-renomear",
       "tela": "Familia",
       "estado": "renomear",
@@ -267,14 +284,16 @@
       "tela": "SobreApp",
       "estado": "semConexao",
       "rfs": [
+        "RF-IDF-SOBRE-002",
         "RF-IDF-SOBRE-003",
         "RF-IDF-SOBRE-005"
       ],
       "criterios": [
+        "RF-IDF-SOBRE-002:C04",
         "RF-IDF-SOBRE-003:C05",
         "RF-IDF-SOBRE-005:C04"
       ],
-      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "plataformas": [
         "web",
         "and",
@@ -299,6 +318,42 @@
         ]
       },
       "como_chegar": "Família → Sobre o app, modo avião, toque em Termos de Uso"
+    },
+    {
+      "id": "sobre-licencas-sem-conexao",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C05"
+      ],
+      "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/about",
+        "passos": [
+          {
+            "offline": true
+          },
+          {
+            "clicar": "Licenças e atribuições"
+          },
+          {
+            "pausa": 400
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → Sobre o app, modo avião, Licenças e atribuições"
     },
     {
       "id": "adicionar-membro",

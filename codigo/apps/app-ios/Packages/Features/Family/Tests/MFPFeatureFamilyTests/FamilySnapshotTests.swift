@@ -32,6 +32,19 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("familia-admin", moldura: .destino, largo: largo, seloEm: Set(Captura.Tamanho.allCases)) { FamilyListView(model: model, navigator: navigator()) }
     }
 
+    /// Familia · carregando (RF-IDF-SOBRE-001 C04): the list on screen while a refresh is in progress, "Sobre o app" still there.
+    @Test("[RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: familia-carregando")
+    func familiaCarregando() async throws {
+        let w = World()
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        await model.refresh()
+        await w.gateway.setContextHangs(true)
+        let refresh = Task { await model.userRefresh() }
+        defer { refresh.cancel() }
+        while !model.refreshing { await Task.yield() }
+        try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
+    }
+
     /// "Nome da família" dialog (the app's Dialog, drawn over the screen): column in compact/medium, list-detail in
     /// expanded (FamiliaAdaptativa `renomear`, with Marina open).
     @Test("[RF-IDF-FAMILIA-003] familia-renomear")
@@ -175,6 +188,14 @@ import MFPFeatureFamilyFakes
         a.connectivity.set(false)
         model.open(model.legalURL(.terms))
         try await Captura.gravar("sobre-sem-conexao", tamanhos: sobreTamanhos) { AboutView(model: model) }
+    }
+
+    @Test("[RF-IDF-SOBRE-004] C05 Sem conexão: sobre-licencas-sem-conexao")
+    func sobreLicencasSemConexao() async throws {
+        let a = AboutWorld()
+        let model = await sobreModel(a)
+        a.connectivity.set(false)
+        try await Captura.gravar("sobre-licencas-sem-conexao", tamanhos: sobreTamanhos) { AboutLicensesView(model: model) }
     }
 
     private func membro(_ id: String, _ caso: String, largo usaLargo: Bool = true) async throws {

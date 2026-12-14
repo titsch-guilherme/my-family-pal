@@ -46,6 +46,18 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState
 import com.myfamilypal.feature.family.testConfig
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onFirst
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.family.adapters.inbound.loadFamily
+import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
+import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.family.domain.MyContext
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -181,6 +193,24 @@ class FamilyScreenshotTest(private val v: Variante) {
         }
         private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
 
+        /** Network that never answers: the refresh stays in progress (Familia · carregando). */
+        private class SemResposta(d: FamilyGateway) : FamilyGateway by d {
+            override suspend fun getMyContext(): MfpResult<MyContext?> = awaitCancellation()
+        }
+
+        /** Familia · carregando (RF-IDF-SOBRE-001 C04): the stored list on screen while it refreshes, "Sobre o app" still there. */
+        private fun familiaCarregando(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(FamilyUseCases(SemResposta(w.gateway)), w.data)) }
+        private val guardarLista: (World) -> Unit = { w ->
+            runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value.let { w.snapshots.write(it.toSnapshot(emptyMap(), World.NOW.toEpochMilli())) } }
+        }
+
+        /** The screen reader's "Atualizar" action (RF-APP-DADOS-002), the same as pulling to refresh. */
+        private val atualizar: ComposeContentTestRule.() -> Unit = {
+            val acao = SemanticsMatcher("Atualizar") { n -> n.config.getOrNull(SemanticsActions.CustomActions)?.any { it.label == "Atualizar" } == true }
+            val no = onAllNodes(acao).onFirst().fetchSemanticsNode()
+            runOnIdle { no.config[SemanticsActions.CustomActions].first { it.label == "Atualizar" }.action() }
+        }
+
         /** PerfilAdulto · proprioAdmin: Guilherme is an admin but not the only one (Marina is admin too). */
 
         /**
@@ -195,6 +225,7 @@ class FamilyScreenshotTest(private val v: Variante) {
 
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
+            Caso(listOf("RF-IDF-SOBRE-001"), "familia-carregando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {
@@ -225,6 +256,9 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-SOBRE-004", "RF-IDF-SOBRE-005"), "sobre-licencas", sobre { AboutLicensesRoute(it) }, detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-SOBRE-004"), "sobre-licenca-detalhe", sobre { AboutLicenseRoute("Lucide@0.468.0", it) }, detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-SOBRE-003", "RF-IDF-SOBRE-005"), "sobre-sem-conexao", sobre { AboutRoute(it) }, toque("Termos de Uso"), detalhe = true,
+                preparar = { it.connectivity.set(false) }, tamanhos = semListaDetalhe),
+            // Licenses without connection (RF-IDF-SOBRE-004 C05): the list comes with the app.
+            Caso(listOf("RF-IDF-SOBRE-004"), "sobre-licencas-sem-conexao", sobre { AboutLicensesRoute(it) }, detalhe = true,
                 preparar = { it.connectivity.set(false) }, tamanhos = semListaDetalhe),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
