@@ -15,6 +15,11 @@ name: convidar um adulto e guardar o link
     commands:
       - hideKeyboard
       - tapOn: "Compartilhar convite"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
 - runFlow: copiar-link-do-convite.yaml
 - extendedWaitUntil:
     visible: ${NOME}

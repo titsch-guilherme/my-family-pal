@@ -35,7 +35,21 @@ public final class FamilyFlash {
     /// model drops it or the time passes.
     private(set) var removedMembers: [String: Date] = [:]
     static let removedMemberWindow: TimeInterval = 30
+    /// The family the person has just left on this device, which the read model may still report for a moment
+    /// (E2E journey 03 against dev, 2026-12-14: after "Sair da família" the app opened "Início" of the family left).
+    private var familyJustLeft: (id: String, until: Date)?
     public init() {}
+
+    func familyLeft(_ familyId: String, name: String, now: Date = Date()) {
+        leftFamily = name
+        familyJustLeft = (familyId, now.addingTimeInterval(Self.removedMemberWindow))
+    }
+
+    /// Whether the context still names the family just left because the read model has not caught up.
+    func hasJustLeft(_ familyId: String, now: Date = Date()) -> Bool {
+        guard let left = familyJustLeft else { return false }
+        return left.id == familyId && left.until > now
+    }
 
     func memberRemoved(_ memberId: String, now: Date = Date()) { removedMembers[memberId] = now.addingTimeInterval(Self.removedMemberWindow) }
 
@@ -135,7 +149,7 @@ public class FamilyActionModel {
     }
 
     /// Reload after an optimistic write, once the projection has caught up.
-    static let settledReloadDelay: Duration = .seconds(3)
+    var settledReloadDelay: Duration = .seconds(3)
 
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
@@ -147,14 +161,13 @@ public class FamilyActionModel {
         defer { busy = false }
         do {
             let value = try await block()
-            if let optimistic {
-                optimistic()
-                Task { [weak self] in
-                    try? await Task.sleep(for: Self.settledReloadDelay)
-                    await self?.refresh()
-                }
-            } else {
-                await refresh()
+            // Without `optimistic` the reload is immediate. The read model may still be behind then, so a second
+            // reload always runs once it has had time to catch up (E2E journey 03 against dev, 2026-12-14).
+            if let optimistic { optimistic() } else { await refresh() }
+            let delay = settledReloadDelay
+            Task { [weak self] in
+                try? await Task.sleep(for: delay)
+                await self?.refresh()
             }
             return value
         } catch {
@@ -204,8 +217,9 @@ public final class FamilyListModel: FamilyActionModel {
                 if let env { savedAt = await env.write(data) }
                 if shown.hiding {
                     // The read model has not caught up: ask again once it has had time to.
+                    let delay = settledReloadDelay
                     Task { [weak self] in
-                        try? await Task.sleep(for: Self.settledReloadDelay)
+                        try? await Task.sleep(for: delay)
                         await self?.refresh()
                     }
                 }
@@ -249,6 +263,22 @@ public final class MemberModel: FamilyActionModel {
             return Content(
                 data: FamilyData(context: data.context, viewer: data.viewer, family: data.family, members: members, invites: data.invites),
                 profile: MemberProfile(member: rename(profile.member), email: profile.email))
+        }
+
+        /// The same content with a member's new role: in the profile, in the member list and in the family's administrators.
+        func withRole(memberId: String, _ role: MemberRole) -> Content {
+            let change = { (m: MemberItem) in
+                m.memberId == memberId
+                    ? MemberItem(memberId: m.memberId, displayName: m.displayName, kind: m.kind, role: role, status: m.status,
+                                 hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
+                    : m
+            }
+            let admins = data.family.adminMemberIds.filter { $0 != memberId } + (role == .admin ? [memberId] : [])
+            let family = FamilySummary(familyId: data.family.familyId, name: data.family.name, adminMemberIds: admins,
+                                       activeMemberCount: data.family.activeMemberCount)
+            return Content(
+                data: FamilyData(context: data.context, viewer: data.viewer, family: family, members: data.members.map(change), invites: data.invites),
+                profile: MemberProfile(member: change(profile.member), email: profile.email))
         }
     }
 
@@ -320,7 +350,12 @@ public final class MemberModel: FamilyActionModel {
 
     public func changeRole(_ role: MemberRole) async -> Bool {
         guard let c = content else { return false }
-        return await act { try await useCases.changeRole(c.data.viewer.familyId, memberId: memberId, role: role) } != nil
+        // RF-IDF-FAMILIA-004/-005: the new role shows at once, even while the projection still holds the old one
+        // (E2E journey 03 against dev, 2026-12-14: the profile kept "Membro" after the promotion was accepted).
+        return await act({ try await useCases.changeRole(c.data.viewer.familyId, memberId: memberId, role: role) }, optimistic: { [self] in
+            guard let now = content else { return }
+            state = .ready(now.withRole(memberId: memberId, role))
+        }) != nil
     }
 
     /// Devolve se deu certo; a tela volta para a lista.
@@ -336,7 +371,7 @@ public final class MemberModel: FamilyActionModel {
     public func leave() async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.leaveFamily(c.data.viewer.familyId) } != nil
-        if ok { flash.leftFamily = c.data.family.name; noFamily = true }
+        if ok { flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true }
         return ok
     }
 
@@ -379,7 +414,9 @@ public final class MemberModel: FamilyActionModel {
     public func revokeInvite(_ invite: PendingInvite, leaveScreen: Bool) async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.revokeInvite(c.data.viewer.familyId, inviteId: invite.inviteId) } != nil
-        if ok && leaveScreen { flash.toast = T.pendingCancelled }
+        // RF-IDF-CONVITE-007: the pending member leaves the list at once, even while the read model still lists it
+        // (E2E journey 03 against dev, 2026-12-14: the list showed the invite that had just been cancelled).
+        if ok && leaveScreen { flash.memberRemoved(memberId); flash.toast = T.pendingCancelled }
         return ok
     }
 
@@ -521,7 +558,8 @@ public final class CreateFamilyModel: FamilyActionModel {
     override public func refresh() async {
         do {
             guard let context = try await useCases.gateway.getMyContext() else { next = .terms; return }
-            if context.family != nil && !created { next = .home; return }
+            // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
+            if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
             state = .ready(context.displayName)
         } catch {

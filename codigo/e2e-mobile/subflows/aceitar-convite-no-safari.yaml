@@ -1,0 +1,33 @@
+# iOS: abre o link do convite, que no iOS abre no Safari (PQ-182), e aceita pelo web-app com a sessão já aberta.
+# Depois volta ao app. Entrada: LINK, BOTAO ("Aceitar convite" ou "Vincular conta").
+appId: ${APP_ID}
+name: aceitar o convite pelo web-app no Safari
+---
+- openLink: ${LINK}
+- extendedWaitUntil:
+    visible: "${BOTAO}|Continuar no navegador"
+    timeout: 30000
+- runFlow:
+    when:
+      visible: "Continuar no navegador"
+    commands:
+      - tapOn: "Continuar no navegador"
+- extendedWaitUntil:
+    visible: ${BOTAO}
+    timeout: 30000
+- tapOn: ${BOTAO}
+- extendedWaitUntil:
+    notVisible: ${BOTAO}
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-03-safari-depois-do-aceite
+# A pessoa fecha o Safari e volta ao app. (Com o Safari aberto por trás, o Maestro continua lendo a tela dele.)
+- stopApp: com.apple.mobilesafari
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    notVisible: "Endereço"
+    timeout: 20000
