@@ -66,6 +66,8 @@ export interface IdGenerator {
 /** Encrypts the invite token for storage (ADR-0041); `@mfp/service-kit/crypto` provides KMS and local adapters. */
 export interface InviteTokenSealer {
   seal(token: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
+  /** Opens a sealed token with the same context; only to rebuild a replayed link (cr01 IDF-005). */
+  open(ciphertext: string, context: { readonly familyId: string; readonly tokenHash: string }): Promise<string>;
 }
 
 export interface InviteTokens {

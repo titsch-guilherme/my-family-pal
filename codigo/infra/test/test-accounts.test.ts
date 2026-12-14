@@ -178,7 +178,7 @@ describe('web-app token handler (RF-IDF-AUTH-006)', () => {
     for (const name of ['dev', 'prod'] as const) {
       const { api, service } = synth(name);
       const keys = routeKeys(api);
-      for (const action of ['token', 'refresh', 'logout']) {
+      for (const action of ['token', 'refresh', 'logout', 'password']) {
         expect(keys).toContain(`POST /api/auth/v1/${action}`);
         api.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: `POST /api/auth/v1/${action}`, AuthorizationType: 'NONE' });
       }
@@ -294,6 +294,14 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       service.hasResourceProperties('AWS::IAM::Policy', {
         PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
       });
+    });
+
+    it(`(RF-IDF-SENHA-001) ${name}: the command function sends the "you already have an account" e-mail only from the environment's domain`, () => {
+      const domain = name === 'prod' ? 'my-family-pal.com' : 'dev.my-family-pal.com';
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-command`).MAIL_FROM).toContain(`@${domain}>`);
+      const policies = JSON.stringify(service.findResources('AWS::IAM::Policy'));
+      expect(policies).toContain(`:identity/${domain}`);
+      expect(policies.match(/"ses:SendEmail"/g)).toHaveLength(1);
     });
   }
 });

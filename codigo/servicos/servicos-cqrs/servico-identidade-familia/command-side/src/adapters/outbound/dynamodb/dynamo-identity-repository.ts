@@ -1,4 +1,4 @@
-import { GetCommand, QueryCommand, ScanCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, QueryCommand, ScanCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import type { Family, Invite, Member, UserAccount } from '../../../domain/model.ts';
 import {
@@ -40,6 +40,10 @@ const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.str
 interface CancellationReason {
   readonly Code?: string;
 }
+
+/** DynamoDB limits: 100 actions in a TransactWriteItems, 25 in a BatchWriteItem. */
+const BATCH_SIZE = 25;
+const CLEANUP_ATTEMPTS = 5;
 
 const isTransactionCanceled = (error: unknown): error is { CancellationReasons?: CancellationReason[] } =>
   error instanceof Error && error.name === 'TransactionCanceledException';
@@ -159,14 +163,16 @@ export class DynamoIdentityRepository implements IdentityRepository {
       version === undefined ? { expr: 'attribute_not_exists(PK)' } : { expr: 'version = :v', values: { ':v': version } };
 
     const previous = before.family;
+    // Invites are never removed from the aggregate, so a family with a long history has hundreds of invite items: the
+    // transaction deletes the family (META under its version, members, accounts, outbox) and the invite items go after
+    // it in batches (cr01 IDF-009). Without META nothing reaches them: GetFamily and AcceptInvite see no family.
+    const afterwards: Array<Record<string, string>> = [];
     if (change.family === null && previous) {
       const pk = familyKey(previous.familyId);
       del({ PK: pk, SK: 'META' }, { expr: 'version = :v', values: { ':v': previous.version } });
       for (const member of previous.members) del({ PK: pk, SK: `MEMBER#${member.memberId}` });
       for (const invite of previous.invites) {
-        del({ PK: pk, SK: `INVITE#${invite.inviteId}` });
-        del(tokenKey(invite.tokenHash));
-        del(inviteRefKey(invite.inviteId));
+        afterwards.push({ PK: pk, SK: `INVITE#${invite.inviteId}` }, tokenKey(invite.tokenHash), inviteRefKey(invite.inviteId));
       }
     } else if (change.family) {
       const family = change.family;
@@ -230,6 +236,24 @@ export class DynamoIdentityRepository implements IdentityRepository {
         if (reasons.some((reason) => reason.Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       }
       throw error;
+    }
+    await this.#deleteInBatches(afterwards);
+  }
+
+  /** Idempotent: deleting an item already gone is no error. Retries what DynamoDB leaves unprocessed. */
+  async #deleteInBatches(keys: ReadonlyArray<Record<string, string>>): Promise<void> {
+    for (let start = 0; start < keys.length; start += BATCH_SIZE) {
+      let pending: unknown[] = keys.slice(start, start + BATCH_SIZE).map((Key) => ({ DeleteRequest: { Key } }));
+      for (let attempt = 1; pending.length > 0; attempt += 1) {
+        if (attempt > CLEANUP_ATTEMPTS) {
+          throw new Error(`Family deleted, but ${pending.length} invite items were left after ${CLEANUP_ATTEMPTS} attempts.`);
+        }
+        const out = (await this.#client.send(new BatchWriteCommand({ RequestItems: { [this.#table]: pending as never } }))) as
+          | { UnprocessedItems?: Record<string, unknown[]> }
+          | undefined;
+        pending = out?.UnprocessedItems?.[this.#table] ?? [];
+        if (pending.length > 0) await new Promise((resolve) => setTimeout(resolve, 50 * 2 ** attempt));
+      }
     }
   }
 }

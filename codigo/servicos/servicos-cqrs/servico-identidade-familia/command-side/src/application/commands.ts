@@ -4,6 +4,7 @@ import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
 import type { PreferencesUpdate } from '../domain/preferences.ts';
 import * as rules from '../domain/rules.ts';
+import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
 import {
   ConcurrentUpdateError,
   type Clock,
@@ -45,6 +46,8 @@ interface Plan<R> {
   readonly allowSystem?: boolean | undefined;
   readonly apply: (draft: Draft) => R;
   readonly output: (result: R, change: Change) => CommandOutput;
+  /** What the idempotency record keeps when it must not be the response itself (a secret in it, cr01 IDF-005). */
+  readonly stored?: ((output: CommandOutput) => CommandOutput) | undefined;
 }
 
 /**
@@ -73,7 +76,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
           causationId: envelope.idempotency.key,
           actorType: actor.type,
         },
-        idempotency: envelope.idempotency.recordFor(output),
+        idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
       return output;
     } catch (error) {
@@ -103,7 +106,7 @@ const loadMemberAccounts = async (repo: IdentityRepository, family: Family, user
   }
 };
 
-const inviteUrl = (deps: CommandDeps, token: string): string => `${deps.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`;
+const inviteUrl = (deps: CommandDeps, token: string): string => inviteLinkUrl(deps.inviteBaseUrl, token);
 
 export interface AccountProfile {
   readonly email: string;
@@ -151,6 +154,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           ...(change.family ? { version: change.family.version } : {}),
         },
       }),
+      // The link carries the token: the idempotency record keeps the sealed token, never the URL (ADR-0041).
+      stored: (output) => sealInviteLink(output, { tokenCiphertext, tokenHash }),
     }));
   };
 

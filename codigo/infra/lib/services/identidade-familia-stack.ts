@@ -107,6 +107,8 @@ export class IdentidadeFamiliaStack extends Stack {
       USER_POOL_ID: props.userPool.userPoolId,
       PASSWORD_APP_CLIENT_ID: props.webAppClient.userPoolClientId,
       SIGN_UP_KEY_SECRET_ID: signUpSigningKeySecretName(config.name),
+      // Sender of the "you already have an account" e-mail (RN-IDF-SENHA-003): the SES domain of the environment.
+      MAIL_FROM: config.mail.from,
       ...props.flags.variables,
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
@@ -122,12 +124,17 @@ export class IdentidadeFamiliaStack extends Stack {
     command.addToRolePolicy(
       new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
     );
+    // Only the environment's verified domain, the same one the code e-mails go out from.
+    command.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['ses:SendEmail'], resources: [`arn:aws:ses:${this.region}:${this.account}:identity/${config.mail.domain}`] }),
+    );
     if (testAccounts) grantTestAccounts(command);
     if (testAccountKey) {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
     }
     props.writeTable.grantReadWriteData(command);
-    props.key.grantEncrypt(command);
+    // Decrypt too: a replayed invite command rebuilds its link from the sealed token (cr01 IDF-005).
+    props.key.grantEncryptDecrypt(command);
 
     // Query side: reads its projections; opens invite tokens for "share again" (ADR-0041).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
@@ -243,7 +250,9 @@ export class IdentidadeFamiliaStack extends Stack {
       ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
     });
     const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
-    for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
+    // `password`: the web-app's password sign-in (ADR-0071), every environment; the flag decides in the pool's
+    // pre authentication trigger. `session` (importing a refresh token) stays only where test accounts exist.
+    for (const action of ['token', 'refresh', 'logout', 'password', ...(testAccounts ? ['session'] : [])]) {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 

@@ -2,7 +2,7 @@ import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
 import { DynamoIdentityRepository } from '../src/adapters/outbound/dynamodb/dynamo-identity-repository.ts';
 import { Draft } from '../src/domain/draft.ts';
-import type { UserAccount } from '../src/domain/model.ts';
+import type { Family, Invite, UserAccount } from '../src/domain/model.ts';
 import { createFamily } from '../src/domain/rules.ts';
 import { ConcurrentUpdateError, type Commit } from '../src/ports/identity-repository.ts';
 
@@ -108,6 +108,70 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
       ExpressionAttributeValues: { ':invite': 'Invite', ':open': 'open', ':now': NOW.toISOString() },
     });
     expect(sent[1]?.input.ExclusiveStartKey).toEqual({ PK: 'x' });
+  });
+
+  it('[RF-IDF-FAMILIA-008] deletes a family with a long invite history: the transaction stays under 100 items, invites go in batches (cr01 IDF-009)', async () => {
+    const invites: Invite[] = Array.from({ length: 40 }, (_, i) => ({
+      inviteId: `INV${i}`,
+      type: 'join',
+      targetMemberId: `M${i}`,
+      invitedName: `Pessoa ${i}`,
+      tokenHash: `hash-${i}`,
+      createdByMemberId: 'M-ADMIN',
+      createdAt: NOW.toISOString(),
+      expiresAt: NOW.toISOString(),
+      status: 'revoked',
+    }));
+    const family: Family = {
+      familyId: 'F1',
+      name: 'Casa',
+      createdBy: 'U1',
+      createdAt: NOW.toISOString(),
+      version: 7,
+      members: [{ memberId: 'M-ADMIN', userId: 'U1', kind: 'adult', role: 'admin', displayName: 'Ana', createdAt: NOW.toISOString() } as never],
+      invites,
+    };
+    const commit: Commit = {
+      ...commitOfCreateFamily(),
+      before: { family, users: new Map([[user.userId, user]]) },
+      change: { family: null, users: [{ ...user, familyId: undefined, version: 2 } as UserAccount], deletedUserIds: [], events: [] },
+    };
+    const sent: Array<{ constructor: { name: string }; input: Record<string, unknown> }> = [];
+    let unprocessedOnce = true;
+    const client = {
+      send: (command: unknown) => {
+        const c = command as (typeof sent)[number];
+        sent.push(c);
+        if (c.constructor.name === 'BatchWriteCommand' && unprocessedOnce) {
+          unprocessedOnce = false;
+          const requests = (c.input.RequestItems as Record<string, unknown[]>).t ?? [];
+          return Promise.resolve({ UnprocessedItems: { t: requests.slice(0, 2) } });
+        }
+        return Promise.resolve({});
+      },
+    };
+    await new DynamoIdentityRepository(client, 't', () => NOW).commit(commit);
+
+    const transaction = sent.find((c) => c.constructor.name === 'TransactWriteCommand')?.input.TransactItems as unknown[];
+    expect(transaction.length).toBeLessThanOrEqual(100);
+    expect(JSON.stringify(transaction)).toContain('FAMILY#F1');
+    expect(JSON.stringify(transaction)).not.toContain('INVITE#');
+    expect(sent.findIndex((c) => c.constructor.name === 'TransactWriteCommand')).toBe(0);
+    const batches = sent.filter((c) => c.constructor.name === 'BatchWriteCommand');
+    const deleted = batches.flatMap((c) => (c.input.RequestItems as Record<string, Array<{ DeleteRequest: { Key: { PK: string; SK: string } } }>>).t ?? []);
+    expect(batches.every((c) => ((c.input.RequestItems as Record<string, unknown[]>).t ?? []).length <= 25)).toBe(true);
+    // 40 invites x (INVITE, INVITETOKEN, INVITEREF), plus the 2 retried once.
+    expect(deleted).toHaveLength(122);
+    expect(new Set(deleted.map((d) => `${d.DeleteRequest.Key.PK}|${d.DeleteRequest.Key.SK}`)).size).toBe(120);
+    expect(deleted.map((d) => d.DeleteRequest.Key.PK)).toContain('INVITETOKEN#hash-39');
+    expect(deleted.map((d) => d.DeleteRequest.Key.PK)).toContain('INVITEREF#INV0');
+  });
+
+  it('a failed transaction deletes no invite item', async () => {
+    const race = recorder(canceled(['ConditionalCheckFailed']));
+    const commit = commitOfCreateFamily();
+    await expect(new DynamoIdentityRepository(race.client, 't').commit(commit)).rejects.toBeInstanceOf(ConcurrentUpdateError);
+    expect(race.sent).toHaveLength(1);
   });
 });
 
