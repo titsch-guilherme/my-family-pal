@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-APP-DADOS-006-app-ios
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
-responsavel: thread do lote 1
+responsavel: 
 rf: RF-APP-DADOS-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
@@ -105,4 +105,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-14 | criada | gerada a partir do RF aprovado |
-| 2026-12-14 | status a fazer → em implementação | thread do lote 1 |
