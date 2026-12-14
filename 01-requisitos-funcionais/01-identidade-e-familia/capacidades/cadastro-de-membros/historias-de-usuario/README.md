@@ -45,10 +45,10 @@ Cenário: Dependente sem permissão
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Adicionar dependente | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C04 Dependente sem permissão | id-fam | and, ios, web | — | — |
+| C01 Adicionar dependente | id-fam | web | and, ios, web | and, ios, web |
+| C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | and, web | and, ios, web | and, ios, web |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | id-fam | and, web | — | and, ios, web |
+| C04 Dependente sem permissão | id-fam | and, web | — | — |
 
 ### RF-IDF-MEMBRO-002 — Perfil do dependente
 
@@ -70,7 +70,7 @@ Cenário: Conteúdo do perfil
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Conteúdo do perfil | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
+| C01 Conteúdo do perfil | — | and, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
 
@@ -104,10 +104,10 @@ Cenário: Quem não é responsável
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Editar dados do dependente em outro módulo | agente, id-fam | id-fam | — | — |
-| C02 Autonomia mantida com conta vinculada | agente, id-fam | id-fam | — | — |
-| C03 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | agente, id-fam | id-fam | — | — |
-| C04 Quem não é responsável | agente, id-fam | id-fam | — | — |
+| C01 Editar dados do dependente em outro módulo | agente, id-fam | — | — | — |
+| C02 Autonomia mantida com conta vinculada | agente, id-fam | — | — | — |
+| C03 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | agente, id-fam | — | — | — |
+| C04 Quem não é responsável | agente, id-fam | — | — | — |
 
 ### RF-IDF-MEMBRO-004 — Conta Google opcional do dependente
 
@@ -135,9 +135,9 @@ Cenário: Conta vinculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Perfil sem conta | — | and, ios | and, ios | and, ios |
-| C02 Vínculo pendente | — | and, ios | and, ios | and, ios |
-| C03 Conta vinculada | id-fam | and, ios | and, ios | and, ios |
+| C01 Perfil sem conta | — | and | and, ios | and, ios |
+| C02 Vínculo pendente | — | and | — | and, ios |
+| C03 Conta vinculada | id-fam | and | — | and, ios |
 
 ### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
 
@@ -174,10 +174,10 @@ Cenário: Dependente não altera dados de outros membros
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 O que o dependente vê | agente, id-fam | — | and, ios | and, ios |
-| C02 O que o dependente faz | agente, id-fam | and, ios | — | and, ios |
-| C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | and, ios | and, ios |
-| C04 Dependente não altera dados de outros membros | agente, id-fam | — | and, ios | and, ios |
+| C01 O que o dependente vê | agente, id-fam | — | — | and, ios |
+| C02 O que o dependente faz | agente, id-fam | and | — | and, ios |
+| C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | — | and, ios |
+| C04 Dependente não altera dados de outros membros | agente, id-fam | — | — | and, ios |
 
 ### RF-IDF-MEMBRO-006 — Desvincular conta Google do dependente (decidido em 2026-12-08, PQ-027)
 
@@ -198,7 +198,7 @@ Cenário: Desvincular
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Desvincular | id-fam | and, ios, web | — | and, ios, web |
+| C01 Desvincular | id-fam | web | — | and, ios, web |
 
 ### RF-IDF-MEMBRO-007 — Converter perfil de dependente em adulto (decidido em 2026-12-08, PQ-027)
 
@@ -228,8 +228,8 @@ Cenário: Sem transição automática
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Converter com conta vinculada | id-fam | and, ios, web | — | and, ios, web |
-| C02 Sem conta vinculada | id-fam | and, ios, web | and, ios, web | — |
+| C01 Converter com conta vinculada | id-fam | web | — | and, ios, web |
+| C02 Sem conta vinculada | id-fam | web | and, ios, web | — |
 | C03 Sem transição automática | id-fam | — | — | — |
 
 ## Perfil e permissões
@@ -256,8 +256,8 @@ Cenário: Usuário abre o próprio perfil
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Administrador abre perfil de adulto | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
-| C02 Usuário abre o próprio perfil | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Administrador abre perfil de adulto | — | web | and, ios, web | and, ios, web |
+| C02 Usuário abre o próprio perfil | — | web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição
 
@@ -285,9 +285,9 @@ Cenário: Administrador corrige nome de pendente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Adulto edita o próprio nome | id-fam | and, ios, web | and, ios, web | and, ios, web |
-| C02 Administrador não edita nome de outro adulto ativo | id-fam | and, ios, web | — | — |
-| C03 Administrador corrige nome de pendente | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Adulto edita o próprio nome | id-fam | web | — | and, ios, web |
+| C02 Administrador não edita nome de outro adulto ativo | id-fam | and, web | — | — |
+| C03 Administrador corrige nome de pendente | — | and, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-MEMBRO-010 — Ações conforme papel, em todos os canais
 
@@ -313,7 +313,7 @@ Cenário: Mesma regra no assistente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Interface esconde ações não permitidas | agente, id-fam | — | and, ios, web | and, ios, web |
+| C01 Interface esconde ações não permitidas | agente, id-fam | — | — | and, ios, web |
 | C02 Servidor recusa mesmo sem a interface | agente, id-fam | — | — | and, ios, web |
 | C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web |
 

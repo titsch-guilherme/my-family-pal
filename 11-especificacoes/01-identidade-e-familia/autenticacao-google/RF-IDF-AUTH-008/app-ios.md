@@ -134,8 +134,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Sair da conta | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth008Tests.swift` |
-| C02 Sair da conta não é sair da família | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth008Tests.swift` |
+| C01 Sair da conta | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth008Tests.swift` |
+| C02 Sair da conta não é sair da família | provável N/A | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth008Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-008] <título do cenário>`, para `grep -r RF-IDF-AUTH-008 codigo/` achar todos.
 

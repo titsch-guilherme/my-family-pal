@@ -125,8 +125,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Converter com conta vinculada | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro007Tests.swift` |
-| C02 Sem conta vinculada | provável N/A | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro007Tests.swift` |
+| C01 Converter com conta vinculada | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro007Tests.swift` |
+| C02 Sem conta vinculada | provável N/A | Screenshot | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro007Tests.swift` |
 | C03 Sem transição automática | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro007Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-007] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-007 codigo/` achar todos.

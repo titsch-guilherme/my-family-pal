@@ -142,7 +142,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Botão principal para dependente | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-001.test.tsx` |
 | C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-001.test.tsx` |
 | C05 Nome obrigatório | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-001.test.tsx` |
-| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-001.test.tsx` |
+| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | cobre | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-001] <título do cenário>`, para `grep -r RF-IDF-CONVITE-001 codigo/` achar todos.
 

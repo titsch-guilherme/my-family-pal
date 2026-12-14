@@ -191,7 +191,7 @@ Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (
 
 Regras:
 
-1. **Todo cenário tem pelo menos uma camada**; o componente citado precisa ser do RF (coluna Componentes da matriz). Exceção: cenário do módulo 04 observado por telemetria (ADR-0053) fica com `—` e a observação.
+1. **Todo cenário tem pelo menos uma camada**; o componente citado precisa ser do RF (coluna Componentes da matriz). Exceções: cenário do módulo 04 observado por telemetria (ADR-0053) fica com `—` e a observação; cenário cujo estado o ambiente de dev não produz e que o responsável decidiu não automatizar fica com `—` e a observação "não automatizado" com a decisão (`DEC-266`).
 2. **Pirâmide:** a camada mais barata que prova o comportamento (regra em unitário; o que a pessoa vê em screenshot; o que o ambiente não produz em mockado) e **E2E em todo cenário alcançável** pela interface no ambiente de dev (§2.7, regra 7). Cenário fora do E2E fica sem E2E na tabela, e a matriz E2E registra o motivo da lista fechada do ADR-0066.
 3. **A matriz E2E sai da tabela** (`DEC-263`): cada célula E2E vira uma linha de `cobertura-e2e.json` (RF, cenário, plataforma), `coberto` com a jornada ou `nao-coberto` com motivo.
 4. **Aprovação própria** (`DEC-260`): a tabela é revisada e aprovada na rodada do módulo como item "Casos de teste", sem invalidar a aprovação da história ([`10-revisoes-de-requisitos`](../../10-revisoes-de-requisitos/README.md#casos-de-teste-aprovação-própria-dec-260)).

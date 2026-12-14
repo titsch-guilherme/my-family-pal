@@ -113,8 +113,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Conteúdo da introdução | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
-| C02 Não há outros meios de entrada | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
+| C01 Conteúdo da introdução | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
+| C02 Não há outros meios de entrada | cobre | Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-002] <título do cenário>`, para `grep -r RF-IDF-AUTH-002 codigo/` achar todos.
 

@@ -69,8 +69,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Abertura do app no Android ou iOS | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth001Tests.swift` |
-| C02 Fim da splash sem sessão | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth001Tests.swift` |
-| C03 Fim da splash com sessão | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth001Tests.swift` |
+| C02 Fim da splash sem sessão | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth001Tests.swift` |
+| C03 Fim da splash com sessão | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth001Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-001] <título do cenário>`, para `grep -r RF-IDF-AUTH-001 codigo/` achar todos.
 

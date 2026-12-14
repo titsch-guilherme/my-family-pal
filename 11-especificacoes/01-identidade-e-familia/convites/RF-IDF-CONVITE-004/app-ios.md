@@ -136,9 +136,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 App instalado | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
+| C01 App instalado | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
 | C02 App não instalado em celular | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
-| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
 | C04 O link funciona em qualquer ambiente | cobre | Unitário, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
 | C05 App de outro ambiente instalado | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |
 | C06 Continuar no navegador ou link aberto no computador | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite004Tests.swift` |

@@ -131,10 +131,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Membro sai | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
-| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
-| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
-| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | provável N/A | Mockado, Screenshot | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
+| C01 Membro sai | cobre | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
+| C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | cobre | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
+| C03 Único adulto ativo (decidido em 2026-12-08, PQ-029) | cobre | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
+| C04 Dependente com conta vinculada (decidido em 2026-12-07, PQ-026) | provável N/A | Mockado | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia008Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-FAMILIA-008] <título do cenário>`, para `grep -r RF-IDF-FAMILIA-008 codigo/` achar todos.
 
