@@ -58,6 +58,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 11/11 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md)) |
 | RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 12/12 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md)) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento entram na fila | apps | — | RNF-DISP-007 | ADR-0042, ADR-0038 | n/p | EA 0/3 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md)) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 0/0 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
 
 ### 1.1 Identidade e família (`RF-IDF-*`)
 

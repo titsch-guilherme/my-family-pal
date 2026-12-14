@@ -23,6 +23,12 @@
     },
     {
       "componente": "web-app",
+      "nome": "goals",
+      "pasta": "codigo/apps/web-app/modules/goals",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "ui-web",
       "pasta": "codigo/pacotes/ui-web",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
