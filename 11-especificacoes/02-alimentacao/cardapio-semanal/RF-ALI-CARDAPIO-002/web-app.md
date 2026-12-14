@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: d3744e59d0950f6a
+base: d1e78fe3f1511ebb
 atualizado: 2026-12-14
 ---
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -168,6 +170,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-244** (2026-12-13): A flag `dev.fakeAdapters` só existe dentro do build local (escolhe entre os perfis memória e completo do `pnpm local:up`): a leitura dela fica no arquivo `*.local` (gancho `useLocalAdapters`), para que o nome nem entre nos bundles. O `@mfp/web-config` recusa `auth.mode "dev"` e qualquer flag `dev.*` em dev e prod. _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-337** (2026-12-14): **Protótipo Cardápio sincronizado com os requisitos e os apps (rodada r11).** Com a edição da tela aprovada liberada pelo responsável, o protótipo passa a mostrar a próxima semana (rascunho e aprovado) com os avisos de meta e de poucas receitas, os chips dos dias e a cobertura ao lado das refeições do dia de `medium…
 - **DEC-370** (2026-12-14): (Faixa DEC-370 a DEC-389 para o E2E caixa preta; a DEC-220 a DEC-239 está cheia.) **Jornada 03 do iOS com o aceite pelo web.** O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que pede o `apple-app-site-association` publicado e o Team ID de uma conta paga da Apple (PQ-182, P…
 - **DEC-374** (2026-12-14): **Web: voltar a um destino retoma a rolagem (RF-APP-NAV-003 C01).** O shell guarda a posição de rolagem por destino e endereço e a devolve quando o destino é retomado, tentando por até 2 s enquanto o conteúdo carrega. Antes a tela voltava ao topo
 - **DEC-376** (2026-12-14): **Jornada do módulo 00 (navegação e dados): o que ela não promete.** (1) Os apps de dev não têm os cinco destinos; a jornada confere a ordem dos que existem e a matriz marca `modulo-escondido` nos casos de Alimentação. (2) No celular a barra some nas telas internas: retomar destino e tocar no destino atual (RF-APP-N…
@@ -209,9 +213,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Geração | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
-| C02 Sem permissão | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
-| C03 Sem receitas | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
+| C01 Geração | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
+| C02 Sem permissão | provável N/A | E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
+| C03 Sem receitas | provável N/A | E2E | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-002.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-CARDAPIO-002] <título do cenário>`, para `grep -r RF-ALI-CARDAPIO-002 codigo/` achar todos.
 
@@ -237,7 +241,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuGenerated.v1.json` | `069109e50815d003` |
-| Tela | `alimentacao/Cardapio` | `50b0e982590fa029` |
+| Tela | `alimentacao/Cardapio` | `7fbc12ef7ca67859` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -277,3 +281,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Cardapio` (bf4d544a→50b0e982) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
+| 2026-12-14 | base alterada | Tela `alimentacao/Cardapio` (50b0e982→7fbc12ef) |

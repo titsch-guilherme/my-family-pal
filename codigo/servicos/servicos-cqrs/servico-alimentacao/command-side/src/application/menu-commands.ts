@@ -17,20 +17,25 @@ import {
   newMenu,
   snapshotOf,
   updateMeal,
+  type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
-import { listRecipes } from './recipe-commands.ts';
+import type { FamilyFood } from '../domain/food.ts';
+import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
+
+/** The base catalog gives the category of base foods used as ingredients. */
+export type MenuDeps = RecipeDeps;
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface GenerateWeeklyMenuBody {
   readonly familyId: string;
   readonly weekStart: string;
   readonly replaceExisting?: boolean;
-  readonly options?: { readonly includeLateSnack?: boolean };
+  readonly options?: { readonly includeLateSnack?: boolean; readonly constraints?: ReadonlyArray<MenuConstraint> };
 }
 
 export interface UpdateMenuMealBody {
@@ -98,7 +103,7 @@ const loadMembers = async (deps: RunDeps, familyId: string): Promise<MenuMember[
   );
 };
 
-export function menuCommands(deps: RunDeps) {
+export function menuCommands(deps: MenuDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
   const today = (env: CommandEnvelope) => localDateOf(now(), env.timeZone);
@@ -130,6 +135,19 @@ export function menuCommands(deps: RunDeps) {
       };
     });
 
+  /** Category of each food of the recipes: the family's copy, else the base item (for `exclude_category`). */
+  const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Recipe>) => {
+    const ids = [...new Set(recipes.flatMap((r) => r.ingredients.map((g) => g.foodId)))];
+    const found = await Promise.all(
+      ids.map(async (foodId) => {
+        const family = await deps.store.get<FamilyFood>(familyId, 'food', foodId);
+        const food = family?.data ?? (await deps.baseCatalog.get(foodId));
+        return [foodId, food?.category ?? null] as const;
+      }),
+    );
+    return new Map(found);
+  };
+
   return {
     /** CMD-GenerateWeeklyMenu (RF-ALI-CARDAPIO-002, -006, -009; RF-ALI-RESTRICAO-004). */
     generateWeeklyMenu: (env: CommandEnvelope, body: GenerateWeeklyMenuBody): Promise<CommandOutput> =>
@@ -139,6 +157,8 @@ export function menuCommands(deps: RunDeps) {
         assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
         const [recipes, members] = await Promise.all([listRecipes(deps.store, body.familyId), loadMembers(deps, body.familyId)]);
+        const constraints = body.options?.constraints ?? [];
+        const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, recipes.map((r) => r.data)) : new Map<string, string | null>();
         const menu = newMenu({
           familyId: body.familyId,
           menuId: nextId(),
@@ -146,6 +166,8 @@ export function menuCommands(deps: RunDeps) {
           recipes: recipes.map((r) => r.data),
           members,
           includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
+          constraints,
+          categoryOf: (foodId) => categories.get(foodId) ?? null,
           createdBy: member.memberId,
           now: now(),
           previousVersion: current?.version ?? 0,
