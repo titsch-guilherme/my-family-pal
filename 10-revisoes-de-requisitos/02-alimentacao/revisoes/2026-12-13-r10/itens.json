@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-13-r10",
-  "gerado_em": "2026-12-13T22:30:57",
+  "gerado_em": "2026-12-13T22:34:41",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1583,7 +1583,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Receitas",
       "titulo": "Receitas",
-      "hash": "adae8c469bd738ae",
+      "hash": "4d0241429c31f748",
       "status_doc": "aprovado",
       "resolvido": ""
     },
