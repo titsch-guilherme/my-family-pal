@@ -37,6 +37,14 @@ Cenário: Não indexar
   Então a página 404 não é indexada pelos buscadores e não está no sitemap
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Endereço inexistente | — | land | land | land |
+| C02 Idioma do 404 | — | land | land | land |
+| C03 Não indexar | — | land | — | land |
+
 ### RF-LND-INEXISTENTE-002 — Endereços reservados não usam o 404 da landing
 
 **Como** pessoa que abriu um link de convite ou do app, **quero** chegar ao destino certo, **para** não ver a página de erro da landing por engano.
@@ -57,3 +65,11 @@ Cenário: Endereço do app
   Dado que o visitante abre https://my-family-pal.com/app/anything
   Então a resposta vem do web-app, que trata as próprias rotas inexistentes
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Link de convite | land, web | land, web | land, web | land, web |
+| C02 Endereço do app | — | land, web | — | land, web |
+

@@ -2,7 +2,7 @@
 id: ESP-FILA-LAND-LND
 status: gerado
 afeta: [landing-page]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Fila de `landing-page` — 06-landing-page
@@ -17,7 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | em implementação | pronta |
+| Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | a atualizar | pronta |
 | ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | em implementação | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
@@ -61,11 +61,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 16 | RF-LND-IDIOMA-005 | Idioma levado ao app | [spec](../idioma-e-regiao/RF-LND-IDIOMA-005/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
 | 17 | RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | [spec](../idioma-e-regiao/RF-LND-IDIOMA-006/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
 | 18 | RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | [spec](../lista-de-espera/RF-LND-ESPERA-001/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
-| 19 | RF-LND-ESPERA-002 | Inscrever o e-mail | [spec](../lista-de-espera/RF-LND-ESPERA-002/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
-| 20 | RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | [spec](../lista-de-espera/RF-LND-ESPERA-003/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
-| 21 | RF-LND-ESPERA-004 | Confirmar o e-mail | [spec](../lista-de-espera/RF-LND-ESPERA-004/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
-| 22 | RF-LND-ESPERA-005 | Sair da lista | [spec](../lista-de-espera/RF-LND-ESPERA-005/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
-| 23 | RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | [spec](../lista-de-espera/RF-LND-ESPERA-006/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
+| 19 | RF-LND-ESPERA-002 | Inscrever o e-mail | [spec](../lista-de-espera/RF-LND-ESPERA-002/landing-page.md) | a atualizar | bloqueada | Claude (thread do projeto) |
+| 20 | RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | [spec](../lista-de-espera/RF-LND-ESPERA-003/landing-page.md) | a atualizar | bloqueada | Claude (thread do projeto) |
+| 21 | RF-LND-ESPERA-004 | Confirmar o e-mail | [spec](../lista-de-espera/RF-LND-ESPERA-004/landing-page.md) | a atualizar | bloqueada | Claude (thread do projeto) |
+| 22 | RF-LND-ESPERA-005 | Sair da lista | [spec](../lista-de-espera/RF-LND-ESPERA-005/landing-page.md) | a atualizar | bloqueada | Claude (thread do projeto) |
+| 23 | RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | [spec](../lista-de-espera/RF-LND-ESPERA-006/landing-page.md) | a atualizar | bloqueada | Claude (thread do projeto) |
 | 24 | RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | [spec](../pagina-inicial/RF-LND-INICIO-001/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
 | 25 | RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | [spec](../pagina-inicial/RF-LND-INICIO-002/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
 | 26 | RF-LND-INICIO-003 | Obter o app conforme o dispositivo | [spec](../pagina-inicial/RF-LND-INICIO-003/landing-page.md) | a atualizar | pronta | Claude (thread do projeto) |
