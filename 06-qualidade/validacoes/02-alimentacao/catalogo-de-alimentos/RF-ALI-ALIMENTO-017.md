@@ -33,8 +33,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Gerar o artefato |  |  |  |  |  |  |
 | C02 Open Food Facts em partição separada |  |  |  |  |  |  |
-| C03 Carga no serviço |  |  |  |  |  |  |
-| C04 Depois da carga inicial |  |  |  |  |  |  |
+| C03 Carga aplicada no deploy |  |  |  |  |  |  |
+| C04 Deploy com a mesma versão do artefato |  |  |  |  |  |  |
+| C05 Versão nova do artefato |  |  |  |  |  |  |
+| C06 Item corrigido no backoffice |  |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -61,6 +63,8 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| Carga no serviço (substituído por "Carga aplicada no deploy", ADR-0074) | 2026-12-14 | 02 r15 | — | nunca executado |
+| Depois da carga inicial (substituído pelos cenários de versão nova e de correção do backoffice, ADR-0074) | 2026-12-14 | 02 r15 | — | nunca executado |
 
 ## 6. Desvios e observações
 

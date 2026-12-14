@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T10:38:15",
+  "atualizado": "2026-12-14T17:02:32",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1490,14 +1490,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c06705cf9fb4980"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "97c0b330defe55c6",
+          "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-12-r03 (6c06705c → 97c0b330)"
+        },
+        {
+          "rodada": "2026-12-14-r15",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "97c0b330defe55c6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "data": "2026-12-13",
+      "rodada": "2026-12-14-r15",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c06705cf9fb4980"
+      "hash": "97c0b330defe55c6"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -4147,7 +4164,7 @@
     "RF:RF-ALI-ALIMENTO-017": {
       "tipo": "RF",
       "id": "RF-ALI-ALIMENTO-017",
-      "titulo": "Gerar o catálogo inicial de alimentos (carga única)",
+      "titulo": "Gerar o catálogo inicial de alimentos e aplicá-lo no deploy",
       "historico": [
         {
           "rodada": "2026-12-12-r03",
@@ -4156,14 +4173,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8e20ab2178fea30b"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "8ccb6b9bc637ecba",
+          "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-12-r03 (8e20ab21 → 8ccb6b9b)"
+        },
+        {
+          "rodada": "2026-12-14-r15",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8ccb6b9bc637ecba"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "data": "2026-12-13",
+      "rodada": "2026-12-14-r15",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8e20ab2178fea30b"
+      "hash": "8ccb6b9bc637ecba"
     },
     "COMP:EnergySummaryCompact": {
       "tipo": "COMP",
@@ -5033,7 +5067,7 @@
     "CT:RF-ALI-ALIMENTO-017": {
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-017 · casos de teste",
-      "titulo": "Gerar o catálogo inicial de alimentos (carga única)",
+      "titulo": "Gerar o catálogo inicial de alimentos e aplicá-lo no deploy",
       "historico": [
         {
           "rodada": "2026-12-13-r08",
@@ -5050,14 +5084,31 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c4847770fd200621"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5cd537f31936d8a8",
+          "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-14-r12 (c4847770 → 5cd537f3)"
+        },
+        {
+          "rodada": "2026-12-14-r15",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5cd537f31936d8a8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
+      "rodada": "2026-12-14-r15",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c4847770fd200621"
+      "hash": "5cd537f31936d8a8"
     },
     "CT:RF-ALI-RECEITA-001": {
       "tipo": "CT",
@@ -6305,6 +6356,27 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "d7f16059c69f621c"
+    },
+    "ADR:ADR-0074": {
+      "tipo": "ADR",
+      "id": "ADR-0074",
+      "titulo": "Cargas de dados como artefato versionado aplicado no deploy",
+      "historico": [
+        {
+          "rodada": "2026-12-14-r15",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6d54a5457427946"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-14-r15",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e6d54a5457427946"
     }
   },
   "rodadas": [
@@ -6524,6 +6596,20 @@
       "propagado": {
         "em": "2026-12-14T10:38:15",
         "confirmado_por": "Guilherme, thread do projeto, 'aprovado' em 2026-12-14 15:38 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r15",
+      "gerada_em": "2026-12-14T16:50:32",
+      "itens": 244,
+      "registrada_em": "2026-12-14T17:02:32",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T17:02:32",
+        "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
       }
     }
   ],

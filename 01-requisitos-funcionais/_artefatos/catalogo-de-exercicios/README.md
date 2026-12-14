@@ -6,8 +6,8 @@ modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-12
-aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
+atualizado: 2026-12-14
+aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
 # Catálogo base de exercícios
@@ -27,6 +27,18 @@ Mudança de 2026-12-12 (rodada r09 do módulo 03, aguarda reaprovação): "Pullo
 - Cada exercício tem: `id` estável em inglês; `status` (`active` ou `inactive`, `RN-SAU-EXERCICIO-001`); `name`, `synonyms` e `steps` em **pt-BR e en-US**; `primaryMuscles` (0 a 3) e `secondaryMuscles` (0 a 5); `equipment`; `logType`; `illustration`.
 - Os rótulos das listas fechadas também vêm traduzidos, e os ids seguem `RN-SAU-EXERCICIO-002`.
 - `illustration` é `null` até a ilustração própria ser desenhada em `05-design` (sem fotos ou vídeos de terceiros, `SAU-P-17`).
+
+## Mudança proposta: catálogo gerado de um repositório aberto (2026-12-14)
+
+Proposta do primeiro round de melhorias (`BL-SAU-CARGA-01`, [ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md), em revisão). Este arquivo passa a ser **gerado** a partir do [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense, domínio público; cerca de 870 exercícios), fixado num commit, por um gerador em `codigo/ferramentas-de-carga/exercicios/`:
+
+- os 45 exercícios atuais ficam com os ids, nomes e passos curados; o que existe no free-exercise-db é ligado a eles;
+- músculos, equipamento e tipo de registro são mapeados para as listas fechadas daqui; o que não encaixa entra como `inactive` e vai para o relatório do gerador;
+- nomes, sinônimos e passos em pt-BR vêm de tradução automática, marcada em cada item até a revisão (PQ-355);
+- as imagens do repositório **não** entram (`SAU-P-17`); `illustration` continua `null`;
+- o arquivo continua no git (pequeno) e os apps seguem embutindo a cópia gerada.
+
+Até a aprovação, vale a versão `2026-12-12` com 45 exercícios.
 
 ## Regras do artefato
 
