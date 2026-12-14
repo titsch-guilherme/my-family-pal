@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T21:22:56",
+  "atualizado": "2026-12-13T21:27:29",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4828,14 +4828,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b24b225d232b0cbc"
+        },
+        {
+          "rodada": "2026-12-13-r23",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "402d918bb0ff1371"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
+      "rodada": "2026-12-13-r23",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b24b225d232b0cbc"
+      "hash": "402d918bb0ff1371"
     },
     "CT:RF-IDF-AUTH-006": {
       "tipo": "CT",
@@ -4865,14 +4873,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "51a4732c16e68fd0"
+        },
+        {
+          "rodada": "2026-12-13-r23",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5c0c30ab461e7328"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
+      "rodada": "2026-12-13-r23",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "51a4732c16e68fd0"
+      "hash": "5c0c30ab461e7328"
     },
     "CT:RF-IDF-AUTH-007": {
       "tipo": "CT",
@@ -4952,14 +4968,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7442b4ad2da369fb"
+        },
+        {
+          "rodada": "2026-12-13-r23",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bbe18b0f29f104ff"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
+      "rodada": "2026-12-13-r23",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7442b4ad2da369fb"
+      "hash": "bbe18b0f29f104ff"
     },
     "CT:RF-IDF-AUTH-010": {
       "tipo": "CT",
@@ -5416,14 +5440,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3e2384e5c23dca26"
+        },
+        {
+          "rodada": "2026-12-13-r23",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3b0e8004d23a8c41"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
+      "rodada": "2026-12-13-r23",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3e2384e5c23dca26"
+      "hash": "3b0e8004d23a8c41"
     },
     "CT:RF-IDF-CONVITE-005": {
       "tipo": "CT",
@@ -5619,14 +5651,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e175f84881e1a0e0"
+        },
+        {
+          "rodada": "2026-12-13-r23",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3399e67877b3f6f0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
+      "rodada": "2026-12-13-r23",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e175f84881e1a0e0"
+      "hash": "3399e67877b3f6f0"
     },
     "CT:RF-IDF-CONVITE-012": {
       "tipo": "CT",
@@ -6420,7 +6460,11 @@
       "rodada": "2026-12-13-r23",
       "gerada_em": "2026-12-13T21:22:56",
       "itens": 192,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T21:27:29",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
