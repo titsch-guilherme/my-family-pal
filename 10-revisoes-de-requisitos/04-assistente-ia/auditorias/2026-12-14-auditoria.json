@@ -3,7 +3,7 @@
   "titulo": "04-assistente-ia",
   "sigla": "IA",
   "data": "2026-12-14",
-  "gerado_em": "2026-12-14T07:48:18",
+  "gerado_em": "2026-12-14T08:40:08",
   "total_rf": 50,
   "prontos": 50,
   "percentual": 100.0,
@@ -6463,12 +6463,11 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 25,
@@ -6488,12 +6487,11 @@
     },
     "CAP": {
       "total": 8,
-      "aprovado": 6,
-      "em_revisao": 2,
+      "aprovado": 8,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 2
+      "rev_aprovado": 8
     },
     "ART": {
       "total": 3,
@@ -6579,15 +6577,6 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [
     {
-      "chave": "MOD:04-assistente-ia",
-      "tipo": "MOD",
-      "id": "MOD-IA",
-      "titulo": "04-assistente-ia",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "PQ:IA-P-08",
       "tipo": "PQ",
       "id": "IA-P-08",
@@ -6595,28 +6584,11 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:catalogo-de-ferramentas",
-      "tipo": "CAP",
-      "id": "CAP-IA-FERRAMENTAS",
-      "titulo": "catalogo-de-ferramentas",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:confirmacoes-e-limites",
-      "tipo": "CAP",
-      "id": "CAP-IA-LIMITES",
-      "titulo": "confirmacoes-e-limites",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:04-assistente-ia": "aprovado na rodada 2026-12-14-r05",
     "PQ:IA-P-01": "decidida (registrada no módulo)",
     "PQ:IA-P-02": "decidida (registrada no módulo)",
     "PQ:IA-P-03": "decidida (registrada no módulo)",
@@ -6659,6 +6631,7 @@
     "RF:RF-IA-FERRAMENTAS-004": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-005": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-006": "aprovado na rodada 2026-12-13-r02",
+    "CAP:catalogo-de-ferramentas": "aprovado na rodada 2026-12-14-r05",
     "RF:RF-IA-LIMITES-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-003": "aprovado na rodada 2026-12-13-r02",
@@ -6674,6 +6647,7 @@
     "RF:RF-IA-LIMITES-013": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-014": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-015": "aprovado na rodada 2026-12-13-r02",
+    "CAP:confirmacoes-e-limites": "aprovado na rodada 2026-12-14-r05",
     "RF:RF-IA-CONVERSA-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-CONVERSA-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-CONVERSA-003": "aprovado na rodada 2026-12-13-r02",
