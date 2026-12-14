@@ -50,14 +50,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Bom dia | web |  |  |  |  |  |
-| C02 Boa tarde | web |  |  |  |  |  |
-| C03 Boa noite | web |  |  |  |  |  |
-| C04 Madrugada ainda é noite | web |  |  |  |  |  |
-| C05 Vale o horário de onde o membro está | web |  |  |  |  |  |
-| C06 A saudação muda com o Início aberto | web |  |  |  |  |  |
-| C07 Data por extenso no idioma do app | web |  |  |  |  |  |
-| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | web |  |  |  |  |  |
+| C01 Bom dia | web | unitário | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Boa tarde | web | unitário | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Boa noite | web | unitário | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Madrugada ainda é noite | web | unitário | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Vale o horário de onde o membro está | web | unitário | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C06 A saudação muda com o Início aberto | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-dominio.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Data por extenso no idioma do app | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
+| C08 Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06) | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-14 | `20da43f2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 

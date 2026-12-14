@@ -247,3 +247,35 @@ describe('RF-INI-ATALHO-001 Atalhos no Início', () => {
     expect(screen.queryByRole('region', { name: 'Atalhos' })).toBeNull();
   });
 });
+
+describe('RF-INI-RESUMO-008 Layout por tamanho de tela', () => {
+  const cardOrder = async () => {
+    const shortcuts = resolveShortcuts(['nutrition/recipes', 'health/measurements'], DESTINATIONS);
+    await renderHome({ navigation: { shortcuts } });
+    const meal = await screen.findByText('Salada de grão-de-bico');
+    const grid = meal.closest('.ini-grid')!;
+    const cards = [
+      screen.getByText('O convite para Ana não foi entregue'),
+      meal,
+      await screen.findByText('Treino A — Peito e tríceps'),
+      screen.getByRole('region', { name: 'Atalhos' }),
+      screen.getByText('Peça algo ao assistente…'),
+    ];
+    return { grid, cards };
+  };
+
+  it('[RF-INI-RESUMO-008] C01 Celular: uma coluna, na ordem avisos, refeição, treino, atalhos e assistente', async () => {
+    const { grid, cards } = await cardOrder();
+    for (const card of cards) expect(grid.contains(card)).toBe(true);
+    for (let i = 1; i < cards.length; i++) {
+      expect(cards[i - 1]!.compareDocumentPosition(cards[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
+  it('[RF-INI-RESUMO-008] C02 Tablet e computador: a mesma grade e a mesma ordem de leitura nas duas colunas', async () => {
+    const { grid, cards } = await cardOrder();
+    expect(cards.every((card) => grid.contains(card))).toBe(true);
+    // The two columns come from home.css (840 px and up); the screenshot cases prove them at each size.
+    expect(grid.className).toBe('ini-grid');
+  });
+});
