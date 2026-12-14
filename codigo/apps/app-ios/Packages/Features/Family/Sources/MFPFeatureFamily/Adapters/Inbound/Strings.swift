@@ -277,8 +277,11 @@ enum T {
     static var aboutLibrariesSection: String { pick("Bibliotecas de código aberto", "Open source libraries") }
     static var aboutLibrariesLead: String { pick("Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.", "Third-party components included in this version of the app, with each one's license.") }
     static func aboutLibraryMeta(_ version: String, _ license: String) -> String { pick("\(version) · \(license)", "\(version) · \(license)") }
+    static var aboutLicenseTitle: String { pick("Licença", "License") }
     static var aboutOffBody: String { pick("Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.", "Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.") }
     static var aboutUsdaBody: String { pick("Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).", "Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).") }
+    static var aboutOffName: String { pick("Open Food Facts", "Open Food Facts") }
+    static var aboutUsdaName: String { pick("USDA FoodData Central", "USDA FoodData Central") }
     static var aboutSourceLink: String { pick("Ver a fonte", "View source") }
     static var aboutLicenseLink: String { pick("Ver a licença", "View license") }
     static var aboutOffline: String { pick("Sem conexão. Esta página abre quando a internet voltar.", "No connection. This page opens when you're back online.") }

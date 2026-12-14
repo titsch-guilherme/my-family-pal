@@ -48,7 +48,12 @@ public actor HTTPFamilyGateway: FamilyGateway {
 
     private func command<T: Decodable>(_ path: String, _ body: [String: String], as: T.Type) async throws -> T {
         let data = try await command(path, body)
-        return try JSONDecoder().decode(T.self, from: data)
+        return try JSONDecoder().decode(CommandReply<T>.self, from: data).result
+    }
+
+    /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
+    private struct CommandReply<T: Decodable>: Decodable {
+        let result: T
     }
 
     // MARK: Mapping (unknown values fall back to the most restrictive default)
@@ -78,7 +83,8 @@ public actor HTTPFamilyGateway: FamilyGateway {
         do {
             let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath)
             let family = d.family.map { ContextFamily(familyId: $0.familyId, name: $0.name, memberId: $0.memberId, kind: Self.kind($0.kind), role: Self.role($0.role)) }
-            return MyContext(userId: d.userId, displayName: d.displayName, family: family)
+            return MyContext(userId: d.userId, displayName: d.displayName, family: family,
+                             termsAcceptedVersion: d.termsAcceptedVersion, termsAcceptedAt: d.termsAcceptedAt)
         } catch let e as FamilyError where e.kind == .notFound {
             return nil
         }

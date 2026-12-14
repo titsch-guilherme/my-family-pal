@@ -227,6 +227,14 @@ targets:
             "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
           fi
     preBuildScripts:
+      # Lista de licenças do build (RF-IDF-SOBRE-004, ADR-0068 item 4): pacotes do SwiftPM com o texto da licença em
+      # licenses.json no pacote do app; licença não reconhecida falha o build.
+      - name: Licenças de terceiros
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/licenses.json
+        script: |
+          "${SRCROOT}/scripts/generate-licenses.sh"
       # Falha fechada (ADR-0051): build de Prod para aparelho ou arquivo sem Cognito não sai. No simulador o build passa
       # e o login responde com erro (UnconfiguredSessionProvider), nunca com a sessão simulada.
       - name: Cognito configurado

@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067. **Próximo número livre: ADR-0068.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067; o "Sobre o app" (2026-12-13), ADR-0068. **Próximo número livre: ADR-0069.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -157,6 +157,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0063](0063-limite-de-tentativas-e-de-passos-do-agente.md) | Limite de tentativas e de passos do agente por pedido, para conter custo | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0064](0064-ditado-por-voz-com-transcricao-no-aparelho.md) | Ditado por voz: a fala vira texto no aparelho; o servidor só recebe texto | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0065](0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) | Modo treino do assistente: o painel é do app e a sessão é a do aparelho | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0068](0068-lista-de-licencas-gerada-no-build.md) | Lista de licenças de código aberto gerada no build de cada app (AboutLibraries no Android, gerador próprio no iOS e plugin próprio de webpack no web-app) | `aprovado` (2026-12-13, revisão holística) |
 
 ### Apps nativos (2026-12-13)
 
@@ -176,6 +177,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR | Título | Status |
 |---|---|---|
 | [ADR-0067](0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md) | Nenhum código simulado em artefatos de dev e prod: exclusão no build (serviços, web, apps) e checagem do que foi gerado antes de publicar | `aprovado` |
+| [ADR-0069](0069-catalogo-administrativo-unico-funcoes-do-backoffice-e-espelho-gerado.md) | Catálogo administrativo único, funções próprias do backoffice (`/api/backoffice/v1`) e espelho administrativo gerado (complementa o ADR-0061) | `aprovado` (2026-12-14, no chat do projeto) |
 
 ## Relações importantes entre ADRs
 
@@ -210,6 +212,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0067**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0070**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

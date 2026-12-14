@@ -5,6 +5,8 @@ plugins {
     // Firebase (ADR-0012, ADR-0057): google-services.json só existe em src/dev e src/prod; mock fica sem Firebase.
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
+    // Licenças de terceiros por variante, em res/raw/aboutlibraries.json (ADR-0068, RF-IDF-SOBRE-004)
+    alias(libs.plugins.aboutlibraries.android)
 }
 
 /** App client Android do Cognito de prod (pilha mfp-prod-identity, saída androidClientId). Ids públicos, sem segredo. */
@@ -189,4 +191,24 @@ dependencies {
     "prodImplementation"(libs.firebase.crashlytics)
 
     testImplementation(project(":core:testing"))
+}
+
+// Lista de licenças do "Sobre o app" (ADR-0068 item 3): sem rede no build (o POM de cada artefato basta) e modo
+// estrito: uma dependência com licença fora desta lista quebra o build, para ninguém manter a lista à mão.
+aboutLibraries {
+    offlineMode = true
+    collect {
+        fetchRemoteLicense = false
+        fetchRemoteFunding = false
+    }
+    license {
+        strictMode = com.mikepenz.aboutlibraries.plugin.StrictMode.FAIL
+        // Uma licença só entra aqui com o texto versionado em core/designsystem/src/main/assets/licenses/spdx/<SPDX>.txt
+        // (o POM não traz o texto e o build não usa rede; o AboutTest confere). ASDKL: Play services e o conector do
+        // Firebase (só dev e prod), sob o contrato do Android SDK.
+        allowedLicenses.addAll("Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "ASDKL")
+    }
+    library {
+        duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE
+    }
 }

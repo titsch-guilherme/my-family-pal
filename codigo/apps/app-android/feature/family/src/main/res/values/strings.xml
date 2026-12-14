@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="brand">My Family Pal</string>
+
     <string name="common_cancel">Cancel</string>
     <string name="common_save">Save</string>
     <string name="common_close">Close</string>
@@ -285,8 +287,11 @@
     <string name="about_libraries_section">Open source libraries</string>
     <string name="about_libraries_lead">Third-party components included in this version of the app, with each one\'s license.</string>
     <string name="about_library_meta">%1$s · %2$s</string>
+    <string name="about_license_title">License</string>
     <string name="about_off_body">Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.</string>
     <string name="about_usda_body">Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).</string>
+    <string name="about_off_name">Open Food Facts</string>
+    <string name="about_usda_name">USDA FoodData Central</string>
     <string name="about_source_link">View source</string>
     <string name="about_license_link">View license</string>
     <string name="about_offline">No connection. This page opens when you\'re back online.</string>

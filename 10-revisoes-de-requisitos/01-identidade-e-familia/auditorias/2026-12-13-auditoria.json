@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T14:02:18",
-  "total_rf": 50,
-  "prontos": 50,
-  "percentual": 100.0,
+  "gerado_em": "2026-12-13T21:32:35",
+  "total_rf": 54,
+  "prontos": 53,
+  "percentual": 98.1,
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -40,6 +40,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -165,6 +172,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 2, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -284,6 +298,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -409,6 +430,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -528,6 +556,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -653,6 +688,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r20; cenários por camada: Unitário 3, Mockado 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -698,7 +740,7 @@
           "chave": "rnf",
           "rotulo": "RNF citados existem",
           "status": "ok",
-          "detalhe": "RNF-SEG-009"
+          "detalhe": "RNF-SEG-009, RNF-WEB-SEG-001"
         },
         {
           "grupo": "Design",
@@ -772,6 +814,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -897,6 +946,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 1, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1016,6 +1072,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1141,6 +1204,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1260,6 +1330,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1385,6 +1462,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1504,6 +1588,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1629,6 +1720,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 4"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1748,6 +1846,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1873,6 +1978,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 1, Screenshot 3, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -1992,6 +2104,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2117,6 +2236,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 1"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2236,6 +2362,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2361,6 +2494,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2480,6 +2620,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -2605,6 +2752,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 5, E2E 6"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2724,6 +2878,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2849,6 +3010,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -2968,6 +3136,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 2, Screenshot 3, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -3093,6 +3268,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 3, Mockado 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3212,6 +3394,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -3337,6 +3526,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3456,6 +3652,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -3581,6 +3784,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 1, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3700,6 +3910,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -3825,6 +4042,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -3944,6 +4168,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -4069,6 +4300,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "aviso",
@@ -4188,6 +4426,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -4313,6 +4558,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 4, Screenshot 4, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4432,6 +4684,13 @@
           "rotulo": "Uso via assistente",
           "status": "aviso",
           "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -4557,6 +4816,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4676,6 +4942,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -4801,6 +5074,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -4920,6 +5200,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5045,6 +5332,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5164,6 +5458,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -5289,6 +5590,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 2, Screenshot 4, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5377,6 +5685,522 @@
       "pronto": true
     },
     {
+      "id": "RF-IDF-TESTE-001",
+      "titulo": "Criar conta de teste por API",
+      "capacidade": "login-de-teste",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 5"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-TESTE-001, RN-IDF-TESTE-002, RN-IDF-TESTE-003, RN-IDF-TESTE-004, RN-IDF-TESTE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0066, ADR-0013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateTestAccount"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-MANUT-016, RNF-SEG-019"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-TESTE-002",
+      "titulo": "Entrar com e-mail e senha na build de dev",
+      "capacidade": "login-de-teste",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 6, Screenshot 4, E2E 4"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-TESTE-005, RN-IDF-TESTE-006, RN-IDF-TESTE-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0066, ADR-0013, ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetFeatureFlags"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-MANUT-016, RNF-SEG-019"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "falha",
+          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (sem estado no protótipo, `DEC-229`)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IDF-TESTE-003",
+      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado",
+      "capacidade": "login-de-teste",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 4, Mockado 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-TESTE-003, RN-IDF-TESTE-004, RN-IDF-TESTE-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0066, ADR-0013"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateTestAccount, QRY-GetFeatureFlags"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-019"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-TESTE-004",
+      "titulo": "Apagar contas de teste",
+      "capacidade": "login-de-teste",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-TESTE-003, RN-IDF-TESTE-010, RN-IDF-TESTE-011"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0066"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-DeleteTestAccount"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-SEG-019"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 0,
+      "avisos": 0,
+      "pronto": true
+    },
+    {
       "id": "RF-IDF-SOBRE-001",
       "titulo": "Link \"Sobre o app\" na tela Família",
       "capacidade": "sobre-o-app",
@@ -5408,6 +6232,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Mockado 2, Screenshot 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -5533,6 +6364,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 2, Screenshot 3, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5652,6 +6490,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 2, Mockado 3, Screenshot 4, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -5777,6 +6622,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 4, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -5896,6 +6748,13 @@
           "rotulo": "Uso via assistente",
           "status": "ok",
           "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 1, Screenshot 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -6021,6 +6880,13 @@
         },
         {
           "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r19; cenários por camada: Unitário 1, Mockado 2, Screenshot 3, E2E 3"
+        },
+        {
+          "grupo": "Requisito",
           "chave": "regras",
           "rotulo": "Regras de negócio",
           "status": "ok",
@@ -6109,16 +6975,29 @@
       "pronto": true
     }
   ],
-  "bloqueios": [],
+  "bloqueios": [
+    {
+      "chave": "TELA-AUSENTE:login-de-teste",
+      "tipo": "TELA",
+      "rotulo": "Telas da capacidade login-de-teste (não desenhadas)",
+      "situacao": "ausentes",
+      "rfs": [
+        "RF-IDF-TESTE-002"
+      ],
+      "ausente": true,
+      "detalhes": [
+        "TESTE-002 Entrar com e-mail e senha na build de dev"
+      ]
+    }
+  ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 21,
@@ -6129,20 +7008,20 @@
       "rev_aprovado": 21
     },
     "RF": {
-      "total": 50,
-      "aprovado": 50,
+      "total": 54,
+      "aprovado": 54,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 50
+      "rev_aprovado": 54
     },
     "CAP": {
-      "total": 5,
-      "aprovado": 5,
+      "total": 6,
+      "aprovado": 6,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 5
+      "rev_aprovado": 6
     },
     "ART": {
       "total": 2,
@@ -6151,6 +7030,14 @@
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 2
+    },
+    "CT": {
+      "total": 54,
+      "aprovado": 54,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 54
     },
     "TELA": {
       "total": 14,
@@ -6177,15 +7064,17 @@
       "rev_aprovado": 18
     },
     "ADR": {
-      "total": 15,
-      "aprovado": 15,
+      "total": 19,
+      "aprovado": 19,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 12
+      "rev_aprovado": 15
     }
   },
-  "falhas_por_check": {},
+  "falhas_por_check": {
+    "Tela desenhada": 1
+  },
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -6212,17 +7101,7 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "MOD:01-identidade-e-familia",
-      "tipo": "MOD",
-      "id": "MOD-IDF",
-      "titulo": "01-identidade-e-familia",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [
     {
       "chave": "TELA:identidade-e-familia/AceitarConvite",
@@ -6246,6 +7125,20 @@
       "motivo": "RF aprovado em 2026-12-13-r12, depois da tela (2026-12-08-r02)"
     },
     {
+      "chave": "TELA:identidade-e-familia/Login",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Login",
+      "rf": "RF-IDF-AUTH-006",
+      "motivo": "RF aprovado em 2026-12-13-r20, depois da tela (2026-12-08-r02)"
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/01-entrada",
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/01-entrada",
+      "rf": "RF-IDF-AUTH-006",
+      "motivo": "RF aprovado em 2026-12-13-r20, depois da tela (2026-12-08-r02)"
+    },
+    {
       "chave": "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar",
       "tipo": "FLUXO",
       "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
@@ -6261,6 +7154,7 @@
     }
   ],
   "resolvidos": {
+    "MOD:01-identidade-e-familia": "aprovado na rodada 2026-12-13-r17",
     "PQ:IDF-P-01": "decidida (registrada no módulo)",
     "PQ:IDF-P-02": "decidida (registrada no módulo)",
     "PQ:IDF-P-03": "decidida (registrada no módulo)",
@@ -6287,7 +7181,7 @@
     "RF:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-004": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-005": "aprovado na rodada 2026-12-08-r02",
-    "RF:RF-IDF-AUTH-006": "aprovado na rodada 2026-12-08-r02",
+    "RF:RF-IDF-AUTH-006": "aprovado na rodada 2026-12-13-r20",
     "RF:RF-IDF-AUTH-007": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-008": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-009": "aprovado na rodada 2026-12-08-r02",
@@ -6330,6 +7224,11 @@
     "RF:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-08-r02",
     "CAP:gestao-de-familia": "aprovado na rodada 2026-12-12-r11",
+    "RF:RF-IDF-TESTE-001": "aprovado na rodada 2026-12-13-r17",
+    "RF:RF-IDF-TESTE-002": "aprovado na rodada 2026-12-13-r17",
+    "RF:RF-IDF-TESTE-003": "aprovado na rodada 2026-12-13-r17",
+    "RF:RF-IDF-TESTE-004": "aprovado na rodada 2026-12-13-r17",
+    "CAP:login-de-teste": "aprovado na rodada 2026-12-13-r17",
     "RF:RF-IDF-SOBRE-001": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-002": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-003": "aprovado na rodada 2026-12-13-r13",
@@ -6337,21 +7236,75 @@
     "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
     "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r13",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r18",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13",
+    "CT:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-005": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-006": "aprovado na rodada 2026-12-13-r20",
+    "CT:RF-IDF-AUTH-007": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-008": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-009": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-010": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-AUTH-011": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-007": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-008": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-009": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-MEMBRO-010": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-005": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-006": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-007": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-008": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-009": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-010": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-011": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-012": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-013": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-014": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-CONVITE-015": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-005": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-006": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-TESTE-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-TESTE-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-TESTE-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-TESTE-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-001": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-002": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-003": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-004": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r19",
+    "CT:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r19",
     "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Compartilhar": "aprovado na rodada 2026-12-11-r05",
     "TELA:identidade-e-familia/Convite": "aprovado na rodada 2026-12-12-r11",
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
-    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
     "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
     "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-12-r11",
-    "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r18",
     "TELA:identidade-e-familia/Termos": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/01-entrada": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": "aprovado na rodada 2026-12-12-r11",
@@ -6376,6 +7329,7 @@
     "COMP:TabBar": "aprovado na rodada 2026-12-08-r02",
     "COMP:TopBar": "aprovado na rodada 2026-12-08-r02",
     "ADR:ADR-0003": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0013": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
     "ADR:ADR-0017": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
     "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
@@ -6389,6 +7343,9 @@
     "ADR:ADR-0041": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0043": "aprovado na rodada 2026-12-10-r03",
     "ADR:ADR-0044": "aprovado (status `aprovado` no documento)",
-    "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
+    "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao",
+    "ADR:ADR-0051": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0066": "aprovado na rodada 2026-12-13-r17",
+    "ADR:ADR-0068": "aprovado na rodada 2026-12-13-r18"
   }
 }

@@ -22,6 +22,8 @@ public struct MyContextDTO: Codable, Equatable, Sendable {
     public let family: MyContextFamilyDTO?
     public let guardianOf: [String]?
     public let termsAcceptedVersion: String?
+    /// When the accepted version was accepted (ISO 8601), for "Sobre o app" (RF-IDF-SOBRE-003).
+    public let termsAcceptedAt: String?
 }
 
 public struct FamilyDTO: Codable, Equatable, Sendable {

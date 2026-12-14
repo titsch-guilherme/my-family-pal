@@ -26,6 +26,12 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object FamilyCreate : MfpRoute
     @Serializable data object FamilyAdd : MfpRoute
     @Serializable data class FamilyMember(val memberId: String) : MfpRoute
+
+    /** Sobre o app (RF-IDF-SOBRE-*): telas internas de Família, sem a barra no celular (RF-APP-NAV-005). */
+    @Serializable data object FamilyAbout : MfpRoute
+    @Serializable data object FamilyAboutFaq : MfpRoute
+    @Serializable data object FamilyAboutLicenses : MfpRoute
+    @Serializable data class FamilyAboutLicense(val licenseId: String) : MfpRoute
     @Serializable data object Foods : MfpRoute
 
     /** Alimentos (módulo 02): detalhe, cadastro, edição, medidas e alérgenos de um alimento. */

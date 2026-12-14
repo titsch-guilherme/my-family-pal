@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T19:15:56",
+  "atualizado": "2026-12-13T21:32:35",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -265,14 +265,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b6374b6eac51d1c1"
+        },
+        {
+          "rodada": "2026-12-13-r20",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ebf057f2fbe53d2b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-13-r20",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b6374b6eac51d1c1"
+      "hash": "ebf057f2fbe53d2b"
     },
     "RF:RF-IDF-AUTH-007": {
       "tipo": "RF",
@@ -3480,16 +3488,23 @@
           "hash": "461fe61eb06bf8bc",
           "hash_anterior": "62d7cd2f55f8006f",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-13-r21",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c992c05b7a94ade2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-13-r21",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "461fe61eb06bf8bc",
+      "hash": "c992c05b7a94ade2",
       "rfs_hash": {
-        "RF-APP-NAV-006": null,
         "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
@@ -4203,14 +4218,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b06f0b4da5aaa12d"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "13f97b8aead9aff0"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-290: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)",
+          "divergencias": [
+            "DIV-151"
+          ],
+          "hash": "01f121e06b1edd44",
+          "hash_anterior": "13f97b8aead9aff0",
+          "feedback": "correção mecânica (DEC-290: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app)); DIV-151"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r17",
+      "rodada": "2026-12-13-r18",
       "data": "2026-12-13",
-      "revisor": "",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b06f0b4da5aaa12d"
+      "hash": "01f121e06b1edd44"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -4520,14 +4557,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e9acc76ec75f5890"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "65fa328c165cfe67"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
+      "rodada": "2026-12-13-r18",
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e9acc76ec75f5890",
+      "hash": "65fa328c165cfe67",
       "rfs_hash": {
         "RF-IDF-SOBRE-001": "1251bf011d860e52",
         "RF-IDF-SOBRE-002": "2992d877f875ea71",
@@ -4801,14 +4846,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ce8940d7f3d0943e"
+        },
+        {
+          "rodada": "2026-12-13-r20",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5891720696ce16e0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r19",
+      "rodada": "2026-12-13-r20",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ce8940d7f3d0943e"
+      "hash": "5891720696ce16e0"
     },
     "CT:RF-IDF-AUTH-007": {
       "tipo": "CT",
@@ -5817,6 +5870,27 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "a63ea309433d32d2"
+    },
+    "ADR:ADR-0068": {
+      "tipo": "ADR",
+      "id": "ADR-0068",
+      "titulo": "Lista de licenças de código aberto gerada no build de cada app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2299f420d98fc958"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r18",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2299f420d98fc958"
     }
   },
   "rodadas": [
@@ -6007,6 +6081,34 @@
       "aprovados": 54,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-13-r20",
+      "gerada_em": "2026-12-13T20:19:40",
+      "itens": 192,
+      "registrada_em": "2026-12-13T20:19:56",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T20:19:56",
+        "confirmado_por": "Guilherme, thread Manter sessão do web-app ao abrir link, 2026-12-14 01:13 UTC (Aceito as sugestões)"
+      }
+    },
+    {
+      "rodada": "2026-12-13-r21",
+      "gerada_em": "2026-12-13T21:01:05",
+      "itens": 193,
+      "registrada_em": "2026-12-13T21:30:39",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T21:30:39",
+        "confirmado_por": "Guilherme, thread do Sobre o app, 2026-12-14 02:30 UTC (\"aprovado r21\")"
+      }
     }
   ],
   "auditorias": [
@@ -6050,22 +6152,23 @@
     },
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T14:02:18",
-      "total_rf": 50,
-      "prontos": 50,
-      "percentual": 100.0,
-      "bloqueios": 0,
+      "gerado_em": "2026-12-13T21:32:35",
+      "total_rf": 54,
+      "prontos": 53,
+      "percentual": 98.1,
+      "bloqueios": 1,
       "arquivo": "2026-12-13-auditoria.html",
       "aprovados": {
-        "MOD": 0,
+        "MOD": 1,
         "PQ": 21,
-        "RF": 50,
-        "CAP": 5,
+        "RF": 54,
+        "CAP": 6,
         "ART": 2,
+        "CT": 54,
         "TELA": 14,
         "FLUXO": 4,
         "COMP": 18,
-        "ADR": 15
+        "ADR": 19
       }
     }
   ]

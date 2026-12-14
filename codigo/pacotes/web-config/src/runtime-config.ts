@@ -15,6 +15,8 @@ export interface CognitoAuthConfig {
   readonly scopes: readonly string[];
   /** `Google` to go straight to Google in the managed login. */
   readonly identityProvider?: string;
+  /** Path of the token handler (PQ-062, DEC-300), e.g. `/api/auth/v1`: keeps the session across page loads. */
+  readonly tokenHandlerPath?: string;
 }
 
 /** Local/dev only: fake session. Forbidden in `prod`. */

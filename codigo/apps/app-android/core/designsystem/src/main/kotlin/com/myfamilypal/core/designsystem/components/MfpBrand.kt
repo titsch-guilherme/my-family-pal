@@ -86,6 +86,16 @@ fun MfpBrandTile(modifier: Modifier = Modifier, size: Dp = 44.dp) {
     }
 }
 
+/** The K3 symbol alone (the rosé ball with the F, on its 48 grid), without the tile: the head of "Sobre o app". */
+@Composable
+fun MfpBrandSymbol(modifier: Modifier = Modifier, size: Dp = 48.dp) {
+    androidx.compose.foundation.Image(
+        rememberVectorPainter(BrandSymbolVector),
+        contentDescription = null,
+        modifier = modifier.size(size).clearAndSetSemantics {},
+    )
+}
+
 /** Logo lockup (proto-logo): the tile and the name in Fraunces 600 22/1, 12 dp apart. */
 @Composable
 fun MfpBrandLogo(modifier: Modifier = Modifier, name: String = "My Family Pal", showName: Boolean = true) {

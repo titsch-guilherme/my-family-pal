@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: abrir o app dev sem sessão
+---
+# Abre o app `dev` limpo e espera a tela de entrada com o formulário de conta de teste (RF-IDF-TESTE-002). O
+# formulário só aparece com o toggle `auth_password_sign_in_ui_enabled` do Remote Config de dev ligado; na primeira
+# abertura depois de instalar, o valor chega alguns segundos depois da tela.
+# iOS: limpar o estado do app não limpa as chaves do simulador, onde fica a sessão; sem isto, a sessão de uma rodada
+# interrompida abriria o app já logado.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - clearKeychain
+- launchApp:
+    appId: ${APP_ID}
+    clearState: true
+- extendedWaitUntil:
+    visible: "Continuar com Google"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000

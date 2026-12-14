@@ -2,6 +2,7 @@
 // 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão: mude o catálogo e rode `gerar`.
 
 export const PT_BR = {
+  brand: 'My Family Pal',
   common: {
     cancel: 'Cancelar',
     save: 'Salvar',
@@ -297,8 +298,11 @@ export const PT_BR = {
     librariesSection: 'Bibliotecas de código aberto',
     librariesLead: 'Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.',
     libraryMeta: (version: string, license: string) => `${version} · ${license}`,
+    licenseTitle: 'Licença',
     offBody: 'Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.',
     usdaBody: 'Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).',
+    offName: 'Open Food Facts',
+    usdaName: 'USDA FoodData Central',
     sourceLink: 'Ver a fonte',
     licenseLink: 'Ver a licença',
     offline: 'Sem conexão. Esta página abre quando a internet voltar.',
@@ -322,6 +326,7 @@ export const PT_BR = {
 export type Texts = typeof PT_BR;
 
 export const EN_US: Texts = {
+  brand: 'My Family Pal',
   common: {
     cancel: 'Cancel',
     save: 'Save',
@@ -617,8 +622,11 @@ export const EN_US: Texts = {
     librariesSection: 'Open source libraries',
     librariesLead: "Third-party components included in this version of the app, with each one's license.",
     libraryMeta: (version: string, license: string) => `${version} · ${license}`,
+    licenseTitle: 'License',
     offBody: 'Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.',
     usdaBody: 'Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).',
+    offName: 'Open Food Facts',
+    usdaName: 'USDA FoodData Central',
     sourceLink: 'View source',
     licenseLink: 'View license',
     offline: "No connection. This page opens when you're back online.",

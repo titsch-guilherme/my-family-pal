@@ -18,6 +18,8 @@ data class AppConfig(
     val baseUrl: String,
     val versionName: String,
     val debug: Boolean,
+    /** Build number (`versionCode`), shown with the version in About the app (RF-IDF-SOBRE-002). */
+    val buildNumber: String = "",
 ) {
     init {
         require(!baseUrl.endsWith("/")) { "baseUrl must not end with '/': $baseUrl" }

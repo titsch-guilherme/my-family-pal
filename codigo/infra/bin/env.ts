@@ -92,6 +92,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     alarms: observability.alarms,
     flags,
     userPool: identity.userPool,
+    webAppClient: identity.clients['web-app'],
+    managedLoginDomain: identity.domainUrl,
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -187,6 +189,8 @@ const runtimeConfig = (
     logoutPath: '/app/',
     scopes: ['openid', 'email', 'profile'],
     identityProvider: 'Google',
+    // Token handler of the web-app (PQ-062, DEC-300): the session survives deep links, new tabs and F5.
+    tokenHandlerPath: '/api/auth/v1',
   };
   return {
     // The landing calls the real waitlist service (servico-lista-de-espera) and the real QRY-GetInvitePreview of the

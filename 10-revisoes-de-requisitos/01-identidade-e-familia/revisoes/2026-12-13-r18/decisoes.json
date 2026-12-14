@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r18",
+  "gerado_em": "2026-12-13T17:57:02",
+  "exportado_em": "2026-12-13T23:01:35.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto: \"Aprovado o r18\" (Guilherme, 2026-12-13 23:01 UTC), em resposta ao post da rodada r18 do 01. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "TELA:identidade-e-familia/SobreApp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "65fa328c165cfe67",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "titulo": "14. Sobre o app"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "13f97b8aead9aff0",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0068": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2299f420d98fc958",
+      "tipo": "ADR",
+      "id": "ADR-0068",
+      "titulo": "Lista de licenças de código aberto gerada no build de cada app"
+    }
+  }
+}

@@ -18,6 +18,8 @@ export interface MyContext {
   } | null;
   readonly guardianOf: ReadonlyArray<string>;
   readonly termsAcceptedVersion: string | null;
+  /** When that version was accepted (ISO 8601); absent from older services (RN-IDF-SOBRE-004). */
+  readonly termsAcceptedAt?: string | null | undefined;
 }
 
 export interface FamilySummary {
