@@ -3,6 +3,7 @@
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
 import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
+import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as cognito from 'aws-cdk-lib/aws-cognito';
@@ -34,6 +35,9 @@ export interface IdentidadeFamiliaStackProps extends StackProps {
   readonly flags: FlagsAccess;
   /** User pool of the environment: where the E2E test accounts live (ADR-0066). */
   readonly userPool: cognito.IUserPool;
+  /** Public app client of the web-app and managed login URL: used by the token handler (PQ-062, DEC-300). */
+  readonly webAppClient: cognito.IUserPoolClient;
+  readonly managedLoginDomain: string;
 }
 
 /** Secret with the key of the test account API (`x-mfp-test-key`); the E2E runner reads it by name. */
@@ -154,6 +158,20 @@ export class IdentidadeFamiliaStack extends Stack {
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetInvitePreview`, methods: [apigw.HttpMethod.GET], integration: queries });
     // Public as well: the flags marked for clients carry no personal data (ADR-0013, ADR-0066).
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
+
+    // Token handler of the web-app (PQ-062, DEC-300): refresh token in an HttpOnly cookie under `/api/auth`, so a
+    // full page load keeps the session (RF-IDF-AUTH-006). No JWT authorizer: these routes authenticate by the cookie.
+    // No AWS permission: it only calls the public Cognito endpoints of a client without secret.
+    const tokenHandler = fn('TokenHandler', serviceDist(SERVICE, 'query-side', 'token-handler'), 'index.handler', {
+      COGNITO_DOMAIN: props.managedLoginDomain,
+      COGNITO_CLIENT_ID: props.webAppClient.userPoolClientId,
+      REDIRECT_URIS: config.auth.callbacks.web.join(','),
+      ...(testAccounts ? { TEST_ACCOUNTS: 'enabled' } : {}),
+    });
+    const tokenRoutes = new HttpLambdaIntegration('TokenHandler', tokenHandler);
+    for (const action of ['token', 'refresh', 'logout', ...(testAccounts ? ['session'] : [])]) {
+      props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
+    }
 
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.

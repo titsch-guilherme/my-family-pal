@@ -193,3 +193,66 @@ describe('adaptador Cognito', () => {
     });
   });
 });
+
+// PQ-062, DEC-300: the session survives a full page load (deep link, new tab, F5) through the token handler cookie.
+describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token handler)', () => {
+  const base = {
+    domain: 'https://auth.dev.my-family-pal.com',
+    clientId: 'web-app',
+    redirectUri: 'https://dev.my-family-pal.com/app/auth/callback',
+    logoutUri: 'https://dev.my-family-pal.com/app/',
+    scopes: ['openid'],
+    tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1',
+  };
+  const tokens = (name: string) => Response.json({ accessToken: jwt({ sub: 'u-1' }), idToken: jwt({ sub: 'u-1', name }), expiresIn: 900 });
+
+  it('[RF-IDF-AUTH-006] Reabrir o app com sessão válida: initialize restores the session from the cookie', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => tokens('Ana'));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
+    await provider.initialize();
+    expect(provider.getSnapshot().status).toBe('authenticated');
+    expect(provider.getSnapshot().session?.user.name).toBe('Ana');
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(String(url)).toBe('https://dev.my-family-pal.com/api/auth/v1/refresh');
+    expect(init?.credentials).toBe('same-origin');
+    expect((init?.headers as Record<string, string>)['x-mfp-auth']).toBe('1');
+  });
+
+  it('[RF-IDF-AUTH-006] Sessão expirada ou revogada: initialize ends anonymous', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ error: 'no-session' }, { status: 401 }));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
+    await provider.initialize();
+    expect(provider.getSnapshot().status).toBe('anonymous');
+    // A network failure is also no session, never a crash of the bootstrap.
+    const offline = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: vi.fn<typeof fetch>(async () => { throw new TypeError('offline'); }) });
+    await offline.initialize();
+    expect(offline.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-IDF-AUTH-006] the callback exchanges the code through the handler; the refresh token never reaches JS', async () => {
+    const storage = memoryStorage();
+    const navigate = vi.fn<(url: string) => void>();
+    let now = 1_000_000;
+    const fetchMock = vi.fn<typeof fetch>(async () => tokens('Ana'));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: storage, navigate, fetch: fetchMock, now: () => now });
+    await provider.signIn({ returnTo: '/workouts/new?ex=back-squat' });
+    const state = new URL(navigate.mock.calls[0]![0]).searchParams.get('state')!;
+    const result = await provider.handleRedirectCallback(`${base.redirectUri}?code=xyz&state=${state}`);
+    expect(result.returnTo).toBe('/workouts/new?ex=back-squat');
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(String(url)).toBe('https://dev.my-family-pal.com/api/auth/v1/token');
+    expect(JSON.parse(String(init?.body))).toMatchObject({ code: 'xyz', redirectUri: base.redirectUri });
+    now += 899_000;
+    await provider.getAccessToken();
+    expect(String(fetchMock.mock.calls[1]![0])).toBe('https://dev.my-family-pal.com/api/auth/v1/refresh');
+  });
+
+  it('[RF-IDF-AUTH-008] sign out clears the cookie before leaving through the managed login logout', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => Response.json({}));
+    const navigate = vi.fn<(url: string) => void>();
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate, fetch: fetchMock });
+    await provider.signOut();
+    expect(String(fetchMock.mock.calls[0]![0])).toBe('https://dev.my-family-pal.com/api/auth/v1/logout');
+    expect(navigate.mock.calls[0]![0]).toContain('/logout');
+  });
+});
