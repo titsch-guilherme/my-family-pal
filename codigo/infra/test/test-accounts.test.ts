@@ -174,6 +174,22 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
 
 // PQ-062, DEC-300: the web-app keeps its session across page loads through the token handler (RF-IDF-AUTH-006).
 describe('web-app token handler (RF-IDF-AUTH-006)', () => {
+  it('alarms when the token handler fails, and when a daily test account purge fails in dev (TRV-017)', () => {
+    const alarms = (name: 'dev' | 'prod') =>
+      Object.values(synth(name).service.findResources('AWS::CloudWatch::Alarm'))
+        .map((a) => (a as { Properties: { AlarmName: unknown } }).Properties.AlarmName)
+        .filter((n): n is string => typeof n === 'string');
+    expect(alarms('dev')).toEqual(
+      expect.arrayContaining([
+        'mfp-dev-high-lambda-identidade-familia-tokenhandler-errors',
+        'mfp-dev-high-lambda-identidade-familia-tokenhandler-throttles',
+        'mfp-dev-medium-lambda-identidade-familia-testaccountpurge-errors',
+      ]),
+    );
+    expect(alarms('prod')).toContain('mfp-prod-high-lambda-identidade-familia-tokenhandler-errors');
+    expect(alarms('prod').filter((n) => n.includes('testaccountpurge'))).toEqual([]);
+  });
+
   it('routes /api/auth/v1/* without the JWT authorizer to a function without AWS permissions', () => {
     for (const name of ['dev', 'prod'] as const) {
       const { api, service } = synth(name);
