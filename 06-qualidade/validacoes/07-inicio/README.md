@@ -10,33 +10,33 @@ atualizado: 2026-12-14
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 7 de 14 RFs; a revalidar: 0.
+Registros: 14 de 14 RFs; a revalidar: 0.
 
 ### `atalhos`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | não iniciado | — | — | — |
-| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | não iniciado | — | — | — |
-| RF-INI-ATALHO-003 | Atalhos padrão | não iniciado | — | — | — |
+| RF-INI-ATALHO-001 | Atalhos no Início | em andamento | 9/9 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-ATALHO-001.md](atalhos/RF-INI-ATALHO-001.md) |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | em andamento | 7/7 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle): passou | [RF-INI-ATALHO-002.md](atalhos/RF-INI-ATALHO-002.md) |
+| RF-INI-ATALHO-003 | Atalhos padrão | em andamento | 8/8 | E3 2026-12-14 `448c6ca` Local (Vitest): passou | [RF-INI-ATALHO-003.md](atalhos/RF-INI-ATALHO-003.md) |
 
 ### `primeiros-passos`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 7/7 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
-| RF-INI-PASSOS-002 | Passo feito some da lista | não iniciado | — | — | — |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | não iniciado | — | — | — |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-001.md](primeiros-passos/RF-INI-PASSOS-001.md) |
+| RF-INI-PASSOS-002 | Passo feito some da lista | em andamento | 10/10 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-002.md](primeiros-passos/RF-INI-PASSOS-002.md) |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | em andamento | 6/6 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-PASSOS-003.md](primeiros-passos/RF-INI-PASSOS-003.md) |
 
 ### `resumo-do-dia`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | em andamento | 12/12 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-001.md](resumo-do-dia/RF-INI-RESUMO-001.md) |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | não iniciado | — | — | — |
-| RF-INI-RESUMO-003 | Próxima refeição da família | não iniciado | — | — | — |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | em andamento | 5/5 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-004.md](resumo-do-dia/RF-INI-RESUMO-004.md) |
-| RF-INI-RESUMO-005 | Atalho para o assistente | em andamento | 2/2 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-005.md](resumo-do-dia/RF-INI-RESUMO-005.md) |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | em andamento | 3/3 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-006.md](resumo-do-dia/RF-INI-RESUMO-006.md) |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | em andamento | 11/11 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-007.md](resumo-do-dia/RF-INI-RESUMO-007.md) |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | em andamento | 26/26 | E4 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-RESUMO-001.md](resumo-do-dia/RF-INI-RESUMO-001.md) |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | em andamento | 21/21 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-RESUMO-002.md](resumo-do-dia/RF-INI-RESUMO-002.md) |
+| RF-INI-RESUMO-003 | Próxima refeição da família | em andamento | 27/27 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-RESUMO-003.md](resumo-do-dia/RF-INI-RESUMO-003.md) |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | em andamento | 10/10 | E5 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-RESUMO-004.md](resumo-do-dia/RF-INI-RESUMO-004.md) |
+| RF-INI-RESUMO-005 | Atalho para o assistente | em andamento | 3/3 | E3 2026-12-14 `5eb217e` Local (swift test, macOS): passou | [RF-INI-RESUMO-005.md](resumo-do-dia/RF-INI-RESUMO-005.md) |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | em andamento | 4/4 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle; swift test, macOS): passou | [RF-INI-RESUMO-006.md](resumo-do-dia/RF-INI-RESUMO-006.md) |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | em andamento | 13/13 | E3 2026-12-14 `5eb217e` Local (JVM, Gradle): passou | [RF-INI-RESUMO-007.md](resumo-do-dia/RF-INI-RESUMO-007.md) |
 | RF-INI-RESUMO-008 | Layout por tamanho de tela | em andamento | 4/4 | E2 2026-12-14 `56646e9` Local (JVM, Gradle): passou | [RF-INI-RESUMO-008.md](resumo-do-dia/RF-INI-RESUMO-008.md) |
