@@ -19,7 +19,10 @@ import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.domain.FamilySummary
 import com.myfamilypal.feature.family.domain.InviteLink
 import com.myfamilypal.feature.family.domain.InvitePreview
+import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.MemberItem
+import com.myfamilypal.feature.family.domain.MemberKind
+import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MyContext
@@ -296,6 +299,40 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             expectedOnList[effect.subject] = effect.shows
         }
 
+        /** How long a member added here waits for the read model (the settle of DEC-372 takes up to 15 s). */
+        const val SAVED_MEMBER_MS = 60_000L
+
+        /** A member added here; [since] = the first read that did not bring it (the wait counts from there). */
+        private class Added(val member: MemberItem, val invite: PendingInvite?, var since: Long? = null)
+
+        private val savedMembers = LinkedHashMap<String, Added>()
+
+        /**
+         * A member was just added (dependent, or adult invited): the family list shows it on the way back even while the
+         * read model does not have it yet (RN-APP-DADOS-008, FL-APP-DADOS-03), and keeps reading until a read brings it.
+         */
+        internal fun rememberAdded(member: MemberItem, invite: PendingInvite?) {
+            synchronized(savedMembers) { savedMembers[member.memberId] = Added(member, invite) }
+            expectOnList(ListEffect("member:${member.memberId}") { !isAddedPending(member.memberId) })
+        }
+
+        /** The member is still shown from what was saved here: no read has brought it. */
+        internal fun isAddedPending(memberId: String): Boolean = synchronized(savedMembers) { memberId in savedMembers }
+
+        /** The read, plus the members added here that it does not bring yet; a member the read brings is forgotten. */
+        internal fun withAdded(data: FamilyData, now: Long): FamilyData = synchronized(savedMembers) {
+            savedMembers.entries.removeAll { (id, saved) ->
+                data.members.any { it.memberId == id } || now - (saved.since ?: now.also { saved.since = it }) > SAVED_MEMBER_MS
+            }
+            if (savedMembers.isEmpty()) return data
+            data.copy(
+                members = data.members + savedMembers.values.map { it.member },
+                invites = data.invites + savedMembers.values.mapNotNull { it.invite }.filter { i -> data.invites.none { it.inviteId == i.inviteId } },
+            )
+        }
+
+        internal fun forgetAdded() = synchronized(savedMembers) { savedMembers.clear() }
+
         /** What the list still has to bring; taken once, by the list that is shown again. */
         internal fun takeExpectedOnList(): List<(FamilyData) -> Boolean> = synchronized(expectedOnList) {
             expectedOnList.values.toList().also { expectedOnList.clear() }
@@ -322,7 +359,9 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     override suspend fun reload(): Boolean {
         when (val r = useCases.loadFamily()) {
             is MfpResult.Success -> {
-                _state.value = Load.Ready(r.value)
+                // What the person just added shows even while the read is behind (RN-APP-DADOS-008); the device keeps
+                // only what the service read.
+                _state.value = Load.Ready(withAdded(r.value, env?.now?.invoke() ?: System.currentTimeMillis()))
                 env?.let { e ->
                     val at = e.now()
                     _savedAt.value = at
@@ -638,11 +677,19 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
             // A member without the admin role adds only dependents (Convite `membro`, DIV-015).
             if (f.dependent || !viewer.isAdmin) {
                 act({ useCases.addDependent(viewer.familyId, name) }) { memberId ->
+                    rememberAdded(
+                        MemberItem(memberId, name, MemberKind.Dependent, role = null, status = MemberStatus.Active, isGuardianOf = true),
+                        invite = null,
+                    )
                     emit(FamilyEffect.Snackbar(Message.DependentCreated))
                     emit(FamilyEffect.Navigate(MfpRoute.FamilyMember(memberId), replace = true))
                 }
             } else {
                 act({ useCases.inviteAdult(viewer.familyId, name) }) { link ->
+                    rememberAdded(
+                        MemberItem(link.memberId, name, MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        PendingInvite(link.inviteId, link.type, link.memberId, name, InviteState.Open, link.expiresAt),
+                    )
                     emit(FamilyEffect.Share(name, link.url, FamilyRules.firstName(context.displayName)))
                     emit(FamilyEffect.Snackbar(Message.AfterShare))
                     emit(FamilyEffect.Back)

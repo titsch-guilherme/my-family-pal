@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-14T17:20:31",
-  "sha": "b64a9f685",
+  "gerado_em": "2026-12-14T17:43:20",
+  "sha": "45ecea59e",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -25,7 +25,7 @@
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001/app-android.md",
-          "status": "a atualizar",
+          "status": "em implementação",
           "prontidao": "pronta"
         },
         {
@@ -67,11 +67,114 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#228; web: family 152, ui-web 61 (esqueleto, C02 a C05)"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-14",
+          "sha": "45ecea59e",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR do Android do lote 1 (branch `claude/project-thread-uf5doc`); `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture` verde; DataAndConnectionTest 18 (esqueleto C02 a C04)"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-DADOS-001] dados-guardado compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.231",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) another account never sees the family of the previous one",
+            "classe": "com.myfamilypal.app.session.SessionDataCleanupTest",
+            "status": "passou",
+            "tempo": "0.033",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) signing out deletes the reads and keeps the workouts waiting to be sent",
+            "classe": "com.myfamilypal.app.session.SessionDataCleanupTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C03 Primeira vez com movimento reduzido - the skeleton stands still",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.057",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the skeleton of the member list until the data arrives",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.064",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C03 refreshing keeps the list and shows only the subtle indicator",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.078",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C02 Primeira vez no aparelho - a failed first read leaves the skeleton for the error",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.065",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C04 Carga rapida nao pisca - data within 300 ms shows the list without the skeleton",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.04",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-001) C01 opens with what is stored and stores what arrived",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "2.043",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C01 refreshing keeps the list on screen and only shows the subtle indicator",
@@ -255,7 +358,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -297,11 +400,11 @@
             {
               "criterio": "C03 Primeira vez com movimento reduzido",
               "componente": "and",
-              "nivel": "mockado",
-              "teste": "N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E4",
+              "resultado": "passou"
             },
             {
               "criterio": "C03 Primeira vez com movimento reduzido",
@@ -343,10 +446,10 @@
               "criterio": "C04 Carga rápida não pisca",
               "componente": "and",
               "nivel": "unidade",
-              "teste": "N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E4",
+              "resultado": "passou"
             },
             {
               "criterio": "C04 Carga rápida não pisca",
@@ -437,7 +540,7 @@
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
           "status": "aviso",
-          "detalhe": "Android: a atualizar; iOS: a atualizar; Web: em implementação"
+          "detalhe": "Android: em implementação; iOS: a atualizar; Web: em implementação"
         },
         {
           "chave": "registro",
@@ -467,7 +570,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -485,7 +588,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "12/26 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Mockado × and, C02 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C03 Mockado × and…"
+          "detalhe": "14/26 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Mockado × and, C02 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -543,13 +646,6 @@
         {
           "caso": "C03",
           "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Primeira vez com movimento reduzido"
-        },
-        {
-          "caso": "C03",
-          "camada": "mockado",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Primeira vez com movimento reduzido"
@@ -574,13 +670,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Primeira vez com movimento reduzido"
-        },
-        {
-          "caso": "C04",
-          "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Carga rápida não pisca"
         },
         {
           "caso": "C04",
@@ -680,7 +769,7 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -714,7 +803,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -816,6 +905,71 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-DADOS-002] dados-atualizado compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.192",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-002) C05 pulling offline warns with the data time and keeps the list",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.061",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-002) a refresh in progress does not start another one",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.054",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-002) C04 a refresh that fails keeps the list, shows the notice and is not announced as done",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.055",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-002) C04 ao terminar anuncia \"Atualizado\"",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.053",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-002) C01 and C03 refreshing (gesture or the \"Atualizar\" accessibility action) fetches again",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.043",
+            "criterios": [
+              "C01",
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C01 pulling at the top of the list and releasing fetches again",
@@ -1168,7 +1322,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -1544,6 +1698,81 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.16",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) C02 A conexão volta - the notice goes away without leaving the screen",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "0.063",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) C01 Abrir sem conexão - the stored family stays on screen with the notice and its time",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "0.057",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) C02 the connection comes back, refreshes on its own and the notice goes away",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.052",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) C03 online there is no stale data notice",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.038",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) C01 offline the screen stays readable, with the notice and the time",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.046",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-003) the stored profile stays readable offline",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.066",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C01 sem conexão mostra o guardado com o aviso e a hora",
@@ -1781,7 +2010,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "12 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -2022,6 +2251,84 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.16",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C02 Nada é enfileirado - what was tried without connection does not show up when it comes back",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "3.461",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C01 Ação que muda dados da família - adding a member without connection only explains why",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "0.086",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C03 A ação volta com a conexão - adding a member works again on the same screen",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "3.39",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C01 and C02 \"Adicionar membro\" unavailable offline, with the notice, and nothing happens",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.046",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C03 the action comes back with the connection, without leaving the screen",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.041",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-004) C02 a family action offline is neither sent nor queued",
+            "classe": "com.myfamilypal.feature.family.DataAndConnectionTest",
+            "status": "passou",
+            "tempo": "0.047",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C01 and C02 \"Adicionar membro\" unavailable, with the notice, and nothing is queued",
@@ -2249,7 +2556,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -2857,11 +3164,131 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#228; web: family 153, goals 107 (teste unitário de `writeNewMember` acrescentado)"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-14",
+          "sha": "45ecea59e",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR do Android do lote 1 (branch `claude/project-thread-uf5doc`); `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture` verde; family RfAppDados006Test 4, goals RfAppDados006Test 6"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "(RF-APP-DADOS-006) C02 A lista ja tinha itens - what was saved leaves after 60 s without the read",
+            "classe": "com.myfamilypal.feature.family.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.021",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C02 A lista ja tinha itens - the Familia screen shows Bia on the way back",
+            "classe": "com.myfamilypal.feature.family.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.032",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C02 A lista ja tinha itens - an invited adult shows as pending on the way back",
+            "classe": "com.myfamilypal.feature.family.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "6.069",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C02 A lista ja tinha itens - Bia joins the list after the others while the read is behind",
+            "classe": "com.myfamilypal.feature.family.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "8.047",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C01 Criar e voltar - the list read after the creation brings the goal",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "1.33",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - a goal the read never brings leaves after 60 s",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.053",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C03 Voltar sem criar - cancelling keeps the list as it was without reading again",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "2.138",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C01 Criar e voltar - back on the list the goal shows without pulling to refresh and no empty state",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.774",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - the saved goal until the read brings it, then once",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.04",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - the screen shows the saved goal and settles when the read catches up",
+            "classe": "com.myfamilypal.feature.goals.RfAppDados006Test",
+            "status": "passou",
+            "tempo": "0.114",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: Bia is on the list in her place on the way back, without a flash",
@@ -2974,11 +3401,20 @@
             {
               "criterio": "C01 Criar e voltar",
               "componente": "and",
-              "nivel": "mockado",
-              "teste": "N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "nivel": "unitário (JUnit + Robolectric)",
+              "teste": "`codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Criar e voltar",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C01 Criar e voltar",
@@ -3028,8 +3464,26 @@
             {
               "criterio": "C02 A lista já tinha itens",
               "componente": "and",
-              "nivel": "mockado",
-              "teste": "N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente",
+              "nivel": "unitário (JUnit + Robolectric)",
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 A lista já tinha itens",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 A lista já tinha itens",
+              "componente": "and",
+              "nivel": "screenshot",
+              "teste": "N/A — o roteiro de captura do 00 ainda não tem item para o estado `voltouDaCriacao` de DadosEConexao (dono: design); pendente",
               "onde": "—",
               "execucao": "—",
               "resultado": "pendente"
@@ -3082,11 +3536,11 @@
             {
               "criterio": "C03 Voltar sem criar",
               "componente": "and",
-              "nivel": "mockado",
-              "teste": "N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "nivel": "unitário (JUnit + Robolectric)",
+              "teste": "`codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C03 Voltar sem criar",
@@ -3118,11 +3572,20 @@
             {
               "criterio": "C04 O serviço ainda não mostra o item novo",
               "componente": "and",
-              "nivel": "mockado",
-              "teste": "N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente",
-              "onde": "—",
-              "execucao": "—",
-              "resultado": "pendente"
+              "nivel": "unitário (JUnit + Robolectric)",
+              "teste": "`codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 O serviço ainda não mostra o item novo",
+              "componente": "and",
+              "nivel": "mockado (Compose + gateway em memória)",
+              "teste": "`codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E3",
+              "resultado": "passou"
             },
             {
               "criterio": "C04 O serviço ainda não mostra o item novo",
@@ -3216,7 +3679,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "ok",
-          "detalhe": "20/20 linhas critério × componente"
+          "detalhe": "24/24 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -3234,7 +3697,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -3252,7 +3715,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/30 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × and…"
+          "detalhe": "14/30 caso × componente com teste na camada; faltam: C01 Unitário × ios, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × ios, C02 Mockado × ios, C02 Screenshot × and…"
         }
       ],
       "sem_linha": [],
@@ -3261,22 +3724,8 @@
         {
           "caso": "C01",
           "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Criar e voltar"
-        },
-        {
-          "caso": "C01",
-          "camada": "unitário",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "Criar e voltar"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
           "titulo": "Criar e voltar"
         },
         {
@@ -3310,22 +3759,8 @@
         {
           "caso": "C02",
           "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "A lista já tinha itens"
-        },
-        {
-          "caso": "C02",
-          "camada": "unitário",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "A lista já tinha itens"
-        },
-        {
-          "caso": "C02",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
           "titulo": "A lista já tinha itens"
         },
         {
@@ -3359,13 +3794,6 @@
         {
           "caso": "C03",
           "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Voltar sem criar"
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Voltar sem criar"
@@ -3373,22 +3801,8 @@
         {
           "caso": "C04",
           "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "O serviço ainda não mostra o item novo"
-        },
-        {
-          "caso": "C04",
-          "camada": "unitário",
           "abrev": "ios",
           "componente": "app-ios",
-          "titulo": "O serviço ainda não mostra o item novo"
-        },
-        {
-          "caso": "C04",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
           "titulo": "O serviço ainda não mostra o item novo"
         },
         {
@@ -3428,7 +3842,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3442,7 +3856,7 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3476,7 +3890,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3490,7 +3904,7 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3524,7 +3938,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3544,7 +3958,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3558,7 +3972,7 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3664,6 +4078,88 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "6.445",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.405",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.4",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.441",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-001 C01 ordem padrao",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-001 C03 a module that does not exist yet does not show",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-001 C02 mesma ordem em todas as formas",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-001 C04 a new module goes at the end of the saved order",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C01 os cinco destinos, na ordem padrão, com rótulo escrito",
@@ -3952,7 +4448,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -4300,6 +4796,121 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "6.445",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.405",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.4",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.441",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-002) C05 Mudar a largura não perde o lugar - unfolding turns the bar into the rail and keeps the screen and what was typed",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "0.401",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C02 foldable aberto mostra o rail",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.076",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C04 the width decides - tablet in split screen with compact width uses the bar",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.074",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C02 celular em paisagem mostra o rail",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.063",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C01 celular em retrato mostra a barra",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.074",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.084",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-002 C05 mudar a largura nao perde o lugar",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.011",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-002 Forma pela largura da janela > [RF-APP-NAV-002] C01, C02 e C03 barra, rail e gaveta pela classe de largura; C04 a largura decide",
@@ -4596,7 +5207,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -4949,6 +5560,64 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-APP-NAV-003 C01 voltar a um destino retoma onde parou",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-003 C04 the scroll-to-top count is per destination",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.004",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-003 C03 and C04 tapping the current destination goes back to the root and at the root scrolls to the top",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03",
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-003 C02 a draft is not lost when switching destination",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-003) C04 a new tap on the current destination scrolls the root to the top",
+            "classe": "com.myfamilypal.feature.family.DestinationReselectTest",
+            "status": "passou",
+            "tempo": "0.048",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma onde parou",
@@ -5196,7 +5865,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -5558,6 +6227,67 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "6.445",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail medium]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.405",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta expanded]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.4",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta large]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.441",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-004 C01 destino atual destacado e C02 anunciado como aba selecionada",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "4.692",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-004 C04 fonte grande mostra todos os rótulos",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.062",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-004 Destino atual visível e anunciado > [RF-APP-NAV-004] C01/C02 destino atual com aria-current e cor do módulo; navegação nomeada",
@@ -5838,7 +6568,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -6108,6 +6838,73 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-005] nav-tela-interna compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.23",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-005 C05 a tela guarda o que lembra quando o teclado esconde a barra",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.084",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-005 C01 entry flows stay on top without app navigation",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-005 C05 teclado aberto esconde a barra",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-005 C02 root screens with navigation C03 inner screen on the phone without the bar",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02",
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-005 C04 tela interna em tela larga mantem rail e gaveta",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C01 telas de entrada sem navegação",
@@ -6391,7 +7188,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -6741,6 +7538,138 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-006] nav-selo compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.148",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C01 Falha que exige ação - Família carries the badge of the invite that expired",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "0.105",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C03 Selo some quando resolvido - cancelling the invite that failed clears the badge",
+            "classe": "com.myfamilypal.app.ui.MainFlowMockedTest",
+            "status": "passou",
+            "tempo": "3.394",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-006 C01 badge with number and text for the screen reader",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.076",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-006 C02 sem falha nenhum destino leva selo",
+            "classe": "com.myfamilypal.core.designsystem.components.MfpNavigationSuiteTest",
+            "status": "passou",
+            "tempo": "0.059",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-006 C01 falha que exige ação publica o selo com número e texto",
+            "classe": "com.myfamilypal.core.navigation.MfpDestinationBadgesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-006 C03 selo some quando resolvido",
+            "classe": "com.myfamilypal.core.navigation.MfpDestinationBadgesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-006 C02 a common update (zero count) gets no badge",
+            "classe": "com.myfamilypal.core.navigation.MfpDestinationBadgesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C02 an open invite and a non-admin get no badge",
+            "classe": "com.myfamilypal.feature.family.DestinationBadgeTest",
+            "status": "passou",
+            "tempo": "0.03",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C01 an expired invite lights up the Family badge with the number and the screen reader text",
+            "classe": "com.myfamilypal.feature.family.DestinationBadgeTest",
+            "status": "passou",
+            "tempo": "0.031",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C01 entering the app lights the Family badge without opening Family, and signing out clears it",
+            "classe": "com.myfamilypal.feature.family.DestinationBadgeTest",
+            "status": "passou",
+            "tempo": "0.02",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-006) C03 the badge goes away when the invite is resolved",
+            "classe": "com.myfamilypal.feature.family.DestinationBadgeTest",
+            "status": "passou",
+            "tempo": "0.046",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 convite expirado acende o selo de Família com o número e o texto do leitor de tela",
@@ -7047,7 +7976,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -7283,6 +8212,97 @@
         "a revalidar: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` f92caf2a→f8b6f81a; RN `RN-APP-NAV-008` 8a300cd5→1574ec40; Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-007] nav-secoes compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.21",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-007 C03 section remembered when coming back to the destination",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.076",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-007 C01 Health sections C06 Android back goes to the previous section C08 on the first section the main back applies",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01",
+              "C06",
+              "C08"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-007 C09 trocar pelo seletor tambem empilha",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C09"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-007 C04 sections in the drawer open the destination on the section C05 Food sections",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C04",
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-007) C02 Um membro que entrou depois de a tela abrir tambem acompanha",
+            "classe": "com.myfamilypal.feature.goals.RfAppNav007Test",
+            "status": "passou",
+            "tempo": "0.022",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-007) C02 Um membro pedido pela rota passa a ser o escolhido",
+            "classe": "com.myfamilypal.feature.goals.RfAppNav007Test",
+            "status": "passou",
+            "tempo": "0.003",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-007) C02 O membro escolhido acompanha a troca de secao",
+            "classe": "com.myfamilypal.feature.goals.RfAppNav007Test",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas",
@@ -7757,7 +8777,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "17 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -8271,6 +9291,39 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-008] nav-dependente compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.125",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-008 C01 dependente vê os mesmos destinos, na mesma ordem",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes",
+            "classe": "com.myfamilypal.feature.family.FamilyScreenContentTest",
+            "status": "passou",
+            "tempo": "0.034",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C02 a Lia vê só os nomes, sem convites pendentes nem ações de família",
@@ -8435,7 +9488,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -8621,6 +9674,30 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-APP-NAV-009 C05 Android back at the root goes to Home and on Home closes the app",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-009 C04 voltar do Android numa tela interna volta dentro do destino",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-009 Endereços > [RF-APP-NAV-009] C01 endereço de cada destino",
@@ -8836,8 +9913,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -9041,6 +10118,107 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 → critérios C01, C02, C03, C04, C05, C06, C07, C08"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "capture[[RF-APP-NAV-010] nav-personalizar compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.261",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "capture[[RF-APP-NAV-010] nav-mais-personalizar compact]",
+            "classe": "com.myfamilypal.app.capturas.NavigationScreenshotTest",
+            "status": "passou",
+            "tempo": "0.193",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C01 a ordem salva sobrevive a fechar o app antes do serviço responder",
+            "classe": "com.myfamilypal.core.navigation.MemberPreferencesStoreTest",
+            "status": "passou",
+            "tempo": "0.022",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C08 a leitura da conta anterior não cai na sessão da nova",
+            "classe": "com.myfamilypal.core.navigation.MemberPreferencesStoreTest",
+            "status": "passou",
+            "tempo": "0.007",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C01 outro membro não herda e sair da conta apaga o que não foi enviado",
+            "classe": "com.myfamilypal.core.navigation.MemberPreferencesStoreTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C01 reorder C02 Home fixed C03 More above five C04 five or fewer C06 drawer shows all",
+            "classe": "com.myfamilypal.core.navigation.MfpNavStateTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01",
+              "C02",
+              "C03",
+              "C04",
+              "C06"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C08 the order belongs to each member",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.003",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C07 restaurar a ordem padrao",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          },
+          {
+            "nome": "RF-APP-NAV-010 C05 destino atual dentro de Mais marca Mais",
+            "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "45ecea59e"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 reordenar: Assistente em segundo; C02 Início fixo; C08 a ordem é do membro",
@@ -9547,7 +10725,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "14 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "23 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -10073,8 +11251,8 @@
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 0,
-        "aviso": 15,
+        "ok": 1,
+        "aviso": 14,
         "falha": 0,
         "na": 0,
         "adiado": 1
@@ -10106,6 +11284,20 @@
     }
   },
   "suites": [
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-android__unit-jvm.xml",
+      "passou": 574,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 574,
+      "sha": "45ecea59e",
+      "data": "2026-12-14T17:43:13",
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
     {
       "componente": "web-app",
       "nome": "family",
@@ -10193,8 +11385,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10231,8 +11423,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10270,8 +11462,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10311,8 +11503,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10354,8 +11546,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10397,8 +11589,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10439,8 +11631,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10479,8 +11671,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10517,8 +11709,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10557,8 +11749,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10597,8 +11789,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10637,8 +11829,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
@@ -10677,8 +11869,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "570a6dfda",
-      "capturado_em": "2026-12-14T10:58:05",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
       "origem": "roborazzi"
     },
     {
