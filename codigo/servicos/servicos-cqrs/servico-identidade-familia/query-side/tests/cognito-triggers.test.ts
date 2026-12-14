@@ -338,6 +338,19 @@ describe('Cognito triggers: the flag closes every password path (RF-IDF-SENHA-00
     await expect(createPreAuthenticationHandler()(preAuth('ana@example.com'))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
   });
 
+  it('(RF-IDF-AUTH-003) C02 pre authentication lets a returning Google user in while the password flag is off', async () => {
+    const google = {
+      triggerSource: 'PreAuthentication_Authentication',
+      userName: 'Google_112034479279914269108',
+      request: { userAttributes: { email: 'ana@example.com', 'cognito:user_status': 'EXTERNAL_PROVIDER', identities: '[{"providerName":"Google"}]' } },
+      response: {},
+    };
+    await expect(createPreAuthenticationHandler(off, off)(google)).resolves.toBeTruthy();
+    await expect(createPreAuthenticationHandler()(google)).resolves.toBeTruthy();
+    // Only the user name tells it apart when the status is missing.
+    await expect(createPreAuthenticationHandler(off, off)({ ...google, request: { userAttributes: { email: 'ana@example.com' } } })).resolves.toBeTruthy();
+  });
+
   it('(RF-IDF-TESTE-003) C03 pre authentication holds test accounts to their own gate', async () => {
     await expect(createPreAuthenticationHandler(on, off)(preAuth(TEST_EMAIL))).resolves.toBeTruthy();
     await expect(createPreAuthenticationHandler(off, on)(preAuth(TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);

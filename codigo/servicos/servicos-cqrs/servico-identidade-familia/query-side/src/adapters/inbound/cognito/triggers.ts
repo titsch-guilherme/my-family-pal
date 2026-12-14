@@ -124,6 +124,9 @@ const inReservedDomain = (email: string): boolean => email.endsWith(`@${TEST_ACC
 /** No federated identity and not a test account: the user can only enter with a password. */
 const isPasswordOnly = (attributes: UserAttributes): boolean =>
   !attributes.identities && attributes['cognito:user_status'] !== 'EXTERNAL_PROVIDER' && !isTestAccountEmail(attributes.email);
+/** A user that only signs in with Google: no password exists for it, so no password gate applies. */
+const isGoogleOnly = (userName: string | undefined, attributes: UserAttributes): boolean =>
+  attributes['cognito:user_status'] === 'EXTERNAL_PROVIDER' || googleSubject(userName) !== undefined;
 /** `Google_<subject>` is the user name Cognito gives a first Google sign-in. */
 const googleSubject = (userName: string | undefined): string | undefined =>
   userName?.startsWith('Google_') ? userName.slice('Google_'.length) : undefined;
@@ -255,18 +258,23 @@ export const createPreTokenHandler =
 
 export interface PreAuthenticationEvent {
   readonly triggerSource: string;
+  readonly userName?: string;
   readonly request: { readonly userAttributes: UserAttributes };
   response: Record<string, unknown>;
 }
 
 /**
- * Pre authentication: Cognito runs it only for a password sign-in (never for Google), so it closes the password
- * path of every user, a password user linked to Google included, while the flag is off (RN-IDF-SENHA-011). The
- * Google path of a linked user goes on. Test accounts follow their own gate (RN-IDF-TESTE-009).
+ * Pre authentication: closes the password path of every native user, a password user linked to Google included,
+ * while the flag is off (RN-IDF-SENHA-011). Test accounts follow their own gate (RN-IDF-TESTE-009).
+ *
+ * Cognito also runs it when a returning Google user signs in through the hosted UI (seen in prod on 2026-12-14:
+ * every Google sign-in after the first was refused with the flag off). A Google-only user has no password, so it
+ * always goes on here; the allowlist is checked in pre token generation.
  */
 export const createPreAuthenticationHandler =
   (testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
   async (event: PreAuthenticationEvent) => {
+    if (isGoogleOnly(event.userName, event.request.userAttributes)) return event;
     if (isTestAccountEmail(event.request.userAttributes.email)) {
       if (!(await testAccounts())) throw new TestAccountsDisabledError();
     } else if (!(await passwordSignIn())) {
