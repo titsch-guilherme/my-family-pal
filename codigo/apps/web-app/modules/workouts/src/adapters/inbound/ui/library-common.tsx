@@ -1,7 +1,7 @@
 // Pieces shared by the TreinosPlano and BibliotecaExercicios screens: icons (same paths as the approved prototypes),
 // the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
 
-import { Avatar, Banner, EmptyState, ProgressBar, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Avatar, Banner, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -183,6 +183,7 @@ export function MembersHeader(props: { readonly household: Household; readonly m
 }
 
 export function LoadState(props: { readonly error?: unknown }) {
-  if (!props.error) return <ProgressBar label={t.common.loading} />;
+  // First load: nothing for 300 ms, then the skeleton of the list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
+  if (!props.error) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
   return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
 }

@@ -29,6 +29,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
+| Skeleton | [Skeleton/web-app.md](../../00-design-system/Skeleton/web-app.md) | a fazer | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |
@@ -37,18 +38,19 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/web-app.md) | a atualizar | pronta |  |
+| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/web-app.md) | em implementação | pronta | thread lote 1 web (PR 228) |
 | 2 | RF-APP-DADOS-002 | Puxar para atualizar | [spec](../dados-e-conexao/RF-APP-DADOS-002/web-app.md) | a atualizar | pronta |  |
 | 3 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | [spec](../dados-e-conexao/RF-APP-DADOS-003/web-app.md) | a atualizar | pronta |  |
 | 4 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | [spec](../dados-e-conexao/RF-APP-DADOS-004/web-app.md) | a atualizar | pronta |  |
 | 5 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | [spec](../dados-e-conexao/RF-APP-DADOS-005/web-app.md) | a fazer | bloqueada |  |
-| 6 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/web-app.md) | a atualizar | pronta |  |
-| 7 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/web-app.md) | a atualizar | pronta |  |
-| 8 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/web-app.md) | a atualizar | pronta |  |
-| 9 | RF-APP-NAV-004 | Destino atual visível e anunciado | [spec](../navegacao-principal/RF-APP-NAV-004/web-app.md) | a atualizar | pronta |  |
-| 10 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | [spec](../navegacao-principal/RF-APP-NAV-005/web-app.md) | a atualizar | pronta |  |
-| 11 | RF-APP-NAV-006 | Selo de atenção num destino | [spec](../navegacao-principal/RF-APP-NAV-006/web-app.md) | a atualizar | pronta |  |
-| 12 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | [spec](../navegacao-principal/RF-APP-NAV-007/web-app.md) | a atualizar | pronta |  |
-| 13 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/web-app.md) | a atualizar | pronta |  |
-| 14 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/web-app.md) | a atualizar | pronta |  |
-| 15 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/web-app.md) | a atualizar | pronta |  |
+| 6 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | [spec](../dados-e-conexao/RF-APP-DADOS-006/web-app.md) | a fazer | bloqueada | thread lote 1 web (PR 228) |
+| 7 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/web-app.md) | a atualizar | pronta |  |
+| 8 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/web-app.md) | a atualizar | pronta |  |
+| 9 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/web-app.md) | a atualizar | pronta |  |
+| 10 | RF-APP-NAV-004 | Destino atual visível e anunciado | [spec](../navegacao-principal/RF-APP-NAV-004/web-app.md) | a atualizar | pronta |  |
+| 11 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | [spec](../navegacao-principal/RF-APP-NAV-005/web-app.md) | a atualizar | pronta |  |
+| 12 | RF-APP-NAV-006 | Selo de atenção num destino | [spec](../navegacao-principal/RF-APP-NAV-006/web-app.md) | a atualizar | pronta |  |
+| 13 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | [spec](../navegacao-principal/RF-APP-NAV-007/web-app.md) | a atualizar | pronta |  |
+| 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/web-app.md) | a atualizar | pronta |  |
+| 15 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/web-app.md) | a atualizar | pronta |  |
+| 16 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/web-app.md) | a atualizar | pronta |  |
