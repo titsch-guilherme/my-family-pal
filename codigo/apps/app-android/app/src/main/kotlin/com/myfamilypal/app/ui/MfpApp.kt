@@ -164,7 +164,7 @@ fun MfpApp(
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
             LocalDestinationSections provides sections,
-            LocalDestinationReselections provides nav.reselections,
+            LocalDestinationReselections provides nav.reselectionsOf(current),
             LocalNavigationOrderStore provides navigationOrderStore,
             LocalAvailableDestinations provides available,
             com.myfamilypal.core.navigation.LocalHomeShortcuts provides homeShortcuts,

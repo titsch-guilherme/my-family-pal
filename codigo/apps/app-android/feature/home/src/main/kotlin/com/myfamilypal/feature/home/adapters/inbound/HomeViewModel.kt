@@ -71,6 +71,11 @@ data class HomeUiState(
     /** When the shown data was read (epoch millis), for "Sem conexão. Mostrando dados de 14:32". */
     val savedAt: Long? = null,
     val refreshedTick: Int = 0,
+    /**
+     * The last refresh failed (whole or a card) and the screen keeps what it had: the notice with the time of the data,
+     * announced instead of "Atualizado" (APP-P-10, DEC-415; CMP-003 of cr01).
+     */
+    val refreshFailed: Boolean = false,
 )
 
 /**
@@ -100,6 +105,7 @@ class HomeViewModel @Inject constructor(
         val refreshing: Boolean = false,
         val savedAt: Long? = null,
         val tick: Int = 0,
+        val failed: Boolean = false,
     )
 
     val uiState: StateFlow<HomeUiState> = combine(data, preferences.state, launched, connectivity.online, now) { d, p, l, online, at ->
@@ -157,7 +163,13 @@ class HomeViewModel @Inject constructor(
             val context = gateway.myContext()
             val ctx = (context as? MfpResult.Success)?.value
             if (ctx == null) {
-                data.value = data.value.copy(context = if (data.value.context is Load.Ready) data.value.context else Load.Failed, refreshing = false)
+                val shown = data.value.context is Load.Ready
+                data.value = data.value.copy(
+                    context = if (shown) data.value.context else Load.Failed,
+                    refreshing = false,
+                    failed = shown,
+                    tick = data.value.tick + if (user && shown) 1 else 0,
+                )
                 return@launch
             }
             val familyId = ctx.familyId
@@ -191,15 +203,20 @@ class HomeViewModel @Inject constructor(
                 }
             }
             val previous = data.value
+            val results = listOf(menus.await(), invites.await(), plan.await())
+            val factsRead = facts.await()
+            // A card that failed keeps what it showed (toLoad): the data is then no newer than before.
+            val failed = results.any { it is MfpResult.Failure } || factsRead == null
             data.value = Data(
                 context = Load.Ready(ctx),
                 menus = menus.await().toLoad(previous.menus),
                 invites = invites.await().toLoad(previous.invites),
                 plan = plan.await().toLoad(previous.plan),
-                facts = facts.await()?.let { Load.Ready(it) } ?: previous.facts.takeIf { it is Load.Ready } ?: Load.Failed,
+                facts = factsRead?.let { Load.Ready(it) } ?: previous.facts.takeIf { it is Load.Ready } ?: Load.Failed,
                 refreshing = false,
-                savedAt = System.currentTimeMillis(),
+                savedAt = if (failed) previous.savedAt ?: System.currentTimeMillis() else System.currentTimeMillis(),
                 tick = previous.tick + if (user) 1 else 0,
+                failed = failed && previous.context is Load.Ready,
             )
         }
     }
@@ -226,6 +243,7 @@ class HomeViewModel @Inject constructor(
             refreshing = d.refreshing,
             savedAt = d.savedAt,
             refreshedTick = d.tick,
+            refreshFailed = d.failed,
         )
     }
 }

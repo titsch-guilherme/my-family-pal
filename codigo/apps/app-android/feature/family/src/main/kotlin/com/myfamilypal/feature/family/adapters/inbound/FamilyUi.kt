@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -65,6 +64,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import java.util.Date
 
 // Pieces shared by the family screens: effects, frame, name and confirmation dialogs.
@@ -156,9 +156,9 @@ internal fun FamilyFrame(
             if (side != null) {
                 // mfp-list-detail: list 360, gap 24, detail fills the rest; each pane scrolls on its own.
                 Row(Modifier.fillMaxSize().padding(start = margin, end = margin), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                    Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp), content = side)
+                    Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberDestinationScrollState()).padding(top = 8.dp, bottom = 24.dp), content = side)
                     Column(
-                        Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp),
+                        Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberDestinationScrollState()).padding(top = 8.dp, bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(gap),
                         content = content,
                     )
@@ -166,7 +166,7 @@ internal fun FamilyFrame(
                 return@BoxWithConstraints
             }
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                Modifier.fillMaxSize().verticalScroll(rememberDestinationScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
@@ -199,12 +199,20 @@ internal fun rememberFamilyDataUi(vm: FamilyBaseViewModel, hasData: Boolean): Fa
     val refreshing by vm.refreshing.collectAsStateWithLifecycle()
     val savedAt by vm.savedAt.collectAsStateWithLifecycle()
     val tick by vm.refreshed.collectAsStateWithLifecycle()
+    val failed by vm.refreshFailed.collectAsStateWithLifecycle()
+    val failedText = stringResource(R.string.data_refresh_failed_showing, dataTime(context, savedAt))
     return FamilyDataUi(
         refreshing = refreshing,
-        offlineText = if (!online && hasData) stringResource(R.string.data_offline_showing, dataTime(context, savedAt)) else null,
+        // Offline, or the last refresh failed with data on screen (APP-P-10, DEC-415; CMP-003 of cr01).
+        offlineText = when {
+            !hasData -> null
+            !online -> stringResource(R.string.data_offline_showing, dataTime(context, savedAt))
+            failed -> failedText
+            else -> null
+        },
         refreshLabel = stringResource(R.string.data_refresh),
         refreshingLabel = stringResource(R.string.data_refreshing),
-        refreshedLabel = stringResource(R.string.data_refreshed),
+        refreshedLabel = if (failed) failedText else stringResource(R.string.data_refreshed),
         refreshedTick = tick,
         onRefresh = vm::userRefresh,
     )
