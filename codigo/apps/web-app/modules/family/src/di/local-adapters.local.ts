@@ -4,11 +4,15 @@
 // config.json still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
 import { createFakeFamilyGateway, createFakeStateFor, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
+import { createFakeLicenseSource } from '../adapters/outbound/fake-license-source.ts';
+import type { LicenseSource } from '../domain/about.ts';
 import type { FamilyGateway } from '../domain/family-gateway.ts';
 
 export interface LocalAdapters {
   /** The fake gateway of the page load, so /family and /invite see the same data. */
   readonly gateway: () => FamilyGateway;
+  /** The sample license list of the prototype (About the app). */
+  readonly licenseSource: () => LicenseSource;
 }
 
 const PERSONA_KEY = 'mfp.dev-fake.persona';
@@ -29,6 +33,7 @@ let fake: FamilyGateway | undefined;
 
 const adapters: LocalAdapters = {
   gateway: () => (fake ??= createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150)),
+  licenseSource: () => createFakeLicenseSource(),
 };
 
 /** The local adapters when config.json turns `dev.fakeAdapters` on (memory profile); `undefined` otherwise. */
