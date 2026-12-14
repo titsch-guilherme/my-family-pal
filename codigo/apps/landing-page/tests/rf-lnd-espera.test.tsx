@@ -8,6 +8,8 @@ import { createHttpWaitlistGateway } from '../src/modules/waitlist/index.ts';
 import { createFakeWaitlistGateway } from '../src/modules/waitlist/local.ts';
 import { CONSENT_TEXT_VERSION, isValidEmail, parseLinkToken } from '../src/modules/waitlist/domain/waitlist.ts';
 import { createJoinWaitlist } from '../src/modules/waitlist/application/use-cases.ts';
+import { decideLanguage } from '../src/app/language.ts';
+import { PAGES } from '../src/app/pages.tsx';
 import { renderSite } from './helpers.tsx';
 
 const TOKEN = 'tok_ABCDEFGHIJKLMNOPQRSTUV';
@@ -16,6 +18,7 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   window.history.replaceState(null, '', '/');
+  window.sessionStorage.clear();
 });
 
 const finalForm = () => document.querySelector('#waitlist form') as HTMLFormElement;
@@ -198,5 +201,74 @@ describe('RF-LND-ESPERA-006 after confirmation', () => {
     await renderSite('/', { waitlist: createFakeWaitlistGateway({ closed: true }) });
     await submit(finalForm() ?? (document.querySelector('form[data-waitlist-form]') as HTMLFormElement), 'ana@example.com');
     expect(screen.getAllByText('My Family Pal has launched.').length).toBeGreaterThan(0);
+  });
+});
+
+describe('cr01 LND-004/-005 email links keep their token', () => {
+  afterEach(() => {
+    document.cookie = 'mfp_lang=; Max-Age=0; Path=/';
+  });
+
+  it('[RF-LND-ESPERA-004] a saved pt-BR choice never redirects a personal link', () => {
+    const links = PAGES.filter((page) => page.id === 'waitlist-confirm' || page.id === 'waitlist-leave');
+    expect(links).toHaveLength(4);
+    for (const page of links) {
+      expect(page.personalLink).toBe(true);
+      expect(decideLanguage({ locale: page.locale, alternates: page.alternates, saved: 'pt-BR', browserLanguages: ['pt-BR'], hintDismissed: false, personalLink: true })).toEqual({ kind: 'stay', hint: false });
+    }
+  });
+
+  it('[RF-LND-ESPERA-004] confirming with the pt-BR cookie sends the token and shows the result', async () => {
+    document.cookie = 'mfp_lang=pt-BR; Path=/';
+    const waitlist = createFakeWaitlistGateway({ validTokens: [TOKEN] });
+    await openLink('/waitlist/confirm/', { waitlist });
+    expect(waitlist.calls).toEqual(['confirm']);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Done! We’ll let you know when the app launches.');
+  });
+
+  it('[RF-LND-ESPERA-005] a leave link without a token never claims the email was deleted', async () => {
+    const waitlist = createFakeWaitlistGateway();
+    await renderSite('/waitlist/leave/', { waitlist });
+    expect(waitlist.calls).toEqual([]);
+    expect(screen.queryByText('You left the list and your email was deleted.')).toBeNull();
+    expect(screen.getByRole('alert').textContent).toContain('We couldn’t check your link right now.');
+  });
+
+  it('[RF-LND-ESPERA-006] the mode arriving after the answer does not run the command again', async () => {
+    const waitlist = createFakeWaitlistGateway();
+    await openLink('/waitlist/confirm/', { settings: { mode: 'launch' }, waitlist });
+    expect(waitlist.calls).toEqual(['confirm']);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My Family Pal has launched.');
+  });
+
+  it('[RF-LND-ESPERA-004] "Try again" repeats the confirmation with the same token', async () => {
+    let failing = true;
+    const inner = createFakeWaitlistGateway({ validTokens: [TOKEN] });
+    const seen: string[] = [];
+    const waitlist = {
+      ...inner,
+      async confirm(token: string) {
+        seen.push(token);
+        if (failing) throw new Error('offline');
+        return inner.confirm(token);
+      },
+    };
+    await openLink('/waitlist/confirm/', { waitlist });
+    failing = false;
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    });
+    expect(seen).toEqual([TOKEN, TOKEN]);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Done! We’ll let you know when the app launches.');
+  });
+
+  it('[RF-LND-ESPERA-004] switching language after confirming shows the result, not an expired link', async () => {
+    await openLink('/waitlist/confirm/', { waitlist: createFakeWaitlistGateway({ validTokens: [TOKEN] }) });
+    cleanup();
+    const waitlist = createFakeWaitlistGateway();
+    window.history.replaceState(null, '', '/pt-br/waitlist/confirm/');
+    await renderSite('/pt-br/waitlist/confirm/', { waitlist });
+    expect(waitlist.calls).toEqual([]);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Pronto! Vamos avisar você quando o app for lançado.');
   });
 });

@@ -35,7 +35,8 @@ export interface JoinRequest {
 
 export type JoinOutcome = { readonly kind: 'sent'; readonly email: string } | { readonly kind: 'invalid' } | { readonly kind: 'closed' } | { readonly kind: 'error' };
 export type ConfirmOutcome = 'confirmed' | 'unavailable' | 'closed' | 'error';
-export type LeaveOutcome = 'left' | 'error';
+/** `incomplete`: the link has no valid token (cut or edited), so nothing was removed. */
+export type LeaveOutcome = 'left' | 'incomplete' | 'error';
 
 /** Port to `servico-lista-de-espera`. Technical failures throw; business answers are values. */
 export interface WaitlistGateway {
