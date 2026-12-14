@@ -108,8 +108,13 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Para converter em perfil adulto, vincule uma conta Google antes."
     direction: DOWN
-- assertVisible: "Remover da família"
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
 - assertNotVisible: "Tornar administrador"
+- scrollUntilVisible:
+    element: "Editar nome"
+    direction: UP
 
 # Editar o nome do dependente: o novo nome vale no perfil.
 - tapOn: "Editar nome"

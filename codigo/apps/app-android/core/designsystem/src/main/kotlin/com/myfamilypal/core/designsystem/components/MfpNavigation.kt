@@ -41,6 +41,10 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -137,6 +141,10 @@ fun MfpNavigationSuite(
     content: @Composable () -> Unit,
 ) {
     val c = MfpTheme.colors
+    // The branches below place the content in different slots. Movable content keeps the screen (and what it
+    // remembers, like an open dialog) when the form changes: the keyboard opening hides the TabBar.
+    val latestContent by rememberUpdatedState(content)
+    val screen = remember { movableContentOf { latestContent() } }
     // Item colors are read in composition here: the `navigationSuiteItems` builder is not composable.
     val colorsByModule = listOf<MfpModule?>(null, *MfpModule.entries.toTypedArray()).associateWith { itemColors(it) }
     // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).
@@ -154,7 +162,7 @@ fun MfpNavigationSuite(
         NavigationSuiteScaffoldLayout(
             navigationSuite = { MfpTabBar(destinations, selected, onSelect) },
             layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
+            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
         )
         return
     }
@@ -163,7 +171,7 @@ fun MfpNavigationSuite(
         NavigationSuiteScaffoldLayout(
             navigationSuite = { MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, colorsByModule) },
             layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
+            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
         )
         return
     }
@@ -172,7 +180,7 @@ fun MfpNavigationSuite(
         NavigationSuiteScaffoldLayout(
             navigationSuite = { MfpNavRail(destinations, selected, onSelect) },
             layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
+            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
         )
         return
     }
@@ -201,7 +209,7 @@ fun MfpNavigationSuite(
                 )
             }
         },
-        content = content,
+        content = screen,
     )
 }
 
