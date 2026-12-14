@@ -100,6 +100,8 @@ export const validate = (config: EnvConfig): EnvConfig => {
     throw new Error('prod must retain and protect its data.');
   }
   if (config.name === 'prod' && config.auth.restrictToAllowlist) throw new Error('prod is open to any Google account.');
+  // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
+  if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);

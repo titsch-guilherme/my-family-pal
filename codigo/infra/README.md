@@ -68,7 +68,7 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 | Ação | Comando |
 |---|---|
 | Testes e tipos | `pnpm test` · `pnpm typecheck` |
-| Synth (com `cdk-nag` em org e platform) | `pnpm synth` · `pnpm synth:org` · `pnpm synth:platform` |
+| Synth (com `cdk-nag` nas três apps) | `pnpm synth` · `pnpm synth:org` · `pnpm synth:platform` |
 | Diff da organização | `npx cdk diff -a "node bin/org.ts" --profile <admin da gerenciamento>` |
 | Mapeamento do import | `node scripts/org-import-mapping.ts --profile <admin da gerenciamento> --out <pasta fora do repositório>` |
 | Checar um artefato antes de publicar | `node scripts/verificar-sem-mock.ts [--env dev\|prod] <dist, cdk.out, .zip, .apk, .aab, .ipa ou .app>` |
@@ -78,7 +78,7 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 
 - Ambiente é parâmetro: nada específico de ambiente fora de `envs/`.
 - Nenhum segredo neste diretório; o CDK cria recursos de segredo vazios e o valor é inserido fora do código.
-- Toda pilha recebe as tags obrigatórias; as apps `org` e `platform` passam no `cdk-nag` (achado sem justificativa falha o synth; a app de ambiente ainda não roda o `cdk-nag`).
+- Toda pilha recebe as tags obrigatórias; as apps de ambiente, `org` e `platform` passam no `cdk-nag` (achado sem justificativa falha o synth). Na app de ambiente, os achados aceitos e o motivo de cada um ficam em `lib/nag.ts`, e `test/environment-stacks.test.ts` confere o que as justificativas amplas prometem: `Resource: "*"` só nas ações sem permissão por recurso, a lista exata de rotas públicas, quem escreve a tabela de escrita e DLQ e TLS em toda fila.
 - Recursos importados da organização (OUs, contas, permission sets, Budgets) são sempre retidos: apagar a pilha nunca fecha conta nem remove OU. Os IDs lógicos de `lib/org/ids.ts` não mudam.
 - SCP/RCP só sobe de estágio (`guardrails.stage`) com o ok explícito do responsável.
 - Recursos com estado ficam em pilhas separadas, com retenção e proteção contra exclusão em `prod`.
