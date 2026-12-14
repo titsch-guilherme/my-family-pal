@@ -13,8 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /**
- * Mock-variant flows that still exist, one file per line: the old per-screen flows and the Início ones (PR 211, to be
- * replaced by native tests with simulated data). Never add to it: a new flow is a real journey or a native test.
+ * Mock-variant flows that still exist, one file per line: the old per-screen flows and the two Início ones whose
+ * scenario has no native screen test on iOS yet. Never add to it: a new flow is a real journey or a native test.
  */
 export const LEGACY = [
   'flows/compartilhado-tablet/nav-tela-larga-horizontal.yaml',
@@ -52,26 +52,8 @@ export const LEGACY = [
   'flows/identidade-e-familia/remover-membro.yaml',
   'flows/identidade-e-familia/sair-conta.yaml',
   'flows/identidade-e-familia/termos.yaml',
-  'flows/inicio/atalho-001-sem.yaml',
   'flows/inicio/atalho-002-escolher.yaml',
-  'flows/inicio/passos-001-quatro.yaml',
-  'flows/inicio/passos-002-feito.yaml',
-  'flows/inicio/passos-002-todos.yaml',
-  'flows/inicio/passos-003-dispensar.yaml',
-  'flows/inicio/resumo-001-avatar.yaml',
-  'flows/inicio/resumo-001-manha.yaml',
-  'flows/inicio/resumo-001-noite.yaml',
-  'flows/inicio/resumo-001-tarde.yaml',
-  'flows/inicio/resumo-002-nada.yaml',
-  'flows/inicio/resumo-002-pilha.yaml',
-  'flows/inicio/resumo-002-resolver.yaml',
-  'flows/inicio/resumo-003-jantar.yaml',
-  'flows/inicio/resumo-003-lanche.yaml',
-  'flows/inicio/resumo-003-sem-cardapio.yaml',
-  'flows/inicio/resumo-004-sem-plano.yaml',
   'flows/inicio/resumo-004-treino.yaml',
-  'flows/inicio/resumo-005-assistente.yaml',
-  'flows/inicio/resumo-007-erro.yaml',
   'flows/saude-e-exercicios/01-montar-plano.yaml',
   'flows/saude-e-exercicios/02-fazer-treino-guiado.yaml',
   'flows/saude-e-exercicios/fazer-treino-guiado.yaml',
