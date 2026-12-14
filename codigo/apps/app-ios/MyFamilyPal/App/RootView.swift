@@ -299,17 +299,7 @@ struct RootView: View {
     private func glyph(_ d: Destination) -> String { d.glyph }
     private func module(_ d: Destination) -> MfpModule? { d.module }
 
-    private func sectionLabel(_ route: MFPNavigation.Route) -> String {
-        switch route {
-        case .menu: AppText.navMenuSection
-        case .recipes: AppText.navRecipes
-        case .diary: AppText.navDiary
-        case .foods: AppText.navFoods
-        case .workouts: AppText.navWorkoutsSection
-        case .goals: AppText.navGoals
-        default: AppText.navMeasurements
-        }
-    }
+    private func sectionLabel(_ route: MFPNavigation.Route) -> String { route.sectionLabel }
 
     private var inviteBinding: Binding<InviteItem?> {
         Binding(get: { router.pendingInviteToken.map(InviteItem.init(token:)) },
