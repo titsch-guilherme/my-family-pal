@@ -92,6 +92,8 @@ Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (o
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `aceitar-convite` | AceitarConvite `valido` | compact | — |
+| `convite-web` | ConviteWeb `android` | compact, large | — |
+| `convite-web-ios` | ConviteWeb `ios` | compact, large | — |
 
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 

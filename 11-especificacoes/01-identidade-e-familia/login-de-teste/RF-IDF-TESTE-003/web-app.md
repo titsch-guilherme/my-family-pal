@@ -75,7 +75,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Prod não tem o caminho | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 | C02 Toggle desligado em dev recusa a criação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
-| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
+| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 | C04 Senha só para contas de teste | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 | C05 Conta Google não é afetada | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-003.test.tsx` |
 

@@ -158,7 +158,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Adulto edita o próprio nome | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro009Test.kt` |
+| C01 Adulto edita o próprio nome | provável N/A | E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro009Test.kt` |
 | C02 Administrador não edita nome de outro adulto ativo | cobre | Mockado | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro009Test.kt` |
 | C03 Administrador corrige nome de pendente | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro009Test.kt` |
 

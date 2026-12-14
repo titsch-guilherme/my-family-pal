@@ -72,12 +72,12 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C01 Formulário visível na build de dev com o toggle ligado | cobre | E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
 | C02 Entrar com a conta de teste | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
 | C03 Sessão igual à do login com Google | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C04 E-mail ou senha incorretos | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C05 Campos vazios | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
-| C06 Toggle desligado | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C04 E-mail ou senha incorretos | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C05 Campos vazios | cobre | Mockado, E2E | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
+| C06 Toggle desligado | cobre | Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
 | C07 Build de prod | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/login-de-teste/tests/rf-idf-teste-002.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-TESTE-002] <título do cenário>`, para `grep -r RF-IDF-TESTE-002 codigo/` achar todos.

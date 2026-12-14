@@ -137,8 +137,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Botão principal para adulto | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
 | C03 Botão principal para dependente | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
 | C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
-| C05 Nome obrigatório | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
-| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
+| C05 Nome obrigatório | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
+| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite001Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-001] <título do cenário>`, para `grep -r RF-IDF-CONVITE-001 codigo/` achar todos.
 

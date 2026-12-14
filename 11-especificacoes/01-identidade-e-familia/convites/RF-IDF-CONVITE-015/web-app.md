@@ -141,10 +141,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Navegador com compartilhamento do sistema | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
-| C02 Navegador sem compartilhamento do sistema | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
-| C03 Feedback visual ao copiar o link | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
-| C04 Falha ao copiar | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
+| C01 Navegador com compartilhamento do sistema | cobre | Mockado | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
+| C02 Navegador sem compartilhamento do sistema | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
+| C03 Feedback visual ao copiar o link | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
+| C04 Falha ao copiar | cobre | Mockado | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-015.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-015] <título do cenário>`, para `grep -r RF-IDF-CONVITE-015 codigo/` achar todos.
 

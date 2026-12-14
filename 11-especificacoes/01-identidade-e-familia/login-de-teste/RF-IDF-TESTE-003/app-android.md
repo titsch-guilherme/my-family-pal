@@ -75,7 +75,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Prod não tem o caminho | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
 | C02 Toggle desligado em dev recusa a criação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
-| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | Mockado | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
+| C03 Toggle desligado em dev recusa o login e a renovação | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
 | C04 Senha só para contas de teste | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
 | C05 Conta Google não é afetada | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste003Test.kt` |
 

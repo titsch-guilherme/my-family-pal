@@ -131,7 +131,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Remover adulto ativo | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia006Test.kt` |
+| C01 Remover adulto ativo | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia006Test.kt` |
 | C02 Não remove a si mesmo | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia006Test.kt` |
 | C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | provável N/A | E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia006Test.kt` |
 | C04 Membro pendente | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfFamilia006Test.kt` |

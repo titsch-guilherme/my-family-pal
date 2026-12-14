@@ -127,9 +127,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Aceite com login | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-010.test.tsx` |
+| C01 Aceite com login | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-010.test.tsx` |
 | C02 Aceite com sessão já aberta e sem família | cobre | Mockado, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-010.test.tsx` |
-| C03 Convite expira entre a abertura e o aceite | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-010.test.tsx` |
+| C03 Convite expira entre a abertura e o aceite | cobre | Mockado | `codigo/apps/web-app/modules/family/tests/rf-idf-convite-010.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-010] <título do cenário>`, para `grep -r RF-IDF-CONVITE-010 codigo/` achar todos.
 

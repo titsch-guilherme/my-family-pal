@@ -158,9 +158,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Adulto edita o próprio nome | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
-| C02 Administrador não edita nome de outro adulto ativo | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
-| C03 Administrador corrige nome de pendente | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
+| C01 Adulto edita o próprio nome | provável N/A | E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
+| C02 Administrador não edita nome de outro adulto ativo | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
+| C03 Administrador corrige nome de pendente | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfMembro009Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-009] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-009 codigo/` achar todos.
 

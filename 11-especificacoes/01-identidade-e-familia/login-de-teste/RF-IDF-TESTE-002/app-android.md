@@ -72,13 +72,13 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Formulário visível na build de dev com o toggle ligado | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C02 Entrar com a conta de teste | cobre | Mockado, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C01 Formulário visível na build de dev com o toggle ligado | cobre | E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C02 Entrar com a conta de teste | cobre | E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
 | C03 Sessão igual à do login com Google | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C04 E-mail ou senha incorretos | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C05 Campos vazios | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C06 Toggle desligado | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
-| C07 Build de prod | cobre | Unitário, Mockado | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C04 E-mail ou senha incorretos | cobre | E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C05 Campos vazios | cobre | E2E | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C06 Toggle desligado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
+| C07 Build de prod | cobre | Unitário | `codigo/apps/app-android/feature/login-de-teste/src/test/kotlin/com/myfamilypal/feature/login-de-teste/RfIdfTeste002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-TESTE-002] <título do cenário>`, para `grep -r RF-IDF-TESTE-002 codigo/` achar todos.
 

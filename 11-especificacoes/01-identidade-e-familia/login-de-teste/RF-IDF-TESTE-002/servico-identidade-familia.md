@@ -65,7 +65,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Formulário visível na build de dev com o toggle ligado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
 | C02 Entrar com a conta de teste | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
-| C03 Sessão igual à do login com Google | cobre | Unitário, Mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
+| C03 Sessão igual à do login com Google | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
 | C04 E-mail ou senha incorretos | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
 | C05 Campos vazios | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |
 | C06 Toggle desligado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-teste-002.test.ts` |

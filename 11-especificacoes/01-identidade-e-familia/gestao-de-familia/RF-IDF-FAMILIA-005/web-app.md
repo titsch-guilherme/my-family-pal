@@ -134,7 +134,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Rebaixar outro administrador | provável N/A | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-familia-005.test.tsx` |
-| C02 Último administrador | provável N/A | Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-familia-005.test.tsx` |
+| C02 Último administrador | provável N/A | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-familia-005.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-FAMILIA-005] <título do cenário>`, para `grep -r RF-IDF-FAMILIA-005 codigo/` achar todos.
 
