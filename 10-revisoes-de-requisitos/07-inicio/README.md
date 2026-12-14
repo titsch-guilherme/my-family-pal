@@ -16,30 +16,30 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:35:37. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:37:14. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**10 de 14 RFs prontos para desenvolvimento (71.4%)**; 2 artefatos bloqueando.
+**9 de 14 RFs prontos para desenvolvimento (64.3%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 14 | 14 | 0 |
 | Pergunta em aberto | 9 | 3 | 0 |
-| ADR | 3 | 3 | 0 |
+| ADR | 4 | 3 | 0 |
 | Componente | 12 | 12 | 0 |
 | Tela | 1 | 1 | 0 |
 
 Principais bloqueios:
 
-- Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
+- ADR-0070 — Preferências do membro no servidor — proposto (5 RF)
 - Telas da capacidade atalhos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-13 | 10 / 14 | 71.4% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
+| 2026-12-13 | 9 / 14 | 64.3% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-10 | 0 / 14 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão

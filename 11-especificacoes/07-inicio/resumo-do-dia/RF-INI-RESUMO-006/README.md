@@ -17,9 +17,9 @@ Requisito: [RF-INI-RESUMO-006](../../../../01-requisitos-funcionais/07-inicio/ca
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-Sem tela.
+[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar

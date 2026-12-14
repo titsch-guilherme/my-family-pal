@@ -23,12 +23,13 @@ Requisito: [RF-INI-PASSOS-003](../../../../01-requisitos-funcionais/07-inicio/ca
 
 ## Contratos (costura entre componentes)
 
-—
+`CMD-UpdateMyPreferences` ([UpdateMyPreferences.v1.json](../../../../codigo/contratos/family/commands/UpdateMyPreferences.v1.json)), `QRY-GetMyPreferences` ([GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json))
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independentes entre si.
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 
-Sem tela.
+[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar

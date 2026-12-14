@@ -603,36 +603,36 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 ### 1.7 Início (`RF-INI-*`)
 
-O Início não tem contrato próprio: cada cartão usa as consultas do módulo dono. Tela: `P0 Main.dc.html` (protótipo inicial arquivado); a tela do adulto ainda não foi desenhada.
+O Início não tem contrato próprio: cada cartão usa as consultas do módulo dono, e as preferências do membro (dispensas e atalhos) usam `CMD-UpdateMyPreferences` e `QRY-GetMyPreferences` do serviço de identidade e família (ADR-0070, DEC-311). Tela: `Inicio` (`05-design/telas/3-aprovado/inicio/Inicio`, aprovada na rodada 07 r06) e, para a escolha dos atalhos, `NavegacaoPrincipal` (`personalizarAtalhos`, `atalhosLimite`).
 
 #### Primeiros passos (`primeiros-passos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | NI |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | NI |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | NI |
 
 #### Resumo do dia (`resumo-do-dia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | n/p | NI |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | NI |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | NI |
+| RF-INI-RESUMO-003 | Próxima refeição da família | apps | QRY-GetWeeklyMenu | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `lancheDaNoite` | NI |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | NI |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | NI |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | NI |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | NI |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | Inicio `inicio` (`?size=`) | NI |
 
 #### Atalhos (`atalhos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `comAtalhos` | NI |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | NI |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 
