@@ -361,6 +361,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         val c = content ?: return
         act({ useCases.leaveFamily(c.data.viewer.familyId) }) {
             LeftFamily.name = c.data.family.name
+            LeftFamily.familyId = c.data.family.familyId
             emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
         }
     }
@@ -439,6 +440,14 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 /** Nome da família que a pessoa acabou de deixar (para o aviso em "Criar sua família"). */
 object LeftFamily {
     @Volatile var name: String? = null
+
+    /** Id of that family: while the read model still shows it (projection lag), "Criar sua família" stays put. */
+    @Volatile var familyId: String? = null
+
+    fun clear() {
+        name = null
+        familyId = null
+    }
 }
 
 /** Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001). */
@@ -515,7 +524,10 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                     val context = r.value
                     when {
                         context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
-                        context.family != null && !_busy.value -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+                        // Right after leaving, the read model may still show the old family (the projection lags the
+                        // command): the person has just left it, so the screen stays. Any other family (an invite
+                        // accepted since) goes to the start as usual.
+                        context.family != null && !_busy.value && context.family.familyId != LeftFamily.familyId -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
                         else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name))
                     }
                 }
@@ -536,7 +548,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
         val value = name.value.orEmpty()
         if (!FamilyRules.isValidName(value)) return
         act({ useCases.createFamily(value) }) {
-            LeftFamily.name = null
+            LeftFamily.clear()
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

@@ -1,0 +1,79 @@
+appId: ${APP_ID}
+name: entrar com a conta de teste
+---
+# Digita e-mail e senha de uma conta de teste na tela de entrada e toca em "Entrar com e-mail" (RF-IDF-TESTE-002).
+# EMAIL e SENHA vêm do pré-voo (`output.conta`). Não espera o destino: quem chama confere para onde o app foi.
+# O campo é achado pelo rótulo acessível. No Android o rótulo visível e o campo têm o mesmo texto: o campo é o segundo.
+- scrollUntilVisible:
+    element: "Entrar com e-mail"
+    direction: DOWN
+# Se o e-mail já está no campo (nova tentativa depois de um erro), ele fica: o toque põe o cursor no meio de um texto
+# maior que o campo, e apagar a partir dali deixaria o resto.
+- runFlow:
+    when:
+      notVisible: ${EMAIL}
+    commands:
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - tapOn:
+                text: "E-mail"
+                index: 1
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - tapOn: "E-mail"
+      - eraseText: 120
+      - inputText: ${EMAIL}
+      # O teclado cobre o campo da senha em telas menores.
+      # Fechar o teclado: no Android pelo comando; no iOS pela tecla de retorno (o comando do Maestro toca na tela
+      # e pode acertar "Continuar com Google").
+      - runFlow:
+          when:
+            platform: Android
+          commands:
+            - hideKeyboard
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - pressKey: Enter
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Senha"
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Senha"
+- eraseText: 120
+- inputText: ${SENHA}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
+- tapOn: "Entrar com e-mail"
+# iOS: depois de um login aceito o sistema oferece guardar a senha; a oferta cobre a tela seguinte.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Agora Não"
+          timeout: 10000
+          optional: true
+      - tapOn:
+          text: "Agora Não"
+          optional: true
