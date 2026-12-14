@@ -38,6 +38,13 @@ Cada arquivo `AAAA-MM-DD-revisao-do-backlog.md` é uma **fotografia datada** de 
 6. **Melhorias pedidas** (ferramentas e processo).
 7. **Inconsistências encontradas** nos próprios registros, com a correção feita ou proposta.
 
+## Revisão dos pedidos do backlog
+
+`revisao_backlog.py` (em `10-revisoes-de-requisitos/_ferramentas`) gera, no molde das rodadas de requisitos, uma página com os itens de backlog que o responsável pediu ou aceitou: itens de produto `BL-`, capacidades futuras dos requisitos, linhas de épico com "pedido do responsável", EP-14 a EP-20 e as melhorias de ferramenta (EP-21 e EP-22). Cada item tem aprovar, rejeitar, pendente e comentário, e a página exporta `decisoes.json` (`mfp-revisao/1`, `modulo: "backlog"`). Saída em `AAAA-MM-DD-pedidos-do-backlog/` (`revisao.html`, `revisao-standalone.html`, `itens.json`). Não há `registrar`: as decisões exportadas mudam o estado de cada item na casa dele.
+
+    python3.14 -I 10-revisoes-de-requisitos/_ferramentas/revisao_backlog.py --rodada AAAA-MM-DD-pedidos
+    python3.14 -I 10-revisoes-de-requisitos/_ferramentas/empacotar_standalone.py <pasta>/revisao.html <pasta>/revisao-standalone.html
+
 ## Situação dos requisitos
 
 Além da fotografia do que está em aberto, uma revisão pode classificar **cada RF, RNF e ADR** em implementado, em progresso ou a fazer (`AAAA-MM-DD-situacao-dos-requisitos.md`, com uma versão HTML para ler no celular). O RF segue o veredito da auditoria de desenvolvimento do módulo; RNF e ADR, enquanto não houver registro de validação em `06-qualidade/validacoes/rnf/`, seguem a leitura do código e da IaC, com a evidência em cada linha.
@@ -48,3 +55,4 @@ Além da fotografia do que está em aberto, uma revisão pode classificar **cada
 |---|---|
 | 2026-12-11 | [2026-12-11-revisao-do-backlog.md](2026-12-11-revisao-do-backlog.md) |
 | 2026-12-13 | [2026-12-13-situacao-dos-requisitos.md](2026-12-13-situacao-dos-requisitos.md) (e [HTML](2026-12-13-situacao-dos-requisitos.html)): situação de implementação de cada RF, RNF e ADR |
+| 2026-12-14 | [2026-12-14-pedidos-do-backlog/](2026-12-14-pedidos-do-backlog/revisao-standalone.html): 78 pedidos do responsável no backlog, para aprovar, rejeitar ou comentar |
