@@ -30,7 +30,7 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 
 | Módulo | Índice | Telas |
 |---|---|---|
-| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 13 telas |
+| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 19 telas (5 em revisão: login por e-mail e senha) |
 | Landing-page (`my-family-pal.com`) | [`landing-page.md`](landing-page.md) | 7 telas (incluindo os e-mails da lista de espera), em `1-rascunho` |
 | Saúde e exercícios (treinos) | [`saude-e-exercicios.md`](saude-e-exercicios.md) | 4 telas, em `1-rascunho` (2026-12-09) |
 | Alimentação (cardápio, diário, receitas, alimentos) | [`alimentacao.md`](alimentacao.md) | 7 telas, em `1-rascunho` (2026-12-12) |

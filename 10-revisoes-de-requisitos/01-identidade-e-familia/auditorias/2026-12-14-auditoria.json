@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-14",
-  "gerado_em": "2026-12-14T06:12:55",
+  "gerado_em": "2026-12-14T06:16:58",
   "total_rf": 63,
-  "prontos": 54,
-  "percentual": 85.7,
+  "prontos": 63,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-IDF-SENHA-001",
@@ -101,28 +101,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar)"
+          "status": "ok",
+          "detalhe": "CriarConta"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -133,9 +133,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-002",
@@ -230,28 +230,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar)"
+          "status": "ok",
+          "detalhe": "CodigoEmail, LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -262,9 +262,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-003",
@@ -359,28 +359,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar)"
+          "status": "ok",
+          "detalhe": "AceitarConvite, LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -391,9 +391,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-004",
@@ -488,28 +488,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar)"
+          "status": "ok",
+          "detalhe": "CodigoEmail, EsqueciSenha, LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-005",
@@ -617,28 +617,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar)"
+          "status": "ok",
+          "detalhe": "CodigoEmail, CriarConta, TrocarSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-006",
@@ -690,8 +690,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C05 (Unitário): `id-fam` não é componente do RF na matriz"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r24; cenários por camada: Unitário 5, Mockado 2, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -725,14 +725,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "na",
-          "detalhe": "Sem contrato (fluxo só de cliente)."
+          "status": "ok",
+          "detalhe": "CMD-SignUpWithPassword"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -746,28 +746,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login"
+          "status": "ok",
+          "detalhe": "CodigoEmail, LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-007",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "aviso",
-          "detalhe": "aprovados na rodada 2026-12-13-r24; cenários por camada: Mockado 4, Screenshot 3, E2E 3; componente(s) do RF sem nenhum caso: infra"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-13-r26; cenários por camada: Unitário 2, Mockado 4, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -875,28 +875,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: Perfil e tela nova (a desenhar)"
+          "status": "ok",
+          "detalhe": "PerfilAdulto, TrocarSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-IDF-SENHA-008",
@@ -1133,28 +1133,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login"
+          "status": "ok",
+          "detalhe": "CriarConta, LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-AUTH-001",
@@ -1392,7 +1392,7 @@
           "chave": "tela",
           "rotulo": "Tela desenhada",
           "status": "ok",
-          "detalhe": "Login"
+          "detalhe": "Login, LoginComSenha"
         },
         {
           "grupo": "Design",
@@ -1779,7 +1779,7 @@
           "chave": "tela",
           "rotulo": "Tela desenhada",
           "status": "ok",
-          "detalhe": "CriarFamilia, Login"
+          "detalhe": "CriarFamilia, Login, LoginComSenha"
         },
         {
           "grupo": "Design",
@@ -2037,7 +2037,7 @@
           "chave": "tela",
           "rotulo": "Tela desenhada",
           "status": "ok",
-          "detalhe": "Login"
+          "detalhe": "Login, LoginComSenha"
         },
         {
           "grupo": "Design",
@@ -7067,28 +7067,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login (com o toggle ligado, telas novas a desenhar)"
+          "status": "ok",
+          "detalhe": "LoginComSenha"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -7099,9 +7099,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-TESTE-003",
@@ -8136,59 +8136,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA-AUSENTE:autenticacao-email-senha",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade autenticacao-email-senha (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-IDF-SENHA-001",
-        "RF-IDF-SENHA-002",
-        "RF-IDF-SENHA-003",
-        "RF-IDF-SENHA-004",
-        "RF-IDF-SENHA-005",
-        "RF-IDF-SENHA-006",
-        "RF-IDF-SENHA-007",
-        "RF-IDF-SENHA-009"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "SENHA-001 Criar conta com e-mail e senha",
-        "SENHA-002 Confirmar o e-mail com código",
-        "SENHA-003 Entrar com e-mail e senha",
-        "SENHA-004 Esqueci minha senha",
-        "SENHA-005 Regras de senha",
-        "SENHA-006 Bloqueio por tentativas",
-        "SENHA-007 Trocar a senha no perfil",
-        "SENHA-009 Toggle no servidor e na interface, em dev e prod"
-      ]
-    },
-    {
-      "chave": "CT:RF-IDF-SENHA-006",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-IDF-SENHA-006",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-IDF-SENHA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA-AUSENTE:login-de-teste",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade login-de-teste (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-IDF-TESTE-002"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "TESTE-002 Conta de teste entra pelo login de e-mail e senha do produto"
-      ]
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -8199,12 +8147,12 @@
       "rev_aprovado": 1
     },
     "PQ": {
-      "total": 21,
-      "aprovado": 21,
+      "total": 24,
+      "aprovado": 24,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 21
+      "rev_aprovado": 24
     },
     "RF": {
       "total": 63,
@@ -8239,12 +8187,12 @@
       "rev_aprovado": 63
     },
     "TELA": {
-      "total": 14,
-      "aprovado": 14,
+      "total": 19,
+      "aprovado": 19,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 14
+      "rev_aprovado": 19
     },
     "FLUXO": {
       "total": 4,
@@ -8271,10 +8219,7 @@
       "rev_aprovado": 16
     }
   },
-  "falhas_por_check": {
-    "Tela desenhada": 9,
-    "Casos de teste com camada": 1
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -8303,13 +8248,6 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [],
   "telas_a_atualizar": [
-    {
-      "chave": "TELA:identidade-e-familia/AceitarConvite",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/AceitarConvite",
-      "rf": "RF-IDF-CONVITE-011",
-      "motivo": "RF aprovado em 2026-12-11-r09, depois da tela (2026-12-08-r02)"
-    },
     {
       "chave": "TELA:identidade-e-familia/Dependente",
       "tipo": "TELA",
@@ -8376,16 +8314,19 @@
     "PQ:IDF-P-19": "decidida (registrada no módulo)",
     "PQ:IDF-P-20": "decidida (registrada no módulo)",
     "PQ:IDF-P-21": "decidida (registrada no módulo)",
+    "PQ:IDF-P-22": "decidida (registrada no módulo)",
+    "PQ:IDF-P-23": "decidida (registrada no módulo)",
+    "PQ:IDF-P-24": "decidida (registrada no módulo)",
     "RF:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-003": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-004": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-005": "aprovado na rodada 2026-12-13-r24",
-    "RF:RF-IDF-SENHA-006": "aprovado na rodada 2026-12-13-r24",
-    "RF:RF-IDF-SENHA-007": "aprovado na rodada 2026-12-13-r24",
+    "RF:RF-IDF-SENHA-006": "aprovado na rodada 2026-12-13-r26",
+    "RF:RF-IDF-SENHA-007": "aprovado na rodada 2026-12-13-r26",
     "RF:RF-IDF-SENHA-008": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-009": "aprovado na rodada 2026-12-13-r24",
-    "CAP:autenticacao-email-senha": "aprovado na rodada 2026-12-13-r24",
+    "CAP:autenticacao-email-senha": "aprovado na rodada 2026-12-13-r26",
     "RF:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-08-r02",
@@ -8446,7 +8387,7 @@
     "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
     "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
     "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r24",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r26",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13",
     "CT:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
@@ -8454,7 +8395,7 @@
     "CT:RF-IDF-SENHA-004": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-005": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-006": "aprovado na rodada 2026-12-13-r24",
-    "CT:RF-IDF-SENHA-007": "aprovado na rodada 2026-12-13-r24",
+    "CT:RF-IDF-SENHA-007": "aprovado na rodada 2026-12-13-r26",
     "CT:RF-IDF-SENHA-008": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-SENHA-009": "aprovado na rodada 2026-12-13-r24",
     "CT:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-13-r22",
@@ -8511,20 +8452,25 @@
     "CT:RF-IDF-SOBRE-004": "aprovado na rodada 2026-12-13-r19",
     "CT:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r19",
     "CT:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r19",
-    "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-13-r26",
+    "TELA:identidade-e-familia/CodigoEmail": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/Compartilhar": "aprovado na rodada 2026-12-11-r05",
     "TELA:identidade-e-familia/Convite": "aprovado na rodada 2026-12-12-r11",
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
+    "TELA:identidade-e-familia/CriarConta": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/EsqueciSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
     "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/LoginComSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
-    "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-12-r11",
+    "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r18",
     "TELA:identidade-e-familia/Termos": "aprovado na rodada 2026-12-08-r02",
+    "TELA:identidade-e-familia/TrocarSenha": "aprovado na rodada 2026-12-13-r26",
     "FLUXO:identidade-e-familia/01-entrada": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": "aprovado na rodada 2026-12-12-r11",
     "FLUXO:identidade-e-familia/03-aceitar-convite": "aprovado na rodada 2026-12-08-r02",

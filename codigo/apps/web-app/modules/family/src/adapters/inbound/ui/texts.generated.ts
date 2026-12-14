@@ -54,6 +54,7 @@ export const PT_BR = {
     memberHelp: 'Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.',
     addDependent: 'Adicionar dependente',
     metaMemberGuardian: 'Membro · seu responsável',
+    metaAdultPassword: (role: string) => `E-mail e senha · ${role}`,
   },
   create: {
     hello: (name: string) => `Olá, ${name}`,
@@ -321,6 +322,9 @@ export const PT_BR = {
     faqAskAssistant: 'Pergunte ao assistente',
     faqContact: 'Escreva para support@my-family-pal.com',
   },
+  password: {
+    inviteAccept: 'Entrar com e-mail e aceitar',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -378,6 +382,7 @@ export const EN_US: Texts = {
     memberHelp: "You manage the dependents' profiles. Dependents don't need a Google account.",
     addDependent: 'Add dependent',
     metaMemberGuardian: 'Member · your guardian',
+    metaAdultPassword: (role: string) => `E-mail and password · ${role}`,
   },
   create: {
     hello: (name: string) => `Hi, ${name}`,
@@ -644,5 +649,8 @@ export const EN_US: Texts = {
     faqMore: "Didn't find what you were looking for?",
     faqAskAssistant: 'Ask the assistant',
     faqContact: 'Email support@my-family-pal.com',
+  },
+  password: {
+    inviteAccept: 'Sign in with e-mail and accept',
   },
 };

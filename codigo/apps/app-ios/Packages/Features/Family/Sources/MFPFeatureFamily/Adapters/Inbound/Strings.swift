@@ -317,4 +317,5 @@ enum T {
     static var aboutFaqMore: String { pick("Não encontrou o que procurava?", "Didn't find what you were looking for?") }
     static var aboutFaqAskAssistant: String { pick("Pergunte ao assistente", "Ask the assistant") }
     static var aboutFaqContact: String { pick("Escreva para support@my-family-pal.com", "Email support@my-family-pal.com") }
+    static func familyMetaAdultPassword(_ role: String) -> String { pick("E-mail e senha · \(role)", "E-mail and password · \(role)") }
 }

@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-14T06:12:55",
+  "atualizado": "2026-12-14T06:16:58",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3248,14 +3248,32 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d67a1e89ba0e1c49"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e8304c384f8a8a0"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d67a1e89ba0e1c49"
+      "hash": "8e8304c384f8a8a0",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-004": "9fafb291f4777a71",
+        "RF-IDF-CONVITE-009": "5b2c6477431605d4",
+        "RF-IDF-CONVITE-010": "cb72813e4bdabef1",
+        "RF-IDF-CONVITE-011": "71b507842686a182",
+        "RF-IDF-CONVITE-012": "b52d45869f4bab82",
+        "RF-IDF-CONVITE-013": "4f1e765ed5786f58",
+        "RF-IDF-CONVITE-014": "2d3affcc89ac0d87",
+        "RF-IDF-SENHA-003": "2ebbe006c75c4de3"
+      }
     },
     "TELA:identidade-e-familia/Compartilhar": {
       "tipo": "TELA",
@@ -3843,14 +3861,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2efc7bd7710825a0"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cef4b6dc3e53e052"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
-      "data": "2026-12-13",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2efc7bd7710825a0",
+      "hash": "cef4b6dc3e53e052",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "a3395759c6777e9f",
@@ -3860,7 +3886,8 @@
         "RF-IDF-FAMILIA-008": "119ecb71f477d9e7",
         "RF-IDF-MEMBRO-008": "1b36f8b35a260417",
         "RF-IDF-MEMBRO-009": "ab379d2b12269178",
-        "RF-IDF-MEMBRO-010": "9f995a00b703dcc2"
+        "RF-IDF-MEMBRO-010": "9f995a00b703dcc2",
+        "RF-IDF-SENHA-007": "bbdc65d21b15e255"
       }
     },
     "FLUXO:identidade-e-familia/01-entrada": {
@@ -4286,14 +4313,36 @@
           "hash": "e9017f9cd28a063f",
           "hash_anterior": "0952bf9df3a75eba",
           "feedback": "correção mecânica (DEC-334: só destinos novos em chaves já aprovadas); DIV-152"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7aec572f511c1b0b"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-334: só destinos novos em chaves já aprovadas",
+          "divergencias": [
+            "DIV-152"
+          ],
+          "hash": "451a91a9213e27fb",
+          "hash_anterior": "7aec572f511c1b0b",
+          "feedback": "correção mecânica (DEC-334: só destinos novos em chaves já aprovadas); DIV-152"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
+      "rodada": "2026-12-13-r26",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e9017f9cd28a063f"
+      "hash": "451a91a9213e27fb"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -6511,14 +6560,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3edab7a06cceaacc"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0248061aae5a4de9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
+      "rodada": "2026-12-13-r26",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3edab7a06cceaacc"
+      "hash": "0248061aae5a4de9"
     },
     "RF:RF-IDF-SENHA-007": {
       "tipo": "RF",
@@ -6532,14 +6589,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6505ab2cbf69d5ea"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bbdc65d21b15e255"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
+      "rodada": "2026-12-13-r26",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6505ab2cbf69d5ea"
+      "hash": "bbdc65d21b15e255"
     },
     "RF:RF-IDF-SENHA-008": {
       "tipo": "RF",
@@ -6595,14 +6660,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "75d54e744c62df8a"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba04e818a836fa75"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
+      "rodada": "2026-12-13-r26",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "75d54e744c62df8a"
+      "hash": "ba04e818a836fa75"
     },
     "CT:RF-IDF-SENHA-001": {
       "tipo": "CT",
@@ -6742,14 +6815,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7925624b3f0d4778"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "46d6db42b5e26999"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r24",
+      "rodada": "2026-12-13-r26",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7925624b3f0d4778"
+      "hash": "46d6db42b5e26999"
     },
     "CT:RF-IDF-SENHA-008": {
       "tipo": "CT",
@@ -6813,6 +6894,203 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "6f6ed1162b2a49e5"
+    },
+    "PQ:IDF-P-22": {
+      "tipo": "PQ",
+      "id": "IDF-P-22",
+      "titulo": "Os textos dos e-mails do login por e-mail e senha (código de confirmação, código de nova senha e \"Você já tem uma conta\", en-US e pt-BR) estão bons? (PQ-341)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e5f6c5241de920a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4e5f6c5241de920a"
+    },
+    "PQ:IDF-P-23": {
+      "tipo": "PQ",
+      "id": "IDF-P-23",
+      "titulo": "O limite de 5 códigos por e-mail por hora vale também para \"Reenviar código\" e \"Esqueci minha senha\", que hoje vão direto ao Cognito? (PQ-342)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fde54913265ca1a7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fde54913265ca1a7"
+    },
+    "PQ:IDF-P-24": {
+      "tipo": "PQ",
+      "id": "IDF-P-24",
+      "titulo": "O risco RISCO-029 (com o toggle desligado, a resposta ao login por senha revela se o e-mail tem conta de senha) fica aceito?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5a110bcf80a380c4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5a110bcf80a380c4"
+    },
+    "TELA:identidade-e-familia/CodigoEmail": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CodigoEmail",
+      "titulo": "17. Código por e-mail (confirmar o e-mail ou criar nova senha)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2a4c098c5e770ff"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f2a4c098c5e770ff",
+      "rfs_hash": {
+        "RF-IDF-SENHA-002": "9a1b85ecb496fb93",
+        "RF-IDF-SENHA-004": "9a69d7aec86ed7ab",
+        "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
+        "RF-IDF-SENHA-006": "0248061aae5a4de9"
+      }
+    },
+    "TELA:identidade-e-familia/CriarConta": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CriarConta",
+      "titulo": "16. Criar conta com e-mail e senha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "745131750beb544f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "745131750beb544f",
+      "rfs_hash": {
+        "RF-IDF-SENHA-001": "0e9501050a8b18e5",
+        "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
+        "RF-IDF-SENHA-009": "1cd040b0e9a68545"
+      }
+    },
+    "TELA:identidade-e-familia/EsqueciSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/EsqueciSenha",
+      "titulo": "18. Esqueci minha senha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "accb4a3b42f5e1b3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "accb4a3b42f5e1b3",
+      "rfs_hash": {
+        "RF-IDF-SENHA-004": "9a69d7aec86ed7ab"
+      }
+    },
+    "TELA:identidade-e-familia/LoginComSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/LoginComSenha",
+      "titulo": "15. Introdução e login, com e-mail e senha ligado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e28487b56b3a69eb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e28487b56b3a69eb",
+      "rfs_hash": {
+        "RF-IDF-AUTH-002": "0c36b1ab06adfd15",
+        "RF-IDF-AUTH-005": "69bf446bd7007475",
+        "RF-IDF-AUTH-007": "c3a1a2038f3537bf",
+        "RF-IDF-SENHA-002": "9a1b85ecb496fb93",
+        "RF-IDF-SENHA-003": "2ebbe006c75c4de3",
+        "RF-IDF-SENHA-004": "9a69d7aec86ed7ab",
+        "RF-IDF-SENHA-006": "0248061aae5a4de9",
+        "RF-IDF-SENHA-009": "1cd040b0e9a68545",
+        "RF-IDF-TESTE-002": "9f7ea67914668eb4"
+      }
+    },
+    "TELA:identidade-e-familia/TrocarSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/TrocarSenha",
+      "titulo": "19. Trocar senha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1f41efc2dce10731"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1f41efc2dce10731",
+      "rfs_hash": {
+        "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
+        "RF-IDF-SENHA-007": "bbdc65d21b15e255"
+      }
     }
   },
   "rodadas": [
@@ -7119,20 +7397,20 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:12:55",
+      "gerado_em": "2026-12-14T06:16:58",
       "total_rf": 63,
-      "prontos": 54,
-      "percentual": 85.7,
-      "bloqueios": 3,
+      "prontos": 63,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-14-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 21,
+        "PQ": 24,
         "RF": 63,
         "CAP": 7,
         "ART": 2,
         "CT": 63,
-        "TELA": 14,
+        "TELA": 19,
         "FLUXO": 4,
         "COMP": 18,
         "ADR": 20

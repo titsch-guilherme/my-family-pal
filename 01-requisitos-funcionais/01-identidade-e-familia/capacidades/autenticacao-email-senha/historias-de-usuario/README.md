@@ -314,7 +314,7 @@ Cenário: Servidor confere as mesmas regras
 
 - Origem: pedido do responsável (2026-12-14). Regras: `RN-IDF-SENHA-008`, `-012`. RNF: `RNF-SEG-020`.
 - Tela: `Login`.
-- Componentes: app-android, app-ios, web-app, infra.
+- Componentes: app-android, app-ios, web-app, servico-identidade-familia, infra.
 
 **Critérios de aceite**
 
@@ -360,7 +360,7 @@ Cenário: Limite de envio de códigos
 
 - Origem: derivado (conta com senha precisa poder trocá-la sem passar por "Esqueci a senha"). Regras: `RN-IDF-SENHA-004`, `-013`, `-014`. Fluxo: `FL-IDF-SENHA-04`.
 - Telas: perfil do próprio usuário (item "Trocar senha") e "Trocar senha" (nova).
-- Componentes: app-android, app-ios, web-app, infra.
+- Componentes: app-android, app-ios, web-app, servico-identidade-familia, infra.
 
 **Critérios de aceite**
 
@@ -392,8 +392,8 @@ Cenário: Senha atual errada
 |---|---|---|---|---|
 | C01 Item no perfil | — | and, ios, web | and, ios, web | and, ios, web |
 | C02 Conta só com Google | — | and, ios, web | — | — |
-| C03 Trocar | — | and, ios, web | and, ios, web | and, ios, web |
-| C04 Senha atual errada | — | and, ios, web | and, ios, web | and, ios, web |
+| C03 Trocar | id-fam, infra | and, ios, web | and, ios, web | and, ios, web |
+| C04 Senha atual errada | id-fam | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-IDF-SENHA-008 — Mesmo e-mail com Google e com senha
 
