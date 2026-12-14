@@ -1,0 +1,28 @@
+import Foundation
+import Testing
+@testable import MFPFeatureMenu
+@testable import MFPFeatureMenuFakes
+
+/// RF-ALI-CARDAPIO-011: today's menu (prototype Cardapio, state `hoje`).
+@MainActor @Suite struct RfAliCardapio011Tests {
+    @Test("[RF-ALI-CARDAPIO-011] C01 Hoje - as refeições de hoje e de amanhã, com as porções de cada um")
+    func rfAliCardapio011C01() async throws {
+        let t = try #require(await MenuWorld().today().state.value)
+        #expect(todayHeading(T.nutritionToday, t.today.date) == "Hoje, sábado 12")
+        #expect(todayHeading(T.nutritionTomorrow, t.tomorrow.date) == "Amanhã, domingo 13")
+        #expect((t.today.meals + t.tomorrow.meals).map(\.recipeName)
+            == ["Pão com ovos mexidos", "Frango ao curry com arroz", "Iogurte com granola", "Omelete de legumes", "Arroz com frango grelhado"])
+        #expect(servingChips(t.today.meals[1], t.context).compactMap(\.label).contains("Guilherme, 1 porção"))
+        #expect(!t.draft)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-011] C02 Cardápio em rascunho - mostra o conteúdo com o selo Rascunho")
+    func rfAliCardapio011C02() async throws {
+        let w = MenuWorld()
+        await w.edit { $0.menus[week]?.status = .draft }
+        let t = try #require(await w.today().state.value)
+        #expect(t.draft)
+        #expect(T.menuStatusDraft == "Rascunho")
+        #expect(t.today.meals.count + t.tomorrow.meals.count == 5)
+    }
+}

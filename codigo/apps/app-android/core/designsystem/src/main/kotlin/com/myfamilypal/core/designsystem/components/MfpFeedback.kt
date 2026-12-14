@@ -332,10 +332,12 @@ fun MfpField(
     trailing: (@Composable () -> Unit)? = null,
     onSubmit: (() -> Unit)? = null,
     imeAction: ImeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Default,
+    /** Label only for screen readers (mfp-field `hideLabel`: a search field whose placeholder says what it is). */
+    hideLabel: Boolean = false,
 ) {
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
-        Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (!hideLabel) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
             if (optionalLabel != null) Text(optionalLabel, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }

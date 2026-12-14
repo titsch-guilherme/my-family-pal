@@ -45,12 +45,13 @@ export const MARKERS: ReadonlyArray<{ readonly id: string; readonly pattern: Reg
 /** Real code whose name looks like a marker (DEC-246): the web token store kept in memory by design (web-auth), the
  * iOS cache fallback when the disk is unavailable, and the WeakRef stand-ins of `thread-stream` (pino, in every
  * Lambda bundle). In binaries, a name qualified by a package or module that is not ours is third-party (Kotlin's `FakeKt`,
- * Firebase's `Logger$FakeLogger`, Google Utilities' `com.gul.KeychainStorage.InMemoryCache`). */
+ * Firebase's `Logger$FakeLogger`, Google Utilities' `com.gul.KeychainStorage.InMemoryCache`). `FakeQuant` is a TensorFlow
+ * Lite quantization op named inside ML Kit's barcode library (`lib/<abi>/libbarhopper_v3.so`, scanner of module 02). */
 export const ALLOWED: Readonly<Record<'text' | 'binary', ReadonlySet<string>>> = {
   // JS bundles (web, Lambdas): the web-auth token store and thread-stream's stand-ins.
   text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry']),
   // Native binaries: the iOS cache fallback. The iOS `InMemorySessionStore` was a fake and is not allowed here.
-  binary: new Set(['InMemoryCacheStore']),
+  binary: new Set(['InMemoryCacheStore', 'FakeQuant']),
 };
 
 /** Modules that exist only for the local build and the tests (ADR-0067 §a), as a source map or a metafile names them. */

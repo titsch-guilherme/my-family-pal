@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-MACRO-009-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-009
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 22f8ac9e8c85cefc
+base: db25237c23e53a7e
 atualizado: 2026-12-13
 ---
 
@@ -87,11 +87,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-chip` | — | `Chip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `Dialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| MetaNutricional | `mfp-fab` | `floating` | `Fab` | falta |
+| MetaNutricional | `mfp-fab` | `floating` | `Fab` | ✓ |
 | MetaNutricional | `mfp-field` | `unit` | `Field` | ✓ |
 | MetaNutricional | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | MetaNutricional | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| MetaNutricional | `mfp-macro-split` | — | `MacroSplit` | falta |
+| MetaNutricional | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | MetaNutricional | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | MetaNutricional | `mfp-segmented` | — | `Segmented` | falta |
 | MetaNutricional | `mfp-snackbar` | — | `Snackbar` | ✓ |
@@ -193,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Soma diferente de 100%` | `eddbf15c9eb0b566` |
 | Cenário | `Trocar de modo` | `a181aaf7446c218d` |
 | RN | `RN-ALI-MACRO-011` | `078d6d84e816a491` |
-| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b4d8d4a6db6bbc96` |
+| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
 | Tela | `alimentacao/MetaNutricional` | `e807c5f860c0e0c5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -226,4 +226,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

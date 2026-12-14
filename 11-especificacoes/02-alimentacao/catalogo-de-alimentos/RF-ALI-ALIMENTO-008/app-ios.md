@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-008-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-008
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 142c203c0561d473
+base: 784df2c2c944bd2b
 atualizado: 2026-12-13
 ---
 
@@ -87,15 +87,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | falta |
-| AdicionarAlimento | `mfp-fab` | `floating` | `MfpFab` | falta |
+| AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | ✓ |
+| AdicionarAlimento | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| AdicionarAlimento | `mfp-food-item` | `selected` | `MfpFoodItem` | falta |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `MfpFoodItem` | ✓ |
 | AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `MfpIconButton` | ✓ |
 | AdicionarAlimento | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| AdicionarAlimento | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| AdicionarAlimento | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | AdicionarAlimento | `mfp-scanner` | — | `MfpScanner` | falta |
 | AdicionarAlimento | `mfp-segmented` | — | `MfpSegmented` | falta |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `MfpSheet` | falta |
@@ -190,7 +190,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Código desconhecido` | `ddc0864149e09b62` |
 | RN | `RN-ALI-ALIMENTO-006` | `a1cfa03a409bf44f` |
 | RN | `RN-ALI-ALIMENTO-008` | `947745bb1e41f6d5` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `92e08ab374cf4bc5` |
 | Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -225,4 +225,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Código desconhecido` (7a8f78ee→ddc08641); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

@@ -1,0 +1,159 @@
+package com.myfamilypal.feature.foods.domain
+
+import java.time.LocalDate
+import java.time.LocalDateTime
+import kotlin.math.roundToInt
+
+// Food diary, macro targets and dietary restrictions of a member (codigo/contratos/nutrition: GetFoodDiary,
+// ListRecentAndFavoriteItems, GetMemberMacroTargets, GetDietaryRestrictions and their commands). Pure, the same as the
+// web-app's `domain/diary.ts` (RN-ALI-DIARIO-002, -003, -004).
+
+enum class Meal(val wire: String) {
+    Breakfast("breakfast"),
+    Lunch("lunch"),
+    AfternoonSnack("afternoon_snack"),
+    Dinner("dinner"),
+    LateSnack("late_snack"),
+    ;
+
+    companion object {
+        fun of(wire: String?): Meal? = entries.firstOrNull { it.wire == wire }
+
+        /**
+         * Meal of the hour (RN-ALI-DIARIO-002 over the windows of RN-INI-RESUMO-003): breakfast 4:01–11:00, lunch
+         * 11:01–14:00, afternoon snack 14:01–17:00, dinner 17:01–22:00, late-night snack 22:01–4:00. Another day opens on
+         * breakfast.
+         */
+        fun ofHour(now: LocalDateTime, date: LocalDate): Meal {
+            if (date != now.toLocalDate()) return Breakfast
+            val minutes = now.hour * 60 + now.minute
+            return when {
+                minutes > 4 * 60 && minutes <= 11 * 60 -> Breakfast
+                minutes > 11 * 60 && minutes <= 14 * 60 -> Lunch
+                minutes > 14 * 60 && minutes <= 17 * 60 -> AfternoonSnack
+                minutes > 17 * 60 && minutes <= 22 * 60 -> Dinner
+                else -> LateSnack
+            }
+        }
+    }
+}
+
+enum class EntryKind { Food, Recipe, Quick, Planned }
+
+data class DiaryEntry(
+    val entryId: String,
+    val meal: Meal,
+    val kind: EntryKind,
+    val name: String,
+    val values: Macros,
+    val recordedBy: String,
+    val recordedAt: String,
+    val sourceId: String? = null,
+    val quantity: Double? = null,
+    val measureName: String? = null,
+    val measureId: String? = null,
+    val nutrients: Map<String, Double> = emptyMap(),
+    /** `allergen:<id>` and `diet:<id>` for the member's restrictions today. */
+    val warnings: List<String> = emptyList(),
+    val baseAmount: Double? = null,
+    val liquid: Boolean = false,
+)
+
+data class PercentSplit(val carbs: Int, val protein: Int, val fat: Int)
+
+enum class TargetsOrigin(val wire: String) { Manual("manual"), Suggested("suggested"), DefaultSplit("default_split") }
+
+data class Targets(
+    val kcal: Double?,
+    val proteinG: Double?,
+    val carbsG: Double?,
+    val fatG: Double?,
+    val percentMode: Boolean = false,
+    val percent: PercentSplit? = null,
+    val origin: TargetsOrigin? = null,
+) {
+    /** Calorie target that counts (RN-ALI-DIARIO-003): the informed one, or 4/4/9 when the three macros exist. */
+    val effectiveKcal: Double?
+        get() = kcal ?: if (proteinG == null || carbsG == null || fatG == null) null else 4 * proteinG + 4 * carbsG + 9 * fatG
+}
+
+enum class MealStatus { Below, Within, Above }
+
+data class KcalRange(val minKcal: Double, val maxKcal: Double)
+
+data class MealSummary(val meal: Meal, val totalKcal: Double, val range: KcalRange?, val status: MealStatus?)
+
+/** Meal of the approved menu, with the member's portion (not an entry). */
+data class PlannedMeal(val meal: Meal, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double)
+
+data class FoodDiary(
+    val date: LocalDate,
+    val entries: List<DiaryEntry>,
+    val totals: Macros,
+    val targets: Targets?,
+    val remainingKcal: Double?,
+    val meals: List<MealSummary>,
+    val nutrients: Map<String, Double> = emptyMap(),
+    val partialNutrients: List<String> = emptyList(),
+    val estimated: Boolean = false,
+    val plannedMeals: List<PlannedMeal> = emptyList(),
+)
+
+enum class ItemKind(val wire: String) { Food("food"), Recipe("recipe") }
+
+data class QuickItem(
+    val itemKind: ItemKind,
+    val itemId: String,
+    val name: String,
+    val values: Macros,
+    val verified: Boolean = false,
+    val lastQuantity: Double? = null,
+    val lastMeasureId: String? = null,
+    val measureName: String? = null,
+    val baseAmount: Double? = null,
+    val liquid: Boolean = false,
+    val nutrients: Map<String, Double> = emptyMap(),
+)
+
+/** A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005). */
+data class RecipeHit(val recipeId: String, val name: String, val perServing: Macros, val servings: Int? = null, val allergens: List<String> = emptyList())
+
+data class RecentAndFavorites(val recent: List<QuickItem>, val favorites: List<QuickItem>)
+
+data class TargetsHistoryItem(val targets: Targets, val changedBy: String, val changedAt: String)
+
+data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, val history: List<TargetsHistoryItem> = emptyList())
+
+data class DietaryRestrictions(val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
+
+/** One item of CMD-LogFood. */
+sealed interface LogItem {
+    data class Food(val foodId: String, val measureId: String? = null, val quantity: Double? = null) : LogItem
+    data class Recipe(val recipeId: String, val quantity: Double) : LogItem
+    data class Quick(val values: Macros, val name: String? = null) : LogItem
+}
+
+/** SetMemberMacroTargets `targets`: grams are stored; percent is only the editing mode (RN-ALI-MACRO-011). */
+data class TargetsInput(
+    val percentMode: Boolean,
+    val kcal: Double?,
+    val proteinG: Double?,
+    val carbsG: Double?,
+    val fatG: Double?,
+    val percent: PercentSplit? = null,
+    val origin: TargetsOrigin? = null,
+)
+
+data class LogResult(val entryIds: List<String>, val warnings: List<String> = emptyList())
+
+object DiaryRules {
+    /** Split of the "Manter peso" goal (catalogo-de-objetivos-nutricionais), used when the member has no weight goal. */
+    val DEFAULT_SPLIT = PercentSplit(carbs = 50, protein = 20, fat = 30)
+
+    /** Grams of each macro from calories and a % split (RN-ALI-MACRO-011): carbs and protein /4, fat /9. */
+    fun gramsFromPercent(kcal: Double, p: PercentSplit): Triple<Int, Int, Int> = Triple(
+        (kcal * p.carbs / 100 / 4).roundToInt(),
+        (kcal * p.protein / 100 / 4).roundToInt(),
+        (kcal * p.fat / 100 / 9).roundToInt(),
+    )
+}

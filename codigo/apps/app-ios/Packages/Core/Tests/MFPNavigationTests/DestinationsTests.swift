@@ -26,7 +26,7 @@ import Testing
 
     @Test("[RF-APP-NAV-007] C01 Health sections; C05 Food sections") func sectionsAndOwners() {
         #expect(Tab.health.sections == [.workouts, .goals, .measurements])
-        #expect(Tab.nutrition.sections == [.menu, .recipes, .foods])
+        #expect(Tab.nutrition.sections == [.menu, .diary, .recipes, .foods])
         #expect(Tab.of(.measurements) == .health)
         #expect(Tab.of(.navigationSettings) == .family)
         #expect(Tab.of(.invite(token: "x")) == nil)

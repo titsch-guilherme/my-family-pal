@@ -1,0 +1,507 @@
+import Foundation
+import MFPCommon
+import Observation
+
+// Screen state (UDF) of the food catalog screens (Alimentos prototype), as the Android `FoodsViewModels`. After each
+// command the screens reload now and again after ~1 s (the projections are eventually consistent, 03-cqrs-e-eventos).
+// The models carry no text: the views build the sentences from the catalog (`T`).
+
+public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
+    case loading
+    case ready(Value)
+    case failed(FoodsError)
+    public var value: Value? { if case .ready(let v) = self { v } else { nil } }
+}
+
+/// Messages shown once after an action (Snackbar), built in the view from the catalog.
+public enum FoodsNotice: Equatable, Sendable {
+    case addedToFamily(String)
+    case saved
+    case deleted
+    case measureAdded
+    case allergensSaved
+    case itemRemoved
+    case entryRestored
+    case plannedLogged(meal: Meal, recipe: String, portion: Double)
+    case copied(count: Int, meal: Meal)
+    /// A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it.
+    case createdWithCode(String)
+    case targetsSaved
+    case targetsRemoved
+    case restrictionsSaved
+    /// "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã."
+    case logged(count: Int, name: String?, meal: Meal)
+}
+
+/// A refused command: the problem+json `code` (or `network`) and what the refusal names.
+public struct ActionError: Equatable, Sendable {
+    public let code: String
+    public let details: [String]
+    public init(_ code: String, details: [String] = []) { self.code = code; self.details = details }
+    init(_ e: Error) {
+        let f = asFoodsError(e)
+        switch f.kind {
+        case .network: self.init("network")
+        case .conflict: self.init(f.code ?? "conflict", details: f.details)
+        default: self.init(f.code ?? "unknown")
+        }
+    }
+}
+
+/// Screens stacked over a Food section.
+public enum FoodsScreen: Hashable, Sendable {
+    case detail(String)
+    case create(barcode: String?)
+    case edit(String)
+    case measures(String)
+    case allergens(String)
+    // Diary (RF-ALI-DIARIO-*)
+    case add(meal: Meal?)
+    /// Adicionar alimento with the recipe of "Registrar no diário" in "Quanto?" (RF-ALI-RECEITA-002).
+    case logRecipe(String)
+    case meal(Meal)
+    case nutrients
+    case targets
+    case targetsEdit
+    case targetsCalculate
+    case targetsHistory
+    case restrictions
+    case restrictionsDiet
+    case restrictionsAllergies
+}
+
+/// What the food screens share: the change counter (a screen under the one that changed reloads), the message the next
+/// visible screen shows ("Alimento salvo." after going back), and the diary's member and day.
+@Observable @MainActor
+public final class FoodsChanges {
+    public private(set) var version = 0
+    public var notice: FoodsNotice?
+    /// Whose diary and which day (RF-ALI-DIARIO-001, -002).
+    public var memberId: String?
+    public var date: DiaryDay?
+    nonisolated public init() {}
+
+    public func changed(_ notice: FoodsNotice? = nil) {
+        version += 1
+        if let notice { self.notice = notice }
+    }
+
+    public func take() -> FoodsNotice? { defer { notice = nil }; return notice }
+}
+
+/// The stack of one Food section (Diário or Alimentos).
+@Observable @MainActor
+public final class FoodsFlow {
+    public var stack: [FoodsScreen] = []
+    public init(stack: [FoodsScreen] = []) { self.stack = stack }
+    public var screen: FoodsScreen? { stack.last }
+    public func push(_ s: FoodsScreen) { stack.append(s) }
+    public func pop() { _ = stack.popLast() }
+}
+
+/// Shared runner of the catalog models: one command at a time, the failure kept for the view.
+@Observable @MainActor
+public class FoodsCommandModel {
+    public private(set) var busy = false
+    public var error: ActionError?
+    public let useCases: FoodsUseCases
+    public let changes: FoodsChanges
+
+    init(useCases: FoodsUseCases, changes: FoodsChanges) { self.useCases = useCases; self.changes = changes }
+
+    public func clearError() { error = nil }
+
+    /// Runs `block`; a failure becomes `error` unless `handled` takes it. Returns whether it succeeded.
+    @discardableResult
+    func run(_ block: () async throws -> Void, handled: (ActionError) -> Bool = { _ in false }) async -> Bool {
+        guard !busy else { return false }
+        busy = true
+        error = nil
+        defer { busy = false }
+        do {
+            try await block()
+            return true
+        } catch {
+            let e = ActionError(error)
+            if !handled(e) { self.error = e }
+            return false
+        }
+    }
+
+    /// Reload now and again after ~1 s (eventual consistency).
+    func reloadTwice(_ reload: @escaping @MainActor () async -> Void) {
+        Task { @MainActor in
+            await reload()
+            try? await Task.sleep(for: .seconds(1))
+            await reload()
+        }
+    }
+}
+
+// MARK: - List
+
+/// Category chips of the list, as in the approved prototype (DEC-071).
+let categoryChips = ["bread-and-bakery", "fruits", "dairy", "poultry", "beverages"]
+
+/// RF-ALI-ALIMENTO-001, -012, -015: the family's foods, then the base, with search and category chips.
+@Observable @MainActor
+public final class FoodsListModel {
+    public struct Results: Equatable, Sendable {
+        public var items: [FoodSummary]
+        public var nextCursor: String?
+        public var loadingMore = false
+        public var family: [FoodSummary] { items.filter { $0.source == .family } }
+        public var base: [FoodSummary] { items.filter { $0.source == .base } }
+    }
+
+    public struct State: Equatable, Sendable {
+        public var context: FoodsContext
+        public var text = ""
+        public var category = ""
+        public var results: Load<Results> = .loading
+        public var searching: Bool { !FoodsUseCases.searchText(text).isEmpty }
+        /// "A família ainda não cadastrou alimentos": no search, no category and no family food (RF-ALI-ALIMENTO-015).
+        public var emptyFamily: Bool { !searching && category.isEmpty && results.value?.family.isEmpty == true }
+    }
+
+    public private(set) var state: Load<State> = .loading
+    /// The pending typed search (tests await it).
+    var searchTask: Task<Void, Never>?
+    private var seenVersion: Int
+    public let useCases: FoodsUseCases
+    public let changes: FoodsChanges
+    /// Debounce of the typed search (RF-ALI-ALIMENTO-001); tests set 0.
+    var debounce: Duration = .milliseconds(300)
+
+    public init(useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.useCases = useCases; self.changes = changes; seenVersion = changes.version
+    }
+
+    var current: State? { state.value }
+
+    public func load() async {
+        if let s = current {
+            if changes.version != seenVersion { seenVersion = changes.version; await search(s, debounced: false) }
+            return
+        }
+        await loadContext()
+    }
+
+    public func retry() async { if let s = current { await search(s, debounced: false) } else { await loadContext() } }
+
+    private func loadContext() async {
+        state = .loading
+        do { await search(State(context: try await useCases.context()), debounced: false) }
+        catch { state = .failed(asFoodsError(error)) }
+    }
+
+    public func setText(_ text: String) {
+        guard var s = current else { return }
+        let same = FoodsUseCases.searchText(text) == FoodsUseCases.searchText(s.text)
+        s.text = text
+        if same { state = .ready(s) } else { searchTask?.cancel(); searchTask = Task { await search(s, debounced: true) } }
+    }
+
+    public func setCategory(_ category: String) async {
+        guard var s = current else { return }
+        s.category = s.category == category ? "" : category
+        await search(s, debounced: false)
+    }
+
+    public func loadMore() async {
+        guard var s = current, var r = s.results.value, let cursor = r.nextCursor, !r.loadingMore else { return }
+        r.loadingMore = true
+        s.results = .ready(r)
+        state = .ready(s)
+        let page = try? await useCases.search(s.context, text: s.text, category: s.category.isEmpty ? nil : s.category, cursor: cursor)
+        guard var now = current, let shown = now.results.value else { return }
+        now.results = .ready(page.map { Results(items: shown.items + $0.items, nextCursor: $0.nextCursor) } ?? { var x = shown; x.loadingMore = false; return x }())
+        state = .ready(now)
+    }
+
+    private func search(_ next: State, debounced: Bool) async {
+        var shown = next
+        // Keep the last results on screen while typing; a new category or a reload shows the spinner.
+        if !debounced { shown.results = .loading }
+        state = .ready(shown)
+        if debounced {
+            try? await Task.sleep(for: debounce)
+            if Task.isCancelled { return }
+        }
+        let result: Load<Results>
+        do {
+            let page = try await useCases.search(next.context, text: next.text, category: next.category.isEmpty ? nil : next.category)
+            result = .ready(Results(items: page.items, nextCursor: page.nextCursor))
+        } catch {
+            result = .failed(asFoodsError(error))
+        }
+        if Task.isCancelled { return }
+        var now = current ?? next
+        guard now.text == next.text, now.category == next.category else { return }
+        now.results = result
+        state = .ready(now)
+    }
+}
+
+// MARK: - Detail
+
+/// Choice of 100 g / 100 mL among the measures of a base item (RF-ALI-ALIMENTO-004 C01).
+let grams100 = "per-100"
+
+/// RF-ALI-ALIMENTO-003, -004, -007, -009, -013, -014; RF-ALI-RESTRICAO-006: base read only, family with actions.
+@Observable @MainActor
+public final class FoodDetailModel: FoodsCommandModel {
+    public struct Content: Equatable, Sendable {
+        public let context: FoodsContext
+        public let food: FoodDetail
+        public var chosen: String?
+        public var alreadyInFamily = false
+        /// The user's own restrictions, for the warnings of RF-ALI-RESTRICAO-005 C01.
+        public var restrictions: DietaryRestrictions?
+        public var family: Bool { food.source == .family }
+        /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
+        public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
+        public var canEdit: Bool { context.canEdit }
+        /// Measure the calorie panel shows: the default for a family food, the one picked for a base item.
+        public var shownMeasure: Measure? {
+            family ? food.defaultMeasure : choiceMeasure(chosen ?? food.defaultMeasure?.measureId ?? grams100) ?? food.defaultMeasure
+        }
+        public var selectedId: String? { chosen ?? food.defaultMeasure?.measureId }
+        public func choiceMeasure(_ id: String) -> Measure? {
+            id == grams100 ? Measure("", kind: "serving", name: Fmt.amount(100, Fmt.unit(food.liquid)), baseAmount: 100) : food.measures.first { $0.measureId == id }
+        }
+    }
+
+    public let foodId: String
+    public private(set) var state: Load<Content> = .loading
+    public var sheet = false
+    public var confirmDelete = false
+    private var seenVersion: Int
+
+    public init(foodId: String, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId; seenVersion = changes.version
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var content: Content? { state.value }
+
+    public func load() async {
+        if content != nil, changes.version == seenVersion { return }
+        let quiet = content != nil
+        seenVersion = changes.version
+        if quiet { reloadTwice { [weak self] in await self?.refresh(quiet: true) } } else { await refresh(quiet: false) }
+    }
+
+    public func refresh(quiet: Bool = false) async {
+        if !quiet { state = .loading }
+        do {
+            let context = try await useCases.context()
+            let food = try await useCases.food(context, foodId)
+            let old = content
+            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: old?.alreadyInFamily ?? false, restrictions: old?.restrictions))
+            if old?.restrictions == nil, let r = try? await useCases.restrictions(context, member: context.memberId), var c = content {
+                c.restrictions = r
+                state = .ready(c)
+            }
+        } catch {
+            let e = asFoodsError(error)
+            if !quiet || e.code == "food-not-found" { state = .failed(e) }
+        }
+    }
+
+    public func choose(_ measureId: String) { guard var c = content else { return }; c.chosen = measureId; state = .ready(c) }
+
+    /// RF-ALI-ALIMENTO-004: adds with the picked measure as default when it is not the item's own default.
+    /// "Já está no catálogo da família" replaces the dock instead of an error (C02). Returns true to go back.
+    public func addToFamily() async -> Bool {
+        guard let c = content else { return false }
+        let pick = c.chosen.flatMap { $0 == c.food.defaultMeasure?.measureId ? nil : c.choiceMeasure($0) }
+        let measure = pick.map { NewMeasure(kind: $0.kind, baseAmount: $0.baseAmount, name: $0.name, measureId: $0.measureId.isEmpty ? nil : $0.measureId) }
+        let ok = await run({ _ = try await useCases.addToFamily(c.context, c.food, measure: measure) }, handled: { [weak self] e in
+            guard e.code == "already-in-family" else { return false }
+            if var now = self?.content { now.alreadyInFamily = true; self?.state = .ready(now) }
+            return true
+        })
+        if ok { changes.changed(.addedToFamily(c.food.name)) }
+        return ok
+    }
+
+    /// RF-ALI-ALIMENTO-007. Returns true to go back.
+    public func delete() async -> Bool {
+        guard let c = content else { return false }
+        let ok = await run { try await useCases.delete(c.context, c.food.foodId) }
+        if ok { confirmDelete = false; changes.changed(.deleted) }
+        return ok
+    }
+}
+
+// MARK: - Form
+
+/// RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100).
+@Observable @MainActor
+public final class FoodFormModel: FoodsCommandModel {
+    public struct Content: Equatable, Sendable {
+        public let context: FoodsContext
+        public let foodId: String?
+        public let initial: FoodForm
+        public var form: FoodForm
+        public var submitted = false
+        public var editing: Bool { foodId != nil }
+        public var shownErrors: [FormField: FieldError] { submitted ? form.validate().errors : [:] }
+    }
+
+    public let foodId: String?
+    /// "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01).
+    public let barcode: String?
+    public private(set) var state: Load<Content> = .loading
+
+    public init(foodId: String?, barcode: String? = nil, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId; self.barcode = barcode
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var content: Content? { state.value }
+
+    public func load() async {
+        guard content == nil else { return }
+        do {
+            let context = try await useCases.context()
+            guard context.canEdit else { state = .failed(FoodsError(.forbidden, "adult-required")); return }
+            guard let foodId else {
+                let form = FoodForm(barcode: barcode ?? "")
+                state = .ready(Content(context: context, foodId: nil, initial: form, form: form))
+                return
+            }
+            let food = try await useCases.food(context, foodId)
+            guard food.source == .family else { state = .failed(FoodsError(.notFound, "food-not-found")); return }
+            let form = FoodForm.from(food)
+            state = .ready(Content(context: context, foodId: foodId, initial: form, form: form))
+        } catch {
+            state = .failed(asFoodsError(error))
+        }
+    }
+
+    public func edit(_ change: (inout FoodForm) -> Void) {
+        guard var c = content else { return }
+        var next = c.form
+        change(&next)
+        if error?.code == "barcode-in-family", next.barcode != c.form.barcode { clearError() }
+        c.form = next
+        state = .ready(c)
+    }
+
+    /// Validates; returns the first field with an error for the view to focus, or saves (`saved` becomes true).
+    public private(set) var saved = false
+
+    public func save() async -> FormField? {
+        guard var c = content else { return nil }
+        c.submitted = true
+        state = .ready(c)
+        let validation = c.form.validate()
+        guard validation.input != nil else {
+            let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
+            return order.first { validation.errors[$0] != nil }
+        }
+        if await run({ _ = try await useCases.save(c.context, form: c.form, foodId: c.foodId) }) {
+            let code = barcode
+            changes.changed(code != nil && c.foodId == nil && c.form.barcode.trimmingCharacters(in: .whitespaces) == code ? .createdWithCode(code!) : .saved)
+            saved = true
+        }
+        return nil
+    }
+}
+
+// MARK: - Measures and allergens
+
+/// RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food.
+@Observable @MainActor
+public final class FamilyFoodModel: FoodsCommandModel {
+    public struct Content: Equatable, Sendable { public let context: FoodsContext; public let food: FoodDetail }
+    public let foodId: String
+    public private(set) var state: Load<Content> = .loading
+    // Measures form
+    public var kind = "serving"
+    public var equals = ""
+    public var name = ""
+    public var submitted = false
+    // Allergens form
+    public var allergens: Set<String> = []
+    public var fits: Set<String> = []
+    public private(set) var saved = false
+
+    public init(foodId: String, useCases: FoodsUseCases, changes: FoodsChanges) {
+        self.foodId = foodId
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var content: Content? { state.value }
+
+    public func load() async {
+        guard content == nil else { return }
+        await refresh(quiet: false)
+        if let f = content?.food { allergens = Set(f.allergens); fits = Self.fitsDiets(f) }
+    }
+
+    private func refresh(quiet: Bool) async {
+        do {
+            let context = try await useCases.context()
+            guard context.canEdit else { state = .failed(FoodsError(.forbidden, "adult-required")); return }
+            let food = try await useCases.food(context, foodId)
+            state = food.source == .family ? .ready(Content(context: context, food: food)) : .failed(FoodsError(.notFound, "food-not-found"))
+        } catch {
+            if !quiet { state = .failed(asFoodsError(error)) }
+        }
+    }
+
+    public var amountInvalid: Bool { FoodRules.parseDecimal(equals).map { $0.isNaN || $0 <= 0 } ?? true }
+    public var nameMissing: Bool { kind == "custom" && name.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    public enum Field: Sendable { case amount, name }
+
+    /// Adds the measure and stays on the screen with the new line (the snackbar confirms). Returns the field to focus.
+    public func addMeasure() async -> Field? {
+        submitted = true
+        if amountInvalid { return .amount }
+        if nameMissing { return .name }
+        guard let c = content, let value = FoodRules.parseDecimal(equals) else { return nil }
+        if await run({ try await useCases.addMeasure(c.context, foodId: c.food.foodId, kind: kind, amount: value, name: name) }) {
+            equals = ""; name = ""; submitted = false
+            changes.changed()
+            reloadTwice { [weak self] in await self?.refresh(quiet: true) }
+        }
+        return nil
+    }
+
+    public func saveAllergens() async {
+        guard let c = content else { return }
+        let conflicts = fits.filter { !Self.conflictingAllergens($0, allergens).isEmpty }
+        let ordered = Self.allergenIds.filter { allergens.contains($0) }
+        let notFor = NutritionNames.diets.map(\.id).filter { !fits.subtracting(conflicts).contains($0) }
+        if await run({ try await useCases.setAllergens(c.context, foodId: c.food.foodId, allergens: ordered, notForDiets: notFor) }) {
+            changes.changed(.allergensSaved)
+            saved = true
+        }
+    }
+
+    /// Order of the approved prototype (most common first); allergens missing here follow in the artifact's order.
+    private static let order = ["milk", "egg", "wheat", "gluten-cereals", "soy", "peanut", "tree-nuts", "sesame", "fish", "crustacean-shellfish", "mollusks"]
+    public static let allergenIds: [String] = {
+        let all = NutritionNames.allergens.map(\.id)
+        return order.filter(all.contains) + all.filter { !order.contains($0) }
+    }()
+
+    /// Food groups each allergen belongs to, for the diets' exclusions (ART-RESTRICOES-ALIMENTARES `dietExclusions`).
+    private static let groups = ["milk": ["dairy"], "egg": ["eggs"], "fish": ["fish"], "crustacean-shellfish": ["seafood"], "mollusks": ["seafood"]]
+    private static let excludes = [
+        "vegetarian": ["meat", "poultry", "fish", "seafood"],
+        "vegan": ["meat", "poultry", "fish", "seafood", "dairy", "eggs", "honey"],
+        "pescatarian": ["meat", "poultry"],
+    ]
+
+    public static func conflictingAllergens(_ diet: String, _ allergens: Set<String>) -> [String] {
+        allergenIds.filter { a in allergens.contains(a) && (groups[a] ?? []).contains { (excludes[diet] ?? []).contains($0) } }
+    }
+
+    /// Diets the food serves, from what the family marked: the diets not in `notForDiets`.
+    public static func fitsDiets(_ food: FoodDetail) -> Set<String> { Set(NutritionNames.diets.map(\.id).filter { !food.notForDiets.contains($0) }) }
+}

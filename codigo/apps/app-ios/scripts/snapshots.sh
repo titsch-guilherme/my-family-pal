@@ -3,7 +3,7 @@
 #
 #   scripts/snapshots.sh <pasta_saida> <junit_saida>
 #
-# Roda as suítes *SnapshotTests dos pacotes de features (Family, Account, Workouts, Goals) com `xcodebuild test`, grava as imagens
+# Roda as suítes *SnapshotTests dos pacotes de features (padrão: Family, Account, Workouts, Goals; o módulo 02 passa Foods, Recipes e Menu) com `xcodebuild test`, grava as imagens
 # ios-<id do roteiro>-<tamanho>[-escuro].png em <pasta_saida> e um JUnit em <junit_saida> com os nomes dos testes
 # (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
 # iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os

@@ -1,0 +1,221 @@
+package com.myfamilypal.feature.foods
+
+import android.os.Looper
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performScrollTo
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodFormViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.FoodMeasuresRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
+import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodViewModel
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextReplacement
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryViewModel
+import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
+import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
+import com.myfamilypal.feature.foods.fake.FakeFoodsState
+import com.myfamilypal.feature.foods.fake.FakePersona
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
+import com.myfamilypal.feature.foods.adapters.inbound.BarcodeReader
+import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
+import com.myfamilypal.feature.foods.adapters.inbound.CameraPermission
+import com.myfamilypal.feature.foods.adapters.inbound.LocalBarcodeReader
+import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import org.robolectric.Shadows.shadowOf
+import java.time.Duration
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** Navigation of the tests: records the routes and the "back" presses. */
+class RecordingNavigator : MfpNavigator {
+    val routes = mutableListOf<MfpRoute>()
+    var backs = 0
+    override fun navigate(route: MfpRoute) {
+        routes += route
+    }
+    override fun back() {
+        backs += 1
+    }
+}
+
+/** The barcode reader without a camera: the test grants or denies access and "reads" codes. */
+class FakeBarcodeReader : BarcodeReader {
+    var access by mutableStateOf(CameraAccess.Granted)
+    var grantOnRequest = true
+    var torch = false
+        private set
+    private var onRead: ((String, BarcodeFormat) -> Unit)? = null
+    private var onLowLight: ((Boolean) -> Unit)? = null
+
+    @Composable
+    override fun permission() = CameraPermission(access) { access = if (grantOnRequest) CameraAccess.Granted else CameraAccess.Denied }
+
+    @Composable
+    override fun Viewfinder(torch: Boolean, onRead: (String, BarcodeFormat) -> Unit, onLowLight: (Boolean) -> Unit, modifier: Modifier) {
+        SideEffect {
+            this.torch = torch
+            this.onRead = onRead
+            this.onLowLight = onLowLight
+        }
+    }
+
+    val open get() = onRead != null
+
+    fun read(code: String, format: BarcodeFormat = BarcodeFormat.Ean13) = checkNotNull(onRead) { "the camera is not open" }(code, format)
+    fun lowLight(dark: Boolean) = checkNotNull(onLowLight)(dark)
+}
+
+/** The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway. */
+class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
+    val state = FakeFoodsState(persona)
+    val gateway = FakeFoodsGateway(state)
+    val useCases = FoodsUseCases(gateway)
+    var now = FAKE_DIARY_NOW
+    val diary = DiaryUseCases(gateway) { now }
+    val changes = FoodsChanges()
+    val navigator = RecordingNavigator()
+    val reader = FakeBarcodeReader()
+
+    fun food(id: String) = state.family.firstOrNull { it.foodId == id }
+}
+
+/** Renders a food screen in pt-BR with the world's navigator. */
+class FoodsScreens(
+    private val compose: ComposeContentTestRule,
+    val world: FoodsWorld = FoodsWorld(),
+    /** What wraps the screen: the theme here; the captures add the app frame (theme, navigation suite). */
+    private val frame: @Composable (@Composable () -> Unit) -> Unit = { MfpTheme { it() } },
+) {
+    private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
+    private var started = false
+
+    /** Shows [screen]; a second call swaps the screen (the rule sets the content only once). */
+    fun show(screen: @Composable () -> Unit) {
+        current = screen
+        if (!started) {
+            started = true
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { frame { key(current) { current?.invoke() } } } }
+        }
+        idle()
+    }
+
+    fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
+    fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
+    fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
+    fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
+    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
+    private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
+    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
+    fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
+    fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
+    fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
+    fun restrictions(member: String = "guilherme") = restrictionsVm().also { vm -> show { RestrictionsRoute(member, vm) } }
+    fun diet(member: String = "guilherme") = restrictionsVm().also { vm -> show { DietRoute(member, vm) } }
+    fun allergies(member: String = "guilherme") = restrictionsVm().also { vm -> show { AllergiesRoute(member, vm) } }
+
+    /** Whether the control with [text] can be used (the "Salvar" of a form). */
+    fun enabled(text: String) = !compose.onAllNodesWithText(text)[0].fetchSemanticsNode().config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
+
+    /** The text in the field whose accessible name starts with [label]. */
+    fun valueOf(label: String) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].fetchSemanticsNode()
+        .config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
+
+    fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "", recipe: String? = null) =
+        AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
+
+    /** Types [text] in the field whose accessible name starts with [label] ("Calorias, kcal", "Descrição, opcional"). */
+    fun type(label: String, text: String) {
+        compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
+        idle(400)
+    }
+
+    /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
+    fun idle(ms: Long = 0) {
+        compose.waitForIdle()
+        if (ms > 0) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+        shadowOf(Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+    }
+
+    fun count(text: String, substring: Boolean = false) = compose.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().size
+    fun exists(text: String, substring: Boolean = false) = assertTrue(count(text, substring) > 0, "expected the text \"$text\" on screen")
+    fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "did not expect the text \"$text\" on screen")
+    fun node(text: String, substring: Boolean = false): SemanticsNodeInteraction = compose.onNodeWithText(text, substring = substring, useUnmergedTree = true)
+
+    /** Taps the element whose accessible name is [label] (icon buttons, the day title). */
+    fun tap(label: String, substring: Boolean = false) {
+        compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
+    }
+
+    fun hasLabel(label: String, substring: Boolean = false) =
+        compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    /** Clicks the [index]-th element with [text] (one per meal, as "Adicionar" or "Copiar de outro dia"). */
+    fun clickAt(text: String, index: Int) {
+        compose.onAllNodesWithText(text)[index].press()
+    }
+
+    /** Clicks the last element with [text] (an option of the sheet on top of the screen). */
+    fun clickLast(text: String, substring: Boolean = false) {
+        val nodes = compose.onAllNodesWithText(text, substring = substring)
+        nodes[nodes.fetchSemanticsNodes().size - 1].press()
+    }
+
+    /** Activates the node by its click action (a touch could land on the floating action over the bottom of the list). */
+    private fun SemanticsNodeInteraction.press() {
+        runCatching { performScrollTo() }
+        val config = fetchSemanticsNode().config
+        // A disabled control does nothing, as on the device.
+        if (config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)) return idle()
+        if (config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
+        idle()
+    }
+
+    fun click(text: String, substring: Boolean = false) {
+        compose.onAllNodesWithText(text, substring = substring)[0].press()
+    }
+}

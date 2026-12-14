@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_save">Salvar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_back">Voltar</string>
+    <string name="common_retry">Tentar de novo</string>
+    <string name="common_network">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
+    <string name="common_loading">Carregando…</string>
     <string name="foods_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="common_load_error">Não foi possível carregar</string>
+    <string name="common_main_action">Ação principal</string>
 
     <string name="foods_title">Alimentos</string>
+    <string name="nav_nutrition">Alimentação</string>
+
+    <string name="foods_empty">Nenhum alimento cadastrado</string>
 
     <string name="nutrition_breakfast">Café da manhã</string>
     <string name="nutrition_lunch">Almoço</string>
@@ -24,7 +36,7 @@
     <string name="nutrition_facts">Informação nutricional</string>
     <string name="nutrition_facts_per">Informação nutricional (por %1$s)</string>
     <string name="nutrition_values_per">Valores por %1$s</string>
-    <string name="nutrition_split_label">Carboidrato %1$s%, proteína %2$s%, gordura %3$s% das calorias</string>
+    <string name="nutrition_split_label">Carboidrato %1$s%%, proteína %2$s%%, gordura %3$s%% das calorias</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal por porção</string>
     <string name="nutrition_contains">Contém %1$s</string>
     <string name="nutrition_restriction_warning">Contém %1$s: atenção à %2$s de %3$s</string>
@@ -90,6 +102,15 @@
     <string name="add_food_search_by_name">Buscar pelo nome</string>
     <string name="add_food_product_found">Produto encontrado</string>
     <string name="add_food_code_label">código %1$s</string>
+    <string name="add_food_camera_title">Ler com a câmera</string>
+    <string name="add_food_camera_body">O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.</string>
+    <string name="add_food_camera_allow">Usar a câmera</string>
+    <string name="add_food_camera_denied">Sem acesso à câmera</string>
+    <string name="add_food_camera_denied_body">Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.</string>
+    <string name="add_food_low_light">Está escuro. Ligue a lanterna para ler o código.</string>
+    <string name="add_food_flashlight_off">Desligar lanterna</string>
+    <string name="add_food_only_adults_create">Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.</string>
+    <string name="add_food_product_found_at">%1$s encontrado</string>
     <string name="add_food_quick_hint">Para quando não dá para achar o alimento: só as calorias, e os macros se souber.</string>
     <string name="add_food_description">Descrição</string>
     <string name="add_food_description_hint">Até 60 caracteres. Sem descrição, fica “Calorias rápidas”.</string>
@@ -199,7 +220,7 @@
     <string name="restrictions_title">Dieta e alergias</string>
 
     <string name="targets_daily">Meta diária</string>
-    <string name="targets_defined_by_percent_suggested">Definida por calorias e %. Sugerida em %1$s a partir do objetivo “%2$s”.</string>
+    <string name="targets_defined_by_percent_suggested">Definida por calorias e %%. Sugerida em %1$s a partir do objetivo “%2$s”.</string>
     <string name="targets_who_sees">Quem vê</string>
     <string name="targets_who_sees_body">Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.</string>
     <string name="targets_change">Alterar a meta</string>
@@ -216,21 +237,21 @@
     <string name="targets_total_kcal">Total: %1$s kcal (4 kcal por g de carboidrato e proteína, 9 de gordura).</string>
     <string name="targets_how_to_set">Como definir</string>
     <string name="targets_kcal_per_day_field">Calorias por dia</string>
-    <string name="targets_sum100">Soma 100%. Em gramas: %1$s g · %2$s g · %3$s g.</string>
+    <string name="targets_sum100">Soma 100%%. Em gramas: %1$s g · %2$s g · %3$s g.</string>
     <string name="targets_restore_split">Restaurar a distribuição do objetivo (%1$s)</string>
     <string name="targets_calculate_title">Calcular meta</string>
     <string name="targets_suggestion_intro">A sugestão usa o seu objetivo de peso da área de saúde e o que estiver no perfil. Ela é um ponto de partida, não uma orientação profissional.</string>
     <string name="targets_goal">Objetivo</string>
     <string name="targets_pace_per_week">Ritmo por semana</string>
-    <string name="targets_pace_of_weight">%1$s% do peso</string>
-    <string name="targets_recommended_pace">%1$s% do peso por semana é o ritmo recomendado.</string>
+    <string name="targets_pace_of_weight">%1$s%% do peso</string>
+    <string name="targets_recommended_pace">%1$s%% do peso por semana é o ritmo recomendado.</string>
     <string name="targets_resting_energy">Gasto em repouso</string>
     <string name="targets_from_profile">Calcular pelo perfil</string>
     <string name="targets_from_profile_hint">Peso, altura, idade e sexo do perfil de saúde.</string>
     <string name="targets_enter_resting">Informar meu gasto em repouso</string>
     <string name="targets_enter_resting_hint">Por exemplo, de um exame ou de um profissional.</string>
     <string name="targets_activity_level">Nível de atividade</string>
-    <string name="targets_estimate">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s), menos %5$s kcal pelo ritmo (%6$s% de %7$s kg = %8$s kg por semana)</string>
+    <string name="targets_estimate">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s), menos %5$s kcal pelo ritmo (%6$s%% de %7$s kg = %8$s kg por semana)</string>
     <string name="targets_suggested">Meta sugerida</string>
     <string name="targets_kcal_per_day">kcal por dia</string>
     <string name="targets_use_this">Usar esta meta</string>
@@ -267,4 +288,75 @@
     <string name="diary_planned">Planejado</string>
 
     <string name="targets_adjust">Ajustar</string>
+
+    <string name="foods_error_name_required">Digite o nome do alimento, até 80 caracteres.</string>
+    <string name="foods_error_macro_required">Informe o valor em gramas.</string>
+    <string name="foods_error_macros_over100">Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.</string>
+    <string name="foods_error_positive">Use um valor maior que 0.</string>
+    <string name="foods_error_barcode">O código de barras tem de 8 a 14 números.</string>
+    <string name="foods_error_barcode_taken">Este código de barras já está num alimento da família.</string>
+    <string name="foods_saved">Alimento salvo.</string>
+    <string name="foods_deleted">Alimento excluído.</string>
+    <string name="foods_measure_added">Medida adicionada.</string>
+    <string name="foods_allergens_saved">Alérgenos e dietas salvos.</string>
+    <string name="foods_edit_food">Editar alimento</string>
+    <string name="foods_diet_badge_vegan">Vegano</string>
+    <string name="foods_diet_badge_vegetarian">Vegetariano</string>
+    <string name="foods_measure_line">%1$s %2$s</string>
+    <string name="foods_unit_label">Unidade</string>
+    <string name="foods_measure_equals">%1$s = %2$s</string>
+    <string name="foods_not_found">Este alimento não está mais no catálogo.</string>
+    <string name="foods_load_more">Carregar mais</string>
+    <string name="foods_error_adult_required">Só um adulto da família pode mudar o catálogo.</string>
+    <string name="foods_error_too_many_measures">Este alimento já tem 20 medidas, o máximo permitido.</string>
+    <string name="foods_error_measure_exists">Este alimento já tem essa medida.</string>
+    <string name="foods_error_base_food_inactive">Este item saiu do catálogo base e não pode mais ser adicionado.</string>
+    <string name="foods_error_concurrent">Alguém mudou este alimento ao mesmo tempo. Tente de novo.</string>
+    <string name="foods_error_generic">Não foi possível concluir. Tente de novo.</string>
+    <string name="foods_carbs_short">C %1$s g</string>
+    <string name="foods_protein_short">P %1$s g</string>
+    <string name="foods_fat_short">G %1$s g</string>
+    <string name="foods_item_meta">%1$s · %2$s · %3$s kcal</string>
+    <string name="foods_measure_with_amount">%1$s · %2$s</string>
+    <string name="foods_detail_note_base">%1$s · catálogo base</string>
+    <string name="foods_detail_note_family">%1$s · %2$s</string>
+    <string name="foods_error_measure_name">Dê um nome à medida personalizada.</string>
+    <string name="foods_barcode_line">Código de barras %1$s</string>
+
+    <string name="diary_kcal_today">kcal hoje</string>
+    <string name="diary_diet_warning">Não combina com a dieta %1$s de %2$s</string>
+    <string name="diary_date">Data</string>
+    <string name="diary_copy_to">Copiar</string>
+    <string name="diary_entry_logged_by">%1$s · registrado por %2$s às %3$s</string>
+    <string name="diary_you_lower">você</string>
+    <string name="diary_servings_count">%1$s porções</string>
+    <string name="diary_one_serving">1 porção</string>
+    <string name="diary_entry_restored">Item restaurado.</string>
+
+    <string name="add_food_logged_one">%1$s registrado no %2$s.</string>
+    <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
+    <string name="add_food_macro_limit">Até 500 g.</string>
+    <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
+
+    <string name="nutrition_unmark_favorite">Tirar dos favoritos</string>
+
+    <string name="targets_grams_invalid">Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.</string>
+    <string name="targets_macro_required">Preencha pelo menos um macro.</string>
+    <string name="targets_kcal_invalid">Informe de 800 a 6.000 kcal.</string>
+    <string name="targets_removed">Meta removida.</string>
+    <string name="targets_saved">Meta salva.</string>
+    <string name="targets_removed_entry">Meta removida</string>
+    <string name="targets_changed_by">%1$s · %2$s</string>
+
+    <string name="diary_macro_of">%1$s: %2$s de %3$s g</string>
+    <string name="diary_kcal_of">%1$s de %2$s kcal</string>
+
+    <string name="nutrition_favorite">Favorito</string>
+
+    <string name="targets_health_notice">A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.</string>
+    <string name="targets_last_change">Última alteração: %1$s · %2$s</string>
+
+    <string name="restrictions_health_notice">Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.</string>
+
+    <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
 </resources>

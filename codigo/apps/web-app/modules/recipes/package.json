@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Remote do web-app: Receitas da família (RF 02-alimentacao/capacidades/catalogo-de-receitas).",
+  "description": "Remote do web-app: Receitas da fam\u00edlia (RF 02-alimentacao/capacidades/catalogo-de-receitas).",
   "scripts": {
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production",
@@ -30,6 +30,7 @@
     "@swc/core": "1.16.30",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "css-loader": "7.1.5",

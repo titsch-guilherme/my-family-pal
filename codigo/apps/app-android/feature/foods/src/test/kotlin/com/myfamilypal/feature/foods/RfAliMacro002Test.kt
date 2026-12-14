@@ -1,0 +1,28 @@
+package com.myfamilypal.feature.foods
+
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.fake.FakePersona
+import com.myfamilypal.feature.foods.fake.FakeTargets
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class RfAliMacro002Test : FoodsScreenTest() {
+    @Test
+    fun `(RF-ALI-MACRO-002) C01 Responsável define a meta`() {
+        s.targetsEdit(member = "lia")
+        s.exists("Meta da Lia.", substring = true)
+        s.type("Proteína", "30")
+        s.click("Salvar")
+        assertEquals(30.0, s.storedTargets("lia")!!.proteinG)
+    }
+
+    @Test
+    fun `(RF-ALI-MACRO-002) C02 Outro adulto da família`() {
+        s.targets(member = "lia")
+        s.exists("Meta da Lia. Todo adulto da família é responsável por ela", substring = true)
+        s.exists("Definir em gramas")
+    }
+}

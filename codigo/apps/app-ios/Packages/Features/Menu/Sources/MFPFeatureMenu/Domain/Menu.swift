@@ -1,0 +1,229 @@
+import Foundation
+
+// The family's weekly menu (RF-ALI-CARDAPIO-*), as the Android `Menu.kt` and the web's menu domain: weeks from Monday
+// to Sunday, meals with each member's serving, the coverage of the targets and the service's warning codes (DEC-104).
+
+/// A calendar day (no time, no zone): "2026-12-12" in the contracts.
+public struct MenuDay: Hashable, Comparable, Sendable, CustomStringConvertible {
+    public let year: Int, month: Int, day: Int
+    public init(_ year: Int, _ month: Int, _ day: Int) { self.year = year; self.month = month; self.day = day }
+
+    public init?(iso: String) {
+        let p = iso.prefix(10).split(separator: "-").compactMap { Int($0) }
+        guard p.count == 3 else { return nil }
+        self.init(p[0], p[1], p[2])
+    }
+
+    public init(_ date: Date, timeZone: TimeZone = .current) {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = timeZone
+        let d = c.dateComponents([.year, .month, .day], from: date)
+        self.init(d.year!, d.month!, d.day!)
+    }
+
+    public var iso: String { String(format: "%04d-%02d-%02d", year, month, day) }
+    public var description: String { iso }
+    public static func < (a: MenuDay, b: MenuDay) -> Bool { (a.year, a.month, a.day) < (b.year, b.month, b.day) }
+
+    static let utc: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }()
+
+    /// Noon UTC of the day (formats without changing day in the zones of the Americas and Europe).
+    public var date: Date { Self.utc.date(from: DateComponents(year: year, month: month, day: day, hour: 12))! }
+
+    public func adding(days: Int) -> MenuDay {
+        let d = Self.utc.dateComponents([.year, .month, .day], from: Self.utc.date(byAdding: .day, value: days, to: date)!)
+        return MenuDay(d.year!, d.month!, d.day!)
+    }
+
+    public func adding(weeks: Int) -> MenuDay { adding(days: 7 * weeks) }
+    public func days(until other: MenuDay) -> Int { Self.utc.dateComponents([.day], from: date, to: other.date).day ?? 0 }
+
+    /// 1 = Monday … 7 = Sunday (ISO).
+    public var isoWeekday: Int { (Self.utc.component(.weekday, from: date) + 5) % 7 + 1 }
+}
+
+public enum Meal: String, Sendable, CaseIterable, Codable, Comparable {
+    case breakfast, lunch, afternoonSnack = "afternoon_snack", dinner, lateSnack = "late_snack"
+    var order: Int { Meal.allCases.firstIndex(of: self)! }
+    public static func < (a: Meal, b: Meal) -> Bool { a.order < b.order }
+}
+
+public struct Macros: Equatable, Sendable {
+    public var kcal: Double, proteinG: Double, carbsG: Double, fatG: Double
+    public init(_ kcal: Double, _ proteinG: Double, _ carbsG: Double, _ fatG: Double) {
+        self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
+    }
+}
+
+/// A member's serving in a meal; `manual` when set by hand (RF-ALI-CARDAPIO-004 C02).
+public struct MenuServing: Equatable, Sendable {
+    public var memberId: String, servings: Double, manual: Bool
+    public init(_ memberId: String, _ servings: Double, manual: Bool = false) { self.memberId = memberId; self.servings = servings; self.manual = manual }
+}
+
+public struct MenuMeal: Equatable, Sendable {
+    public var date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros
+    public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros) {
+        self.date = date; self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.servings = servings; self.perServing = perServing
+    }
+}
+
+/// % of the day's target a member's planned day covers; macros absent when the target has no grams for them.
+public struct Coverage: Equatable, Sendable {
+    public var memberId: String, date: MenuDay, kcal: Double, protein: Double?, carbs: Double?, fat: Double?
+    public init(_ memberId: String, _ date: MenuDay, kcal: Double, protein: Double? = nil, carbs: Double? = nil, fat: Double? = nil) {
+        self.memberId = memberId; self.date = date; self.kcal = kcal; self.protein = protein; self.carbs = carbs; self.fat = fat
+    }
+}
+
+public enum MenuStatus: String, Sendable { case draft, approved }
+
+public struct WeeklyMenu: Equatable, Sendable {
+    public var menuId: String, weekStart: MenuDay, status: MenuStatus, includeLateSnack: Bool
+    public var meals: [MenuMeal], coverage: [Coverage], warnings: [String]
+    public init(menuId: String, weekStart: MenuDay, status: MenuStatus, includeLateSnack: Bool = false, meals: [MenuMeal] = [],
+                coverage: [Coverage] = [], warnings: [String] = []) {
+        self.menuId = menuId; self.weekStart = weekStart; self.status = status; self.includeLateSnack = includeLateSnack
+        self.meals = meals; self.coverage = coverage; self.warnings = warnings
+    }
+}
+
+public struct Member: Equatable, Sendable {
+    public let memberId: String, displayName: String, dependent: Bool
+    public init(_ memberId: String, _ displayName: String, dependent: Bool) { self.memberId = memberId; self.displayName = displayName; self.dependent = dependent }
+}
+
+/// Adults generate, adjust and approve; dependents only view (RN-ALI-CARDAPIO-013). `members` in the family's order.
+public struct MenuContext: Equatable, Sendable {
+    public let familyId: String, memberId: String, canEdit: Bool, members: [Member]
+    public init(familyId: String, memberId: String, canEdit: Bool, members: [Member]) {
+        self.familyId = familyId; self.memberId = memberId; self.canEdit = canEdit; self.members = members
+    }
+    public func name(_ memberId: String) -> String { members.first { $0.memberId == memberId }?.displayName ?? memberId }
+}
+
+/// A family recipe in the swap list.
+public struct RecipeOption: Equatable, Sendable {
+    public let recipeId: String, name: String, meals: [Meal], kcal: Double
+    public init(recipeId: String, name: String, meals: [Meal], kcal: Double) { self.recipeId = recipeId; self.name = name; self.meals = meals; self.kcal = kcal }
+}
+
+/// What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006).
+public struct RecipeInfo: Equatable, Sendable {
+    public let recipeId: String, name: String, meals: [Meal], allergens: [String], notForDiets: [String]
+    /// Ingredient names by allergen, for "Contém leite (creme de leite)".
+    public let allergenSources: [String: [String]]
+    public init(recipeId: String, name: String, meals: [Meal], allergens: [String], notForDiets: [String], allergenSources: [String: [String]] = [:]) {
+        self.recipeId = recipeId; self.name = name; self.meals = meals; self.allergens = allergens; self.notForDiets = notForDiets
+        self.allergenSources = allergenSources
+    }
+}
+
+public struct MemberRestrictions: Equatable, Sendable {
+    public let memberId: String, diet: String?, restrictions: [String], excludedAllergens: [String]
+    public init(_ memberId: String, diet: String?, restrictions: [String], excludedAllergens: [String]) {
+        self.memberId = memberId; self.diet = diet; self.restrictions = restrictions; self.excludedAllergens = excludedAllergens
+    }
+}
+
+public struct Slot: Equatable, Sendable {
+    public let date: MenuDay, meal: Meal
+    public init(_ date: MenuDay, _ meal: Meal) { self.date = date; self.meal = meal }
+}
+
+public struct ServingChange: Equatable, Sendable {
+    public let memberId: String, servings: Double
+    public init(_ memberId: String, _ servings: Double) { self.memberId = memberId; self.servings = servings }
+}
+
+/// Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011).
+public enum WeekPosition: Sendable { case earlier, past, current, next, later }
+
+/// Warning codes of the service (DEC-104), parsed.
+public enum MenuWarning: Equatable, Sendable {
+    case noTargets
+    case noRecipes(Meal)
+    case repeatedRecipes
+    case restrictions([String])
+    case low(memberId: String, date: MenuDay, macro: String, percent: Double)
+}
+
+/// "Contém leite: atenção à intolerância à lactose de Guilherme" and the diet conflicts, per member (RN-ALI-RESTRICAO-006).
+public enum Conflict: Equatable, Sendable {
+    case allergen(allergen: String, sources: [String], restriction: String?, memberId: String)
+    case diet(diet: String, memberId: String)
+}
+
+public enum MenuRules {
+    /// Monday of the week of a date (RN-ALI-CARDAPIO-001: Monday to Sunday).
+    public static func mondayOf(_ d: MenuDay) -> MenuDay { d.adding(days: 1 - d.isoWeekday) }
+
+    public static func weekDays(_ weekStart: MenuDay) -> [MenuDay] { (0..<7).map { weekStart.adding(days: $0) } }
+
+    public static func weekPosition(_ weekStart: MenuDay, today: MenuDay) -> WeekPosition {
+        let diff = mondayOf(today).days(until: weekStart) / 7
+        switch diff {
+        case 0: return .current
+        case 1: return .next
+        case -1: return .past
+        case let d where d > 1: return .later
+        default: return .earlier
+        }
+    }
+
+    public static func isPastWeek(_ weekStart: MenuDay, today: MenuDay) -> Bool { weekStart.adding(days: 6) < today }
+
+    /// Meals of the menu's day plan (RN-ALI-CARDAPIO-003).
+    public static func plannedMeals(_ menu: WeeklyMenu?) -> [Meal] {
+        Meal.allCases.filter { $0 != .lateSnack || menu?.includeLateSnack == true || menu?.meals.contains { $0.meal == .lateSnack } == true }
+    }
+
+    public static func mealsOf(_ menu: WeeklyMenu?, _ date: MenuDay) -> [MenuMeal] {
+        (menu?.meals ?? []).filter { $0.date == date }.sorted { $0.meal < $1.meal }
+    }
+
+    public static func servingOf(_ meal: MenuMeal, _ memberId: String) -> Double { meal.servings.first { $0.memberId == memberId }?.servings ?? 1 }
+
+    public static func parseWarning(_ code: String) -> MenuWarning? {
+        if code == "no-targets" { return .noTargets }
+        if code == "repeated-recipes" { return .repeatedRecipes }
+        if code.hasPrefix("no-recipes:") { return Meal(rawValue: String(code.dropFirst("no-recipes:".count))).map { .noRecipes($0) } }
+        if code.hasPrefix("restrictions:") {
+            return .restrictions(code.dropFirst("restrictions:".count).split(separator: ",").map(String.init).filter { !$0.isEmpty })
+        }
+        if code.hasPrefix("coverage:") {
+            let parts = code.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
+            guard parts.count == 5, !parts[1].isEmpty, let date = MenuDay(iso: parts[2]), let percent = Double(parts[4]),
+                  ["kcal", "protein", "carbs", "fat"].contains(parts[3]) else { return nil }
+            return .low(memberId: parts[1], date: date, macro: parts[3], percent: percent)
+        }
+        return nil
+    }
+
+    /// RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%.
+    public static func isMet(_ percent: Double) -> Bool { (90...110).contains(percent) }
+
+    /// Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004).
+    public static let servingMin = 0.5
+    public static let servingMax = 3.0
+
+    public static func parseServing(_ text: String) -> Double? {
+        guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")) else { return nil }
+        guard n >= servingMin, n <= servingMax, (n * 4).rounded() / 4 == n else { return nil }
+        return n
+    }
+
+    public static func conflicts(_ recipe: RecipeInfo?, _ restrictions: [MemberRestrictions],
+                                 restrictionOf: (_ allergen: String, _ restrictions: [String]) -> String?) -> [Conflict] {
+        guard let recipe else { return [] }
+        return restrictions.flatMap { r -> [Conflict] in
+            recipe.allergens.filter { r.excludedAllergens.contains($0) }.map {
+                .allergen(allergen: $0, sources: recipe.allergenSources[$0] ?? [], restriction: restrictionOf($0, r.restrictions), memberId: r.memberId)
+            } + (r.diet.flatMap { recipe.notForDiets.contains($0) ? [.diet(diet: $0, memberId: r.memberId)] : nil } ?? [])
+        }
+    }
+}

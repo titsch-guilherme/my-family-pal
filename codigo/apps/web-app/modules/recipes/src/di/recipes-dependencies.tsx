@@ -1,28 +1,25 @@
-// Composition of the recipes module. While there is no HTTP contract: the fake adapter in the local build, an empty
-// repository in the dev and prod artifacts (ADR-0067).
+// Composition of the recipes module: picks the gateway (HTTP, or the fake of the local build with the `dev.fakeAdapters`
+// flag, ADR-0067). Only this layer knows adapters and the domain at the same time.
 
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createListRecipes, type ListRecipes } from '../application/list-recipes.ts';
-import type { RecipeRepository } from '../domain/recipe-repository.ts';
-import { localRepository } from './local-adapters.local.ts';
+import { createHttpRecipesGateway } from '../adapters/outbound/http-recipes-gateway.ts';
+import type { RecipesGateway } from '../domain/recipes-gateway.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP contract yet: outside the local build the module shows its empty state (ADR-0067). */
-const EMPTY: RecipeRepository = { list: async () => [] };
+const RecipesContext = createContext<RecipesGateway | null>(null);
 
-export interface RecipesUseCases {
-  readonly listRecipes: ListRecipes;
+export function RecipesDependenciesProvider(props: { readonly gateway?: RecipesGateway; readonly children?: ReactNode }) {
+  const outer = useContext(RecipesContext);
+  const http = useHttpClient('api');
+  const fakes = useLocalAdapters();
+  const { gateway } = props;
+  const value = useMemo(() => (!gateway && outer ? outer : (gateway ?? (fakes ? fakes.gateway() : createHttpRecipesGateway(http)))), [gateway, outer, fakes, http]);
+  return <RecipesContext.Provider value={value}>{props.children}</RecipesContext.Provider>;
 }
 
-const RecipesContext = createContext<RecipesUseCases | null>(null);
-
-export function RecipesDependenciesProvider(props: { readonly repository?: RecipeRepository; readonly children?: ReactNode }) {
-  const { repository } = props;
-  const useCases = useMemo(() => ({ listRecipes: createListRecipes({ repository: repository ?? localRepository?.() ?? EMPTY }) }), [repository]);
-  return <RecipesContext.Provider value={useCases}>{props.children}</RecipesContext.Provider>;
-}
-
-export function useRecipesUseCases(): RecipesUseCases {
+export function useRecipesGateway(): RecipesGateway {
   const value = useContext(RecipesContext);
-  if (!value) throw new Error('RecipesDependenciesProvider ausente');
+  if (!value) throw new Error('RecipesDependenciesProvider is missing');
   return value;
 }

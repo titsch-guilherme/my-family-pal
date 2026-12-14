@@ -38,9 +38,9 @@ extension AppDependencies {
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
                 home: HomeModule(repository: FakeHomeRepository()),
-                foods: FoodsModule(repository: FakeFoodsRepository()),
-                recipes: RecipesModule(repository: FakeRecipesRepository()),
-                menu: MenuModule(repository: FakeMenuRepository()),
+                foods: .fake(),
+                recipes: .fake(),
+                menu: .fake(),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
                 goals: .fake(),
                 assistant: AssistantModule(repository: FakeAssistantRepository())

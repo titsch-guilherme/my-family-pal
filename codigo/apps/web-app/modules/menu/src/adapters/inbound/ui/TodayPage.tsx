@@ -1,0 +1,66 @@
+// Today's and tomorrow's meals of the family menu (prototype Cardapio, state hoje; RF-ALI-CARDAPIO-011). Read only:
+// adjusting is in the week. Tomorrow may be in the next week's menu.
+
+import { Badge, Button, EmptyState, Screen } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useNavigate } from 'react-router';
+import { addDays, mealsOf, mondayOf } from '../../../domain/menu.ts';
+import { weekdayInText } from './format.ts';
+import { CalendarIcon } from './icons.tsx';
+import { Loading, MenuBar } from './MenuBar.tsx';
+import { FamilyMealCard } from './menu-view.tsx';
+import { t } from './texts.ts';
+import { useMenuContext, useWeekParams, useWeeklyMenu } from './use-menu.ts';
+
+export function TodayPage() {
+  const navigate = useNavigate();
+  const context = useMenuContext();
+  const { today } = useWeekParams();
+  const tomorrow = addDays(today, 1);
+  const thisWeek = useWeeklyMenu(context.data, mondayOf(today));
+  const nextWeek = useWeeklyMenu(context.data, mondayOf(tomorrow));
+  const topBar = <MenuBar title={t.nutrition.today} back={routes.menu.root()} />;
+
+  if (context.isPending || thisWeek.isPending || nextWeek.isPending) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <Loading />
+      </Screen>
+    );
+  }
+  if (context.isError || thisWeek.isError || !context.data) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+      </Screen>
+    );
+  }
+  const ctx = context.data;
+  const groups = [
+    { date: today, when: t.nutrition.today, meals: mealsOf(thisWeek.data, today) },
+    { date: tomorrow, when: t.nutrition.tomorrow, meals: mealsOf(mondayOf(tomorrow) === mondayOf(today) ? thisWeek.data : nextWeek.data, tomorrow) },
+  ];
+  if (groups.every((g) => g.meals.length === 0)) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState tone="alimentacao" illustration={<CalendarIcon />} title={t.menu.noMenuToday} actions={<Button onClick={() => void navigate(routes.menu.root())}>{t.menu.openWeek}</Button>} />
+      </Screen>
+    );
+  }
+  return (
+    <Screen centered gap={4} topBar={topBar}>
+      {thisWeek.data?.status === 'draft' ? (
+        // RF-ALI-CARDAPIO-011 C02: a draft menu shows with its seal.
+        <p>
+          <Badge tone="warning">{t.menu.statusDraft}</Badge>
+        </p>
+      ) : null}
+      {groups.map((g) => (
+        <div key={g.date} className="mfp-nutri-stack">
+          <p className="mfp-nutri-group">{`${g.when}, ${weekdayInText(g.date)} ${Number(g.date.slice(8))}`}</p>
+          {g.meals.length === 0 ? <p className="mfp-nutri-note">{t.menu.noMealsDay}</p> : g.meals.map((m) => <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} />)}
+        </div>
+      ))}
+    </Screen>
+  );
+}

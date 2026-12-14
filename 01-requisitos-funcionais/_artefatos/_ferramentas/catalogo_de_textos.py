@@ -172,6 +172,9 @@ def xml_android(texto: str, params: list[tuple[str, str]]) -> str:
     if s[:1] in ("@", "?"):
         s = "\\" + s
     pos = {n: i + 1 for i, (n, _) in enumerate(params)}
+    if params:
+        # Text with arguments goes through String.format: a literal % (e.g. "30%") has to be %%.
+        s = s.replace("%", "%%")
     return PARAM.sub(lambda m: f"%{pos[m.group(1)]}$s", s)
 
 

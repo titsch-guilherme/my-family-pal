@@ -13,6 +13,13 @@ enum T {
     static var commonClose: String { pick("Fechar", "Close") }
     static var commonBack: String { pick("Voltar", "Back") }
     static var commonMainAction: String { pick("Ação principal", "Main action") }
+    static var goalsTitle: String { pick("Objetivos", "Goals") }
+    static var navHealth: String { pick("Saúde", "Health") }
+    static var goalsPlaceholderBody: String { pick("Objetivos e progresso.", "Goals and progress.") }
+    static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
+    static var navMeasurements: String { pick("Medidas", "Measurements") }
+    static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }
+    static var goalsMeasurementsEmpty: String { pick("Nenhuma medida registrada", "No measurements recorded") }
     static var commonDelete: String { pick("Excluir", "Delete") }
     static var commonUndo: String { pick("Desfazer", "Undo") }
     static var commonContinue: String { pick("Continuar", "Continue") }
@@ -23,8 +30,6 @@ enum T {
     static var commonOptional: String { pick("(opcional)", "(optional)") }
     static var commonMoreActions: String { pick("Mais ações", "More actions") }
     static var commonGotIt: String { pick("Entendi", "Got it") }
-    static var goalsTitle: String { pick("Objetivos", "Goals") }
-    static var navHealth: String { pick("Saúde", "Health") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
     static func healthJoinAnd(_ first: String, _ last: String) -> String { pick("\(first) e \(last)", "\(first) and \(last)") }
     static var healthMemberYou: String { pick("Você", "You") }
@@ -37,7 +42,6 @@ enum T {
     static var healthUnitKg: String { pick("kg", "kg") }
     static var healthNote: String { pick("Nota", "Note") }
     static func healthNoteRef(_ note: String) -> String { pick("nota: \(note)", "note: \(note)") }
-    static var goalsPlaceholderBody: String { pick("Objetivos e progresso.", "Goals and progress.") }
     static func goalsGuardianBanner(_ name: String) -> String { pick("Objetivos do \(name). Você é responsável por ele e pode criar, alterar e registrar o progresso.", "\(name)'s goals. You're their guardian, so you can create and change goals and log progress.") }
     static var goalsStatusLabel: String { pick("Estado dos objetivos", "Goal status") }
     static var goalsTabActive: String { pick("Ativos", "Active") }
@@ -233,8 +237,4 @@ enum T {
     static func assessmentDeleteItemsMeasures(_ count: Int) -> String { pick("as \(count) medidas", "the \(count) measurements") }
     static func assessmentDeleteBody(_ count: Int, _ items: String) -> String { pick("Os \(count) registros dela também saem do histórico: \(items).", "Its \(count) entries will also be removed from the history: \(items).") }
     static func assessmentDeleteItemsSkinfoldsEstimate(_ count: Int) -> String { pick("as \(count) dobras e a gordura estimada", "the \(count) skinfolds and the estimated body fat") }
-    static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
-    static var navMeasurements: String { pick("Medidas", "Measurements") }
-    static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }
-    static var goalsMeasurementsEmpty: String { pick("Nenhuma medida registrada", "No measurements recorded") }
 }

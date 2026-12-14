@@ -8,6 +8,15 @@
     <string name="common_name">Name</string>
     <string name="workouts_error">Couldn\'t load. Try again in a moment.</string>
     <string name="common_main_action">Main action</string>
+
+    <string name="workouts_title">Health</string>
+    <string name="nav_goals">Goals</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_workouts_section">Workouts</string>
+    <string name="nav_measurements">Measurements</string>
+
+    <string name="navigation_health_sections">Health sections</string>
+
     <string name="common_delete">Delete</string>
     <string name="common_undo">Undo</string>
     <string name="common_continue">Continue</string>
@@ -18,10 +27,6 @@
     <string name="common_optional">(optional)</string>
     <string name="common_more_actions">More actions</string>
     <string name="common_got_it">Got it</string>
-
-    <string name="workouts_title">Health</string>
-    <string name="nav_goals">Goals</string>
-    <string name="nav_health">Health</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
     <string name="health_join_and">%1$s and %2$s</string>
@@ -331,9 +336,4 @@
 
     <string name="session_channel_ongoing">Workout in progress</string>
     <string name="session_channel_rest">Workout rest</string>
-
-    <string name="nav_workouts_section">Workouts</string>
-    <string name="nav_measurements">Measurements</string>
-
-    <string name="navigation_health_sections">Health sections</string>
 </resources>

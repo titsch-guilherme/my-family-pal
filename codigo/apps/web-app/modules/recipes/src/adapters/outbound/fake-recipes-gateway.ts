@@ -1,0 +1,310 @@
+// Fake of RecipesGateway with the example data of the approved prototype (Receitas): the Guilherme family, the
+// "Frango ao curry com arroz" of the detail and the four recipes of the list. Values of new or edited recipes are
+// computed from the fake foods as the service does (RN-ALI-RECEITA-004, -010).
+
+import type { FoodDetail, FoodSummary, Macros, Meal, MemberRestrictions, RecipeDetail, RecipeIngredient, RecipeInput, RecipesContext } from '../../domain/recipe.ts';
+import { perServing, round1, round2 } from '../../domain/recipe.ts';
+import { RESTRICTIONS, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
+import { RecipesError, type RecipesGateway } from '../../domain/recipes-gateway.ts';
+
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
+
+const FAMILY = 'familia-guilherme';
+
+export interface FakeFood extends FoodDetail {
+  /** Nutrients per 100 the food informs (absent ones make the recipe's sum partial). */
+  readonly nutrientsPer100: Readonly<Record<string, number>>;
+}
+
+const food = (foodId: string, name: string, per100: Macros, extra: Partial<FakeFood> = {}): FakeFood => ({
+  foodId,
+  source: 'base',
+  name,
+  state: 'solid',
+  per100,
+  nutrientsPer100: {},
+  measures: [],
+  defaultMeasureId: null,
+  allergens: [],
+  verified: true,
+  ...extra,
+});
+
+export const FAKE_FOODS: FakeFood[] = [
+  food('alimento-peito-de-frango', 'Peito de frango', { kcal: 165, proteinG: 31, carbsG: 0, fatG: 3.8 }, { nutrientsPer100: { fiber: 0, 'saturated-fat': 1, sodium: 74 } }),
+  food('alimento-arroz-branco-cru', 'Arroz branco cru', { kcal: 362, proteinG: 7, carbsG: 78, fatG: 0.6 }, { nutrientsPer100: { fiber: 1.6, 'saturated-fat': 0.2, sodium: 5 }, measures: [{ measureId: 'medida-xicara-arroz', kind: 'custom', name: 'xícara', baseAmount: 185 }] }),
+  food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 1, carbsG: 3, fatG: 10 }, { state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
+  food('alimento-creme-de-leite', 'Creme de leite', { kcal: 200, proteinG: 1, carbsG: 4, fatG: 12 }, { source: 'family', verified: false, allergens: ['milk'], nutrientsPer100: { fiber: 0, 'saturated-fat': 7.5, sodium: 40 }, measures: [{ measureId: 'medida-caixinha', kind: 'custom', name: 'caixinha', baseAmount: 200 }] }),
+  food('alimento-cebola', 'Cebola', { kcal: 40, proteinG: 1.1, carbsG: 9, fatG: 0.1 }, { nutrientsPer100: { fiber: 1.7, 'saturated-fat': 0, sodium: 4 }, measures: [{ measureId: 'medida-cebola-grande', kind: 'large', baseAmount: 175 }] }),
+  food('alimento-curry-em-po', 'Curry em pó', { kcal: 333, proteinG: 13, carbsG: 50, fatG: 14 }, { measures: [{ measureId: 'medida-colher-curry', kind: 'custom', name: 'colher de sopa', baseAmount: 6 }] }),
+  food('alimento-azeite', 'Azeite', { kcal: 884, proteinG: 0, carbsG: 0, fatG: 100 }, { nutrientsPer100: { fiber: 0, 'saturated-fat': 14, sodium: 2 }, measures: [{ measureId: 'medida-colher-azeite', kind: 'custom', name: 'colher de sopa', baseAmount: 13 }] }),
+  food('alimento-ovo', 'Ovo', { kcal: 143, proteinG: 13, carbsG: 0.7, fatG: 9.5 }, { allergens: ['egg'], measures: [{ measureId: 'medida-ovo', kind: 'unit', baseAmount: 50 }] }),
+  food('alimento-banana', 'Banana', { kcal: 89, proteinG: 1.1, carbsG: 23, fatG: 0.3 }, { measures: [{ measureId: 'medida-banana', kind: 'unit', baseAmount: 120 }] }),
+  food('alimento-aveia', 'Aveia em flocos', { kcal: 389, proteinG: 17, carbsG: 66, fatG: 7 }, { allergens: ['gluten-cereals'] }),
+  food('alimento-molho-ingles', 'Molho inglês', { kcal: 78, proteinG: 0, carbsG: 19.5, fatG: 0 }, { state: 'liquid', source: 'family', verified: false }),
+];
+
+const ing = (foodId: string, measureId: string, quantity: number, baseAmount: number, values: Macros, extra: Partial<RecipeIngredient> = {}): RecipeIngredient => {
+  const f = FAKE_FOODS.find((x) => x.foodId === foodId);
+  return {
+    foodId,
+    measureId,
+    name: f?.name ?? foodId,
+    measureName: measureNameOf(f, measureId),
+    quantity,
+    values,
+    baseAmount,
+    baseUnit: f?.state === 'liquid' ? 'mL' : 'g',
+    allergens: f?.allergens ?? [],
+    ...extra,
+  };
+};
+
+function measureNameOf(f: FakeFood | undefined, measureId: string): string {
+  const own = f?.measures.find((m) => m.measureId === measureId);
+  return own ? (own.name ?? own.kind) : measureId;
+}
+
+const kcal = (k: number, p: number, c: number, g: number): Macros => ({ kcal: k, proteinG: p, carbsG: c, fatG: g });
+
+/** "Frango ao curry com arroz": 620 kcal per serving, 4 servings, the detail of the prototype. */
+const CURRY: RecipeDetail = {
+  recipeId: 'receita-frango-ao-curry-com-arroz',
+  name: 'Frango ao curry com arroz',
+  servings: 4,
+  meals: ['lunch', 'dinner'],
+  prepMinutes: 40,
+  ingredients: [
+    ing('alimento-peito-de-frango', 'gram', 500, 500, kcal(825, 155, 0, 18)),
+    ing('alimento-arroz-branco-cru', 'medida-xicara-arroz', 1, 185, kcal(670, 13, 230, 1)),
+    ing('alimento-leite-de-coco', 'milliliter', 200, 200, kcal(380, 2, 6, 20)),
+    ing('alimento-creme-de-leite', 'medida-caixinha', 1, 200, kcal(400, 2, 8, 24)),
+    ing('alimento-cebola', 'medida-cebola-grande', 1, 175, kcal(70, 2, 16, 0)),
+    ing('alimento-curry-em-po', 'medida-colher-curry', 1, 6, kcal(20, 1, 3, 1)),
+    ing('alimento-azeite', 'medida-colher-azeite', 1, 13, kcal(115, 0, 0, 13)),
+  ],
+  perServing: kcal(620, 43, 65, 19),
+  nutrientsPerServing: { fiber: 2.1, 'saturated-fat': 11, sodium: 310 },
+  partialNutrients: ['sodium'],
+  instructions: '1. Doure a cebola no azeite. 2. Junte o frango em cubos e o curry. 3. Acrescente o leite de coco e cozinhe 15 min. 4. Sirva com o arroz.',
+  allergens: ['milk'],
+  notForDiets: ['vegetarian', 'vegan'],
+  createdBy: 'marina',
+};
+
+const simple = (recipeId: string, name: string, servings: number, prepMinutes: number, meals: Meal[], per: Macros, ingredients: RecipeIngredient[], allergens: string[] = []): RecipeDetail => ({
+  recipeId,
+  name,
+  servings,
+  meals,
+  prepMinutes,
+  ingredients,
+  perServing: per,
+  nutrientsPerServing: {},
+  partialNutrients: [],
+  allergens,
+  notForDiets: [],
+  createdBy: 'guilherme',
+});
+
+export const FAKE_RECIPES: RecipeDetail[] = [
+  CURRY,
+  simple('receita-omelete-de-legumes', 'Omelete de legumes', 2, 15, ['breakfast'], kcal(410, 27, 6, 31), [ing('alimento-ovo', 'medida-ovo', 4, 200, kcal(286, 26, 1.4, 19)), ing('alimento-azeite', 'medida-colher-azeite', 1, 13, kcal(115, 0, 0, 13)), ing('alimento-cebola', 'gram', 100, 100, kcal(40, 1.1, 9, 0.1))], ['egg']),
+  simple('receita-feijoada', 'Feijoada', 8, 180, ['lunch', 'dinner'], kcal(810, 48, 62, 40), [ing('alimento-cebola', 'medida-cebola-grande', 2, 350, kcal(140, 3.9, 31.5, 0.4))]),
+  simple('receita-salada-de-grao-de-bico', 'Salada de grão-de-bico', 3, 20, ['lunch', 'dinner'], kcal(350, 14, 45, 12), [ing('alimento-cebola', 'gram', 150, 150, kcal(60, 1.7, 13.5, 0.2))]),
+];
+
+export interface FakeRecipesState {
+  context: RecipesContext | null;
+  recipes: RecipeDetail[];
+  foods: FakeFood[];
+  favorites: Record<string, string[]>;
+  restrictions: Record<string, MemberRestrictions>;
+  seq: number;
+}
+
+const restrictionsOf = (diet: string | null, ids: string[]): MemberRestrictions => ({
+  diet,
+  restrictions: ids,
+  excludedAllergens: [...new Set(ids.flatMap((id) => RESTRICTIONS.find((r) => r.id === id)?.allergens ?? []))],
+});
+
+export function createFakeRecipesState(persona: FakePersona = 'adult'): FakeRecipesState {
+  const context: RecipesContext =
+    persona === 'dependent'
+      ? { familyId: FAMILY, memberId: 'lia', displayName: 'Lia', canEdit: false }
+      : { familyId: FAMILY, memberId: 'guilherme', displayName: 'Guilherme', canEdit: true };
+  return {
+    context,
+    recipes: persona === 'emptyFamily' ? [] : structuredClone(FAKE_RECIPES),
+    foods: structuredClone(FAKE_FOODS),
+    favorites: {},
+    restrictions: {
+      guilherme: restrictionsOf(null, ['lactose-intolerance']),
+      marina: restrictionsOf('vegetarian', []),
+      lia: restrictionsOf(null, ['allergy-peanut']),
+    },
+    seq: 0,
+  };
+}
+
+const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
+/** Measures of a food for an ingredient: its own and the universal ones of its unit (RF-ALI-RECEITA-008). */
+export function fakeMeasures(f: FoodDetail) {
+  const unit = f.state === 'liquid' ? 'mL' : 'g';
+  return [...f.measures, ...UNIVERSAL_MEASURES.filter((m) => m.unit === unit).map((m) => ({ measureId: m.id, kind: 'custom', name: m.id, baseAmount: m.baseAmount }))];
+}
+
+function computeIngredient(state: FakeRecipesState, input: RecipeInput['ingredients'][number]): RecipeIngredient {
+  const f = state.foods.find((x) => x.foodId === input.foodId);
+  if (!f) throw new RecipesError('food-not-found');
+  const measure = fakeMeasures(f).find((m) => m.measureId === input.measureId);
+  if (!measure) throw new RecipesError('invalid-measure');
+  const baseAmount = round2(measure.baseAmount * input.quantity);
+  const k = baseAmount / 100;
+  return {
+    foodId: f.foodId,
+    measureId: measure.measureId,
+    name: f.name,
+    measureName: measure.name ?? measure.kind,
+    quantity: input.quantity,
+    values: kcal(round1(f.per100.kcal * k), round1(f.per100.proteinG * k), round1(f.per100.carbsG * k), round1(f.per100.fatG * k)),
+    baseAmount,
+    baseUnit: f.state === 'liquid' ? 'mL' : 'g',
+    allergens: f.allergens ?? [],
+  };
+}
+
+function derive(state: FakeRecipesState, ingredients: RecipeIngredient[], servings: number) {
+  const per = perServing(ingredients, servings);
+  const nutrients: Record<string, number> = {};
+  const ids = new Set<string>();
+  for (const i of ingredients) for (const id of Object.keys(state.foods.find((f) => f.foodId === i.foodId)?.nutrientsPer100 ?? {})) ids.add(id);
+  const partial: string[] = [];
+  for (const id of ids) {
+    let sum = 0;
+    for (const i of ingredients) {
+      const v = state.foods.find((f) => f.foodId === i.foodId)?.nutrientsPer100[id];
+      if (v === undefined) partial.push(id);
+      else sum += (v * (i.baseAmount ?? 0)) / 100;
+    }
+    nutrients[id] = round2(sum / servings);
+  }
+  return {
+    perServing: kcal(round1(per.kcal), round1(per.proteinG), round1(per.carbsG), round1(per.fatG)),
+    nutrientsPerServing: nutrients,
+    partialNutrients: [...new Set(partial)],
+    allergens: [...new Set(ingredients.flatMap((i) => i.allergens ?? []))].sort(),
+  };
+}
+
+function checkInput(input: Partial<RecipeInput>) {
+  if (input.ingredients && input.ingredients.length === 0) throw new RecipesError('ingredient-required');
+  if (input.meals && input.meals.length === 0) throw new RecipesError('meal-required');
+  if (input.ingredients && new Set(input.ingredients.map((i) => i.foodId)).size !== input.ingredients.length) throw new RecipesError('duplicate-ingredient');
+}
+
+export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): RecipesGateway {
+  const wait = <T>(value: () => T): Promise<T> =>
+    new Promise((resolve, reject) =>
+      setTimeout(() => {
+        try {
+          resolve(structuredClone(value()));
+        } catch (e) {
+          reject(e);
+        }
+      }, delayMs),
+    );
+  const adult = () => {
+    if (!state.context?.canEdit) throw new RecipesError('adult-required');
+  };
+  const find = (recipeId: string) => {
+    const r = state.recipes.find((x) => x.recipeId === recipeId);
+    if (!r) throw new RecipesError('recipe-not-found');
+    return r;
+  };
+
+  return {
+    getContext: () => wait(() => state.context),
+    searchRecipes: (_familyId, params) =>
+      wait(() => {
+        const needle = params.text ? normalize(params.text) : '';
+        const items = state.recipes
+          .filter((r) => (!needle || normalize(r.name).includes(needle)) && (!params.meal || (r.meals ?? []).includes(params.meal)))
+          .sort((a, b) => normalize(a.name).localeCompare(normalize(b.name), 'pt-BR'))
+          .map((r) => ({ recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings, meals: r.meals ?? [], ...(r.prepMinutes ? { prepMinutes: r.prepMinutes } : {}), allergens: r.allergens ?? [] }));
+        return { items, nextCursor: null };
+      }),
+    // The curry is on the approved menu of 7 to 13 December (prototype Cardapio).
+    getRecipe: (_familyId, recipeId) => wait(() => ({ ...find(recipeId), menuWeeks: recipeId === 'receita-frango-ao-curry-com-arroz' ? ['2026-12-07'] : [] })),
+    createRecipe: (familyId, input) =>
+      wait(() => {
+        adult();
+        checkInput(input);
+        const ingredients = input.ingredients.map((i) => computeIngredient(state, i));
+        const recipe: RecipeDetail = {
+          recipeId: `receita-nova-${++state.seq}`,
+          name: input.name,
+          servings: input.servings,
+          meals: [...input.meals],
+          ingredients,
+          ...derive(state, ingredients, input.servings),
+          ...(input.instructions ? { instructions: input.instructions } : {}),
+          ...(input.prepMinutes ? { prepMinutes: input.prepMinutes } : {}),
+          notForDiets: [],
+          createdBy: state.context?.memberId ?? '',
+        };
+        void familyId;
+        state.recipes.push(recipe);
+        return { recipeId: recipe.recipeId };
+      }),
+    updateRecipe: (_familyId, recipeId, changes) =>
+      wait(() => {
+        adult();
+        checkInput(changes);
+        const current = find(recipeId);
+        const servings = changes.servings ?? current.servings;
+        const ingredients = changes.ingredients ? changes.ingredients.map((i) => computeIngredient(state, i)) : current.ingredients.map((i) => ({ ...i }));
+        const next: RecipeDetail = {
+          ...current,
+          ...(changes.name !== undefined ? { name: changes.name } : {}),
+          servings,
+          ...(changes.meals ? { meals: [...changes.meals] } : {}),
+          ingredients,
+          ...(changes.ingredients || changes.servings !== undefined ? derive(state, ingredients, servings) : {}),
+          ...(changes.instructions !== undefined ? { instructions: changes.instructions } : {}),
+          ...(changes.prepMinutes !== undefined ? { prepMinutes: changes.prepMinutes } : {}),
+        };
+        state.recipes = state.recipes.map((r) => (r.recipeId === recipeId ? next : r));
+      }),
+    deleteRecipe: (_familyId, recipeId) =>
+      wait(() => {
+        adult();
+        find(recipeId);
+        state.recipes = state.recipes.filter((r) => r.recipeId !== recipeId);
+      }),
+    searchFoods: (_familyId, text) =>
+      wait(() => {
+        const needle = normalize(text);
+        const items: FoodSummary[] = state.foods
+          .filter((f) => normalize(f.name).includes(needle))
+          .sort((a, b) => (a.source === b.source ? a.name.localeCompare(b.name, 'pt-BR') : a.source === 'family' ? -1 : 1))
+          .map((f) => ({ foodId: f.foodId, source: f.source, name: f.name, verified: f.verified, perDefault: f.per100, baseAmount: 100, baseUnit: f.state === 'liquid' ? 'mL' : 'g' }));
+        return { items };
+      }),
+    getFood: (_familyId, foodId) =>
+      wait(() => {
+        const f = state.foods.find((x) => x.foodId === foodId);
+        if (!f) throw new RecipesError('food-not-found');
+        return f;
+      }),
+    listFavoriteRecipes: (_familyId, memberId) => wait(() => state.favorites[memberId] ?? []),
+    setFavoriteRecipe: (_familyId, memberId, recipeId, favorite) =>
+      wait(() => {
+        const list = (state.favorites[memberId] ?? []).filter((id) => id !== recipeId);
+        state.favorites[memberId] = favorite ? [...list, recipeId] : list;
+      }),
+    getDietaryRestrictions: (_familyId, memberId) => wait(() => state.restrictions[memberId] ?? { diet: null, restrictions: [], excludedAllergens: [] }),
+  };
+}

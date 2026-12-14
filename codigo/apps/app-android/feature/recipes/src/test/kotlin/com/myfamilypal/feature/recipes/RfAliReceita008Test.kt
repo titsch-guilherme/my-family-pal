@@ -1,0 +1,34 @@
+package com.myfamilypal.feature.recipes
+
+import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
+import kotlin.test.Test
+import kotlin.test.assertFalse
+
+/** RF-ALI-RECEITA-008: an ingredient in a measure of the food (prototype Receitas, state `ingrediente`). */
+class RfAliReceita008Test : RecipesScreenTest() {
+    private fun quantityOf(search: String, name: String) {
+        s.form()
+        s.click("Adicionar ingrediente")
+        s.type("Buscar alimento", search)
+        s.click(name)
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) C01 Ingrediente em colher de sopa - 0,5 colher de sopa de molho inglês usa 7,5 mL`() {
+        quantityOf("molho", "Molho inglês")
+        s.click("Medida")
+        s.clickLast("colher de sopa (15 mL)")
+        s.type("Quanto?", "0,5")
+        s.exists("7,5 mL = 6 kcal", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) C02 Medida que o alimento não tem - sólido sem densidade não oferece colher de sopa`() {
+        val aveia = s.world.state.foods.first { it.foodId == "alimento-aveia" }
+        assertFalse(RecipesFormat.ingredientMeasures(aveia).any { it.measureId == "tablespoon" })
+        quantityOf("aveia", "Aveia em flocos")
+        s.click("Medida")
+        s.exists("onça (28,35 g)")
+        s.absent("colher de sopa", substring = true)
+    }
+}

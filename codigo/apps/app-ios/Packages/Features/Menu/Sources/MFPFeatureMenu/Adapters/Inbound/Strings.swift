@@ -8,8 +8,20 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var menuError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
+    static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
     static var navMenu: String { pick("Alimentação", "Food") }
+    static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static var menuTitle: String { pick("Cardápio da semana", "Weekly menu") }
+    static var menuEmpty: String { pick("Cardápio da semana vazio", "This week's menu is empty") }
     static var menuPlaceholderBody: String { pick("Cardápio semanal.", "Weekly menu.") }
+    static var navMenuSection: String { pick("Cardápio", "Menu") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
@@ -99,4 +111,59 @@ enum T {
     static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
     static func menuCarbsCoverage(_ percent: String) -> String { pick("Carb. \(percent)%", "Carbs \(percent)%") }
     static func menuFatCoverage(_ percent: String) -> String { pick("Gord. \(percent)%", "Fat \(percent)%") }
+    static var foodsErrorAdultRequired: String { pick("Só um adulto da família pode mudar o catálogo.", "Only an adult in the family can change the catalog.") }
+    static func diaryDietWarning(_ diet: String, _ member: String) -> String { pick("Não combina com a dieta \(diet) de \(member)", "Doesn't fit \(member)'s \(diet) diet") }
+    static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
+    static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
+    static func menuRangeShortSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) \(month)", "\(month) \(start) to \(end)") }
+    static func menuRangeShortTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) \(startMonth) a \(end) \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
+    static func menuDayGroup(_ when: String, _ day: String) -> String { pick("\(when), \(day)", "\(when), \(day)") }
+    static var menuNoMealsDay: String { pick("Sem refeições planejadas neste dia.", "No meals planned for this day.") }
+    static var menuNoMenuToday: String { pick("Ainda não há cardápio para hoje.", "There is no menu for today yet.") }
+    static var menuOpenWeek: String { pick("Ver a semana", "See the week") }
+    static var menuTodayMenu: String { pick("Cardápio de hoje", "Today's menu") }
+    static func menuTargetNotMetTitle(_ macro: String, _ name: String) -> String { pick("Meta de \(macro) de \(name) não atendida", "\(name)'s \(macro) target not met") }
+    static func menuTargetNotMetBody(_ macro: String, _ name: String, _ percent: String, _ day: String) -> String { pick("A meta de \(macro) de \(name) ficou em \(percent)% em \(day).", "\(name)'s \(macro) target was at \(percent)% on \(day).") }
+    static var menuTargetNotMetHint: String { pick("Cadastre mais receitas ou ajuste a meta.", "Add more recipes or adjust the target.") }
+    static func menuMoreDaysNotMet(_ count: String) -> String { pick("Mais \(count) dias com meta fora da faixa.", "\(count) more days with a target out of range.") }
+    static var menuNoTargetsTitle: String { pick("Ninguém da família tem meta", "Nobody in the family has a target") }
+    static var menuNoTargetsBody: String { pick("O cardápio usa 1 porção para cada um e não há cobertura a calcular.", "The menu uses 1 serving for everyone and there is no coverage to compute.") }
+    static var menuSetTargets: String { pick("Metas diárias de macros", "Daily macro targets") }
+    static func menuNoRecipesForMeal(_ meal: String) -> String { pick("Não há receitas para \(meal): a refeição ficou vazia.", "There are no recipes for \(meal): the meal was left empty.") }
+    static var menuRepeatedRecipes: String { pick("Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.", "There are few recipes to vary: some repeat more than twice in the week.") }
+    static func menuRestrictionsLimited(_ restrictions: String) -> String { pick("Mais limitaram: \(restrictions).", "Most limiting: \(restrictions).") }
+    static var menuNoRecipesTitle: String { pick("É preciso cadastrar receitas", "Recipes are needed") }
+    static var menuNoRecipesBody: String { pick("O cardápio usa as receitas da família. Cadastre pelo menos uma para gerar.", "The menu uses the family recipes. Add at least one to generate it.") }
+    static var menuNewRecipe: String { pick("Nova receita", "New recipe") }
+    static var menuReplaceApproved: String { pick("Substituir o cardápio aprovado", "Replace the approved menu") }
+    static var menuReplaceApprovedHint: String { pick("O cardápio de agora é descartado e o novo nasce em rascunho.", "The current menu is discarded and the new one starts as a draft.") }
+    static func menuReplaceWeekTitle(_ range: String) -> String { pick("Substituir o cardápio de \(range)?", "Replace the menu of \(range)?") }
+    static var menuReplaceWeekBody: String { pick("O cardápio de agora é descartado e a cópia nasce em rascunho.", "The current menu is discarded and the copy starts as a draft.") }
+    static var menuReplace: String { pick("Substituir", "Replace") }
+    static func menuWeekRepeated(_ range: String) -> String { pick("Semana repetida em \(range).", "Week repeated on \(range).") }
+    static var menuNoPastWeeks: String { pick("Nenhuma semana anterior com cardápio.", "No previous week with a menu.") }
+    static var menuMealSaved: String { pick("Refeição salva.", "Meal saved.") }
+    static var menuMealCleared: String { pick("A refeição ficou vazia.", "The meal was left empty.") }
+    static func menuMealRepeated(_ count: String) -> String { pick("Refeição repetida em \(count) dia.", "Meal repeated on \(count) day.") }
+    static func menuMealRepeatedPlural(_ count: String) -> String { pick("Refeição repetida em \(count) dias.", "Meal repeated on \(count) days.") }
+    static func menuRepeatInDaysPlural(_ count: String) -> String { pick("Repetir em \(count) dias", "Repeat on \(count) days") }
+    static func menuGenerated(_ range: String) -> String { pick("Cardápio de \(range) gerado em rascunho.", "Menu of \(range) generated as a draft.") }
+    static var menuChooseRecipe: String { pick("Escolher a receita", "Choose the recipe") }
+    static var menuSearchRecipes: String { pick("Buscar receita", "Search recipe") }
+    static func menuIncompatibleTitle(_ recipe: String, _ meal: String) -> String { pick("Usar “\(recipe)” no \(meal)?", "Use “\(recipe)” for \(meal)?") }
+    static func menuIncompatibleMeal(_ meals: String, _ meal: String) -> String { pick("A receita é de \(meals): a categoria não combina com o \(meal).", "The recipe is for \(meals): the category does not match \(meal).") }
+    static var menuUseAnyway: String { pick("Usar mesmo assim", "Use anyway") }
+    static var menuManualServing: String { pick("ajustada à mão", "set by hand") }
+    static func menuMemberServing(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name): \(count) \(unit)", "\(name): \(count) \(unit)") }
+    static var menuSave: String { pick("Salvar", "Save") }
+    static var menuMealNotFound: String { pick("Esta refeição não está mais no cardápio.", "This meal is no longer in the menu.") }
+    static var menuErrorPastWeek: String { pick("Semana passada: só consulta.", "Past week: read only.") }
+    static var menuErrorMenuExists: String { pick("A semana já tem cardápio. Confirme a substituição.", "The week already has a menu. Confirm the replacement.") }
+    static var menuErrorGeneric: String { pick("Não foi possível salvar. Tente de novo.", "Could not save. Try again.") }
+    static var menuLoggedPlanned: String { pick("Registrado do cardápio.", "Logged from the menu.") }
+    static func menuMacroBarLabel(_ protein: String, _ carbs: String, _ fat: String) -> String { pick("Proteína \(protein)%, carboidrato \(carbs)%, gordura \(fat)%", "Protein \(protein)%, carbs \(carbs)%, fat \(fat)%") }
+    static func menuDayIsToday(_ day: String) -> String { pick("\(day) · hoje", "\(day) · today") }
+    static func menuWeekLine(_ range: String, _ status: String) -> String { pick("\(range) · \(status)", "\(range) · \(status)") }
+    static func menuServingChip(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name), \(count) \(unit)", "\(name), \(count) \(unit)") }
+    static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
 }

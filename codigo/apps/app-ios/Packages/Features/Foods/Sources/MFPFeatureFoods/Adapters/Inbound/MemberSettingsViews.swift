@@ -1,0 +1,313 @@
+import MFPCommon
+import MFPDesignSystem
+import SwiftUI
+
+// Meta nutricional (prototype MetaNutricional) and Dieta e alergias (prototype Restricoes). The suggested target from
+// the weight goal of module 03 is not offered yet (DEC-070, DEC-102), as on Android and the web.
+
+/// Loads the member's data for one of these screens and shows `content` once it is there.
+private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View>: View {
+    let title: String
+    let model: MemberDataModel<Value>
+    let snackbar: MfpSnackbarCenter?
+    let onBack: () -> Void
+    @ViewBuilder let content: (MemberData<Value>) -> Content
+    @ViewBuilder let dock: (MemberData<Value>) -> Dock
+
+    var body: some View {
+        FoodsPage(title: title, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
+            switch model.state {
+            case .loading: FoodsLoading()
+            case .failed: FoodsLoadError { Task { await model.retry() } }
+            case .ready(let s): content(s)
+            }
+        } dock: {
+            if let s = model.current { dock(s) }
+        }
+        .task { await model.load() }
+    }
+}
+
+private struct TargetsBanner: View {
+    let isSelf: Bool, dependent: Bool, name: String
+    var body: some View {
+        if !isSelf { MfpBanner(dependent ? T.targetsDependentBanner(name) : T.targetsOtherAdultBanner(name), tone: .info) }
+    }
+}
+
+private struct TargetsSplit: View {
+    let t: Targets
+    var body: some View {
+        let s = splitOf(t)
+        func g(_ v: Double?) -> String { v.map { "\(DiaryFmt.kcal($0)) g" } ?? "—" }
+        return MfpMacroSplit([
+            MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: s.carbs, percentText: Fmt.percent(s.carbs), amount: g(t.carbsG)),
+            MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: s.protein, percentText: Fmt.percent(s.protein), amount: g(t.proteinG)),
+            MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: s.fat, percentText: Fmt.percent(s.fat), amount: g(t.fatG)),
+        ], label: T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat)))
+    }
+}
+
+/// RF-ALI-MACRO-003 (see), -005 (remove); links to change (-001, -002, -004) and the history (-008).
+struct TargetsView: View {
+    let model: TargetsModel
+    let snackbar: MfpSnackbarCenter
+    let onBack: () -> Void
+    let onNavigate: (FoodsScreen) -> Void
+    @State private var removeOpen = false
+
+    /// `removeOpen`: "Remover a meta?" open from the start (capture test of the roteiro).
+    init(model: TargetsModel, snackbar: MfpSnackbarCenter, onBack: @escaping () -> Void, onNavigate: @escaping (FoodsScreen) -> Void,
+         removeOpen: Bool = false) {
+        self.model = model; self.snackbar = snackbar; self.onBack = onBack; self.onNavigate = onNavigate
+        _removeOpen = State(initialValue: removeOpen)
+    }
+
+    var body: some View {
+        MemberPage(title: T.targetsTitle, model: model, snackbar: snackbar, onBack: onBack) { s in
+            TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
+            if let targets = s.data.targets {
+                Panel {
+                    PanelHeading(T.targetsDaily)
+                    if let k = targets.effectiveKcal {
+                        HStack(alignment: .lastTextBaseline, spacing: 4) {
+                            Text(DiaryFmt.kcal(k)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                            Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                        }
+                    }
+                    TargetsSplit(t: targets)
+                    if let h = s.data.history.first { Note(T.targetsLastChange(Fmt.shortDate(h.changedAt), s.who(h.changedBy, you: T.diaryYouLower))) }
+                    Note(T.targetsHealthNotice)
+                }
+                Panel {
+                    PanelHeading(T.targetsWhoSees)
+                    Note(T.targetsWhoSeesBody)
+                }
+                MfpButton(s.isSelf ? T.targetsChange : T.targetsChangeOf(s.memberName), variant: .outline) { onNavigate(.targetsEdit) }
+                MfpButton(T.targetsHistory, variant: .text) { onNavigate(.targetsHistory) }
+                MfpButton(T.targetsRemove, variant: .text) { model.clearError(); removeOpen = true }
+                if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+            } else {
+                MfpEmptyState(s.isSelf ? T.targetsEmptyTitle : T.targetsChangeOf(s.memberName), message: T.targetsEmptyBody, glyph: FoodGlyph.target) {
+                    MfpButton(T.targetsSetInGrams) { onNavigate(.targetsEdit) }
+                }
+                if s.dependent { Note(T.targetsDependentNoSuggestion) }
+            }
+        } dock: { _ in EmptyView() }
+        .mfpDialog(isPresented: $removeOpen) {
+            MfpDialog(T.targetsRemoveTitle, danger: true, actions: [
+                MfpDialogAction(T.commonCancel) { removeOpen = false },
+                MfpDialogAction(T.targetsRemove, variant: .danger, busy: model.busy) {
+                    Task {
+                        removeOpen = false
+                        if await model.remove() { snackbar.show(MfpSnackbarMessage(T.targetsRemoved)) }
+                    }
+                },
+            ], onDismiss: { removeOpen = false }) { MfpDialogBody(T.targetsRemoveBody) }
+        }
+        .onAppear { if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
+    }
+}
+
+/// RF-ALI-MACRO-001, -002, -004 (grams), -009 (calories and %), -011 (restore the goal's split).
+struct TargetsEditView: View {
+    let model: TargetsModel
+    let onBack: () -> Void
+    @State private var form: TargetsForm?
+    private let percentFirst: Bool
+
+    /// `percent`: the form starts in "Por percentual" (capture test of the roteiro).
+    init(model: TargetsModel, onBack: @escaping () -> Void, percent: Bool = false) {
+        self.model = model; self.onBack = onBack; percentFirst = percent
+    }
+
+    var body: some View {
+        let s = model.current
+        let title = s.map { $0.isSelf ? T.targetsEditTitle : T.targetsChangeOf($0.memberName) } ?? T.targetsEditTitle
+        MemberPage(title: title, model: model, snackbar: nil, onBack: onBack) { s in
+            TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
+            if let form { fields(form) }
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: { _ in
+            FoodsDock(title: T.commonSave, busy: model.busy) {
+                guard var f = form else { return }
+                let input = f.input()
+                form = f
+                if let input { Task { await model.save(input) } }
+            }
+            .disabled(form.map { $0.percentMode && $0.sum != 100 } ?? true)
+        }
+        .onChange(of: model.current?.data.targets, initial: true) { _, t in
+            if form == nil, model.current != nil {
+                var f = TargetsForm(t)
+                if percentFirst { f.switchMode(toPercent: true) }
+                form = f
+            }
+        }
+        .onChange(of: model.saved) { _, saved in if saved { onBack() } }
+    }
+
+    private func bind(_ key: WritableKeyPath<TargetsForm, String>) -> Binding<String> {
+        Binding(get: { form?[keyPath: key] ?? "" }, set: { v in form?[keyPath: key] = v })
+    }
+
+    @ViewBuilder private func fields(_ f: TargetsForm) -> some View {
+        MfpSegmentedControl(T.targetsHowToSet, options: [T.targetsModeGrams, T.targetsModePercent], selected: f.percentMode ? 1 : 0) { i in
+            form?.switchMode(toPercent: i == 1)
+        }
+        if !f.percentMode {
+            MfpField(T.nutritionCarbs, text: bind(\.carbs), kind: .integer, unit: "g")
+            MfpField(T.nutritionProtein, text: bind(\.protein), kind: .integer, unit: "g")
+            MfpField(T.nutritionFat, text: bind(\.fat), kind: .integer, unit: "g")
+            Note(T.targetsTotalKcal(DiaryFmt.kcal(f.gramsKcal)))
+            if f.tried && !f.gramsOk { MfpBanner(T.targetsGramsInvalid, tone: .danger) }
+            if f.tried && f.gramsOk && !f.anyMacro { MfpBanner(T.targetsMacroRequired, tone: .danger) }
+        } else {
+            MfpField(T.targetsKcalPerDayField, text: bind(\.kcal), error: f.tried && !f.kcalOk ? T.targetsKcalInvalid : nil, kind: .integer, unit: "kcal")
+            MfpField(T.nutritionCarbs, text: bind(\.pctCarbs), kind: .integer, unit: "%")
+            MfpField(T.nutritionProtein, text: bind(\.pctProtein), kind: .integer, unit: "%")
+            MfpField(T.nutritionFat, text: bind(\.pctFat), kind: .integer, unit: "%")
+            if f.sum == 100 {
+                let g = f.fromPercent
+                Note(T.targetsSum100(String(g?.carbs ?? 0), String(g?.protein ?? 0), String(g?.fat ?? 0)))
+            } else {
+                Text(T.targetsSumNot100).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
+            }
+            if f.split != DiaryRules.defaultSplit {
+                MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text) { form?.restoreSplit() }
+            }
+        }
+    }
+}
+
+/// RF-ALI-MACRO-008.
+struct TargetsHistoryView: View {
+    let model: TargetsModel
+    let onBack: () -> Void
+
+    var body: some View {
+        MemberPage(title: T.targetsHistoryTitle, model: model, snackbar: nil, onBack: onBack) { s in
+            VStack(spacing: 4) {
+                ForEach(Array(s.data.history.enumerated()), id: \.offset) { _, h in
+                    let t = h.targets
+                    let title: String = {
+                        if t.carbsG == nil && t.proteinG == nil && t.fatG == nil { return T.targetsRemovedEntry }
+                        if let total = t.effectiveKcal { return "\(DiaryFmt.kcal(total)) kcal · \(splitText(splitOf(t)))" }
+                        return T.targetsCreated(t.carbsG.map(wholeText) ?? "—", t.proteinG.map(wholeText) ?? "—", t.fatG.map(wholeText) ?? "—")
+                    }()
+                    let meta = [Fmt.shortDate(h.changedAt), s.who(h.changedBy, you: T.diaryYouLower), t.origin == .suggested ? T.targetsSuggestedByGoal : nil]
+                        .compactMap { $0 }.joined(separator: " · ")
+                    MfpListItem(title, meta: meta)
+                }
+            }
+        } dock: { _ in EmptyView() }
+    }
+}
+
+// MARK: - Restrictions
+
+private struct RestrictionsBanner: View {
+    let isSelf: Bool, dependent: Bool, name: String
+    var body: some View {
+        if !isSelf && dependent { MfpBanner(T.restrictionsDependentBanner(name), tone: .info) }
+    }
+}
+
+/// RF-ALI-RESTRICAO-001 to -003: the member's diet and allergies, each with its "Alterar".
+struct RestrictionsView: View {
+    let model: RestrictionsModel
+    let snackbar: MfpSnackbarCenter
+    let onBack: () -> Void
+    let onNavigate: (FoodsScreen) -> Void
+
+    var body: some View {
+        MemberPage(title: T.restrictionsTitle, model: model, snackbar: snackbar, onBack: onBack) { s in
+            RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
+            let r = s.data
+            section(T.restrictionsDiet, lines: [r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet]) { onNavigate(.restrictionsDiet) }
+            section(T.restrictionsAllergiesAndIntolerances, lines: r.restrictions.isEmpty ? ["—"] : r.restrictions.map(Fmt.restrictionName)) {
+                onNavigate(.restrictionsAllergies)
+            }
+            Note(T.restrictionsExplain)
+            MfpBanner(T.restrictionsHealthNotice, tone: .info)
+        } dock: { _ in EmptyView() }
+        .onAppear { if let n = model.changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
+    }
+
+    private func section(_ label: String, lines: [String], change: @escaping () -> Void) -> some View {
+        Panel {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 4) {
+                    PanelHeading(label)
+                    ForEach(lines, id: \.self) { Note($0) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                MfpButton(T.restrictionsChange, variant: .text, fullWidth: false, action: change)
+                    .accessibilityLabel("\(T.restrictionsChange): \(label)")
+            }
+        }
+    }
+}
+
+/// RF-ALI-RESTRICAO-001: the diet, one of the catalog or none.
+struct DietView: View {
+    let model: RestrictionsModel
+    let onBack: () -> Void
+    @State private var choice: String??
+
+    private func value(_ r: DietaryRestrictions) -> String? { choice ?? r.diet }
+
+    var body: some View {
+        let hints = ["vegetarian": T.restrictionsVegetarianHint, "vegan": T.restrictionsVeganHint, "pescatarian": T.restrictionsPescatarianHint]
+        MemberPage(title: T.restrictionsDiet, model: model, snackbar: nil, onBack: onBack) { s in
+            RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
+            let options: [(id: String?, name: String)] = [(nil, T.restrictionsNoDiet)] + NutritionNames.diets.map { (Optional($0.id), Fmt.dietName($0.id)) }
+            VStack(spacing: MfpSpace.s2) {
+                ForEach(options, id: \.name) { o in
+                    TapRow(title: o.name, meta: o.id.flatMap { hints[$0] }, selected: value(s.data) == o.id) { choice = .some(o.id) }
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.restrictionsDiet)
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: { s in
+            FoodsDock(title: T.commonSave, busy: model.busy) { Task { await model.save(diet: value(s.data), restrictions: s.data.restrictions) } }
+                .disabled(value(s.data) == s.data.diet)
+        }
+        .onChange(of: model.saved) { _, saved in if saved { onBack() } }
+    }
+}
+
+/// RF-ALI-RESTRICAO-002, -003: allergies and intolerances of the catalog.
+struct AllergiesView: View {
+    let model: RestrictionsModel
+    let onBack: () -> Void
+    @State private var picked: [String]?
+
+    private func value(_ r: DietaryRestrictions) -> [String] { picked ?? r.restrictions }
+
+    var body: some View {
+        MemberPage(title: T.restrictionsAllergiesAndIntolerances, model: model, snackbar: nil, onBack: onBack) { s in
+            RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
+            let v = value(s.data)
+            ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
+                GroupHeading(legend)
+                VStack(spacing: MfpSpace.s2) {
+                    ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
+                        let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
+                        Toggle(isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } })) {
+                            Text(label).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                        }
+                        .toggleStyle(MfpCheckboxCardStyle())
+                    }
+                }
+            }
+            Note(T.restrictionsExplain)
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: { s in
+            FoodsDock(title: T.commonSave, busy: model.busy) { Task { await model.save(diet: s.data.diet, restrictions: value(s.data)) } }
+                .disabled(Set(value(s.data)) == Set(s.data.restrictions))
+        }
+        .onChange(of: model.saved) { _, saved in if saved { onBack() } }
+    }
+}

@@ -1,0 +1,26 @@
+// Message the screen shows for a command error code (problem+json `code` of the menu commands or `network`).
+
+import { t } from './texts.ts';
+
+export function commandErrorText(code: string | undefined): string | undefined {
+  switch (code) {
+    case undefined:
+      return undefined;
+    case 'network':
+      return t.common.network;
+    case 'adult-required':
+    case 'user-required':
+      return t.foods.errorAdultRequired;
+    case 'past-week':
+      return t.menu.errorPastWeek;
+    case 'menu-exists':
+      return t.menu.errorMenuExists;
+    case 'no-recipes':
+      return t.menu.noRecipesBody;
+    case 'meal-not-found':
+    case 'menu-not-found':
+      return t.menu.mealNotFound;
+    default:
+      return t.menu.errorGeneric;
+  }
+}

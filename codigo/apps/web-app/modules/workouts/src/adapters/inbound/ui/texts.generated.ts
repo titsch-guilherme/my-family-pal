@@ -143,6 +143,9 @@ export const PT_BR = {
     workoutActions: 'Ações do treino',
     needOneExercise: 'Escolha ao menos um exercício.',
   },
+  navigation: {
+    healthSections: 'Seções de saúde',
+  },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,
     joinAnd: (first: string, last: string) => `${first} e ${last}`,
@@ -350,9 +353,6 @@ export const PT_BR = {
     saveAsNew: 'Salvar como treino novo',
     saveAsNewHelp: 'Entra na sua lista de treinos com os exercícios e as séries de hoje',
   },
-  navigation: {
-    healthSections: 'Seções de saúde',
-  },
 };
 
 export type Texts = typeof PT_BR;
@@ -498,6 +498,9 @@ export const EN_US: Texts = {
     deleteWorkoutBody: 'It leaves the plan. Sessions already logged stay.',
     workoutActions: 'Workout actions',
     needOneExercise: 'Pick at least one exercise.',
+  },
+  navigation: {
+    healthSections: 'Health sections',
   },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,
@@ -705,8 +708,5 @@ export const EN_US: Texts = {
     saved: (next: string) => `Workout saved. Up next: ${next}.`,
     saveAsNew: 'Save as a new workout',
     saveAsNewHelp: "It's added to your workouts with today's exercises and sets",
-  },
-  navigation: {
-    healthSections: 'Health sections',
   },
 };

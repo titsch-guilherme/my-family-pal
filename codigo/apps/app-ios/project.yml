@@ -97,6 +97,8 @@ targetTemplates:
         # Only loopback and local-network hosts may use plain http (the local edge at http://localhost:4000).
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        # Barcode reader of "Adicionar alimento" (RF-ALI-DIARIO-004; text of add_food.camera_body in the catalog, DEC-111).
+        NSCameraUsageDescription: "O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada."
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
