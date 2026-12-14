@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { PEOPLE, makeHarness } from './helpers.ts';
+
+// ADR-0070: QRY-GetMyPreferences reads the account owner's preferences from the projection.
+describe('ADR-0070 Preferências do membro (leitura)', () => {
+  it('[RF-INI-ATALHO-002] [RF-INI-PASSOS-003] [RF-INI-RESUMO-002] devolve só a do próprio usuário, com o momento de cada campo', async () => {
+    const h = await makeHarness();
+    await h.commands.familyWithMembers();
+    await h.commands.ok(PEOPLE.guilherme, 'UpdateMyPreferences', {
+      homeShortcuts: { value: ['recipes', 'health/measurements'], updatedAt: '2026-12-08T11:00:00.000Z' },
+      firstStepsDismissed: { value: true, updatedAt: '2026-12-08T11:01:00.000Z' },
+      notices: [{ key: 'failed-invite:01INVITEANA', dismissed: true, updatedAt: '2026-12-08T11:02:00.000Z' }],
+    });
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyPreferences')).toEqual({
+      homeShortcuts: { value: ['recipes', 'health/measurements'], updatedAt: '2026-12-08T11:00:00.000Z' },
+      firstStepsDismissed: { value: true, updatedAt: '2026-12-08T11:01:00.000Z' },
+      dismissedNotices: [{ key: 'failed-invite:01INVITEANA', dismissedAt: '2026-12-08T11:02:00.000Z' }],
+    });
+    // Marina never chose anything: no field, no dismissed notice.
+    expect(await h.read(PEOPLE.marina, 'GetMyPreferences')).toEqual({ dismissedNotices: [] });
+    const unknown = await h.get({ userId: 'U-NEW', email: '', name: '' }, 'GetMyPreferences');
+    expect(unknown.status).toBe(404);
+  });
+});

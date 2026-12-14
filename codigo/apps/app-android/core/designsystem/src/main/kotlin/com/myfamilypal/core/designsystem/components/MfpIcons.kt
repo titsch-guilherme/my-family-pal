@@ -58,6 +58,8 @@ object MfpIcons {
 
 /** Other glyphs of the approved screens (SVG paths, 24 grid). */
 object MfpGlyphs {
+    /** Circular arrow: "Atualizar" in a top bar (DataStatus RefreshIcon). */
+    val Refresh: ImageVector by lazy { mfpStrokeIcon("Refresh", "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7") }
     /** Question in a circle: Perguntas frequentes (SobreApp). */
     val Help: ImageVector by lazy { mfpStrokeIcon("Help", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01") }
     /** Opens outside the app (browser): trailing of Termos and Política (SobreApp). */

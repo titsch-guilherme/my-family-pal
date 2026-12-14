@@ -105,9 +105,9 @@ Cenário: Restaurar padrão
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Destinos em "Mais" viram atalhos | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Cinco destinos ou menos | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Restaurar padrão | — | and, ios, web | — | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Destinos em "Mais" viram atalhos | — | and, ios, web | and, ios, web | — | o dev tem cinco destinos, sem "Mais" não há atalho padrão para o E2E ver (DEC-312) |
+| C02 Cinco destinos ou menos | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Restaurar padrão | — | and, ios, web | — | and, ios, web | — |
 

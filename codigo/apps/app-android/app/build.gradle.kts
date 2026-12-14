@@ -16,6 +16,8 @@ object prodAuth {
 }
 
 android {
+    // Robolectric needs the resources (pt strings, themes) to render screens on the JVM.
+    testOptions.unitTests.isIncludeAndroidResources = true
     defaultConfig {
         applicationId = "com.myfamilypal.app"
         // A CI passa -Pmfp.versionCode (número da execução) para cada build distribuído ser maior que o anterior.
@@ -191,6 +193,11 @@ dependencies {
     "prodImplementation"(libs.firebase.crashlytics)
 
     testImplementation(project(":core:testing"))
+    // Personalizar navegação renderizada na JVM (RF-INI-ATALHO-002, mockado).
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.robolectric)
 }
 
 // Lista de licenças do "Sobre o app" (ADR-0068 item 3): sem rede no build (o POM de cada artefato basta) e modo

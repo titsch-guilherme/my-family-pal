@@ -1,6 +1,10 @@
 package com.myfamilypal.app.ui
 
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import com.myfamilypal.core.designsystem.components.MfpCheckbox
+import com.myfamilypal.core.navigation.HomeShortcuts
+import com.myfamilypal.core.navigation.MemberPreferencesStore
+import com.myfamilypal.core.navigation.PreferencesState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,7 +62,13 @@ import kotlinx.coroutines.launch
  * fábrica, com confirmação. Sem protótipo aprovado ainda: TopBar, ListItem, IconButton, Button, ActionDock e Dialog.
  */
 @Composable
-internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: AvailableDestinations = AvailableDestinations.All, onBack: () -> Unit) {
+internal fun CustomizeNavigationScreen(
+    store: NavigationOrderStore?,
+    available: AvailableDestinations = AvailableDestinations.All,
+    /** Home shortcuts (RF-INI-ATALHO-002) live in the member preferences; `null` hides the section. */
+    preferences: MemberPreferencesStore? = null,
+    onBack: () -> Unit,
+) {
     val factory = available.ordered
     val c = MfpTheme.colors
     val fallback = remember { MutableStateFlow<List<String>?>(null) }
@@ -68,6 +78,14 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: 
     LaunchedEffect(saved) { draft = MfpDestination.normalize(saved, factory) }
     var confirming by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    // Shortcuts: the ones shown today are the starting point (default included); saved only if the member changed them.
+    val prefsFallback = remember { MutableStateFlow(PreferencesState()) }
+    val prefs by (preferences?.state ?: prefsFallback).collectAsStateWithLifecycle()
+    val chosenShortcuts = prefs.preferences.homeShortcuts?.value
+    val shownShortcuts = HomeShortcuts.resolve(chosenShortcuts, order).map { it.id }
+    var picked by remember { mutableStateOf(shownShortcuts) }
+    LaunchedEffect(shownShortcuts) { picked = shownShortcuts }
+    val shortcutsChanged = picked != shownShortcuts
     val arranged = MfpDestination.arrange(draft)
     val rowHeight = with(LocalDensity.current) { 72.dp.toPx() }
 
@@ -142,9 +160,26 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: 
                 stringResource(R.string.navigation_restore),
                 { confirming = true },
                 style = MfpButtonStyle.Secondary,
-                enabled = draft != factory || order != factory,
+                enabled = draft != factory || order != factory || chosenShortcuts != null,
                 modifier = Modifier.widthIn(min = 0.dp),
             )
+            if (preferences != null) {
+                Text(stringResource(R.string.navigation_home_shortcuts_title), style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                Text(stringResource(R.string.navigation_home_shortcuts_limit), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    HomeShortcuts.options(draft).forEach { option ->
+                        val checked = option.id in picked
+                        val destinationName = stringResource(TopLevelDestination.of(option.destination).label)
+                        MfpCheckbox(
+                            label = option.section?.let { stringResource(TopLevelDestination.sectionLabel(it)) } ?: destinationName,
+                            description = if (option.section != null) destinationName else null,
+                            checked = checked,
+                            enabled = checked || picked.size < HomeShortcuts.MAX,
+                            onCheckedChange = { picked = HomeShortcuts.toggle(picked, option.id) },
+                        )
+                    }
+                }
+            }
             Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))
         }
         MfpActionDock {
@@ -152,11 +187,12 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: 
                 stringResource(R.string.common_save),
                 {
                     scope.launch {
-                        store?.save(draft.map { it.name })
+                        if (draft != order) store?.save(draft.map { it.name })
+                        if (shortcutsChanged) preferences?.update(homeShortcuts = MemberPreferencesStore.Change.Set(picked))
                         onBack()
                     }
                 },
-                enabled = draft != order,
+                enabled = draft != order || shortcutsChanged,
             )
         }
     }
@@ -169,7 +205,11 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: 
             dismiss = stringResource(R.string.common_cancel),
             onConfirm = {
                 confirming = false
-                scope.launch { store?.save(null) }
+                scope.launch {
+                    store?.save(null)
+                    // "Restaurar padrão" also puts the shortcuts back to the default (RN-INI-ATALHO-003).
+                    if (chosenShortcuts != null) preferences?.update(homeShortcuts = MemberPreferencesStore.Change.Set(null))
+                }
             },
             onDismiss = { confirming = false },
         )

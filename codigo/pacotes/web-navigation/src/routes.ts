@@ -50,6 +50,8 @@ export const routes = {
   recipes: {
     root: () => '/recipes',
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
+    /** New recipe form (RF-ALI-RECEITA-003); the Home's first step opens it (RN-INI-PASSOS-001). */
+    create: () => '/recipes/new',
   },
   /** Weekly menu (module 02): `?week=` (a Monday) and `?day=` pick what the screen shows. */
   menu: {
@@ -61,6 +63,8 @@ export const routes = {
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),
     workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
+    /** New workout form (RF-SAU-TREINO-003); the Home's first step opens it (RN-INI-PASSOS-001). */
+    create: () => '/workouts/new',
   },
   goals: {
     root: (memberId?: string) => forMember('/goals', memberId),

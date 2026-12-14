@@ -15,9 +15,11 @@ import RenewInvite from '@mfp/contracts/family/commands/RenewInvite.v1.json' wit
 import RevokeInvite from '@mfp/contracts/family/commands/RevokeInvite.v1.json' with { type: 'json' };
 import UnlinkAccountFromMember from '@mfp/contracts/family/commands/UnlinkAccountFromMember.v1.json' with { type: 'json' };
 import UpdateMemberProfile from '@mfp/contracts/family/commands/UpdateMemberProfile.v1.json' with { type: 'json' };
+import UpdateMyPreferences from '@mfp/contracts/family/commands/UpdateMyPreferences.v1.json' with { type: 'json' };
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type { CommandEnvelope, CommandHandlers } from '../../../application/commands.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
+import type { PreferencesUpdate } from '../../../domain/preferences.ts';
 import { routeSchema } from './contract-schema.ts';
 import { profileFrom } from './profile.ts';
 
@@ -50,6 +52,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<Record<string, never>>('DeleteUserAccount', DeleteUserAccount, (env, _body, { request }) =>
     handlers.deleteUserAccount(env, profileFrom(request, localIdentity)),
   );
+  command<PreferencesUpdate>('UpdateMyPreferences', UpdateMyPreferences, handlers.updateMyPreferences);
   command<{ name: string }>('CreateFamily', CreateFamily, handlers.createFamily);
   command<{ familyId: string; name: string }>('RenameFamily', RenameFamily, handlers.renameFamily);
   command<{ familyId: string; memberId: string; role: 'admin' | 'member' }>(

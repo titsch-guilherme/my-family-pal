@@ -31,8 +31,9 @@ import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
-import com.myfamilypal.feature.home.domain.DayHighlight
-import com.myfamilypal.feature.home.domain.DayHighlightRepository
+import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
+import com.myfamilypal.feature.home.domain.HomeClock
+import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
@@ -103,9 +104,12 @@ object LiveModule {
     @Singleton
     fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache): SessionArchive = HttpSessionArchive(http, cache)
 
-    /** O Início ainda não tem serviço (07-inicio): sem destaques, em vez de dados de exemplo. */
+    /** Início (07): lê cada cartão do serviço dono por HTTP (RN-INI-RESUMO-009). */
     @Provides
-    fun provideDayHighlightRepository(): DayHighlightRepository = NoDayHighlights
+    fun provideHomeGateway(gateway: HttpHomeGateway): HomeGateway = gateway
+
+    @Provides
+    fun provideHomeClock(): HomeClock = HomeClock { java.time.LocalDateTime.now() }
 
     /** Alimentação (02): servico-alimentacao por HTTP; o destino fica escondido até o módulo passar no G0. */
     @Provides
@@ -140,13 +144,14 @@ object LiveModule {
      * e o adaptador HTTP de cada um existirem.
      * Health joins with module 03 (phase 2 of ADR-0051): the health service and its HTTP adapters exist.
      */
+    /** Member preferences (ADR-0070). */
+    @Provides
+    @Singleton
+    fun providePreferencesBackend(http: com.myfamilypal.app.preferences.HttpPreferencesBackend): com.myfamilypal.core.navigation.PreferencesBackend = http
+
     @Provides
     fun provideAvailableDestinations(): AvailableDestinations =
         AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Health, MfpDestination.Family))
-}
-
-private object NoDayHighlights : DayHighlightRepository {
-    override suspend fun list(): MfpResult<List<DayHighlight>> = MfpResult.Success(emptyList())
 }
 
 /** Sessão de um build sem Cognito configurado: nunca entra e diz por quê no log. */

@@ -34,10 +34,13 @@
     <string name="navigation_moved">%1$s, posição %2$s</string>
     <string name="navigation_restore">Restaurar padrão</string>
     <string name="navigation_restore_title">Restaurar a ordem padrão?</string>
-    <string name="navigation_restore_body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família.</string>
+    <string name="navigation_restore_body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.</string>
     <string name="navigation_restore_confirm">Restaurar</string>
     <string name="navigation_saved">Ordem da navegação salva</string>
     <string name="navigation_drag_handle">Arrastar %1$s</string>
 
     <string name="nav_diary">Diário</string>
+
+    <string name="navigation_home_shortcuts_title">Atalhos no Início</string>
+    <string name="navigation_home_shortcuts_limit">Até 4 atalhos</string>
 </resources>

@@ -1,0 +1,413 @@
+{
+  "descricao": "Capturas do módulo 07 (Início): um item por estado da tela aprovada inicio/Inicio e os estados de atalhos da NavegacaoPrincipal. Na web, o build local (`dev.fakeAdapters`) reproduz cada estado por `?state=` com o relógio do protótipo (8 de dezembro, hora do estado).",
+  "capturas": [
+    {
+      "id": "inicio",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=inicio",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir o app às 19:30 de terça, 8 de dezembro"
+    },
+    {
+      "id": "inicio-aviso-dispensado",
+      "tela": "Inicio",
+      "estado": "avisoDispensado",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=avisoDispensado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Início → Dispensar no aviso do convite"
+    },
+    {
+      "id": "inicio-nada-pendente",
+      "tela": "Inicio",
+      "estado": "nadaPendente",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C02",
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-RESUMO-003:C01"
+      ],
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=nadaPendente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início às 12:30 sem nada pendente"
+    },
+    {
+      "id": "inicio-familia-nova",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=familiaNova",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Criar a família e abrir o Início às 9:00"
+    },
+    {
+      "id": "inicio-passo-feito",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C01"
+      ],
+      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=passoFeito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família nova → cadastrar uma receita → voltar ao Início"
+    },
+    {
+      "id": "inicio-lanche-da-noite",
+      "tela": "Inicio",
+      "estado": "lancheDaNoite",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04",
+        "RF-INI-RESUMO-003:C06"
+      ],
+      "descricao": "23:00: lanche da noite no cardápio",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=lancheDaNoite",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início às 23:00"
+    },
+    {
+      "id": "inicio-com-atalhos",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=comAtalhos",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Personalizar navegação → marcar Receitas e Medidas → Salvar → Início"
+    },
+    {
+      "id": "inicio-erro-treino",
+      "tela": "Inicio",
+      "estado": "erroTreino",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=erroTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início com o serviço de saúde fora do ar"
+    },
+    {
+      "id": "inicio-sem-conexao",
+      "tela": "Inicio",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
+      "descricao": "Sem conexão: o resumo carregado fica com a hora",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=semConexao",
+        "passos": [
+          {
+            "esperar": "Treino A — Peito e tríceps"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Abrir o Início e ligar o modo avião"
+    },
+    {
+      "id": "inicio-acao-sem-conexao",
+      "tela": "Inicio",
+      "estado": "acaoSemConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=acaoSemConexao",
+        "passos": [
+          {
+            "esperar": "Gerar cardápio"
+          },
+          {
+            "offline": true
+          },
+          {
+            "clicar": "Gerar cardápio"
+          },
+          {
+            "pausa": 300
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família nova, modo avião, tocar em Gerar cardápio"
+    },
+    {
+      "id": "inicio-carregando",
+      "tela": "Inicio",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "descricao": "Primeira abertura: espaços reservados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "home?state=carregando",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Primeira abertura do app neste aparelho"
+    },
+    {
+      "id": "personalizar-atalhos",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizarAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C01"
+      ],
+      "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "settings/navigation",
+        "passos": [
+          {
+            "esperar": "Atalhos no Início"
+          },
+          {
+            "clicar": "Receitas"
+          },
+          {
+            "clicar": "Medidas"
+          },
+          {
+            "pausa": 200
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Personalizar navegação → Atalhos no Início"
+    },
+    {
+      "id": "personalizar-atalhos-limite",
+      "tela": "NavegacaoPrincipal",
+      "estado": "atalhosLimite",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C02"
+      ],
+      "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "settings/navigation",
+        "passos": [
+          {
+            "esperar": "Atalhos no Início"
+          },
+          {
+            "clicar": "Receitas"
+          },
+          {
+            "clicar": "Medidas"
+          },
+          {
+            "clicar": "Treinos"
+          },
+          {
+            "clicar": "Diário"
+          },
+          {
+            "pausa": 200
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Personalizar navegação → marcar quatro atalhos"
+    }
+  ]
+}

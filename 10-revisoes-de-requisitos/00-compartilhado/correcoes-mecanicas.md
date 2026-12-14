@@ -14,3 +14,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 |---|---|---|---|---|---|
 | 2026-12-12 | Artefato ART-TEXTOS | DIV-013 | DEC-054: o catálogo ganhou só as chaves do módulo 02, tiradas das telas aprovadas; nenhum texto deste módulo mudou | 322 chaves novas do módulo 02 (grupos nutrition, addFood, foods, diary, targets, restrictions, recipes, menu); nenhuma chave existente alterada | `fe4b6a2f` → `f1802975` |
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | menu.rangeSameMonth e menu.rangeTwoMonths ganham os destinos de receitas (web, android, ios); textos iguais | `0952bf9d` → `e9017f9c` |
+| 2026-12-14 | Artefato ART-TEXTOS | DIV-153 | DEC-290 e DEC-334: união mecânica de duas versões aprovadas | Merge da main no PR 134: o catálogo junta a r26 do 01 e a r10 do 00 / rodadas do 07, sem chave nova nem valor diferente | `451a91a9` → `e2027342` |

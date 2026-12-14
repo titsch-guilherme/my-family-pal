@@ -17,6 +17,7 @@ import {
   type MemberRole,
   type UserAccount,
 } from './model.ts';
+import { mergePreferences, preferencesView, type PreferencesUpdate, type Timed } from './preferences.ts';
 
 // Business rules of 01-identidade-e-familia. Each function applies one command to a Draft and returns the
 // command result; the permission matrix (RN-IDF-MEMBRO-012) is checked here, against the current state,
@@ -615,4 +616,37 @@ export const expireInvite = (d: Draft, inviteId: string): { expired: boolean } =
   }
   d.emitFamily('InviteExpired', { inviteId, type: invite.type, targetMemberId: invite.targetMemberId });
   return { expired: true };
+};
+
+// ---------------------------------------------------------------- preferences (ADR-0070)
+
+/** A device clock ahead of the server by more than this is treated as "now", so a wrong clock cannot lock a field. */
+export const PREFERENCE_CLOCK_SKEW_MS = 5 * 60 * 1000;
+
+const clampTime = (iso: string, now: Date): string =>
+  Date.parse(iso) > now.getTime() + PREFERENCE_CLOCK_SKEW_MS ? now.toISOString() : iso;
+
+const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
+  const timed = <T>(t: Timed<T> | undefined) => (t ? { value: t.value, updatedAt: clampTime(t.updatedAt, now) } : undefined);
+  return {
+    navigationOrder: timed(update.navigationOrder),
+    homeShortcuts: timed(update.homeShortcuts),
+    firstStepsDismissed: timed(update.firstStepsDismissed),
+    notices: update.notices?.map((n) => ({ ...n, updatedAt: clampTime(n.updatedAt, now) })),
+  };
+};
+
+/**
+ * CMD-UpdateMyPreferences (RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010): only the account
+ * owner, on their own account. The latest change wins per field; an older one changes nothing and emits nothing, and
+ * the answer carries what is stored so the device can apply it.
+ */
+export const updateMyPreferences = (d: Draft, userId: string, update: PreferencesUpdate) => {
+  const user = d.requireUser(userId);
+  const { preferences, changed } = mergePreferences(user.preferences, clamped(update, d.ctx.now));
+  if (changed.length > 0) {
+    d.putUser({ ...user, preferences });
+    d.emitUser('UserPreferencesUpdated', { userId, changedFields: changed }, userId);
+  }
+  return { preferences: preferencesView(preferences), changedFields: changed };
 };

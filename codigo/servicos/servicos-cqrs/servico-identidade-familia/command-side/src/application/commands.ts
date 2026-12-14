@@ -2,6 +2,7 @@ import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit'
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
+import type { PreferencesUpdate } from '../domain/preferences.ts';
 import * as rules from '../domain/rules.ts';
 import {
   ConcurrentUpdateError,
@@ -165,6 +166,18 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           ),
         output: (result) => ({ aggregateId: result.userId, result }),
       }),
+
+    /** CMD-UpdateMyPreferences (ADR-0070): the account owner only, never the assistant (`x-assistant.exposed: false`). */
+    updateMyPreferences: (envelope: CommandEnvelope, body: PreferencesUpdate) => {
+      if (envelope.actor.type !== 'user') {
+        throw new ForbiddenError('Preferences are changed by the user themself.', 'user-required');
+      }
+      return run(deps, envelope, {
+        familyId: '',
+        apply: (draft) => rules.updateMyPreferences(draft, envelope.actor.userId, body),
+        output: (result) => ({ aggregateId: envelope.actor.userId, result }),
+      });
+    },
 
     deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
       run(deps, envelope, {

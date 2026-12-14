@@ -4,6 +4,7 @@ import GetInviteShareLink from '@mfp/contracts/family/queries/GetInviteShareLink
 import GetInvitePreview from '@mfp/contracts/family/queries/GetInvitePreview.v1.json' with { type: 'json' };
 import GetMemberProfile from '@mfp/contracts/family/queries/GetMemberProfile.v1.json' with { type: 'json' };
 import GetMyContext from '@mfp/contracts/family/queries/GetMyContext.v1.json' with { type: 'json' };
+import GetMyPreferences from '@mfp/contracts/family/queries/GetMyPreferences.v1.json' with { type: 'json' };
 import ListFamilyMembers from '@mfp/contracts/family/queries/ListFamilyMembers.v1.json' with { type: 'json' };
 import ListPendingInvites from '@mfp/contracts/family/queries/ListPendingInvites.v1.json' with { type: 'json' };
 import { queryRoutePath, registerQuery, type Actor, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
@@ -26,6 +27,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers, fl
     });
 
   query<Record<string, never>>('GetMyContext', GetMyContext, (actor) => handlers.getMyContext(actor));
+  query<Record<string, never>>('GetMyPreferences', GetMyPreferences, (actor) => handlers.getMyPreferences(actor));
   query<{ familyId: string }>('GetFamily', GetFamily, handlers.getFamily);
   query<{ familyId: string; limit?: number; nextToken?: string }>('ListFamilyMembers', ListFamilyMembers, handlers.listFamilyMembers);
   query<{ familyId: string; memberId: string }>('GetMemberProfile', GetMemberProfile, handlers.getMemberProfile);

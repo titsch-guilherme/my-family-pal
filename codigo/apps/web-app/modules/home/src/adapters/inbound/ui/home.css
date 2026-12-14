@@ -1,0 +1,31 @@
+/* Início (approved prototype inicio/Inicio). RN-INI-RESUMO-008: one column in compact and medium; two from expanded
+   (840) on, same reading order. */
+.ini-body { gap: var(--mfp-space-4); }
+.ini-grid { display: grid; gap: var(--mfp-space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 840px) { .ini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ini-full { grid-column: 1 / -1; }
+/* The Composer --entry has the side margin of a fixed bar; inside the grid it follows the cards' width. */
+.ini-grid .mfp-composer { padding-inline: 0; }
+.ini-avatar-link { text-decoration: none; display: inline-flex; }
+.ini-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-3); }
+.ini-card-text { flex: 1; min-width: 0; }
+.ini-steps { margin-top: 8px; }
+/* "Dispensar" on the brand card (approved reading of the prototype). */
+.ini-on-brand { --_fg: var(--mfp-text-on-brand); }
+.ini-shortcuts-title { margin: 0; }
+.ini-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mfp-space-3); margin-top: var(--mfp-space-3); }
+@media (min-width: 600px) { .ini-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ini-shortcut { display: flex; flex-direction: column; gap: 8px; padding: var(--mfp-space-3); }
+/* RN-INI-RESUMO-007: space the size of the card, so nothing jumps when the content arrives. */
+.ini-skeleton { border-radius: var(--mfp-radius-xl); background: var(--mfp-bg-subtle); }
+.ini-skeleton--stack { height: 168px; }
+.ini-skeleton--row { height: 76px; }
+.ini-skeleton--entry { height: 52px; }
+/* "Atualizar" in the top bar from 600 px, as the prototype renders it (proto-only-wide); below, pull to refresh. */
+.ini-only-wide { display: none; }
+@media (min-width: 600px) { .ini-only-wide { display: inline-flex; } }
+/* From expanded up the Home is a centered 720 px column, bar and body together (prototype Inicio, proto-center). */
+@media (min-width: 840px) {
+  .mfp-top-bar:has(+ .ini-body),
+  .ini-body { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
+}

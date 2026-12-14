@@ -6,7 +6,7 @@
 
 import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
-import { DestinationSectionsProvider, type DestinationSectionsValue } from '@mfp/web-navigation/react';
+import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
@@ -125,7 +125,7 @@ export function AppLayout() {
   const navigate = useNavigate();
   const sizeClass = useWindowSizeClass();
   const keyboardOpen = useKeyboardOpen();
-  const { destinations } = useNavigationOrder();
+  const { destinations, shortcuts } = useNavigationOrder();
   const badges = useDestinationBadges();
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -139,6 +139,8 @@ export function AppLayout() {
   const currentInMore = !drawer && isCurrentInMore(destinations.map((d) => d.id), current?.id);
 
   useEffect(() => setMoreOpen(false), [pathname]);
+
+  const mainNavigation = useMemo<MainNavigationValue>(() => ({ launched: destinations.map((d) => d.id), sections: destinations.flatMap((d) => d.sections.map((s) => `${d.id}/${s.id}`)), shortcuts }), [destinations, shortcuts]);
 
   // RN-APP-NAV-008: the member chosen in one section follows the person to the other sections of the destination.
   const chosenMember = new URLSearchParams(location.search).get('member');
@@ -253,7 +255,9 @@ export function AppLayout() {
       )}
       <main className="mfp-screen" id="conteudo">
         <DestinationSectionsProvider value={sectionsValue}>
-          <Outlet />
+          <MainNavigationProvider value={mainNavigation}>
+            <Outlet />
+          </MainNavigationProvider>
         </DestinationSectionsProvider>
       </main>
       {showTabBar ? <TabBar destinations={items} label={t.shell.mainNavigation} renderLink={renderLink} /> : null}

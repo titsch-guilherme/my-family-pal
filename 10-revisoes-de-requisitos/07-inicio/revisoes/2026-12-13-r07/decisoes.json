@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-13-r07",
+  "gerado_em": "2026-12-13T23:55:50",
+  "exportado_em": "2026-12-14T12:14:56Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do Início em 2026-12-14 12:14 UTC (\"r07 aprovado\").",
+  "itens": {
+    "PQ:INI-P-10": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d5fd4b3110682560",
+      "tipo": "PQ",
+      "id": "INI-P-10",
+      "titulo": "O passo \"Falar com o assistente\" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do membro (`QRY-ListConversations`), mas o `api-agente` ainda não serve essa consulta. O que fazer até ele existir?"
+    },
+    "PQ:INI-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "af74fd5b511dd4c7",
+      "tipo": "PQ",
+      "id": "INI-P-11",
+      "titulo": "De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite **de ontem** (a noite que começou às 22h01) ou o de hoje?"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2af5000feda40832",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0070": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a8c6bd9681fbd43e",
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor"
+    }
+  }
+}

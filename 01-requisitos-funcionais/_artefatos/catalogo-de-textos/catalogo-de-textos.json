@@ -284,7 +284,15 @@
       ]
     },
     "home": {
-      "descricao": "Início (esqueleto)."
+      "descricao": "Início do adulto: saudação, primeiros passos, pilha de avisos, próxima refeição, próximo treino, atalhos e atalho do assistente.",
+      "capacidades": [
+        "CAP-INI-RESUMO",
+        "CAP-INI-PASSOS",
+        "CAP-INI-ATALHO"
+      ],
+      "telas": [
+        "inicio/Inicio"
+      ]
     },
     "menu": {
       "descricao": "Cardápio semanal: semana, cobertura das metas, gerar, ajustar, aprovar e repetir.",
@@ -643,6 +651,9 @@
         "web:shell",
         "web:family",
         "web:account",
+        "android:home",
+        "ios:home",
+        "web:home",
         "web:foods",
         "android:recipes",
         "ios:recipes",
@@ -860,7 +871,10 @@
         "ios:menu",
         "web:shell",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
@@ -873,7 +887,10 @@
         "ios:app",
         "ios:workouts",
         "web:shell",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:workouts": "workouts_title"
@@ -889,7 +906,10 @@
         "ios:app",
         "ios:assistant",
         "web:shell",
-        "web:assistant"
+        "web:assistant",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:assistant": "assistant_title"
@@ -903,7 +923,10 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -930,7 +953,9 @@
         "ios:foods",
         "web:shell",
         "web:foods",
-        "android:app"
+        "android:app",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:home": "home_foods",
@@ -949,6 +974,8 @@
         "web:shell",
         "web:recipes",
         "android:app",
+        "ios:home",
+        "web:home",
         "web:menu"
       ],
       "chaves": {
@@ -970,7 +997,9 @@
         "android:app",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:home": "home_goals",
@@ -1393,7 +1422,10 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "profile.googleAccount": {
@@ -4179,7 +4211,10 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.measurements": {
@@ -4195,7 +4230,10 @@
         "ios:goals",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.menuSection": {
@@ -4206,6 +4244,9 @@
         "android:app",
         "ios:app",
         "web:shell",
+        "android:home",
+        "ios:home",
+        "web:home",
         "web:menu",
         "android:menu",
         "ios:menu"
@@ -4362,8 +4403,8 @@
       ]
     },
     "navigation.restoreBody": {
-      "en-US": "The navigation goes back to Home, Food, Health, Assistant and Family.",
-      "pt-BR": "A navegação volta para Início, Alimentação, Saúde, Assistente e Família.",
+      "en-US": "The navigation goes back to Home, Food, Health, Assistant and Family, and the shortcuts on Home go back to the default.",
+      "pt-BR": "A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.",
       "nota": "Corpo da confirmação.",
       "destinos": [
         "android:app",
@@ -4421,7 +4462,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.refreshing": {
@@ -4431,7 +4475,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.refreshed": {
@@ -4441,7 +4488,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineShowing": {
@@ -4454,7 +4504,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlinePull": {
@@ -4467,7 +4520,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineAction": {
@@ -4477,7 +4533,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.breakfast": {
@@ -4492,7 +4551,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.lunch": {
@@ -4507,7 +4569,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.afternoonSnack": {
@@ -4522,7 +4587,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.dinner": {
@@ -4537,7 +4605,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.lateSnack": {
@@ -4552,7 +4623,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.meal": {
@@ -5042,7 +5116,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.yesterday": {
@@ -5072,22 +5149,28 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.diary": {
       "en-US": "Diary",
       "pt-BR": "Diário",
-      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário.",
       "destinos": [
-        "android:app",
-        "ios:app",
-        "web:shell",
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:home",
+        "ios:home",
+        "web:home",
+        "android:app",
+        "ios:app",
+        "web:shell",
         "web:menu"
-      ]
+      ],
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário."
     },
     "addFood.title": {
       "en-US": "Add food",
@@ -7541,7 +7624,10 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "menu.coverageToday": {
@@ -11064,6 +11150,283 @@
       ],
       "nota": "Texto de apoio do campo quando os botões de foto e de ditado estão visíveis; o rótulo acessível continua sendo assistant.inputLabel."
     },
+    "home.greetingMorning": {
+      "en-US": "Good morning, {name}",
+      "pt-BR": "Bom dia, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "5h00 a 11h59 no horário local do aparelho (RN-INI-RESUMO-001).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.greetingAfternoon": {
+      "en-US": "Good afternoon, {name}",
+      "pt-BR": "Boa tarde, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "12h00 a 17h59 no horário local.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.greetingEvening": {
+      "en-US": "Good evening, {name}",
+      "pt-BR": "Boa noite, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "18h00 a 4h59 no horário local.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.loading": {
+      "en-US": "Loading Home",
+      "pt-BR": "Carregando o Início",
+      "nota": "Rótulo para leitor de tela enquanto os cartões carregam.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepsTitle": {
+      "en-US": "Getting started",
+      "pt-BR": "Primeiros passos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepAddMembers": {
+      "en-US": "Add members",
+      "pt-BR": "Adicionar membros",
+      "nota": "Só para administradores (RN-INI-PASSOS-001).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepFirstRecipe": {
+      "en-US": "Add your first recipe",
+      "pt-BR": "Cadastrar a primeira receita",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepFirstWorkout": {
+      "en-US": "Add your first workout",
+      "pt-BR": "Cadastrar o primeiro treino",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepTalkToAssistant": {
+      "en-US": "Talk to the assistant",
+      "pt-BR": "Falar com o assistente",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.dismiss": {
+      "en-US": "Dismiss",
+      "pt-BR": "Dispensar",
+      "nota": "Esconde os primeiros passos ou o aviso do topo da pilha.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticePosition": {
+      "en-US": "{position} of {total}",
+      "pt-BR": "{position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "nota": "Posição na pilha de avisos; só aparece com mais de um aviso.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeMenuWeek": {
+      "en-US": "Week of {range}",
+      "pt-BR": "Semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "nota": "{range} é o intervalo da semana formatado no idioma do app (ex.: \"7 a 13 de dezembro\", \"December 7 to 13\").",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeDraftMenu": {
+      "en-US": "The menu draft is ready for you to review",
+      "pt-BR": "O rascunho do cardápio está pronto para você revisar",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeDraftMenuAction": {
+      "en-US": "Review menu",
+      "pt-BR": "Revisar cardápio",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeNoMenu": {
+      "en-US": "There's no menu for this week yet",
+      "pt-BR": "Ainda não há cardápio para esta semana",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeNoMenuAction": {
+      "en-US": "Generate menu",
+      "pt-BR": "Gerar cardápio",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeFailedInvite": {
+      "en-US": "The invite for {name} wasn't delivered",
+      "pt-BR": "O convite para {name} não foi entregue",
+      "parametros": [
+        "name"
+      ],
+      "nota": "Só para administradores; o mesmo item do selo de Família (RN-APP-NAV-007).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeFailedInviteAction": {
+      "en-US": "View invite",
+      "pt-BR": "Ver convite",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.nextMeal": {
+      "en-US": "Next meal · {meal}",
+      "pt-BR": "Próxima refeição · {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.mealLoadError": {
+      "en-US": "Couldn't load the meal",
+      "pt-BR": "Não foi possível carregar a refeição",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.workoutLoadError": {
+      "en-US": "Couldn't load the workout",
+      "pt-BR": "Não foi possível carregar o treino",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticesLoadError": {
+      "en-US": "Couldn't load the notices",
+      "pt-BR": "Não foi possível carregar os avisos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepsLoadError": {
+      "en-US": "Couldn't load the getting started steps",
+      "pt-BR": "Não foi possível carregar os primeiros passos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.shortcutsTitle": {
+      "en-US": "Shortcuts",
+      "pt-BR": "Atalhos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.assistantEntry": {
+      "en-US": "Ask the assistant something…",
+      "pt-BR": "Peça algo ao assistente…",
+      "nota": "Atalho do assistente (Composer --entry); abre o Assistente com o foco no campo.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "navigation.homeShortcutsTitle": {
+      "en-US": "Shortcuts on Home",
+      "pt-BR": "Atalhos no Início",
+      "nota": "Seção de Personalizar navegação (RN-INI-ATALHO-002).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.homeShortcutsLimit": {
+      "en-US": "Up to 4 shortcuts",
+      "pt-BR": "Até 4 atalhos",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
     "menu.rangeSameMonth": {
       "en-US": "{month} {start} to {end}",
       "pt-BR": "{start} a {end} de {month}",
@@ -11078,7 +11441,10 @@
         "web:menu",
         "web:recipes",
         "android:recipes",
-        "ios:recipes"
+        "ios:recipes",
+        "web:home",
+        "android:home",
+        "ios:home"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -11097,7 +11463,10 @@
         "web:menu",
         "web:recipes",
         "android:recipes",
-        "ios:recipes"
+        "ios:recipes",
+        "web:home",
+        "android:home",
+        "ios:home"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -13519,7 +13888,10 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },

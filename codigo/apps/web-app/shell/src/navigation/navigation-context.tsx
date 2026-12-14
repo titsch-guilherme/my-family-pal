@@ -6,6 +6,8 @@ import {
   DESTINATIONS,
   getDestinationBadges,
   normalizeOrder,
+  resolveShortcuts,
+  type ShortcutOption,
   subscribeDestinationBadges,
   type Destination,
   type DestinationBadges,
@@ -13,9 +15,9 @@ import {
 } from '@mfp/web-navigation';
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import { useRemoteStates } from '../remotes/remote-context.tsx';
-import { createLocalNavigationOrderStore, type NavigationOrderStore } from './order-store.ts';
+import { createPreferencesNavigationOrderStore, type NavigationOrderStore } from './order-store.ts';
 
-const defaultStore = createLocalNavigationOrderStore();
+const defaultStore = createPreferencesNavigationOrderStore();
 const StoreContext = createContext<NavigationOrderStore>(defaultStore);
 
 export function NavigationOrderStoreProvider(props: { readonly store: NavigationOrderStore; readonly children?: ReactNode }) {
@@ -57,6 +59,11 @@ export interface NavigationOrder {
   readonly destinations: readonly Destination[];
   readonly order: readonly DestinationId[];
   readonly save: (order: readonly DestinationId[]) => void;
+  /** Home shortcuts chosen by the member (`null`: never chosen) and the ones shown (RN-INI-ATALHO-003, -004). */
+  readonly chosenShortcuts: readonly string[] | null;
+  readonly shortcuts: readonly ShortcutOption[];
+  readonly saveShortcuts: (shortcuts: readonly string[] | null) => void;
+  /** "Restaurar padrão": order and shortcuts go back to the default (RN-INI-ATALHO-003). */
   readonly restoreDefault: () => void;
 }
 
@@ -68,9 +75,15 @@ export function useNavigationOrder(): NavigationOrder {
   const available = useMemo(() => launched.map((d) => d.id), [launched]);
   const order = useMemo(() => normalizeOrder(stored?.order, available), [stored, available]);
   const destinations = useMemo(() => order.map((id) => launched.find((d) => d.id === id)!), [order, launched]);
+  const chosenShortcuts = useSyncExternalStore(store.subscribe, () => store.getShortcuts(memberKey), () => store.getShortcuts(memberKey));
+  const shortcuts = useMemo(() => resolveShortcuts(chosenShortcuts, destinations), [chosenShortcuts, destinations]);
   const save = useCallback((next: readonly DestinationId[]) => store.set(memberKey, next), [store, memberKey]);
-  const restoreDefault = useCallback(() => store.set(memberKey, null), [store, memberKey]);
-  return { destinations, order, save, restoreDefault };
+  const saveShortcuts = useCallback((next: readonly string[] | null) => store.setShortcuts(memberKey, next), [store, memberKey]);
+  const restoreDefault = useCallback(() => {
+    store.set(memberKey, null);
+    store.setShortcuts(memberKey, null);
+  }, [store, memberKey]);
+  return { destinations, order, save, chosenShortcuts, shortcuts, saveShortcuts, restoreDefault };
 }
 
 export function useDestinationBadges(): DestinationBadges {
