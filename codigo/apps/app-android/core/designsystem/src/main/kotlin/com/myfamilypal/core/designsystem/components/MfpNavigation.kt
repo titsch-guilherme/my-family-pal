@@ -44,6 +44,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -290,37 +292,77 @@ private fun NavItem(d: MfpNavDestination, active: Boolean, onSelect: (MfpNavDest
 @Composable
 fun MfpSectionNav(label: String, sections: List<Pair<String, Boolean>>, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val c = MfpTheme.colors
-    Row(
-        modifier
+    Layout(
+        content = {
+            sections.forEachIndexed { index, (text, selected) ->
+                Box(
+                    Modifier
+                        .heightIn(min = 40.dp)
+                        .clip(CircleShape)
+                        .background(if (selected) c.actionSecondaryBg else Color.Transparent)
+                        .selectable(selected = selected, onClick = { onSelect(index) }, role = Role.Tab)
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text,
+                        color = if (selected) c.actionSecondaryFg else c.textSecondary,
+                        fontSize = 14.sp,
+                        lineHeight = 16.8.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                    )
+                }
+            }
+        },
+        modifier = modifier
             .fillMaxWidth()
             .background(c.bgSubtle, CircleShape)
             .padding(4.dp)
             .semantics { contentDescription = label }
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        sections.forEachIndexed { index, (text, selected) ->
-            Box(
-                Modifier
-                    .weight(1f)
-                    .heightIn(min = 40.dp)
-                    .clip(CircleShape)
-                    .background(if (selected) c.actionSecondaryBg else Color.Transparent)
-                    .selectable(selected = selected, onClick = { onSelect(index) }, role = Role.Tab)
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text,
-                    color = if (selected) c.actionSecondaryFg else c.textSecondary,
-                    fontSize = 14.sp,
-                    lineHeight = 16.8.sp,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                    maxLines = 1,
-                )
+    ) { measurables, constraints ->
+        val gap = 4.dp.roundToPx()
+        val widths = segmentWidths(measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }, constraints.maxWidth - gap * (measurables.size - 1).coerceAtLeast(0))
+        val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints.fixedWidth(widths[i])) }
+        val height = placeables.maxOfOrNull { it.height } ?: 0
+        layout(constraints.maxWidth, height) {
+            var x = 0
+            placeables.forEach { p ->
+                p.placeRelative(x, (height - p.height) / 2)
+                x += p.width + gap
             }
         }
     }
+}
+
+/**
+ * Widths of the segments as the CSS `flex: 1` of `.mfp-segmented__item` gives them: equal shares of [available], but
+ * never narrower than the label ([mins], min-content). Labels that need more keep their width and the others share
+ * what is left; when even the minimums do not fit, they shrink in proportion.
+ */
+internal fun segmentWidths(mins: List<Int>, available: Int): IntArray {
+    val n = mins.size
+    val widths = IntArray(n)
+    if (n == 0) return widths
+    val total = mins.sum()
+    if (total >= available) {
+        mins.forEachIndexed { i, m -> widths[i] = (m.toLong() * available / total.coerceAtLeast(1)).toInt() }
+        return widths
+    }
+    var free = available
+    val rest = (0 until n).toMutableList()
+    while (rest.isNotEmpty()) {
+        val share = free / rest.size
+        val wide = rest.filter { mins[it] > share }
+        if (wide.isEmpty()) {
+            rest.forEachIndexed { k, i -> widths[i] = share + if (k < free - share * rest.size) 1 else 0 }
+            break
+        }
+        wide.forEach { widths[it] = mins[it]; free -= mins[it] }
+        rest -= wide.toSet()
+    }
+    return widths
 }
 
 /**
