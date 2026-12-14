@@ -1,18 +1,19 @@
 ---
 id: TELA-INI-INICIO
-status: proposto
+status: aprovado
 modulo: inicio
 componentes: [Button, Badge, Avatar, ListItem, Card, Banner, Snackbar, Composer, TopBar, IconButton, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/InicioDependente]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13
 ---
 
 # Início (adulto)
 
 Protótipo: [`Inicio.dc.html`](Inicio.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
-Primeira tela do app depois do login e tela raiz do destino Início (`RN-APP-NAV-001`). Desenhada com o design system a partir do protótipo inicial arquivado ([`Main.dc.html`](../../../../_arquivo/0-prototipo-inicial/Main.dc.html)) e do padrão de cartões da [InicioDependente](../../../3-aprovado/identidade-e-familia/InicioDependente/README.md), por decisão do responsável (`DEC-310`). Os dados seguem os [dados de exemplo canônicos](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/README.md): hoje é terça-feira, 8 de dezembro; Guilherme é administrador; o convite da Ana expirou (o mesmo item do selo de Família); o cardápio de terça tem "Frango ao curry com arroz" no almoço e "Salada de grão-de-bico" no jantar.
+Primeira tela do app depois do login e tela raiz do destino Início (`RN-APP-NAV-001`). Desenhada com o design system a partir do protótipo inicial arquivado ([`Main.dc.html`](../../../../_arquivo/0-prototipo-inicial/Main.dc.html)) e do padrão de cartões da [InicioDependente](../../identidade-e-familia/InicioDependente/README.md), por decisão do responsável (`DEC-310`). Os dados seguem os [dados de exemplo canônicos](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/README.md): hoje é terça-feira, 8 de dezembro; Guilherme é administrador; o convite da Ana expirou (o mesmo item do selo de Família); o cardápio de terça tem "Frango ao curry com arroz" no almoço e "Salada de grão-de-bico" no jantar.
 
 | | |
 |---|---|
@@ -38,7 +39,7 @@ Primeira tela do app depois do login e tela raiz do destino Início (`RN-APP-NAV
 | `acaoSemConexao` | Sem conexão, tocar em "Gerar cardápio": Snackbar "Sem conexão. Tente quando estiver online" | RF-INI-RESUMO-007 (C04) |
 | `carregando` | Primeira abertura no aparelho: um espaço reservado do tamanho de cada cartão | RF-INI-RESUMO-007 (C05) |
 
-Sem estado visual próprio, verificados nos testes: a saudação que muda com a tela aberta e o fuso de onde o membro está (RF-INI-RESUMO-001 C05, C06), a troca de janela de refeição (RF-INI-RESUMO-003 C02, C04, C05), "só o próprio treino" (RF-INI-RESUMO-004 C03), dispensa que vale em todos os aparelhos e só para quem dispensou (RF-INI-PASSOS-003 C02), a família já organizada sem primeiros passos (RF-INI-PASSOS-001 C03, igual a `nadaPendente`), atalhos padrão e a ausência deles com cinco destinos (RF-INI-ATALHO-003, igual a `inicio`), e as duas colunas (RF-INI-RESUMO-008, tamanhos `expanded` e `large`). A escolha dos atalhos está na [NavegacaoPrincipal](../../../3-aprovado/compartilhado/NavegacaoPrincipal/README.md) (`personalizarAtalhos`, `atalhosLimite`).
+Sem estado visual próprio, verificados nos testes: a saudação que muda com a tela aberta e o fuso de onde o membro está (RF-INI-RESUMO-001 C05, C06), a troca de janela de refeição (RF-INI-RESUMO-003 C02, C04, C05), "só o próprio treino" (RF-INI-RESUMO-004 C03), dispensa que vale em todos os aparelhos e só para quem dispensou (RF-INI-PASSOS-003 C02), a família já organizada sem primeiros passos (RF-INI-PASSOS-001 C03, igual a `nadaPendente`), atalhos padrão e a ausência deles com cinco destinos (RF-INI-ATALHO-003, igual a `inicio`), e as duas colunas (RF-INI-RESUMO-008, tamanhos `expanded` e `large`). A escolha dos atalhos está na [NavegacaoPrincipal](../../compartilhado/NavegacaoPrincipal/README.md) (`personalizarAtalhos`, `atalhosLimite`).
 
 ## Leituras do requisito (para confirmar na revisão)
 

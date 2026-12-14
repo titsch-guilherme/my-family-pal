@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-13-r06",
+  "gerado_em": "2026-12-13T20:50:24",
+  "exportado_em": "2026-12-14T02:00:02Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 02:00 UTC (\"Ambos aprovados\", em resposta às rodadas 07-inicio r06 e 00-compartilhado r10).",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4caa3fbec3816e94",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-INI-ATALHO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "77cb61e674e15f93",
+      "tipo": "CT",
+      "id": "RF-INI-ATALHO-003 · casos de teste",
+      "titulo": "Atalhos padrão"
+    },
+    "TELA:inicio/Inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86b205edbcf5097f",
+      "tipo": "TELA",
+      "id": "inicio/Inicio",
+      "titulo": "Início (adulto)"
+    }
+  }
+}

@@ -245,10 +245,10 @@ class Component extends DCLogic {
       ['carregando', 'Primeira abertura neste aparelho: espaços reservados']
     ];
     const self = (s) => keep('Inicio.dc.html?state=' + s);
-    const nav = '../../../3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html';
-    const food = '../../../3-aprovado/alimentacao/';
-    const health = '../../../3-aprovado/saude-e-exercicios/';
-    const family = '../../../3-aprovado/identidade-e-familia/';
+    const nav = '../../compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html';
+    const food = '../../alimentacao/';
+    const health = '../../saude-e-exercicios/';
+    const family = '../../identidade-e-familia/';
     const icons = {
       home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
       food: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
@@ -266,7 +266,7 @@ class Component extends DCLogic {
       { id: 'home', label: 'Início', href: self('inicio'), module: '' },
       { id: 'food', label: 'Alimentação', href: food + 'Cardapio/Cardapio.dc.html', module: 'alimentacao' },
       { id: 'health', label: 'Saúde', href: health + 'TreinosPlano/TreinosPlano.dc.html', module: 'saude' },
-      { id: 'ai', label: 'Assistente', href: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html', module: 'assistente' },
+      { id: 'ai', label: 'Assistente', href: '../../assistente-ia/Assistente/Assistente.dc.html', module: 'assistente' },
       { id: 'family', label: 'Família', href: family + 'Familia/Familia.dc.html', module: '' }
     ].map((t) => ({
       ...t, icon: icons[t.id], current: t.id === 'home' ? 'page' : 'false',
@@ -282,7 +282,7 @@ class Component extends DCLogic {
       { id: 'members', label: 'Adicionar membros', href: family + 'Familia/Familia.dc.html', icon: icons.addMember, iconClass: 'mfp-list-item__icon' },
       { id: 'recipe', label: 'Cadastrar a primeira receita', href: food + 'Receitas/Receitas.dc.html', icon: icons.food, iconClass: 'mfp-list-item__icon mfp-list-item__icon--alimentacao' },
       { id: 'workout', label: 'Cadastrar o primeiro treino', href: health + 'TreinosPlano/TreinosPlano.dc.html', icon: icons.health, iconClass: 'mfp-list-item__icon mfp-list-item__icon--saude' },
-      { id: 'assistant', label: 'Falar com o assistente', href: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html', icon: icons.ai, iconClass: 'mfp-list-item__icon mfp-list-item__icon--assistente' }
+      { id: 'assistant', label: 'Falar com o assistente', href: '../../assistente-ia/Assistente/Assistente.dc.html', icon: icons.ai, iconClass: 'mfp-list-item__icon mfp-list-item__icon--assistente' }
     ];
     const steps = state === 'passoFeito' ? allSteps.filter((s) => s.id !== 'recipe') : allSteps;
 
@@ -326,7 +326,7 @@ class Component extends DCLogic {
       hasWorkout: !isNew && state !== 'erroTreino', workoutError: state === 'erroTreino',
       workoutHref: health + 'TreinosPlano/TreinosPlano.dc.html',
       hasShortcuts: state === 'comAtalhos', shortcuts,
-      assistantHref: '../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html',
+      assistantHref: '../../assistente-ia/Assistente/Assistente.dc.html',
       snackbar
     };
   }

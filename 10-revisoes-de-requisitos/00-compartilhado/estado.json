@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-13T20:50:44",
+  "atualizado": "2026-12-13T21:00:48",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -755,14 +755,22 @@
           "hash": "f1802975a1efa06e",
           "hash_anterior": "fe4b6a2fc67646e2",
           "feedback": "correção mecânica (DEC-054: o catálogo ganhou só as chaves do módulo 02, tiradas das telas aprovadas; nenhum texto deste módulo mudou); DIV-013"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4caa3fbec3816e94"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r07",
-      "data": "2026-12-12",
+      "rodada": "2026-12-13-r10",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f1802975a1efa06e"
+      "hash": "4caa3fbec3816e94"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -835,14 +843,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "97ced48c0f758264"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2277e5bfdd1c76d9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r08",
-      "data": "2026-12-13",
+      "rodada": "2026-12-13-r10",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "97ced48c0f758264",
+      "hash": "2277e5bfdd1c76d9",
       "rfs_hash": {
         "RF-APP-NAV-001": "2f46711022f9d392",
         "RF-APP-NAV-002": "8c968d5858787216",
@@ -1279,7 +1295,15 @@
       "rodada": "2026-12-13-r10",
       "gerada_em": "2026-12-13T20:50:43",
       "itens": 67,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T21:00:48",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T21:00:48",
+        "confirmado_por": "Guilherme, chat do projeto, 'Ambos aprovados', 2026-12-14 02:00 UTC"
+      }
     }
   ],
   "auditorias": [

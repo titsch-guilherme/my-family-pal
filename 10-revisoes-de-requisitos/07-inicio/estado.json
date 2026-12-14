@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-13T20:50:27",
+  "atualizado": "2026-12-13T21:00:50",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -794,14 +794,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd6ec2806665e71f"
+        },
+        {
+          "rodada": "2026-12-13-r06",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4caa3fbec3816e94"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "data": "2026-12-11",
+      "rodada": "2026-12-13-r06",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dd6ec2806665e71f"
+      "hash": "4caa3fbec3816e94"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
@@ -866,13 +874,21 @@
           "hash": "77cb61e674e15f93",
           "confirmado_por": "Guilherme, 'Pode seguir' na thread Implementar os reqs de início, 2026-12-14 01:41 UTC (DEC-310, DEC-312)",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r05 (33e12b6e → 77cb61e6)"
+        },
+        {
+          "rodada": "2026-12-13-r06",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "77cb61e674e15f93"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-13-r05",
-      "data": "2026-12-13",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r06",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-13-r05 invalidada por alteração",
+      "feedback": "",
       "hash": "77cb61e674e15f93"
     },
     "CT:RF-INI-PASSOS-001": {
@@ -1105,6 +1121,42 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "814c5780ef4baccc"
+    },
+    "TELA:inicio/Inicio": {
+      "tipo": "TELA",
+      "id": "inicio/Inicio",
+      "titulo": "Início (adulto)",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r06",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "86b205edbcf5097f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r06",
+      "data": "2026-12-14",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "86b205edbcf5097f",
+      "rfs_hash": {
+        "RF-INI-ATALHO-001": "b24b6ddd5deac92e",
+        "RF-INI-ATALHO-003": "3bc456c0d3b84fb1",
+        "RF-INI-PASSOS-001": "fb21df7af6af83a9",
+        "RF-INI-PASSOS-002": "fe35dd21b92d9a08",
+        "RF-INI-PASSOS-003": "78e465dd5c3fa040",
+        "RF-INI-RESUMO-001": "8e07b5107af6658e",
+        "RF-INI-RESUMO-002": "c6d4549d7f163680",
+        "RF-INI-RESUMO-003": "a76d31d6775fb94c",
+        "RF-INI-RESUMO-004": "f038961f08ab00cc",
+        "RF-INI-RESUMO-005": "8f37f3db671c321e",
+        "RF-INI-RESUMO-006": "c6b17790a523ebe3",
+        "RF-INI-RESUMO-007": "0151f776ff785a1a",
+        "RF-INI-RESUMO-008": "84ec21e35ab55bba"
+      }
     }
   },
   "rodadas": [
@@ -1158,7 +1210,15 @@
       "rodada": "2026-12-13-r06",
       "gerada_em": "2026-12-13T20:50:24",
       "itens": 58,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T21:00:29",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T21:00:29",
+        "confirmado_por": "Guilherme, chat do projeto, 'Ambos aprovados', 2026-12-14 02:00 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -1176,6 +1236,26 @@
         "RF": 12,
         "CAP": 2,
         "ADR": 1
+      }
+    },
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T21:00:50",
+      "total_rf": 14,
+      "prontos": 10,
+      "percentual": 71.4,
+      "bloqueios": 2,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 3,
+        "RF": 14,
+        "CAP": 3,
+        "ART": 1,
+        "CT": 14,
+        "TELA": 1,
+        "COMP": 12,
+        "ADR": 3
       }
     }
   ]

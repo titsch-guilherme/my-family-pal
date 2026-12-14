@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T20:50:27. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T21:00:50. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**0 de 14 RFs prontos para desenvolvimento (0.0%)**; 4 artefatos bloqueando.
+**10 de 14 RFs prontos para desenvolvimento (71.4%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,26 +28,25 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T20:50:27. Não edite �
 | Pergunta em aberto | 9 | 3 | 0 |
 | ADR | 3 | 3 | 0 |
 | Componente | 12 | 12 | 0 |
-| Tela | 1 | 0 | 0 |
+| Tela | 1 | 1 | 0 |
 
 Principais bloqueios:
 
-- Tela Inicio — em revisão (13 RF)
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (3 RF)
-- Casos de teste de RF-INI-ATALHO-003 — alterados depois da aprovação (1 RF)
 - Telas da capacidade atalhos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-13 | 10 / 14 | 71.4% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-10 | 0 / 14 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r06](revisoes/2026-12-13-r06/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r06](revisoes/2026-12-13-r06/) | 2026-12-13 | 2026-12-13 | Guilherme | 3 | 0 | 0 |
 | [2026-12-13-r05](revisoes/2026-12-13-r05/) | 2026-12-13 | 2026-12-13 | Guilherme | 14 | 0 | 0 |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 5 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
