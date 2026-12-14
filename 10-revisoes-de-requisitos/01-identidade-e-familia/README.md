@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:49:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:51:48. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 7 artefatos bloqueando.
+**52 de 63 RFs prontos para desenvolvimento (82.5%)**; 9 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -38,6 +38,8 @@ Principais bloqueios:
 - CMD-ChangePassword (fora do catálogo) — ausente (2 RF)
 - CMD-ConfirmPasswordReset (fora do catálogo) — ausente (2 RF)
 - CMD-SignUpWithPassword (fora do catálogo) — ausente (2 RF)
+- Casos de teste de RF-IDF-MEMBRO-002 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IDF-MEMBRO-008 — alterados depois da aprovação (1 RF)
 - Casos de teste de RF-IDF-SENHA-006 — incoerentes com os cenários (1 RF)
 - Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
@@ -53,6 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
