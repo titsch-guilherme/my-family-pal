@@ -55,6 +55,13 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
+    @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
+    /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
+    var homeLaunched: HomeLaunched {
+        HomeLaunched(assistant: router.available.contains(.assistant), menu: router.available.contains(.nutrition),
+                     recipes: router.available.contains(.nutrition), workouts: router.available.contains(.health))
+    }
     @ObservationIgnored private let preferencesBackend: any PreferencesBackend
     @ObservationIgnored private let connectivity: any ConnectivityMonitor
     /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
@@ -119,7 +126,10 @@ final class AppDependencies {
     /// Entering the main area with a session: the member's preferences (navigation order, Home) come from the service and
     /// changes go there (ADR-0070). Another member on the device starts from their own (DEC-034).
     func connectPreferences() async {
-        guard let member = await session.currentSession()?.userId else { return }
+        guard let current = await session.currentSession() else { return }
+        let member = current.userId
+        // The greeting while GetMyContext loads (prototype "carregando").
+        homeModel.sessionName = current.name
         let store = router.preferences
         guard store.member != member else { return }
         await store.configure(preferencesBackend, member: member).value

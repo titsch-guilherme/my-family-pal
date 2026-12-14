@@ -145,7 +145,10 @@ struct RootView: View {
         switch d {
         case .home:
             NavigationStack {
-                rootScreen(title: AppText.navHome) { dependencies.home.makeRootView() }
+                // The Home draws its own TopBar (greeting, date, "Atualizar" and the avatar).
+                dependencies.home.makeRootView(model: dependencies.homeModel, navigator: router, shortcuts: router.homeShortcuts,
+                                               launched: dependencies.homeLaunched, reselections: router.reselections)
+                    .toolbar(.hidden, for: .navigationBar)
             }
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.

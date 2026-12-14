@@ -59,7 +59,7 @@ extension AppDependencies {
             FeatureModules(
                 account: AccountModule(client: client, session: session, environment: environment, testSignIn: testSignIn),
                 family: FamilyModule(client: client, session: session, environment: environment, data: data),
-                home: HomeModule(repository: unavailable),
+                home: .live(client: client),
                 foods: FoodsModule(client: client),
                 recipes: RecipesModule(client: client),
                 menu: MenuModule(client: client),
@@ -104,8 +104,7 @@ private struct UnconfiguredSessionProvider: SessionProvider {
 }
 
 /// Porta dos módulos ainda sem serviço: nunca é chamada, porque os destinos deles não aparecem em Dev e Prod.
-private struct UnavailableRepository: HomeRepository, AssistantRepository {
+private struct UnavailableRepository: AssistantRepository {
     struct NotImplemented: Error {}
-    func load() async throws -> HomeOverview { throw NotImplemented() }
     func load() async throws -> AssistantOverview { throw NotImplemented() }
 }
