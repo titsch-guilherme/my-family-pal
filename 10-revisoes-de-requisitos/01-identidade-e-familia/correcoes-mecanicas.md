@@ -20,4 +20,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-13 | Tela identidade-e-familia/InicioDependente | DIV-150 | DEC-151: o merge junta duas versões aprovadas sem sobreposição | Merge da main no PR 72: Sobre o app (r13) + r14 e dependentes | `241e06e4` → `775ed4c2` |
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-150 | DEC-151: o merge junta duas versões aprovadas sem sobreposição | Merge da main no PR 72: Sobre o app (r13) + r14 e dependentes | `8327a821` → `d06f43a6` |
 | 2026-12-13 | Artefato ART-DADOS-EXEMPLO | DIV-150 | DEC-151: o merge junta duas versões aprovadas sem sobreposição | Merge da main no PR 72: Sobre o app (r13) + r14 e dependentes | `69e69199` → `731b892c` |
-| 2026-12-13 | Artefato ART-TEXTOS | DIV-151 | DEC-265: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app) | — | `13f97b8a` → `01f121e0` |
+| 2026-12-13 | Artefato ART-TEXTOS | DIV-151 | DEC-250: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app) | — | `13f97b8a` → `01f121e0` |
