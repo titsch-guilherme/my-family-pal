@@ -2,8 +2,11 @@ package com.myfamilypal.feature.menu.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +33,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MenuRules
@@ -75,35 +79,57 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
     MenuFrame(
         stringResource(R.string.menu_adjust_meal),
         snackbar,
+        gap = 12.dp,
         dock = {
             MfpActionDock {
-                MfpButton(stringResource(R.string.menu_save), vm::save, Modifier.fillMaxWidth(), enabled = !s.invalid && s.changed, busy = busy)
+                // mfp-nutri-dock: the button fills the width on the phone; from 600 dp the dock puts it right, at least 280 wide.
+                MfpButton(
+                    stringResource(R.string.menu_save),
+                    vm::save,
+                    if (mfpCompactWindow()) Modifier.fillMaxWidth() else Modifier.widthIn(min = 280.dp),
+                    enabled = !s.invalid,
+                    busy = busy,
+                )
             }
         },
     ) {
         Note("${MenuFormat.dayLong(res, s.meal.date)} · ${MenuFormat.mealName(res, s.meal.meal)}")
         error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
         FamilyMealCard(s.shown, s.context)
-        conflictTexts(MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor), s).forEach { MfpBanner(it, tone = MfpTone.Warning) }
+        // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
+        // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
+        val allergens = MenuRules.conflicts(s.info, s.restrictions, MenuFormat::restrictionFor).filterIsInstance<MenuRules.Conflict.Allergen>()
+        conflictTexts(allergens, s).forEach { MfpBanner("$it.", tone = MfpTone.Warning, icon = MenuIcons.Warning) }
         Panel(stringResource(R.string.menu_servings)) {
             PanelHeading(stringResource(R.string.menu_servings))
-            s.context.members.forEach { m ->
+            // mfp-nutri-fields: one column on the phone, two from 600 dp, 16 apart.
+            val field: @Composable (com.myfamilypal.feature.menu.domain.Member, Modifier) -> Unit = { m, mod ->
                 val manual = s.meal.servings.firstOrNull { it.memberId == m.memberId }?.manual == true
                 MfpField(
-                    label = m.displayName,
+                    label = MenuFormat.memberName(res, s.context.members, m.memberId, s.context.memberId),
                     value = s.texts[m.memberId].orEmpty(),
                     onValueChange = { vm.setServing(m.memberId, it) },
+                    modifier = mod,
                     kind = MfpFieldKind.Decimal,
                     help = if (manual) stringResource(R.string.menu_manual_serving) else null,
                     error = if (parsed[m.memberId] == null) stringResource(R.string.menu_servings_hint) else null,
                 )
             }
+            val columns = if (mfpCompactWindow()) 1 else 2
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                s.context.members.chunked(columns).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        row.forEach { m -> field(m, Modifier.weight(1f)) }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
             Note(stringResource(R.string.menu_servings_hint))
         }
         Column(Modifier.fillMaxWidth()) {
-            SheetAction(MenuIcons.Swap, stringResource(R.string.menu_swap_recipe)) { vm.loadRecipes(); sheet = MealSheet.Swap }
-            SheetAction(MenuIcons.Copy, stringResource(R.string.menu_repeat_other_days)) { sheet = MealSheet.Repeat }
-            SheetAction(MenuIcons.Clear, stringResource(R.string.menu_leave_empty), vm::clear)
+            SheetAction(null, stringResource(R.string.menu_swap_recipe)) { vm.loadRecipes(); sheet = MealSheet.Swap }
+            SheetAction(null, stringResource(R.string.menu_repeat_other_days)) { sheet = MealSheet.Repeat }
+            SheetAction(null, stringResource(R.string.menu_leave_empty), vm::clear)
         }
     }
 
@@ -183,24 +209,24 @@ private fun SwapSheet(meal: Meal, vm: MenuMealViewModel, onClose: () -> Unit, on
     }
 }
 
-/** "Repetir o almoço de terça em": the other days of the week from today on (RF-ALI-CARDAPIO-010). */
+/** "Repetir o almoço de terça em": the other days of the week (RF-ALI-CARDAPIO-010), as the web. */
 @Composable
 private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: () -> Unit, onRepeat: (List<LocalDate>) -> Unit) {
     val res = LocalContext.current.resources
-    val days = MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { it != s.meal.date && !it.isBefore(s.today) }
+    val days = MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { it != s.meal.date }
     var picked by remember { mutableStateOf(listOf<LocalDate>()) }
     MfpSheet(
         onDismiss = onClose,
         title = stringResource(R.string.menu_repeat_meal_in, MenuFormat.mealInText(res, s.meal.meal), MenuFormat.weekdayInText(s.meal.date)),
         closeLabel = stringResource(R.string.common_close),
     ) {
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             days.forEach { d ->
                 MfpCheckbox(MenuFormat.dayLong(res, d), d in picked, { on -> picked = if (on) (picked + d).sorted() else picked - d })
             }
             val n = maxOf(1, picked.size)
             MfpButton(
-                stringResource(if (picked.size == 1) R.string.menu_repeat_in_days else R.string.menu_repeat_in_days_plural, n.toString()),
+                stringResource(if (picked.size <= 1) R.string.menu_repeat_in_days else R.string.menu_repeat_in_days_plural, n.toString()),
                 { onRepeat(picked) },
                 Modifier.fillMaxWidth(),
                 enabled = picked.isNotEmpty(),

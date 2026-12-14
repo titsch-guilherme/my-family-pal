@@ -20,7 +20,7 @@ import java.time.LocalDate
 /**
  * Native captures of Cardápio (module 02) on Android (ADR-0044): every state of the roteiro with the in-memory gateway
  * seeded as the prototype Cardapio (Guilherme, Marina and Lia; today 12 Dec 2026), inside the app frame with Alimentação
- * selected, in compact, medium, expanded and large, light and dark. The same states as the iOS MenuSnapshotTests.
+ * selected, in compact, medium and expanded (DEC-332), light and dark. The same states as the iOS MenuSnapshotTests.
  * Records build/outputs/roborazzi/and-<id>-<size>[-escuro].png with `-Proborazzi.test.record=true`.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
@@ -87,8 +87,8 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             interna("RF-ALI-CARDAPIO-004", "cardapio-refeicao") { meal(dia8, Meal.Lunch) },
             interna("RF-ALI-CARDAPIO-010", "cardapio-duplicar-refeicao") {
                 meal(dia8, Meal.Lunch)
-                click("Repetir em outros dias")
-                click("Domingo, 13")
+                clickInPlace("Repetir em outros dias")
+                click("Quinta, 10")
             },
             semana("RF-ALI-CARDAPIO-012", "cardapio-duplicar-semana") {
                 week(NEXT_WEEK)

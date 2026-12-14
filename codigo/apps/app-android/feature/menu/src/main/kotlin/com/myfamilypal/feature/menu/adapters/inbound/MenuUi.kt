@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -72,6 +73,10 @@ internal object MenuIcons {
     val Clear: ImageVector by lazy { mfpStrokeIcon("MenuClear", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Calendar: ImageVector by lazy { mfpStrokeIcon("MenuCalendar", "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4") }
     val Search: ImageVector by lazy { mfpStrokeIcon("MenuSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
+    /** Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`). */
+    val Warning: ImageVector by lazy { mfpStrokeIcon("MenuWarning", "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z") }
+    /** Clock of the past week banner (prototype Cardapio, `semanaPassada`). */
+    val Clock: ImageVector by lazy { mfpStrokeIcon("MenuClock", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
 }
 
 internal const val MENU_SPINNER_TAG = "menu-spinner"
@@ -88,29 +93,42 @@ internal fun MenuFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
-    Scaffold(
-        containerColor = MfpTheme.colors.bgApp,
-        topBar = {
-            MfpTopBar(
-                title = title,
-                overline = stringResource(R.string.nav_nutrition),
-                large = true,
-                onBack = if (back) navigator::back else null,
-                backLabel = stringResource(R.string.common_back),
-                actions = actions,
-            )
-        },
-        bottomBar = { dock?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
-    ) { padding ->
-        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
-            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            containerColor = MfpTheme.colors.bgApp,
+            topBar = {
+                // The bar lines up with the 720 dp reading column, as the prototype's top bar does on wide windows.
+                val barMargin = if (mfpCompactWindow()) 16.dp else 24.dp
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    MfpTopBar(
+                        title = title,
+                        overline = stringResource(R.string.nav_nutrition),
+                        large = true,
+                        onBack = if (back) navigator::back else null,
+                        backLabel = stringResource(R.string.common_back),
+                        actions = actions,
+                        modifier = Modifier.widthIn(max = 720.dp + barMargin * 2),
+                    )
+                }
+            },
+            bottomBar = { dock?.invoke() },
+            // With a dock the Snackbar sits above it; without one it floats over the content, as proto.css
+            // `.proto-snackbar` (84 dp from the bottom, 20 dp above the tab bar on the phone's root screens).
+            snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar) },
+        ) { padding ->
+            BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+                val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
+                }
             }
+        }
+        if (dock == null) {
+            val bottom = if (!back && mfpCompactWindow()) 20.dp else 84.dp
+            MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
         }
     }
 }
@@ -138,10 +156,14 @@ internal fun Note(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
 }
 
-/** Day group heading ("Hoje, sábado 12"): 14 sp 600, secondary. */
+/** Day group heading ("SÁBADO, 12 · HOJE", mfp-nutri-group): 12 sp 700 uppercase, 0.06 em tracking, secondary, 6 dp above. */
 @Composable
 internal fun GroupHeading(text: String) {
-    Text(text, Modifier.fillMaxWidth().padding(top = 4.dp).semantics { heading() }, color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    Text(
+        text.uppercase(),
+        Modifier.fillMaxWidth().padding(top = 6.dp).semantics { heading() },
+        color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
+    )
 }
 
 /** Surface block (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12; [label] names the region. */
@@ -159,7 +181,7 @@ internal fun Panel(label: String? = null, modifier: Modifier = Modifier, content
 
 @Composable
 internal fun PanelHeading(text: String) {
-    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, lineHeight = 20.8.sp, fontWeight = FontWeight.SemiBold)
 }
 
 /** Avatar tones in the family's order, as the prototype (G tone 1, M tone 2, L tone 4). */
@@ -201,7 +223,8 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
             val c = coverage.firstOrNull { it.memberId == m.memberId && it.date == date }
             val name = MenuFormat.memberName(res, context.members, m.memberId, context.memberId)
             if (c == null) {
-                Column(Modifier.testTag("coverage-${m.memberId}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // The note follows the row as its own line of the panel (prototype Cardapio, `semana`).
+                Column(Modifier.testTag("coverage-${m.memberId}").padding(top = 1.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     CoverageRow(name, stringResource(R.string.menu_no_target))
                     Note(stringResource(R.string.menu_no_target_note, m.displayName))
                 }
@@ -213,10 +236,10 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
                     c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) },
                 )
                 val met = MenuRules.isMet(c.kcal)
-                Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}").padding(top = 1.dp)) {
                     CoverageRow(name, stringResource(R.string.menu_coverage_percent, pct))
-                    MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
-                    if (macros.isNotEmpty()) Note(macros.joinToString(" · "))
+                    MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), Modifier.padding(top = 2.dp), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
+                    if (macros.isNotEmpty()) Note(macros.joinToString(" · "), Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -226,14 +249,14 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
 @Composable
 private fun CoverageRow(name: String, value: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(name, color = MfpTheme.colors.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Text(value, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+        Text(name, color = MfpTheme.colors.textPrimary, fontSize = 15.sp, lineHeight = 21.sp)
+        Text(value, color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 21.sp)
     }
 }
 
 @Composable
-internal fun SheetAction(icon: ImageVector, title: String, onClick: () -> Unit) {
-    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = MfpTheme.colors.textPrimary) }, onClick = onClick)
+internal fun SheetAction(icon: ImageVector?, title: String, onClick: () -> Unit) {
+    MfpListItem(title = title, leading = icon?.let { i -> { Icon(i, contentDescription = null, tint = MfpTheme.colors.textPrimary) } }, onClick = onClick)
 }
 
 /** Destination section selector (RN-APP-NAV-008), provided by the shell. */
@@ -286,4 +309,12 @@ internal fun commandErrorText(code: String): String = when (code) {
     "no-recipes" -> stringResource(R.string.menu_no_recipes_body)
     "meal-not-found", "menu-not-found" -> stringResource(R.string.menu_meal_not_found)
     else -> stringResource(R.string.menu_error_generic)
+}
+
+/** Lays the content out [by] higher and shorter at both ends: chips keep a 48 dp touch target around a 40 dp pill, and
+ * the prototype spaces the pills, not the targets. */
+internal fun Modifier.trimVertical(by: Dp): Modifier = layout { measurable, constraints ->
+    val px = by.roundToPx()
+    val p = measurable.measure(constraints)
+    layout(p.width, maxOf(0, p.height - 2 * px)) { p.place(0, -px) }
 }

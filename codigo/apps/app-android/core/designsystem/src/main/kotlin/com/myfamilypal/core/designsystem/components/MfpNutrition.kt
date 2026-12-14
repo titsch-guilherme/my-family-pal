@@ -563,7 +563,8 @@ fun MfpMealCard(
             }
         }
         if (servings.isNotEmpty()) {
-            FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // 10 above the chips, as the prototype Cardapio's MealCard (the chips sit 2 lower than a plain 8 gap).
+            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 servings.forEach { s ->
                     Row(
                         Modifier

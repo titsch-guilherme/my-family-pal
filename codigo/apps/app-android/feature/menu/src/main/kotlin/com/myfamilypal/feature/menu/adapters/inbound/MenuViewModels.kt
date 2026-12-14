@@ -402,7 +402,12 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     fun save() {
         val s = current() ?: return
-        if (s.invalid || !s.changed) return
+        if (s.invalid) return
+        // Nothing changed: saving just goes back, as the web.
+        if (!s.changed) {
+            emit(MenuEffect.Back)
+            return
+        }
         run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }) }) {
             changes.changed(MenuNotice.MealSaved)
             emit(MenuEffect.Back)
@@ -427,7 +432,7 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     }
 }
 
-/** Today's and tomorrow's meals of the family menu (prototype Cardapio, state hoje; RF-ALI-CARDAPIO-011). Read only. */
+/** Today's and tomorrow's meals of the family menu (prototype Cardapio, state hoje; RF-ALI-CARDAPIO-011). An adult opens a meal to adjust it. */
 @HiltViewModel
 class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: MenuChanges) : MenuBaseViewModel(useCases, changes) {
     data class Day(val date: LocalDate, val meals: List<MenuMeal>)
@@ -464,4 +469,6 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
     }
 
     fun openWeek() = emit(MenuEffect.Navigate(MfpRoute.Menu))
+
+    fun adjust(meal: MenuMeal) = emit(MenuEffect.Navigate(MfpRoute.MenuMeal(meal.date.toString(), meal.meal.wire)))
 }
