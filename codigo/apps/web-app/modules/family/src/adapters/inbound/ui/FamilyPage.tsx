@@ -4,11 +4,11 @@
 // the role or the state of the list (RF-IDF-SOBRE-001).
 
 import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
-import { publishDestinationBadge, routes } from '@mfp/web-navigation';
-import { useEffect, useState } from 'react';
+import { routes } from '@mfp/web-navigation';
+import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { badgeOf, failedInviteCount, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
 import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
@@ -62,15 +62,6 @@ function MemberRow(props: { readonly member: MemberItem; readonly viewer: Viewer
   );
 }
 
-/** Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos. */
-export function useFamilyBadge(invites: ReadonlyArray<PendingInvite> | undefined, isAdmin: boolean): void {
-  const count = invites ? failedInviteCount(invites, isAdmin) : undefined;
-  useEffect(() => {
-    if (count === undefined) return;
-    publishDestinationBadge('family', count > 0 ? { count, label: count === 1 ? t.family.badgeInviteFailedOne : t.family.badgeInviteFailedMany(String(count)) } : null);
-  }, [count]);
-}
-
 export function FamilyPage() {
   const context = useMyContext();
   const viewer = context.data ? viewerOf(context.data) : null;
@@ -92,7 +83,6 @@ export function FamilyPage() {
     refetchOpenProfiles();
     return data.refresh();
   };
-  useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
   usePrefetchLicenses();
 
   // About the app is bundled with the app: it opens while the family loads, fails or is offline (RF-IDF-SOBRE-002 C04).
