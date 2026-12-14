@@ -1,7 +1,7 @@
 // `mfp-<env>-svc-identidade-familia`: functions and routes of the identity service (ADR-0033) and its event flow
 // (03-cqrs-e-eventos): write table Stream -> EventBridge Pipe (outbox items only, enriched into the CloudEvent) ->
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
-import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
@@ -14,11 +14,10 @@ import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
-import { pseudonymSecretName } from '../data-stack.ts';
 import type { FlagsAccess } from '../flags-stack.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -63,10 +62,7 @@ export class IdentidadeFamiliaStack extends Stack {
     });
 
     // Command side: writes the aggregate and the outbox in one transaction; seals invite tokens with KMS (ADR-0041).
-    // HMAC key of actor_hash/family_hash (secret created by `mfp-<env>-data`, resolved by CloudFormation at deploy): the
-    // HTTP apps refuse to start in prod without it, and outside prod they would fall back to the development key that
-    // is published in the repository.
-    const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+    const pseudonym = pseudonymSecretAccess(this, config, props.key);
     // E2E test accounts (ADR-0066): never in prod (`validate` refuses the configuration; this is the second lock).
     const testAccounts = config.auth.testAccounts && config.name !== 'prod';
     const testAccountEnvironment: Record<string, string> = {};
@@ -109,7 +105,7 @@ export class IdentidadeFamiliaStack extends Stack {
     };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
       ...passwordEnvironment,
       ...testAccountEnvironment,
     });
@@ -125,18 +121,20 @@ export class IdentidadeFamiliaStack extends Stack {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
     }
     props.writeTable.grantReadWriteData(command);
+    pseudonym.grantRead(command);
     props.key.grantEncrypt(command);
 
     // Query side: reads its projections; opens invite tokens for "share again" (ADR-0041).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
       ...props.flags.variables,
     });
     // QRY-GetFeatureFlags evaluates the client flags of the catalog on the server (ADR-0013).
     props.flags.grantRead(query);
     props.readTable.grantReadData(query);
+    pseudonym.grantRead(query);
     props.key.grantDecrypt(query);
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
@@ -145,10 +143,11 @@ export class IdentidadeFamiliaStack extends Stack {
       serviceDist(SERVICE, 'query-side', 'projector'),
       'index.handler',
       // The projector logs `family_hash` too, so it needs the same HMAC key (refuses to start in prod without it).
-      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym },
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables },
       30,
     );
     props.readTable.grantReadWriteData(projector);
+    pseudonym.grantRead(projector);
     props.writeTable.grantReadData(projector);
 
     const { queue, dlq } = projectorQueue(this, prefix, projector);
@@ -209,10 +208,11 @@ export class IdentidadeFamiliaStack extends Stack {
         serviceDist(SERVICE, 'command-side', 'test-account-purge'),
         'index.handler',
         // Same configuration as the command function; the purge never signs, so it does not read the signing key.
-        { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment, ...testAccountEnvironment },
+        { TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables, ...passwordEnvironment, ...testAccountEnvironment },
         300,
       );
       props.writeTable.grantReadWriteData(purge);
+      pseudonym.grantRead(purge);
       props.key.grantEncrypt(purge);
       grantTestAccounts(purge);
       new events.Rule(this, 'TestAccountPurgeSchedule', {
