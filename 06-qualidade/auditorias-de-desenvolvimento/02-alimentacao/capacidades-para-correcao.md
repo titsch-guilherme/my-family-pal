@@ -1,6 +1,6 @@
 # Módulo 02: capacidades para corrigir depois da integração
 
-O módulo 02 entrou na `main` sem passar no G0 (DEC-280). As capacidades seguem uma por PR, cada uma com captura a 95% e G0 parcial, e a alimentação fica escondida no web-app de dev e de prod até a capacidade passar no próprio G0.
+O módulo 02 entrou na `main` sem passar no G0 (DEC-330). As capacidades seguem uma por PR, cada uma com captura a 95% e G0 parcial, e a alimentação fica escondida no web-app de dev e de prod até a capacidade passar no próprio G0.
 
 Fonte: auditoria de 2026-12-14 (`2026-12-13-auditoria-dev.json` e `aderencia-design.json`, SHA do PR 67). Aderência em tema claro, média das capturas de cada tamanho. O iOS não tem comparação nesta rodada: a última, antes das correções de hoje, deu média de 74% no celular. O web só tem comparação das capturas registradas no manifesto (catálogo de alimentos e restrições); a última rodada completa deu 75% no celular.
 

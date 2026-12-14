@@ -14,7 +14,7 @@ const outdirs: string[] = [];
 afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 const HIDDEN_IN_PROD = ['foods', 'recipes', 'menu', 'assistant'];
-// Module 02 entered main without its G0 (DEC-280): hidden in dev too until each capability passes its own G0.
+// Module 02 entered main without its G0 (DEC-330): hidden in dev too until each capability passes its own G0.
 const HIDDEN_IN_DEV = ['foods', 'recipes', 'menu'];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
