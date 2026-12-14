@@ -102,7 +102,8 @@ object LiveModule {
 
     @Provides
     @Singleton
-    fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache): SessionArchive = HttpSessionArchive(http, cache)
+    fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache, sessions: SessionProvider): SessionArchive =
+        HttpSessionArchive(http, cache) { sessions.session.value?.userId }
 
     /** Início (07): lê cada cartão do serviço dono por HTTP (RN-INI-RESUMO-009). */
     @Provides

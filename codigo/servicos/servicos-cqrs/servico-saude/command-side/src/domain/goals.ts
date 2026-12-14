@@ -343,10 +343,20 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
   if (patch.date !== undefined) notFutureDate(work, patch.date, '/date');
   const note = patch.note !== undefined ? noteOf(patch.note, '/note') : entry.note;
   const { note: _old, ...rest } = entry;
+  // RN-SAU-OBJETIVO-006: the initial value of a goal is corrected by editing its first entry (cr01 SAU-016).
+  const value = patch.value ?? entry.value;
+  if (value !== entry.value) {
+    for (const goal of work.all('GOAL', entry.memberId).filter((g) => g.initialEntryId === entryId)) {
+      if (goal.targetValue === value) throw invalid('target-equals-initial', 'O alvo precisa ser diferente do valor inicial.', '/value');
+      const next: Goal = { ...goal, initialValue: value, updatedAt: work.now };
+      work.put(next);
+      work.emit('GoalUpdated', { goalId: goal.id, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next) }, goal.memberId, goal.id);
+    }
+  }
   // Author and creation instant stay (RN-SAU-PROGRESSO-006); only the editor and the edit instant change.
   work.put({
     ...rest,
-    value: patch.value ?? entry.value,
+    value,
     date: patch.date ?? entry.date,
     ...(note ? { note } : {}),
     editedBy: actor.memberId,

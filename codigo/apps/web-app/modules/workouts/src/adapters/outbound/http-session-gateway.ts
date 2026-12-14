@@ -2,7 +2,9 @@
 // CMD-StartWorkoutSession, CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
 // CMD-DiscardWorkoutSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
 // (what the screen needs from the library). The exercise on screen and the rest are device state (localStorage):
-// the contract does not carry them (RF-SAU-EXECUCAO-009).
+// the contract does not carry them (RF-SAU-EXECUCAO-009). Nothing of the workout itself (sets, loads, notes) is kept in
+// the browser (RN-SAU-EXECUCAO-010, ADR-0038, cr01 SAU-007): the draft lives in the service, and the draft revision
+// comes from the service too (cr01 SAU-008).
 
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
@@ -35,6 +37,8 @@ interface WireSession {
   readonly note?: string;
   readonly recordedBy: string;
   readonly stale: boolean;
+  /** Draft revision kept by the service (cr01 SAU-008); absent in answers of an older service. */
+  readonly revision?: number;
 }
 interface WireExerciseDetail {
   readonly exerciseId: string;
@@ -55,12 +59,12 @@ interface WireSummary {
 const DEVICE_KEY = 'mfp.workouts.session.';
 const DEFAULT_REST = 90;
 
+/** What only the screen needs and the contract does not carry: never sets, loads or notes (cr01 SAU-007). */
 interface DeviceState {
   readonly revision: number;
   readonly current?: number;
   readonly rest?: ActiveSession['rest'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
-  readonly unsynced?: ActiveSession | null;
 }
 
 function readDevice(sessionId: string): DeviceState {
@@ -69,6 +73,13 @@ function readDevice(sessionId: string): DeviceState {
   } catch {
     return { revision: 1 };
   }
+}
+/** Sessions saved by an older build kept the whole session in `unsynced`: it is dropped (the draft is in the service). */
+function forgetLegacy(sessionId: string, state: DeviceState & { unsynced?: unknown }): DeviceState {
+  if (state.unsynced === undefined) return state;
+  const { unsynced: _dropped, ...rest } = state;
+  writeDevice(sessionId, rest);
+  return rest;
 }
 function writeDevice(sessionId: string, state: DeviceState | null): void {
   try {
@@ -93,7 +104,17 @@ const wireExercises = (s: ActiveSession) =>
     ...(e.skipped ? { skipped: true } : {}),
   }));
 
+const isStale = (e: unknown): boolean =>
+  typeof e === 'object' && e !== null && (e as { status?: number }).status === 409 && (e as { problem?: { code?: string } }).problem?.code === 'stale-draft';
+
 const isOffline = (e: unknown): boolean => e instanceof TypeError || (typeof e === 'object' && e !== null && (e as { status?: number }).status === 0);
+
+/** Runs [task] at the next `online` event of the page, once; a failure waits for the next one. */
+function retryWhenOnline(task: () => Promise<unknown>): void {
+  const target = globalThis as { addEventListener?: (type: string, fn: () => void, opts?: { once?: boolean }) => void };
+  if (!target.addEventListener) return;
+  target.addEventListener('online', () => void task().catch((e: unknown) => (isOffline(e) ? retryWhenOnline(task) : undefined)), { once: true });
+}
 
 export function createHttpSessionGateway(client: HttpClient, household: HttpHousehold): SessionGateway {
   // X-Time-Zone on every health call (DEC-120).
@@ -126,7 +147,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   }
 
   async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
-    const device = readDevice(w.sessionId);
+    const device = forgetLegacy(w.sessionId, readDevice(w.sessionId));
     const best = await bests(w.memberId, call);
     const exercises = await Promise.all(
       w.exercises.map(async (e, i): Promise<SessionExercise> => {
@@ -163,7 +184,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       ...(w.note ? { note: w.note } : {}),
       recordedBy: w.recordedBy,
       stale: w.stale,
-      revision: device.revision,
+      // The service's revision wins: another browser (or cleared storage) resumes without stale-draft (cr01 SAU-008).
+      revision: w.revision ?? device.revision,
       ...(device.current !== undefined ? { current: device.current } : {}),
       rest: device.rest ?? null,
     };
@@ -212,9 +234,21 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       return logged;
     },
     async saveDraft(session) {
-      const next = { ...session, revision: session.revision + 1 };
+      const draft = (revision: number) =>
+        send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}) });
+      let next = { ...session, revision: session.revision + 1 };
+      try {
+        await draft(next.revision);
+      } catch (e) {
+        if (!isStale(e)) throw e;
+        // Another tab or browser moved the draft on: read the service's revision and send this change once more.
+        const { session: current } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId: session.memberId });
+        if (!current || current.sessionId !== session.sessionId || current.revision === undefined) throw e;
+        next = { ...session, revision: current.revision + 1 };
+        await draft(next.revision);
+      }
+      // Only what the service took moves the revision on (cr01 SAU-008).
       remember(next);
-      await send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision: next.revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}) });
       return next;
     },
     async finishSession(session, options): Promise<FinishResult> {
@@ -238,7 +272,10 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false };
       } catch (e) {
         if (!isOffline(e)) throw e;
-        remember(session, { unsynced: { ...session, unsynced: true } });
+        // Nothing of the session goes to the browser's storage (cr01 SAU-007): the draft is in the service. While the
+        // page is open, the same Finish (idempotent by session) is sent again when the connection returns; if the
+        // page closes first, the session is resumed from the service and saved again.
+        retryWhenOnline(() => send('FinishWorkoutSession', body).then(() => writeDevice(session.sessionId, null)));
         return { next: null, offline: true };
       }
     },

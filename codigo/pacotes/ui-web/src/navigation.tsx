@@ -142,11 +142,13 @@ export function NavigationRail({ destinations, renderLink = anchor, label = 'Nav
       {header ? <div className="mfp-nav-rail__header">{header}</div> : null}
       {destinations.map((d) => {
         const link = renderLink(d, linkProps(d, 'mfp-nav-rail'));
-        if (!expanded || !d.current || !sections?.length) return link;
+        // Every destination sits in a fragment of its own, with or without sections: the link keeps its place in
+        // the tree when its destination opens, so it is not mounted again and keeps the keyboard focus.
+        const open = expanded && d.current && sections?.length ? sections : [];
         return (
           <Fragment key={d.id}>
             {link}
-            {sections.map((s) =>
+            {open.map((s) =>
               renderSectionLink(s, {
                 className: 'mfp-nav-rail__section',
                 href: s.href,

@@ -49,7 +49,8 @@ import Testing
         await w.uc.discard(s)
         #expect(await w.uc.ongoing(memberId: World.g) == nil)
         #expect(await w.gateway.finished.isEmpty)
-        #expect(await w.gateway.discarded == [s.id])
+        // A sessão nunca foi iniciada no serviço: o descarte não chama o serviço (cr01 SAU-011).
+        #expect(await w.gateway.discarded.isEmpty)
         #expect(try await w.uc.overview(memberId: nil).next?.workout?.name == "Puxar 1")
     }
 

@@ -1,0 +1,45 @@
+{
+  "body" : {
+    "exercises" : [
+      {
+        "exerciseId" : "barbell-bench-press",
+        "exerciseName" : "Supino reto com barra",
+        "restSeconds" : 90,
+        "sets" : [
+          {
+            "completedAt" : "2026-12-08T10:05:00.000Z",
+            "loadKg" : 60,
+            "reps" : 10,
+            "setIndex" : 0
+          },
+          {
+            "completedAt" : "2026-12-08T10:12:00.000Z",
+            "loadKg" : 62.5,
+            "reps" : 8,
+            "setIndex" : 2
+          }
+        ]
+      },
+      {
+        "exerciseId" : "plank",
+        "exerciseName" : "Prancha",
+        "restSeconds" : 60,
+        "sets" : [
+          {
+            "completedAt" : "2026-12-08T10:20:00.000Z",
+            "durationSeconds" : 45,
+            "setIndex" : 0
+          }
+        ]
+      }
+    ],
+    "finishedAt" : "2026-12-08T10:40:00.000Z",
+    "memberId" : "guilherme",
+    "sessionId" : "S-FIXTURE-IOS",
+    "startedAt" : "2026-12-08T10:00:00.000Z",
+    "workoutId" : null
+  },
+  "expect" : {
+    "setCount" : 3
+  }
+}

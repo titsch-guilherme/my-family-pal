@@ -312,8 +312,11 @@ struct World {
         lagging.reads = reads
         let useCases = FamilyUseCases(gateway: lagging)
         let model = MemberModel(memberId: "m-marina1", useCases: useCases, flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        // The waits pass at once and are written down: the test follows the reloads, not the clock.
+        let waits = Waits()
+        model.settleSleep = { await waits.add($0) }
         await model.refresh()
+        let start = await reads.count
         #expect(await model.changeRole(.admin))
         // A read that still has the old role is shown with the new one.
         await model.refresh()
@@ -324,11 +327,12 @@ struct World {
         await list.refresh()
         #expect(list.state.value?.members.first { $0.memberId == "m-marina1" }?.role == .admin)
         #expect(list.state.value?.family.adminMemberIds.contains("m-marina1") == true)
-        // The reloads after the write stop after the last wait, even with the read model still behind.
-        try await Task.sleep(for: .milliseconds(300))
-        let asked = await reads.count
-        try await Task.sleep(for: .milliseconds(150))
-        #expect(await reads.count == asked)
+        // The reloads after the write stop after the last wait, even with the read model still behind: the four
+        // waits of the backoff, one reload after each, and nothing after.
+        await model.settling?.value
+        #expect(await waits.all == [.seconds(1), .seconds(2), .seconds(4), .seconds(8)])
+        // Six reads since the write: one after each wait, the reload the test asked of the profile and the list's.
+        #expect(await reads.count == start + 6)
         #expect(w.flash.awaitingChanges)
         // The read model catches up: the read confirms the change and nothing is left waiting.
         let familyId = try #require(model.state.value?.data.viewer.familyId)
@@ -345,12 +349,14 @@ struct World {
         let reads = Counter()
         counting.reads = reads
         let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: counting), flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        let waits = Waits()
+        model.settleSleep = { await waits.add($0) }
         await model.refresh()
         let before = await reads.count
         #expect(await model.changeRole(.admin))
-        try await Task.sleep(for: .milliseconds(300))
+        await model.settling?.value
         // One reload after the first wait: it shows the role, so the three others never run.
+        #expect(await waits.all == [.seconds(1)])
         #expect(await reads.count == before + 1)
         #expect(!w.flash.awaitingChanges)
     }
@@ -365,11 +371,14 @@ struct World {
         var lagging = LaggingRenameGateway(base: w.gateway)
         lagging.lateConvert = late
         let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
-        model.settleDelays = Array(repeating: .milliseconds(50), count: 4)
+        // The first wait is held until the test has looked at the screen; the others pass at once.
+        let gate = Gate()
+        model.settleSleep = { _ in await gate.pass() }
         await model.refresh()
         await model.convertToAdult()
         #expect(model.state.value?.member.kind == .dependent)
-        for _ in 0..<100 where model.state.value?.member.kind != .adult { try await Task.sleep(for: .milliseconds(20)) }
+        await gate.open()
+        await model.settling?.value
         #expect(model.state.value?.member.kind == .adult)
     }
 
@@ -616,6 +625,27 @@ private actor LateCommand {
         if staleReads > 0 { staleReads -= 1; return }
         self.command = nil
         try? await command()
+    }
+}
+
+/// Writes down the waits between reloads, which pass at once.
+private actor Waits {
+    private(set) var all: [Duration] = []
+    func add(_ wait: Duration) { all.append(wait) }
+}
+
+/// Holds whoever passes until it is opened.
+private actor Gate {
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+    func pass() async {
+        if isOpen { return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
     }
 }
 
