@@ -145,7 +145,7 @@ class InvitesTest {
         vm.refreshOnReturn()
         runCurrent()
         assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.any { it.memberId == "m-marina1" })
-        advanceTimeBy(FamilyBaseViewModel.REFRESH_SETTLED_MS + 1)
+        advanceTimeBy(FamilyBaseViewModel.SETTLE_DELAYS_MS.take(2).sum() + 1)
         runCurrent()
         assertTrue(assertIs<Load.Ready<FamilyData>>(vm.state.value).value.members.none { it.memberId == "m-marina1" })
     }
