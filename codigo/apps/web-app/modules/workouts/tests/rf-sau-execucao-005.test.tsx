@@ -30,10 +30,18 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     // RN-SAU-TREINO-014: more primary muscles in common, then the same equipment, then the name; without the exercise
     // itself and the ones already in the session.
     expect(within(sheet).getByText('Mesmos músculos · costas e peito')).toBeTruthy();
-    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Crucifixo com halteres', 'Supino inclinado com halteres', 'Crucifixo no cabo']));
-    await click(/^Crucifixo com halteres/);
-    expect(await heading('Crucifixo com halteres')).toBeTruthy();
-    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'dumbbell-fly', swappedFrom: { exerciseName: 'Pullover com halter' } }));
+    // The catalog generated from the free-exercise-db (ADR-0074) brings more exercises with the same muscles and
+    // equipment, so the three suggestions are no longer the curated ones; the order rule is checked in exercises.test.
+    let first = '';
+    await waitFor(() => {
+      const titles = within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent ?? '');
+      expect(titles).toHaveLength(3);
+      expect(titles).not.toContain('Pullover com halter');
+      first = titles[0]!;
+    });
+    await click(new RegExp(`^${first.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    expect(await heading(first)).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseName: first, swappedFrom: { exerciseName: 'Pullover com halter' } }));
     expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3);
     expect(updateWorkout).not.toHaveBeenCalled();
   });
@@ -44,7 +52,11 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     await click('Buscar outro exercício');
     type('Buscar exercício', 'supino');
     // The search keeps the swap order: Supino inclinado (same equipment as the Pullover) before Supino reto.
-    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Supino inclinado com halteres', 'Supino reto com barra']));
+    await waitFor(() => {
+      const titles = within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent ?? '');
+      expect(titles.indexOf('Supino inclinado com halteres')).toBeGreaterThanOrEqual(0);
+      expect(titles.indexOf('Supino inclinado com halteres')).toBeLessThan(titles.indexOf('Supino reto com barra'));
+    });
     expect(within(sheet).getByText('Peito · tríceps, ombros · barra')).toBeTruthy();
   });
 
