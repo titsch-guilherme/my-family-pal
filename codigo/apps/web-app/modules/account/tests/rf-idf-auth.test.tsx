@@ -42,6 +42,8 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e criar conta' }));
     expect(await where()).toBe('/family/create');
     expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+    // "Criar sua família" is told the account was created on this visit, so it waits for a read model that is behind.
+    expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
   });
 
   it('[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir', async () => {

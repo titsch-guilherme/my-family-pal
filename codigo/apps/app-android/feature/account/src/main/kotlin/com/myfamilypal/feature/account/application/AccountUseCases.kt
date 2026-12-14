@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.account.application
 
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.NewAccount
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.account.domain.AccountRules
 import com.myfamilypal.feature.account.domain.StartDestination
@@ -23,16 +24,21 @@ class AccountUseCases(
     /**
      * RF-IDF-AUTH-011: cria a conta com a versão aceita. The command answers before GetMyContext sees the account, and
      * "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read model
-     * has the account, then go on anyway.
+     * has the account, then go on anyway, leaving word that the account exists ([NewAccount]).
      */
     suspend fun acceptTerms(): MfpResult<Unit> {
         val before = (gateway.getMyContext() as? MfpResult.Success)?.value
         val accepted = AccountRules.termsInForce(before)
         val r = gateway.registerUserAccount(accepted)
         if (r is MfpResult.Failure) return r
+        // Until a read shows the account, the next screen knows it exists and waits for it (see NewAccount).
+        NewAccount.awaitingRead = true
         for (pause in ACCOUNT_SETTLE_DELAYS_MS) {
             val now = gateway.getMyContext()
-            if (now is MfpResult.Success && now.value?.let { (it.termsAcceptedVersion ?: accepted) == accepted } == true) break
+            if (now is MfpResult.Success && now.value?.let { (it.termsAcceptedVersion ?: accepted) == accepted } == true) {
+                NewAccount.awaitingRead = false
+                break
+            }
             wait(pause)
         }
         return r

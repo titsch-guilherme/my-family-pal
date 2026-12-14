@@ -1,14 +1,14 @@
 // Create your family (RF-IDF-FAMILIA-001/-003, RF-IDF-AUTH-005/-008): for whoever signs in without a family and
 // without an invite. The field comes filled with "Família de {primeiro nome}"; empty name disables the button.
 
-import { Avatar, Banner, BrandLogo, Button, Dialog, EntryScreen, Field, ProgressBar } from '@mfp/ui';
+import { Avatar, Banner, BrandLogo, Button, Dialog, EmptyState, EntryScreen, Field, ProgressBar } from '@mfp/ui';
 import { useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { NAME_MAX_LENGTH, firstName, isValidName, normalizeName } from '../../../domain/family.ts';
-import { enterFamily, leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
+import { SETTLE_DELAYS_MS, enterFamily, leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from './texts.ts';
 
@@ -27,14 +27,52 @@ export function CreateFamilyPage() {
     if (name === null && context.data) setName(t.create.defaultName(first));
   }, [context.data, first, name]);
 
-  if (context.isPending) {
+  // The terms were accepted on this visit and the read model does not have the account yet: sending the person back
+  // to the terms left them there, with the account created and no notice (E2E journey 01 against dev, 2026-12-14:
+  // the projection took 9.5 s). The read is tried again with the settle waits, the screen loading; after the last
+  // one it is a failed load, with "Tentar de novo".
+  const accountCreated = (useLocation().state as { accountCreated?: boolean } | null)?.accountCreated === true;
+  const noAccount = problemCode(context.error) === 'account-not-registered';
+  const [waits, setWaits] = useState(0);
+  const refetch = context.refetch;
+  useEffect(() => {
+    if (!accountCreated || !noAccount || waits >= SETTLE_DELAYS_MS.length) return undefined;
+    const timer = setTimeout(() => {
+      void refetch().finally(() => setWaits((n) => n + 1));
+    }, SETTLE_DELAYS_MS[waits]);
+    return () => clearTimeout(timer);
+  }, [accountCreated, noAccount, waits, refetch]);
+  const waiting = accountCreated && noAccount && (waits < SETTLE_DELAYS_MS.length || context.isFetching);
+
+  if (context.isPending || waiting) {
     return (
       <EntryScreen top={<BrandLogo />}>
         <ProgressBar label={t.common.loading} />
       </EntryScreen>
     );
   }
-  if (problemCode(context.error) === 'account-not-registered') return <Navigate to={routes.account.terms()} replace />;
+  if (noAccount && accountCreated) {
+    return (
+      <EntryScreen top={<BrandLogo />}>
+        <EmptyState
+          role="alert"
+          tone="danger"
+          title={t.create.error}
+          actions={
+            <Button
+              onClick={() => {
+                setWaits(0);
+                void refetch();
+              }}
+            >
+              {t.common.retry}
+            </Button>
+          }
+        />
+      </EntryScreen>
+    );
+  }
+  if (noAccount) return <Navigate to={routes.account.terms()} replace />;
   if (context.data?.family && !submitted.current) return <Navigate to={routes.family.root()} replace />;
   const value = name ?? '';
 

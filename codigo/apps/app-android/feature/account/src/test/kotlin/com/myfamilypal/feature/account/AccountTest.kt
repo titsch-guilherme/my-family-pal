@@ -142,6 +142,21 @@ class AccountTest {
         assertIs<MfpResult.Success<Unit>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
         assertEquals(3, readsAfter)
         assertEquals(2, waits.size)
+        assertEquals(false, com.myfamilypal.core.common.NewAccount.awaitingRead)
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the read model took 9.5 s, longer than every wait here.
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 se a leitura nao alcanca a conta nas esperas, a tela seguinte fica sabendo que a conta existe`() = runTest(main.dispatcher) {
+        com.myfamilypal.core.common.NewAccount.awaitingRead = false
+        val never = object : AccountGateway {
+            override suspend fun getMyContext(): MfpResult<AccountContext?> = MfpResult.Success(null)
+            override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit)
+            override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        assertIs<MfpResult.Success<Unit>>(AccountUseCases(never) { }.acceptTerms())
+        assertEquals(true, com.myfamilypal.core.common.NewAccount.awaitingRead)
+        com.myfamilypal.core.common.NewAccount.awaitingRead = false
     }
 
     @Test
