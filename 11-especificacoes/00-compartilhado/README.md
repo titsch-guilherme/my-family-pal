@@ -10,7 +10,7 @@ atualizado: 2026-12-14
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 00-compartilhado`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**47 specs** em 16 RFs, **41 prontas** para implementar (40 a atualizar, 6 a fazer, 1 em implementação).
+**47 specs** em 16 RFs, **41 prontas** para implementar (38 a atualizar, 5 a fazer, 4 em implementação).
 
 **Filas por componente:** [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -18,12 +18,12 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 
 | RF | Título | `and` | `ios` | `web` |
 |---|---|---|---|---|
-| [RF-APP-DADOS-001](dados-e-conexao/RF-APP-DADOS-001/README.md) | Abrir com o que está guardado e atualizar sozinho | [AT](dados-e-conexao/RF-APP-DADOS-001/app-android.md) | [AT](dados-e-conexao/RF-APP-DADOS-001/app-ios.md) | [EI](dados-e-conexao/RF-APP-DADOS-001/web-app.md) |
+| [RF-APP-DADOS-001](dados-e-conexao/RF-APP-DADOS-001/README.md) | Abrir com o que está guardado e atualizar sozinho | [EI](dados-e-conexao/RF-APP-DADOS-001/app-android.md) | [EI](dados-e-conexao/RF-APP-DADOS-001/app-ios.md) | [EI](dados-e-conexao/RF-APP-DADOS-001/web-app.md) |
 | [RF-APP-DADOS-002](dados-e-conexao/RF-APP-DADOS-002/README.md) | Puxar para atualizar | [AT](dados-e-conexao/RF-APP-DADOS-002/app-android.md) | [AT](dados-e-conexao/RF-APP-DADOS-002/app-ios.md) | [AT](dados-e-conexao/RF-APP-DADOS-002/web-app.md) |
 | [RF-APP-DADOS-003](dados-e-conexao/RF-APP-DADOS-003/README.md) | Sem conexão: a tela continua legível | [AT](dados-e-conexao/RF-APP-DADOS-003/app-android.md) | [AT](dados-e-conexao/RF-APP-DADOS-003/app-ios.md) | [AT](dados-e-conexao/RF-APP-DADOS-003/web-app.md) |
 | [RF-APP-DADOS-004](dados-e-conexao/RF-APP-DADOS-004/README.md) | Sem conexão: ações da família ficam indisponíveis | [AT](dados-e-conexao/RF-APP-DADOS-004/app-android.md) | [AT](dados-e-conexao/RF-APP-DADOS-004/app-ios.md) | [AT](dados-e-conexao/RF-APP-DADOS-004/web-app.md) |
 | [RF-APP-DADOS-005](dados-e-conexao/RF-APP-DADOS-005/README.md) | Preferências e trabalho em andamento sem conexão | [AF ⛔](dados-e-conexao/RF-APP-DADOS-005/app-android.md) | [AF ⛔](dados-e-conexao/RF-APP-DADOS-005/app-ios.md) | [AF ⛔](dados-e-conexao/RF-APP-DADOS-005/web-app.md) |
-| [RF-APP-DADOS-006](dados-e-conexao/RF-APP-DADOS-006/README.md) | Voltar de uma criação atualiza a tela de origem | [AF ⛔](dados-e-conexao/RF-APP-DADOS-006/app-android.md) | [AF ⛔](dados-e-conexao/RF-APP-DADOS-006/app-ios.md) | [AF ⛔](dados-e-conexao/RF-APP-DADOS-006/web-app.md) |
+| [RF-APP-DADOS-006](dados-e-conexao/RF-APP-DADOS-006/README.md) | Voltar de uma criação atualiza a tela de origem | [AF ⛔](dados-e-conexao/RF-APP-DADOS-006/app-android.md) | [EI ⛔](dados-e-conexao/RF-APP-DADOS-006/app-ios.md) | [AF ⛔](dados-e-conexao/RF-APP-DADOS-006/web-app.md) |
 | [RF-APP-NAV-001](navegacao-principal/RF-APP-NAV-001/README.md) | Destinos principais e ordem padrão | [AT](navegacao-principal/RF-APP-NAV-001/app-android.md) | [AT](navegacao-principal/RF-APP-NAV-001/app-ios.md) | [AT](navegacao-principal/RF-APP-NAV-001/web-app.md) |
 | [RF-APP-NAV-002](navegacao-principal/RF-APP-NAV-002/README.md) | Forma da navegação pela largura da janela | [AT](navegacao-principal/RF-APP-NAV-002/app-android.md) | [AT](navegacao-principal/RF-APP-NAV-002/app-ios.md) | [AT](navegacao-principal/RF-APP-NAV-002/web-app.md) |
 | [RF-APP-NAV-003](navegacao-principal/RF-APP-NAV-003/README.md) | Trocar de destino sem perder o lugar | [AT](navegacao-principal/RF-APP-NAV-003/app-android.md) | [AT](navegacao-principal/RF-APP-NAV-003/app-ios.md) | [AT](navegacao-principal/RF-APP-NAV-003/web-app.md) |

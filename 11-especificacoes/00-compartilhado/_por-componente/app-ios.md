@@ -38,12 +38,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/app-ios.md) | a atualizar | pronta |  |
+| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/app-ios.md) | em implementação | pronta | thread do lote 1 |
 | 2 | RF-APP-DADOS-002 | Puxar para atualizar | [spec](../dados-e-conexao/RF-APP-DADOS-002/app-ios.md) | a atualizar | pronta |  |
 | 3 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | [spec](../dados-e-conexao/RF-APP-DADOS-003/app-ios.md) | a atualizar | pronta |  |
 | 4 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | [spec](../dados-e-conexao/RF-APP-DADOS-004/app-ios.md) | a atualizar | pronta |  |
 | 5 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | [spec](../dados-e-conexao/RF-APP-DADOS-005/app-ios.md) | a fazer | bloqueada |  |
-| 6 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | [spec](../dados-e-conexao/RF-APP-DADOS-006/app-ios.md) | a fazer | bloqueada |  |
+| 6 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | [spec](../dados-e-conexao/RF-APP-DADOS-006/app-ios.md) | em implementação | bloqueada | thread do lote 1 |
 | 7 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/app-ios.md) | a atualizar | pronta |  |
 | 8 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/app-ios.md) | a atualizar | pronta |  |
 | 9 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/app-ios.md) | a atualizar | pronta |  |

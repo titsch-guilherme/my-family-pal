@@ -90,7 +90,7 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | DadosEConexao | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | DadosEConexao | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
-| DadosEConexao | `mfp-skeleton` | — | `MfpSkeleton` | falta |
+| DadosEConexao | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | DadosEConexao | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | DadosEConexao | `mfp-spinner` | — | `MfpSpinner` | ✓ |
 | DadosEConexao | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
