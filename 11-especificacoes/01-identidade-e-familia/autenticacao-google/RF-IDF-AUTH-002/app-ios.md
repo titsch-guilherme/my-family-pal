@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 7fd796313cc93c9a
-atualizado: 2026-12-13
+base: 6b58743baaa8ca7a
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-AUTH-002 · app-ios — Tela de introdução
@@ -26,8 +26,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Login |
-| Componentes do design system em `3-aprovado` | ✅ | 2 componentes |
+| Telas em `3-aprovado` | ✅ | Login, LoginComSenha |
+| Componentes do design system em `3-aprovado` | ✅ | 3 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-entrada |
 
 **Pronta.**
@@ -48,6 +48,7 @@ Sem contrato próprio. Matriz: —.
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md) | `primeiro`, `comFamilia`, `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` | compact, medium, expanded, large | [Login.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html) | 3-aprovado |
+| [LoginComSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/README.md) | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` | compact, medium, expanded, large | [LoginComSenha.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/LoginComSenha.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -55,6 +56,7 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|
 | Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
 | Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
 
 **Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
 
@@ -64,6 +66,12 @@ Sem contrato próprio. Matriz: —.
 | Login | `mfp-button` | `block`, `google`, `lg` | `MfpButton` | ✓ |
 | Login | `mfp-link` | — | `MfpLink` | falta |
 | Login | `mfp-spinner` | — | `MfpSpinner` | falta |
+| LoginComSenha | `mfp-banner` | `danger`, `info`, `success`, `warning` | `MfpBanner` | ✓ |
+| LoginComSenha | `mfp-button` | `block`, `google`, `lg`, `outline` | `MfpButton` | ✓ |
+| LoginComSenha | `mfp-field` | `error` | `MfpField` | ✓ |
+| LoginComSenha | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| LoginComSenha | `mfp-link` | — | `MfpLink` | falta |
+| LoginComSenha | `mfp-spinner` | — | `MfpSpinner` | falta |
 
 Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -73,6 +81,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Login: `.login-hint`: margin 0
 - Login: `.login-lockup` (min-width: 840px): gap 16px
 - Login: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
+- LoginComSenha: `.login-lockup`: gap 12px
+- LoginComSenha: `.login-hint`: margin 0
+- LoginComSenha: `.login-or`: margin 0 · gap 12px
+- LoginComSenha: `.login-or::before, .login-or::after`: height 1px
+- LoginComSenha: `.login-lockup` (min-width: 840px): gap 16px
+- LoginComSenha: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
 
@@ -91,6 +105,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-229** (2026-12-13): O formulário de e-mail e senha é recurso de teste da build de dev: usa componentes aprovados e textos do catálogo (`intro.test*`), mas **não tem estado no protótipo** da tela `Login` e não entra na comparação de aderência _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -137,8 +152,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-AUTH-008` | `28ce40c144227371` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` |
+| Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
 <!-- gerado:fim -->
 
@@ -159,3 +176,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | status em implementação → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-AUTH-001` (bd6e07f9→495e82f7) |
+| 2026-12-14 | base alterada | Componente `Field` (novo); Tela `identidade-e-familia/LoginComSenha` (novo) |
