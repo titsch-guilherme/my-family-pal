@@ -61,4 +61,68 @@ enum A {
     static var profileEmail: String { pick("E-mail", "Email") }
     static var profileFamily: String { pick("Família", "Family") }
     static var profileGoogleAccount: String { pick("Conta Google", "Google account") }
+    static var passwordOr: String { pick("ou", "or") }
+    static var passwordSignInWithEmail: String { pick("Entrar com e-mail", "Sign in with e-mail") }
+    static var passwordNoAccount: String { pick("Ainda não tem conta?", "No account yet?") }
+    static var passwordCreateAccount: String { pick("Criar conta", "Create account") }
+    static var passwordEmail: String { pick("E-mail", "E-mail") }
+    static var passwordPassword: String { pick("Senha", "Password") }
+    static var passwordShowPassword: String { pick("Mostrar senha", "Show password") }
+    static var passwordHidePassword: String { pick("Ocultar senha", "Hide password") }
+    static var passwordForgot: String { pick("Esqueci minha senha", "Forgot my password") }
+    static var passwordSignIn: String { pick("Entrar", "Sign in") }
+    static var passwordSigningIn: String { pick("Entrando…", "Signing in…") }
+    static var passwordWrongCredentials: String { pick("E-mail ou senha incorretos.", "Incorrect e-mail or password.") }
+    static var passwordLocked: String { pick("Muitas tentativas. Espere alguns minutos e tente de novo, ou use \"Esqueci minha senha\".", "Too many attempts. Wait a few minutes and try again, or use \"Forgot my password\".") }
+    static var passwordEmailRequired: String { pick("Informe o e-mail.", "Enter your e-mail.") }
+    static var passwordPasswordRequired: String { pick("Informe a senha.", "Enter your password.") }
+    static var passwordEmailInvalid: String { pick("Informe um e-mail válido.", "Enter a valid e-mail.") }
+    static var passwordPasswordCreated: String { pick("Senha criada. Entre com a nova senha.", "Password created. Sign in with your new password.") }
+    static var passwordCreateTitle: String { pick("Criar conta", "Create account") }
+    static var passwordCreateIntro: String { pick("Use seu nome e um e-mail que você consegue abrir: vamos mandar um código.", "Use your name and an e-mail you can open: we will send you a code.") }
+    static var passwordName: String { pick("Nome", "Name") }
+    static var passwordPasswordHelp: String { pick("De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.", "10 to 64 characters. A phrase you can remember works well.") }
+    static var passwordPasswordLength: String { pick("Use de 10 a 64 caracteres.", "Use 10 to 64 characters.") }
+    static var passwordPasswordEqualsEmail: String { pick("Escolha uma senha diferente do seu e-mail.", "Choose a password different from your e-mail.") }
+    static var passwordPasswordCommon: String { pick("Essa senha é muito comum. Escolha outra.", "This password is too common. Choose another one.") }
+    static var passwordCreating: String { pick("Criando conta…", "Creating account…") }
+    static var passwordHaveAccount: String { pick("Já tem conta?", "Already have an account?") }
+    static var passwordTooMany: String { pick("Muitas tentativas. Espere alguns minutos e tente de novo.", "Too many attempts. Wait a few minutes and try again.") }
+    static var passwordConfirmTitle: String { pick("Confirme seu e-mail", "Confirm your e-mail") }
+    static func passwordCodeSent(_ email: String) -> String { pick("Enviamos um código de 6 dígitos para \(email).", "We sent a 6-digit code to \(email).") }
+    static var passwordCode: String { pick("Código", "Code") }
+    static var passwordCodeHelp: String { pick("Confira a caixa de entrada e o spam.", "Check your inbox and spam folder.") }
+    static var passwordConfirm: String { pick("Confirmar", "Confirm") }
+    static var passwordConfirming: String { pick("Confirmando…", "Confirming…") }
+    static var passwordCodeWrong: String { pick("Código incorreto. Confira o e-mail e tente de novo.", "Incorrect code. Check the e-mail and try again.") }
+    static var passwordCodeExpired: String { pick("Este código venceu. Peça um novo.", "This code expired. Ask for a new one.") }
+    static var passwordResend: String { pick("Reenviar código", "Resend code") }
+    static func passwordResendIn(_ time: String) -> String { pick("Reenviar em \(time)", "Resend in \(time)") }
+    static var passwordResent: String { pick("Enviamos um novo código.", "We sent a new code.") }
+    static var passwordForgotTitle: String { pick("Esqueci minha senha", "Forgot my password") }
+    static var passwordForgotIntro: String { pick("Informe o e-mail da sua conta para receber um código.", "Enter the e-mail of your account to get a code.") }
+    static var passwordSendCode: String { pick("Enviar código", "Send code") }
+    static var passwordSending: String { pick("Enviando…", "Sending…") }
+    static var passwordForgotSent: String { pick("Se houver uma conta com este e-mail, enviamos um código.", "If there is an account with this e-mail, we sent a code.") }
+    static var passwordNewPasswordTitle: String { pick("Criar nova senha", "Create a new password") }
+    static var passwordNewPassword: String { pick("Nova senha", "New password") }
+    static var passwordSaveNewPassword: String { pick("Salvar nova senha", "Save new password") }
+    static var passwordDevRestricted: String { pick("Este ambiente é só para convidados.", "This environment is for invited people only.") }
+    static var passwordChangeTitle: String { pick("Trocar senha", "Change password") }
+    static var passwordChangeIntro: String { pick("Você continua conectado aqui. Saímos da sua conta nos outros aparelhos.", "You stay signed in here. We sign you out on your other devices.") }
+    static var passwordCurrentPassword: String { pick("Senha atual", "Current password") }
+    static var passwordCurrentWrong: String { pick("Senha atual incorreta.", "Incorrect current password.") }
+    static var passwordSave: String { pick("Salvar", "Save") }
+    static var passwordSaving: String { pick("Salvando…", "Saving…") }
+    static var passwordChanged: String { pick("Senha trocada. Saímos da sua conta nos outros aparelhos.", "Password changed. We signed you out on your other devices.") }
+    static var passwordProfileItem: String { pick("Trocar senha", "Change password") }
+    static var passwordNameRequired: String { pick("Informe seu nome.", "Enter your name.") }
+    static var passwordCreateFailed: String { pick("Não foi possível criar a conta. Tente de novo.", "Could not create the account. Try again.") }
+    static var passwordSendFailed: String { pick("Não foi possível enviar o código. Tente de novo.", "Could not send the code. Try again.") }
+    static func passwordAcceptTerms(_ terms: String, _ privacy: String) -> String { pick("Li e aceito os \(terms) e a \(privacy).", "I have read and accept the \(terms) and the \(privacy).") }
+    static var passwordCreateWithEmail: String { pick("Criar conta com e-mail", "Create account with e-mail") }
+    static var passwordLengthOk: String { pick("De 10 a 64 caracteres · tamanho certo", "10 to 64 characters · right length") }
+    static func passwordLengthMissing(_ count: String) -> String { pick("De 10 a 64 caracteres · faltam \(count)", "10 to 64 characters · \(count) to go") }
+    static func passwordInviteSignIn(_ inviter: String) -> String { pick("Entre para aceitar o convite de \(inviter).", "Sign in to accept \(inviter)'s invite.") }
+    static var passwordInviteAccept: String { pick("Entrar com e-mail e aceitar", "Sign in with e-mail and accept") }
 }

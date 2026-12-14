@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Introdução e login</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.pw-head { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.pw-back { align-self: flex-start; }
+.pw-center { margin: 0; text-align: center; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+        <div class="proto-entry__top">
+          <div class="pw-head">
+            <a class="mfp-icon-button mfp-icon-button--outline pw-back" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+            <div><h1 class="mfp-text-h1" style="margin:0">Esqueci minha senha</h1><p class="mfp-text-body mfp-text-secondary" style="margin-top:10px">Informe o e-mail da sua conta para receber um código.</p></div>
+          </div>
+          <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-4);margin-top:var(--mfp-space-5)">
+<sc-if value="{{tooMany}}"><div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Muitas tentativas. Espere alguns minutos e tente de novo.</p></div></div></sc-if>
+<sc-if value="{{netError}}"><div class="mfp-banner mfp-banner--danger" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não foi possível enviar o código. Tente de novo.</p></div></div></sc-if>
+<div class="mfp-field {{emailClass}}"><label class="mfp-field__label" for="email">E-mail</label><input class="mfp-field__input" id="email" type="email" value="{{emailValue}}" autocomplete="username" aria-invalid="{{emailInvalid}}" aria-describedby="email-h"><sc-if value="{{emailBad}}"><p class="mfp-field__error" id="email-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Informe um e-mail válido.</p></sc-if></div>
+          </div>
+        </div>
+        <div class="proto-entry__bottom">
+<sc-if value="{{mainBusy}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" aria-busy="true"><span class="mfp-spinner" aria-hidden="true"></span>Enviando…</button></sc-if><sc-if value="{{mainIdle}}"><a class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href="{{mainHref}}">Enviar código</a></sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const defs = [["preenchido", "Padrão · e-mail preenchido (→ código e nova senha; igual exista ou não a conta)"], ["enviando", "Enviando"], ["emailInvalido", "E-mail inválido"], ["limite", "Limite de códigos"], ["erroRede", "Falha de rede"]];
+    const s = st.state || q.get('state') || defs[0][0];
+    const v = {
+      emailBad: s === 'emailInvalido',
+      emailClass: ((s === 'emailInvalido')) ? 'mfp-field--error' : '',
+      emailInvalid: String((s === 'emailInvalido')),
+      emailHelp: !((s === 'emailInvalido')),
+      tooMany: s === 'limite',
+      netError: s === 'erroRede',
+      emailValue: s === 'emailInvalido' ? 'ana.lima@exemplo' : 'ana.lima@exemplo.com',
+      mainBusy: s === 'enviando',
+      mainIdle: !(s === 'enviando'),
+      mainHref: keep('../CodigoEmail/CodigoEmail.dc.html?state=novaSenha'),
+    };
+    return Object.assign({
+      theme, themes, size, sizes, state: s,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: ({})[s] || '',
+      backHref: keep('../LoginComSenha/LoginComSenha.dc.html')
+    }, v);
+  }
+}
+</script>
+</body>
+</html>

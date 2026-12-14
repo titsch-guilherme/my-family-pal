@@ -327,4 +327,6 @@
     <string name="about_faq_more">Didn\'t find what you were looking for?</string>
     <string name="about_faq_ask_assistant">Ask the assistant</string>
     <string name="about_faq_contact">Email support@my-family-pal.com</string>
+
+    <string name="family_meta_adult_password">E-mail and password · %1$s</string>
 </resources>

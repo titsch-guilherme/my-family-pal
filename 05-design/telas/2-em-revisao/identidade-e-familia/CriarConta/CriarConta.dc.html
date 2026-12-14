@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Introdução e login</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.pw-head { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.pw-back { align-self: flex-start; }
+.pw-center { margin: 0; text-align: center; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+    <div class="proto-entry">
+      <div class="proto-entry__art"><div class="proto-art"><svg viewBox="0 0 480 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="a" x="0" y="-28" width="200" height="212" rx="28"/><rect class="b" x="208" y="16" width="128" height="128" rx="64"/><rect class="c" x="344" y="0" width="136" height="176" rx="28"/><rect class="n" x="0" y="192" width="200" height="108" rx="28"/><rect class="e" x="208" y="152" width="272" height="148" rx="28"/><g class="d"><circle cx="240" cy="184" r="12"/><circle cx="272" cy="184" r="12"/><circle cx="304" cy="184" r="12"/><circle cx="336" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="400" cy="184" r="12"/><circle cx="432" cy="184" r="12"/><circle cx="240" cy="216" r="12"/><circle cx="272" cy="216" r="12"/><circle cx="304" cy="216" r="12"/><circle cx="336" cy="216" r="12"/><circle cx="368" cy="216" r="12"/><circle cx="400" cy="216" r="12"/><circle cx="432" cy="216" r="12"/><circle cx="240" cy="248" r="12"/><circle cx="272" cy="248" r="12"/><circle cx="304" cy="248" r="12"/><circle cx="336" cy="248" r="12"/><circle cx="368" cy="248" r="12"/><circle cx="400" cy="248" r="12"/><circle cx="432" cy="248" r="12"/></g></svg></div></div>
+      <div class="proto-entry__pane">
+        <div class="proto-entry__top">
+          <div class="pw-head">
+            <a class="mfp-icon-button mfp-icon-button--outline pw-back" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+            <div><h1 class="mfp-text-h1" style="margin:0">Criar conta</h1><p class="mfp-text-body mfp-text-secondary" style="margin-top:10px">Use seu nome e um e-mail que você consegue abrir: vamos mandar um código.</p></div>
+          </div>
+          <div class="mfp-stack" style="--mfp-stack-gap:var(--mfp-space-4);margin-top:var(--mfp-space-5)">
+<sc-if value="{{tooMany}}"><div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Muitas tentativas. Espere alguns minutos e tente de novo.</p></div></div></sc-if>
+<sc-if value="{{netError}}"><div class="mfp-banner mfp-banner--danger" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Não foi possível criar a conta. Tente de novo.</p></div></div></sc-if>
+<sc-if value="{{devOnly}}"><div class="mfp-banner mfp-banner--warning" role="alert"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Ambiente restrito</p><p class="mfp-banner__body">Este ambiente é só para convidados.</p></div></div></sc-if>
+<div class="mfp-field {{nomeClass}}"><label class="mfp-field__label" for="nome">Nome</label><input class="mfp-field__input" id="nome" type="text" value="{{nomeValue}}" autocomplete="name" maxlength="60" aria-invalid="{{nomeInvalid}}" aria-describedby="nome-h"><sc-if value="{{nomeEmpty}}"><p class="mfp-field__error" id="nome-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Informe seu nome.</p></sc-if></div>
+<div class="mfp-field {{emailClass}}"><label class="mfp-field__label" for="email">E-mail</label><input class="mfp-field__input" id="email" type="email" value="{{emailValue}}" autocomplete="email" aria-invalid="{{emailInvalid}}" aria-describedby="email-h"><sc-if value="{{emailBad}}"><p class="mfp-field__error" id="email-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Informe um e-mail válido.</p></sc-if><sc-if value="{{emailEmpty}}"><p class="mfp-field__error" id="email-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Informe o e-mail.</p></sc-if></div>
+<div class="mfp-field {{senhaClass}}"><label class="mfp-field__label" for="senha">Senha</label><div class="mfp-field__control"><input class="mfp-field__input" id="senha" type="password" value="{{senhaValue}}" autocomplete="new-password" aria-invalid="{{senhaInvalid}}" aria-describedby="senha-h"><button type="button" class="mfp-icon-button mfp-field__trailing" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><sc-if value="{{senhaHelp}}"><p class="mfp-field__help" id="senha-h">{{senhaHelpText}}</p></sc-if><sc-if value="{{pwLength}}"><p class="mfp-field__error" id="senha-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Use de 10 a 64 caracteres.</p></sc-if><sc-if value="{{pwEmail}}"><p class="mfp-field__error" id="senha-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Escolha uma senha diferente do seu e-mail.</p></sc-if><sc-if value="{{pwCommon}}"><p class="mfp-field__error" id="senha-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Essa senha é muito comum. Escolha outra.</p></sc-if></div>
+<label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" id="aceite" checked="{{accepted}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Li e aceito os <a class="mfp-link" href="#">Termos de Uso</a> e a <a class="mfp-link" href="#">Política de Privacidade</a>.</span></span></label>
+          </div>
+        </div>
+        <div class="proto-entry__bottom">
+<sc-if value="{{noAccept}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" disabled>Criar conta</button></sc-if><sc-if value="{{hasAccept}}"><sc-if value="{{mainBusy}}"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" aria-busy="true"><span class="mfp-spinner" aria-hidden="true"></span>Criando conta…</button></sc-if><sc-if value="{{mainIdle}}"><a class="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href="{{mainHref}}">Criar conta</a></sc-if></sc-if><p class="mfp-text-body-sm mfp-text-secondary pw-center">Já tem conta? <a class="mfp-link" href="{{signInHref}}">Entrar</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const defs = [["preenchido", "Padrão · preenchido (→ código; igual se o e-mail já tiver conta, RN-IDF-SENHA-003)"], ["vazio", "Campos vazios"], ["semAceite", "Termos não aceitos (botão desabilitado)"], ["digitando", "Indicação de tamanho ao digitar (RF-IDF-SENHA-005)"], ["criando", "Criando conta"], ["emailInvalido", "E-mail inválido"], ["senhaCurta", "Senha fora do tamanho (RF-IDF-SENHA-005 C01)"], ["senhaIgualEmail", "Senha igual ao e-mail (C03)"], ["senhaComum", "Senha comum (C04)"], ["limite", "Limite de códigos (RN-IDF-SENHA-008)"], ["erroRede", "Falha de rede"], ["devRestrito", "Ambiente dev · e-mail não convidado (C09)"]];
+    const s = st.state || q.get('state') || defs[0][0];
+    const v = {
+      nomeEmpty: s === 'vazio',
+      nomeClass: ((s === 'vazio')) ? 'mfp-field--error' : '',
+      nomeInvalid: String((s === 'vazio')),
+      nomeHelp: !((s === 'vazio')),
+      emailBad: s === 'emailInvalido',
+      emailEmpty: s === 'vazio',
+      emailClass: ((s === 'emailInvalido') || (s === 'vazio')) ? 'mfp-field--error' : '',
+      emailInvalid: String((s === 'emailInvalido') || (s === 'vazio')),
+      emailHelp: !((s === 'emailInvalido') || (s === 'vazio')),
+      pwLength: s === 'senhaCurta',
+      pwEmail: s === 'senhaIgualEmail',
+      pwCommon: s === 'senhaComum',
+      senhaClass: ((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')) ? 'mfp-field--error' : '',
+      senhaInvalid: String((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
+      senhaHelp: !((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
+      tooMany: s === 'limite',
+      netError: s === 'erroRede',
+      devOnly: s === 'devRestrito',
+      accepted: s !== 'semAceite' && s !== 'vazio',
+      senhaHelpText: s === 'digitando' ? 'De 10 a 64 caracteres · faltam 3' : (s === 'preenchido' ? 'De 10 a 64 caracteres · tamanho certo' : 'De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.'),
+      nomeValue: s === 'vazio' ? '' : 'Ana Lima',
+      emailValue: s === 'vazio' ? '' : (s === 'emailInvalido' ? 'ana.lima@exemplo' : 'ana.lima@exemplo.com'),
+      senhaValue: s === 'vazio' ? '' : (['senhaCurta', 'digitando'].includes(s) ? '•••••••' : (s === 'senhaIgualEmail' ? 'ana.lima@exemplo.com' : '••••••••••••')),
+      mainBusy: s === 'criando',
+      mainIdle: !(s === 'criando'),
+      mainHref: keep('../CodigoEmail/CodigoEmail.dc.html'),
+      signInHref: keep('../LoginComSenha/LoginComSenha.dc.html'),
+      noAccept: s === 'semAceite' || s === 'vazio',
+      hasAccept: !(s === 'semAceite' || s === 'vazio'),
+    };
+    return Object.assign({
+      theme, themes, size, sizes, state: s,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: ({})[s] || '',
+      backHref: keep('../LoginComSenha/LoginComSenha.dc.html')
+    }, v);
+  }
+}
+</script>
+</body>
+</html>

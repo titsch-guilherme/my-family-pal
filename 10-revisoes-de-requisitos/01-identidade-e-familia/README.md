@@ -16,30 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:49:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:10:34. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**54 de 63 RFs prontos para desenvolvimento (85.7%)**; 7 artefatos bloqueando.
+**35 de 63 RFs prontos para desenvolvimento (55.6%)**; 13 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 63 | 63 | 0 |
-| Pergunta em aberto | 21 | 21 | 0 |
+| Requisito | 63 | 61 | 0 |
+| Pergunta em aberto | 24 | 21 | 0 |
 | ADR | 20 | 20 | 0 |
 | Componente | 18 | 18 | 0 |
-| Tela | 14 | 14 | 0 |
+| Tela | 19 | 12 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (8 RF)
-- Schemas JSON dos contratos em `codigo/contratos/<servico>/` — ausentes (4 RF)
-- CMD-ChangePassword (fora do catálogo) — ausente (2 RF)
-- CMD-ConfirmPasswordReset (fora do catálogo) — ausente (2 RF)
-- CMD-SignUpWithPassword (fora do catálogo) — ausente (2 RF)
-- Casos de teste de RF-IDF-SENHA-006 — incoerentes com os cenários (1 RF)
-- Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
+- Tela PerfilAdulto — alterada depois da aprovação (10 RF)
+- Tela LoginComSenha — em revisão (9 RF)
+- Tela AceitarConvite — alterada depois da aprovação (8 RF)
+- Tela CodigoEmail — em revisão (4 RF)
+- IDF-P-22 — Os textos dos e-mails do login por e-mail e senha (código de confirmação, código de nova s — a confirmar (3 RF)
+- IDF-P-23 — O limite de 5 códigos por e-mail por hora vale também para "Reenviar código" e "Esqueci mi — a confirmar (3 RF)
+- Tela CriarConta — em revisão (3 RF)
+- Tela TrocarSenha — em revisão (2 RF)
+- IDF-P-24 — O risco RISCO-029 (com o toggle desligado, a resposta ao login por senha revela se o e-mai — a confirmar (1 RF)
+- RF-IDF-SENHA-006 — Bloqueio por tentativas — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -53,6 +56,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
