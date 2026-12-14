@@ -17,7 +17,7 @@ export type Notice =
 export interface NoticeFacts {
   /** `undefined`: not known (the source failed or is not for this member). */
   readonly failedInvites?: readonly FailedInvite[];
-  /** This week's menu: `null` none, `undefined` not known. */
+  /** This week's menu: `null` none, `undefined` not known or the Menu is not launched here (no menu notices). */
   readonly menu?: { readonly menuId: string; readonly status: 'draft' | 'approved' } | null;
   readonly weekStart: string;
 }

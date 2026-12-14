@@ -28,7 +28,16 @@ const usePreferences = () => useSyncExternalStore(subscribeMemberPreferences, ge
 
 const KEY = 'home';
 
-export function useHomeData(now: Date, assistantLaunched: boolean) {
+/** What the Home may show here: a module hidden in the environment (DEC-330) is neither read nor shown. */
+export interface HomeLaunched {
+  readonly assistant: boolean;
+  readonly menu: boolean;
+  readonly recipes: boolean;
+  readonly workouts: boolean;
+}
+
+export function useHomeData(now: Date, launched: HomeLaunched) {
+  const assistantLaunched = launched.assistant;
   const gateway = useHomeGateway();
   const prefs = usePreferences();
 
@@ -45,7 +54,7 @@ export function useHomeData(now: Date, assistantLaunched: boolean) {
 
   const menus = useQuery({
     queryKey: [KEY, 'menus', familyId, weeks.join()],
-    enabled: !!familyId,
+    enabled: !!familyId && launched.menu,
     queryFn: ({ signal }) => Promise.all(weeks.map(async (w) => [w, await gateway.weekMenu(familyId!, w, { signal })] as const)),
   });
   const invites = useQuery({
@@ -55,18 +64,18 @@ export function useHomeData(now: Date, assistantLaunched: boolean) {
   });
   const plan = useQuery({
     queryKey: [KEY, 'workout-plan', familyId, memberId],
-    enabled: !!familyId && !!memberId,
+    enabled: !!familyId && !!memberId && launched.workouts,
     queryFn: ({ signal }) => gateway.workoutPlan(familyId!, memberId!, { signal }),
   });
   const stepsDismissed = prefs.preferences.firstStepsDismissed?.value === true;
   const steps = useQuery({
-    queryKey: [KEY, 'first-steps', familyId, memberId, isAdmin],
+    queryKey: [KEY, 'first-steps', familyId, memberId, isAdmin, launched.recipes, launched.workouts],
     enabled: !!familyId && !!memberId && !stepsDismissed,
     queryFn: async ({ signal }) => {
       const [otherMembers, recipes, ownWorkouts, ownConversations] = await Promise.all([
         isAdmin ? gateway.otherMembers(familyId!, memberId!, { signal }) : Promise.resolve(undefined),
-        gateway.recipes(familyId!, { signal }),
-        gateway.ownWorkouts(familyId!, memberId!, { signal }),
+        launched.recipes ? gateway.recipes(familyId!, { signal }) : Promise.resolve(undefined),
+        launched.workouts ? gateway.ownWorkouts(familyId!, memberId!, { signal }) : Promise.resolve(undefined),
         gateway.ownConversations({ signal }),
       ]);
       return { otherMembers, recipes, ownWorkouts, ownConversations };
@@ -77,17 +86,21 @@ export function useHomeData(now: Date, assistantLaunched: boolean) {
   const menuOfWeek = menus.data?.find(([w]) => w === thisWeek)?.[1];
   const notices = useMemo(
     () =>
-      menus.data === undefined || (isAdmin && invites.data === undefined)
+      (launched.menu && menus.data === undefined) || (isAdmin && invites.data === undefined)
         ? undefined
-        : noticeStack({ ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), menu: menuOfWeek ?? null, weekStart: thisWeek }, dismissed),
-    [menus.data, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
+        : noticeStack(
+            { ...(isAdmin && invites.data ? { failedInvites: invites.data } : {}), ...(launched.menu ? { menu: menuOfWeek ?? null } : {}), weekStart: thisWeek },
+            dismissed,
+          ),
+    [launched.menu, menus.data, invites.data, isAdmin, menuOfWeek, thisWeek, dismissed],
   );
-  const meal = menus.data ? nextMeal(menus.data.map(([, m]) => m), now) : undefined;
-  const workout = plan.data ? nextWorkout(plan.data, now) : undefined;
+  // `null`: no card (nothing next, or the module is not launched here); `undefined`: still loading.
+  const meal = !launched.menu ? null : menus.data ? nextMeal(menus.data.map(([, m]) => m), now) : undefined;
+  const workout = !launched.workouts ? null : plan.data ? nextWorkout(plan.data, now) : undefined;
   const stepList = stepsDismissed
     ? null
     : steps.data
-      ? firstSteps({ isAdmin, assistantLaunched, ...withoutUndefined(steps.data) }, false)
+      ? firstSteps({ isAdmin, assistantLaunched, recipesLaunched: launched.recipes, workoutsLaunched: launched.workouts, ...withoutUndefined(steps.data) }, false)
       : undefined;
 
   return {

@@ -279,3 +279,29 @@ describe('RF-INI-RESUMO-008 Layout por tamanho de tela', () => {
     expect(grid.className).toBe('ini-grid');
   });
 });
+
+describe('RF-INI-RESUMO-006 Módulo escondido no ambiente (DEC-330)', () => {
+  const withoutNutrition = { launched: ['home', 'health', 'assistant', 'family'] as const, sections: ['health/workouts', 'health/goals', 'health/measurements'] };
+
+  it('[RF-INI-RESUMO-006] C01 Alimentação escondida: sem cartão de refeição, sem aviso de cardápio e sem consultar o cardápio', async () => {
+    const weekMenu = vi.fn(async () => null);
+    await renderHome({ gateway: { weekMenu }, navigation: { ...withoutNutrition, launched: [...withoutNutrition.launched] } });
+    await screen.findByText('Treino A — Peito e tríceps');
+    expect(screen.getByText('O convite para Ana não foi entregue')).toBeTruthy();
+    expect(screen.queryByText('Salada de grão-de-bico')).toBeNull();
+    expect(screen.queryByText(/cardápio/i)).toBeNull();
+    expect(screen.queryByText('1 de 2')).toBeNull();
+    expect(weekMenu).not.toHaveBeenCalled();
+  });
+
+  it('[RF-INI-RESUMO-006] C01 Alimentação escondida: o passo da receita não aparece', async () => {
+    const recipes = vi.fn(async () => 0);
+    await renderHome({
+      gateway: { otherMembers: async () => 0, recipes, ownWorkouts: async () => 0, ownConversations: async () => 0 },
+      navigation: { ...withoutNutrition, launched: [...withoutNutrition.launched] },
+    });
+    const card = (await screen.findByRole('heading', { name: 'Primeiros passos' })).closest('section')!;
+    expect(within(card).getAllByRole('link').map((a) => a.textContent)).toEqual(['Adicionar membros', 'Cadastrar o primeiro treino', 'Falar com o assistente']);
+    expect(recipes).not.toHaveBeenCalled();
+  });
+});

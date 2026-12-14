@@ -43,6 +43,8 @@ const listeners = new Set<() => void>();
 let state: PreferencesState = { preferences: EMPTY, pending: false, loaded: false };
 let backend: PreferencesBackend | null = null;
 let queued: PreferencesUpdate | null = null;
+/** The update on its way to the service (not in `queued` while the request runs). */
+let sending: PreferencesUpdate | null = null;
 let flushing: Promise<void> | null = null;
 let clock: () => Date = () => new Date();
 
@@ -93,16 +95,22 @@ async function flush(): Promise<void> {
   if (flushing) return flushing;
   flushing = (async () => {
     while (backend && queued) {
-      const sending = queued;
+      const source = backend;
+      const update = queued;
+      sending = update;
       queued = null;
       try {
-        await backend.save(sending);
+        await source.save(update);
       } catch {
-        // Offline or the service failed: keep it for the next connection (ADR-0042).
-        queued = joinUpdates(sending, queued ?? {});
-        emit({ ...state, pending: true });
+        // Offline or the service failed: keep it for the next connection (ADR-0042), unless the session changed
+        // meanwhile (another member's changes never go with this session).
+        if (backend === source) queued = joinUpdates(update, queued ?? {});
+        emit({ ...state, pending: backend === source || !!queued });
         return;
+      } finally {
+        sending = null;
       }
+      if (backend !== source) return;
     }
     emit({ ...state, pending: false });
   })().finally(() => {
@@ -147,10 +155,14 @@ export function updateMemberPreferences(change: {
 
 /** Reads the service and keeps, per field, what is newer than this tab's (the tab's unsent changes stay on top). */
 export async function refreshMemberPreferences(): Promise<void> {
-  if (!backend) return;
-  const remote = await backend.load();
-  const merged = queued ? applyUpdate(remote, queued) : remote;
-  emit({ ...state, preferences: applyUpdate(merged, toUpdate(state.preferences)), loaded: true });
+  const source = backend;
+  if (!source) return;
+  const remote = await source.load();
+  if (backend !== source) return; // the session changed while reading
+  // This device's changes stay on top: the unsent ones, the one on its way and what is already applied here.
+  let merged = remote;
+  for (const local of [sending, queued, toUpdate(state.preferences)]) if (local) merged = applyUpdate(merged, local);
+  emit({ ...state, preferences: merged, loaded: true });
   if (queued) void flush();
 }
 
@@ -158,6 +170,7 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
   ...(p.navigationOrder ? { navigationOrder: p.navigationOrder } : {}),
   ...(p.homeShortcuts ? { homeShortcuts: p.homeShortcuts } : {}),
   ...(p.firstStepsDismissed ? { firstStepsDismissed: p.firstStepsDismissed } : {}),
+  ...(p.dismissedNotices.length ? { notices: p.dismissedNotices.map((n) => ({ key: n.key, dismissed: true, updatedAt: n.dismissedAt })) } : {}),
 });
 
 /**
@@ -165,13 +178,16 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
  * disconnects and forgets the preferences (sign out: they belong to the account).
  */
 export function configureMemberPreferences(next: PreferencesBackend | null, options: { readonly now?: () => Date } = {}): void {
+  const changed = next !== backend;
   backend = next;
   if (options.now) clock = options.now;
-  if (!next) {
+  // Another session (sign-out, or one account straight to another): forget the previous member's preferences and
+  // whatever of theirs was waiting to be sent.
+  if (changed) {
     queued = null;
     emit({ preferences: EMPTY, pending: false, loaded: false });
-    return;
   }
+  if (!next) return;
   void refreshMemberPreferences().catch(() => undefined);
 }
 

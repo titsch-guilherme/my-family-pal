@@ -85,4 +85,36 @@ describe('ADR-0070 preferências do membro no web-app', () => {
     configureMemberPreferences(null);
     expect(getMemberPreferences().preferences).toEqual({ dismissedNotices: [] });
   });
+
+  it('[RF-INI-RESUMO-002] C05 um aviso dispensado durante o envio não volta com a leitura do serviço', async () => {
+    let release: () => void = () => undefined;
+    const backend: PreferencesBackend = {
+      load: async () => ({ dismissedNotices: [] }),
+      save: () => new Promise<void>((r) => (release = r)),
+    };
+    configureMemberPreferences(backend, { now: () => at(5) });
+    await tick();
+    updateMemberPreferences({ dismissNotice: 'failed-invite:I-ANA' });
+    await tick();
+    const { refreshMemberPreferences } = await import('../src/index.ts');
+    await refreshMemberPreferences(); // the service does not have it yet
+    expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:I-ANA']);
+    release();
+    await tick();
+  });
+
+  it('[RF-APP-NAV-010] C08 ao trocar de conta, o que esperava envio não vai com a sessão da outra', async () => {
+    const a = fakeBackend();
+    const b = fakeBackend();
+    configureMemberPreferences(a.backend, { now: () => at(6) });
+    await tick();
+    a.setOnline(false);
+    updateMemberPreferences({ homeShortcuts: ['assistant'] });
+    await tick();
+    configureMemberPreferences(b.backend); // straight to another account
+    await tick();
+    await retryMemberPreferences();
+    expect(b.saved).toEqual([]);
+    expect(getMemberPreferences().preferences.homeShortcuts).toBeUndefined();
+  });
 });

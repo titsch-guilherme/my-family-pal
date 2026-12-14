@@ -64,7 +64,7 @@ export function AppLayout() {
 
   useEffect(() => setMoreOpen(false), [pathname]);
 
-  const mainNavigation = useMemo<MainNavigationValue>(() => ({ launched: destinations.map((d) => d.id), shortcuts }), [destinations, shortcuts]);
+  const mainNavigation = useMemo<MainNavigationValue>(() => ({ launched: destinations.map((d) => d.id), sections: destinations.flatMap((d) => d.sections.map((s) => `${d.id}/${s.id}`)), shortcuts }), [destinations, shortcuts]);
 
   const sectionsValue = useMemo<DestinationSectionsValue | null>(
     () =>

@@ -126,6 +126,11 @@ export function DestinationSectionNav(props: { readonly className?: string }) {
 export interface MainNavigationValue {
   /** Destinations launched in this environment, in member order (RN-APP-NAV-002, RN-INI-RESUMO-006). */
   readonly launched: readonly DestinationId[];
+  /**
+   * Sections launched here (`nutrition/menu`, `health/workouts`). A module hidden in the environment (`hiddenModules`,
+   * DEC-330) takes its section out; `undefined` = every section of the launched destinations.
+   */
+  readonly sections?: readonly string[];
   /** Home shortcuts to show (RN-INI-ATALHO-001, -003, -004). */
   readonly shortcuts: readonly ShortcutOption[];
 }

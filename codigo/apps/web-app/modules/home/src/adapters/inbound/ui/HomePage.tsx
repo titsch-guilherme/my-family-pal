@@ -18,7 +18,7 @@ import {
 import { routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
 import { weekStartOf } from '../../../domain/calendar.ts';
 import { firstName, greetingPeriod } from '../../../domain/greeting.ts';
@@ -26,7 +26,7 @@ import type { MealSlot } from '../../../domain/meals.ts';
 import type { NextWorkout } from '../../../domain/next-workout.ts';
 import type { Notice } from '../../../domain/notices.ts';
 import type { FirstStepId } from '../../../domain/first-steps.ts';
-import { useHomeData, useNow } from './home-state.ts';
+import { useHomeData, useNow, type HomeLaunched } from './home-state.ts';
 import { t } from './texts.ts';
 import './home.css';
 
@@ -172,9 +172,14 @@ function NoticeCard(props: { readonly notices: readonly Notice[]; readonly onlin
 export function HomePage() {
   const now = useNow();
   const navigation = useMainNavigation();
-  const launched = navigation?.launched;
-  const assistantLaunched = !launched || launched.includes('assistant');
-  const data = useHomeData(now, assistantLaunched);
+  const launched = useMemo((): HomeLaunched => {
+    const ids = navigation?.launched;
+    const sections = navigation?.sections;
+    const on = (destination: string, section: string) => (!ids || ids.includes(destination as never)) && (!sections || sections.includes(`${destination}/${section}`));
+    return { assistant: !ids || ids.includes('assistant'), menu: on('nutrition', 'menu'), recipes: on('nutrition', 'recipes'), workouts: on('health', 'workouts') };
+  }, [navigation?.launched, navigation?.sections]);
+  const assistantLaunched = launched.assistant;
+  const data = useHomeData(now, launched);
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
 
