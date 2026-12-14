@@ -13,6 +13,7 @@ public struct GoalsModule: Sendable {
 
     @MainActor public func makeRootView(section: GoalsRootView.Section = .goals, sectionNav: AnyView = AnyView(EmptyView()),
                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        GoalsRootView(useCases: useCases, section: section, sectionNav: sectionNav, onDepthChange: onDepthChange)
+        GoalsRootView(useCases: useCases, section: section, session: GoalsSession(destination: .shared), sectionNav: sectionNav,
+                      onDepthChange: onDepthChange)
     }
 }

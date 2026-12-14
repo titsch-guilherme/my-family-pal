@@ -106,15 +106,15 @@ enum RFmt {
         return base + food.measures + universal.filter { !base.contains($0) }
     }
 
-    private static func shortMonth(_ date: Date) -> String {
+    private static func longMonth(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = locale
         f.timeZone = TimeZone(identifier: "UTC")
-        f.dateFormat = "MMM"
-        return f.string(from: date).replacingOccurrences(of: ".", with: "")
+        f.dateFormat = "LLLL"
+        return f.string(from: date)
     }
 
-    /// "7 a 13 dez", or "30 nov a 6 dez"; several weeks joined as a list.
+    /// "7 a 13 de dezembro", or "30 de novembro a 6 de dezembro" (as the prototype); several weeks joined as a list.
     static func weeksText(_ weekStarts: [String]) -> String {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "UTC")!
@@ -127,8 +127,8 @@ enum RFmt {
             let end = cal.date(byAdding: .day, value: 6, to: start)!
             let s = cal.component(.day, from: start), e = cal.component(.day, from: end)
             return cal.component(.month, from: start) == cal.component(.month, from: end)
-                ? T.menuRangeShortSameMonth(String(s), String(e), shortMonth(end))
-                : T.menuRangeShortTwoMonths(String(s), shortMonth(start), String(e), shortMonth(end))
+                ? T.menuRangeSameMonth(String(s), String(e), longMonth(end))
+                : T.menuRangeTwoMonths(String(s), longMonth(start), String(e), longMonth(end))
         })
     }
 }

@@ -89,6 +89,16 @@ public enum NavigationForm: Sendable, Equatable {
     }
 }
 
+/// Member whose data the sections of a destination show (RN-APP-NAV-008): chosen in one section, it follows the person
+/// to the others (Treinos · Objetivos · Medidas). `nil` is the signed-in member. The ended session clears it, so the
+/// next account on the device starts on its own data.
+@MainActor @Observable
+public final class DestinationMember {
+    public static let shared = DestinationMember()
+    public var memberId: String?
+    public init() {}
+}
+
 /// Attention badge on a destination (RF-APP-NAV-006): items that failed and need action, with the screen reader text.
 public struct DestinationBadge: Sendable, Hashable {
     public let count: Int

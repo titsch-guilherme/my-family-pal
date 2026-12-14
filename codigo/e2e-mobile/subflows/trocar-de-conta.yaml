@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: sair da conta atual e entrar com outra
+---
+# DE: nome da conta atual na lista da Família. EMAIL e SENHA: a conta que entra. Termina na área principal.
+- runFlow:
+    file: sair-da-conta.yaml
+    env:
+      NOME: ${DE}
+- runFlow:
+    file: entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${EMAIL}
+      SENHA: ${SENHA}

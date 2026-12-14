@@ -18,7 +18,9 @@ import UIKit
     private func lista(_ id: String, _ m: RecipesListModel, notice: RecipesNotice? = nil) async throws {
         try await Captura.gravar(id, moldura: .destino, secao: 2) {
             let _ = { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }()
+            // Each render shows the notice again: without the Snackbar's slide, so the capture never takes it halfway.
             RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
+                .transaction { $0.disablesAnimations = true }
         }
     }
 
@@ -55,6 +57,8 @@ import UIKit
         m.openSearch()
         await m.search("coco")
         if let f = m.foods?.value?.first(where: { $0.name == "Leite de coco" }) { await m.chooseFood(f.foodId) }
+        // As the prototype and the web route: "Quanto?" filled with 200 (DEC-331).
+        m.quantity?.text = "200"
         try await formulario("receitas-ingrediente", m)
     }
 

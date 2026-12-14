@@ -110,6 +110,17 @@ export function usePendingInvites(familyId: string | undefined, isAdmin: boolean
   });
 }
 
+/**
+ * Reads again the profile open beside the list. On the wide window the refresh button sits on the list, and the
+ * profile is another query: without this the list said "linked" while the open profile kept the old state.
+ */
+export function useRefetchOpenProfiles(familyId: string | undefined) {
+  const client = useQueryClient();
+  return useCallback(() => {
+    if (familyId) void client.invalidateQueries({ queryKey: [...familyKeys.all, familyId, 'profile'] });
+  }, [client, familyId]);
+}
+
 export function useMemberProfile(familyId: string | undefined, memberId: string) {
   const { queries } = useFamilyUseCases();
   const client = useQueryClient();

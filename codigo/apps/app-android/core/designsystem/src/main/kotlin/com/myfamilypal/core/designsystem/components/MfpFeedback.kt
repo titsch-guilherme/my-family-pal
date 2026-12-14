@@ -334,8 +334,14 @@ fun MfpField(
     imeAction: ImeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Default,
     /** Label only for screen readers (mfp-field `hideLabel`: a search field whose placeholder says what it is). */
     hideLabel: Boolean = false,
+    /**
+     * A choice field (`select.mfp-field__input`): read-only text that opens the options elsewhere, drawn as an editable
+     * field (surface and control border), not as the dimmed read-only one.
+     */
+    select: Boolean = false,
 ) {
     val c = MfpTheme.colors
+    val dimmed = readOnly && !select
     Column(modifier.fillMaxWidth()) {
         if (!hideLabel) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
@@ -343,11 +349,11 @@ fun MfpField(
         }
         val interaction = remember { MutableInteractionSource() }
         val fieldColors = OutlinedTextFieldDefaults.colors(
-            unfocusedContainerColor = if (readOnly) c.bgSubtle else c.bgSurface,
+            unfocusedContainerColor = if (dimmed) c.bgSubtle else c.bgSurface,
             focusedContainerColor = c.bgSurface,
             disabledContainerColor = c.bgSubtle,
             errorContainerColor = c.bgSurface,
-            unfocusedBorderColor = if (readOnly) c.borderDefault else c.borderControl,
+            unfocusedBorderColor = if (dimmed) c.borderDefault else c.borderControl,
             focusedBorderColor = c.borderFocus,
             disabledBorderColor = c.borderStrong,
             errorBorderColor = c.dangerFg,

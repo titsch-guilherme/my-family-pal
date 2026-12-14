@@ -87,31 +87,37 @@ private struct RecipeFormStep: View {
     let snackbar: MfpSnackbarCenter
     let onBack: () -> Void
     let save: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let form = state.form
-        RecipesPage(title: title, onBack: onBack, snackbar: snackbar) {
-            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        RecipesPage(title: title, onBack: onBack, snackbar: snackbar, spacing: MfpSpace.s3) {
+            // The banners sit above the form's stack, 16 pt from it (the page gap), not the 12 of the fields.
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger).padding(.bottom, 4) }
             // RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version.
-            if !state.menuWeeks.isEmpty { MfpBanner(T.recipesInMenuEditNote(RFmt.weeksText(state.menuWeeks)), tone: .info) }
+            if !state.menuWeeks.isEmpty { MfpBanner(T.recipesInMenuEditNote(RFmt.weeksText(state.menuWeeks)), tone: .info).padding(.bottom, 4) }
             MfpField(T.nutritionName, text: binding(\.name), error: shown(.name), kind: .name, maxLength: 80)
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                Text(T.recipesMealsQuestion).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textPrimary)
+                // sx-fieldset: the legend in the field label style; the 44 pt checkbox rows start 5 pt higher than 8 below it.
+                Text(T.recipesMealsQuestion).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).padding(.bottom, -5)
                 ForEach(MealGroup.allCases, id: \.self) { g in
                     MfpCheckbox(RFmt.groupName(g), isOn: Binding(get: { form.groups.contains(g) }, set: { _ in model.toggleGroup(g) }))
                 }
                 let mealsError = shown(.meals)
-                Text(mealsError ?? T.recipesMealsHint).font(MfpFont.sans(13, .footnote))
+                // mfp-field__help: 400 12/1.45.
+                Text(mealsError ?? T.recipesMealsHint).font(MfpFont.sans(12, .caption)).mfpLineHeight(1.45, size: 12)
                     .foregroundStyle(mealsError != nil ? MfpColor.dangerFg : MfpColor.textSecondary)
             }
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
+            // `.sx-fields`: stacked on the phone, side by side (16 apart) from 600 pt.
+            let fields = sizeClass == .regular ? AnyLayout(HStackLayout(alignment: .top, spacing: MfpSpace.s4)) : AnyLayout(VStackLayout(spacing: MfpSpace.s4))
+            fields {
                 MfpField(T.recipesYieldField, text: binding(\.servings), error: shown(.servings), kind: .integer).frame(maxWidth: .infinity)
                 MfpField(T.recipesPrepTime, text: binding(\.prepMinutes), error: shown(.prepMinutes), optionalLabel: T.nutritionOptional,
                          kind: .integer, unit: "min").frame(maxWidth: .infinity)
             }
             GroupHeading(T.recipesIngredients)
             if !form.ingredients.isEmpty {
-                VStack(spacing: 0) {
+                VStack(spacing: MfpSpace.s2) {
                     ForEach(form.ingredients) { i in IngredientRow(ingredient: i) { Task { await model.editIngredient(i) } } }
                 }
             }
@@ -123,11 +129,10 @@ private struct RecipeFormStep: View {
             MfpField(T.recipesInstructions, text: binding(\.instructions), placeholder: T.recipesInstructionsPlaceholder,
                      optionalLabel: T.nutritionOptional, kind: .longText, maxLength: 4000)
         } dock: {
+            // `.sx-dock`: only the save button (back leaves the form); from 600 pt at the end, at least 280 wide.
             MfpActionDock {
-                HStack(spacing: MfpSpace.s2) {
-                    MfpButton(T.commonCancel, variant: .text, fullWidth: false, action: onBack)
-                    MfpButton(model.recipeId != nil ? T.recipesSaveChanges : T.recipesSave, busy: model.busy, action: save)
-                }
+                MfpButton(model.recipeId != nil ? T.recipesSaveChanges : T.recipesSave, busy: model.busy, large: true, action: save)
+                    .frame(minWidth: sizeClass == .regular ? 280 : nil)
             }
         }
     }
@@ -178,26 +183,32 @@ private struct IngredientQuantityStep: View {
     let editing: RecipeIngredient?
     let snackbar: MfpSnackbarCenter
     @State private var picking = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let title = editing?.name ?? T.recipesIngredient
         if let q = model.quantity {
             let unit = RFmt.unit(q.food.liquid)
-            RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar) {
+            RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar, spacing: MfpSpace.s3) {
                 MfpFoodItem(q.food.name, meta: foodLine(family: q.food.family, amount: "100 \(unit)", kcal: q.food.per100.kcal),
                             macros: foodMacros(q.food.per100), badges: q.food.verified ? [(.verified, T.foodsVerified)] : [])
                 if q.duplicate { MfpBanner(T.recipesDuplicateIngredient, tone: .danger) }
+                // `.sx-qty`: 120 pt for the amount, the measure takes the rest, 12 apart.
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
                     MfpField(T.addFoodHowMuch, text: Binding(get: { model.quantity?.text ?? "" }, set: { model.quantity?.text = $0 }),
-                             error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(maxWidth: .infinity)
+                             error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: 120)
                     PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { picking = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }
             } dock: {
                 MfpActionDock {
-                    HStack(spacing: MfpSpace.s2) {
-                        if editing != nil { MfpButton(T.recipesRemoveIngredient, variant: .text, fullWidth: false) { model.removeIngredient() } }
-                        MfpButton(editing != nil ? T.recipesSaveChanges : T.nutritionAdd) { model.doneIngredient() }
+                    if editing != nil {
+                        HStack(spacing: MfpSpace.s2) {
+                            MfpButton(T.recipesRemoveIngredient, variant: .text, fullWidth: false) { model.removeIngredient() }
+                            MfpButton(T.recipesSaveChanges) { model.doneIngredient() }
+                        }
+                    } else {
+                        MfpButton(T.nutritionAdd, large: true) { model.doneIngredient() }.frame(minWidth: sizeClass == .regular ? 280 : nil)
                     }
                 }
             }

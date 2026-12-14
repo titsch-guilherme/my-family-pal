@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Observation
 
 // Estado de tela (UDF) de Objetivos, Medidas/Progresso e Avaliação corporal. Os modelos não têm texto: a tela
@@ -32,7 +33,11 @@ public enum GoalsFlashEvent: Equatable, Sendable {
 public final class GoalsSession {
     public var memberId: String?
     public var flash: GoalsFlashEvent?
-    public init(memberId: String? = nil) { self.memberId = memberId }
+    /// Onde a escolha do membro é dividida com as outras seções de Saúde (RN-APP-NAV-008); `nil` fora delas.
+    public let destination: DestinationMember?
+    public init(memberId: String? = nil, destination: DestinationMember? = nil) {
+        self.memberId = memberId; self.destination = destination
+    }
 }
 
 private func asGoalsError(_ error: Error) -> GoalsError { error as? GoalsError ?? GoalsError(.network) }
@@ -50,9 +55,17 @@ public class GoalsActionModel {
 
     public var data: MemberHealth? { state.value }
 
+    /// The screen was loaded for one member and another one was chosen since, in another section of Saúde
+    /// (RN-APP-NAV-008): it has to load again when it shows.
+    public var showsAnotherMember: Bool {
+        guard let chosen = session.destination?.memberId ?? session.memberId, let shown = data?.member.memberId else { return false }
+        return chosen != shown
+    }
+
     public func refresh() async {
         do {
-            let d = try await useCases.load(memberId: session.memberId)
+            // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
+            let d = try await useCases.load(memberId: session.destination?.memberId ?? session.memberId)
             session.memberId = d.member.memberId
             state = .ready(d)
             didLoad(d)
@@ -66,6 +79,7 @@ public class GoalsActionModel {
     public func select(member: String) async {
         guard member != session.memberId else { return }
         session.memberId = member
+        session.destination?.memberId = member
         await refresh()
     }
 

@@ -155,11 +155,13 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
     service.resourceCountIs('AWS::Events::Rule', 1);
-    expect(JSON.stringify(service.toJSON())).not.toContain('cognito-idp:');
+    // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
+    const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
+    expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
     const variables = variablesOf(service, 'mfp-prod-identidade-familia-command');
     expect(variables.TEST_ACCOUNTS).toBeUndefined();
     expect(variables.TEST_ACCOUNT_KEY).toBeUndefined();
-    expect(variables.USER_POOL_ID).toBeUndefined();
+    expect(variables.TEST_ACCOUNT_KEY_SECRET_ID).toBeUndefined();
   });
 
   it('serves the public flags query in both environments', () => {
@@ -261,4 +263,32 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
       });
     }
   });
+});
+
+// Commands of e-mail and password sign-in in both environments (ADR-0071).
+describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () => {
+  for (const name of ['dev', 'prod'] as const) {
+    const { api, service } = synth(name);
+
+    it(`(RF-IDF-SENHA-001) ${name}: sign-up and the new password with the code are public routes; change password needs the JWT`, () => {
+      const routes = Object.values(api.findResources('AWS::ApiGatewayV2::Route')) as { Properties: { RouteKey: string; AuthorizationType?: string } }[];
+      for (const command of ['SignUpWithPassword', 'ConfirmPasswordReset']) {
+        const route = routes.find((r) => r.Properties.RouteKey === `POST /api/family/v1/commands/${command}`);
+        expect(route, command).toBeDefined();
+        expect(route?.Properties.AuthorizationType ?? 'NONE').toBe('NONE');
+      }
+      expect(routes.find((r) => r.Properties.RouteKey === 'POST /api/family/v1/commands/ChangePassword')).toBeUndefined();
+    });
+
+    it(`(RF-IDF-SENHA-009) ${name}: the command function reads the flag, the signing key by name, may sign users out and replace an unconfirmed user`, () => {
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-command`);
+      expect(variables.SIGN_UP_KEY_SECRET_ID).toBe(`mfp/${name}/identity/sign-up-signing-key`);
+      expect(variables.PASSWORD_APP_CLIENT_ID).toBeDefined();
+      expect(variables.USER_POOL_ID).toBeDefined();
+      expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
+      });
+    });
+  }
 });

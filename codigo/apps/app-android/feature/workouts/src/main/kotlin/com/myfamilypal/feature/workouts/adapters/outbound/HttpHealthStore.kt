@@ -83,8 +83,8 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- family
 
-    internal suspend fun viewerContext(): MfpResult<Context> = mutex.withLock {
-        context?.let { return@withLock MfpResult.Success(it) }
+    internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
+        if (!refresh) context?.let { return@withLock MfpResult.Success(it) }
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return@withLock r
             is MfpResult.Success -> r.value.family ?: return@withLock MfpResult.Failure(MfpError.NotFound("no-family"))
@@ -143,7 +143,7 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- members
 
-    val healthMembers: HealthMembers = HealthMembers { viewerContext().map { it.viewer } }
+    val healthMembers: HealthMembers = HealthMembers { refresh -> viewerContext(refresh).map { it.viewer } }
 
     // ------------------------------------------------------------------------------------------- library
 

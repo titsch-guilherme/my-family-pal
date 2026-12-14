@@ -4,8 +4,9 @@
 // Covers (requirement · scenario), as the coverage matrix of the module records:
 //   RF-IDF-TESTE-001 · Conta criada pelo pré-voo; Conta nasce vazia; Chave ausente ou errada;
 //                      Quem chama não escolhe o e-mail; Senha fraca
-//   RF-IDF-TESTE-002 · Formulário visível na build de dev com o toggle ligado; Entrar com a conta de teste;
-//                      Sessão igual à do login com Google; E-mail ou senha incorretos; Campos vazios
+//   RF-IDF-TESTE-002 · Mesmo formulário do produto; Entrar com a conta de teste
+//   RF-IDF-SENHA-003 · Entrar; Sessão igual à do login com Google; E-mail ou senha incorretos (senha errada e
+//                      e-mail sem conta); Campos vazios
 //   RF-IDF-TESTE-004 · Teste apaga a conta que criou; Apagar duas vezes; Só contas de teste
 //   RF-IDF-AUTH-003  · Mesma conta em outro dispositivo
 //   RF-IDF-AUTH-002  · Conteúdo da introdução
@@ -26,7 +27,7 @@ const FAMILY = 'Família de Lia';
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
 const intro = (page) => page.getByRole('button', { name: 'Continuar com Google' });
 
-test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF-IDF-AUTH-003][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-009][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso', async ({ page, env, accounts, request, browser }) => {
+test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF-IDF-AUTH-003][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-009][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso', async ({ page, env, accounts, request, browser }) => {
   const command = (name) => `${env.baseUrl}/api/family/v1/commands/${name}`;
   const withKey = { [TEST_KEY_HEADER]: env.testKey };
 
@@ -58,6 +59,10 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-002][RF
 
   await test.step('senha errada: uma mensagem só, sem dizer qual parte errou', async () => {
     await signInWithPassword(page, account, 'senha-errada-de-proposito-1!');
+    await expect(page.getByText('E-mail ou senha incorretos.')).toBeVisible();
+    await expect(intro(page)).toBeVisible();
+    // An e-mail with no account gets the very same message: nothing tells which of the two was wrong.
+    await signInWithPassword(page, { email: `ninguem-${Date.now()}@example.test`, password: account.password });
     await expect(page.getByText('E-mail ou senha incorretos.')).toBeVisible();
     await expect(intro(page)).toBeVisible();
   });

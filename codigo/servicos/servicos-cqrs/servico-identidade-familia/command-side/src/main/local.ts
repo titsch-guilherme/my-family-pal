@@ -1,6 +1,7 @@
 import { InMemoryIdempotencyStore, LOCAL_DEVELOPMENT_KEY, assertLocalEnv, createLocalFieldCipher, devHeaderIdentity } from '@mfp/service-kit/local';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
 import { MemoryIdentityRepository } from '../adapters/outbound/memory/memory-identity-repository.ts';
+import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../adapters/outbound/memory/memory-password-accounts.ts';
 import { MemoryTestAccountDirectory } from '../adapters/outbound/memory/memory-test-account-directory.ts';
 import type { Config } from './config.ts';
 import { createContainer, type Container, type Overrides } from './container.ts';
@@ -12,7 +13,15 @@ import { createContainer, type Container, type Overrides } from './container.ts'
  */
 export const createLocalContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   assertLocalEnv(config.env);
-  const memory = config.store === 'memory' ? { repo: new MemoryIdentityRepository(), idempotencyStore: new InMemoryIdempotencyStore() } : {};
+  const memory =
+    config.store === 'memory'
+      ? { repo: new MemoryIdentityRepository(), idempotencyStore: new InMemoryIdempotencyStore(), codeRequestCounter: new MemoryCodeRequestCounter() }
+      : {};
+  // E-mail and password sign-in (ADR-0071) outside AWS: an in-memory pool where there is none, and the flag on.
+  const passwords = {
+    ...(config.passwordSignIn.accounts === 'memory' ? { passwordAccounts: new MemoryPasswordAccounts() } : {}),
+    passwordSignInFlag: async () => true,
+  };
   const cipher =
     config.tokenCipher === 'local' ? { sealer: fieldCipherSealer(createLocalFieldCipher(config.inviteTokenLocalKey ?? LOCAL_DEVELOPMENT_KEY)) } : {};
   // E2E test accounts (ADR-0066) outside AWS: an in-memory directory where there is no user pool, and no AppConfig,
@@ -23,5 +32,5 @@ export const createLocalContainer = async (config: Config, overrides: Overrides 
         testAccountFlag: async () => true,
       }
     : {};
-  return createContainer(config, { ...memory, ...cipher, ...testAccounts, localIdentity: devHeaderIdentity, ...overrides });
+  return createContainer(config, { ...memory, ...cipher, ...testAccounts, ...passwords, localIdentity: devHeaderIdentity, ...overrides });
 };

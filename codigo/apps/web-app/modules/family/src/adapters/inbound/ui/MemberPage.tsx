@@ -45,7 +45,7 @@ import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
 import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
-import { forgetFamily, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
+import { forgetFamily, httpStatus, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
 
 interface Shared {
@@ -818,7 +818,19 @@ export function MemberPage() {
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 
-  if (profile.error) {
+  // A 404 says the member is gone; a 403 says the person reading no longer has access to it (just removed from the
+  // family): trying again would never work, so both end the same way. Any other failure (no connection, the service
+  // busy) keeps what the screen already had or offers to try again: "the member may have left" there would be wrong.
+  const profileStatus = profile.error ? httpStatus(profile.error) : undefined;
+  const profileGone = profileStatus === 404 || profileStatus === 403;
+  if (profile.error && !profileGone && !profile.data) {
+    return (
+      <Screen centered topBar={<DetailBar title={t.family.title} />}>
+        <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void profile.refetch()}>{t.common.retry}</Button>} />
+      </Screen>
+    );
+  }
+  if (profileGone) {
     return (
       <Screen centered topBar={<DetailBar title={t.member.notFound} />}>
         <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />

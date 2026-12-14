@@ -1,0 +1,28 @@
+# iOS: entra no web-app do mesmo ambiente pelo Safari, com uma conta de teste (ADR-0066, ADR-0071). É por onde a
+# segunda conta aceita convites enquanto o app do iOS não recebe o link do convite (PQ-182).
+# Entrada: EMAIL, SENHA.
+appId: ${APP_ID}
+name: entrar no web-app pelo Safari com a conta de teste
+---
+- openLink: ${MFP_E2E_BASE_URL}/app/
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000
+# O aviso de cookies cobre o formulário; a jornada recusa o que não é essencial.
+- tapOn:
+    text: "Recusar"
+    optional: true
+- tapOn: "E-mail"
+- inputText: ${EMAIL}
+- tapOn: "Seguinte"
+- inputText: ${SENHA}
+- tapOn: "OK"
+- tapOn: "Entrar com e-mail"
+# O Safari oferece guardar a senha: a conta de teste não guarda.
+- extendedWaitUntil:
+    visible: "Agora Não"
+    timeout: 10000
+    optional: true
+- tapOn:
+    text: "Agora Não"
+    optional: true

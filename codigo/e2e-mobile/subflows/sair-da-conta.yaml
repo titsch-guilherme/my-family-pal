@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: sair da conta pelo próprio perfil
+---
+# NOME: nome da conta como aparece na lista da Família. Termina na tela de entrada.
+- runFlow:
+    file: abrir-proprio-perfil.yaml
+    env:
+      NOME: ${NOME}
+- scrollUntilVisible:
+    element: "Sair da conta"
+    direction: DOWN
+- tapOn: "Sair da conta"
+- extendedWaitUntil:
+    visible: "Sair da conta neste dispositivo\\?"
+    timeout: 10000
+# O botão da confirmação fica abaixo do texto dela.
+- tapOn:
+    text: "Sair da conta"
+    below: "Você continua na família e pode entrar de novo quando quiser."
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000

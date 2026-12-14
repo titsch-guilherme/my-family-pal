@@ -115,14 +115,15 @@ internal object RecipesFormat {
         return base + food.measures + universal.filter { it !in base }
     }
 
-    private fun shortMonth(date: LocalDate) = date.month.getDisplayName(TextStyle.SHORT, locale()).replace(".", "")
 
-    /** "7 a 13 dez", or "30 nov a 6 dez"; several weeks joined as a list. */
+    private fun longMonth(date: LocalDate) = date.month.getDisplayName(TextStyle.FULL, locale())
+
+    /** "7 a 13 de dezembro", or "30 de novembro a 6 de dezembro", as the menu's sentences; several weeks joined as a list. */
     fun weeksText(res: Resources, weekStarts: List<String>): String = joinNames(
         weekStarts.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.map { start ->
             val end = start.plusDays(6)
-            if (start.month == end.month) res.getString(R.string.menu_range_short_same_month, start.dayOfMonth.toString(), end.dayOfMonth.toString(), shortMonth(end))
-            else res.getString(R.string.menu_range_short_two_months, start.dayOfMonth.toString(), shortMonth(start), end.dayOfMonth.toString(), shortMonth(end))
+            if (start.month == end.month) res.getString(R.string.menu_range_same_month, start.dayOfMonth.toString(), end.dayOfMonth.toString(), longMonth(end))
+            else res.getString(R.string.menu_range_two_months, start.dayOfMonth.toString(), longMonth(start), end.dayOfMonth.toString(), longMonth(end))
         },
     )
 }

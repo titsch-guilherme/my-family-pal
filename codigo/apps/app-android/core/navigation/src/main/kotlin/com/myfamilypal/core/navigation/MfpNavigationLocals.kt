@@ -41,6 +41,20 @@ object MfpDestinationBadges {
     }
 }
 
+/**
+ * Member whose data the sections of a destination show (RN-APP-NAV-008): chosen in one section, it follows the person
+ * to the other sections (Treinos · Objetivos · Medidas). `null` is the signed-in member. `:app` clears it when the
+ * session ends, so the next account on the device starts on its own data.
+ */
+object MfpDestinationMember {
+    private val state = MutableStateFlow<String?>(null)
+    val selected: StateFlow<String?> = state.asStateFlow()
+
+    fun select(memberId: String?) {
+        state.value = memberId
+    }
+}
+
 /** Destination order chosen by the member (RF-APP-NAV-010), stored by `:app`. */
 interface NavigationOrderStore {
     val order: StateFlow<List<String>?>

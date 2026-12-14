@@ -19,6 +19,7 @@ import type { FlagsAccess } from '../flags-stack.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { signUpSigningKeySecretName } from '../identity-stack.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
 export interface IdentidadeFamiliaStackProps extends StackProps {
@@ -97,11 +98,28 @@ export class IdentidadeFamiliaStack extends Stack {
       );
     };
 
+    // E-mail and password sign-in (ADR-0071), every environment: the service calls the public Cognito API with the
+    // web-app client, signs self sign-ups with the key it reads at the cold start (only its name is a variable) and
+    // signs every session out after a password reset or change. The AppConfig flag decides whether it works.
+    const passwordEnvironment = {
+      USER_POOL_ID: props.userPool.userPoolId,
+      PASSWORD_APP_CLIENT_ID: props.webAppClient.userPoolClientId,
+      SIGN_UP_KEY_SECRET_ID: signUpSigningKeySecretName(config.name),
+      ...props.flags.variables,
+    };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
       ...pseudonym,
+      ...passwordEnvironment,
       ...testAccountEnvironment,
     });
+    props.flags.grantRead(command);
+    secretsmanager.Secret.fromSecretNameV2(this, 'SignUpKey', signUpSigningKeySecretName(config.name)).grantRead(command);
+    // ListUsers finds the password user of an e-mail, so a Google user of the same e-mail is never signed out.
+    // AdminDeleteUser replaces an unconfirmed password user when the owner of the e-mail signs up (pre-account takeover).
+    command.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
     if (testAccounts) grantTestAccounts(command);
     if (testAccountKey) {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
@@ -173,6 +191,13 @@ export class IdentidadeFamiliaStack extends Stack {
       props.api.addRoutes({ path: `/api/auth/v1/${action}`, methods: [apigw.HttpMethod.POST], integration: tokenRoutes });
     }
 
+    // No JWT: creating an account and the new password with the e-mailed code happen before any session (ADR-0071).
+    // The stage throttling caps them; the service limits codes per e-mail (RN-IDF-SENHA-008). ChangePassword stays on
+    // the `{name}` route behind the JWT authorizer.
+    for (const name of ['SignUpWithPassword', 'ConfirmPasswordReset']) {
+      props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
+    }
+
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
       for (const name of ['CreateTestAccount', 'DeleteTestAccount']) {
@@ -183,7 +208,8 @@ export class IdentidadeFamiliaStack extends Stack {
         'TestAccountPurge',
         serviceDist(SERVICE, 'command-side', 'test-account-purge'),
         'index.handler',
-        { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...testAccountEnvironment },
+        // Same configuration as the command function; the purge never signs, so it does not read the signing key.
+        { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment, ...testAccountEnvironment },
         300,
       );
       props.writeTable.grantReadWriteData(purge);

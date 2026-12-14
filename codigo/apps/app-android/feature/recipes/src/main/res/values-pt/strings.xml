@@ -136,6 +136,8 @@
     <string name="recipes_partial_note">* Parcial: algum ingrediente não informa este dado.</string>
     <string name="recipes_meal_group">Refeição</string>
 
+    <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
+    <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
     <string name="menu_range_short_same_month">%1$s a %2$s %3$s</string>
     <string name="menu_range_short_two_months">%1$s %2$s a %3$s %4$s</string>
 

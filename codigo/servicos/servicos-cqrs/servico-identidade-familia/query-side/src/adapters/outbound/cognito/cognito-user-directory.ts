@@ -31,6 +31,11 @@ export class CognitoUserDirectory implements UserDirectory {
     return verified ? { username: native.Username, confirmed: true } : undefined;
   }
 
+  async hasAccount(userPoolId: string, email: string): Promise<boolean> {
+    const out = await this.client.send(new ListUsersCommand({ UserPoolId: userPoolId, Filter: emailFilter(email), Limit: 1 }));
+    return (out.Users ?? []).length > 0;
+  }
+
   async linkGoogle(userPoolId: string, nativeUsername: string, googleSubject: string): Promise<void> {
     await this.client.send(
       new AdminLinkProviderForUserCommand({

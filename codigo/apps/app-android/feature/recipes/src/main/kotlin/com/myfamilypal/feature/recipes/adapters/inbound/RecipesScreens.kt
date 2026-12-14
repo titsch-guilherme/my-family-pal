@@ -2,10 +2,18 @@ package com.myfamilypal.feature.recipes.adapters.inbound
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.SnackbarHostState
@@ -16,7 +24,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -109,7 +119,7 @@ private fun ListBody(
             body = stringResource(R.string.recipes_empty_body),
             icon = RecipeIcons.Leaf,
             module = MfpModule.Alimentacao,
-            actions = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.add_food_create_recipe), onCreate) }) else null,
+            actions = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.add_food_create_recipe), onCreate, Modifier.fillMaxWidth()) }) else null,
         )
         return
     }
@@ -117,16 +127,17 @@ private fun ListBody(
     MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
     val label = stringResource(R.string.recipes_meal_group)
     FlowRow(
-        Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
+        Modifier.fillMaxWidth().trimVertical(4.dp).semantics { contentDescription = label }.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        // Each chip keeps a 48 dp touch target around its 40 dp pill, which already makes the prototype's 8 dp row gap.
+        verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true, check = false)
+        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true)
         CHIPS.forEach { g ->
             val f = RecipesListViewModel.Filter.Group(g)
-            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true, check = false)
+            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
         }
-        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true, check = false)
+        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
     }
     when (s.results) {
         Load.Loading -> RecipesLoading()
@@ -140,9 +151,7 @@ private fun ListBody(
                     module = MfpModule.Alimentacao,
                 )
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    items.forEach { RecipeCard(it, s.excluded, s.context.displayName) { onOpen(it.recipeId) } }
-                }
+                RecipeGrid(items) { RecipeCard(it, s.excluded, s.context.displayName) { onOpen(it.recipeId) } }
             }
         }
     }
@@ -165,11 +174,35 @@ private fun RecipeCard(recipe: RecipeSummary, excluded: List<String>, member: St
     val meals = recipe.meals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.recipes_meals_line, RecipesFormat.mealsText(res, it)) }
     val m = recipe.perServing
     val macros = stringResource(R.string.recipes_macro_line, RecipesFormat.num(m.proteinG, 0), RecipesFormat.num(m.carbsG, 0), RecipesFormat.num(m.fatG, 0))
-    MfpCard(Modifier.fillMaxWidth(), onClick = onClick) {
-        Text(recipe.name, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-        Note(summaryNote(recipe))
-        Note(listOfNotNull(meals, macros).joinToString(" · "))
-        AllergenBadges(recipe.allergens, excluded, member)
+    MfpCard(Modifier.fillMaxWidth().fillMaxHeight(), onClick = onClick) {
+        // The prototype's card: the title and the two notes without a gap, then the badges 10 dp below.
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column {
+                Text(recipe.name, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
+                Note(summaryNote(recipe))
+                Note(listOfNotNull(meals, macros).joinToString(" · "))
+            }
+            AllergenBadges(recipe.allergens, excluded, member)
+        }
+    }
+}
+
+/** sx-grid: one column on the phone, two from 600 dp and three from 1200 dp, 12 dp apart; a row takes its tallest card. */
+@Composable
+private fun RecipeGrid(items: List<RecipeSummary>, card: @Composable (RecipeSummary) -> Unit) {
+    val width = LocalConfiguration.current.screenWidthDp
+    val columns = when {
+        width >= 1200 -> 3
+        width >= 600 -> 2
+        else -> 1
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        items.chunked(columns).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { r -> Box(Modifier.weight(1f).fillMaxHeight()) { card(r) } }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
     }
 }
 
@@ -214,7 +247,7 @@ internal fun RecipeDetailScreen(
         title = c?.recipe?.name ?: stringResource(R.string.recipes_title),
         snackbar = snackbar,
         actions = if (c != null) ({ MfpIconButton(RecipeIcons.More, moreLabel, { sheet = true }) }) else null,
-        dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.fillMaxWidth(), large = true) } }) else null,
+        dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.widthIn(min = 280.dp), large = true) } }) else null,
     ) {
         when (state) {
             Load.Loading -> RecipesLoading()
@@ -223,20 +256,22 @@ internal fun RecipeDetailScreen(
             } else {
                 RecipesLoadError(onRetry)
             }
-            is Load.Ready -> DetailBody(state.value, error.takeIf { !confirmDelete }) { ingredient = it }
+            is Load.Ready -> DetailSplit(state.value, error.takeIf { !confirmDelete }) { ingredient = it }
         }
     }
     if (c == null) return
     val r = c.recipe
     if (sheet) {
         MfpSheet(onDismiss = { sheet = false }, title = r.name, closeLabel = stringResource(R.string.common_close)) {
+          // mfp-list: the actions 8 dp apart.
+          Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (c.context.canEdit) {
                 SheetAction(RecipeIcons.Edit, stringResource(R.string.nutrition_edit)) {
                     sheet = false
                     navigator.navigate(MfpRoute.RecipeEdit(r.recipeId))
                 }
             }
-            SheetAction(RecipeIcons.Diary, stringResource(R.string.recipes_log_to_diary)) {
+            SheetAction(RecipeIcons.Plus, stringResource(R.string.recipes_log_to_diary)) {
                 sheet = false
                 log()
             }
@@ -251,6 +286,7 @@ internal fun RecipeDetailScreen(
                     confirmDelete = true
                 }
             }
+          }
         }
     }
     if (confirmDelete) {
@@ -283,8 +319,31 @@ internal fun RecipeDetailScreen(
     }
 }
 
+/**
+ * sx-split: one column on the phone and the tablet; from 840 dp the summary (2fr, at least 300 dp) beside the ingredients
+ * and nutrients (3fr), 16 dp apart, each a 12 dp stack.
+ */
 @Composable
-private fun DetailBody(c: RecipeDetailViewModel.Content, error: String?, onIngredient: (RecipeIngredient) -> Unit) {
+private fun DetailSplit(c: RecipeDetailViewModel.Content, error: String?, onIngredient: (RecipeIngredient) -> Unit) {
+    if (LocalConfiguration.current.screenWidthDp >= 840) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // minmax(300px, 2fr) beside 3fr: the summary takes 2/5 of the row, never less than 300 dp.
+            val summary = maxOf(300.dp, (maxWidth - 16.dp) * 2 / 5)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+                Column(Modifier.width(summary), verticalArrangement = Arrangement.spacedBy(12.dp)) { DetailBody(c, error) }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { DetailSecondary(c, onIngredient) }
+            }
+        }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { DetailBody(c, error) }
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { DetailSecondary(c, onIngredient) }
+        }
+    }
+}
+
+@Composable
+private fun DetailBody(c: RecipeDetailViewModel.Content, error: String?) {
     val res = LocalContext.current.resources
     val r = c.recipe
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
@@ -295,7 +354,7 @@ private fun DetailBody(c: RecipeDetailViewModel.Content, error: String?, onIngre
             val allergen = RecipesFormat.lower(RecipesFormat.allergenName(conflict.allergen)) +
                 if (conflict.ingredients.isNotEmpty()) " (${conflict.ingredients.joinToString(", ") { RecipesFormat.lower(it) }})" else ""
             val what = RecipesFormat.lower(restriction?.let { RecipesFormat.restrictionName(it) } ?: RecipesFormat.allergenName(conflict.allergen))
-            MfpBanner(stringResource(R.string.nutrition_restriction_warning, allergen, what, c.context.displayName) + ".", tone = MfpTone.Warning)
+            MfpBanner(stringResource(R.string.nutrition_restriction_warning, allergen, what, c.context.displayName) + ".", tone = MfpTone.Warning, icon = RecipeIcons.Warning)
         }
     }
     CaloriePanel(r.perServing, stringResource(R.string.recipes_yields_short, r.servings.toString()))
@@ -305,9 +364,15 @@ private fun DetailBody(c: RecipeDetailViewModel.Content, error: String?, onIngre
         r.meals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.recipes_meals_line, RecipesFormat.mealsText(res, it)) },
     ).joinToString(" · ")
     Note(facts)
+}
+
+@Composable
+private fun DetailSecondary(c: RecipeDetailViewModel.Content, onIngredient: (RecipeIngredient) -> Unit) {
+    val r = c.recipe
     Panel {
         PanelHeading(stringResource(R.string.recipes_ingredients))
-        Column {
+        // mfp-list: bordered items 8 dp apart.
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             r.ingredients.forEach { i ->
                 MfpListItem(
                     title = i.name,
