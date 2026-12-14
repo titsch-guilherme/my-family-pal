@@ -29,6 +29,10 @@ struct RootView: View {
             }
         }
         .task { await dependencies.launch() }
+        // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
+        .onChange(of: router.entry == nil) { _, inMainArea in
+            if inMainArea { Task { await dependencies.connectPreferences() } }
+        }
         .fullScreenCover(item: inviteBinding) { invite in
             // Aceitar convite (RF-IDF-CONVITE-009 a -014), por cima de qualquer tela, com ou sem sessão: tela de entrada do
             // protótipo, sem barra; as ações do próprio convite levam ao app.

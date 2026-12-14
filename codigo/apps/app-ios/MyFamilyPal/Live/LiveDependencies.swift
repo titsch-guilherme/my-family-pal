@@ -54,7 +54,8 @@ extension AppDependencies {
         }
         let environment = config.environment
         let unavailable = UnavailableRepository()
-        return AppDependencies(config: config, session: session, available: liveDestinations) { client, session, data in
+        return AppDependencies(config: config, session: session, available: liveDestinations,
+                               preferences: { HTTPPreferencesBackend(client: $0) }) { client, session, data in
             FeatureModules(
                 account: AccountModule(client: client, session: session, environment: environment, testSignIn: testSignIn),
                 family: FamilyModule(client: client, session: session, environment: environment, data: data),

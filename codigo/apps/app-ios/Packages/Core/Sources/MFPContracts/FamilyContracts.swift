@@ -105,6 +105,8 @@ public enum FamilyContracts {
     public static let listPendingInvitesPath = q("ListPendingInvites")
     public static let getInvitePreviewPath = q("GetInvitePreview")
     public static let getInviteShareLinkPath = q("GetInviteShareLink")
+    /// Member preferences (ADR-0070): navigation order, Home shortcuts, first steps and dismissed notices.
+    public static let getMyPreferencesPath = q("GetMyPreferences")
 
     public static let createFamily = c("CreateFamily")
     public static let renameFamily = c("RenameFamily")
@@ -122,4 +124,5 @@ public enum FamilyContracts {
     public static let acceptInvite = c("AcceptInvite")
     public static let registerUserAccount = c("RegisterUserAccount")
     public static let deleteUserAccount = c("DeleteUserAccount")
+    public static let updateMyPreferences = c("UpdateMyPreferences")
 }
