@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-MEMBRO-005-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-005
@@ -103,6 +103,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-020** (2026-12-12): A tela InicioDependente fica para o módulo 07-inicio e será construída e capturada na implementação do Início. No módulo 01, o RF-IDF-MEMBRO-005 sai na auditoria como "adiado (DEC-020)": não bloqueia o gate e não conta como completo nem como parcial. Specs, registro e testes do RF continuam valendo. Retomar no iníci…
 - **DEC-027** (2026-12-12): Módulo 03 não adia nada por dependência do módulo 01: RF-SAU-EXECUCAO-010, -OBJETIVO-007, -PROGRESSO-006 e -TREINO-008 usam as regras de dependente e permissão que já estão na `main`. Os estados de treino da InicioDependente seguem no módulo 07 (DEC-020) (D4)
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-151** (2026-12-13): Recarimbo mecânico do merge da main no PR 72 (DIV-150): as telas `Familia`, `FamiliaAdaptativa` e `InicioDependente`, o catálogo de textos e os dados de exemplo do 01 juntam o que a main aprovou (r14 e dependentes) com o item "Sobre o app" e o grupo `about` aprovados na r13; nenhuma mudança se sobrepõe nem cria esco…
@@ -130,10 +131,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 O que o dependente vê | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
-| C02 O que o dependente faz | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
-| C03 Responsável e dependente alteram o mesmo dado | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
-| C04 Dependente não altera dados de outros membros | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
+| C01 O que o dependente vê | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
+| C02 O que o dependente faz | provável N/A | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
+| C03 Responsável e dependente alteram o mesmo dado | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
+| C04 Dependente não altera dados de outros membros | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro005Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-005] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-005 codigo/` achar todos.
 
@@ -192,3 +193,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Tela `identidade-e-familia/InicioDependente` (7cd4a63a→cc8e848b) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/InicioDependente` (cc8e848b→775ed4c2) |
+| 2026-12-13 | status a atualizar → implementada |  |

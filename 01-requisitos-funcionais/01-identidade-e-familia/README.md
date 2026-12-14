@@ -20,7 +20,7 @@ Permitir que uma pessoa entre no app com a conta Google em poucos toques, monte 
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Splash padrão do sistema, tela de introdução e login com conta Google | Login com e-mail/senha ou outros provedores (backlog: criar usuário com e-mail e senha, vincular Google a usuário existente, criar senha para usuário Google; Diretriz 4.8 da App Store, PQ-059). A entrada por e-mail e senha da capacidade `login-de-teste` é só para contas de teste em dev e não é esse item |
+| Splash padrão do sistema, tela de introdução, login com conta Google e, atrás de toggle, login com e-mail e senha (cadastro, código de confirmação, esqueci a senha, troca de senha; desde 2026-12-14, `DEC-350`) | Outros provedores e criar senha para conta Google (backlog `BL-IDF-AUTH-03` e `-04`, Sign in with Apple; Diretriz 4.8 da App Store, PQ-059) |
 | Criação da primeira família | Participar de mais de uma família ao mesmo tempo (decidido em 2026-12-07, PQ-023) |
 | Convite de adulto por link, compartilhado pela folha nativa do sistema | Envio de e-mail, SMS ou WhatsApp pelo próprio app (o usuário escolhe o canal no sistema) |
 | Aceite do convite (válido, indisponível, já membro, membro de outra família) | Recusa explícita de convite (decidido em 2026-12-08, PQ-034) |
@@ -34,7 +34,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 
 | Ator | Quem é | O que faz neste módulo |
 |---|---|---|
-| Visitante | Pessoa sem sessão no app | Vê a introdução, entra com Google |
+| Visitante | Pessoa sem sessão no app | Vê a introdução, entra com Google ou, com o toggle ligado, cria conta e entra com e-mail e senha |
 | Convidado | Pessoa que recebeu um link de convite e ainda não entrou na família | Abre o link, vê o convite, aceita entrando com Google |
 | Administrador | Membro adulto com papel de administrador. Quem cria a família é o primeiro | Convida adultos, promove, remove adultos, renomeia a família; como todo adulto ativo, é responsável pelos dependentes |
 | Membro adulto | Adulto com conta Google ativo na família, papel Membro | Usa os módulos, edita o próprio perfil, sai da família; é responsável pelos dependentes: adiciona, gerencia, vincula, converte e remove (revisto em 2026-12-13, DIV-015) |
@@ -47,12 +47,13 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-011` (010 e 011 propostos); backlog `BL-IDF-AUTH-01` a `-03` |
+| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-011` (010 e 011 propostos); backlog `BL-IDF-AUTH-03` e `-04` (01 e 02 viraram `RF-IDF-SENHA-*`) |
 | [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
 | [sobre-o-app](capacidades/sobre-o-app/README.md) | Link "Sobre o app" na tela Família: perguntas frequentes, Termos de Uso e Política de Privacidade, licenças de código aberto e atribuições de dados, versão do app | `RF-IDF-SOBRE-001` a `RF-IDF-SOBRE-006` (propostos em 2026-12-13) |
-| [login-de-teste](capacidades/login-de-teste/README.md) | Só em dev, atrás de toggle: conta de teste criada por API, entrada por e-mail e senha para os testes E2E, recusa no servidor e limpeza (ADR-0066) | `RF-IDF-TESTE-001` a `RF-IDF-TESTE-004` (propostos em 2026-12-13) |
+| [autenticacao-email-senha](capacidades/autenticacao-email-senha/README.md) | Atrás de toggle, em dev e prod: criar conta com e-mail e senha, confirmar o e-mail por código, entrar, esqueci a senha, trocar senha, regras de senha, bloqueio por tentativas, mesmo e-mail com Google (ADR-0071) | `RF-IDF-SENHA-001` a `RF-IDF-SENHA-009` (propostos em 2026-12-14) |
+| [login-de-teste](capacidades/login-de-teste/README.md) | Só em dev, atrás de toggle: conta de teste criada por API (já confirmada), que entra pelo login de e-mail e senha do produto, recusa no servidor e limpeza (ADR-0066, ADR-0071) | `RF-IDF-TESTE-001` a `RF-IDF-TESTE-004` (002 e 003 revistos em 2026-12-14) |
 
 ## Estados e termos do módulo
 

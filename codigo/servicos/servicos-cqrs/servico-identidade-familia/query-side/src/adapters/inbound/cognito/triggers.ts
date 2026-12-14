@@ -3,9 +3,13 @@
 // - E2E test accounts (ADR-0066, RF-IDF-TESTE-003): the only users with a password. They are created by the server
 //   (`AdminCreateUser`) in the reserved e-mail domain and only while the environment allows them; the same check
 //   runs on every token, so turning the flag off ends their sessions. They skip the allowlist of Google accounts;
+// - product e-mail and password sign-in (ADR-0071, RF-IDF-SENHA-*): self sign-up only through the service (signed
+//   client metadata), only while `auth.password-sign-in.enabled` is on, never in the reserved test domain and, in dev,
+//   only for invited e-mails. A user that only has a password gets no token while the flag is off. The first Google
+//   sign-in with the e-mail of a confirmed password user is linked to it (RN-IDF-SENHA-009);
 // - pre token generation v2: adds `mfp:uid`, `mfp:memberships` and `mfp:guardian_of` (plus the Google profile the
 //   command side reads) to the access token, from this service's own read model. Fail closed: an error fails the login.
-import { isTestAccountEmail } from '@mfp/contracts';
+import { isTestAccountEmail, TEST_ACCOUNT_EMAIL_DOMAIN } from '@mfp/contracts';
 import type { FamilyView, UserView } from '../../../domain/views.ts';
 import type { ReadModelRepository } from '../../../ports/read-model.ts';
 
@@ -29,6 +33,94 @@ export class TestAccountsDisabledError extends Error {
 /** A test account has the reserved e-mail and no federated identity (a Google user always has `identities`). */
 const isTestAccount = (attributes: UserAttributes): boolean => isTestAccountEmail(attributes.email) && !attributes.identities;
 
+/** Whether product password sign-in is on right now (AppConfig flag; unreadable = off). Every environment. */
+export type PasswordSignInGate = () => Promise<boolean>;
+
+/** A native (e-mail and password) user of the pool. */
+export interface NativeUser {
+  readonly username: string;
+  readonly confirmed: boolean;
+}
+
+/** The pool, as the pre sign-up trigger needs it to link a first Google sign-in (ADR-0071, section 4). */
+export interface UserDirectory {
+  /** Native user (no federated identity) with this e-mail, if any. */
+  findNativeByEmail(userPoolId: string, email: string): Promise<NativeUser | undefined>;
+  /** Links the Google identity (`Cognito_Subject` = the Google subject) to the native user. */
+  linkGoogle(userPoolId: string, nativeUsername: string, googleSubject: string): Promise<void>;
+  deleteUser(userPoolId: string, username: string): Promise<void>;
+  /** Whether any user of the pool (Google, password, confirmed or not) already has this e-mail. */
+  hasAccount(userPoolId: string, email: string): Promise<boolean>;
+}
+
+/** Checks the signature the service puts in the client metadata of `SignUp` (ADR-0071, section 3). */
+export type SignUpVerifier = (email: string, clientMetadata: Readonly<Record<string, string>> | undefined) => Promise<boolean>;
+
+export interface PasswordSignIn {
+  readonly enabled: PasswordSignInGate;
+  readonly verifySignUp: SignUpVerifier;
+  readonly directory: UserDirectory;
+}
+
+/** Default: password sign-in off, nothing signed, an empty pool. */
+export const noPasswordSignIn: PasswordSignIn = {
+  enabled: async () => false,
+  verifySignUp: async () => false,
+  directory: {
+    findNativeByEmail: async () => undefined,
+    linkGoogle: async () => {
+      throw new Error('No user directory.');
+    },
+    deleteUser: async () => {
+      throw new Error('No user directory.');
+    },
+    hasAccount: async () => {
+      throw new Error('No user directory.');
+    },
+  },
+};
+
+export class PasswordSignInDisabledError extends Error {
+  constructor() {
+    super('E-mail and password sign-in is disabled in this environment.');
+    this.name = 'PasswordSignInDisabledError';
+  }
+}
+
+export class ReservedEmailError extends Error {
+  constructor() {
+    super('This e-mail domain is reserved.');
+    this.name = 'ReservedEmailError';
+  }
+}
+
+/**
+ * The e-mail already has an account (RN-IDF-SENHA-003, -010): no second user. The service answers this sign-up as any
+ * other, so the screen never tells whether the e-mail has an account.
+ */
+export class AccountExistsError extends Error {
+  constructor() {
+    super('Account exists for this e-mail.');
+    this.name = 'AccountExistsError';
+  }
+}
+
+export class UnsignedSignUpError extends Error {
+  constructor() {
+    super('Sign-up must go through the identity service.');
+    this.name = 'UnsignedSignUpError';
+  }
+}
+
+const normalized = (email: string | undefined): string => (email ?? '').trim().toLowerCase();
+const inReservedDomain = (email: string): boolean => email.endsWith(`@${TEST_ACCOUNT_EMAIL_DOMAIN}`);
+/** No federated identity and not a test account: the user can only enter with a password. */
+const isPasswordOnly = (attributes: UserAttributes): boolean =>
+  !attributes.identities && attributes['cognito:user_status'] !== 'EXTERNAL_PROVIDER' && !isTestAccountEmail(attributes.email);
+/** `Google_<subject>` is the user name Cognito gives a first Google sign-in. */
+const googleSubject = (userName: string | undefined): string | undefined =>
+  userName?.startsWith('Google_') ? userName.slice('Google_'.length) : undefined;
+
 export class NotInvitedError extends Error {
   constructor() {
     super('This Google account was not invited to this environment.');
@@ -49,7 +141,9 @@ interface UserAttributes {
 
 export interface PreSignUpEvent {
   readonly triggerSource: string;
-  readonly request: { readonly userAttributes: UserAttributes };
+  readonly userName?: string;
+  readonly userPoolId?: string;
+  readonly request: { readonly userAttributes: UserAttributes; readonly clientMetadata?: Readonly<Record<string, string>> };
   response: { autoConfirmUser?: boolean; autoVerifyEmail?: boolean; autoVerifyPhone?: boolean };
 }
 
@@ -71,17 +165,44 @@ const allowed = async (allowlist: AllowlistSource, email: string | undefined): P
 };
 
 export const createPreSignUpHandler =
-  (allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  (allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, password: PasswordSignIn = noPasswordSignIn) =>
   async (event: PreSignUpEvent) => {
-  // E2E test account: created by the server only, in the reserved domain, while the environment allows it.
-  if (event.triggerSource === 'PreSignUp_AdminCreateUser' && isTestAccount(event.request.userAttributes)) {
-    if (!(await testAccounts())) throw new TestAccountsDisabledError();
-    return event;
+  const attributes = event.request.userAttributes;
+  switch (event.triggerSource) {
+    case 'PreSignUp_AdminCreateUser':
+      // E2E test account: created by the server only, in the reserved domain, while the environment allows it.
+      if (!isTestAccount(attributes)) throw new Error('Only test accounts are created by an administrator.');
+      if (!(await testAccounts())) throw new TestAccountsDisabledError();
+      return event;
+    case 'PreSignUp_SignUp': {
+      // Product self sign-up (RF-IDF-SENHA-001): never confirmed here; the user confirms the e-mail with the code.
+      const email = normalized(attributes.email);
+      if (inReservedDomain(email)) throw new ReservedEmailError();
+      if (!(await password.enabled())) throw new PasswordSignInDisabledError();
+      if (!(await password.verifySignUp(email, event.request.clientMetadata))) throw new UnsignedSignUpError();
+      if (!(await allowed(allowlist, email))) throw new NotInvitedError();
+      // With the e-mail alias, Cognito would create a second user next to a Google user (or an unconfirmed one) of
+      // the same e-mail; that account goes on alone (RN-IDF-SENHA-010). Without the pool id, nothing is created.
+      if (!event.userPoolId || (await password.directory.hasAccount(event.userPoolId, email))) throw new AccountExistsError();
+      return event;
+    }
+    case 'PreSignUp_ExternalProvider': {
+      const email = normalized(attributes.email);
+      if (!(await allowed(allowlist, email))) throw new NotInvitedError();
+      // RN-IDF-SENHA-009: the Google identity joins a confirmed password user of the same verified e-mail; an
+      // unconfirmed one is discarded. Cognito may fail this first sign-in after the link ("Already found an entry
+      // for username"); the clients retry it once (ADR-0071).
+      const subject = googleSubject(event.userName);
+      const pool = event.userPoolId;
+      if (!email || !subject || !pool || attributes.email_verified !== 'true') return event;
+      const native = await password.directory.findNativeByEmail(pool, email);
+      if (native?.confirmed) await password.directory.linkGoogle(pool, native.username, subject);
+      else if (native) await password.directory.deleteUser(pool, native.username);
+      return event;
+    }
+    default:
+      throw new Error(`Unexpected sign-up source: ${event.triggerSource}.`);
   }
-  // Only Google: accounts with an own password or created by an admin are refused (ADR-0015).
-  if (event.triggerSource !== 'PreSignUp_ExternalProvider') throw new Error('Only Google sign-in is accepted.');
-  if (!(await allowed(allowlist, event.request.userAttributes.email))) throw new NotInvitedError();
-  return event;
 };
 
 /** Family claims of a user, as the security model describes them (`<familyId>:<admin|member|dependent>`). */
@@ -97,7 +218,7 @@ export const familyClaims = (user: UserView | undefined, family: FamilyView | un
 };
 
 export const createPreTokenHandler =
-  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts) =>
+  (views: ReadModelRepository, allowlist: AllowlistSource, testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
   async (event: PreTokenEvent) => {
   const attributes = event.request.userAttributes;
   const userId = attributes.sub;
@@ -108,6 +229,9 @@ export const createPreTokenHandler =
   } else if (!(await allowed(allowlist, attributes.email))) {
     // Revalidated on every token (refresh included): removing an e-mail from the allowlist ends access (ADR-0015).
     throw new NotInvitedError();
+  } else if (isPasswordOnly(attributes) && !(await passwordSignIn())) {
+    // Sign-in and refresh of a password-only user end while the flag is off (RN-IDF-SENHA-011); linked users go on.
+    throw new PasswordSignInDisabledError();
   }
   const user = await views.getUser(userId);
   const family = user?.familyId ? await views.getFamily(user.familyId) : undefined;
@@ -121,3 +245,89 @@ export const createPreTokenHandler =
   event.response = { claimsAndScopeOverrideDetails: { accessTokenGeneration: { claimsToAddOrOverride: claims } } };
   return event;
 };
+
+export interface PreAuthenticationEvent {
+  readonly triggerSource: string;
+  readonly request: { readonly userAttributes: UserAttributes };
+  response: Record<string, unknown>;
+}
+
+/**
+ * Pre authentication: Cognito runs it only for a password sign-in (never for Google), so it closes the password
+ * path of every user, a password user linked to Google included, while the flag is off (RN-IDF-SENHA-011). The
+ * Google path of a linked user goes on. Test accounts follow their own gate (RN-IDF-TESTE-009).
+ */
+export const createPreAuthenticationHandler =
+  (testAccounts: TestAccountGate = noTestAccounts, passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  async (event: PreAuthenticationEvent) => {
+    if (isTestAccountEmail(event.request.userAttributes.email)) {
+      if (!(await testAccounts())) throw new TestAccountsDisabledError();
+    } else if (!(await passwordSignIn())) {
+      throw new PasswordSignInDisabledError();
+    }
+    return event;
+  };
+
+export interface CustomMessageEvent {
+  readonly triggerSource: string;
+  readonly request: {
+    readonly userAttributes: UserAttributes;
+    readonly codeParameter?: string;
+  };
+  response: { smsMessage?: string | null; emailMessage?: string | null; emailSubject?: string | null };
+}
+
+type Locale = 'en-US' | 'pt-BR';
+type CodeKind = 'sign-up' | 'reset';
+
+// Provisional texts (RN-IDF-SENHA-006); the final ones move to the text catalog with the prototypes of the new screens.
+const CODE_EMAILS: Readonly<Record<Locale, Readonly<Record<CodeKind, { subject: string; body: (code: string) => string }>>>> = {
+  'en-US': {
+    'sign-up': {
+      subject: 'Your My Family Pal code',
+      body: (code) => `<p>Your code to confirm your e-mail is <strong>${code}</strong>.</p><p>It expires in 24 hours. If you did not create an account, ignore this e-mail.</p>`,
+    },
+    reset: {
+      subject: 'Reset your My Family Pal password',
+      body: (code) => `<p>Your code to set a new password is <strong>${code}</strong>.</p><p>It expires in 1 hour. If you did not ask for it, ignore this e-mail: your password stays the same.</p>`,
+    },
+  },
+  'pt-BR': {
+    'sign-up': {
+      subject: 'Seu código do My Family Pal',
+      body: (code) => `<p>Seu código para confirmar o e-mail é <strong>${code}</strong>.</p><p>Ele vale por 24 horas. Se você não criou uma conta, ignore este e-mail.</p>`,
+    },
+    reset: {
+      subject: 'Nova senha do My Family Pal',
+      body: (code) => `<p>Seu código para criar uma nova senha é <strong>${code}</strong>.</p><p>Ele vale por 1 hora. Se você não pediu, ignore este e-mail: sua senha continua a mesma.</p>`,
+    },
+  },
+};
+
+const CODE_KIND: Readonly<Record<string, CodeKind>> = {
+  CustomMessage_SignUp: 'sign-up',
+  CustomMessage_ResendCode: 'sign-up',
+  CustomMessage_ForgotPassword: 'reset',
+};
+
+const localeOf = (attributes: UserAttributes): Locale => ((attributes.locale ?? '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en-US');
+
+/**
+ * Custom message: the code e-mails in the user's language (`locale` attribute). It is also the only hook on
+ * `ForgotPassword` and `ResendConfirmationCode`, which have no other trigger: while the flag is off it fails, so no code
+ * e-mail goes out even when Cognito is called directly (RN-IDF-SENHA-011). Test accounts get no e-mail at all.
+ */
+export const createCustomMessageHandler =
+  (passwordSignIn: PasswordSignInGate = noPasswordSignIn.enabled) =>
+  async (event: CustomMessageEvent) => {
+    const kind = CODE_KIND[event.triggerSource];
+    // AdminCreateUser (test accounts, message suppressed), attribute updates and others: Cognito's default.
+    if (!kind) return event;
+    if (isTestAccountEmail(event.request.userAttributes.email)) throw new ReservedEmailError();
+    if (!(await passwordSignIn())) throw new PasswordSignInDisabledError();
+    const code = event.request.codeParameter;
+    if (!code) throw new Error('missing code parameter');
+    const text = CODE_EMAILS[localeOf(event.request.userAttributes)][kind];
+    event.response = { ...event.response, emailSubject: text.subject, emailMessage: text.body(code) };
+    return event;
+  };

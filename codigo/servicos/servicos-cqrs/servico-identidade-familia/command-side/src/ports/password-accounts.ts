@@ -1,0 +1,40 @@
+// Ports of e-mail and password sign-in (ADR-0071). The user pool keeps the passwords and sends the codes; the service
+// checks the rules first and never stores a password.
+
+export interface NewPasswordAccount {
+  readonly email: string;
+  readonly password: string;
+  readonly displayName: string;
+  readonly locale: string;
+  /** Signed metadata the pre sign-up trigger checks (ADR-0071, section 3). */
+  readonly clientMetadata: Readonly<Record<string, string>>;
+}
+
+/**
+ * Errors the adapters raise as `DomainError` with these codes: `code-mismatch`, `code-expired`,
+ * `current-password-incorrect`, `too-many-attempts`, `password-sign-in-disabled`, `dev-not-invited`,
+ * `password-length` (pool policy).
+ */
+export interface PasswordAccounts {
+  /** `exists` when the e-mail already has an account (the caller answers the same way, RN-IDF-SENHA-003). */
+  signUp(account: NewPasswordAccount): Promise<'created' | 'exists'>;
+  confirmReset(email: string, code: string, password: string): Promise<void>;
+  /** With the caller's own access token. */
+  changePassword(accessToken: string, currentPassword: string, newPassword: string): Promise<void>;
+  /**
+   * Revokes every refresh token of the password user of this e-mail (RN-IDF-SENHA-013). Found by e-mail among the
+   * users with a password only, so a Google user of the same e-mail is never touched.
+   */
+  signOutEverywhere(email: string): Promise<void>;
+  /** Revokes every refresh token of the user of this access token (the caller's own account). */
+  signOutWithToken(accessToken: string): Promise<void>;
+}
+
+/** Counts code requests per key in a window; returns the count after this one. */
+export interface CodeRequestCounter {
+  hit(key: string, windowStart: Date, windowMs: number): Promise<number>;
+}
+
+export type PasswordSignInFlag = () => Promise<boolean>;
+/** HMAC-SHA256 with the sign-up signing key (base64url). */
+export type SignUpSigner = (payload: string) => Promise<string>;

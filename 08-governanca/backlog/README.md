@@ -71,7 +71,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
 | EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
 | EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
-| EP-14 E-mail e senha | a fazer | — |
+| EP-14 E-mail e senha | em andamento (RFs propostos em 2026-12-14, `DEC-350`) | ADR-0071 |
 | EP-15 Custos | em progresso | Budgets e anomalia feitos; dashboard de custos a fazer |
 | EP-16 i18n e unidades | em progresso | unidade configurável geral; catálogo dos EUA no PR 67 |
 | EP-17 Perfil e termos | em progresso | "Sair da família", "Excluir conta" e aviso de dependente feitos no 01; textos legais finais (PQ-179, PQ-205) |
@@ -299,12 +299,13 @@ Itens derivados das decisões de [`atas-e-decisoes/2026-12-07-revisao-do-respons
 
 | Item | Origem |
 |---|---|
-| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001 |
-| Vincular conta Google a usuário existente | PQ-059 |
+| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-001` a `-007`, `-009` |
+| Vincular conta Google a usuário existente | PQ-059. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-008` |
 | Criar senha para usuário autenticado via Google | PQ-059 |
-| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001 |
+| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001. Regras revistas em 2026-12-14 (`RN-IDF-AUTH-001`, `-002`); telas depois da aprovação dos RFs |
+| Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04` | RISCO-001; PQ-221; ADR-0071, seção 8 |
 
-Depende de: EP-04. Se a App Store ainda exigir Sign in with Apple, abrir item para Apple como IdP.
+Depende de: EP-04. Sign in with Apple já tem item (acima); decidir antes da primeira submissão.
 
 ### EP-15 — Monitoramento de custos (AWS e LLM) e orçamentos
 
@@ -452,11 +453,12 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 | ID | Capacidade futura | Módulo dono | Origem | Estado |
 |---|---|---|---|---|
 | BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | **virou requisito em 2026-12-13:** `RF-IDF-SOBRE-004` e `RF-IDF-SOBRE-005` (capacidade `sobre-o-app`); precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
-| BL-IDF-SOBRE-01 | **FAQ remoto** editável no backoffice, sem nova versão do app | `01-identidade-e-familia` | Sugestão de IDF-P-20 (2026-12-13) | proposto; só se a rodada aceitar o FAQ dentro do app |
 | BL-APP-DADOS-01 | **Carregamento com esqueleto e brilho (skeleton com shimmer)** em toda tela: enquanto os dados não chegam, a tela mostra o esqueleto do próprio conteúdo com o efeito de brilho, no lugar do indicador genérico, nas três plataformas (Android, iOS e web). Pede componente no design system, respeito a "reduzir movimento" e anúncio de carregamento para leitor de tela | `00-compartilhado` (capacidade `dados-e-conexao`, que já define o estado de carregamento) | Pedido do responsável (2026-12-13, thread do E2E caixa preta) | proposto; entra na próxima rodada do módulo 00 |
 | BL-APP-DADOS-02 | **Atualizar a tela de origem ao voltar de uma ação de criar:** quando a pessoa sai de uma tela para concluir uma criação e volta, a tela se atualiza sozinha. Exemplo do responsável: criou um objetivo e, ao voltar da tela de criar para a lista de objetivos, a lista continuou mostrando que não havia nenhum | `00-compartilhado` (capacidade `dados-e-conexao`) | Pedido do responsável (2026-12-14, thread do E2E caixa preta) | proposto; entra na próxima rodada do módulo 00 |
 | BL-IDF-UNIDADES-01 | **Configuração das unidades de medida do membro:** sub-tela do membro na tela Família onde cada pessoa escolhe as unidades em que vê e registra os valores. Dois modos: **simples**, com as predefinições Imperial (US) e Internacional (BR); e **granular**, com uma unidade por capacidade do app. Exemplo do responsável: mora nos EUA e é brasileiro; tira as medidas corporais em mm e o peso corporal em kg, mas registra as cargas da academia em lb. Capacidades afetadas: medidas e peso corporal (`03-saude-e-exercicios`, capacidades `objetivos` e `progresso`), cargas dos treinos (`treinos` e `execucao-de-treino`), porções, ingredientes e energia da alimentação (`02-alimentacao`: `catalogo-de-alimentos`, `catalogo-de-receitas`, `diario-alimentar`) e a ficha do usuário no backoffice (`RN-BKO-VISAO-003`). Armazenamento continua em SI e a conversão só na apresentação (`RNF-I18N-008`, PQ-147); o padrão de quem não configurou segue o locale. Detalha o item "Unidade de medida configurável" do EP-16, que hoje prevê só métrico ou imperial por usuário | `01-identidade-e-familia` (capacidade `cadastro-de-membros`), com impacto em 02, 03 e 05 | Pedido do responsável (2026-12-14, project chat) | proposto; entra na próxima rodada do módulo 01 |
 | BL-IDF-PERFIL-01 | **Área "zona de perigo" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram "Excluir conta" (`RF-IDF-AUTH-010`) e "Sair da família" (`RF-IDF-FAMILIA-008`). O pedido cita "excluir família", que hoje não existe como ação própria: a família só some quando o último administrador exclui a conta (estado `ExcluirContaUltimoAdmin`). A rodada decide se a zona ganha também uma ação "Excluir família" para o administrador. Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual | `01-identidade-e-familia` (capacidades `autenticacao-google` e `gestao-de-familia`, tela `PerfilAdulto`) | Pedido do responsável (2026-12-14, project chat) | proposto; entra na próxima rodada do módulo 01 |
+
+Removido: `BL-IDF-SOBRE-01` (FAQ remoto editável no backoffice), tirado do backlog pelo responsável em 2026-12-14. O FAQ fica só dentro do app, no catálogo de textos (`RF-IDF-SOBRE-006`, `RN-IDF-SOBRE-007`).
 
 ## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
 

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-002-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: c1d40fd1a60a7b20
-atualizado: 2026-12-11
+base: 7fd796313cc93c9a
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-AUTH-002 · app-ios — Tela de introdução
@@ -86,6 +86,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-229** (2026-12-13): O formulário de e-mail e senha é recurso de teste da build de dev: usa componentes aprovados e textos do catálogo (`intro.test*`), mas **não tem estado no protótipo** da tela `Login` e não entra na comparação de aderência _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
@@ -97,7 +98,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-AUTH-001` | O único meio de login é a conta Google. Não há e-mail/senha nem outros provedores nesta fase (e-mail e senha, vínculo e criação de senha estão no backlog, `BL-IDF-AUTH-01` a `-03`, por causa da Diretriz 4.8 da App Store; PQ-059). |
+| `RN-IDF-AUTH-001` | Os meios de login são a conta Google e, quando o toggle está ligado, e-mail e senha (`RN-IDF-SENHA-011`, capacidade `autenticacao-email-senha`). Não há outros provedores nesta fase (criar senha para conta Google e Sign in with Apple seguem no backlog, `BL-IDF-AUTH-03` e `-04`; Diretriz 4.8 da App Store, PQ-059). |
 | `RN-IDF-AUTH-008` | Ao continuar com Google (na introdução ou no aceite), o usuário declara concordar com os Termos de Uso e a Política de Privacidade vigentes. A versão aceita e a data são registradas (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`). |
 | `RN-IDF-AUTH-011` | No primeiro acesso, antes de criar a conta, o usuário vê e aceita os Termos de Uso e a Política de Privacidade; a versão aceita e a data são registradas e uma nova versão pede novo aceite. O **texto** dos termos e da política está **a definir** (pendência do responsável, PQ-051; validação jurídica adiada, PQ-050). |
 
@@ -112,8 +113,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Conteúdo da introdução | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
-| C02 Não há outros meios de entrada | cobre | Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
+| C01 Conteúdo da introdução | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
+| C02 Não há outros meios de entrada | cobre | Screenshot | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/RfIdfAuth002Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-002] <título do cenário>`, para `grep -r RF-IDF-AUTH-002 codigo/` achar todos.
 
@@ -132,7 +133,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-AUTH-002` | `a026694830f5b0cb` |
 | Cenário | `Conteúdo da introdução` | `24a6e90fa46da14d` |
 | Cenário | `Não há outros meios de entrada` | `48027e31d5da5602` |
-| RN | `RN-IDF-AUTH-001` | `bd6e07f9746474f5` |
+| RN | `RN-IDF-AUTH-001` | `495e82f75205d13c` |
 | RN | `RN-IDF-AUTH-008` | `28ce40c144227371` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` |
@@ -157,3 +158,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | base alterada; status em implementação → a atualizar | RF `RF-IDF-AUTH-002` (d419b6c8→a0266948); Tela `identidade-e-familia/Login` (72aeb84c→56718548) |
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | status em implementação → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-AUTH-001` (bd6e07f9→495e82f7) |

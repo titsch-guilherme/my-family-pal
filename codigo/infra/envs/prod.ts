@@ -15,6 +15,9 @@ export const prod: EnvConfig = {
     // Google OAuth Web client `mfp-prod-cognito` of the project `my-family-pal` (public id; created 2026-12-13).
     googleClientId: '540724368760-fncnndl45nk8ps4omh60a7f8guiqfhfd.apps.googleusercontent.com',
     googleClientSecretName: 'mfp/prod/identity/google-client-secret',
+    // Codes of e-mail and password sign-in from no-reply@my-family-pal.com (ADR-0071); the flag stays off until SES
+    // production access (RN-IDF-SENHA-015).
+    codeEmail: 'ses',
     // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
     testAccounts: false,
     callbacks: {

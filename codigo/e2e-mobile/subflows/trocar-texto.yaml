@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: trocar o texto do campo de um diálogo
+---
+# ATUAL: texto que está no campo (um campo preenchido é achado pelo valor, não pelo rótulo). NOVO: texto que fica.
+# O teclado fica aberto: o diálogo sobe acima dele, e fechar o teclado no Android (voltar) fecharia o diálogo.
+# A tela por trás do diálogo continua na árvore e pode ter o mesmo texto: o campo é o que fica abaixo do rótulo.
+- tapOn:
+    text: ${ATUAL}
+    below: "Nome"
+- eraseText: 80
+- inputText: ${NOVO}

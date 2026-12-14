@@ -17,7 +17,7 @@ Requisito: [RF-IDF-AUTH-009](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

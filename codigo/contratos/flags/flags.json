@@ -9,10 +9,9 @@
       "created": "2026-12-13",
       "default": false,
       "environments": { "dev": true, "prod": false },
-      "locked": { "prod": false },
       "exposeToClients": true,
       "components": ["servico-identidade-familia", "web-app"],
-      "description": "E-mail and password sign-in for E2E test accounts and the test account API (ADR-0066, RF-IDF-TESTE-*). Never on in prod."
+      "description": "E-mail and password sign-in of the product (ADR-0071, RF-IDF-SENHA-*): sign-up, sign-in, codes and refresh of password-only users; in dev also the E2E test account API (ADR-0066). Off in prod until the owner turns it on (RN-IDF-SENHA-015)."
     },
     {
       "key": "auth_password_sign_in_ui_enabled",
@@ -22,10 +21,9 @@
       "created": "2026-12-13",
       "default": false,
       "environments": { "dev": true, "prod": false },
-      "locked": { "prod": false },
       "exposeToClients": false,
       "components": ["app-android", "app-ios"],
-      "description": "Shows the e-mail and password form on the sign-in screen of the dev build of the native apps (ADR-0066, RF-IDF-TESTE-002). The server decides whether the sign-in works."
+      "description": "Shows e-mail and password sign-in on the sign-in screen of the native apps, dev and prod builds (ADR-0071, RF-IDF-SENHA-009). The server flag decides whether it works. Off in prod until the owner turns it on."
     }
   ]
 }

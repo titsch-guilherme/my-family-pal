@@ -1,0 +1,227 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família"
+tags:
+  - 01-identidade-e-familia
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — Administrar a família (módulo 01). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# família e a administra sozinha. App `dev`, API e Cognito de dev; nada simulado. O que pede um segundo adulto (papéis,
+# remover adulto, visão do membro) fica na jornada 03, com duas contas.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-FAMILIA-002 · C01 Lista vista por um administrador; C03 Abrir um membro
+#   RF-IDF-FAMILIA-003 · C01 Renomear
+#   RF-IDF-FAMILIA-006 · C02 Não remove a si mesmo
+#   RF-IDF-FAMILIA-007 · C01 Remover dependente
+#   RF-IDF-MEMBRO-001  · C01 Adicionar dependente; C02 Aviso ao marcar "É dependente"
+#   RF-IDF-MEMBRO-002  · C01 Conteúdo do perfil
+#   RF-IDF-MEMBRO-004  · C01 Perfil sem conta
+#   RF-IDF-MEMBRO-008  · C02 Usuário abre o próprio perfil
+#   RF-IDF-MEMBRO-009  · C01 Adulto edita o próprio nome
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Tela Família vista pelo administrador: orientação, a própria linha e "Adicionar membro".
+- runFlow: ../../subflows/abrir-familia.yaml
+- assertVisible: "Você gerencia todos os perfis da família. Dependentes não precisam de conta Google."
+- assertVisible: "Lia Teste \\(você\\)"
+# O espaço antes do "·" é um espaço comum no Android e um espaço sem quebra no iOS: o "." casa os dois.
+- assertVisible: "Conta Google.· Administrador"
+- assertVisible: "Ativo"
+- assertVisible: "Família de Lia"
+- takeScreenshot: ${PLAT}-e2e-02-familia
+
+# Renomear a família: o novo nome aparece na tela.
+- tapOn: "Renomear a família"
+- extendedWaitUntil:
+    visible: "Aparece para todos os membros e nos próximos convites."
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/trocar-texto.yaml
+    env:
+      ATUAL: "Família de Lia"
+      NOVO: "Casa Teste"
+- takeScreenshot: ${PLAT}-e2e-02-renomear
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Casa Teste"
+    timeout: 20000
+- assertNotVisible: "Família de Lia"
+
+# Adicionar membro: marcar "É dependente" mostra o aviso de dados e troca o convite por "Adicionar à família".
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Compartilhar convite"
+    timeout: 15000
+# Primeiro a marca, depois o nome: no iOS a tecla de retorno do teclado envia o formulário, e o aviso precisa
+# ser visto antes do envio.
+- tapOn: "É dependente.*"
+- scrollUntilVisible:
+    element: "Adicionar à família"
+    direction: DOWN
+- assertVisible: "Dados de dependentes"
+- assertVisible: "Você é responsável pelo perfil e pelos dados deste dependente.*"
+- assertNotVisible: "Compartilhar convite"
+- takeScreenshot: ${PLAT}-e2e-02-adicionar-dependente
+
+# Adicionar dependente: o perfil nasce na hora, sem convite, e abre. No Android pelo botão; no iOS pela tecla de
+# retorno do teclado, que envia o formulário como o botão.
+- scrollUntilVisible:
+    element: "Como a família vai ver"
+    direction: UP
+- tapOn: "Como a família vai ver"
+- inputText: "Bia"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Adicionar à família"
+          direction: DOWN
+      - tapOn: "Adicionar à família"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 30000
+- assertVisible: "Menor de idade.· gerenciado por você"
+- assertVisible: "Dependente"
+- assertVisible: "Metas de macros, cardápio, treinos, objetivos e registros de progresso de Bia são editados por você.*"
+- takeScreenshot: ${PLAT}-e2e-02-perfil-dependente
+# Perfil do dependente: atalhos, conta opcional sem vínculo e as ações.
+- scrollUntilVisible:
+    element: "Treinos"
+    direction: DOWN
+- assertVisible: "Metas diárias de macros"
+- assertVisible: "Objetivos e progresso"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- assertVisible: "Conta Google \\(opcional\\)"
+- assertVisible: "Sem conta"
+- scrollUntilVisible:
+    element: "Para converter em perfil adulto, vincule uma conta Google antes."
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
+- assertNotVisible: "Tornar administrador"
+- scrollUntilVisible:
+    element: "Editar nome"
+    direction: UP
+
+# Editar o nome do dependente: o novo nome vale no perfil.
+- tapOn: "Editar nome"
+- extendedWaitUntil:
+    visible: "Aparece para toda a família. Até 60 caracteres."
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/trocar-texto.yaml
+    env:
+      ATUAL: "Bia"
+      NOVO: "Bia Maria"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Bia Maria"
+    timeout: 20000
+
+# De volta à lista: o dependente aparece depois da pessoa, com a descrição e o selo.
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- assertVisible: "Lia Teste \\(você\\)"
+- assertVisible: "Bia Maria"
+- assertVisible: "Menor de idade.· gerenciado por você"
+- assertVisible: "Dependente"
+- takeScreenshot: ${PLAT}-e2e-02-familia-com-dependente
+
+# Abrir um membro pela lista: o próprio perfil tem e-mail, papel e as ações; não tem "Remover da família".
+- tapOn: "Lia Teste \\(você\\)"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 15000
+- assertVisible: ${output.conta.email}
+- assertVisible: "Administrador"
+- assertVisible: "Você é o único adulto da família. Se sair, a família é excluída."
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- assertVisible: "Editar nome"
+- assertVisible: "Sair da família"
+- assertVisible: "Sair da conta"
+- assertNotVisible: "Remover da família"
+
+# Editar o próprio nome: o novo nome aparece no perfil e na lista da família.
+- tapOn: "Editar nome"
+- extendedWaitUntil:
+    visible: "Aparece para toda a família. Até 60 caracteres."
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/trocar-texto.yaml
+    env:
+      ATUAL: "Lia Teste"
+      NOVO: "Lia Souza"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Lia Souza \\(você\\)"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- assertVisible: "Lia Souza \\(você\\)"
+- assertNotVisible: "Lia Teste \\(você\\)"
+
+# Fechar e reabrir o app: o servidor guardou o nome da família, o da pessoa e o dependente.
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- runFlow: ../../subflows/abrir-familia.yaml
+- assertVisible: "Casa Teste"
+- assertVisible: "Lia Souza \\(você\\)"
+- assertVisible: "Bia Maria"
+
+# Remover o dependente: confirmação reforçada; cancelar mantém; confirmar tira o perfil da lista.
+- tapOn: "Bia Maria"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Remover da família"
+    direction: DOWN
+- tapOn: "Remover da família"
+- extendedWaitUntil:
+    visible: "Remover Bia Maria e excluir o perfil\\?"
+    timeout: 10000
+- assertVisible: "Metas, objetivos, progresso e treinos de Bia Maria serão apagados."
+- assertVisible: "Não dá para desfazer."
+- takeScreenshot: ${PLAT}-e2e-02-remover-dependente
+- tapOn: "Cancelar"
+- assertVisible: "Remover da família"
+- tapOn: "Remover da família"
+- extendedWaitUntil:
+    visible: "Remover e excluir"
+    timeout: 10000
+- tapOn: "Remover e excluir"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 30000
+- assertNotVisible: "Bia Maria"
+- assertVisible: "Lia Souza \\(você\\)"
+# Limpeza: `onFlowComplete` apaga a conta de teste pela API, com a jornada passando ou falhando.

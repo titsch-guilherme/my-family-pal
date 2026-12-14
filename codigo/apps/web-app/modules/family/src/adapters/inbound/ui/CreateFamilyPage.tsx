@@ -7,8 +7,8 @@ import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { NAME_MAX_LENGTH, firstName, isValidName } from '../../../domain/family.ts';
-import { leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
+import { NAME_MAX_LENGTH, firstName, isValidName, normalizeName } from '../../../domain/family.ts';
+import { enterFamily, leftFamilyName, problemCode, useAction, useMyContext } from './state.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from './texts.ts';
 
@@ -18,8 +18,8 @@ export function CreateFamilyPage() {
   const session = useSessionProvider();
   const navigate = useNavigate();
   const left = leftFamilyName(useQueryClient());
-  const create = useAction(useCases.createFamily);
   const [name, setName] = useState<string | null>(null);
+  const create = useAction(useCases.createFamily, (created, client) => enterFamily(client, created, normalizeName(name ?? '')));
   const [signingOut, setSigningOut] = useState(false);
   const submitted = useRef(false);
   const first = firstName(context.data?.displayName ?? '');

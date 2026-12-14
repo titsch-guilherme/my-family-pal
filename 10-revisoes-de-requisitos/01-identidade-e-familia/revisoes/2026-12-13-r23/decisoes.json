@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r23",
+  "gerado_em": "2026-12-13T21:22:56",
+  "exportado_em": "2026-12-14T02:27:10Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 02:27 UTC (\"aprovado\", em resposta à rodada r23 dos casos de teste do 01).",
+  "itens": {
+    "CT:RF-IDF-AUTH-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "402d918bb0ff1371",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-005 · casos de teste",
+      "titulo": "Destino após o login"
+    },
+    "CT:RF-IDF-AUTH-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5c0c30ab461e7328",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-006 · casos de teste",
+      "titulo": "Sessão mantida entre aberturas"
+    },
+    "CT:RF-IDF-AUTH-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bbe18b0f29f104ff",
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-009 · casos de teste",
+      "titulo": "Login no web-app"
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b0e8004d23a8c41",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-004 · casos de teste",
+      "titulo": "Abertura do link (app instalado ou não)"
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3399e67877b3f6f0",
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-011 · casos de teste",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)"
+    }
+  }
+}

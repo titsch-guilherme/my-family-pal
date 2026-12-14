@@ -21,7 +21,43 @@ export interface Config {
   readonly inviteTokenLocalKey: string | undefined;
   /** E2E test accounts (ADR-0066): `undefined` where the capability does not exist (always in prod). */
   readonly testAccounts: TestAccountsConfig | undefined;
+  /** E-mail and password sign-in (ADR-0071): every environment; the AppConfig flag decides whether it works. */
+  readonly passwordSignIn: PasswordSignInConfig;
 }
+
+export interface PasswordSignInConfig {
+  /** `cognito`: the environment's user pool; `memory`: local/test only. */
+  readonly accounts: 'cognito' | 'memory';
+  readonly userPoolId: string | undefined;
+  /** Public client (no secret) the service calls `SignUp`, `ConfirmForgotPassword` and `ChangePassword` with. */
+  readonly clientId: string | undefined;
+  /** HMAC key of the sign-up signature and the code limit; empty until `withSecrets` reads `signingKeySecretId`. */
+  readonly signingKey: string;
+  readonly signingKeySecretId?: string;
+}
+
+export const MIN_SIGNING_KEY_LENGTH = 32;
+/** Development key of local/test runs only, published here on purpose. */
+const LOCAL_SIGNING_KEY = 'local-sign-up-signing-key-not-a-secret-0000';
+
+const passwordSignInConfig = (vars: Readonly<Record<string, string | undefined>>, local: boolean): PasswordSignInConfig => {
+  const userPoolId = vars.USER_POOL_ID;
+  const clientId = vars.PASSWORD_APP_CLIENT_ID;
+  const signingKeySecretId = vars.SIGN_UP_KEY_SECRET_ID;
+  if (!local) {
+    if (!userPoolId || !clientId || !signingKeySecretId) {
+      throw new Error('USER_POOL_ID, PASSWORD_APP_CLIENT_ID and SIGN_UP_KEY_SECRET_ID are required outside local/test (ADR-0071).');
+    }
+    return { accounts: 'cognito', userPoolId, clientId, signingKey: '', signingKeySecretId };
+  }
+  return {
+    accounts: userPoolId && clientId ? 'cognito' : 'memory',
+    userPoolId,
+    clientId,
+    signingKey: signingKeySecretId ? '' : LOCAL_SIGNING_KEY,
+    ...(signingKeySecretId ? { signingKeySecretId } : {}),
+  };
+};
 
 export interface TestAccountsConfig {
   /**
@@ -103,5 +139,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     inviteBaseUrl: vars.INVITE_BASE_URL ?? INVITE_ORIGINS[env] ?? INVITE_ORIGINS.dev ?? '',
     ...tokenCipherConfig(vars, local),
     testAccounts: testAccountsConfig(vars, env, local),
+    passwordSignIn: passwordSignInConfig(vars, local),
   };
 };

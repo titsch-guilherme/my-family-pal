@@ -94,6 +94,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|---|---|
 | `pendente-valido` | MembroPendente `valido` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
 | `pendente-cancelar` | MembroPendente `cancelar` | compact | — |
+| `convite-indisponivel` | AceitarConvite `indisponivel` | compact | — |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 

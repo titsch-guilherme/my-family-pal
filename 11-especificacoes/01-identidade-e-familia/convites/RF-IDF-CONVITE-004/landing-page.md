@@ -145,9 +145,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 App instalado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
 | C02 App não instalado em celular | cobre | Screenshot, E2E | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
-| C04 O link funciona em qualquer ambiente | cobre | Unitário, E2E | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
-| C05 App de outro ambiente instalado | cobre | Unitário, Screenshot | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
-| C06 Continuar no navegador ou link aberto no computador | cobre | Screenshot, E2E | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
+| C04 O link funciona em qualquer ambiente | cobre | E2E | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
+| C05 App de outro ambiente instalado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
+| C06 Continuar no navegador ou link aberto no computador | cobre | E2E | `codigo/apps/landing-page/tests/rf-idf-convite-004.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-004] <título do cenário>`, para `grep -r RF-IDF-CONVITE-004 codigo/` achar todos.
 

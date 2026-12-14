@@ -127,7 +127,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Interface esconde ações não permitidas | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-010.test.tsx` |
+| C01 Interface esconde ações não permitidas | cobre | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-010.test.tsx` |
 | C02 Servidor recusa mesmo sem a interface | provável N/A | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-010.test.tsx` |
 | C03 Mesma regra no assistente | provável N/A | E2E | `codigo/apps/web-app/modules/family/tests/rf-idf-membro-010.test.tsx` |
 

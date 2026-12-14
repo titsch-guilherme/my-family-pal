@@ -41,17 +41,17 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | [spec](../autenticacao-google/RF-IDF-AUTH-001/app-android.md) | implementada | pronta |  |
-| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-android.md) | implementada | pronta |  |
-| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-android.md) | a atualizar | pronta |  |
-| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-android.md) | a atualizar | pronta |  |
+| 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-android.md) | a atualizar | pronta |  |
+| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-android.md) | implementada | pronta |  |
+| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-android.md) | implementada | pronta |  |
 | 5 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/app-android.md) | implementada | pronta |  |
 | 6 | RF-IDF-AUTH-007 | Login cancelado ou com falha | [spec](../autenticacao-google/RF-IDF-AUTH-007/app-android.md) | implementada | pronta |  |
 | 7 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/app-android.md) | implementada | pronta |  |
 | 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-android.md) | implementada | pronta |  |
-| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-android.md) | a atualizar | pronta |  |
+| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-android.md) | implementada | pronta |  |
 | 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-android.md) | implementada | pronta |  |
-| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-android.md) | a atualizar | pronta |  |
-| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-android.md) | a atualizar | pronta |  |
+| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-android.md) | implementada | pronta |  |
+| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-android.md) | implementada | pronta |  |
 | 13 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/app-android.md) | implementada | pronta |  |
 | 14 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/app-android.md) | implementada | pronta |  |
 | 15 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/app-android.md) | implementada | pronta |  |
@@ -60,7 +60,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 18 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/app-android.md) | implementada | pronta |  |
 | 19 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/app-android.md) | implementada | pronta |  |
 | 20 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/app-android.md) | implementada | pronta |  |
-| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-android.md) | a atualizar | pronta |  |
+| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-android.md) | implementada | pronta |  |
 | 22 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/app-android.md) | implementada | pronta |  |
 | 23 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/app-android.md) | implementada | pronta |  |
 | 24 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/app-android.md) | implementada | pronta |  |
@@ -68,7 +68,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-android.md) | implementada | pronta |  |
 | 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-android.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-android.md) | implementada | pronta |  |
-| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-android.md) | a atualizar | pronta |  |
+| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-android.md) | implementada | pronta |  |
 | 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-android.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-android.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-android.md) | implementada | pronta |  |
@@ -85,5 +85,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-android.md) | a fazer | pronta |  |
 | 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-android.md) | a fazer | pronta |  |
 | 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-android.md) | a fazer | pronta |  |
-| 46 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/app-android.md) | a fazer | bloqueada |  |
-| 47 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-android.md) | a fazer | pronta |  |
+| 46 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/app-android.md) | a fazer | bloqueada |  |
+| 47 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/app-android.md) | a fazer | bloqueada |  |
+| 48 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/app-android.md) | a fazer | bloqueada |  |
+| 49 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/app-android.md) | a fazer | bloqueada |  |
+| 50 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/app-android.md) | a fazer | bloqueada |  |
+| 51 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/app-android.md) | a fazer | bloqueada |  |
+| 52 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/app-android.md) | a fazer | bloqueada |  |
+| 53 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/app-android.md) | a fazer | bloqueada |  |
+| 54 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/app-android.md) | a fazer | bloqueada |  |
+| 55 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-android.md) | a fazer | pronta |  |
