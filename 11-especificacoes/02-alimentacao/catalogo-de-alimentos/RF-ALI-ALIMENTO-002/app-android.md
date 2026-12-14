@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
-| Auditoria de prontidão do RF | ⛔ | Casos de teste com camada: aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Screenshot 2, E2E 2) |
+| Auditoria de prontidão do RF | ⛔ | Casos de teste com camada: aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Screenshot 2, E2E 3) |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento |
 | Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario |
@@ -186,7 +186,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Produto encontrado pela câmera | cobre | Screenshot | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` |
 | C02 Código digitado | provável N/A | E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` |
-| C03 Acesso à câmera negado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` |
+| C03 Acesso à câmera negado | cobre | E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` |
 | C04 Código inválido | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-ALIMENTO-002] <título do cenário>`, para `grep -r RF-ALI-ALIMENTO-002 codigo/` achar todos.
