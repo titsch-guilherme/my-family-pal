@@ -119,7 +119,12 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
 }
 
 /** Renders a food screen in pt-BR with the world's navigator. */
-class FoodsScreens(private val compose: ComposeContentTestRule, val world: FoodsWorld = FoodsWorld()) {
+class FoodsScreens(
+    private val compose: ComposeContentTestRule,
+    val world: FoodsWorld = FoodsWorld(),
+    /** What wraps the screen: the theme here; the captures add the app frame (theme, navigation suite). */
+    private val frame: @Composable (@Composable () -> Unit) -> Unit = { MfpTheme { it() } },
+) {
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     private var started = false
 
@@ -128,7 +133,7 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { MfpTheme { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }

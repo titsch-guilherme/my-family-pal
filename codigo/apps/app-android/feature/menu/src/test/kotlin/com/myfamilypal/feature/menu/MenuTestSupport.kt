@@ -91,7 +91,12 @@ abstract class MenuScreenTest {
     protected fun screens(world: MenuWorld = MenuWorld()) = MenuScreens(compose, world)
 }
 
-class MenuScreens(private val compose: ComposeContentTestRule, val world: MenuWorld) {
+class MenuScreens(
+    private val compose: ComposeContentTestRule,
+    val world: MenuWorld,
+    /** What wraps the screen: the theme here; the captures add the app frame (theme, navigation suite). */
+    private val frame: @Composable (@Composable () -> Unit) -> Unit = { MfpTheme { it() } },
+) {
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     private var started = false
 
@@ -99,7 +104,7 @@ class MenuScreens(private val compose: ComposeContentTestRule, val world: MenuWo
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { MfpTheme { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }

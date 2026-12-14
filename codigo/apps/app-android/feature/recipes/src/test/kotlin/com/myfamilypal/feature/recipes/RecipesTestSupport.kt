@@ -76,7 +76,12 @@ abstract class RecipesScreenTest {
     protected val s by lazy { RecipesScreens(compose, world()) }
 }
 
-class RecipesScreens(private val compose: ComposeContentTestRule, val world: RecipesWorld = RecipesWorld()) {
+class RecipesScreens(
+    private val compose: ComposeContentTestRule,
+    val world: RecipesWorld = RecipesWorld(),
+    /** What wraps the screen: the theme here; the captures add the app frame (theme, navigation suite). */
+    private val frame: @Composable (@Composable () -> Unit) -> Unit = { MfpTheme { it() } },
+) {
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     private var started = false
 
@@ -84,7 +89,7 @@ class RecipesScreens(private val compose: ComposeContentTestRule, val world: Rec
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { MfpTheme { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { frame { key(current) { current?.invoke() } } } }
         }
         idle()
     }
