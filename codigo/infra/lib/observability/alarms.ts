@@ -1,11 +1,10 @@
-// Minimum alarms of each component (ADR-0011: "cada componente entrega seus alarmes mínimos"; conditions from
-// 08-observabilidade-e-feature-toggles/alertas-e-slos §2). Every alarm notifies the environment topic created by
+// Alarms of the environment (ADR-0011, ADR-0073; conditions from 08-observabilidade-e-feature-toggles/alertas-e-slos
+// §2). Account-wide alarms replace the per-resource ones; a component adds an alarm only for what the account-wide
+// ones cannot see (a DLQ in prod, the API). Every alarm notifies the environment topic created by
 // `mfp-<env>-observability`; in dev it is e-mail only.
 import { Duration } from 'aws-cdk-lib';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 import * as actions from 'aws-cdk-lib/aws-cloudwatch-actions';
-import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
-import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import type * as sns from 'aws-cdk-lib/aws-sns';
 import type * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
@@ -16,6 +15,8 @@ export interface AlarmTarget {
   readonly topic: sns.ITopic;
   /** `mfp-<env>`, prefix of every alarm name. */
   readonly prefix: string;
+  /** One alarm per DLQ (prod); dev relies on the account-wide Lambda error alarm (ADR-0073). */
+  readonly dlqAlarms: boolean;
 }
 
 export const alarm = (scope: Construct, target: AlarmTarget, id: string, severity: Severity, description: string, props: cloudwatch.AlarmProps) => {
@@ -30,33 +31,11 @@ export const alarm = (scope: Construct, target: AlarmTarget, id: string, severit
   return created;
 };
 
-/** Lambda: errors > 2% of invocations for 10 min (min. 5 invocations), throttles > 0 for 5 min. */
-export const lambdaAlarms = (scope: Construct, target: AlarmTarget, id: string, fn: lambda.IFunction, name: string): void => {
-  const period = Duration.minutes(5);
-  const errorRate = new cloudwatch.MathExpression({
-    expression: 'IF(invocations >= 5, 100 * errors / invocations, 0)',
-    usingMetrics: { errors: fn.metricErrors({ period, statistic: 'Sum' }), invocations: fn.metricInvocations({ period, statistic: 'Sum' }) },
-    period,
-    label: 'error %',
-  });
-  alarm(scope, target, `${id}ErrorRate`, 'high', `Lambda ${name}: errors above 2% of invocations.`, {
-    alarmName: `lambda-${name}-errors`,
-    metric: errorRate,
-    threshold: 2,
-    evaluationPeriods: 2,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
-  });
-  alarm(scope, target, `${id}Throttles`, 'high', `Lambda ${name}: throttled invocations.`, {
-    alarmName: `lambda-${name}-throttles`,
-    metric: fn.metricThrottles({ period, statistic: 'Sum' }),
-    threshold: 0,
-    evaluationPeriods: 1,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
-  });
-};
-
 /** Any message in a DLQ for 5 min is critical: an event or outbox record that no retry could deliver. */
 export const dlqAlarm = (scope: Construct, target: AlarmTarget, id: string, queue: sqs.IQueue, name: string): void => {
+  // Dev has none (ADR-0073): every DLQ is fed by a Lambda that failed, which the account-wide error alarm already
+  // reports; the dashboard "Mensageria e dados" shows the queues.
+  if (!target.dlqAlarms) return;
   alarm(scope, target, id, 'critical', `DLQ ${name} has messages.`, {
     alarmName: `dlq-${name}`,
     metric: queue.metricApproximateNumberOfMessagesVisible({ period: Duration.minutes(5), statistic: 'Maximum' }),
@@ -66,62 +45,33 @@ export const dlqAlarm = (scope: Construct, target: AlarmTarget, id: string, queu
   });
 };
 
-/** Oldest message of a projection queue older than 5 min: the projection is behind (RNF-CQRS-CONS-001). */
-export const queueAgeAlarm = (scope: Construct, target: AlarmTarget, id: string, queue: sqs.IQueue, name: string): void => {
-  alarm(scope, target, id, 'high', `Queue ${name}: oldest message older than 5 minutes.`, {
-    alarmName: `queue-${name}-age`,
-    metric: queue.metricApproximateAgeOfOldestMessage({ period: Duration.minutes(5), statistic: 'Maximum' }),
-    threshold: 300,
-    evaluationPeriods: 1,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
-  });
-};
-
-/** DynamoDB throttling or system errors > 0 for 5 min. */
-export const tableAlarms = (scope: Construct, target: AlarmTarget, id: string, table: dynamodb.ITableV2, name: string): void => {
+/**
+ * Account-wide alarms of the environment (ADR-0073): one alarm per signal on the metrics CloudWatch aggregates for the
+ * whole account and region, in place of one per function, queue, rule or table. Each alarm metric costs US$ 0,10/month
+ * and the free tier (10) is shared by the organization, so per-resource alarms grew with every service (~450 alarm
+ * metrics in dev + prod in 2026-12). The dashboards show which resource it was.
+ */
+export const accountAlarms = (scope: Construct, target: AlarmTarget): void => {
   const period = Duration.minutes(5);
-  // Alarms take no SEARCH: the operations the services use (at most 10 metrics per alarm expression).
-  const operations = [
-    dynamodb.Operation.GET_ITEM,
-    dynamodb.Operation.PUT_ITEM,
-    dynamodb.Operation.UPDATE_ITEM,
-    dynamodb.Operation.DELETE_ITEM,
-    dynamodb.Operation.QUERY,
-    dynamodb.Operation.BATCH_GET_ITEM,
-    dynamodb.Operation.BATCH_WRITE_ITEM,
-    dynamodb.Operation.TRANSACT_GET_ITEMS,
-    dynamodb.Operation.TRANSACT_WRITE_ITEMS,
-  ];
-  alarm(scope, target, `${id}Throttles`, 'critical', `DynamoDB ${name}: throttled requests.`, {
-    alarmName: `dynamodb-${name}-throttles`,
-    metric: table.metricThrottledRequestsForOperations({ operations, period }),
-    threshold: 0,
-    evaluationPeriods: 1,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+  const account = (namespace: string, metricName: string) => new cloudwatch.Metric({ namespace, metricName, period, statistic: 'Sum' });
+  const anyAbove = { threshold: 0, evaluationPeriods: 1, comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD };
+  // Unhandled errors of any function, Cognito triggers and scheduled jobs included: a service answers domain errors,
+  // so a Lambda error is a bug or a dependency down (a DynamoDB throttle or system error that outlived the SDK retries
+  // ends here too, and the message of a consumer that keeps failing goes to its DLQ after it).
+  alarm(scope, target, 'LambdaErrors', 'high', 'Lambda: unhandled errors in some function of the account (dashboard "Visão geral", erros por função).', {
+    alarmName: 'lambda-errors',
+    metric: account('AWS/Lambda', 'Errors'),
+    ...anyAbove,
   });
-  alarm(scope, target, `${id}SystemErrors`, 'critical', `DynamoDB ${name}: system errors.`, {
-    alarmName: `dynamodb-${name}-system-errors`,
-    metric: table.metricSystemErrorsForOperations({ operations, period }),
-    threshold: 0,
-    evaluationPeriods: 1,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+  alarm(scope, target, 'LambdaThrottles', 'high', 'Lambda: throttled invocations in the account (concurrency quota).', {
+    alarmName: 'lambda-throttles',
+    metric: account('AWS/Lambda', 'Throttles'),
+    ...anyAbove,
   });
-};
-
-/** EventBridge rule with failed invocations of its target for 5 min. */
-export const ruleAlarm = (scope: Construct, target: AlarmTarget, id: string, ruleName: string, busName: string): void => {
-  alarm(scope, target, id, 'high', `EventBridge rule ${ruleName}: failed invocations.`, {
-    alarmName: `events-${ruleName}-failed`,
-    metric: new cloudwatch.Metric({
-      namespace: 'AWS/Events',
-      metricName: 'FailedInvocations',
-      dimensionsMap: { EventBusName: busName, RuleName: ruleName },
-      period: Duration.minutes(5),
-      statistic: 'Sum',
-    }),
-    threshold: 0,
-    evaluationPeriods: 1,
-    comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+  alarm(scope, target, 'EventsFailed', 'high', 'EventBridge: a rule failed to invoke its target (dashboard "Mensageria e dados").', {
+    alarmName: 'events-failed',
+    metric: account('AWS/Events', 'FailedInvocations'),
+    ...anyAbove,
   });
 };
 

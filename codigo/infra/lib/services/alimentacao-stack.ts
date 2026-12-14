@@ -93,19 +93,7 @@ export class AlimentacaoStack extends Stack {
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
-    serviceAlarms(this, props.alarms, SERVICE, {
-      command,
-      query,
-      projector,
-      enricher,
-      queue,
-      dlq,
-      outboxDlq,
-      rules: { ProjectorRuleAlarm: projectorRule },
-      bus: props.bus,
-      writeTable: props.writeTable,
-      readTable: props.readTable,
-    });
+    serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });

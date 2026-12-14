@@ -95,19 +95,7 @@ export class SaudeStack extends Stack {
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2), the same as the identity service's.
-    serviceAlarms(this, props.alarms, SERVICE, {
-      command,
-      query,
-      projector,
-      enricher,
-      queue,
-      dlq,
-      outboxDlq,
-      rules: { ProjectorRuleAlarm: healthRule, ProjectorFamilyRuleAlarm: familyRule },
-      bus: props.bus,
-      writeTable: props.writeTable,
-      readTable: props.readTable,
-    });
+    serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });

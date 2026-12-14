@@ -52,6 +52,9 @@ export const prod: EnvConfig = {
     // Required in prod (validate): the topic of the critical alarms must reach someone (TRV-018).
     alarmEmail: envVar('MFP_ALARM_EMAIL_PROD', 'alarms@example.com'),
     dataProtection: true,
+    // ADR-0073: every DLQ alarms in prod; ~10x the peak hour of 2026-12.
+    dlqAlarms: true,
+    logVolumeAlarmMbPerHour: 100,
     rumSessionSampleRate: 0.5,
     synthetics: true,
   },

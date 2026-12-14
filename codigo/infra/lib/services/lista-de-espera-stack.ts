@@ -25,7 +25,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { ApexRecord, apexZoneId } from '../apex-zone.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
-import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE, waitlistSecretName } from './lista-de-espera-data-stack.ts';
 import { retainInProd } from '../removal.ts';
@@ -213,22 +213,11 @@ export class ListaDeEsperaStack extends Stack {
     });
     pipe.node.addDependency(pipeRole, outboxDlq);
 
-    // Minimum alarms (ADR-0011; alertas-e-slos §2).
+    // DLQ alarms in prod; functions, queue age, the rule and the table are covered by the account-wide alarms (ADR-0073).
     const target = props.alarms;
-    for (const [alarmId, f, name] of [
-      ['Command', command, 'command'],
-      ['Mailer', mailer, 'mailer'],
-      ['Notifications', remover, 'notifications'],
-      ['OutboxEnricher', enricher, 'outbox-enricher'],
-    ] as const) {
-      lambdaAlarms(this, target, `${alarmId}Alarms`, f, `${SERVICE}-${name}`);
-    }
     dlqAlarm(this, target, 'MailerDlqAlarm', mailDlq, `${SERVICE}-mailer`);
     dlqAlarm(this, target, 'NotificationsDlqAlarm', notificationsDlq, `${SERVICE}-notifications`);
     dlqAlarm(this, target, 'OutboxDlqAlarm', outboxDlq, `${SERVICE}-outbox`);
-    queueAgeAlarm(this, target, 'MailerQueueAge', mailQueue, `${SERVICE}-mailer`);
-    ruleAlarm(this, target, 'MailerRuleAlarm', mailerRule.ruleName, props.bus.eventBusName);
-    tableAlarms(this, target, 'WriteTableAlarms', props.writeTable, `${SERVICE}-write`);
 
     // Public routes (ADR-0037 §1: no JWT authorizer). The per-IP WAF rule of §6 needs the edge (CloudFront); until it
     // exists, the service counts requests per caller address (20 every 10 minutes) and emails per email address, and

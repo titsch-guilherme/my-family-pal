@@ -53,6 +53,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Módulo 04 (assistente): aprovado em 2026-12-13** (rodadas r01 a r03, propagadas). Sem PR aberto na branch `claude/project-thread-mwb5p5`; o `pronto 04-assistente-ia` diz se o pacote está fechado para o código.
 - **Nenhum mock na AWS (it. 52):** ADR-0067 e DEC-240 a DEC-249 aprovados em 2026-12-13 (PR 91); relatório em `06-qualidade/sem-mock/levantamento-2026-12-13.html`.
 - **Controles de plataforma do assistente (2026-12-14):** ADR-0072, RNF-AGENTE-SEG-016 a -019, QUAL-005 e -006, RF-IA-CONVERSA-018 e RF-BKO-USOIA-007 e -008, `SIN-IA-17`, PQ-349 e DEC-500, a partir do post da Netflix sobre agentes; ADR e RFs aprovados em 2026-12-14 nas rodadas 04 r07 e 05 r05, RNF ainda `proposto` ([log](logs/2026-12-14-controles-do-agente-netflix.md)).
+- **Alarmes do CloudWatch (2026-12-14):** ADR-0073 (`proposto`) e DEC-510 trocam os alarmes por recurso por alarmes da conta. As DLQs só têm alarme em `prod` e o volume de logs ganha teto fixo. A conta cai de 451 para 24 métricas de alarme, de uns US$ 44 para uns US$ 1,40 por mês. O deploy espera o ok do responsável ([log](logs/2026-12-14-alarmes-do-cloudwatch.md)).
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas

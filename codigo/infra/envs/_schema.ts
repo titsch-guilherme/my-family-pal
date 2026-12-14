@@ -75,6 +75,10 @@ export interface EnvConfig {
     readonly dataProtection: boolean;
     /** Share of web sessions recorded by CloudWatch RUM (ADR-0014 §3: 10-100%). */
     readonly rumSessionSampleRate: number;
+    /** One alarm per DLQ (ADR-0073): prod only; dev relies on the account-wide Lambda error alarm and the dashboard. */
+    readonly dlqAlarms: boolean;
+    /** Hourly CloudWatch Logs ingestion (MB) above which the log volume alarm fires (ADR-0073). */
+    readonly logVolumeAlarmMbPerHour: number;
     /** Availability canaries (ADR-0011: prod only, needs the edge). */
     readonly synthetics: boolean;
   };
@@ -110,6 +114,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (traceSampling.fixedRate < 0 || traceSampling.fixedRate > 1 || rumSessionSampleRate < 0 || rumSessionSampleRate > 1) {
     throw new Error('Sampling rates must be between 0 and 1.');
   }
+  if (config.name === 'prod' && !config.observability.dlqAlarms) throw new Error('prod keeps one alarm per DLQ (ADR-0073).');
   if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');

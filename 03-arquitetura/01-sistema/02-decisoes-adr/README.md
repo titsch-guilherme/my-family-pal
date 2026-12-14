@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067; o "Sobre o app" (2026-12-13), ADR-0068. O ADR-0069 é do backoffice, o ADR-0070 do Início (branch ainda não mesclada) e o login por e-mail e senha (2026-12-14) usou ADR-0071; os controles de plataforma do assistente (2026-12-14), ADR-0072. **Próximo número livre: ADR-0073.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067; o "Sobre o app" (2026-12-13), ADR-0068. O ADR-0069 é do backoffice, o ADR-0070 do Início (branch ainda não mesclada) e o login por e-mail e senha (2026-12-14) usou ADR-0071; os controles de plataforma do assistente (2026-12-14), ADR-0072; os alarmes agregados por conta (2026-12-14), ADR-0073. **Próximo número livre: ADR-0074.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -191,6 +191,12 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR | Título | Status |
 |---|---|---|
 | [ADR-0072](0072-controles-de-plataforma-do-assistente.md) | Controles de plataforma do assistente: origem `actor.via` nos serviços, suspensão por pessoa ou família, confirmação que só endurece sem deploy, detecções de segurança, fadiga de confirmação e dois critérios a mais para a PoC do ADR-0007 | `aprovado` (2026-12-14, revisão holística) |
+
+### Alarmes agregados por conta (2026-12-14)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0073](0073-alarmes-agregados-por-conta.md) | Alarmes agregados por conta no lugar de alarmes por recurso: Lambda e EventBridge com um alarme por conta, DynamoDB e idade de fila só no dashboard, DLQ com alarme só em `prod`, teto fixo de volume de logs (de ~451 para 24 métricas de alarme, ~US$ 44 para ~US$ 1,40 por mês); revê o ADR-0011 | `proposto` |
 
 ## Relações importantes entre ADRs
 

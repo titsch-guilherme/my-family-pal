@@ -125,22 +125,11 @@ describe('mfp-<env>-svc-saude', () => {
     t.allResourcesProperties('AWS::Lambda::Function', { TracingConfig: { Mode: 'Active' } });
   });
 
-  it('carries the minimum alarms of a CQRS service (ADR-0011, alertas-e-slos §2)', () => {
-    const alarms = Object.values(t.findResources('AWS::CloudWatch::Alarm')).map((a) => a.Properties as { AlarmName: unknown });
-    const names = alarms.map((a) => a.AlarmName).filter((n): n is string => typeof n === 'string');
-    expect(names).toEqual(
-      expect.arrayContaining([
-        ...['command', 'query', 'projector', 'outbox-enricher'].flatMap((f) => [`mfp-dev-high-lambda-saude-${f}-errors`, `mfp-dev-high-lambda-saude-${f}-throttles`]),
-        'mfp-dev-critical-dlq-saude-projector',
-        'mfp-dev-critical-dlq-saude-outbox',
-        'mfp-dev-high-queue-saude-projector-age',
-        'mfp-dev-critical-dynamodb-saude-write-throttles',
-        'mfp-dev-critical-dynamodb-saude-read-system-errors',
-      ]),
-    );
-    // One failed-invocations alarm per subscription rule (health and family events); their names carry the rule token.
-    const ruleAlarms = alarms.filter((a) => typeof a.AlarmName !== 'string' && JSON.stringify(a.AlarmName).includes('-failed'));
-    expect(ruleAlarms).toHaveLength(2);
+  it('carries only the DLQ alarms of a CQRS service, in prod (ADR-0011, ADR-0073)', () => {
+    const names = (template: Template) =>
+      Object.values(template.findResources('AWS::CloudWatch::Alarm')).map((a) => (a.Properties as { AlarmName: unknown }).AlarmName);
+    expect(names(t)).toEqual([]);
+    expect(names(synth(prod).svc).sort()).toEqual(['mfp-prod-critical-dlq-saude-outbox', 'mfp-prod-critical-dlq-saude-projector']);
   });
 
   it('keeps every function log group with the environment retention', () => {

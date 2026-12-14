@@ -29,7 +29,7 @@ Precisa-se de métricas de plataforma, de negócio e do assistente (tokens/custo
 
 ## Consequências
 - Custo estimado em prod: US$ 10-20/mês (métricas custom, alarmes) + Synthetics (~US$ 10 por canary a cada 5 min).
-- Dashboards/alarmes são IaC; cada componente entrega seus alarmes mínimos.
+- Dashboards/alarmes são IaC; cada componente entrega seus alarmes mínimos. (Revisto pelo [ADR-0073](0073-alarmes-agregados-por-conta.md), proposto: alarmes agregados por conta no lugar de alarmes por recurso, e um componente só cria alarme próprio para o que esses não veem.)
 - Reavaliar Managed Grafana se houver dashboards multi-conta/multi-fonte com mais de 5 usuários.
 
 ## Evolução decidida (2026-12-07)

@@ -20,7 +20,7 @@ import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
-import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
 import { retainInProd } from '../removal.ts';
 
@@ -191,42 +191,12 @@ export const outboxRelay = (
 };
 
 /**
- * Minimum alarms of a CQRS service (ADR-0011; alertas-e-slos §2): errors and throttles of each function, messages in
- * either DLQ, age of the projector queue, failed deliveries of each subscription rule and DynamoDB throttling or system
- * errors of both tables. `rules` maps the construct id of each rule alarm to the rule.
+ * Alarms of a CQRS service (ADR-0011, ADR-0073): messages in either DLQ, in prod. Errors and throttles of its functions,
+ * failed rule deliveries and DynamoDB failures are covered by the account-wide alarms of `mfp-<env>-observability`.
  */
-export const serviceAlarms = (
-  scope: Stack,
-  target: AlarmTarget,
-  service: string,
-  props: {
-    command: lambda.IFunction;
-    query: lambda.IFunction;
-    projector: lambda.IFunction;
-    enricher: lambda.IFunction;
-    queue: sqs.IQueue;
-    dlq: sqs.IQueue;
-    outboxDlq: sqs.IQueue;
-    rules: Record<string, events.Rule>;
-    bus: events.IEventBus;
-    writeTable: dynamodb.ITableV2;
-    readTable: dynamodb.ITableV2;
-  },
-): void => {
-  for (const [id, f, name] of [
-    ['Command', props.command, 'command'],
-    ['Query', props.query, 'query'],
-    ['Projector', props.projector, 'projector'],
-    ['OutboxEnricher', props.enricher, 'outbox-enricher'],
-  ] as const) {
-    lambdaAlarms(scope, target, `${id}Alarms`, f, `${service}-${name}`);
-  }
+export const serviceAlarms = (scope: Stack, target: AlarmTarget, service: string, props: { dlq: sqs.IQueue; outboxDlq: sqs.IQueue }): void => {
   dlqAlarm(scope, target, 'ProjectorDlqAlarm', props.dlq, `${service}-projector`);
   dlqAlarm(scope, target, 'OutboxDlqAlarm', props.outboxDlq, `${service}-outbox`);
-  queueAgeAlarm(scope, target, 'ProjectorQueueAge', props.queue, `${service}-projector`);
-  for (const [id, rule] of Object.entries(props.rules)) ruleAlarm(scope, target, id, rule.ruleName, props.bus.eventBusName);
-  tableAlarms(scope, target, 'WriteTableAlarms', props.writeTable, `${service}-write`);
-  tableAlarms(scope, target, 'ReadTableAlarms', props.readTable, `${service}-read`);
 };
 
 /**
