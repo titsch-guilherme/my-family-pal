@@ -124,6 +124,22 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     expect(await screen.findByText('Atualizado')).toBeTruthy();
   });
 
+  // E2E da jornada 03 contra dev (2026-12-14): a lista dizia "conta vinculada" e o perfil aberto ao lado seguia "Sem conta".
+  it('[RF-APP-DADOS-002] C03 "Atualizar" on the wide window also reads again the profile open beside the list', async () => {
+    setWidth(1300);
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let profileReads = 0;
+    await renderFamily('/family/members/m-lia1', {
+      state,
+      gateway: { getMemberProfile: (...args) => ((profileReads += 1), real.getMemberProfile(...args)) },
+    });
+    await screen.findByText('Você controla tudo');
+    const before = profileReads;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    await waitFor(() => expect(profileReads).toBe(before + 1));
+  });
+
   it('[RF-APP-DADOS-002] the phone has no "Atualizar" button (uses the gesture)', async () => {
     await renderFamily('/family');
     await list();

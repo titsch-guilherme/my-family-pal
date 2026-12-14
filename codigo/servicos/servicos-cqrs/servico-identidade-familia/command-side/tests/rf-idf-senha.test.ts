@@ -217,7 +217,79 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     expect(sent[0]?.input).toMatchObject({ ClientId: 'client', Username: 'ana@example.com', ClientMetadata: { a: 'b' } });
     await expect(pool.confirmReset('ana@example.com', '123456', GOOD)).rejects.toMatchObject({ code: 'code-mismatch' });
     await expect(pool.changePassword('t', 'x', GOOD)).rejects.toMatchObject({ code: 'current-password-incorrect' });
-    await pool.signOutEverywhere('ana@example.com');
-    expect(sent.at(-1)?.input).toEqual({ UserPoolId: 'pool', Username: 'ana@example.com' });
+    await pool.signOutWithToken('token-ana');
+    expect(sent.at(-1)?.input).toEqual({ AccessToken: 'token-ana' });
+  });
+
+  it('(RF-IDF-SENHA-004) C03 sai de todos os aparelhos só do usuário de senha do e-mail, nunca do usuário Google', async () => {
+    const sent: { constructor: { name: string }; input: Record<string, unknown> }[] = [];
+    const client = {
+      send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+        sent.push(command);
+        if (command.constructor.name === 'ListUsersCommand') {
+          return { Users: [{ Username: 'Google_123', UserStatus: 'EXTERNAL_PROVIDER' }, { Username: 'native-ana', UserStatus: 'CONFIRMED' }] };
+        }
+        return {};
+      },
+    };
+    await new CognitoPasswordAccounts('pool', 'client', client as never).signOutEverywhere('ana@example.com');
+    expect(sent[0]?.input).toMatchObject({ UserPoolId: 'pool', Filter: 'email = "ana@example.com"' });
+    expect(sent.slice(1).map((c) => [c.constructor.name, c.input])).toEqual([['AdminUserGlobalSignOutCommand', { UserPoolId: 'pool', Username: 'native-ana' }]]);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 o pool recusa um segundo usuário para o e-mail e o comando responde igual', async () => {
+    const refused = Object.assign(new Error('PreSignUp failed with error Account exists for this e-mail.'), { name: 'UserLambdaValidationException' });
+    const sent: string[] = [];
+    const client = {
+      send: async (command: { constructor: { name: string } }) => {
+        sent.push(command.constructor.name);
+        if (command.constructor.name === 'SignUpCommand') throw refused;
+        return { Users: [{ Username: 'Google_123', UserStatus: 'EXTERNAL_PROVIDER' }] };
+      },
+    };
+    const pool = new CognitoPasswordAccounts('pool', 'client', client as never);
+    expect(await pool.signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: {} })).toBe('exists');
+    // The Google user is a different account: never deleted, and no second try.
+    expect(sent).toEqual(['SignUpCommand', 'ListUsersCommand']);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 um cadastro não confirmado do mesmo e-mail é trocado pelo novo, e a conta confirmada nunca', async () => {
+    // Pre-account takeover: someone signs up with the owner's e-mail and their own password and never confirms.
+    const now = new Date('2026-12-14T04:00:00Z');
+    const run = async (status: string, minutesAgo = 20) => {
+      const sent: [string, Record<string, unknown>][] = [];
+      let users = [{ Username: 'native-other', UserStatus: status, UserCreateDate: new Date(now.getTime() - minutesAgo * 60_000) }];
+      const client = {
+        send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+          sent.push([command.constructor.name, command.input]);
+          switch (command.constructor.name) {
+            case 'SignUpCommand':
+              if (users.length > 0) throw Object.assign(new Error('User already exists'), { name: 'UsernameExistsException' });
+              return {};
+            case 'ListUsersCommand':
+              return { Users: users };
+            case 'AdminDeleteUserCommand':
+              users = [];
+              return {};
+            default:
+              return {};
+          }
+        },
+      };
+      const result = await new CognitoPasswordAccounts('pool', 'client', client as never, () => now).signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: {} });
+      return { result, sent };
+    };
+    const unconfirmed = await run('UNCONFIRMED');
+    expect(unconfirmed.result).toBe('created');
+    expect(unconfirmed.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand', 'AdminDeleteUserCommand', 'SignUpCommand']);
+    expect(unconfirmed.sent[2]?.[1]).toEqual({ UserPoolId: 'pool', Username: 'native-other' });
+    expect(unconfirmed.sent[3]?.[1]).toMatchObject({ Username: 'ana@example.com', Password: GOOD });
+    // Younger than 15 minutes: kept, so a sign-up right after the owner's never replaces it.
+    const recent = await run('UNCONFIRMED', 5);
+    expect(recent.result).toBe('exists');
+    expect(recent.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);
+    const confirmed = await run('CONFIRMED');
+    expect(confirmed.result).toBe('exists');
+    expect(confirmed.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);
   });
 });

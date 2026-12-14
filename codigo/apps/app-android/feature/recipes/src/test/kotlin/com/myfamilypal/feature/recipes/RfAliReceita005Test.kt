@@ -24,6 +24,6 @@ class RfAliReceita005Test : RecipesScreenTest() {
         s.detail()
         s.tap("Mais ações")
         s.click("Excluir")
-        s.exists("Esta receita está no cardápio de 7 a 13 dez. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.")
+        s.exists("Esta receita está no cardápio de 7 a 13 de dezembro. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.")
     }
 }

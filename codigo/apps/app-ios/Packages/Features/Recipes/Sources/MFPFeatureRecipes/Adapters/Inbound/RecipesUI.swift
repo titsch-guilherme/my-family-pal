@@ -15,6 +15,24 @@ enum RecipeGlyph {
     static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     static let plus = "M12 5v14M5 12h14"
     static let diary = "M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1zM9 8h6M9 12h6"
+    static let warning = "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"
+}
+
+/// Width of the page of a recipe screen (the window less the rail). The prototype's breakpoints are by window width
+/// (600, 840 and 1200); with the 80 pt rail they fall at 520, 760 and 1000 pt of page.
+private struct RecipesViewportWidth: EnvironmentKey { static let defaultValue: CGFloat = 0 }
+extension EnvironmentValues {
+    var recipesViewportWidth: CGFloat {
+        get { self[RecipesViewportWidth.self] }
+        set { self[RecipesViewportWidth.self] = newValue }
+    }
+}
+
+/// Reads the page width where it is drawn (inside `RecipesPage`), not in the screen that builds the content.
+struct WithViewport<Content: View>: View {
+    @Environment(\.recipesViewportWidth) private var viewport
+    @ViewBuilder let content: (CGFloat) -> Content
+    var body: some View { content(viewport) }
 }
 
 /// Frame of a recipe screen: large TopBar with the overline "Alimentação", optional section selector, the scrolling
@@ -26,12 +44,22 @@ struct RecipesPage<Content: View, Dock: View>: View {
     var sectionNav: AnyView?
     var fab: (label: String, action: () -> Void)?
     var snackbar: MfpSnackbarCenter?
+    /// Gap of the column: 16 (the page), 12 in a form (`.sx-stack`).
+    var spacing: CGFloat = MfpSpace.s4
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
+        // The rail beside the page: none on the phone, the 80 pt rail, or the 320 pt drawer from 1200 of window.
+        GeometryReader { geo in
+            page(margin: margin, viewport: geo.size.width, leading: sizeClass != .regular ? 0 : geo.size.width >= 1000 ? 320 : 80)
+        }
+            .background(MfpColor.bgApp)
+    }
+
+    private func page(margin: CGFloat, viewport: CGFloat, leading: CGFloat) -> some View {
         VStack(spacing: 0) {
             Group {
                 if let onMore {
@@ -47,7 +75,7 @@ struct RecipesPage<Content: View, Dock: View>: View {
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
             ScrollView {
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: spacing) {
                     if let sectionNav { sectionNav }
                     content()
                 }
@@ -58,26 +86,38 @@ struct RecipesPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
+            .environment(\.recipesViewportWidth, viewport)
             .overlay(alignment: .bottomTrailing) {
                 if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+            }
+            // Without a dock the Snackbar floats over the content and the FAB, as proto.css `.proto-snackbar`: 84 pt from
+            // the bottom (20 above the tab bar on the phone's root screens).
+            .overlay(alignment: .bottom) {
+                if Dock.self == EmptyView.self, let snackbar {
+                    // Centred on the window, not on the page beside the rail (proto.css: left 0, right 0).
+                    Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar)
+                        .offset(x: -leading / 2)
+                        .padding(.bottom, sizeClass != .regular && onBack == nil ? 4 : 68)  // the Snackbar keeps 16 of its own below it
+                }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
                 VStack(spacing: 0) { dock() }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
-                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                        if Dock.self != EmptyView.self, let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
                     }
             }
         }
-        .background(MfpColor.bgApp)
     }
 }
 
 extension RecipesPage where Dock == EmptyView {
     init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
-         fab: (label: String, action: () -> Void)? = nil, snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
+         fab: (label: String, action: () -> Void)? = nil, snackbar: MfpSnackbarCenter? = nil, spacing: CGFloat = MfpSpace.s4,
+         @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, fab: fab, snackbar: snackbar, spacing: spacing, content: content,
+                  dock: { EmptyView() })
     }
 }
 
@@ -103,8 +143,9 @@ struct Note: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-            .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+        // `.sx-note` 400 13/1.4, broken into lines as the browser does.
+        MfpParagraph(text, size: 13, style: .footnote, lineHeight: 1.4, color: MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -137,7 +178,7 @@ struct PanelHeading: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(16, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+        Text(text).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -157,6 +198,31 @@ struct IngredientRow: View {
     }
 }
 
+/// An action of the recipe's sheet: a bordered list item (mfp-list-item) with the 22 pt icon; the danger one is red,
+/// title included (prototype Receitas, `acoes`).
+struct SheetAction: View {
+    let glyph: String
+    let title: String
+    var danger = false
+    let action: () -> Void
+    var body: some View {
+        let tint = danger ? MfpColor.dangerFg : MfpColor.textPrimary
+        Button(action: action) {
+            HStack(spacing: MfpSpace.s3) {
+                MfpStrokeIcon(glyph, size: 22).foregroundStyle(tint)
+                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 15).padding(.vertical, 11)
+            .frame(minHeight: 64)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 /// A choice field: read-only field that opens a sheet with the options.
 struct PickerField: View {
     let label: String
@@ -168,13 +234,13 @@ struct PickerField: View {
         Button(action: open) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                // Drawn as the prototype's select: an editable-looking field with no chevron.
                 HStack {
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
                     Spacer(minLength: 0)
-                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
                 }
                 .padding(.horizontal, 14)
-                .frame(minHeight: 52)
+                .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
             }
@@ -216,10 +282,11 @@ struct CaloriePanel: View {
     var split = true
     var body: some View {
         Panel {
-            HStack(alignment: .lastTextBaseline) {
+            // `.sx-big`: Fraunces 600 34/1.1 with the unit in 500 14; the note centred on the row.
+            HStack(alignment: .center) {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(RFmt.kcal(values.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text(T.recipesPerServingUnit).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                    Text(RFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(T.recipesPerServingUnit).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
                 }
                 Spacer(minLength: MfpSpace.s2)
                 Text(note).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)

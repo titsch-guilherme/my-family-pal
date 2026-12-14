@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,38 +16,29 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:14:05. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T06:13:11. Não edite à mão._
 
-## Prontidão atual (2026-12-13)
+## Prontidão atual (2026-12-14)
 
-**35 de 63 RFs prontos para desenvolvimento (55.6%)**; 13 artefatos bloqueando.
+**63 de 63 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 63 | 61 | 0 |
-| Pergunta em aberto | 24 | 21 | 0 |
+| Requisito | 63 | 63 | 0 |
+| Pergunta em aberto | 24 | 24 | 0 |
 | ADR | 20 | 20 | 0 |
 | Componente | 18 | 18 | 0 |
-| Tela | 19 | 12 | 0 |
+| Tela | 19 | 19 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Tela PerfilAdulto — alterada depois da aprovação (10 RF)
-- Tela LoginComSenha — em revisão (9 RF)
-- Tela AceitarConvite — alterada depois da aprovação (8 RF)
-- Tela CodigoEmail — em revisão (4 RF)
-- IDF-P-22 — Os textos dos e-mails do login por e-mail e senha (código de confirmação, código de nova s — a confirmar (3 RF)
-- IDF-P-23 — O limite de 5 códigos por e-mail por hora vale também para "Reenviar código" e "Esqueci mi — a confirmar (3 RF)
-- Tela CriarConta — em revisão (3 RF)
-- Tela TrocarSenha — em revisão (2 RF)
-- IDF-P-24 — O risco RISCO-029 (com o toggle desligado, a resposta ao login por senha revela se o e-mai — a confirmar (1 RF)
-- RF-IDF-SENHA-006 — Bloqueio por tentativas — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-14 | 54 / 63 | 85.7% | 3 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
 | 2026-12-07 | 0 / 44 | 0.0% | 52 | [2026-12-07-auditoria.html](auditorias/2026-12-07-auditoria.html) |
@@ -56,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r26](revisoes/2026-12-13-r26/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |

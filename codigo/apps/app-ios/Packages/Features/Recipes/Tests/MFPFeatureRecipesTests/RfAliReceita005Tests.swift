@@ -23,6 +23,6 @@ import Testing
     func rfAliReceita005C02() async throws {
         let m = await RecipesWorld().detail()
         let r = try #require(m.content?.recipe)
-        #expect(deleteBody(r) == "Esta receita está no cardápio de 7 a 13 dez. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.")
+        #expect(deleteBody(r) == "Esta receita está no cardápio de 7 a 13 de dezembro. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.")
     }
 }

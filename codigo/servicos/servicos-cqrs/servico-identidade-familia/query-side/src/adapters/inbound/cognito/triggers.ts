@@ -49,6 +49,8 @@ export interface UserDirectory {
   /** Links the Google identity (`Cognito_Subject` = the Google subject) to the native user. */
   linkGoogle(userPoolId: string, nativeUsername: string, googleSubject: string): Promise<void>;
   deleteUser(userPoolId: string, username: string): Promise<void>;
+  /** Whether any user of the pool (Google, password, confirmed or not) already has this e-mail. */
+  hasAccount(userPoolId: string, email: string): Promise<boolean>;
 }
 
 /** Checks the signature the service puts in the client metadata of `SignUp` (ADR-0071, section 3). */
@@ -72,6 +74,9 @@ export const noPasswordSignIn: PasswordSignIn = {
     deleteUser: async () => {
       throw new Error('No user directory.');
     },
+    hasAccount: async () => {
+      throw new Error('No user directory.');
+    },
   },
 };
 
@@ -86,6 +91,17 @@ export class ReservedEmailError extends Error {
   constructor() {
     super('This e-mail domain is reserved.');
     this.name = 'ReservedEmailError';
+  }
+}
+
+/**
+ * The e-mail already has an account (RN-IDF-SENHA-003, -010): no second user. The service answers this sign-up as any
+ * other, so the screen never tells whether the e-mail has an account.
+ */
+export class AccountExistsError extends Error {
+  constructor() {
+    super('Account exists for this e-mail.');
+    this.name = 'AccountExistsError';
   }
 }
 
@@ -165,6 +181,9 @@ export const createPreSignUpHandler =
       if (!(await password.enabled())) throw new PasswordSignInDisabledError();
       if (!(await password.verifySignUp(email, event.request.clientMetadata))) throw new UnsignedSignUpError();
       if (!(await allowed(allowlist, email))) throw new NotInvitedError();
+      // With the e-mail alias, Cognito would create a second user next to a Google user (or an unconfirmed one) of
+      // the same e-mail; that account goes on alone (RN-IDF-SENHA-010). Without the pool id, nothing is created.
+      if (!event.userPoolId || (await password.directory.hasAccount(event.userPoolId, email))) throw new AccountExistsError();
       return event;
     }
     case 'PreSignUp_ExternalProvider': {

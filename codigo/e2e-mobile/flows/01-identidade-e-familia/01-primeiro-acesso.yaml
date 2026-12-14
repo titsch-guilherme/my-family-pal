@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso"
+name: "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso"
 tags:
   - 01-identidade-e-familia
   - and
@@ -12,8 +12,9 @@ onFlowComplete:
 #
 # Cobre (requisito · cenário), como registra a matriz de cobertura do módulo:
 #   RF-IDF-TESTE-001 · Conta criada pelo pré-voo; Conta nasce vazia
-#   RF-IDF-TESTE-002 · Formulário visível na build de dev com o toggle ligado; Entrar com a conta de teste;
-#                      Sessão igual à do login com Google; E-mail ou senha incorretos; Campos vazios
+#   RF-IDF-TESTE-002 · Mesmo formulário do produto; Entrar com a conta de teste
+#   RF-IDF-SENHA-003 · Entrar; Sessão igual à do login com Google; E-mail ou senha incorretos (senha errada);
+#                      Campos vazios
 #   RF-IDF-TESTE-004 · Teste apaga a conta que criou
 #   RF-IDF-AUTH-001  · Fim da splash sem sessão; Fim da splash com sessão
 #   RF-IDF-AUTH-002  · Conteúdo da introdução

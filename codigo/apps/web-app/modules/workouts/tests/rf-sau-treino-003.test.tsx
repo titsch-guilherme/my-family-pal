@@ -20,6 +20,29 @@ describe('RF-SAU-TREINO-003', () => {
     expect(w.exercises[0]).toMatchObject({ exerciseId: 'barbell-bench-press', restSeconds: 90 });
   });
 
+  it('[RF-SAU-TREINO-003] C01 o treino salvo aparece na lista mesmo com a leitura atrasada', async () => {
+    // E2E journey 05 against dev (2026-12-14): the list still said "Nenhum treino ainda" after the workout was saved.
+    const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20Z');
+    await screen.findByText('Supino reto com barra');
+    const list = fake.library.listWorkouts.bind(fake.library);
+    let stale = 1;
+    // The first read after the command still lacks the new workout, like a projection that has not caught up.
+    fake.library.listWorkouts = async (memberId, options) => {
+      const all = await list(memberId, options);
+      return newWorkouts(fake, 'Treino Z').length > 0 && stale-- > 0 ? all.filter((w) => w.name !== 'Treino Z') : all;
+    };
+    fireEvent.click(await button('Salvar'));
+    expect((await screen.findAllByText('Treino Z', undefined, { timeout: 4000 })).length).toBeGreaterThan(0);
+    expect(stale).toBeLessThanOrEqual(0);
+  });
+
+  it('[RF-SAU-TREINO-003] C01 série sem repetições nem duração é recusada, como no serviço', async () => {
+    const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20A');
+    await screen.findByText('Supino reto com barra');
+    const bench = { exerciseId: 'barbell-bench-press', sets: [{}, {}, {}], restSeconds: 90, supersetGroup: null };
+    await expect(fake.library.createWorkout('m-guilherme', { name: 'Sem alvo', exercises: [bench] as never })).rejects.toThrow('set-target-required');
+  });
+
   it('[RF-SAU-TREINO-003] C02 Exercício por duração', async () => {
     const fake = await renderWorkouts('/workouts/new?ex=plank&name=Core');
     expect(await screen.findByText('Prancha')).toBeTruthy();

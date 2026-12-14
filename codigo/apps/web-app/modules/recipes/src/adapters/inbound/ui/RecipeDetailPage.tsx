@@ -2,7 +2,7 @@
 // "excluida"). Values per serving, ingredients with their quantity (tapping one shows its share of a serving), the
 // nutrients per serving, the user's restriction warning (RF-ALI-RESTRICAO-005), favorite and delete.
 
-import { ActionDock, Banner, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -10,7 +10,7 @@ import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import { ingredientPerServing, restrictionConflicts, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
 import { allergenName, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName, weeksText } from './format.ts';
-import { DiaryIcon, EditIcon, HeartIcon, MoreIcon, TrashIcon } from './icons.tsx';
+import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { factsRows, SplitOf } from './recipe-view.tsx';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
@@ -73,7 +73,7 @@ export function RecipeDetailPage() {
   };
 
   const more = (
-    <IconButton label={t.nutrition.moreActions} variant="outline" onClick={() => setActionsOpen(true)}>
+    <IconButton label={t.nutrition.moreActions} onClick={() => setActionsOpen(true)}>
       <MoreIcon />
     </IconButton>
   );
@@ -103,7 +103,7 @@ export function RecipeDetailPage() {
                 </li>
               ) : null}
               <li>
-                <ListItem as="button" leading={<DiaryIcon />} title={t.recipes.logToDiary} onClick={() => void navigate(logLink)} />
+                <ListItem as="button" leading={<PlusIcon />} title={t.recipes.logToDiary} onClick={() => void navigate(logLink)} />
               </li>
               <li>
                 <ListItem as="button" leading={<HeartIcon />} title={favorite ? t.recipes.unmarkFavorite : t.recipes.markFavorite} onClick={() => void toggleFavorite()} />
@@ -127,7 +127,6 @@ export function RecipeDetailPage() {
           <Dialog
             open={deleteOpen}
             alert
-            danger
             dismissible={!action.busy}
             title={t.nutrition.deleteNamed(r.name)}
             body={r.menuWeeks?.length ? t.recipes.deleteBody(weeksText(r.menuWeeks)) : t.recipes.deleteBodyPlain}
@@ -166,7 +165,7 @@ export function RecipeDetailPage() {
             const restriction = restrictionFor(c.allergen, memberRestrictions?.restrictions ?? []);
             const allergen = `${lower(allergenName(c.allergen))}${c.ingredients.length ? ` (${c.ingredients.map(lower).join(', ')})` : ''}`;
             return (
-              <Banner key={c.allergen} tone="warning">
+              <Banner key={c.allergen} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
                 {`${t.nutrition.restrictionWarning(allergen, restriction ? lower(restrictionName(restriction)) : lower(allergenName(c.allergen)), ctx.displayName)}.`}
               </Banner>
             );

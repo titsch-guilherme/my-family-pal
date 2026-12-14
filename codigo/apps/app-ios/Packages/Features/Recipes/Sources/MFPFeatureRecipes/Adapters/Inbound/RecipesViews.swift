@@ -63,17 +63,17 @@ struct RecipesListView: View {
 
     @ViewBuilder private func content(_ s: RecipesListModel.State) -> some View {
         if s.emptyFamily {
-            MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf) {
-                if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, fullWidth: false, action: onCreate) }
+            MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf, module: .alimentacao) {
+                if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, action: onCreate) }
             }
         } else {
             MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
             MfpCluster(spacing: MfpSpace.s2) {
-                MfpChip(T.recipesAll, selected: s.filter == nil, check: false) { model.setFilter(nil) }
+                MfpChip(T.recipesAll, selected: s.filter == nil) { model.setFilter(nil) }
                 ForEach(recipeChips, id: \.self) { g in
                     MfpChip(RFmt.groupName(g), selected: s.filter == .group(g)) { model.setFilter(.group(g)) }
                 }
-                MfpChip(T.recipesFavorites, selected: s.filter == .favorites, check: false) { model.setFilter(.favorites) }
+                MfpChip(T.recipesFavorites, selected: s.filter == .favorites) { model.setFilter(.favorites) }
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.recipesMealGroup)
@@ -85,8 +85,11 @@ struct RecipesListView: View {
                 if items.isEmpty {
                     MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.recipesEmpty, glyph: RecipeGlyph.search)
                 } else {
-                    VStack(spacing: MfpSpace.s3) {
-                        ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
+                    // `.sx-grid`: one column, two from 600 pt and three from 1200, 12 apart, the cards of a row equal.
+                    WithViewport { viewport in
+                        RecipeGrid(columns: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1, spacing: MfpSpace.s3) {
+                            ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
+                        }
                     }
                 }
             }
@@ -112,11 +115,46 @@ struct RecipeCard: View {
                     }
                     AllergenBadges(allergens: recipe.allergens, excluded: excluded, member: member)
                 }
+                .frame(maxHeight: .infinity, alignment: .topLeading)
             }
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Grid of equal columns whose rows take the height of their tallest card.
+struct RecipeGrid: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    private func columnWidth(_ width: CGFloat) -> CGFloat { (width - spacing * CGFloat(columns - 1)) / CGFloat(columns) }
+
+    private func rowHeights(_ subviews: Subviews, _ w: CGFloat) -> [CGFloat] {
+        stride(from: 0, to: subviews.count, by: columns).map { start in
+            subviews[start..<min(start + columns, subviews.count)].map { $0.sizeThatFits(ProposedViewSize(width: w, height: nil)).height }.max() ?? 0
+        }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 360
+        let rows = rowHeights(subviews, columnWidth(width))
+        return CGSize(width: width, height: rows.reduce(0, +) + spacing * CGFloat(max(rows.count - 1, 0)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let w = columnWidth(bounds.width)
+        let rows = rowHeights(subviews, w)
+        var y = bounds.minY
+        for (r, h) in rows.enumerated() {
+            for c in 0..<columns {
+                let i = r * columns + c
+                guard i < subviews.count else { break }
+                subviews[i].place(at: CGPoint(x: bounds.minX + CGFloat(c) * (w + spacing), y: y), proposal: ProposedViewSize(width: w, height: h))
+            }
+            y += h + spacing
+        }
     }
 }
 
@@ -130,6 +168,7 @@ struct RecipeDetailView: View {
     let onEdit: () -> Void
     /// "Registrar no diário": Adicionar alimento with the recipe chosen; nil where the Diary is not in the app.
     let onLog: (() -> Void)?
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let c = model.content
@@ -144,14 +183,15 @@ struct RecipeDetailView: View {
             }
         } dock: {
             if c != nil, let onLog {
-                MfpActionDock { MfpButton(T.recipesLogToDiary, large: true, action: onLog) }
+                MfpActionDock { MfpButton(T.recipesLogToDiary, large: true, action: onLog).frame(minWidth: sizeClass == .regular ? 280 : nil) }
             }
         }
-        .overlay {
-            if model.sheet, let c { actions(c) }
-            if let i = model.ingredient, let c {
+        // The sheets cover the whole window, rail and TopBar included, as in the prototype (`acoes`).
+        .mfpDialog(isPresented: $model.sheet) { if let c { actions(c) } }
+        .mfpDialog(item: $model.ingredient) { i in
+            if let c {
                 MfpContainedSheet(i.name, closeLabel: T.commonClose, onDismiss: { model.ingredient = nil }) {
-                    Note(ingredientPerServingText(i, servings: c.recipe.servings)).padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
+                    Note(ingredientPerServingText(i, servings: c.recipe.servings)).padding(.horizontal, MfpSpace.s5).padding(.bottom, MfpSpace.s4)
                 }
             }
         }
@@ -161,26 +201,29 @@ struct RecipeDetailView: View {
 
     private func actions(_ c: RecipeDetailModel.Content) -> some View {
         MfpContainedSheet(c.recipe.name, closeLabel: T.commonClose, onDismiss: { model.sheet = false }) {
-            VStack(spacing: 0) {
+            // mfp-list: the actions 8 pt apart, 20 pt from the sides of the sheet.
+            VStack(spacing: MfpSpace.s2) {
                 if c.context.canEdit {
-                    MfpSheetRow(glyph: RecipeGlyph.edit, title: T.nutritionEdit) { model.sheet = false; onEdit() }
+                    SheetAction(glyph: RecipeGlyph.edit, title: T.nutritionEdit) { model.sheet = false; onEdit() }
                 }
                 if let onLog {
-                    MfpSheetRow(glyph: RecipeGlyph.diary, title: T.recipesLogToDiary) { model.sheet = false; onLog() }
+                    SheetAction(glyph: RecipeGlyph.plus, title: T.recipesLogToDiary) { model.sheet = false; onLog() }
                 }
-                MfpSheetRow(glyph: RecipeGlyph.heart, title: c.favorite ? T.recipesUnmarkFavorite : T.recipesMarkFavorite) {
+                SheetAction(glyph: RecipeGlyph.heart, title: c.favorite ? T.recipesUnmarkFavorite : T.recipesMarkFavorite) {
                     model.sheet = false
                     Task { if let n = await model.toggleFavorite() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
                 }
                 if c.context.canEdit {
-                    MfpSheetRow(glyph: RecipeGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
+                    SheetAction(glyph: RecipeGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
                 }
             }
+            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
         }
     }
 
     private var deleteDialog: some View {
-        MfpDialog(T.nutritionDeleteNamed(model.content?.recipe.name ?? ""), danger: true, actions: [
+        // Without the alert icon, as the prototype (`excluir`); the Excluir button carries the danger.
+        MfpDialog(T.nutritionDeleteNamed(model.content?.recipe.name ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { model.confirmDelete = false },
             MfpDialogAction(T.nutritionDelete, variant: .danger, busy: model.busy) { Task { if await model.delete() { onBack() } } },
         ], onDismiss: { model.confirmDelete = false }) {
@@ -189,15 +232,42 @@ struct RecipeDetailView: View {
         }
     }
 
+    /// `.sx-split`: from 840 pt the summary (2fr, at least 300) sits beside the ingredients (3fr), 16 apart; below, one
+    /// column. Each side is a `.sx-stack` (gap 12).
     @ViewBuilder private func detail(_ c: RecipeDetailModel.Content) -> some View {
+        WithViewport { viewport in split(c, viewport: viewport) }
+    }
+
+    @ViewBuilder private func split(_ c: RecipeDetailModel.Content, viewport: CGFloat) -> some View {
+        if viewport >= 760 {
+            HStack(alignment: .top, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) { summary(c) }
+                    .frame(width: max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5))
+                VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary(c) }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                VStack(alignment: .leading, spacing: MfpSpace.s3) { summary(c) }
+                VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary(c) }
+            }
+        }
+    }
+
+    @ViewBuilder private func summary(_ c: RecipeDetailModel.Content) -> some View {
         let r = c.recipe
         if let e = model.error, !model.confirmDelete { MfpBanner(commandErrorText(e), tone: .danger) }
-        ForEach(restrictionWarnings(r, restrictions: c.restrictions, member: c.context.displayName), id: \.self) { MfpBanner($0, tone: .warning) }
+        ForEach(restrictionWarnings(r, restrictions: c.restrictions, member: c.context.displayName), id: \.self) {
+            MfpBanner($0, tone: .warning, glyph: RecipeGlyph.warning)
+        }
         CaloriePanel(values: r.perServing, note: T.recipesYieldsShort(String(r.servings)))
         Note(detailFacts(r))
+    }
+
+    @ViewBuilder private func secondary(_ c: RecipeDetailModel.Content) -> some View {
+        let r = c.recipe
         Panel {
             PanelHeading(T.recipesIngredients)
-            VStack(spacing: 0) {
+            VStack(spacing: MfpSpace.s2) {
                 ForEach(r.ingredients) { i in IngredientRow(ingredient: i) { model.ingredient = i } }
             }
         }

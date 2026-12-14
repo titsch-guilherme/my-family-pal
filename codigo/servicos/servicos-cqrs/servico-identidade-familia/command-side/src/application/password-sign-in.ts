@@ -83,7 +83,8 @@ export const createPasswordSignInHandlers = (deps: PasswordSignInDeps) => {
       const email = normalizeEmail(caller.email);
       assertPasswordAllowed(body.newPassword, email, '/newPassword');
       await deps.accounts.changePassword(caller.accessToken, body.currentPassword, body.newPassword);
-      await deps.accounts.signOutEverywhere(email);
+      // By the token, not the e-mail: exactly the account that changed its password.
+      await deps.accounts.signOutWithToken(caller.accessToken);
       return { passwordChanged: true };
     },
   };

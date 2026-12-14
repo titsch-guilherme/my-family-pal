@@ -104,7 +104,7 @@ class Component extends DCLogic {
       canResend: !['padrao', 'reenviado', 'novaSenha'].includes(s),
       mainBusy: s === 'confirmando' || s === 'salvandoSenha',
       mainIdle: !(s === 'confirmando' || s === 'salvandoSenha'),
-      mainHref: keep(['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? '../LoginComSenha/LoginComSenha.dc.html?state=senhaCriada' : s === 'senhaNaoConfere' ? '../EsqueciSenha/EsqueciSenha.dc.html?state=aposConfirmar' : '../../../3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html'),
+      mainHref: keep(['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? '../LoginComSenha/LoginComSenha.dc.html?state=senhaCriada' : s === 'senhaNaoConfere' ? '../EsqueciSenha/EsqueciSenha.dc.html?state=aposConfirmar' : '../CriarFamilia/CriarFamilia.dc.html'),
       mainLabel: ['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? 'Salvar nova senha' : 'Confirmar',
       busyLabel: s === 'salvandoSenha' ? 'Salvando…' : 'Confirmando…',
       resendHref: keep('CodigoEmail.dc.html?state=' + (['novaSenha', 'novaSenhaComum', 'salvandoSenha'].includes(s) ? 'novaSenha' : 'reenviado')),

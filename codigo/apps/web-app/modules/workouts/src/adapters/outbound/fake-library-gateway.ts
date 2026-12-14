@@ -345,6 +345,10 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
     if (input.exercises.length < 1) throw Object.assign(new Error('workout_without_exercises'), { status: 422 });
     const name = input.name.trim();
     if (name.length < 1 || name.length > 60) throw Object.assign(new Error('invalid_name'), { status: 422 });
+    // As the service does (RN-SAU-TREINO-003): every set has repetitions or a duration.
+    if (input.exercises.some((e) => e.sets.length === 0 || e.sets.some((s) => s.reps === undefined && s.durationSeconds === undefined))) {
+      throw Object.assign(new Error('set-target-required'), { status: 422 });
+    }
   };
   const activePlan = (memberId: string) => state.plans.find((p) => p.memberId === memberId && p.active) ?? null;
   const strip = (p: (typeof state.plans)[number]): Plan => {

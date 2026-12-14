@@ -106,7 +106,7 @@ class Component extends DCLogic {
       senhaHelp: !((s === 'vazio')),
       mainBusy: s === 'entrando',
       mainIdle: !(s === 'entrando'),
-      mainHref: keep(s === 'naoConfirmada' ? '../CodigoEmail/CodigoEmail.dc.html?state=reenviado' : (s === 'convite' ? '../../../3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html?state=validoConectado' : '../../../3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html')),
+      mainHref: keep(s === 'naoConfirmada' ? '../CodigoEmail/CodigoEmail.dc.html?state=reenviado' : (s === 'convite' ? '../AceitarConvite/AceitarConvite.dc.html?state=validoConectado' : '../CriarFamilia/CriarFamilia.dc.html')),
       pwCreated: s === 'senhaCriada',
       wrong: s === 'incorretos',
       locked: s === 'bloqueio',
@@ -119,7 +119,7 @@ class Component extends DCLogic {
       senhaType: s === 'senhaVisivel' ? 'text' : 'password',
       forgotHref: keep('../EsqueciSenha/EsqueciSenha.dc.html'),
       createHref: keep('../CriarConta/CriarConta.dc.html'),
-      googleHref: keep('../../../3-aprovado/identidade-e-familia/Termos/Termos.dc.html?state=primeiroAcesso'),
+      googleHref: keep('../Termos/Termos.dc.html?state=primeiroAcesso'),
     };
     return Object.assign({
       theme, themes, size, sizes, state: s,

@@ -21,8 +21,13 @@ export interface PasswordAccounts {
   confirmReset(email: string, code: string, password: string): Promise<void>;
   /** With the caller's own access token. */
   changePassword(accessToken: string, currentPassword: string, newPassword: string): Promise<void>;
-  /** Revokes every refresh token of the account (RN-IDF-SENHA-013). */
+  /**
+   * Revokes every refresh token of the password user of this e-mail (RN-IDF-SENHA-013). Found by e-mail among the
+   * users with a password only, so a Google user of the same e-mail is never touched.
+   */
   signOutEverywhere(email: string): Promise<void>;
+  /** Revokes every refresh token of the user of this access token (the caller's own account). */
+  signOutWithToken(accessToken: string): Promise<void>;
 }
 
 /** Counts code requests per key in a window; returns the count after this one. */

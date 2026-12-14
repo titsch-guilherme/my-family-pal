@@ -172,6 +172,26 @@ struct World {
         #expect(create.leftFamily == "Família de Guilherme")
     }
 
+    @Test("[RF-IDF-FAMILIA-008] C01 quem saiu vê \"Criar sua família\" mesmo com a leitura atrasada")
+    func leavesWhileTheReadModelLags() async {
+        // E2E journey 03 against dev (2026-12-14): the context still named the family and the app opened "Início".
+        let w = World("u-marina")
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.lagLeave = true
+        let useCases = FamilyUseCases(gateway: lagging)
+        let model = MemberModel(memberId: "m-marina1", useCases: useCases, flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(await model.leave())
+        let create = CreateFamilyModel(useCases: useCases, flash: w.flash, session: w.session)
+        await create.refresh()
+        #expect(create.next == nil)
+        #expect(create.leftFamily == "Família de Guilherme")
+        // Someone who is in a family and did not just leave it still goes to the app.
+        let other = CreateFamilyModel(useCases: useCases, flash: FamilyFlash(), session: w.session)
+        await other.refresh()
+        #expect(other.next == .home)
+    }
+
     @Test("[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos")
     func lastAdminCannotLeave() async {
         let w = World()
@@ -256,6 +276,94 @@ struct World {
         #expect(model.state.value?.data.members.first { $0.memberId == "m-marina1" }?.displayName == "Mari")
     }
 
+    @Test("[RF-IDF-FAMILIA-004] C01 o papel novo aparece na hora, no perfil e na lista, sem esperar a projeção")
+    func roleShowsAtOnce() async {
+        // E2E journey 03 against dev (2026-12-14): the profile kept "Membro" after the promotion was accepted.
+        // The command is accepted but the projection has not caught up: every read still returns the old role.
+        let w = World()
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.lagRole = true
+        let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(model.state.value?.member.role == .member)
+        #expect(await model.changeRole(.admin))
+        #expect(model.state.value?.member.role == .admin)
+        #expect(model.state.value?.data.members.first { $0.memberId == "m-marina1" }?.role == .admin)
+        #expect(model.state.value?.data.family.adminMemberIds.contains("m-marina1") == true)
+    }
+
+    @Test("[RF-IDF-FAMILIA-004] C01 uma leitura atrasada não desfaz o papel novo, no perfil nem na lista")
+    func roleSurvivesALaggingRead() async throws {
+        // Code review of PR 139 (2026-12-14): in dev the projection took longer than the late reload, and the read
+        // brought "Membro" back. The read model keeps the old role for as long as the test wants.
+        let w = World()
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.lagRole = true
+        let reads = Counter()
+        lagging.reads = reads
+        let useCases = FamilyUseCases(gateway: lagging)
+        let model = MemberModel(memberId: "m-marina1", useCases: useCases, flash: w.flash, session: w.session)
+        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        await model.refresh()
+        #expect(await model.changeRole(.admin))
+        // A read that still has the old role is shown with the new one.
+        await model.refresh()
+        #expect(model.state.value?.member.role == .admin)
+        #expect(model.state.value?.data.family.adminMemberIds.contains("m-marina1") == true)
+        // The list, opened after, reads the old role too and shows the new one.
+        let list = FamilyListModel(useCases: useCases, flash: w.flash)
+        await list.refresh()
+        #expect(list.state.value?.members.first { $0.memberId == "m-marina1" }?.role == .admin)
+        #expect(list.state.value?.family.adminMemberIds.contains("m-marina1") == true)
+        // The reloads after the write stop after the last wait, even with the read model still behind.
+        try await Task.sleep(for: .milliseconds(300))
+        let asked = await reads.count
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(await reads.count == asked)
+        #expect(w.flash.awaitingChanges)
+        // The read model catches up: the read confirms the change and nothing is left waiting.
+        let familyId = try #require(model.state.value?.data.viewer.familyId)
+        try await w.gateway.changeMemberRole(familyId, memberId: "m-marina1", role: .admin)
+        await model.refresh()
+        #expect(model.state.value?.member.role == .admin)
+        #expect(!w.flash.awaitingChanges)
+    }
+
+    @Test("[RF-IDF-FAMILIA-004] C01 com a leitura em dia, uma recarga confirma o papel e as outras não acontecem")
+    func reloadsStopOnceTheReadConfirms() async throws {
+        let w = World()
+        var counting = LaggingRenameGateway(base: w.gateway)
+        let reads = Counter()
+        counting.reads = reads
+        let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: counting), flash: w.flash, session: w.session)
+        model.settleDelays = Array(repeating: .milliseconds(20), count: 4)
+        await model.refresh()
+        let before = await reads.count
+        #expect(await model.changeRole(.admin))
+        try await Task.sleep(for: .milliseconds(300))
+        // One reload after the first wait: it shows the role, so the three others never run.
+        #expect(await reads.count == before + 1)
+        #expect(!w.flash.awaitingChanges)
+    }
+
+    @Test("[RF-IDF-MEMBRO-007] C01 a conversão aparece sozinha quando a leitura alcança o comando")
+    func convertShowsOnceProjected() async throws {
+        // The command is accepted, but the reads of the first reload still bring the dependent: the screen reloads
+        // again by itself once the read model has had time to catch up.
+        let w = World()
+        await w.gateway.linkAccount(memberId: "m-lia1", userId: "u-pedro")
+        let late = LateCommand()
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.lateConvert = late
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
+        model.settleDelays = Array(repeating: .milliseconds(50), count: 4)
+        await model.refresh()
+        await model.convertToAdult()
+        #expect(model.state.value?.member.kind == .dependent)
+        for _ in 0..<100 where model.state.value?.member.kind != .adult { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(model.state.value?.member.kind == .adult)
+    }
+
     @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
     func memberCannotChangeRoles() async {
         let w = World("u-marina")
@@ -323,8 +431,12 @@ struct World {
         let w = World()
         let model = await w.loaded("m-pedro2")
         let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro2"))
+        let listed = model.state.value!.data.members
         #expect(await model.revokeInvite(invite, leaveScreen: true))
         #expect(w.flash.toast == T.pendingCancelled)
+        // A list read before the read model catches up still brings the pending member: the screen hides it.
+        #expect(listed.contains { $0.memberId == "m-pedro2" })
+        #expect(!w.flash.withoutRemoved(listed).members.contains { $0.memberId == "m-pedro2" })
         #expect(await w.gateway.member("m-pedro2") == nil)
     }
 
@@ -485,6 +597,25 @@ private actor Misses {
     func take() -> Bool { if left > 0 { left -= 1; return true }; return false }
 }
 
+/// A command the read model only shows after a number of reads, like a projection that is still catching up.
+private actor LateCommand {
+    private var command: (@Sendable () async throws -> Void)?
+    private var staleReads = 0
+    func accept(_ command: @escaping @Sendable () async throws -> Void, staleReads: Int) { self.command = command; self.staleReads = staleReads }
+    func beforeRead() async {
+        guard let command else { return }
+        if staleReads > 0 { staleReads -= 1; return }
+        self.command = nil
+        try? await command()
+    }
+}
+
+/// Counts the reads of the member list.
+private actor Counter {
+    private(set) var count = 0
+    func add() { count += 1 }
+}
+
 /// Accepts CMD-UpdateMemberProfile and CMD-RenameFamily without changing the read model, like a projection that has not caught up yet.
 private struct LaggingRenameGateway: FamilyGateway {
     let base: FakeFamilyGateway
@@ -492,10 +623,19 @@ private struct LaggingRenameGateway: FamilyGateway {
     var profileMisses: Misses?
     /// CMD-RemoveMember is accepted, but the read model still lists the member.
     var lagRemoval = false
+    /// CMD-ChangeMemberRole is accepted, but the read model still has the old role.
+    var lagRole = false
+    /// CMD-LeaveFamily is accepted, but the context still names the family.
+    var lagLeave = false
+    /// CMD-ConvertDependentToAdult is accepted, but the reads of the first reload still bring the dependent.
+    var lateConvert: LateCommand?
+    /// Counts every read of the member list (one per reload of a screen).
+    var reads: Counter?
     func getMyContext() async throws -> MyContext? { try await base.getMyContext() }
     func getFamily(_ familyId: String) async throws -> FamilySummary { try await base.getFamily(familyId) }
-    func listMembers(_ familyId: String) async throws -> [MemberItem] { try await base.listMembers(familyId) }
+    func listMembers(_ familyId: String) async throws -> [MemberItem] { await reads?.add(); await lateConvert?.beforeRead(); return try await base.listMembers(familyId) }
     func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {
+        await lateConvert?.beforeRead()
         if let profileMisses, await profileMisses.take() { throw FamilyError(.notFound) }
         return try await base.getMemberProfile(familyId, memberId: memberId)
     }
@@ -504,13 +644,17 @@ private struct LaggingRenameGateway: FamilyGateway {
     func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL { try await base.getInviteShareLink(familyId, inviteId: inviteId) }
     func createFamily(name: String) async throws -> String { try await base.createFamily(name: name) }
     func renameFamily(_ familyId: String, name: String) async throws {}
-    func changeMemberRole(_ familyId: String, memberId: String, role: MemberRole) async throws { try await base.changeMemberRole(familyId, memberId: memberId, role: role) }
+    func changeMemberRole(_ familyId: String, memberId: String, role: MemberRole) async throws { if !lagRole { try await base.changeMemberRole(familyId, memberId: memberId, role: role) } }
     func removeMember(_ familyId: String, memberId: String) async throws { if !lagRemoval { try await base.removeMember(familyId, memberId: memberId) } }
-    func leaveFamily(_ familyId: String) async throws { try await base.leaveFamily(familyId) }
+    func leaveFamily(_ familyId: String) async throws { if !lagLeave { try await base.leaveFamily(familyId) } }
     func addDependent(_ familyId: String, displayName: String) async throws -> String { try await base.addDependent(familyId, displayName: displayName) }
     func updateMemberProfile(_ familyId: String, memberId: String, displayName: String) async throws {}
     func unlinkAccount(_ familyId: String, memberId: String) async throws { try await base.unlinkAccount(familyId, memberId: memberId) }
-    func convertDependentToAdult(_ familyId: String, memberId: String) async throws { try await base.convertDependentToAdult(familyId, memberId: memberId) }
+    func convertDependentToAdult(_ familyId: String, memberId: String) async throws {
+        guard let lateConvert else { return try await base.convertDependentToAdult(familyId, memberId: memberId) }
+        let base = base
+        await lateConvert.accept({ try await base.convertDependentToAdult(familyId, memberId: memberId) }, staleReads: 2)
+    }
     func createInvite(_ familyId: String, invitedName: String) async throws -> InviteLink { try await base.createInvite(familyId, invitedName: invitedName) }
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.renewInvite(familyId, memberId: memberId) }
     func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.createAccountLinkInvite(familyId, memberId: memberId) }

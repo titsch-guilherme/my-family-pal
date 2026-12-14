@@ -6,12 +6,12 @@ import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, 
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
-import { DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { t } from './texts.ts';
@@ -74,6 +74,8 @@ export function LibraryPage() {
   const text = params.get('q') ?? typed;
   const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
   const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  // The exercises chosen so far, kept while the search changes: a choice does not depend on what the list shows now.
+  const [pickedOnes, setPickedOnes] = useState<ReadonlyArray<ExerciseSummary>>([]);
   const [swapPick, setSwapPick] = useState<string | null>(null);
   const workout = useQuery({ queryKey: keys.workout(ctx.swap?.workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(ctx.swap!.workoutId, { signal }), enabled: !!ctx.swap });
   const swapping = ctx.swap && workout.data ? workout.data.exercises[ctx.swap.index] : undefined;
@@ -114,8 +116,12 @@ export function LibraryPage() {
     else next.set(k, v);
     setParams(next, { replace: true });
   };
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const chosen = (search.data ?? []).filter((e) => picked.includes(e.exerciseId));
+  const toggle = (e: ExerciseSummary) => {
+    setPicked((p) => (p.includes(e.exerciseId) ? p.filter((x) => x !== e.exerciseId) : [...p, e.exerciseId]));
+    setPickedOnes((p) => (p.some((x) => x.exerciseId === e.exerciseId) ? p.filter((x) => x.exerciseId !== e.exerciseId) : [...p, e]));
+  };
+  // In the order they were chosen; one chosen by a prototype state comes from the list on screen.
+  const chosen = picked.map((id) => pickedOnes.find((e) => e.exerciseId === id) ?? (search.data ?? []).find((e) => e.exerciseId === id)).filter((e): e is ExerciseSummary => !!e);
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
@@ -236,7 +242,7 @@ export function LibraryPage() {
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
                   {ctx.swap ? <input className="bl-check" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
-                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e.exerciseId)} /> : null}
+                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
                 </span>
               </div>
             </li>
@@ -312,7 +318,7 @@ export function ExerciseCreatePage() {
     else if (ctx.add) {
       await add.mutateAsync([ctx.add, [summary]]);
       navigate(backHref(ctx, keep));
-    } else navigate(withParams(`${LIB}/${exerciseId}`, keep));
+    } else navigate(withParams(`${LIB}/${exerciseId}`, keep), { state: { created: true } });
   };
   const uses = inUse.data ?? 0;
   return (
@@ -443,7 +449,14 @@ export function ExerciseDetailPage() {
   const member = useMember(household.data);
   const ctx = useContext_();
   const navigate = useNavigate();
-  const exercise = useQuery({ queryKey: keys.exercise(exerciseId), queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }) });
+  // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
+  // moment instead of shown (E2E journey 05 against dev, 2026-12-14: the exercise just created opened with an error).
+  const created = (useLocation().state as { created?: boolean } | null)?.created === true;
+  const exercise = useQuery({
+    queryKey: keys.exercise(exerciseId),
+    queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }),
+    ...(created ? { retry: CREATED_RETRIES, retryDelay: CREATED_RETRY_MS } : {}),
+  });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
   if (!household.data || !member || !exercise.data) return <LoadState error={household.error ?? exercise.error} />;

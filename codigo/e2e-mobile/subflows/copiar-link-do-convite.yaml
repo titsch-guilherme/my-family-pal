@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: copiar o link do convite da folha de compartilhamento
+---
+# Android: a folha do sistema mostra o texto do convite, com o link.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".*https://[a-z.-]+/invite/.*"
+          timeout: 20000
+      - copyTextFrom:
+          text: ".*https://[a-z.-]+/invite/.*"
+      - evalScript: ${output.textoDoConvite = maestro.copiedText}
+      - evalScript: ${output.link = maestro.copiedText.match(/https:\/\/[a-z.-]+\/invite\/[A-Za-z0-9_-]+/)[0]}
+      - back
+# iOS: a folha do sistema mostra só o título e o site do link. A pessoa toca em "Copiar" e cola o link onde quiser;
+# a jornada cola na barra de endereço do Safari para ler o link e volta ao app.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Copy|Copiar"
+          timeout: 20000
+      - tapOn: "Copy|Copiar"
+      - runFlow: ler-link-copiado-no-safari.yaml

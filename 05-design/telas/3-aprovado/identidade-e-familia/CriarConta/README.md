@@ -1,11 +1,12 @@
 ---
 id: TELA-IDF-CRIARCONTA
-status: proposto
+status: aprovado
 modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Checkbox, Banner]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha, 03-arquitetura/01-sistema/02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-14
+aprovado_em: 2026-12-14
 ---
 
 # 16. Criar conta com e-mail e senha

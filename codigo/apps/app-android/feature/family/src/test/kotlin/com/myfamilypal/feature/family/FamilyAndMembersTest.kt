@@ -193,7 +193,9 @@ class FamilyAndMembersTest {
         advanceUntilIdle()
         vm.leave()
         advanceUntilIdle()
-        assertTrue(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true) in effects)
+        // E2E da jornada 03 contra dev (2026-12-14): a tela relia o perfil depois de sair e enfileirava outro "ir para
+        // Criar sua família", que trocava o convite aberto logo em seguida. Sai uma vez só.
+        assertEquals(listOf<FamilyEffect>(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)), effects)
         val create = CreateFamilyViewModel(w.useCases, w.session)
         advanceUntilIdle()
         assertEquals("Família de Guilherme", assertIs<Load.Ready<CreateFamilyViewModel.Content>>(create.state.value).value.leftFamily)

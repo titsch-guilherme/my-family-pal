@@ -69,11 +69,28 @@ export function useHousehold() {
   return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 60_000 });
 }
 
-/** Runs a command and refreshes what the module shows. */
+/** When the read model is read again after a command: now, then while the projection catches up (as in Família). */
+export const SETTLE_DELAYS_MS: readonly number[] = [800, 3000];
+
+/**
+ * Runs a command and refreshes what the module shows. The read model is eventually consistent: a read right after the
+ * command may still lack it (E2E journey 05 against dev, 2026-12-14: the list said "Nenhum treino ainda" after the
+ * workout was saved), so the module is read again after each delay.
+ */
 export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<R>) {
   const client = useQueryClient();
-  return useMutation({ mutationFn: (args: A) => run(...args), onSuccess: () => client.invalidateQueries({ queryKey: [ROOT] }) });
+  return useMutation({
+    mutationFn: (args: A) => run(...args),
+    onSuccess: () => {
+      for (const delay of SETTLE_DELAYS_MS) setTimeout(() => void client.invalidateQueries({ queryKey: [ROOT] }), delay);
+      return client.invalidateQueries({ queryKey: [ROOT] });
+    },
+  });
 }
+
+/** How many times, and how far apart, the detail of an exercise that was just created is asked again while it is not found. */
+export const CREATED_RETRIES = 5;
+export const CREATED_RETRY_MS = 800;
 
 /** The member whose workouts the screen shows (`?member=`), the viewer by default. */
 export function useMember(household: Household | undefined, fallback?: Member): Member | undefined {

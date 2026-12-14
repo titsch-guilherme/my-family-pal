@@ -44,7 +44,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 | RISCO-026 | Três cópias do check de arquitetura dos frontends web | Alta | Baixa | Baixa |
 | RISCO-027 | Região `us-east-1`: transferência internacional (LGPD) e COPPA; validação jurídica adiada | Média | Alta | Alta |
 | RISCO-028 | Testes de dispositivo fora da CI: regressão em apps mobile | Média | Média | Média |
-| RISCO-029 | Login por senha: resposta diferente com o toggle desligado revela conta de senha (risco aceito, a aprovar) | Baixa | Baixa | Baixa |
+| RISCO-029 | Login por senha: resposta diferente com o toggle desligado revela conta de senha (risco aceito em 2026-12-14, DEC-354) | Baixa | Baixa | Baixa |
 
 ## Detalhe
 
@@ -362,7 +362,7 @@ Escalas: **Probabilidade** e **Impacto** em Baixa / Média / Alta. **Exposição
 |---|---|
 | Descrição | Com o toggle de servidor `auth.password-sign-in.enabled` desligado, os gatilhos do Cognito recusam o login por senha de uma conta que existe ("login por senha desligado"), enquanto um e-mail sem conta recebe o "e-mail ou senha incorretos" do próprio Cognito. Quem chama a API direto consegue, nesse estado, saber se um e-mail tem conta de senha (ADR-0071). |
 | Probabilidade / Impacto | Baixa / Baixa |
-| Mitigação | **Proposta de risco aceito.** O toggle só fica desligado com contas de senha existentes por decisão do responsável (`RN-IDF-SENHA-015`); os apps não mostram o formulário com ele desligado; o bloqueio por tentativas e o WAF limitam a varredura. Igualar as respostas exigiria recusar no PreAuthentication sem saber se a senha está certa, o que esconde do suporte o motivo real. |
+| Mitigação | **Risco aceito pelo responsável em 2026-12-14 (r26 do 01, DEC-354).** O toggle só fica desligado com contas de senha existentes por decisão do responsável (`RN-IDF-SENHA-015`); os apps não mostram o formulário com ele desligado; o bloqueio por tentativas e o WAF limitam a varredura. Igualar as respostas exigiria recusar no PreAuthentication sem saber se a senha está certa, o que esconde do suporte o motivo real. |
 | Dono | responsável pelo produto |
 | Origem | Revisão do PR 126 (login por e-mail e senha) |
 | Perguntas | — |

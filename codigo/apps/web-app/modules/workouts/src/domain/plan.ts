@@ -8,6 +8,13 @@ import type { ExerciseSummary, LogType, Muscle, PlanDay, SetTarget, Weekday, Wor
 
 export const DEFAULT_REST_SECONDS = 90;
 export const DEFAULT_SETS = 3;
+/**
+ * Target a set starts with: the service refuses a set without repetitions or duration (RN-SAU-TREINO-003,
+ * `set-target-required`), so an exercise just added has to be savable as it is. Same values as the Android app.
+ */
+export const DEFAULT_REPS = 12;
+export const DEFAULT_DURATION_SECONDS = 60;
+export const byDuration = (logType: LogType): boolean => logType === 'duration' || logType === 'distance_duration';
 export const MAX_REST_SECONDS = 600;
 
 /* ------------------------------------------------------------------------------------ set targets */
@@ -162,14 +169,14 @@ export function removeExercise<T extends Pick<WorkoutExercise, 'supersetGroup'>>
 
 /* ------------------------------------------------------------------------------------ add, swap */
 
-/** Exercises added from the library: 3 sets and the default rest, at the end (RF-SAU-EXERCICIO-001, C05). */
+/** Exercises added from the library: 3 sets with the default target and the default rest, at the end (RF-SAU-EXERCICIO-001, C05). */
 export function newWorkoutExercise(exercise: ExerciseSummary): WorkoutExercise {
   return {
     exerciseId: exercise.exerciseId,
     exerciseName: exercise.name,
     logType: exercise.logType,
     equipment: exercise.equipment,
-    sets: Array.from({ length: DEFAULT_SETS }, () => ({})),
+    sets: Array.from({ length: DEFAULT_SETS }, () => (byDuration(exercise.logType) ? { durationSeconds: DEFAULT_DURATION_SECONDS } : { reps: DEFAULT_REPS })),
     restSeconds: DEFAULT_REST_SECONDS,
   };
 }

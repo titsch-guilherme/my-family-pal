@@ -3,13 +3,13 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "2a0d779710297f59",
-    "TELA:Alimentos": "e7588481b01d2184",
-    "TELA:Cardapio": "cad3242be2a3861c",
-    "TELA:Diario": "c4bb855147431342",
-    "TELA:MetaNutricional": "87dcb62e6a0d7e4d",
-    "TELA:Receitas": "8b69ae91a084a338",
-    "TELA:Restricoes": "719c704f85eeb639",
+    "TELA:AdicionarAlimento": "bce2f6fd9df408da",
+    "TELA:Alimentos": "5ad90d05602637d0",
+    "TELA:Cardapio": "dcdf4f0aea50f067",
+    "TELA:Diario": "6ae18fd53fa0ba4d",
+    "TELA:MetaNutricional": "a0614053ea169dda",
+    "TELA:Receitas": "5d05522a030964a2",
+    "TELA:Restricoes": "03f4311fbdfcf894",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "2b995d5e319eee69",
-    "ROTEIRO": "fb0f398a29b1432b",
+    "ROTEIRO": "3f83b4774f201bfa",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -452,10 +452,10 @@
     "TEXTO:menu.noTargetsBody": "210f87294ad79cc7",
     "TEXTO:menu.noTargetsTitle": "e5e5471850758bb6",
     "TEXTO:menu.openWeek": "c27141e39f3d237d",
-    "TEXTO:menu.rangeSameMonth": "4d5c3cdb260da02c",
+    "TEXTO:menu.rangeSameMonth": "6ac0069bdd2682f4",
     "TEXTO:menu.rangeShortSameMonth": "fdf1c437d8dd0240",
     "TEXTO:menu.rangeShortTwoMonths": "fe02e32da3865f73",
-    "TEXTO:menu.rangeTwoMonths": "658c6544d5165109",
+    "TEXTO:menu.rangeTwoMonths": "4a1177939f6f4462",
     "TEXTO:menu.repeatInDaysPlural": "3bf78587c8cd4bfd",
     "TEXTO:menu.repeatedRecipes": "714a1e9bd4a1ec76",
     "TEXTO:menu.replace": "5c6912865842061c",
@@ -2217,6 +2217,96 @@
       "sha": "5ce50c16",
       "de": "4a6d66ae08b06d7b",
       "para": "3742583036569e91"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:38",
+      "sha": "69d90187",
+      "de": "fb0f398a29b1432b",
+      "para": "3f83b4774f201bfa"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:38",
+      "sha": "69d90187",
+      "de": "2a0d779710297f59",
+      "para": "bce2f6fd9df408da"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:38",
+      "sha": "69d90187",
+      "de": "e7588481b01d2184",
+      "para": "5ad90d05602637d0"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:39",
+      "sha": "69d90187",
+      "de": "cad3242be2a3861c",
+      "para": "dcdf4f0aea50f067"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:39",
+      "sha": "69d90187",
+      "de": "c4bb855147431342",
+      "para": "6ae18fd53fa0ba4d"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:40",
+      "sha": "69d90187",
+      "de": "87dcb62e6a0d7e4d",
+      "para": "a0614053ea169dda"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:40",
+      "sha": "69d90187",
+      "de": "8b69ae91a084a338",
+      "para": "5d05522a030964a2"
+    },
+    {
+      "item": "TELA:Restricoes",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:40",
+      "sha": "69d90187",
+      "de": "719c704f85eeb639",
+      "para": "03f4311fbdfcf894"
+    },
+    {
+      "item": "TEXTO:menu.rangeSameMonth",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:41",
+      "sha": "69d90187",
+      "de": "4d5c3cdb260da02c",
+      "para": "6ac0069bdd2682f4"
+    },
+    {
+      "item": "TEXTO:menu.rangeTwoMonths",
+      "classe": "decisao",
+      "ref": "DEC-331",
+      "em": "2026-12-13T23:38:41",
+      "sha": "69d90187",
+      "de": "658c6544d5165109",
+      "para": "4a1177939f6f4462"
     }
   ]
 }

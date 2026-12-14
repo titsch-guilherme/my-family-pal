@@ -151,6 +151,7 @@ public final class AppRouter: Navigator {
     public func sessionEnded() {
         familyPath = []
         saveNavigationOrder(nil)
+        DestinationMember.shared.memberId = nil
         go(to: .intro)
     }
 }

@@ -52,6 +52,7 @@ class RecipesScreenshotTest(private val v: Variante<RecipesScreens>) {
                 click("Adicionar ingrediente")
                 type("Buscar alimento", "coco")
                 click("Leite de coco")
+                type("Quanto?", "200")
             },
             caso("RF-ALI-RECEITA-004", "receitas-editar") { form(RecipesScreens.CURRY) },
             caso("RF-ALI-RECEITA-005", "receitas-excluir") {
