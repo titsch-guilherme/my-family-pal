@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-APP-DADOS-006-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread lote 1 (PR 233)
 rf: RF-APP-DADOS-006
@@ -195,3 +195,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | status a fazer → implementada | thread lote 1 (PR 233) |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `ProgressBar` (novo); Componente `Skeleton` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/DadosEConexao` (novo) |
+| 2026-12-14 | status a atualizar → implementada | thread lote 1 (PR 233) |
