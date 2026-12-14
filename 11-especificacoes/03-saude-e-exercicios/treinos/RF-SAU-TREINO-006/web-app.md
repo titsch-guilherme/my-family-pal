@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-006-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 6693c683ae867746
-atualizado: 2026-12-13
+base: d310c6e1e2f2b2ef
+atualizado: 2026-12-14
 ---
 
 # RF-SAU-TREINO-006 · web-app — Plano semanal de treinos
@@ -233,9 +233,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem lembrete` | `51ad413b91a126ad` |
 | RN | `RN-SAU-TREINO-005` | `1fcd3423acbd1aa4` |
 | RN | `RN-SAU-TREINO-010` | `063a33190a695ff3` |
-| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `ea72f65be931893b` |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `10db1056aad1bc6e` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `605ca1d84624fc02` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -272,3 +272,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (ea72f65b→0c20c35c); Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (10db1056→605ca1d8) |

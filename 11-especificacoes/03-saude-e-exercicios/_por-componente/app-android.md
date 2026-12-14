@@ -58,10 +58,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/app-android.md) | implementada | pronta |  |
 | 10 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/app-android.md) | implementada | pronta |  |
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/app-android.md) | implementada | pronta |  |
-| 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/app-android.md) | implementada | pronta |  |
+| 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/app-android.md) | a atualizar | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/app-android.md) | implementada | pronta |  |
 | 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/app-android.md) | implementada | pronta |  |
-| 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/app-android.md) | implementada | pronta |  |
+| 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/app-android.md) | a atualizar | pronta |  |
 | 16 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/app-android.md) | implementada | pronta |  |
 | 17 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/app-android.md) | implementada | pronta |  |
 | 18 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/app-android.md) | implementada | pronta |  |

@@ -150,7 +150,7 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 | Environment `org` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da conta de gerenciamento |
 | Environment `platform` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-security` e da `mfp-shared` |
 
-As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
+As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, configuração de funções, parâmetros SSM fora da versão do bootstrap do CDK, que o `cdk diff` lê, traces do X-Ray, dados do RUM, objetos S3 fora dos assets do CDK) e sem assumir a role de lookup do CDK, que não tem essas negações (TRV-019 do code review cr01); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
 
 ## 6. Checagens locais do fluxo de trabalho
 

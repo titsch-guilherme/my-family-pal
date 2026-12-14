@@ -20,7 +20,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 |---|---|---|---|
 | [`CMD-AcceptInvite`](commands/AcceptInvite.v1.json) | Aceita um convite (entrar na família ou vincular a conta a um dependente). | não exposto | RF-IDF-CONVITE-010, RF-IDF-CONVITE-012, RF-IDF-CONVITE-013, RF-IDF-CONVITE-014 |
 | [`CMD-AddDependent`](commands/AddDependent.v1.json) | Cria o perfil de um dependente (membro sem maioridade legal), ativo e sem conta. | add_dependent_member | RF-IDF-MEMBRO-001 |
-| [`CMD-ChangeMemberRole`](commands/ChangeMemberRole.v1.json) | Promove ou retira o papel de administrador de um adulto ativo. | promote_member_to_admin | revoke_admin_role | RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005 |
+| [`CMD-ChangeMemberRole`](commands/ChangeMemberRole.v1.json) | Promove ou retira o papel de administrador de um adulto ativo. | promote_member_to_admin, revoke_admin_role | RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005 |
 | [`CMD-ConvertDependentToAdult`](commands/ConvertDependentToAdult.v1.json) | Converte o perfil de dependente com conta vinculada em adulto (irreversível). | convert_dependent_to_adult | RF-IDF-MEMBRO-007 |
 | [`CMD-CreateAccountLinkInvite`](commands/CreateAccountLinkInvite.v1.json) | Cria o convite de vínculo de conta Google para um dependente sem conta. | create_dependent_link_invite | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
 | [`CMD-CreateFamily`](commands/CreateFamily.v1.json) | Cria a primeira família do usuário. | não exposto | RF-IDF-FAMILIA-001 |
