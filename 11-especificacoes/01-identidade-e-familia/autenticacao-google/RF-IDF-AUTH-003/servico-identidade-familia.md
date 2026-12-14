@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-003-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: d04187ac460e3eaa
-atualizado: 2026-12-13
+base: bea2e63d0a25c4a0
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-AUTH-003 · servico-identidade-familia — Entrar com conta Google
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-AUTH-002` | `b4e5951df33df608` |
 | RN | `RN-IDF-AUTH-012` | `0fc9c4feb2c4e794` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | base alterada | RN `RN-IDF-AUTH-001` (bd6e07f9→495e82f7); RN `RN-IDF-AUTH-002` (ed5e6982→b4e5951d) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

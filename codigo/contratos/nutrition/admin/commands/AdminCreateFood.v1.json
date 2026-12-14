@@ -55,16 +55,16 @@
     "name": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 120,
+      "maxLength": 80,
       "pattern": "^\\S(.*\\S)?$",
-      "description": "1 a 120 caracteres, sem espaços nas pontas."
+      "description": "1 a 80 caracteres, sem espaços nas pontas."
     },
     "brand": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 80,
+      "maxLength": 60,
       "pattern": "^\\S(.*\\S)?$",
-      "description": "1 a 80 caracteres, sem espaços nas pontas."
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
     },
     "barcode": {
       "type": "string",
@@ -208,7 +208,7 @@
         "description": "Medida própria do alimento (RN-ALI-ALIMENTO-013)."
       },
       "minItems": 0,
-      "maxItems": 10
+      "maxItems": 20
     },
     "allergens": {
       "type": "array",

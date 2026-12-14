@@ -1,4 +1,4 @@
-import { CURRENT_TERMS_VERSION, afterTerms, startDestination } from '../domain/account.ts';
+import { afterTerms, startDestination, termsInForce } from '../domain/account.ts';
 import type { AccountGateway, Call } from '../domain/account-gateway.ts';
 
 /** Waits between GetMyContext reads while the projection catches up with a new account (eventual consistency). */
@@ -19,12 +19,13 @@ export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number
      */
     async acceptTerms() {
       const before = await gateway.getMyContext().catch(() => null);
-      await gateway.registerUserAccount(CURRENT_TERMS_VERSION);
+      const accepted = termsInForce(before);
+      await gateway.registerUserAccount(accepted);
       // The command answers before GetMyContext sees the account; going on at once sent the person back to the terms
       // (manual test of 2026-12-13, B8). Wait until the read model has the accepted version, then go on anyway.
       for (const delay of ACCOUNT_SETTLE_DELAYS_MS) {
         const now = await gateway.getMyContext().catch(() => null);
-        if (now && (now.termsAcceptedVersion ?? CURRENT_TERMS_VERSION) === CURRENT_TERMS_VERSION) return afterTerms(now);
+        if (now && (now.termsAcceptedVersion ?? accepted) === accepted) return afterTerms(now);
         await wait(delay);
       }
       return afterTerms(before);

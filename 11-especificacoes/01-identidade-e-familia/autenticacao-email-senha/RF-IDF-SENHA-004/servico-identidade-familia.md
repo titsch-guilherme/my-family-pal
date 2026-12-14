@@ -7,7 +7,7 @@ rf: RF-IDF-SENHA-004
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 1bb79222a541a7d5
+base: d97e96357135e216
 atualizado: 2026-12-14
 ---
 
@@ -99,7 +99,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SENHA-007` | `7ae2b9e691ad94e9` |
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
 | RN | `RN-IDF-SENHA-013` | `288683aa9569cb49` |
-| Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a0c8b7d84e7dc4e1` |
+| Contrato | `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` | `a629aaa612d50392` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +114,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/ConfirmPasswordReset.v1.json` (a0c8b7d8→a629aaa6) |

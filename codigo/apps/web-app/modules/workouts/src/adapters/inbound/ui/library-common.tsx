@@ -94,7 +94,9 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
  * Runs a command and refreshes what the module shows. The read model is eventually consistent: a read right after the
  * command may still lack it (E2E journey 05 against dev, 2026-12-14: the list said "Nenhum treino ainda" after the
  * workout was saved). So the module is read now and, while no read differs from what was on screen before the command,
- * again after 1, 2, 4 and 8 s; with the read model up to date it is one read (review of PR 141 and PR 146).
+ * again after 1, 2, 4 and 8 s (review of PR 141 and PR 146). After the read that shows the change comes one more, a
+ * wait later, because a command changes several read models and they do not arrive together; a query in error keeps
+ * the reads going; and they stop when no screen of the module is open any more (review of PR 147).
  */
 export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<R>) {
   const client = useQueryClient();
@@ -104,8 +106,12 @@ export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<
     onSuccess: async (_result, _args, before) => {
       await client.invalidateQueries({ queryKey: [ROOT] });
       void (async () => {
-        for (const delay of SETTLE_DELAYS_MS) {
-          if (changedSince(before, client)) return;
+        const queries = () => client.getQueryCache().findAll({ queryKey: [ROOT] });
+        let seen = false;
+        for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
+          if (index > 0 && !queries().some((query) => query.getObserversCount() > 0)) return;
+          if (seen && !queries().some((query) => query.state.status === 'error')) return;
+          seen = seen || changedSince(before, client);
           await wait(delay);
           await client.invalidateQueries({ queryKey: [ROOT] });
         }

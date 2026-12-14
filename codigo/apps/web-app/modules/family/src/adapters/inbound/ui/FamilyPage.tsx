@@ -3,12 +3,12 @@
 // the ActionDock for admins (decision 13 of the module's design). "Sobre o app" closes the list for everyone, whatever
 // the role or the state of the list (RF-IDF-SOBRE-001).
 
-import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
-import { publishDestinationBadge, routes } from '@mfp/web-navigation';
-import { useEffect, useState } from 'react';
+import { ActionDock, ASSISTIVE_ONLY, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, isWaitingForNetwork, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
+import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { badgeOf, failedInviteCount, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
 import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
@@ -62,15 +62,6 @@ function MemberRow(props: { readonly member: MemberItem; readonly viewer: Viewer
   );
 }
 
-/** Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos. */
-export function useFamilyBadge(invites: ReadonlyArray<PendingInvite> | undefined, isAdmin: boolean): void {
-  const count = invites ? failedInviteCount(invites, isAdmin) : undefined;
-  useEffect(() => {
-    if (count === undefined) return;
-    publishDestinationBadge('family', count > 0 ? { count, label: count === 1 ? t.family.badgeInviteFailedOne : t.family.badgeInviteFailedMany(String(count)) } : null);
-  }, [count]);
-}
-
 export function FamilyPage() {
   const context = useMyContext();
   const viewer = context.data ? viewerOf(context.data) : null;
@@ -92,7 +83,6 @@ export function FamilyPage() {
     refetchOpenProfiles();
     return data.refresh();
   };
-  useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
   usePrefetchLicenses();
 
   // About the app is bundled with the app: it opens while the family loads, fails or is offline (RF-IDF-SOBRE-002 C04).
@@ -108,13 +98,18 @@ export function FamilyPage() {
       </div>
     );
   }
+  // Opened or reloaded offline: the first read waits for the network (nothing is kept between reloads,
+  // RN-APP-DADOS-002). The screen says so and loads by itself when the connection is back (RN-APP-DADOS-004).
+  if (isWaitingForNetwork(context)) return <EmptyState role="status" title={t.data.offlineAction} />;
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
   if (context.error) {
     return <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void context.refetch()}>{t.common.retry}</Button>} />;
   }
   if (!viewer || !familyId) return <Navigate to={routes.family.create()} replace />;
 
-  const error = members.error ?? summary.error;
+  // A refresh that fails keeps what was on screen (the banner says it failed, RN-APP-DADOS-004): only a part with no
+  // data shows its own error.
+  const error = (members.data === undefined ? members.error : null) ?? (summary.data === undefined ? summary.error : null);
   const familyName = summary.data?.name ?? context.data.family?.name ?? '';
   // A dependent sees only the members' names: no pending invites (RF-APP-NAV-008, RF-IDF-MEMBRO-005).
   // InicioDependente (`familia`) lists the adults first and the dependent herself last.
@@ -128,20 +123,17 @@ export function FamilyPage() {
       overline={familyName}
       title={t.family.title}
       actions={
-        wide || viewer.isAdmin ? (
-          <>
-            {wide ? (
-              <IconButton label={t.data.refresh} aria-disabled={data.refreshing || undefined} onClick={refresh}>
-                <RefreshIcon />
-              </IconButton>
-            ) : null}
-            {viewer.isAdmin ? (
-              <IconButton label={t.family.rename} aria-disabled={!data.online || undefined} onClick={data.guard(() => setRenaming(true))}>
-                <EditIcon />
-              </IconButton>
-            ) : null}
-          </>
-        ) : undefined
+        <>
+          {/* From expanded on screen; below it, for screen readers and the keyboard only (RN-APP-DADOS-003). */}
+          <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={data.refreshing || undefined} onClick={refresh}>
+            <RefreshIcon />
+          </IconButton>
+          {viewer.isAdmin ? (
+            <IconButton label={t.family.rename} aria-disabled={!data.online || undefined} onClick={data.guard(() => setRenaming(true))}>
+              <EditIcon />
+            </IconButton>
+          ) : null}
+        </>
       }
     />
   );
@@ -167,7 +159,10 @@ export function FamilyPage() {
       )}
     </ActionDock>
   ) : undefined;
-  const listBody = error ? (
+  const waitingMembers = isWaitingForNetwork(members);
+  const listBody = waitingMembers ? (
+    <EmptyState role="status" title={t.data.offlineAction} />
+  ) : error ? (
     <EmptyState
       role="alert"
       tone="danger"

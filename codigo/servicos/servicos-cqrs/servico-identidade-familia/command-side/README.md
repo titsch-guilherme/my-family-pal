@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # command-side (`@mfp/servico-identidade-familia-command`)
 
-Lado de escrita do serviço: os 17 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
+Lado de escrita do serviço: os 18 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
 
 ```
 src/
@@ -36,7 +36,8 @@ src/
 - **Convite:** token aleatório de 256 bits; o hash é a chave de busca (`INVITETOKEN#<hash>` aponta para a família) e o token é guardado também cifrado (`tokenCiphertext`, ADR-0041) para compartilhar de novo o mesmo link; validade de 7 dias; uso único; um convite válido por pendente ou dependente. O link sai no resultado do command (`url`, `expiresAt`, `validityDays`), com a origem do ambiente (`INVITE_BASE_URL`).
 - **Termos (RF-IDF-AUTH-011):** `RegisterUserAccount` exige `termsVersion` igual à vigente (`TERMS_VERSION`); sem ela a conta não é criada. Aceite de uma versão nova (cenário C03) fica para quando os textos existirem (PQ-051).
 - **Excluir conta:** exige `auth_time` de até 5 minutos; o único administrador ou o único adulto ativo exclui a família (PQ-204); dependente com conta vinculada não exclui a conta.
-- **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
+- **Preferências do usuário (ADR-0070):** `UpdateMyPreferences` guarda na conta a ordem da navegação, os atalhos do Início, os primeiros passos dispensados e os avisos dispensados (por chave, os 50 mais recentes). Vale a mais recente por campo pelo `updatedAt` do aparelho; um horário mais de 5 minutos à frente do servidor vale como agora. Escrita antiga não muda nada nem emite evento. Só o próprio usuário, nunca o assistente.
+- **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserPreferencesUpdated`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
 
 Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`.
 
@@ -74,4 +75,8 @@ Os schemas das rotas são os JSON publicados em `codigo/contratos/family/command
 
 Um arquivo por RF (`rf-idf-<cap>-<nnn>.test.ts`, testes nomeados `[RF-IDF-...] <cenário>`) pelo `app.inject()` sobre o adaptador em memória, com relógio e tokens controlados (`tests/helpers.ts`), mais `http.test.ts` (idempotência, 400/401/403), `lambda.test.ts` (claims do autorizador JWT), `dynamo-identity-repository.test.ts` (transação e mapeamento de conflitos com client mockado) e `architecture.test.ts`.
 
-Pendente: o agendador que chama `ExpireInvite` (EventBridge Scheduler, IaC) e o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).
+Reação `account-erasure` (`src/main/account-erasure-lambda.ts`): consome `EVT-UserAccountDeleted` pela fila `mfp-<env>-identidade-familia-account-erasure` e apaga do user pool o acesso da conta excluída (usuário Google ou de senha, com o Google ligado), com retentativa e DLQ (RN-IDF-AUTH-010, RN-IDF-SENHA-010).
+
+Varredura de convites vencidos (`src/main/invite-expiry-lambda.ts`): a cada 6 horas acha os convites abertos com a validade vencida e roda `ExpireInvite` em cada um, com retentativa de concorrência (RF-IDF-CONVITE-005, RN-IDF-CONVITE-012).
+
+Pendente: o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).

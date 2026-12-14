@@ -21,6 +21,22 @@ describe('RF-APP-NAV-006 Selo de atenção num destino', () => {
     await waitFor(() => expect(getDestinationBadges().family).toEqual({ count: 1, label: '1 convite falhou' }));
   });
 
+  // cr01 CMP-007: the badge must not wait for the visit to Family that it is there to save.
+  it('[RF-APP-NAV-006] C01 entering the app on Início lights the Family badge without opening Family', async () => {
+    await renderFamily('/home');
+    await screen.findByText('Início');
+    await waitFor(() => expect(getDestinationBadges().family).toEqual({ count: 1, label: '1 convite falhou' }));
+    expect(screen.queryByRole('list', { name: 'Membros da família' })).toBeNull();
+  });
+
+  it('[RF-APP-NAV-006] the badge goes away when the shell stops drawing the effect (session ended)', async () => {
+    const { signOut } = await renderFamily('/home');
+    await waitFor(() => expect(getDestinationBadges().family).toBeDefined());
+    cleanup();
+    expect(getDestinationBadges().family).toBeUndefined();
+    await signOut();
+  });
+
   it('[RF-APP-NAV-006] C01 with more than one failed invite, the text goes plural', () => {
     const invites = [
       { inviteId: 'a', type: 'join', targetMemberId: 'm-a', invitedName: 'A', state: 'expired', expiresAt: '' },

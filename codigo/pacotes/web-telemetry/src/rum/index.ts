@@ -25,7 +25,10 @@ export function rumClientConfig(options: RumClientOptions) {
     disableAutoPageView: true,
     endpoint: options.endpoint ?? `https://dataplane.rum.${options.region}.amazonaws.com`,
     telemetries: [
-      'errors',
+      // The plugin's own window listeners would send each uncaught error's message and stack, which may hold personal
+      // data (TRV-014): they are ignored, and `installUncaughtErrorTelemetry` sends them through the port instead. The
+      // plugin stays because the port's `recordError` goes through it.
+      ['errors', { ignore: () => true, stackTraceLength: 0 }],
       'performance',
       ['http', { recordAllRequests: false, addXRayTraceIdHeader: false, urlsToExclude: [...RUM_EXCLUDED_URLS] }],
     ],
@@ -49,6 +52,20 @@ export interface RumRuntimeConfig {
   };
 }
 
+/** Something that dispatches `error` and `unhandledrejection` (the window). */
+export interface ErrorEventSource {
+  addEventListener(type: 'error' | 'unhandledrejection', listener: (event: Event) => void): void;
+}
+
+/**
+ * Uncaught errors and unhandled rejections go to the telemetry port, which sends their name, kind, status and code,
+ * never the message nor the stack (ADR-0014, TRV-014).
+ */
+export function installUncaughtErrorTelemetry(telemetry: Telemetry, target: ErrorEventSource): void {
+  target.addEventListener('error', (event) => telemetry.error((event as ErrorEvent).error ?? event, { source: 'uncaught' }));
+  target.addEventListener('unhandledrejection', (event) => telemetry.error((event as PromiseRejectionEvent).reason, { source: 'unhandled_rejection' }));
+}
+
 /** RUM telemetry of the app; `undefined` when the config has no app monitor. */
 export function createRumTelemetryFromConfig(
   config: RumRuntimeConfig,
@@ -65,5 +82,7 @@ export function createRumTelemetryFromConfig(
     sessionSampleRate: config.telemetry.sampleRate,
     ...(rum.endpoint ? { endpoint: rum.endpoint } : {}),
   });
-  return createDeferredTelemetry(client.then((c) => createRumTelemetry(c, { context: { app, environment: config.environment } })));
+  const telemetry = createDeferredTelemetry(client.then((c) => createRumTelemetry(c, { context: { app, environment: config.environment } })));
+  if (typeof window !== 'undefined') installUncaughtErrorTelemetry(telemetry, window);
+  return telemetry;
 }

@@ -26,6 +26,13 @@ export function formatDataTime(epochMs: number, locale = typeof document === 'un
   return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(epochMs));
 }
 
+/**
+ * Class of the "Atualizar" button below expanded: hidden on screen (phones and tablets pull the content), but still
+ * in the accessibility tree and drawn when it gets keyboard focus (RN-APP-DADOS-003, RF-APP-DADOS-002 C03; CMP-004
+ * of cr01).
+ */
+export const ASSISTIVE_ONLY = 'mfp-assistive-only';
+
 export function RefreshIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -44,7 +51,10 @@ const OFFLINE_ICON = (
 export interface DataStatusProps {
   /** A refresh is running (not the first load): only the quiet progress bar, no text (APP-P-10). */
   readonly refreshing: boolean;
-  /** Offline with data on screen: the banner with the time of the data (RN-APP-DADOS-004). */
+  /**
+   * Offline with data on screen, or the last refresh failed: the banner with the time of the data (RN-APP-DADOS-004,
+   * APP-P-10).
+   */
   readonly offlineText?: string | undefined;
   readonly refreshingLabel: string;
   /** Text announced to screen readers when a refresh ends ("Atualizado"); empty while nothing ended. */
@@ -88,8 +98,9 @@ const scrolledToTop = (el: HTMLElement | null): boolean => {
 };
 
 /**
- * Pull down at the top of the content and let go to refresh (touch screens only: mouse and keyboard use the
- * "Atualizar" button from expanded). Pulling in the middle of the list only scrolls.
+ * Pull down at the top of the content and let go to refresh (touch screens only: from expanded the TopBar shows the
+ * "Atualizar" button, and below it the same button stays for screen readers and the keyboard, see `assistiveOnly`).
+ * Pulling in the middle of the list only scrolls.
  */
 export function PullToRefresh({ onRefresh, refreshing, label, disabled, children }: PullToRefreshProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -122,20 +133,40 @@ export function PullToRefresh({ onRefresh, refreshing, label, disabled, children
   );
 }
 
+/**
+ * A query still waiting for the network to make its first read (TanStack pauses it offline instead of failing): the
+ * screen has nothing to show and nothing will arrive until the connection is back (RN-APP-DADOS-004).
+ */
+export function isWaitingForNetwork(query: { readonly isPending: boolean; readonly fetchStatus: string }): boolean {
+  return query.isPending && query.fetchStatus === 'paused';
+}
+
+/** Whether every refetched query came back without an error (the results of TanStack's `refetch()`). */
+export function refetchSucceeded(results: ReadonlyArray<{ readonly isError: boolean } | undefined>): boolean {
+  return results.every((r) => !r?.isError);
+}
+
 export interface ScreenRefreshOptions {
-  /** Refetch every query of the screen; resolves when all are back. */
-  readonly refetch: () => Promise<unknown>;
+  /** Refetch every query of the screen; resolves when all are back, with `false` when one of them failed. */
+  readonly refetch: () => Promise<boolean>;
   readonly online: boolean;
   /** Called instead of refetching when offline (the screen shows "Sem conexão. Os dados são de {hora}"). */
   readonly onOffline: () => void;
-  /** Announced at the end of a refresh the member asked for. */
+  /** Announced at the end of a refresh the member asked for, only when it worked. */
   readonly doneText: string;
+  /** Announced when the refresh failed (the screen keeps the data it had and shows the failure banner). */
+  readonly failedText: string;
 }
 
-/** A refresh the member asked for (pull or "Atualizar"): one at a time, announced when it ends. */
-export function useScreenRefresh({ refetch, online, onOffline, doneText }: ScreenRefreshOptions) {
+/**
+ * A refresh the member asked for (pull or "Atualizar"): one at a time, announced when it ends. A refresh that fails
+ * (server down, 5xx, network without internet) is not announced as "Atualizado": `failed` stays on until the next
+ * refresh that works, and the screen shows the banner with the time of its data (APP-P-10, CMP-003 of cr01).
+ */
+export function useScreenRefresh({ refetch, online, onOffline, doneText, failedText }: ScreenRefreshOptions) {
   const [refreshing, setRefreshing] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [failed, setFailed] = useState(false);
   const busy = useRef(false);
   const refresh = useCallback(() => {
     if (busy.current) return;
@@ -146,16 +177,19 @@ export function useScreenRefresh({ refetch, online, onOffline, doneText }: Scree
     busy.current = true;
     setRefreshing(true);
     setAnnouncement('');
-    void refetch().finally(() => {
-      busy.current = false;
-      setRefreshing(false);
-      setAnnouncement(doneText);
-    });
-  }, [refetch, online, onOffline, doneText]);
+    void refetch()
+      .catch(() => false)
+      .then((ok) => {
+        busy.current = false;
+        setRefreshing(false);
+        setFailed(!ok);
+        setAnnouncement(ok ? doneText : failedText);
+      });
+  }, [refetch, online, onOffline, doneText, failedText]);
   useEffect(() => {
     if (!announcement) return undefined;
     const t = setTimeout(() => setAnnouncement(''), 3000);
     return () => clearTimeout(t);
   }, [announcement]);
-  return { refresh, refreshing, announcement } as const;
+  return { refresh, refreshing, announcement, failed } as const;
 }

@@ -8,7 +8,7 @@ atualizado: 2026-12-14
 
 # Rodada 2026-12-14-r11 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-14T12:13:08Z · registrado em 2026-12-14T07:13:23
+Revisor: **Guilherme** · exportado em 2026-12-14T12:13:08Z · registrado em 2026-12-14T09:46:25
 
 Resultado: **2 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2 itens.
 
@@ -20,4 +20,10 @@ Resultado: **2 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2 
 |---|---|---|---|
 | Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
 | Tela | alimentacao/Cardapio | Cardápio | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- ART:catalogo-de-textos
 

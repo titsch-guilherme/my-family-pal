@@ -2,7 +2,7 @@ import type { CloudEvent } from '@mfp/contracts';
 import { expect } from 'vitest';
 // End-to-end within the service: the real command side (memory adapter) produces state and outbox; the projector
 // reads that state and the queries answer from the read model, as in AWS (Streams -> bus -> SQS -> projector).
-import { PEOPLE, makeHarness as makeCommandHarness, type Persona } from '../../command-side/tests/helpers.ts';
+import { PEOPLE, TERMS, makeHarness as makeCommandHarness, type Persona } from '../../command-side/tests/helpers.ts';
 import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import type { FamilyView, UserView } from '../src/domain/views.ts';
 import { buildApp } from '../src/main/app.ts';
@@ -21,6 +21,7 @@ export const testConfig: Config = {
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
   writeTableName: undefined,
+  termsVersion: TERMS,
   inviteBaseUrl: 'https://dev.my-family-pal.com',
   tokenCipher: 'local',
   inviteTokenKmsKeyId: undefined,

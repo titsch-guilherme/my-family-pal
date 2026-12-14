@@ -10,7 +10,7 @@ import { entryKey, parseDecimal, type GoalType, type Household, type Member, typ
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, skinfoldTitle } from './format.ts';
-import { useCommand, useGoal, useHistory, useHousehold } from './state.ts';
+import { goalListed, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
 const STEP_OF: Record<string, number> = { criarTipo: 1, criarMedida: 2, criarValores: 3 };
@@ -45,7 +45,8 @@ export function GoalCreatePage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const create = useCommand(uc.createGoal);
+  // The list the person goes back to is read again until it brings the goal just created (journey 06 against dev).
+  const create = useCommand(uc.createGoal, (client, created) => goalListed(client, created.goalId));
 
   const protoStep = STEP_OF[proto ?? ''] ?? null;
   const [type, setType] = useState<GoalType>(askedMeasure ? (askedMeasure === BODY_WEIGHT ? 'body_weight' : 'body_measure') : protoStep && protoStep > 1 ? 'body_measure' : 'body_weight');

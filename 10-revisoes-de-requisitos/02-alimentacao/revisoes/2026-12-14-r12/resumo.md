@@ -8,7 +8,7 @@ atualizado: 2026-12-14
 
 # Rodada 2026-12-14-r12 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-14T14:28:37Z · registrado em 2026-12-14T09:31:58
+Revisor: **Guilherme** · exportado em 2026-12-14T14:28:37Z · registrado em 2026-12-14T09:48:53
 
 Resultado: **70 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 70 itens.
 
@@ -88,4 +88,11 @@ Resultado: **70 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 7
 | Casos de teste | RF-ALI-RESTRICAO-004 · casos de teste | Cardápio respeita as restrições de quem come | — |
 | Casos de teste | RF-ALI-RESTRICAO-005 · casos de teste | Avisos de restrição no alimento, na receita e no diário | — |
 | Casos de teste | RF-ALI-RESTRICAO-006 · casos de teste | Marcar alérgenos e dietas de um alimento da família | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- CT:RF-ALI-ALIMENTO-002
+- CT:RF-ALI-DIARIO-004
 

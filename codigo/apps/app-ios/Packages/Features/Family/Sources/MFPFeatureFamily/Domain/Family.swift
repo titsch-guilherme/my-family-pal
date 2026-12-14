@@ -92,7 +92,7 @@ public struct FamilyError: Error, Equatable, Sendable {
 
 public let nameMaxLength = 60
 
-/// Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined).
+/// Version of the legal texts accepted when an invite creates the account (no account yet, so no GetMyContext.currentTermsVersion; cr01 IDF-003).
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
 public enum FamilyRules {
@@ -106,9 +106,11 @@ public enum FamilyRules {
         value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
+    /// 1 to 60 after normalizing, counted in UTF-16 code units as the service, Android and web count them
+    /// (`String.length`), not in grapheme clusters: a name with a composed emoji is longer than it looks (cr01 IDF-011).
     public static func isValidName(_ value: String) -> Bool {
         let name = normalizeName(value)
-        return !name.isEmpty && name.count <= nameMaxLength
+        return !name.isEmpty && name.utf16.count <= nameMaxLength
     }
 
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }
@@ -174,7 +176,13 @@ public protocol FamilyGateway: Sendable {
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink
     func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink
     func revokeInvite(_ familyId: String, inviteId: String) async throws
-    func acceptInvite(token: String) async throws
+    /// RF-IDF-CONVITE-010/-013. `leaveCurrentFamily`: leave the current family and accept in one transaction (cr01 IDF-006);
+    /// if the invite can no longer be accepted, nothing changes in the current family.
+    func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws
     func registerUserAccount(termsVersion: String) async throws
     func deleteUserAccount() async throws
+}
+
+public extension FamilyGateway {
+    func acceptInvite(token: String) async throws { try await acceptInvite(token: token, leaveCurrentFamily: false) }
 }

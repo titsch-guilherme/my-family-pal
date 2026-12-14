@@ -2,7 +2,9 @@ import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit'
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { Draft, type Change } from '../domain/draft.ts';
 import type { Family, MemberKind, MemberRole, UserAccount } from '../domain/model.ts';
+import type { PreferencesUpdate } from '../domain/preferences.ts';
 import * as rules from '../domain/rules.ts';
+import { inviteLinkUrl, sealInviteLink } from './invite-link-replay.ts';
 import {
   ConcurrentUpdateError,
   type Clock,
@@ -42,8 +44,15 @@ interface Plan<R> {
   readonly subject?: string | undefined;
   /** Accepts a `system` actor (the test-account cleanup, ADR-0066). */
   readonly allowSystem?: boolean | undefined;
-  readonly apply: (draft: Draft) => R;
+  /**
+   * The actor leaves their current family, when it is not `familyId`, in the same transaction (RF-IDF-CONVITE-013,
+   * cr01 IDF-006): the draft starts on that family and `apply` moves on to `familyId`.
+   */
+  readonly leaveCurrentFamily?: boolean | undefined;
+  readonly apply: (draft: Draft, before: Snapshot) => R;
   readonly output: (result: R, change: Change) => CommandOutput;
+  /** What the idempotency record keeps when it must not be the response itself (a secret in it, cr01 IDF-005). */
+  readonly stored?: ((output: CommandOutput) => CommandOutput) | undefined;
 }
 
 /**
@@ -57,9 +66,9 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     throw new ForbiddenError('Operation allowed only to the user themself.', 'user-required');
   }
   for (let attempt = 1; ; attempt += 1) {
-    const before = await load(deps.repo, plan.subject ?? actor.userId, plan.familyId);
-    const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.family, before.users);
-    const result = plan.apply(draft);
+    const before = await load(deps.repo, plan.subject ?? actor.userId, plan.familyId, plan.leaveCurrentFamily === true);
+    const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, before.leaving ?? before.family, before.users);
+    const result = plan.apply(draft, before);
     const change = draft.change();
     const output = plan.output(result, change);
     try {
@@ -72,7 +81,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
           causationId: envelope.idempotency.key,
           actorType: actor.type,
         },
-        idempotency: envelope.idempotency.recordFor(output),
+        idempotency: envelope.idempotency.recordFor(plan.stored ? plan.stored(output) : output),
       });
       return output;
     } catch (error) {
@@ -84,13 +93,15 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
   }
 };
 
-const load = async (repo: IdentityRepository, userId: string, familyId: string | undefined): Promise<Snapshot> => {
+const load = async (repo: IdentityRepository, userId: string, familyId: string | undefined, leaving = false): Promise<Snapshot> => {
   const actor = await repo.getUser(userId);
   const family = await repo.getFamily(familyId ?? actor?.familyId ?? '');
   const users = new Map<string, UserAccount>();
   if (actor) users.set(actor.userId, actor);
   if (family) await loadMemberAccounts(repo, family, users);
-  return { family, users };
+  const current = leaving && actor?.familyId && actor.familyId !== familyId ? await repo.getFamily(actor.familyId) : undefined;
+  if (current) await loadMemberAccounts(repo, current, users);
+  return current ? { family, users, leaving: current } : { family, users };
 };
 
 const loadMemberAccounts = async (repo: IdentityRepository, family: Family, users: Map<string, UserAccount>) => {
@@ -102,7 +113,7 @@ const loadMemberAccounts = async (repo: IdentityRepository, family: Family, user
   }
 };
 
-const inviteUrl = (deps: CommandDeps, token: string): string => `${deps.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`;
+const inviteUrl = (deps: CommandDeps, token: string): string => inviteLinkUrl(deps.inviteBaseUrl, token);
 
 export interface AccountProfile {
   readonly email: string;
@@ -150,6 +161,8 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           ...(change.family ? { version: change.family.version } : {}),
         },
       }),
+      // The link carries the token: the idempotency record keeps the sealed token, never the URL (ADR-0041).
+      stored: (output) => sealInviteLink(output, { tokenCiphertext, tokenHash }),
     }));
   };
 
@@ -165,6 +178,18 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           ),
         output: (result) => ({ aggregateId: result.userId, result }),
       }),
+
+    /** CMD-UpdateMyPreferences (ADR-0070): the account owner only, never the assistant (`x-assistant.exposed: false`). */
+    updateMyPreferences: (envelope: CommandEnvelope, body: PreferencesUpdate) => {
+      if (envelope.actor.type !== 'user') {
+        throw new ForbiddenError('Preferences are changed by the user themself.', 'user-required');
+      }
+      return run(deps, envelope, {
+        familyId: '',
+        apply: (draft) => rules.updateMyPreferences(draft, envelope.actor.userId, body),
+        output: (result) => ({ aggregateId: envelope.actor.userId, result }),
+      });
+    },
 
     deleteUserAccount: (envelope: CommandEnvelope, profile: AccountProfile) =>
       run(deps, envelope, {
@@ -272,12 +297,16 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         output: familyOutput(body.familyId),
       }),
 
-    acceptInvite: async (envelope: CommandEnvelope, body: { inviteToken: string }) => {
+    acceptInvite: async (envelope: CommandEnvelope, body: { inviteToken: string; leaveCurrentFamily?: boolean }) => {
       const location = await deps.repo.findInviteByTokenHash(deps.tokens.hash(body.inviteToken));
       if (!location) throw new DomainError('invite-unavailable', 'Invite unavailable.');
       return run(deps, envelope, {
         familyId: location.familyId,
-        apply: (draft) => rules.acceptInvite(draft, envelope.actor.userId, location.inviteId),
+        leaveCurrentFamily: body.leaveCurrentFamily === true,
+        apply: (draft, before) =>
+          before.leaving
+            ? rules.switchFamilyAndAcceptInvite(draft, envelope.actor.userId, before.leaving.familyId, before.family, location.inviteId)
+            : rules.acceptInvite(draft, envelope.actor.userId, location.inviteId),
         output: (result, change) => ({
           aggregateId: result.familyId,
           result: { ...result, ...(change.family ? { version: change.family.version } : {}) },
@@ -285,32 +314,22 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       });
     },
 
-    /** Scheduler only (`system`): runs outside `run` because the actor is not a user. */
+    /**
+     * Scheduler only (`system`, the expiry sweep): through `run`, so a concurrent change of the family is retried on
+     * fresh state like any command (cr01 IDF-007).
+     */
     expireInvite: async (envelope: CommandEnvelope, body: { inviteId: string }) => {
       if (envelope.actor.type !== 'system') {
         throw new ForbiddenError('Operation reserved to the scheduler.', 'system-only');
       }
       const location = await deps.repo.findInviteById(body.inviteId);
       if (!location) throw new DomainError('invite-not-found', 'Invite not found.', 404);
-      const family = await deps.repo.getFamily(location.familyId);
-      const users = new Map<string, UserAccount>();
-      const before: Snapshot = { family, users };
-      const draft = new Draft({ now: deps.clock.now(), newId: () => deps.ids.next() }, family, users);
-      const result = rules.expireInvite(draft, body.inviteId);
-      const change = draft.change();
-      const output: CommandOutput = { aggregateId: location.familyId, result };
-      await deps.repo.commit({
-        before,
-        change,
-        meta: {
-          correlationId: envelope.correlationId,
-          traceparent: envelope.traceparent,
-          causationId: envelope.idempotency.key,
-          actorType: 'system',
-        },
-        idempotency: envelope.idempotency.recordFor(output),
+      return run(deps, envelope, {
+        familyId: location.familyId,
+        allowSystem: true,
+        apply: (draft) => rules.expireInvite(draft, body.inviteId),
+        output: (result) => ({ aggregateId: location.familyId, result }),
       });
-      return output;
     },
   };
 };

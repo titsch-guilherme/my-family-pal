@@ -129,6 +129,11 @@ body,
    list. */
 :where(*:has(> .mfp-data-progress)) { position: relative; }
 .mfp-data-progress { position: absolute; top: 0; left: var(--mfp-space-4); right: var(--mfp-space-4); height: 4px; }
+/* Atualizar below expanded: for screen readers and the keyboard only; drawn while it has keyboard focus. */
+.mfp-assistive-only:not(:focus-visible) {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .mfp-pull { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
 .mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
 .mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }

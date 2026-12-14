@@ -1,0 +1,10 @@
+{
+  "_leia": "Ajustes de mapeamento do gerador de specs (especificacao.py). Edite à mão e rode `gerar` de novo. O Início é uma tela só (RN-APP-NAV-001, MfpRoute.Home) cujos cartões das três capacidades se ordenam na mesma coluna (RN-INI-RESUMO-008), então as três capacidades ficam no módulo de cliente `home` (`:feature:home`, `MFPFeatureHome`, `modules/home`), cada uma como pacote interno dele, e não em módulos próprios (code review cr01, INI-010, DEC-439).",
+  "modulo_por_capacidade": {
+    "resumo-do-dia": "home",
+    "primeiros-passos": "home",
+    "atalhos": "home"
+  },
+  "modulo_por_rf": {},
+  "prerequisitos": {}
+}

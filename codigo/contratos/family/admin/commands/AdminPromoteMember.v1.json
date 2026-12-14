@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/admin/commands/AdminPromoteMember.v1.json",
   "title": "AdminPromoteMember",
-  "description": "Espelho administrativo de `CMD-ChangeMemberRole`. Torna um adulto ativo administrador da família. Usa o caso de uso de `CMD-ChangeMemberRole` com `role = admin`; o Desfazer é a mesma operação com `role = member`.",
+  "description": "Espelho administrativo de `CMD-ChangeMemberRole`. Torna um adulto ativo administrador da família. Usa o caso de uso de `CMD-ChangeMemberRole` com `role` fixo em `admin`; o Desfazer é `CMD-AdminDemoteMember`.",
   "x-contract": {
     "id": "CMD-AdminPromoteMember",
     "service": "family",
@@ -61,11 +61,8 @@
       "description": "Identificador opaco (ULID)."
     },
     "role": {
-      "type": "string",
-      "enum": [
-        "admin",
-        "member"
-      ]
+      "const": "admin",
+      "description": "Fixo em `admin` nesta operação."
     },
     "reason": {
       "type": "object",

@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T09:32:20",
+  "atualizado": "2026-12-14T09:48:53",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -6444,7 +6444,7 @@
       "rodada": "2026-12-14-r11",
       "gerada_em": "2026-12-14T07:09:56",
       "itens": 243,
-      "registrada_em": "2026-12-14T07:13:23",
+      "registrada_em": "2026-12-14T09:46:25",
       "revisor": "Guilherme",
       "aprovados": 2,
       "rejeitados": 0,
@@ -6458,7 +6458,7 @@
       "rodada": "2026-12-14-r11",
       "gerada_em": "2026-12-14T07:10:14",
       "itens": 243,
-      "registrada_em": "2026-12-14T07:13:23",
+      "registrada_em": "2026-12-14T09:46:25",
       "revisor": "Guilherme",
       "aprovados": 2,
       "rejeitados": 0,
@@ -6472,7 +6472,7 @@
       "rodada": "2026-12-14-r12",
       "gerada_em": "2026-12-14T09:21:57",
       "itens": 243,
-      "registrada_em": "2026-12-14T09:31:58",
+      "registrada_em": "2026-12-14T09:48:53",
       "revisor": "Guilherme",
       "aprovados": 70,
       "rejeitados": 0,
@@ -6512,7 +6512,7 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:16:59",
+      "gerado_em": "2026-12-14T07:18:56",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,

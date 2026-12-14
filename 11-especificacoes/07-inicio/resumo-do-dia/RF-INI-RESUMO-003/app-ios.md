@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-RESUMO-003-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-RESUMO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: 40c2be39e995bb0e
-atualizado: 2026-12-13
+base: 81122ea1db6268de
+atualizado: 2026-12-14
 ---
 
 # RF-INI-RESUMO-003 · app-ios — Próxima refeição da família
@@ -24,28 +24,112 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
-| Auditoria de prontidão do RF | ⛔ | Contratos no catálogo: pendente (cat. ali); Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/inicio/ cita o RF. Matriz: P0 Main.dc.html |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-03, INI-P-08 |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r08 (2026-12-14) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Inicio |
+| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-03, INI-P-08, INI-P-11 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
-- **Módulo:** `MFPFeatureResumo-do-dia` em `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `Sources/MFPFeatureResumo-do-dia/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `MFPFeatureHome` em `codigo/apps/app-ios/Packages/Features/Home/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureHome/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
 
 ## 3. Contratos
 
-Sem contrato próprio. Matriz: pendente (cat. ali).
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetWeeklyMenu` | consulta (`GET`); respeita a consistência eventual | [GetWeeklyMenu.v1.json](../../../../codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) | `inicio`, `avisoDispensado`, `nadaPendente`, `familiaNova`, `passoFeito`, `lancheDaNoite`, `comAtalhos`, `erroTreino`, `semConexao`, `acaoSemConexao`, `carregando` | compact, medium, expanded, large | [Inicio.dc.html](../../../../05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| Inicio | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| Inicio | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| Inicio | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
+| Composer | [Composer/app-ios.md](../../../00-design-system/Composer/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Inicio | `mfp-avatar` | `sm`, `tone-1` | `MfpAvatar` | ✓ |
+| Inicio | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Inicio | `mfp-banner` | `danger`, `warning` | `MfpBanner` | ✓ |
+| Inicio | `mfp-button` | `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Inicio | `mfp-card` | `brand` | `MfpCard` | ✓ |
+| Inicio | `mfp-composer` | `entry` | `MfpComposer` | falta |
+| Inicio | `mfp-icon-button` | `filled` | `MfpIconButton` | ✓ |
+| Inicio | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| Inicio | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Inicio | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Inicio | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Inicio | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Inicio: `.ini-grid`: gap 16px
+- Inicio: `.ini-grid .mfp-composer`: padding-inline 0
+- Inicio: `.ini-card-head`: gap 12px
+- Inicio: `.ini-shortcuts`: gap 12px · margin-top 12px
+- Inicio: `.ini-shortcut`: gap 8px · padding 12px
+- Inicio: `.ini-skeleton`: border-radius 20px
+- Inicio: `.ini-skeleton--stack`: height 168px
+- Inicio: `.ini-skeleton--row`: height 76px
+- Inicio: `.ini-skeleton--entry`: height 52px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `inicio` | Inicio `inicio` | compact | — |
+| `inicio-nada-pendente` | Inicio `nadaPendente` | compact | — |
+| `inicio-familia-nova` | Inicio `familiaNova` | compact | — |
+| `inicio-lanche-da-noite` | Inicio `lancheDaNoite` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-310** (2026-12-14): Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do `Main.dc.html` arquivado e do padrão de cartões da InicioDependente (estados família nova, pilha de avisos, nada pendente, cartão com erro, sem conexão, carregando e sem atalhos; qua…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -67,14 +151,14 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Refeição da janela atual | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C02 Troca de janela | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C03 Jantar até as 22h | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C04 Refeição da janela que não está no cardápio | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C07 Cardápio ainda em rascunho | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
-| C08 Semana sem cardápio | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Resumo-do-dia/Tests/MFPFeatureResumo-do-diaTests/RfIniResumo003Tests.swift` |
+| C01 Refeição da janela atual | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C02 Troca de janela | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C03 Jantar até as 22h | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C04 Refeição da janela que não está no cardápio | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C05 Janela da noite (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C06 Lanche da noite no cardápio (decidido em 2026-12-10, INI-P-08) | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C07 Cardápio ainda em rascunho | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
+| C08 Semana sem cardápio | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/RfIniResumo003Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-INI-RESUMO-003] <título do cenário>`, para `grep -r RF-INI-RESUMO-003 codigo/` achar todos.
 
@@ -98,9 +182,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Refeição da janela atual` | `3bf7ef77028c1a29` |
 | Cenário | `Refeição da janela que não está no cardápio` | `ab236f55adaf0798` |
 | Cenário | `Semana sem cardápio` | `398146fc046a991a` |
-| Cenário | `Troca de janela` | `3315af7bccd80e19` |
+| Cenário | `Troca de janela` | `d2b2bb5fbb21b314` |
 | RN | `RN-INI-RESUMO-003` | `0050c22150d5063f` |
 | RN | `RN-INI-RESUMO-009` | `6473a19073948800` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
+| Tela | `inicio/Inicio` | `86b205edbcf5097f` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +212,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `inicio/Inicio` (novo) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (novo) |
+| 2026-12-14 | base alterada | Cenário `Troca de janela` (3315af7b→d2b2bb5f) |

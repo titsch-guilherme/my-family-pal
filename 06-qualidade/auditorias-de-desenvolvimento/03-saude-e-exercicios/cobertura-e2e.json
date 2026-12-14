@@ -35,7 +35,8 @@
       "cenario": "C01",
       "titulo": "Iniciar o próximo dia do plano",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -119,7 +120,8 @@
       "cenario": "C01",
       "titulo": "Valores sugeridos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -140,7 +142,8 @@
       "cenario": "C02",
       "titulo": "Registrar com um toque",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -161,7 +164,8 @@
       "cenario": "C03",
       "titulo": "Ajustar antes de registrar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -182,7 +186,8 @@
       "cenario": "C04",
       "titulo": "Registrar pela tecla de envio do teclado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -203,7 +208,8 @@
       "cenario": "C05",
       "titulo": "Registrar pelo check da linha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -245,7 +251,8 @@
       "cenario": "C07",
       "titulo": "Corrigir série já registrada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -266,7 +273,8 @@
       "cenario": "C01",
       "titulo": "Acrescentar série",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -287,7 +295,8 @@
       "cenario": "C02",
       "titulo": "Remover série",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -308,7 +317,8 @@
       "cenario": "C03",
       "titulo": "O treino não muda sozinho",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -329,7 +339,8 @@
       "cenario": "C01",
       "titulo": "Descanso automático",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -350,7 +361,8 @@
       "cenario": "C02",
       "titulo": "Ajustar e pular",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -399,7 +411,8 @@
       "cenario": "C01",
       "titulo": "Ir para outro exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -420,7 +433,8 @@
       "cenario": "C02",
       "titulo": "Trocar na hora",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -441,7 +455,8 @@
       "cenario": "C03",
       "titulo": "Adicionar exercício na hora",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -462,7 +477,8 @@
       "cenario": "C04",
       "titulo": "Pular exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -483,7 +499,8 @@
       "cenario": "C01",
       "titulo": "Nota do exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -525,7 +542,8 @@
       "cenario": "C01",
       "titulo": "Resumo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -567,7 +585,8 @@
       "cenario": "C03",
       "titulo": "Séries não feitas",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -609,7 +628,8 @@
       "cenario": "C01",
       "titulo": "Salvar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -693,7 +713,8 @@
       "cenario": "C01",
       "titulo": "App fechado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-010",
@@ -1165,7 +1186,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1186,7 +1208,8 @@
       "cenario": "C02",
       "titulo": "Sem objetivos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1228,7 +1251,8 @@
       "cenario": "C01",
       "titulo": "Objetivo de peso",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1270,7 +1294,8 @@
       "cenario": "C03",
       "titulo": "Desempenho",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1291,7 +1316,8 @@
       "cenario": "C04",
       "titulo": "Alvo igual ao valor atual",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1333,7 +1359,8 @@
       "cenario": "C01",
       "titulo": "Andamento",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1396,7 +1423,8 @@
       "cenario": "C01",
       "titulo": "Alterar alvo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -1438,7 +1466,8 @@
       "cenario": "C01",
       "titulo": "Alvo atingido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1459,7 +1488,8 @@
       "cenario": "C02",
       "titulo": "Arquivar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1480,7 +1510,8 @@
       "cenario": "C03",
       "titulo": "Reativar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -1522,7 +1553,8 @@
       "cenario": "C02",
       "titulo": "Objetivo com histórico",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -1543,7 +1575,8 @@
       "cenario": "C01",
       "titulo": "Responsável cria o objetivo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -1564,7 +1597,8 @@
       "cenario": "C02",
       "titulo": "Aviso de saúde",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -1606,7 +1640,8 @@
       "cenario": "C01",
       "titulo": "Registro válido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -1648,7 +1683,8 @@
       "cenario": "C03",
       "titulo": "Valor inválido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -1690,7 +1726,8 @@
       "cenario": "C05",
       "titulo": "Alvo atingido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -1711,7 +1748,8 @@
       "cenario": "C01",
       "titulo": "Gráfico",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -1732,7 +1770,8 @@
       "cenario": "C02",
       "titulo": "Lista",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -1753,7 +1792,8 @@
       "cenario": "C03",
       "titulo": "Poucos dados",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -1774,7 +1814,8 @@
       "cenario": "C01",
       "titulo": "Correção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -1816,7 +1857,8 @@
       "cenario": "C01",
       "titulo": "Exclusão confirmada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
@@ -1837,7 +1879,8 @@
       "cenario": "C02",
       "titulo": "Registro inicial",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -1858,7 +1901,8 @@
       "cenario": "C01",
       "titulo": "Registro só no histórico",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -1879,7 +1923,8 @@
       "cenario": "C02",
       "titulo": "Objetivo criado depois",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -1900,7 +1945,8 @@
       "cenario": "C03",
       "titulo": "Com objetivo ativo da mesma medida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -1921,7 +1967,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
