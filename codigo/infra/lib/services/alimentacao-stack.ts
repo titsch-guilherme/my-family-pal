@@ -107,11 +107,13 @@ export class AlimentacaoStack extends Stack {
       queueName: `${prefix}-projector-dlq`,
       retentionPeriod: Duration.days(14),
       encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
     });
     const queue = new sqs.Queue(this, 'ProjectorQueue', {
       queueName: `${prefix}-projector`,
       visibilityTimeout: Duration.seconds(180),
       encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
       deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
     });
     projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));

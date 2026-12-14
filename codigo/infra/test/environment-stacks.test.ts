@@ -1,0 +1,162 @@
+// Rules that must hold for every stack of an environment (cr01 TRV-003, TRV-012), checked on the dev and prod apps
+// as `cdk synth` builds them (bin/env.ts, placeholder ids, cdk-nag on): the synth passes cdk-nag, wildcards stay on
+// the actions that need them, the API exposes exactly the public routes below and nothing else without the JWT
+// authorizer, only the functions that own the writes can write a write table, and every queue and Pipe has a DLQ.
+// Needs the service bundles and the web builds, as the environment synth does.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
+
+type Statement = { Effect: string; Action: string | string[]; Resource: unknown };
+type Resource = { Type: string; Properties?: Record<string, unknown> };
+type StackTemplate = { name: string; resources: Record<string, Resource> };
+
+const INFRA = join(import.meta.dirname, '..');
+const outdirs: string[] = [];
+afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+
+const synthEnv = (env: 'dev' | 'prod'): StackTemplate[] => {
+  const outdir = mkdtempSync(join(tmpdir(), `mfp-env-stacks-${env}-`));
+  outdirs.push(outdir);
+  // The synth exits non-zero when cdk-nag reports an unacknowledged finding: the error keeps only those lines.
+  const run = () => execFileSync(process.execPath, ['bin/env.ts'], {
+    cwd: INFRA,
+    env: {
+      ...process.env,
+      MFP_PLACEHOLDER_IDS: '1',
+      MFP_AWS_ACCOUNT_DEV: '444444444444',
+      MFP_AWS_ACCOUNT_PROD: '555555555555',
+      MFP_AWS_ACCOUNT_SHARED: '333333333333',
+      CDK_OUTDIR: outdir,
+      CDK_CONTEXT_JSON: JSON.stringify({ env }),
+    },
+    stdio: ['ignore', 'ignore', 'pipe'],
+  });
+  try {
+    run();
+  } catch (error) {
+    const stderr = String((error as { stderr?: unknown }).stderr ?? '').replace(/\x1b\[[0-9;]*m/g, '');
+    const findings = stderr.split('\n').filter((line) => /^(ERROR|WARNING) |^ {3}mfp-|Acknowledge with/.test(line));
+    throw new Error(`cdk synth of ${env} failed:\n${findings.length > 0 ? findings.join('\n') : stderr.slice(-2000)}`);
+  }
+  return readdirSync(outdir)
+    .filter((f) => f.endsWith('.template.json'))
+    .map((f) => ({
+      name: f.replace('.template.json', ''),
+      resources: (JSON.parse(readFileSync(join(outdir, f), 'utf8')) as { Resources?: Record<string, Resource> }).Resources ?? {},
+    }));
+};
+
+const ofType = (stack: StackTemplate, type: string) => Object.entries(stack.resources).filter(([, r]) => r.Type === type);
+const statements = (stack: StackTemplate) =>
+  ofType(stack, 'AWS::IAM::Policy').flatMap(([id, r]) =>
+    ((r.Properties?.['PolicyDocument'] as { Statement: Statement[] }).Statement ?? []).map((s) => ({ id, ...s })),
+  );
+const actions = (s: Statement) => (Array.isArray(s.Action) ? s.Action : [s.Action]);
+
+/** Routes with no authorizer: sign-in and token handler, invite preview, flags, waitlist; dev adds the E2E test accounts. */
+const PUBLIC_ROUTES = {
+  prod: [
+    'GET /api/family/v1/queries/GetFeatureFlags',
+    'GET /api/family/v1/queries/GetInvitePreview',
+    'POST /api/auth/v1/logout',
+    'POST /api/auth/v1/password',
+    'POST /api/auth/v1/refresh',
+    'POST /api/auth/v1/token',
+    'POST /api/family/v1/commands/ConfirmPasswordReset',
+    'POST /api/family/v1/commands/RequestPasswordCode',
+    'POST /api/family/v1/commands/ResendSignUpCode',
+    'POST /api/family/v1/commands/SignUpWithPassword',
+    'POST /api/waitlist/v1/commands/{name}',
+    'POST /api/waitlist/v1/unsubscribe',
+  ],
+  dev: [
+    'POST /api/auth/v1/session',
+    'POST /api/family/v1/commands/CreateTestAccount',
+    'POST /api/family/v1/commands/DeleteTestAccount',
+  ],
+};
+
+/** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
+const WRITE_TABLE_WRITERS = ['Command', 'TestAccountPurge', 'InviteExpiry', 'Notifications'];
+const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
+
+describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
+  const stacks = synthEnv(env);
+  const services = stacks.filter((s) => /^mfp-\w+-svc-/.test(s.name) && !s.name.endsWith('-data'));
+
+  it('synthesizes with cdk-nag and has the service stacks', () => {
+    expect(services.map((s) => s.name.replace(`mfp-${env}-`, '')).sort()).toEqual([
+      'svc-alimentacao',
+      'svc-identidade-familia',
+      'svc-lista-de-espera',
+      'svc-saude',
+    ]);
+  });
+
+  it('puts Resource "*" only on actions with no resource-level permission (lib/nag.ts)', () => {
+    const wildcard = stacks.flatMap((stack) =>
+      statements(stack)
+        .filter((s) => s.Effect === 'Allow' && s.Resource === '*')
+        .flatMap((s) => actions(s).map((action) => `${stack.name} ${s.id} ${action}`)),
+    );
+    expect(wildcard.length).toBeGreaterThan(0);
+    expect(wildcard.filter((line) => !WILDCARD_RESOURCE_ACTIONS.includes(line.split(' ')[2] ?? ''))).toEqual([]);
+  });
+
+  it('exposes exactly the public routes; every other route uses the JWT authorizer', () => {
+    const routes = stacks.flatMap((stack) =>
+      ofType(stack, 'AWS::ApiGatewayV2::Route').map(([, r]) => ({
+        key: r.Properties?.['RouteKey'] as string,
+        auth: (r.Properties?.['AuthorizationType'] as string | undefined) ?? 'NONE',
+      })),
+    );
+    const expected = env === 'dev' ? [...PUBLIC_ROUTES.prod, ...PUBLIC_ROUTES.dev] : PUBLIC_ROUTES.prod;
+    expect(routes.filter((r) => r.auth === 'NONE').map((r) => r.key).sort()).toEqual([...expected].sort());
+    expect(new Set(routes.filter((r) => r.auth !== 'NONE').map((r) => r.auth))).toEqual(new Set(['JWT']));
+    // Not vacuous: the services' command and query routes are there.
+    expect(routes.filter((r) => r.auth === 'JWT').length).toBeGreaterThan(5);
+  });
+
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+    '%s: only the functions that own the writes can write the write table',
+    (service) => {
+      const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
+      const writers = statements(stack)
+        .filter((s) => s.Effect === 'Allow' && actions(s).some((a) => WRITE_ACTIONS.includes(a)))
+        .filter((s) => JSON.stringify(s.Resource).includes('WriteTable'))
+        .map((s) => s.id);
+      expect(writers.length).toBeGreaterThan(0);
+      expect(writers.filter((id) => !WRITE_TABLE_WRITERS.some((w) => id.startsWith(`${w}ServiceRole`)))).toEqual([]);
+    },
+  );
+
+  it.each(['svc-alimentacao', 'svc-identidade-familia', 'svc-lista-de-espera', 'svc-saude'])(
+    '%s: every queue is a DLQ or has one, every queue requires TLS and the outbox Pipe has a DLQ',
+    (service) => {
+      const stack = services.find((s) => s.name === `mfp-${env}-${service}`)!;
+      const queues = ofType(stack, 'AWS::SQS::Queue');
+      const dlqIds = queues.flatMap(([, q]) => {
+        const target = (q.Properties?.['RedrivePolicy'] as { deadLetterTargetArn?: { 'Fn::GetAtt'?: [string] } } | undefined)
+          ?.deadLetterTargetArn?.['Fn::GetAtt']?.[0];
+        return target ? [target] : [];
+      });
+      for (const [id, q] of queues) {
+        const isDlq = dlqIds.includes(id) || id.startsWith('OutboxDlq');
+        expect(isDlq || q.Properties?.['RedrivePolicy'] !== undefined, `${id} has no DLQ`).toBe(true);
+      }
+      const secured = new Set(
+        ofType(stack, 'AWS::SQS::QueuePolicy')
+          .filter(([, p]) => JSON.stringify(p.Properties).includes('aws:SecureTransport'))
+          .flatMap(([, p]) => (p.Properties?.['Queues'] as { Ref: string }[]).map((q) => q.Ref)),
+      );
+      expect(queues.map(([id]) => id).filter((id) => !secured.has(id))).toEqual([]);
+      const pipes = ofType(stack, 'AWS::Pipes::Pipe');
+      expect(pipes).toHaveLength(1);
+      expect(JSON.stringify(pipes[0]![1].Properties)).toContain('DeadLetterConfig');
+    },
+  );
+});
