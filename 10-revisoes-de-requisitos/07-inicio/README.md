@@ -16,16 +16,16 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:40:45. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:55:51. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**9 de 14 RFs prontos para desenvolvimento (64.3%)**; 2 artefatos bloqueando.
+**9 de 14 RFs prontos para desenvolvimento (64.3%)**; 4 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 14 | 14 | 0 |
-| Pergunta em aberto | 9 | 3 | 0 |
+| Pergunta em aberto | 11 | 3 | 0 |
 | ADR | 4 | 3 | 0 |
 | Componente | 12 | 12 | 0 |
 | Tela | 1 | 1 | 0 |
@@ -33,6 +33,8 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T23:40:45. Não edite �
 Principais bloqueios:
 
 - ADR-0070 — Preferências do membro no servidor — proposto (5 RF)
+- INI-P-10 — O passo "Falar com o assistente" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do m — a confirmar (1 RF)
+- INI-P-11 — De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite — a confirmar (1 RF)
 - Telas da capacidade atalhos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias

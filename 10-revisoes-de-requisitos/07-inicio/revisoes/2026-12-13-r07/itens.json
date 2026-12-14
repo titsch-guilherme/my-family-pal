@@ -1,7 +1,7 @@
 {
   "modulo": "07-inicio",
   "rodada": "2026-12-13-r07",
-  "gerado_em": "2026-12-13T23:40:44",
+  "gerado_em": "2026-12-13T23:55:50",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -82,6 +82,22 @@
       "hash": "15b9c66929ee9c62",
       "status_doc": "decidido",
       "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:INI-P-10": {
+      "tipo": "PQ",
+      "id": "INI-P-10",
+      "titulo": "O passo \"Falar com o assistente\" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do membro (`QRY-ListConversations`), mas o `api-agente` ainda não serve essa consulta. O que fazer até ele existir?",
+      "hash": "d5fd4b3110682560",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:INI-P-11": {
+      "tipo": "PQ",
+      "id": "INI-P-11",
+      "titulo": "De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite **de ontem** (a noite que começou às 22h01) ou o de hoje?",
+      "hash": "af74fd5b511dd4c7",
+      "status_doc": "a confirmar",
+      "resolvido": ""
     },
     "RF:RF-INI-ATALHO-001": {
       "tipo": "RF",
@@ -223,7 +239,7 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "8cd5a3fc449870f0",
+      "hash": "2af5000feda40832",
       "status_doc": "aprovado",
       "resolvido": ""
     },
