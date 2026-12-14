@@ -35,6 +35,15 @@ Cenário: Dados preservados
   Então bloquear não apaga nem altera nenhum dado de "Marina" nem da família
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Bloquear com um clique | — | admin | admin | admin |
+| C02 O que a usuária vê | — | admin | admin | admin |
+| C03 Desbloquear | — | admin | — | admin |
+| C04 Dados preservados | id-fam, mcp | admin | — | admin |
+
 ### RF-BKO-ACAO-002 — Bloquear e desbloquear família
 
 **Como** operadora de suporte, **quero** bloquear uma família inteira em caso de abuso, **para** parar o problema de uma vez.
@@ -53,6 +62,13 @@ Cenário: Desbloquear a família
   E os convites que ainda estiverem na validade voltam a valer
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Bloquear a família | — | admin | — | admin |
+| C02 Desbloquear a família | id-fam, mcp | admin | — | admin |
+
 ### RF-BKO-ACAO-003 — Encerrar as sessões do usuário
 
 **Como** operadora de suporte, **quero** encerrar as sessões de uma pessoa, **para** atender quem perdeu o celular ou suspeita de acesso indevido.
@@ -68,6 +84,13 @@ Cenário: Encerrar sessões
 Cenário: Sem desfazer
   Então a confirmação avisa que a ação não pode ser desfeita, mas não pede a passkey (não perde dados)
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Encerrar sessões | — | admin | admin | admin |
+| C02 Sem desfazer | id-fam, mcp | admin | — | admin |
 
 ### RF-BKO-ACAO-004 — Cancelar convite pendente
 
@@ -86,6 +109,13 @@ Cenário: Convite já aceito
   Quando "Bia" tenta cancelar
   Então vê "Este convite já foi aceito" e a ficha é atualizada
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cancelar | — | admin, id-fam, mcp | admin | admin |
+| C02 Convite já aceito | — | admin | admin | admin |
 
 ### RF-BKO-ACAO-005 — Promover adulto a administrador da família
 
@@ -106,6 +136,14 @@ Cenário: Desfazer
   Quando "Bia" clica em "Desfazer" em até 10 segundos
   Então "Marina" volta a ser membro
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Promover | id-fam, mcp | admin | — | admin |
+| C02 Dependente não pode ser promovido | id-fam, mcp | admin | admin | admin |
+| C03 Desfazer | — | admin | — | admin |
 
 ### RF-BKO-ACAO-006 — Remover membro da família
 
@@ -128,6 +166,14 @@ Cenário: Último administrador
   Então vê "Promova outro adulto antes de remover o último administrador"
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Remover adulto | — | admin | — | admin |
+| C02 Remover dependente | id-fam, mcp | admin | — | admin |
+| C03 Último administrador | id-fam, mcp | admin | admin | admin |
+
 ### RF-BKO-ACAO-007 — Exportar os dados de um usuário a pedido do titular
 
 **Como** administrador da plataforma, **quero** gerar a exportação dos dados de um usuário, **para** atender um pedido de direito do titular dentro do prazo.
@@ -148,6 +194,14 @@ Cenário: Suporte não exporta
   Então o botão "Exportar dados" não aparece
 ```
 
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Gerar exportação | id-fam | admin, id-fam, mcp | admin | — | arquivo exportado conferido no teste mockado |
+| C02 Prazo do pedido | — | admin | admin | admin | — |
+| C03 Suporte não exporta | — | admin | admin | admin | — |
+
 ### RF-BKO-ACAO-008 — Excluir a conta a pedido do titular
 
 **Como** administrador da plataforma, **quero** excluir a conta de quem pediu e não consegue fazer isso pelo app, **para** cumprir o pedido de exclusão.
@@ -167,6 +221,14 @@ Cenário: Único administrador com outros adultos
 Cenário: Sem desfazer
   Então a confirmação diz "Esta ação não pode ser desfeita"
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Excluir conta | id-fam, mcp | admin | — | admin |
+| C02 Único administrador com outros adultos | id-fam, mcp | admin | — | admin |
+| C03 Sem desfazer | id-fam, mcp | admin | — | admin |
 
 ### RF-BKO-ACAO-009 — Confirmação de um clique, resultado e desfazer
 
@@ -200,3 +262,15 @@ Cenário: Falha
   Quando o serviço não responde
   Então vê "Não foi possível bloquear. Nada foi alterado." e pode tentar de novo
 ```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Confirmação no próprio botão | — | admin | admin | admin |
+| C02 Motivo reaproveitado | — | admin | — | admin |
+| C03 Resultado | — | admin | admin | admin |
+| C04 Desfazer | — | admin | — | admin |
+| C05 Clique duplo | id-fam, mcp | admin | — | admin |
+| C06 Falha | — | admin | admin | — |
+
