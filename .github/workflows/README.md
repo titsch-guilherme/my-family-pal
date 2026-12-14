@@ -17,6 +17,7 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 | Arquivo | Tipo | Caminhos que o acionam (job `changes`) | Resumo |
 |---|---|---|---|
 | `ci-web-app.yml` | CI | `codigo/apps/web-app/**`, pacotes web, contratos, base | **Ativo** (2026-12-14, cr01 TRV-011). Matriz: shell, cada remote e os pacotes web; typecheck, test, lint (arquitetura, onde existe), build; job que falha se um remote ou pacote novo ficar fora da matriz. Chamado também pelo `deploy-dev`. A fazer: contrato de remote, bundle, E2E headless |
+| `ci-e2e.yml` | CI | todo PR e `push` em `main` | **Ativo** (2026-12-14, ADR-0066). Job `caixa-preta`: roda `check-black-box.mjs` de `codigo/e2e-mobile` (com `--base` no PR: a lista LEGACY de fluxos mock só diminui; fluxo fora dela tem de entrar com a conta de teste) e de `codigo/e2e-web`. Só lê arquivos, sem aparelho nem segredo. |
 | `ci-web-admin-app.yml` | CI | `codigo/apps/web-admin-app/**`, pacotes web, contratos, base | **Ativo.** Typecheck, test, lint (regras de arquitetura), build (Vite). A fazer: axe |
 | `ci-landing-page.yml` | CI | `codigo/apps/landing-page/**`, pacotes web, base | **Ativo** (2026-12-14, cr01 TRV-011). Typecheck, test, lint (arquitetura), build; chamado também pelo `deploy-dev`. A fazer: pré-renderização, SEO, `/.well-known/*` |
 | `ci-app-android.yml` | CI | `codigo/apps/app-android/**` | Gradle no Linux: build debug, testes JVM, `verifyArchitecture`, Android Lint, Compose/Robolectric. **Sem emulador** |
