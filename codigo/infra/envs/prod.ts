@@ -6,7 +6,9 @@ const origin = 'https://my-family-pal.com';
 
 export const prod: EnvConfig = {
   name: 'prod',
-  account: process.env.MFP_AWS_ACCOUNT_PROD ?? process.env.CDK_DEFAULT_ACCOUNT ?? '',
+  // Never the default account: a shell with the dev profile would create mfp-prod-* in dev (TRV-005). validate() also
+  // refuses a CDK_DEFAULT_ACCOUNT that differs from it.
+  account: process.env.MFP_AWS_ACCOUNT_PROD ?? '',
   region: 'us-east-1',
   domain: { origin, cognitoPrefix: 'mfp-prod-auth' },
   auth: {

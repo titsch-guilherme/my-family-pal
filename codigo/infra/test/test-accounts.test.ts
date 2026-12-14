@@ -284,6 +284,22 @@ describe('e-mail and password sign-in (RF-IDF-SENHA-001 to 009)', () => {
       });
     }
   });
+
+  it('keeps the pre sign-up trigger to the families pool by its tag, never another pool of the account (BKO-003)', () => {
+    for (const identity of Object.values(pools)) {
+      identity.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminLinkProviderForUser', 'cognito-idp:AdminDeleteUser'],
+              Condition: { StringEquals: { 'aws:ResourceTag/mfp:pool': 'users' } },
+            }),
+          ]),
+        },
+      });
+      identity.hasResourceProperties('AWS::Cognito::UserPool', { UserPoolTags: Match.objectLike({ 'mfp:pool': 'users' }) });
+    }
+  });
 });
 
 // Commands of e-mail and password sign-in in both environments (ADR-0071).

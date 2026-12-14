@@ -3,7 +3,7 @@
 // (rule `mfp.waitlist.WaitlistSignupRequested.*` -> SQS -> SES) and the SES bounces and complaints
 // (configuration set -> SNS -> SQS -> delete the entry). SES domain identity with Easy DKIM: the records go in the
 // environment zone (dev) or, through `mfp-dns-prod-writer`, in the apex zone of mfp-shared (prod).
-import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
@@ -28,6 +28,7 @@ import { pseudonymSecretName } from '../data-stack.ts';
 import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE, waitlistSecretName } from './lista-de-espera-data-stack.ts';
+import { retainInProd } from '../removal.ts';
 
 export interface ListaDeEsperaStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -102,7 +103,7 @@ export class ListaDeEsperaStack extends Stack {
         logGroup: new logs.LogGroup(this, `${name}Logs`, {
           logGroupName: `/aws/lambda/${prefix}-${name.toLowerCase()}`,
           retention: config.observability.logRetentionDays,
-          removalPolicy: RemovalPolicy.DESTROY,
+          removalPolicy: retainInProd(config),
         }),
       });
 
@@ -186,7 +187,7 @@ export class ListaDeEsperaStack extends Stack {
       logGroup: new logs.LogGroup(this, 'OutboxEnricherLogs', {
         logGroupName: `/aws/lambda/${prefix}-outbox-enricher`,
         retention: config.observability.logRetentionDays,
-        removalPolicy: RemovalPolicy.DESTROY,
+        removalPolicy: retainInProd(config),
       }),
     });
     const outboxDlq = new sqs.Queue(this, 'OutboxDlq', { queueName: `${prefix}-outbox-dlq`, retentionPeriod: Duration.days(14), encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true });

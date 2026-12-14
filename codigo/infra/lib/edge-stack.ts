@@ -145,6 +145,19 @@ function handler(event) {
     site(webDist('landing-page'), '', props.runtimeConfig.landing);
     site(webDist('web-app/shell'), 'app/', props.runtimeConfig.webApp);
     for (const id of props.remotes) site(webDist(`web-app/modules/${id}`), `app/remotes/${id}/`);
+    // The deployments above keep old files (prune: false) for pages still open; a module hidden after it was published
+    // would stay reachable that way (DEC-167, TRV-006), so every folder under `app/remotes/` but the published ones goes.
+    new s3deploy.BucketDeployment(this, 'RemotesPrune', {
+      destinationBucket: bucket,
+      destinationKeyPrefix: 'app/remotes/',
+      sources: [s3deploy.Source.jsonData('published.json', props.remotes)],
+      prune: true,
+      exclude: props.remotes.map((id) => `${id}/*`),
+      cacheControl: [s3deploy.CacheControl.fromString(NO_CACHE)],
+      distribution,
+      distributionPaths: ['/app/remotes/*'],
+      memoryLimit: 512,
+    });
 
     new CfnOutput(this, 'Url', { value: config.domain.origin });
     new CfnOutput(this, 'DistributionDomain', { value: distribution.distributionDomainName });
