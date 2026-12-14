@@ -48,6 +48,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Abrir um endereço do web-app com sessão válida | web | E2E (Playwright caixa preta contra dev: aba nova, recarga e login com `returnTo`) | `codigo/e2e-web/journeys/01-identidade-e-familia/01-primeiro-acesso.spec.mjs` | dev | E4 | passou |
 | C03 Abrir um endereço do web-app com sessão válida | and | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
 | C03 Abrir um endereço do web-app com sessão válida | ios | N/A | N/A — cenário só do web-app (endereço de `{domínio do ambiente}/app`); no app nativo vale o C01 | — | — | — |
+| C03 Abrir um endereço do web-app com sessão válida | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
@@ -59,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 | E3 | 2026-12-14 | `a8e455fb` | Local macOS: Vitest (web-auth 18, serviço identidade query 56, web-config 9, web-runtime 7, web-app shell 67, infra 80) | passou | PR titsch-guilherme/my-family-pal#107 (branch `claude/project-thread-bmkxwn`); token handler da PQ-062 (DEC-300 a DEC-304) |
 | E4 | 2026-12-14 | `2003d0c2` | dev (`https://dev.my-family-pal.com/app/`): Playwright, jornada 01 do módulo 01, depois do deploy-dev dos PRs 110 e 111 | passou | Passos de sessão (aba nova, recarga, login com `returnTo`, sair e entrar de novo) passaram nas 4 execuções; 3 de 4 passaram inteiras, a que falhou parou depois, no passo "excluir conta" (perfil não abriu após recriar a família), fora do RF-IDF-AUTH-006 |
+| E5 | 2026-12-13 | `ad0e3656` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#113; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
