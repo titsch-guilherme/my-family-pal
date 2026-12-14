@@ -37,9 +37,9 @@ Cenário: Valor inválido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Meta completa | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Meta parcial | ali | and, ios, web | — | and, ios, web |
-| C03 Valor inválido | ali | and, ios, web | — | and, ios, web |
+| C01 Meta completa | ali | — | and, ios, web | and, ios, web |
+| C02 Meta parcial | ali | — | — | and, ios, web |
+| C03 Valor inválido | ali | — | — | and, ios, web |
 
 ### RF-ALI-MACRO-002 — Definir a meta de macros de um dependente
 
@@ -68,9 +68,9 @@ Cenário: Dependente com conta vinculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Responsável define a meta | ali | and, ios, web | — | and, ios, web |
-| C02 Outro adulto da família | ali | and, ios, web | — | and, ios, web |
-| C03 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Responsável define a meta | ali | — | — | and, ios, web |
+| C02 Outro adulto da família | ali | — | — | and, ios, web |
+| C03 Dependente com conta vinculada | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-003 — Ver meta de macros
 
@@ -93,8 +93,8 @@ Cenário: Sem meta
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Ver a própria meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Ver a própria meta | ali | — | and, ios, web | and, ios, web |
+| C02 Sem meta | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-004 — Alterar meta de macros
 
@@ -115,7 +115,7 @@ Cenário: Alteração
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Alteração | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Alteração | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-005 — Remover meta de macros
 
@@ -135,7 +135,7 @@ Cenário: Remoção
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Remoção | ali | and, ios, web | — | and, ios, web |
+| C01 Remoção | ali | — | — | and, ios, web |
 
 ### RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)
 
@@ -155,7 +155,7 @@ Cenário: Adulto edita a meta de outro adulto
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Adulto edita a meta de outro adulto | ali | ali | — | — |
+| C01 Adulto edita a meta de outro adulto | ali | — | — | — |
 
 ### RF-ALI-MACRO-007 — Visibilidade da meta entre membros
 
@@ -179,8 +179,8 @@ Cenário: Dependente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Adulto vê a meta de outro adulto | ali | ali | — | — |
-| C02 Dependente | ali | ali | — | — |
+| C01 Adulto vê a meta de outro adulto | ali | — | — | — |
+| C02 Dependente | ali | — | — | — |
 
 ### RF-ALI-MACRO-008 — Histórico de alterações da meta (decidido em 2026-12-12, ALI-P-16)
 
@@ -199,7 +199,7 @@ Cenário: Histórico
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Histórico | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Histórico | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-009 — Definir a meta por calorias e distribuição em %
 
@@ -234,10 +234,10 @@ Cenário: Trocar de modo
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Meta por calorias | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Soma diferente de 100% | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 Mudar só as calorias | ali | and, ios, web | — | and, ios, web |
-| C04 Trocar de modo | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Meta por calorias | ali | — | and, ios, web | and, ios, web |
+| C02 Soma diferente de 100% | ali | — | and, ios, web | and, ios, web |
+| C03 Mudar só as calorias | ali | — | — | and, ios, web |
+| C04 Trocar de modo | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-010 — Calcular uma meta sugerida a partir do objetivo de peso
 
@@ -298,15 +298,15 @@ Cenário: Dependente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Perder peso | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Usar a sugestão | ali | and, ios, web | — | and, ios, web |
-| C03 Objetivo de peso já existe | ali | and, ios, web | — | and, ios, web |
-| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | and, ios, web | — | and, ios, web |
-| C05 Ritmos aceitos | — | and, ios, web | and, ios, web | and, ios, web |
-| C06 Manter o peso | ali | and, ios, web | — | and, ios, web |
-| C07 Piso de segurança | ali | and, ios, web | — | and, ios, web |
-| C08 Falta altura, sexo ou idade | ali | and, ios, web | — | and, ios, web |
-| C09 Dependente | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Perder peso | ali | — | and, ios, web | and, ios, web |
+| C02 Usar a sugestão | ali | — | — | and, ios, web |
+| C03 Objetivo de peso já existe | ali | — | — | and, ios, web |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | — | — | and, ios, web |
+| C05 Ritmos aceitos | — | — | and, ios, web | and, ios, web |
+| C06 Manter o peso | ali | — | — | and, ios, web |
+| C07 Piso de segurança | ali | — | — | and, ios, web |
+| C08 Falta altura, sexo ou idade | ali | — | — | and, ios, web |
+| C09 Dependente | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-MACRO-011 — Restaurar a distribuição padrão
 
@@ -330,8 +330,8 @@ Cenário: Meta calculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Restaurar | ali | and, ios, web | — | and, ios, web |
-| C02 Meta calculada | ali | and, ios, web | — | and, ios, web |
+| C01 Restaurar | ali | — | — | and, ios, web |
+| C02 Meta calculada | ali | — | — | and, ios, web |
 
 ### RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
 
@@ -355,6 +355,6 @@ Cenário: Meta manual
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Peso mudou | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Meta manual | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Peso mudou | ali | — | and, ios, web | and, ios, web |
+| C02 Meta manual | ali | — | and, ios, web | and, ios, web |
 

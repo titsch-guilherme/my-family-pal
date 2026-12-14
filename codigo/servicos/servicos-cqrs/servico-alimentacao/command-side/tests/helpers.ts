@@ -67,7 +67,7 @@ export interface Reply<T = Record<string, unknown>> {
 }
 
 /** Command-side app over the memory store, the synthetic base catalog and deterministic ids. */
-export const makeHarness = async (baseFoods: BaseFood[] = seedBaseFoods()) => {
+export const makeHarness = async (baseFoods: BaseFood[] = seedBaseFoods(), now: Date = NOW) => {
   const store = new MemoryWriteStore();
   const directory = new MemoryDirectory([exampleDirectory()]);
   let seq = 0;
@@ -76,15 +76,15 @@ export const makeHarness = async (baseFoods: BaseFood[] = seedBaseFoods()) => {
     store,
     baseCatalog: new MemoryBaseCatalog(baseFoods),
     directory,
-    clock: { now: () => new Date(NOW) },
+    clock: { now: () => new Date(now) },
     ids: { next: () => `ID${String(++seq).padStart(24, '0')}` },
   });
   const app = buildApp(container);
-  const send = async <T = Record<string, unknown>>(who: Person, name: string, payload: object): Promise<Reply<T>> => {
+  const send = async <T = Record<string, unknown>>(who: Person, name: string, payload: object, headers: Record<string, string> = {}): Promise<Reply<T>> => {
     const res = await app.inject({
       method: 'POST',
       url: commandUrl(name),
-      headers: { 'x-dev-actor': devActor(who.userId, who.role ? { [FAMILY]: who.role } : {}), [Headers.idempotencyKey]: `key-${String(++keySeq).padStart(8, '0')}` },
+      headers: { 'x-dev-actor': devActor(who.userId, who.role ? { [FAMILY]: who.role } : {}), [Headers.idempotencyKey]: `key-${String(++keySeq).padStart(8, '0')}`, ...headers },
       payload,
     });
     return { status: res.statusCode, body: res.json() };

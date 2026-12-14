@@ -607,8 +607,9 @@ public struct MfpMealCard<Trailing: View>: View {
         self.action = action; self.trailing = trailing()
     }
 
+    /// mfp-meal-card: the macro bar (12 pt) and the servings 12 below the heading.
     public var body: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: MfpSpace.s2) {
                 Group {
                     if let action { Button(action: action) { info }.buttonStyle(.plain) } else { info }
@@ -624,8 +625,9 @@ public struct MfpMealCard<Trailing: View>: View {
                         }
                     }
                 }
-                .frame(height: 8)
+                .frame(height: 12)
                 .clipShape(.capsule)
+                .padding(.top, MfpSpace.s3)
                 .accessibilityElement()
                 .accessibilityLabel(macrosLabel ?? "")
                 .accessibilityAddTraits(.isImage)
@@ -634,7 +636,9 @@ public struct MfpMealCard<Trailing: View>: View {
                 MfpCluster(spacing: 6) {
                     ForEach(servings, id: \.self) { s in
                         HStack(spacing: 6) {
-                            MfpAvatar(s.name, tone: s.tone, size: .small).frame(width: 24, height: 24)
+                            // The 24 pt avatar of the chip: the small one (32) scaled, so the initial keeps its 40% of the side
+                            // (a bare 24 pt frame left the 32 pt circle overflowing it).
+                            MfpAvatar(s.name, tone: s.tone, size: .small).scaleEffect(0.75).frame(width: 24, height: 24)
                             Text(s.servings).font(sans(13, .medium)).foregroundStyle(MfpColor.textPrimary)
                         }
                         .padding(.leading, 2).padding(.trailing, 10).padding(.vertical, 2)
@@ -643,6 +647,7 @@ public struct MfpMealCard<Trailing: View>: View {
                         .accessibilityLabel(s.label ?? "\(s.name) \(s.servings)")
                     }
                 }
+                .padding(.top, MfpSpace.s3)
             }
         }
         .mfpCard(.outlined)

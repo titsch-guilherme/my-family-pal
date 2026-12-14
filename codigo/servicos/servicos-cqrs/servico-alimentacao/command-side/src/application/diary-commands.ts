@@ -4,6 +4,7 @@
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertNotFuture } from '../domain/dates.ts';
+import { localDateOf } from '../domain/local-date.ts';
 import {
   ITEMS_MAX,
   assertMeal,
@@ -134,7 +135,7 @@ export function diaryCommands(deps: DiaryDeps) {
     logFood: (env: CommandEnvelope, body: LogFoodBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
-        assertNotFuture(body.date, now());
+        assertNotFuture(body.date, localDateOf(now(), env.timeZone));
         const meal = assertMeal(body.meal);
         if (body.items.length === 0 || body.items.length > ITEMS_MAX) throw new DomainError('invalid-items', `Record 1 to ${ITEMS_MAX} items at a time.`);
         const restrictions = await restrictionsOf(body.familyId, target.memberId);
@@ -199,8 +200,8 @@ export function diaryCommands(deps: DiaryDeps) {
         const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
         const fromMeal = assertMeal(body.fromMeal);
         const toMeal = assertMeal(body.toMeal);
-        assertNotFuture(body.fromDate, now());
-        assertNotFuture(body.toDate, now());
+        assertNotFuture(body.fromDate, localDateOf(now(), env.timeZone));
+        assertNotFuture(body.toDate, localDateOf(now(), env.timeZone));
         const source = (await deps.store.list<DiaryEntry>(body.familyId, 'entry', dayPrefix(target.memberId, body.fromDate)))
           .map((r) => r.data)
           .filter((e) => e.meal === fromMeal)
@@ -226,7 +227,7 @@ export function diaryCommands(deps: DiaryDeps) {
     logPlannedMeal: (env: CommandEnvelope, body: LogPlannedMealBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
-        assertNotFuture(body.date, now());
+        assertNotFuture(body.date, localDateOf(now(), env.timeZone));
         const meal = assertMeal(body.meal);
         const menu = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', mondayOf(body.date));
         const planned = menu?.data.meals.find((m) => m.date === body.date && m.meal === meal);

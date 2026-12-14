@@ -1,6 +1,5 @@
-// Local dates (AAAA-MM-DD) as the client sends them (RN-ALI-DIARIO-001: the date of the device of who records). The
-// service does not know the member's time zone, so "not in the future" accepts up to one day ahead of UTC: a person in
-// UTC+14 is already on the next day while UTC is not.
+// Local dates (AAAA-MM-DD) as the client sends them (RN-ALI-DIARIO-001: the date of the device of who records). "Today"
+// comes from `local-date.ts`, in the time zone of the request (DEC-333).
 
 import { DomainError } from '@mfp/service-kit/errors';
 
@@ -19,10 +18,8 @@ export const addDays = (date: string, days: number): string => {
   return d.toISOString().slice(0, 10);
 };
 
-export const utcDate = (now: Date): string => now.toISOString().slice(0, 10);
-
-/** Today or a past day for the client (RN-ALI-DIARIO-005): 422 `future-date` beyond one day ahead of UTC. */
-export const assertNotFuture = (date: string, now: Date): void => {
+/** Today or a past day for the client (RN-ALI-DIARIO-005): 422 `future-date` after the client's today. */
+export const assertNotFuture = (date: string, today: string): void => {
   if (!isDate(date)) throw new DomainError('invalid-date', 'The date must be AAAA-MM-DD.');
-  if (date > addDays(utcDate(now), 1)) throw new DomainError('future-date', 'Only today and past days can be recorded.');
+  if (date > today) throw new DomainError('future-date', 'Only today and past days can be recorded.');
 };

@@ -105,11 +105,11 @@ export const makeHarness = async (seed: FamilyFoodView[] = []) => {
   await views.putDirectory(exampleDirectory(), undefined);
   const container = await createContainer(testConfig, { views, source, clock: { now: () => new Date(NOW) } });
   const app = buildApp(container);
-  const get = async <T = Record<string, unknown>>(who: Person, name: string, params: Record<string, string>) => {
+  const get = async <T = Record<string, unknown>>(who: Person, name: string, params: Record<string, string>, headers: Record<string, string> = {}) => {
     const res = await app.inject({
       method: 'GET',
       url: queryUrl(name, { familyId: FAMILY, ...params }),
-      headers: { 'x-dev-actor': devActor(who.userId, who.role ? { [FAMILY]: who.role } : {}) },
+      headers: { 'x-dev-actor': devActor(who.userId, who.role ? { [FAMILY]: who.role } : {}), ...headers },
     });
     return { status: res.statusCode, body: res.json() as T & { code?: string } };
   };

@@ -2,7 +2,7 @@
 // aprovado, duplicarSemana and semanaPassada): week navigation, day chips, the coverage of the day and its meals.
 // RF-ALI-CARDAPIO-001, -002, -005, -006, -008, -009, -012 and RF-ALI-RESTRICAO-004.
 
-import { Banner, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { Banner, BannerIcon, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useQueries } from '@tanstack/react-query';
@@ -11,14 +11,15 @@ import { Link, useNavigate } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { addDays, isPastWeek, mealsOf, mondayOf, parseWarning, plannedMeals, weekDays, weekPosition, type MenuContext, type MenuWarning, type WeeklyMenu } from '../../../domain/menu.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayChip, dayLong, dietName, relativeDay, warningViews, weekRange, weekRangeShort } from './format.ts';
-import { CalendarIcon, CopyIcon, MoreIcon, NextIcon, BackIcon, SwapIcon } from './icons.tsx';
+import { dayChip, dayLong, relativeDay, tableRestrictionsText, warningViews, weekRange, weekRangeShort } from './format.ts';
+import { CalendarIcon, CLOCK_PATH, CopyIcon, MoreIcon, NextIcon, BackIcon, SwapIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { CoveragePanel, FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
 import { menuKeys, useMenuAction, useMenuContext, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
-/** Weeks offered by "Repetir uma semana" (RF-ALI-CARDAPIO-012): the four before the one on screen. */
+/** Weeks offered by "Repetir uma semana" (RF-ALI-CARDAPIO-012): of the four before the one on screen, those already
+ * over (prototype Cardapio, `duplicarSemana`). */
 const PAST_WEEKS = 4;
 
 type Sheet = 'generate' | 'repeat' | 'more' | null;
@@ -145,6 +146,16 @@ export function WeekPage() {
             </Chip>
           ))}
         </ChipGroup>
+        {past ? (
+          // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
+          // (prototype Cardapio, `semanaPassada`, r11 / DEC-337).
+          <div className="mfp-nutri-stack">
+            {dayMeals.length === 0 ? <p className="mfp-nutri-note">{t.menu.noMealsDay}</p> : null}
+            {dayMeals.map((m) => (
+              <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} />
+            ))}
+          </div>
+        ) : (
         <div className="mfp-nutri-split">
           <div className="mfp-nutri-stack">
             <CoveragePanel context={ctx} coverage={current.coverage} date={day} title={day === today ? t.menu.coverageToday : dayLabel} />
@@ -157,6 +168,7 @@ export function WeekPage() {
             ))}
           </div>
         </div>
+        )}
       </>
     );
   }
@@ -174,7 +186,7 @@ export function WeekPage() {
       {header}
       {action.error === 'no-recipes' && !generating ? (
         // RF-ALI-CARDAPIO-002 C03: without recipes the menu cannot be generated; the banner leads to "Nova receita".
-        <Banner tone="warning" role="alert" title={t.menu.noRecipesTitle} actions={<Link className="mfp-button mfp-button--text" to={`${routes.recipes.root()}/new`}>{t.menu.newRecipe}</Link>}>
+        <Banner tone="warning" role="alert" icon={<BannerIcon path={WARNING_PATH} circle={false} />} title={t.menu.noRecipesTitle} actions={<Link className="mfp-button mfp-button--text" to={`${routes.recipes.root()}/new`}>{t.menu.newRecipe}</Link>}>
           {t.menu.noRecipesBody}
         </Banner>
       ) : action.error && !generating ? (
@@ -183,7 +195,7 @@ export function WeekPage() {
         </Banner>
       ) : null}
       {past && current ? (
-        <Banner tone="info" actions={ctx.canEdit ? <Button variant="secondary" onClick={() => void repeatWeek(weekStart, repeatTarget, false)}>{t.menu.repeatThisWeek}</Button> : undefined}>
+        <Banner tone="info" icon={<BannerIcon path={CLOCK_PATH} circle={false} />} actions={ctx.canEdit ? <Button variant="text" onClick={() => void repeatWeek(weekStart, repeatTarget, false)}>{t.menu.repeatThisWeek}</Button> : undefined}>
           {t.menu.pastWeekBanner}
         </Banner>
       ) : null}
@@ -197,6 +209,7 @@ export function WeekPage() {
             <Banner
               key={v.key}
               tone="warning"
+              icon={<BannerIcon path={WARNING_PATH} circle={false} />}
               title={v.title}
               actions={
                 <>
@@ -224,7 +237,7 @@ export function WeekPage() {
         : null}
       {body}
       <GenerateSheet open={sheet === 'generate'} context={ctx} weekStart={weekStart} menu={current} onClose={() => setSheet(null)} onGenerate={(o) => void generate(o)} />
-      <RepeatWeekSheet open={sheet === 'repeat'} context={ctx} weekStart={weekStart} onClose={() => setSheet(null)} onPick={(source) => void repeatWeek(source, weekStart, false)} />
+      <RepeatWeekSheet open={sheet === 'repeat'} context={ctx} weekStart={weekStart} today={today} onClose={() => setSheet(null)} onPick={(source) => void repeatWeek(source, weekStart, false)} />
       <Sheet open={sheet === 'more'} title={t.nutrition.moreActions} onClose={() => setSheet(null)} closeLabel={t.common.close}>
         <ul className="mfp-list">
           <li>
@@ -275,14 +288,14 @@ export function WeekPage() {
 function GeneratingPanel({ context, menu }: { readonly context: MenuContext; readonly menu: WeeklyMenu | null }) {
   const recipes = useRecipeOptions(context);
   const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
-  const count = new Set((restrictions.data ?? []).flatMap((r) => [...r.restrictions, ...(r.diet ? [r.diet] : [])])).size;
+  const respected = tableRestrictionsText(context.members, restrictions.data ?? []);
   return (
     <section className="mfp-nutri-panel" aria-busy="true">
       <h2>{t.menu.generatingTitle}</h2>
-      <p className="mfp-nutri-note">
-        {t.menu.generatingBody(String(recipes.data?.length ?? 0), String(context.members.length), '7', String(plannedMeals(menu).length), String(count))}
-      </p>
       <ProgressBar label={t.menu.generating} />
+      <p className="mfp-nutri-note">
+        {t.menu.generatingBody(String(recipes.data?.length ?? 0), String(context.members.length), '7', String(plannedMeals(menu).length), respected)}
+      </p>
     </section>
   );
 }
@@ -297,40 +310,35 @@ function GenerateSheet(props: {
 }) {
   const { context, menu } = props;
   const [lateSnack, setLateSnack] = useState(menu?.includeLateSnack ?? false);
-  const [replaceIt, setReplaceIt] = useState(false);
+  const [replaceIt, setReplaceIt] = useState(true);
   const restrictions = useRestrictions(props.open ? context : null, context.members.map((m) => m.memberId));
-  // RN-ALI-RESTRICAO-004: the note names the restrictions the generator respects.
-  const names = [...new Set((restrictions.data ?? []).flatMap((r) => [...(r.diet ? [dietName(r.diet)] : []), ...r.excludedAllergens.map(allergenName)]))];
+  // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects.
+  const loaded = (restrictions.data ?? []).some((r) => r.diet || r.excludedAllergens.length > 0);
   const exists = menu !== null;
   return (
-    <Sheet
-      open={props.open}
-      title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`}
-      onClose={props.onClose}
-      closeLabel={t.common.close}
-      actions={
+    <Sheet open={props.open} title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`} onClose={props.onClose} closeLabel={t.common.close}>
+      {loaded ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, restrictions.data ?? []))}</p> : null}
+      <div className="mfp-nutri-sheet-body">
+        <Checkbox label={t.menu.includeLateSnack} checked={lateSnack} onChange={(e) => setLateSnack(e.target.checked)} />
+        {exists ? (
+          <Checkbox
+            label={menu.status === 'draft' ? t.menu.replaceDraft : t.menu.replaceApproved}
+            description={menu.status === 'draft' ? t.menu.replaceDraftHint : t.menu.replaceApprovedHint}
+            checked={replaceIt}
+            onChange={(e) => setReplaceIt(e.target.checked)}
+          />
+        ) : null}
         <Button block disabled={exists && !replaceIt} onClick={() => props.onGenerate({ replaceExisting: exists && replaceIt, includeLateSnack: lateSnack })}>
           {t.menu.generateAction}
         </Button>
-      }
-    >
-      {names.length > 0 ? <p className="mfp-nutri-note">{t.menu.generateBody(names.join(', '))}</p> : null}
-      <Checkbox label={t.menu.includeLateSnack} checked={lateSnack} onChange={(e) => setLateSnack(e.target.checked)} />
-      {exists ? (
-        <Checkbox
-          label={menu.status === 'draft' ? t.menu.replaceDraft : t.menu.replaceApproved}
-          description={menu.status === 'draft' ? t.menu.replaceDraftHint : t.menu.replaceApprovedHint}
-          checked={replaceIt}
-          onChange={(e) => setReplaceIt(e.target.checked)}
-        />
-      ) : null}
+      </div>
     </Sheet>
   );
 }
 
-function RepeatWeekSheet(props: { readonly open: boolean; readonly context: MenuContext; readonly weekStart: string; readonly onClose: () => void; readonly onPick: (weekStart: string) => void }) {
+function RepeatWeekSheet(props: { readonly open: boolean; readonly context: MenuContext; readonly weekStart: string; readonly today: string; readonly onClose: () => void; readonly onPick: (weekStart: string) => void }) {
   const gateway = useMenuGateway();
-  const weeks = Array.from({ length: PAST_WEEKS }, (_, i) => addDays(props.weekStart, -7 * (i + 1)));
+  const weeks = Array.from({ length: PAST_WEEKS }, (_, i) => addDays(props.weekStart, -7 * (i + 1))).filter((w) => isPastWeek(w, props.today));
   const results = useQueries({
     queries: weeks.map((w) => ({
       queryKey: menuKeys.week(props.context.familyId, w),
@@ -349,7 +357,6 @@ function RepeatWeekSheet(props: { readonly open: boolean; readonly context: Menu
           <li key={weekStart}>
             <ListItem
               as="button"
-              leading={<CalendarIcon />}
               title={weekRangeShort(weekStart)}
               meta={`${(menu.status === 'approved' ? t.menu.statusApproved : t.menu.statusDraft).toLocaleLowerCase()} · ${t.menu.mealsCount(String(menu.meals.length))}`}
               onClick={() => props.onPick(weekStart)}

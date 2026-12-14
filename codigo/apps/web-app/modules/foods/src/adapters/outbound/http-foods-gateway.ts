@@ -2,6 +2,7 @@
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
 import { FoodsError, type Call, type FoodsGateway } from '../../domain/foods-gateway.ts';
@@ -18,7 +19,8 @@ interface MemberItem {
   readonly userId?: string;
 }
 
-export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
+export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
+  const http = withTimeZone(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...signal(call) });
