@@ -7,11 +7,11 @@ afeta: [servico-identidade-familia, app-android, app-ios, web-app]
 atualizado: 2026-12-13
 ---
 
-# RF-IDF-TESTE-003 — Recusa no servidor fora de dev ou com o toggle desligado
+# RF-IDF-TESTE-003 — Contas de teste só em dev e só com o toggle ligado
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-TESTE-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-003--recusa-no-servidor-fora-de-dev-ou-com-o-toggle-desligado) · capacidade `login-de-teste` · revisão: aprovado em 2026-12-13-r17 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-003.md`
+Requisito: [RF-IDF-TESTE-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/historias-de-usuario/README.md#rf-idf-teste-003--contas-de-teste-só-em-dev-e-só-com-o-toggle-ligado) · capacidade `login-de-teste` · revisão: aprovado em 2026-12-13-r24 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-003.md`
 
 ## Specs por componente
 
