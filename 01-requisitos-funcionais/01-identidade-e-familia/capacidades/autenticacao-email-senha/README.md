@@ -1,9 +1,9 @@
 ---
 id: CAP-IDF-SENHA
-status: proposto
+status: aprovado   # aprovada na r24 (2026-12-14)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste, 98-prompt/2026-12-14-001-login-por-email-e-senha.md, 08-governanca/riscos/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0071-login-por-email-e-senha-atras-de-toggle.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, infra]
-atualizado: 2026-12-14
+atualizado: 2026-12-13
 ---
 
 # autenticacao-email-senha
@@ -26,15 +26,15 @@ Visitante, convidado (entrada a partir do aceite de convite), qualquer adulto ou
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | pedido do responsável (2026-12-14); `BL-IDF-AUTH-01` | proposto |
-| RF-IDF-SENHA-002 | Confirmar o e-mail com código | pedido do responsável (2026-12-14) | proposto |
-| RF-IDF-SENHA-003 | Entrar com e-mail e senha | pedido do responsável (2026-12-14); substitui o formulário de `RF-IDF-TESTE-002` | proposto |
-| RF-IDF-SENHA-004 | Esqueci minha senha | pedido do responsável (2026-12-14) | proposto |
-| RF-IDF-SENHA-005 | Regras de senha | pedido do responsável (2026-12-14) | proposto |
-| RF-IDF-SENHA-006 | Bloqueio por tentativas | pedido do responsável (2026-12-14) | proposto |
-| RF-IDF-SENHA-007 | Trocar a senha no perfil | derivado (conta com senha precisa poder trocá-la) | proposto |
-| RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | derivado; `BL-IDF-AUTH-02` | proposto |
-| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | pedido do responsável (2026-12-14, "ainda atrás de um toggle") | proposto |
+| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | pedido do responsável (2026-12-14); `BL-IDF-AUTH-01` | aprovado |
+| RF-IDF-SENHA-002 | Confirmar o e-mail com código | pedido do responsável (2026-12-14) | aprovado |
+| RF-IDF-SENHA-003 | Entrar com e-mail e senha | pedido do responsável (2026-12-14); substitui o formulário de `RF-IDF-TESTE-002` | aprovado |
+| RF-IDF-SENHA-004 | Esqueci minha senha | pedido do responsável (2026-12-14) | aprovado |
+| RF-IDF-SENHA-005 | Regras de senha | pedido do responsável (2026-12-14) | aprovado |
+| RF-IDF-SENHA-006 | Bloqueio por tentativas | pedido do responsável (2026-12-14) | aprovado |
+| RF-IDF-SENHA-007 | Trocar a senha no perfil | derivado (conta com senha precisa poder trocá-la) | aprovado |
+| RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | derivado; `BL-IDF-AUTH-02` | aprovado |
+| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | pedido do responsável (2026-12-14, "ainda atrás de um toggle") | aprovado |
 
 ## Documentos
 

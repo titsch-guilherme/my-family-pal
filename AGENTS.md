@@ -6,7 +6,7 @@ Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este ar
 
 **My Family Pal** (`my-family-pal.com`): hub centralizador das atividades administrativas de uma casa, para que a família não precise passar por várias fontes. Público: famílias com crianças que pedem gestão ativa; EUA como mercado primário e Brasil como secundário. Começa por **alimentação** e **saúde/exercícios**; no longo prazo inclui calendário, tarefas e lembretes, tarefas domésticas (chores), medicação, plano de estudo e finanças (ver `00-visao/roadmap`). É **AI Native**: todas as funcionalidades podem ser usadas pelo assistente, sempre com as permissões de quem está no chat.
 
-Entrada: login com conta Google e, atrás de toggle, com e-mail e senha (RFs propostos em 2026-12-14, `RF-IDF-SENHA-*`, ADR-0071 proposto; criar senha para conta Google e Sign in with Apple seguem no backlog — PQ-059, PQ-221, mitigação da Diretriz 4.8 da App Store). Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **dependente** pode ser um perfil gerenciado pelo responsável, sem conta Google.
+Entrada: login com conta Google e, atrás de toggle, com e-mail e senha (RFs aprovados na r24 em 2026-12-14, `RF-IDF-SENHA-*`, ADR-0071; criar senha para conta Google e Sign in with Apple seguem no backlog — PQ-059, PQ-221, mitigação da Diretriz 4.8 da App Store). Novos membros entram por um **link de convite** compartilhado pelo mecanismo nativo de compartilhamento do sistema operacional (o app não escolhe o canal). Um membro **dependente** pode ser um perfil gerenciado pelo responsável, sem conta Google.
 
 ### Invariantes (não mudam sem um ADR aprovado)
 

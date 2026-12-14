@@ -16,33 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:19:53. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T22:23:57. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**31 de 63 RFs prontos para desenvolvimento (49.2%)**; 19 artefatos bloqueando.
+**53 de 63 RFs prontos para desenvolvimento (84.1%)**; 11 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 63 | 52 | 0 |
+| Requisito | 63 | 63 | 0 |
 | Pergunta em aberto | 21 | 21 | 0 |
-| ADR | 20 | 17 | 0 |
+| ADR | 20 | 20 | 0 |
 | Componente | 18 | 18 | 0 |
 | Tela | 14 | 14 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- ADR-0015 — Identidade com Amazon Cognito, Google federado e claims de família — alterado depois da aprovação (20 RF)
-- Aprovação dos RFs da capacidade autenticacao-email-senha — não aprovados (9 RF)
-- Aprovação dos casos de teste da capacidade autenticacao-email-senha — não aprovados (9 RF)
 - Telas da capacidade autenticacao-email-senha (não desenhadas) — ausentes (9 RF)
-- ADR-0066 — E2E caixa preta contra o ambiente real e login de teste por e-mail e senha — alterado depois da aprovação (4 RF)
-- RF-IDF-TESTE-002 — Conta de teste entra pelo login de e-mail e senha do produto — alterado depois da aprovação (1 RF)
-- RF-IDF-TESTE-003 — Contas de teste só em dev e só com o toggle ligado — alterado depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-TESTE-002 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-TESTE-003 — alterados depois da aprovação (1 RF)
 - RF-IDF-SENHA-001: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-002: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-003: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-004: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-005: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-006: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-007: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-008: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-IDF-SENHA-009: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -56,7 +56,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r19](revisoes/2026-12-13-r19/) | 2026-12-13 | 2026-12-13 | Guilherme | 54 | 0 | 0 |

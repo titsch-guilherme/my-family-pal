@@ -1,9 +1,10 @@
 ---
 id: ADR-0071
-status: proposto
+status: aprovado
 deriva_de: [ADR-0013, ADR-0015, ADR-0066, ADR-0067, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha, 98-prompt/2026-12-14-001-login-por-email-e-senha.md, 08-governanca/riscos/README.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, codigo/infra, codigo/contratos, codigo/e2e-mobile, codigo/e2e-web, 03-arquitetura/01-sistema/05-seguranca-e-autenticacao, 03-arquitetura/01-sistema/06-integracoes]
-atualizado: 2026-12-14
+atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0071 — Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste

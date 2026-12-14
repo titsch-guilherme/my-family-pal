@@ -176,7 +176,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0071](0071-login-por-email-e-senha-atras-de-toggle.md) | Login por e-mail e senha do produto, atrás de toggle em dev e prod, a partir do login de teste (cadastro, código por e-mail, esqueci a senha, troca de senha, vínculo com o Google pelo e-mail confirmado) | `proposto` |
+| [ADR-0071](0071-login-por-email-e-senha-atras-de-toggle.md) | Login por e-mail e senha do produto, atrás de toggle em dev e prod, a partir do login de teste (cadastro, código por e-mail, esqueci a senha, troca de senha, vínculo com o Google pelo e-mail confirmado) | `aprovado` (2026-12-13, revisão holística) |
 
 ### Nenhum mock na AWS (2026-12-13)
 
