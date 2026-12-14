@@ -79,10 +79,24 @@ describe('RF-IDF-SENHA-001: criar conta com e-mail e senha', () => {
     expect(refused.status).toBe(429);
     expect(codeOf(refused.body)).toContain('too-many-attempts');
     expect([...h.counter.hits.keys()].join(' ')).not.toContain('ana@example.com');
-    // Another e-mail and the next hour are counted apart.
+    // Another e-mail is counted apart, and an hour after the last request the e-mail can ask again.
     expect((await h.post('SignUpWithPassword', { ...body, email: 'rui@example.com' })).status).toBe(200);
-    h.clock.current = new Date(START.getTime() + 60 * 60 * 1000);
+    h.clock.current = new Date(START.getTime() + 2 * 60 * 60 * 1000);
     expect((await h.post('SignUpWithPassword', body)).status).toBe(200);
+  });
+
+  it('(RF-IDF-SENHA-006) C05 a hora é deslizante: 5 pedidos no fim de uma hora não liberam mais 5 no começo da seguinte', async () => {
+    const h = await harness();
+    const hour = 60 * 60 * 1000;
+    const top = Math.ceil(START.getTime() / hour) * hour;
+    h.clock.current = new Date(top - 60_000);
+    const body = { email: 'ana@example.com' };
+    for (let i = 0; i < MAX_CODE_REQUESTS_PER_HOUR; i += 1) expect((await h.post('RequestPasswordCode', body)).status).toBe(200);
+    h.clock.current = new Date(top + 60_000);
+    expect((await h.post('RequestPasswordCode', body)).status).toBe(429);
+    // Late in the next hour the previous one barely counts.
+    h.clock.current = new Date(top + 55 * 60_000);
+    expect((await h.post('RequestPasswordCode', body)).status).toBe(200);
   });
 });
 

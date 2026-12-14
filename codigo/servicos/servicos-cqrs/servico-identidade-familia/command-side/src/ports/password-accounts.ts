@@ -36,7 +36,10 @@ export interface PasswordAccounts {
 
 /** Counts code requests per key in a window; returns the count after this one. */
 export interface CodeRequestCounter {
+  /** Adds one to the window that starts at `windowStart` and returns its new total. */
   hit(key: string, windowStart: Date, windowMs: number): Promise<number>;
+  /** Total of a window, without adding (0 when there is none). */
+  count(key: string, windowStart: Date): Promise<number>;
 }
 
 export type PasswordSignInFlag = () => Promise<boolean>;
