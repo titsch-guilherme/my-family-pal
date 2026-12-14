@@ -16,7 +16,11 @@ O `@mfp/web-auth` guardava o refresh token só na memória da aba. Toda carga co
 
 Token handler (DEC-300 a DEC-304), recomendado ao Guilherme como opção 1 na thread. Alternativas apresentadas: login silencioso por redirecionamento ao Cognito (sem backend novo, mas com um pulo visível a cada abertura e sem funcionar com as contas de teste por senha) e refresh token no `localStorage` (contraria `RNF-WEB-SEG-001`).
 
-## Proposta de requisito (aguarda aprovação, não implementada além do bug)
+## Decisão
+
+O Guilherme aceitou as sugestões na thread em 2026-12-14 01:13 UTC ("Aceito as sugestões"): PQ-062 respondida com o token handler (DEC-300 a DEC-304) e o cenário web do `RF-IDF-AUTH-006` aprovado na rodada `2026-12-13-r20` (RF e casos de teste).
+
+## Cenário acrescentado
 
 Acrescentar ao `RF-IDF-AUTH-006` um cenário web e a coluna web nos casos de teste:
 
