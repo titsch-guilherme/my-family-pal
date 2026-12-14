@@ -76,6 +76,17 @@ interface HandlerTokens {
   readonly expiresIn: number;
 }
 
+/** The token handler answered an error (`status` 0 = not reached). Internal: callers see `AuthError`. */
+class HandlerError extends Error {
+  readonly status: number;
+
+  constructor(action: string, status: number) {
+    super(`token handler /${action} answered ${status || 'nothing'}`);
+    this.name = 'HandlerError';
+    this.status = status;
+  }
+}
+
 export class AuthError extends Error {
   readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error' | 'invalid-credentials';
 
@@ -98,6 +109,8 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   let refreshThroughApi = false;
   let refreshing: Promise<string | null> | null = null;
   const handlerUrl = options.tokenHandlerUrl?.replace(/\/+$/, '');
+  // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
+  let renewInMemory = false;
 
   /** POST to the token handler; the cookie goes with it (same origin). `null` when it answers no session. */
   const callHandler = async (action: 'token' | 'refresh' | 'logout' | 'session', body?: object): Promise<TokenResponse | null> => {
@@ -106,9 +119,11 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json', 'x-mfp-auth': '1' },
       body: JSON.stringify(body ?? {}),
+    }).catch(() => {
+      throw new HandlerError(action, 0);
     });
     if (response.status === 401) return null;
-    if (!response.ok) throw new AuthError('token-exchange-failed', `token handler /${action} answered ${response.status}`);
+    if (!response.ok) throw new HandlerError(action, response.status);
     if (action === 'logout') return null;
     const tokens = (await response.json()) as HandlerTokens;
     return { access_token: tokens.accessToken, expires_in: tokens.expiresIn, ...(tokens.idToken ? { id_token: tokens.idToken } : {}) };
@@ -156,7 +171,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   };
 
   const refresh = async (): Promise<string | null> => {
-    if (handlerUrl) {
+    if (handlerUrl && !renewInMemory) {
       try {
         const tokens = await callHandler('refresh');
         if (tokens) return applyTokens(tokens, store.getSnapshot().session).accessToken;
@@ -232,14 +247,26 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
       const code = params.get('code');
       if (!code) throw new AuthError('missing-code', 'callback without code');
-      const tokens = handlerUrl
-        ? await callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri })
-        : await tokenRequest({
-            grant_type: 'authorization_code',
-            code,
-            redirect_uri: options.redirectUri,
-            code_verifier: pending.verifier,
-          });
+      const direct = () =>
+        tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
+      let tokens: TokenResponse | null;
+      if (handlerUrl) {
+        try {
+          tokens = await callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri });
+          renewInMemory = false;
+        } catch (error) {
+          // Handler missing or unreachable (route not deployed, proxy error, network): the sign-in must not depend
+          // on it. Exchange the code directly, as without the handler; the session then lasts only while the tab is
+          // open. A 400 (Cognito refused the code) is not retried: the code is single use.
+          if (!(error instanceof HandlerError)) throw error;
+          if (error.status === 400) throw new AuthError('token-exchange-failed', error.message);
+          tokens = await direct();
+          // This session renews with its refresh token in memory, like the local environment.
+          renewInMemory = true;
+        }
+      } else {
+        tokens = await direct();
+      }
       if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
       refreshThroughApi = false;
       applyTokens(tokens, null);
@@ -254,12 +281,15 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
               // The handler keeps the refresh token in its cookie (only where test accounts exist); JS forgets it.
               const kept = await callHandler('session', { refreshToken: tokens.refresh_token }).catch(() => null);
               if (kept) {
+                renewInMemory = false;
                 const { refresh_token: _forgotten, ...withoutRefresh } = tokens;
                 applyTokens(withoutRefresh, null);
                 return;
               }
             }
             refreshThroughApi = true;
+            // Without the handler's cookie, this session renews with its refresh token in memory.
+            renewInMemory = Boolean(handlerUrl);
             applyTokens(tokens, null);
           },
         }

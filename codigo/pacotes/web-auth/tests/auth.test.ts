@@ -256,3 +256,45 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     expect(navigate.mock.calls[0]![0]).toContain('/logout');
   });
 });
+
+describe('RF-IDF-AUTH-009 o login web não depende do token handler (fallback)', () => {
+  const base = {
+    domain: 'https://auth.dev.my-family-pal.com',
+    clientId: 'web-app',
+    redirectUri: 'https://dev.my-family-pal.com/app/auth/callback',
+    logoutUri: 'https://dev.my-family-pal.com/app/',
+    scopes: ['openid'],
+    tokenHandlerUrl: 'https://dev.my-family-pal.com/api/auth/v1',
+  };
+  const cognitoTokens = () => Response.json({ access_token: jwt({ sub: 'u-1' }), id_token: jwt({ sub: 'u-1', name: 'Ana' }), refresh_token: 'r-1', expires_in: 900 });
+
+  const signInThrough = async (handlerAnswer: () => Promise<Response>) => {
+    const navigate = vi.fn<(url: string) => void>();
+    let now = 1_000_000;
+    const fetchMock = vi.fn<typeof fetch>(async (url) => (String(url).includes('/api/auth/v1/') ? handlerAnswer() : cognitoTokens()));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate, fetch: fetchMock, now: () => now });
+    await provider.signIn();
+    const state = new URL(navigate.mock.calls[0]![0]).searchParams.get('state')!;
+    const result = provider.handleRedirectCallback(`${base.redirectUri}?code=xyz&state=${state}`);
+    return { provider, fetchMock, result, advance: (ms: number) => (now += ms) };
+  };
+
+  it('[RF-IDF-AUTH-009] handler missing (404), failing (502) or unreachable: exchanges the code directly and renews in memory', async () => {
+    for (const answer of [async () => new Response('', { status: 404 }), async () => new Response('', { status: 502 }), async () => { throw new TypeError('offline'); }]) {
+      const { provider, fetchMock, result, advance } = await signInThrough(answer);
+      await result;
+      expect(provider.getSnapshot().session?.user.name).toBe('Ana');
+      expect(String(fetchMock.mock.calls[1]![0])).toBe('https://auth.dev.my-family-pal.com/oauth2/token');
+      advance(899_000);
+      await provider.getAccessToken();
+      const refreshBody = new URLSearchParams(String(fetchMock.mock.calls[2]![1]?.body));
+      expect(refreshBody.get('refresh_token')).toBe('r-1');
+    }
+  });
+
+  it('[RF-IDF-AUTH-007] code refused by Cognito through the handler (400) is not retried', async () => {
+    const { fetchMock, result } = await signInThrough(async () => Response.json({ error: 'token-exchange-failed' }, { status: 400 }));
+    await expect(result).rejects.toMatchObject({ name: 'AuthError', code: 'token-exchange-failed' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
