@@ -3,7 +3,7 @@ id: MOD-IA
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-13-008-modulo-04-assistente.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # 04-assistente-ia
@@ -48,7 +48,7 @@ Ponto de acesso: a aba **Assistente** nos apps e no web-app. O serviço do assis
 | Ator | Papel no módulo |
 |---|---|
 | Usuário do chat | Qualquer membro conectado: administrador, membro adulto e dependente com conta vinculada, com as mesmas restrições da interface (decidido em 2026-12-07, PQ-026). Define a identidade e as permissões de tudo o que o assistente faz |
-| Responsável | Adulto que responde pelo dependente, como o módulo dono do dado define: todo adulto no módulo 02 (`RN-ALI-DIARIO-008`, revisão r01); os administradores nos módulos 01 e 03 (`RN-IDF-MEMBRO-004`), até o alinhamento registrado na `DIV-015`. O assistente não tem regra própria: vale a do serviço |
+| Responsável | Adulto que responde pelo dependente, como o módulo dono do dado define: todo adulto ativo da família, nos módulos 01 e 03 (`RN-IDF-MEMBRO-004`) e no 02 (`RN-ALI-DIARIO-008`, revisão r01), desde a `DIV-015`. O assistente não tem regra própria: vale a do serviço |
 | Assistente | Agente de IA que interpreta o pedido e chama ferramentas em nome do usuário do chat |
 | Serviço de destino | Serviço que executa a ação e faz a autorização final (ver `03-arquitetura`) |
 
