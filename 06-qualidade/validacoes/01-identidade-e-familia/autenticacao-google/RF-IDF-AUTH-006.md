@@ -66,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-13 | `ad0e3656` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#113; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E6 | 2026-12-14 | `01aa1b8c` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#113: unit-jvm do Android, 729 passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 | E7 | 2026-12-14 | `5a894116` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#113: pacote Account do iOS, 28 testes passaram |
+| E8 | 2026-12-14 | `2003d0c2` | prod (`https://my-family-pal.com/app/`), depois do deploy-prod 49197444371: teste manual do Guilherme com a conta dele, C03 web (link direto `/app/workouts/new?ex=back-squat` numa aba nova, logado, abre sem o login) | passou | Confirmado pelo Guilherme no chat do projeto em 2026-12-14 02:44 UTC ("testado e ok"); config com `tokenHandlerPath` e `/api/auth/v1/refresh` conferidos por curl |
 
 ## 3. RNF verificados junto
 
