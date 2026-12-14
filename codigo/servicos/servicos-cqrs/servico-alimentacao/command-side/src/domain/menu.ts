@@ -220,6 +220,35 @@ export function withCoverage(menu: WeeklyMenu, members: ReadonlyArray<MenuMember
   return { ...menu, coverage, warnings: limitWarnings(generalWarnings(menu.warnings), coverageWarnings(coverage, menu.meals)) };
 }
 
+/** Requests of one generation (RN-IA-CARDAPIO-001, contract `options.constraints`). They do not change anyone's restrictions. */
+export type MenuConstraint =
+  | { readonly type: 'exclude_category'; readonly categoryId: string }
+  | { readonly type: 'exclude_food'; readonly foodId: string }
+  | { readonly type: 'pin_recipe'; readonly recipeId: string; readonly weekday: Weekday; readonly meal: Meal }
+  | { readonly type: 'max_prep_minutes'; readonly minutes: number; readonly weekdays?: ReadonlyArray<Weekday> | undefined };
+
+export type Weekday = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+export const WEEKDAYS: ReadonlyArray<Weekday> = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+/**
+ * Warning of a request that was not met (RN-IA-CARDAPIO-003, DEC-341): `constraint:<index>:<reason>`, the index in
+ * `options.constraints`. Reasons: `recipe-not-found`, `recipe-not-eligible` (no ingredient or serving, or the late snack
+ * is off), `restricted` (someone cannot eat it: the restrictions win, RN-IA-CARDAPIO-005), `slot-taken` (another pin
+ * took the meal), `empty-meal` (the request left a meal without recipes, so it stays empty, RN-ALI-CARDAPIO-007).
+ */
+export const constraintWarning = (index: number, reason: string) => `constraint:${index}:${reason}`;
+
+/** Indexes of the requests of this day that the recipe breaks (exclusions and preparation time). */
+const breaks = (recipe: Recipe, weekday: Weekday, constraints: ReadonlyArray<MenuConstraint>, categoryOf: (foodId: string) => string | null): number[] =>
+  constraints.flatMap((c, i) => {
+    if (c.type === 'exclude_food') return recipe.ingredients.some((g) => g.foodId === c.foodId) ? [i] : [];
+    if (c.type === 'exclude_category') return recipe.ingredients.some((g) => categoryOf(g.foodId) === c.categoryId) ? [i] : [];
+    // A recipe without a preparation time is not refused: nothing says it is over the limit.
+    if (c.type === 'max_prep_minutes' && (!c.weekdays || c.weekdays.includes(weekday)))
+      return recipe.prepMinutes !== null && recipe.prepMinutes > c.minutes ? [i] : [];
+    return [];
+  });
+
 /**
  * RN-ALI-CARDAPIO-003, -006, -007: fills each planned meal of each day with an eligible recipe. Order: the meals of the
  * day, Monday first; for each slot the recipe used the fewest times so far, then the one whose calories per serving are
@@ -231,6 +260,9 @@ export function planMeals(input: {
   readonly recipes: ReadonlyArray<Recipe>;
   readonly members: ReadonlyArray<MenuMember>;
   readonly includeLateSnack: boolean;
+  readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
+  /** Category of a food of the ingredients (for `exclude_category`). */
+  readonly categoryOf?: ((foodId: string) => string | null) | undefined;
 }): { meals: MenuMeal[]; warnings: string[] } {
   const slots = [...PLANNED_MEALS, ...(input.includeLateSnack ? [LATE_SNACK] : [])];
   const withTargets = input.members.filter((m) => effectiveKcal(m.targets) !== null);
@@ -243,9 +275,36 @@ export function planMeals(input: {
   let restricted = false;
   if (!input.members.some((m) => m.targets)) warnings.add('no-targets');
   const byName = [...input.recipes].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR') || a.recipeId.localeCompare(b.recipeId));
-  for (const date of weekDays(input.weekStart)) {
+  const constraints = input.constraints ?? [];
+  const categoryOf = input.categoryOf ?? (() => null);
+  const unmet = new Map<number, string>();
+  const miss = (i: number, reason: string) => {
+    if (!unmet.has(i)) unmet.set(i, reason);
+  };
+  // Pins first (RN-IA-CARDAPIO-001): the recipe asked for that day and meal, if everyone can eat it.
+  const pins = new Map<string, Recipe>();
+  constraints.forEach((c, i) => {
+    if (c.type !== 'pin_recipe') return;
+    const recipe = input.recipes.find((r) => r.recipeId === c.recipeId);
+    const key = `${WEEKDAYS.indexOf(c.weekday)}|${c.meal}`;
+    if (!recipe) return miss(i, 'recipe-not-found');
+    if (recipe.ingredients.length === 0 || recipe.servings < 1 || !slots.includes(c.meal)) return miss(i, 'recipe-not-eligible');
+    if (input.members.some((m) => restrictionWarnings(recipe, m.restrictions).length > 0)) return miss(i, 'restricted');
+    if (pins.has(key)) return miss(i, 'slot-taken');
+    pins.set(key, recipe);
+  });
+  for (const recipe of pins.values()) uses.set(recipe.recipeId, (uses.get(recipe.recipeId) ?? 0) + 1);
+  for (const [dayIndex, date] of weekDays(input.weekStart).entries()) {
     const usedToday = new Set<string>();
+    const weekday = WEEKDAYS[dayIndex]!;
     for (const meal of slots) {
+      const pinned = pins.get(`${dayIndex}|${meal}`);
+      if (pinned) {
+        usedToday.add(pinned.recipeId);
+        const recipe = snapshotOf(pinned);
+        meals.push({ date, meal, recipe, servings: servingsFor(input.members, recipe, meal, input.includeLateSnack) });
+        continue;
+      }
       const forMeal = byName.filter((r) => eligible(r, meal));
       if (forMeal.length === 0) {
         warnings.add(`no-recipes:${meal}`);
@@ -261,8 +320,15 @@ export function planMeals(input: {
         restricted = true;
         continue;
       }
-      const fresh = candidates.filter((r) => (uses.get(r.recipeId) ?? 0) < MAX_USES);
-      const pool = fresh.length > 0 ? fresh : candidates;
+      // The requests of this generation: a meal they leave without recipes stays empty, with a warning per request.
+      const broken = new Map(candidates.map((r) => [r, breaks(r, weekday, constraints, categoryOf)] as const));
+      const allowed = candidates.filter((r) => broken.get(r)!.length === 0);
+      if (allowed.length === 0) {
+        for (const list of broken.values()) for (const i of list) miss(i, 'empty-meal');
+        continue;
+      }
+      const fresh = allowed.filter((r) => (uses.get(r.recipeId) ?? 0) < MAX_USES);
+      const pool = fresh.length > 0 ? fresh : allowed;
       if (fresh.length === 0) warnings.add('repeated-recipes');
       const goal = (avgKcal * shares[meal]) / 100;
       const score = (r: Recipe) => [(uses.get(r.recipeId) ?? 0) + (usedToday.has(r.recipeId) ? 0.5 : 0), Math.abs(r.perServing.kcal - goal)] as const;
@@ -281,6 +347,7 @@ export function planMeals(input: {
     const top = [...limiting].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3).map(([c]) => c);
     warnings.add(`restrictions:${top.join(',')}`.slice(0, 200));
   }
+  for (const [i, reason] of [...unmet].sort((a, b) => a[0] - b[0])) warnings.add(constraintWarning(i, reason));
   return { meals, warnings: [...warnings] };
 }
 
@@ -294,6 +361,8 @@ export function newMenu(input: {
   readonly createdBy: string;
   readonly now: Date;
   readonly previousVersion: number;
+  readonly constraints?: ReadonlyArray<MenuConstraint> | undefined;
+  readonly categoryOf?: ((foodId: string) => string | null) | undefined;
 }): WeeklyMenu {
   if (!input.recipes.some((r) => r.ingredients.length > 0 && r.servings >= 1)) fail('no-recipes', 'The family has no recipe to plan with.');
   const { meals, warnings } = planMeals(input);
