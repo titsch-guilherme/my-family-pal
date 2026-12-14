@@ -217,7 +217,29 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     expect(sent[0]?.input).toMatchObject({ ClientId: 'client', Username: 'ana@example.com', ClientMetadata: { a: 'b' } });
     await expect(pool.confirmReset('ana@example.com', '123456', GOOD)).rejects.toMatchObject({ code: 'code-mismatch' });
     await expect(pool.changePassword('t', 'x', GOOD)).rejects.toMatchObject({ code: 'current-password-incorrect' });
-    await pool.signOutEverywhere('ana@example.com');
-    expect(sent.at(-1)?.input).toEqual({ UserPoolId: 'pool', Username: 'ana@example.com' });
+    await pool.signOutWithToken('token-ana');
+    expect(sent.at(-1)?.input).toEqual({ AccessToken: 'token-ana' });
+  });
+
+  it('(RF-IDF-SENHA-004) C03 sai de todos os aparelhos só do usuário de senha do e-mail, nunca do usuário Google', async () => {
+    const sent: { constructor: { name: string }; input: Record<string, unknown> }[] = [];
+    const client = {
+      send: async (command: { constructor: { name: string }; input: Record<string, unknown> }) => {
+        sent.push(command);
+        if (command.constructor.name === 'ListUsersCommand') {
+          return { Users: [{ Username: 'Google_123', UserStatus: 'EXTERNAL_PROVIDER' }, { Username: 'native-ana', UserStatus: 'CONFIRMED' }] };
+        }
+        return {};
+      },
+    };
+    await new CognitoPasswordAccounts('pool', 'client', client as never).signOutEverywhere('ana@example.com');
+    expect(sent[0]?.input).toMatchObject({ UserPoolId: 'pool', Filter: 'email = "ana@example.com"' });
+    expect(sent.slice(1).map((c) => [c.constructor.name, c.input])).toEqual([['AdminUserGlobalSignOutCommand', { UserPoolId: 'pool', Username: 'native-ana' }]]);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 o pool recusa um segundo usuário para o e-mail e o comando responde igual', async () => {
+    const refused = Object.assign(new Error('PreSignUp failed with error Account exists for this e-mail.'), { name: 'UserLambdaValidationException' });
+    const pool = new CognitoPasswordAccounts('pool', 'client', { send: async () => { throw refused; } } as never);
+    expect(await pool.signUp({ email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'pt-BR', clientMetadata: {} })).toBe('exists');
   });
 });

@@ -6,6 +6,8 @@ import {
   ChangePasswordCommand,
   CognitoIdentityProviderClient,
   ConfirmForgotPasswordCommand,
+  GlobalSignOutCommand,
+  ListUsersCommand,
   SignUpCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { DomainError } from '@mfp/service-kit/errors';
@@ -68,6 +70,8 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
       return 'created';
     } catch (error) {
       if (nameOf(error) === 'UsernameExistsException') return 'exists';
+      // The pre sign-up trigger refuses a second user for an e-mail with an account (RN-IDF-SENHA-010).
+      if (nameOf(error) === 'UserLambdaValidationException' && /account exists/i.test(messageOf(error))) return 'exists';
       throw mapCognitoError(error);
     }
   }
@@ -92,11 +96,16 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
   }
 
   async signOutEverywhere(email: string): Promise<void> {
-    try {
-      await this.client.send(new AdminUserGlobalSignOutCommand({ UserPoolId: this.userPoolId, Username: email }));
-    } catch (error) {
-      // Nothing to sign out (no such user): the reset already answered as a wrong code.
-      if (nameOf(error) !== 'UserNotFoundException') throw error;
+    if (/["\\]/.test(email)) throw new Error('invalid e-mail');
+    const out = await this.client.send(new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: `email = "${email}"`, Limit: 10 }));
+    // Only users with a password: a Google user (EXTERNAL_PROVIDER) of the same e-mail is a different account.
+    const natives = (out.Users ?? []).filter((user) => user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER');
+    for (const user of natives) {
+      await this.client.send(new AdminUserGlobalSignOutCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }
+  }
+
+  async signOutWithToken(accessToken: string): Promise<void> {
+    await this.client.send(new GlobalSignOutCommand({ AccessToken: accessToken }));
   }
 }

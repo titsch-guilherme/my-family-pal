@@ -40,6 +40,11 @@ export class MemoryPasswordAccounts implements PasswordAccounts {
     const entry = this.accounts.get(email);
     if (entry) entry.signedOut += 1;
   }
+
+  async signOutWithToken(accessToken: string): Promise<void> {
+    const email = this.sessions.get(accessToken);
+    if (email) await this.signOutEverywhere(email);
+  }
 }
 
 export class MemoryCodeRequestCounter implements CodeRequestCounter {
