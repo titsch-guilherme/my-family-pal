@@ -64,6 +64,8 @@ describe('RF-LND-ESPERA-002 sign-up', () => {
     expect(waitlist.joins).toEqual([{ email: 'ana@example.com', locale: 'pt-BR', consentTextVersion: CONSENT_TEXT_VERSION }]);
     expect(screen.getByText('Confira seu e-mail')).toBeTruthy();
     expect(screen.getByText(/ana@example.com/)).toBeTruthy();
+    // cr01 LND-009: the form is gone, so focus moves to the answer's title (heard by screen readers).
+    expect(document.activeElement?.textContent).toBe('Confira seu e-mail');
   });
 
   it('[RF-LND-ESPERA-002] E-mail inválido', async () => {
