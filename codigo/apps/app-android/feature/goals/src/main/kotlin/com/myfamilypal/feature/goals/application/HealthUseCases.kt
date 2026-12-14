@@ -14,15 +14,45 @@ import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.RecordProgressCommand
 import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
 import com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand
+import com.myfamilypal.feature.goals.domain.Goal
+import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import com.myfamilypal.core.common.map
+import java.time.Instant
 import java.time.LocalDate
 
 /** One use case per intent; input is validated here before it reaches the service (the service validates again). */
-class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalDate = gateway::today) {
+class HealthUseCases(
+    val gateway: HealthGateway,
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val today: () -> LocalDate = gateway::today,
+) {
+    /**
+     * Goals created here that the read model may not have yet (RN-APP-DADOS-008, FL-APP-DADOS-03): each read shows them
+     * until it brings them itself, for at most [SAVED_GOAL_MS]. The list then shows the goal saved on the way back.
+     */
+    private val savedGoals = LinkedHashMap<String, Pair<Goal, Long>>()
 
     private fun invalid(code: String, field: String? = null): MfpResult.Failure =
         MfpResult.Failure(MfpError.Validation(code = code, fields = listOfNotNull(field?.let { com.myfamilypal.core.common.FieldError(it, code) })))
 
-    suspend fun snapshot() = gateway.snapshot()
+    suspend fun snapshot(): MfpResult<HealthSnapshot> = gateway.snapshot().map(::withSavedGoals)
+
+    /** The read, plus the goals saved here that it does not bring yet; a goal the read brings is forgotten. */
+    fun withSavedGoals(snapshot: HealthSnapshot): HealthSnapshot = synchronized(savedGoals) {
+        val now = clock()
+        savedGoals.entries.removeAll { (id, saved) -> now - saved.second > SAVED_GOAL_MS || snapshot.goal(id) != null }
+        if (savedGoals.isEmpty()) snapshot else snapshot.copy(goals = snapshot.goals + savedGoals.values.map { it.first })
+    }
+
+    private fun rememberCreated(command: CreateGoalCommand, goalId: String) = synchronized(savedGoals) {
+        val now = clock()
+        savedGoals[goalId] = GoalRules.fromCreation(command, goalId, today(), Instant.ofEpochMilli(now)) to now
+    }
+
+    private fun forget(goalId: String) = synchronized(savedGoals) { savedGoals.remove(goalId) }
+
+    /** Forgets every goal created here: the session ended or another account signed in (they are this account's). */
+    fun forgetSaved() = synchronized(savedGoals) { savedGoals.clear() }
 
     /** RF-SAU-OBJETIVO-002, RF-SAU-OBJETIVO-007 */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String> = when {
@@ -31,7 +61,9 @@ class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalD
         command.target == command.initialValue -> invalid(HealthErrors.TARGET_EQUALS_INITIAL, "targetValue")
         !GoalRules.isValidTitle(command.title) -> invalid(HealthErrors.TITLE_INVALID, "title")
         command.deadline != null && !command.deadline.isAfter(today()) -> invalid(HealthErrors.PAST_DEADLINE, "deadline")
-        else -> gateway.createGoal(command.copy(title = command.title.trim()))
+        else -> command.copy(title = command.title.trim()).let { trimmed ->
+            gateway.createGoal(trimmed).also { r -> if (r is MfpResult.Success) rememberCreated(trimmed, r.value) }
+        }
     }
 
     /** RF-SAU-OBJETIVO-004 (title, target, deadline) and RF-SAU-OBJETIVO-005 (status). */
@@ -47,7 +79,7 @@ class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalD
     suspend fun reactivateGoal(goalId: String) = gateway.updateGoal(UpdateGoalCommand(goalId, status = GoalStatus.Active))
 
     /** RF-SAU-OBJETIVO-006 */
-    suspend fun deleteGoal(goalId: String) = gateway.deleteGoal(goalId)
+    suspend fun deleteGoal(goalId: String) = gateway.deleteGoal(goalId).also { if (it is MfpResult.Success) forget(goalId) }
 
     /** The value is positive (two decimals at most) and the date is not in the future (RN-SAU-PROGRESSO-001/-003). */
     fun validateEntry(value: Double?, date: LocalDate): List<String> = listOfNotNull(
@@ -112,4 +144,9 @@ class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalD
     /** The initial value suggested by a new goal: the latest entry of the measure (RN-SAU-PROGRESSO-008). */
     fun suggestedInitial(snapshot: com.myfamilypal.feature.goals.domain.HealthSnapshot, memberId: String, measureId: String) =
         snapshot.history(memberId, CatalogMetric(measureId)).firstOrNull()
+
+    companion object {
+        /** How long a saved goal waits for the read model (the settle of DEC-372 takes up to 15 s). */
+        const val SAVED_GOAL_MS = 60_000L
+    }
 }

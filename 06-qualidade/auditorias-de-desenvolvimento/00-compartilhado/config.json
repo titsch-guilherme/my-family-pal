@@ -41,7 +41,7 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
       "resultados": "**/build/test-results/**/TEST-*.xml",
       "capturas": {
         "pasta": "app/build/outputs/roborazzi",
@@ -61,6 +61,14 @@
       "componente": "app-ios",
       "nome": "family",
       "pasta": "codigo/apps/app-ios/Packages/Features/Family",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "goals",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Goals",
       "requer": "xcrun",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "resultados": ".build/xunit*.xml"

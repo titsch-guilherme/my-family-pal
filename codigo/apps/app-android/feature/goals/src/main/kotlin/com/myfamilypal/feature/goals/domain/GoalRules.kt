@@ -15,6 +15,25 @@ object GoalRules {
     /** Newest first: the latest date wins, then the last created (RN-SAU-PROGRESSO-003). */
     val newestFirst: Comparator<ProgressEntry> = compareByDescending<ProgressEntry> { it.date }.thenByDescending { it.createdAt }
 
+    /**
+     * The goal just created, as the list shows it before the read model has it (RN-APP-DADOS-008): active, from the
+     * initial value of today. The service gives it the same shape once the creation reaches the read model.
+     */
+    fun fromCreation(command: CreateGoalCommand, goalId: String, today: LocalDate, now: java.time.Instant): Goal = Goal(
+        id = goalId,
+        memberId = command.memberId,
+        type = command.type,
+        metric = command.metric,
+        title = command.title,
+        initialValue = command.initialValue,
+        initialDate = today,
+        initialEntryId = "",
+        target = command.target,
+        deadline = command.deadline,
+        status = GoalStatus.Active,
+        createdAt = now,
+    )
+
     /** Reduce or increase, deduced from the target against the initial value (RN-SAU-OBJETIVO-003). */
     fun direction(initial: Double, target: Double): Direction = if (target < initial) Direction.Decrease else Direction.Increase
 

@@ -17,8 +17,8 @@ Requisito: [RF-APP-DADOS-001](../../../../01-requisitos-funcionais/00-compartilh
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 | `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)

@@ -33,21 +33,29 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Criar e voltar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C01 Criar e voltar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C01 Criar e voltar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Criar e voltar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Criar e voltar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Criar e voltar | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
-| C02 A lista já tinha itens | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C02 A lista já tinha itens | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 A lista já tinha itens | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 A lista já tinha itens | and | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `voltouDaCriacao` de DadosEConexao (dono: design); pendente | — | — | pendente |
+| C02 A lista já tinha itens | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 A lista já tinha itens | ios | unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 A lista já tinha itens | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `voltouDaCriacao` de DadosEConexao (dono: design); pendente | — | — | pendente |
-| C03 Voltar sem criar | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C03 Voltar sem criar | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C03 Voltar sem criar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Voltar sem criar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Voltar sem criar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 O serviço ainda não mostra o item novo | and | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
-| C04 O serviço ainda não mostra o item novo | ios | mockado | N/A — Android e iOS do lote 1 vêm em threads próprias (primeiro round de melhorias, DEC-520); pendente | — | — | pendente |
+| C04 O serviço ainda não mostra o item novo | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 O serviço ainda não mostra o item novo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 O serviço ainda não mostra o item novo | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Criação feita por outro caminho | and | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
@@ -62,6 +70,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-14 | `f21243c49` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-14 | `3265c5a65` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#228; web: family 153, goals 107 (teste unitário de `writeNewMember` acrescentado) |
+| E3 | 2026-12-14 | `45ecea59e` | Local (JVM, Gradle) | passou | PR do Android do lote 1 (branch `claude/project-thread-uf5doc`); `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture` verde; family RfAppDados006Test 4, goals RfAppDados006Test 6 |
+| E4 | 2026-12-14 | `11083db0a` | Local (JVM, Gradle) | passou | PR de privacidade da revisão do PR 230: o fim da sessão esquece os itens salvos (`SessionDataCleanupTest`, goals `RfAppDados006Test` 7, family `RfAppDados006Test` 4); `assembleMockDebug assembleDevDebug verifyArchitecture` verde |
+| E5 | 2026-12-14 | `7a9278b92` | Local (swift test, macOS) | passou | PR do iOS do lote 1 (branch `claude/project-thread-uf5doc`): goals `RfAppDados006Tests` 7, family `RfAppDadosSkeletonAnd006Tests` 8 (o item salvo só aparece para a conta que o criou); app-ios core 86, family 163, goals 91 |
+| E6 | 2026-12-14 | `bdaa0541f` | Local (swift test, macOS) | passou | PR do iOS do lote 1: family `RfAppDadosSkeletonAnd006Tests` 10, goals `RfAppDados006Tests` 8 (C01 do 001 mockado; C02 e C03 do 006 unitários) |
 
 ## 3. RNF verificados junto
 

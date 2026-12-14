@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-APP-DADOS-001-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread do lote 1 (Android)
 rf: RF-APP-DADOS-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
@@ -90,7 +90,7 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | DadosEConexao | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | DadosEConexao | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
-| DadosEConexao | `mfp-skeleton` | — | `MfpSkeleton` | falta |
+| DadosEConexao | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | DadosEConexao | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | DadosEConexao | `mfp-spinner` | — | `MfpSpinner` | ✓ |
 | DadosEConexao | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -209,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Tela `compartilhado/DadosEConexao` (400ab36f→bfce812c) |
 | 2026-12-14 | base alterada | Cenário `Carga rápida não pisca` (novo); Cenário `Primeira vez com movimento reduzido` (novo); Cenário `Primeira vez no aparelho` (9ad3a79e→4a249b71); Componente `Skeleton` (novo); RF `RF-APP-DADOS-001` (33dfdbdd→09e1c5cf); RN `RN-APP-DADOS-007` (novo); Tela `compartilhado/DadosEConexao` (bfce812c→814a2beb) |
+| 2026-12-14 | status a atualizar → em implementação | thread do lote 1 (Android) |

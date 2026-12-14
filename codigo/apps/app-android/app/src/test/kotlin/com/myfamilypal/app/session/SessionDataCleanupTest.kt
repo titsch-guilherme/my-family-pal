@@ -19,7 +19,8 @@ class SessionDataCleanupTest {
         override suspend fun clear() = map.clear()
         override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
     }
-    private val cleanup = SessionDataCleanup(cache)
+    private var forgotten = 0
+    private val cleanup = SessionDataCleanup(cache) { forgotten++ }
 
     private suspend fun readsOf(user: String) {
         cleanup.onSession(user)
@@ -58,5 +59,23 @@ class SessionDataCleanupTest {
         cache.put("family.snapshot.v1", """{"userId":"u-a"}""")
         cleanup.onSession("u-b")
         assertNull(cache.get("family.snapshot.v1"))
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-006) signing out forgets the items created and not yet read`() = runTest {
+        readsOf("u-a")
+        forgotten = 0
+        cleanup.onSession(null)
+        assertEquals(1, forgotten, "the goals and members saved in memory go with the account")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-006) another account never sees the items the previous one just created`() = runTest {
+        readsOf("u-a")
+        forgotten = 0
+        cleanup.onSession("u-b")
+        assertEquals(1, forgotten)
+        cleanup.onSession("u-b")
+        assertEquals(1, forgotten, "the same account keeps them")
     }
 }

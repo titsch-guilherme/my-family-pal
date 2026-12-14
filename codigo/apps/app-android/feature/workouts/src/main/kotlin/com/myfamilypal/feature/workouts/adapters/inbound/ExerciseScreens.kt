@@ -59,6 +59,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -81,7 +83,6 @@ import com.myfamilypal.core.designsystem.components.MfpMuscle
 import com.myfamilypal.core.designsystem.components.MfpMuscleLegend
 import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
 import com.myfamilypal.core.designsystem.components.MfpMuscleMap
-import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -118,7 +119,8 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>) {
 @Composable
 private fun <T> LoadBody(state: Load<T>, content: @Composable (T) -> Unit) {
     when (state) {
-        Load.Loading -> MfpProgressBar(stringResource(R.string.common_main_action))
+        // First load: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
+        Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
         is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
         is Load.Ready -> content(state.value)
     }

@@ -30,7 +30,10 @@ struct FamilyListView: View {
             case .loading:
                 // RF-IDF-SOBRE-001 C04: "Sobre o app" stays available while the family loads or fails.
                 VStack(spacing: MfpSpace.s4) {
-                    ProgressView(T.familyLoading).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // First load with nothing stored: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
+                    MfpFirstLoad { MfpSkeletonList(label: T.familyLoading) }
+                        .padding(.horizontal, MfpSpace.s4)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     aboutLink.padding(.horizontal, MfpSpace.s4).padding(.bottom, MfpSpace.s4)
                 }
             case .failed(let error):

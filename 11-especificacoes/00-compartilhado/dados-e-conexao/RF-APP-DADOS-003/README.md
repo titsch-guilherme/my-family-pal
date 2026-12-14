@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Snackbar, TabBar, TopBar
+[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Skeleton, Snackbar, TabBar, TopBar
