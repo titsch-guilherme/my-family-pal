@@ -1,13 +1,15 @@
 // Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/lambda/index.mjs and dist/test-account-purge/index.mjs (+ sourcemaps). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/lambda/index.mjs, dist/test-account-purge/index.mjs and dist/unconfirmed-purge/index.mjs (+ sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // `lambda`: the HTTP API. `test-account-purge`: daily purge of E2E test accounts (ADR-0066), a bundle of its own that
-// the IaC only deploys where the capability exists (never in prod).
+// the IaC only deploys where the capability exists (never in prod). `unconfirmed-purge`: daily purge of password
+// accounts that never confirmed their e-mail (RN-IDF-SENHA-005), every environment.
 const functions = {
   lambda: 'src/main/lambda.ts',
   'test-account-purge': 'src/main/test-account-purge-lambda.ts',
+  'unconfirmed-purge': 'src/main/unconfirmed-purge-lambda.ts',
 } as const;
 
 // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.

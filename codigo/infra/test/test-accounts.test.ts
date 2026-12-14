@@ -154,7 +154,10 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
   it('has no test account route, key, pool permission or purge', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
-    service.resourceCountIs('AWS::Events::Rule', 1);
+    // The rules in prod: one existing schedule, plus the purge of unconfirmed password accounts (RN-IDF-SENHA-005);
+    // never the test account purge.
+    service.resourceCountIs('AWS::Events::Rule', 2);
+    expect(JSON.stringify(service.findResources('AWS::Events::Rule'))).not.toContain('test-account-purge');
     // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
     expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
@@ -291,6 +294,16 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
       service.hasResourceProperties('AWS::IAM::Policy', {
         PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
+      });
+    });
+
+    it(`(RF-IDF-SENHA-002) ${name}: a daily schedule purges unconfirmed password accounts, with list and delete only`, () => {
+      service.hasResourceProperties('AWS::Events::Rule', { Name: `mfp-${name}-identidade-familia-unconfirmed-purge`, ScheduleExpression: 'rate(1 day)' });
+      const variables = variablesOf(service, `mfp-${name}-identidade-familia-unconfirmedpurge`);
+      expect(variables.USER_POOL_ID).toBeDefined();
+      expect(variables.TEST_ACCOUNTS).toBeUndefined();
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]) },
       });
     });
   }

@@ -15,6 +15,12 @@ export interface NewPasswordAccount {
  * `current-password-incorrect`, `too-many-attempts`, `password-sign-in-disabled`, `dev-not-invited`,
  * `password-length` (pool policy).
  */
+export interface PurgeResult {
+  readonly listed: number;
+  readonly deleted: number;
+  readonly failed: number;
+}
+
 export interface PasswordAccounts {
   /** `exists` when the e-mail already has an account (the caller answers the same way, RN-IDF-SENHA-003). */
   signUp(account: NewPasswordAccount): Promise<'created' | 'exists'>;
@@ -32,6 +38,8 @@ export interface PasswordAccounts {
   signOutEverywhere(email: string): Promise<void>;
   /** Revokes every refresh token of the user of this access token (the caller's own account). */
   signOutWithToken(accessToken: string): Promise<void>;
+  /** Deletes every password user still waiting for its code that was created before `createdBefore` (RN-IDF-SENHA-005). */
+  purgeUnconfirmed(createdBefore: Date): Promise<PurgeResult>;
 }
 
 /** Counts code requests per key in a window; returns the count after this one. */

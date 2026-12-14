@@ -198,6 +198,25 @@ export class IdentidadeFamiliaStack extends Stack {
       props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
     }
 
+    // Daily purge of password accounts that never confirmed their e-mail within 7 days (RN-IDF-SENHA-005), every
+    // environment and whatever the flag says. It lists only UNCONFIRMED users and never signs.
+    const unconfirmedPurge = fn(
+      'UnconfirmedPurge',
+      serviceDist(SERVICE, 'command-side', 'unconfirmed-purge'),
+      'index.handler',
+      { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...passwordEnvironment },
+      300,
+    );
+    props.flags.grantRead(unconfirmedPurge);
+    unconfirmedPurge.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
+    new events.Rule(this, 'UnconfirmedPurgeSchedule', {
+      ruleName: `${prefix}-unconfirmed-purge`,
+      schedule: events.Schedule.rate(Duration.days(1)),
+      targets: [new targets.LambdaFunction(unconfirmedPurge, { retryAttempts: 2 })],
+    });
+
     if (testAccounts) {
       // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
       for (const name of ['CreateTestAccount', 'DeleteTestAccount']) {
