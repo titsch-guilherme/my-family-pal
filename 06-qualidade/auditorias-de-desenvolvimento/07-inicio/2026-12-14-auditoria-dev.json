@@ -1,8 +1,8 @@
 {
   "modulo": "07-inicio",
   "titulo": "07-inicio",
-  "gerado_em": "2026-12-14T09:34:50",
-  "sha": "914295bd1",
+  "gerado_em": "2026-12-14T09:48:57",
+  "sha": "56646e923",
   "rfs": [
     {
       "id": "RF-INI-ATALHO-001",
@@ -47,6 +47,68 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-ATALHO-001 C01 os atalhos escolhidos aparecem e abrem a seção",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "5.526",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-ATALHO-001] inicio-com-atalhos compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.074",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-ATALHO-001] inicio-com-atalhos compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.07",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-ATALHO-001] inicio-com-atalhos expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.102",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-ATALHO-001] inicio-com-atalhos expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.1",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-ATALHO-001] C01 os atalhos escolhidos aparecem no Início",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.672",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-ATALHO-001 Atalhos no Início > [RF-INI-ATALHO-001] C01 Atalho abre o destino e C02 atalho para uma seção",
@@ -230,8 +292,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -564,6 +626,96 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-ATALHO-002 C02 com quatro atalhos as outras opcoes ficam indisponiveis",
+            "classe": "com.myfamilypal.app.ui.HomeShortcutsCustomizeTest",
+            "status": "passou",
+            "tempo": "3.041",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-002 C01 escolher atalhos - Receitas e Medidas vao para o servico na ordem marcada",
+            "classe": "com.myfamilypal.app.ui.HomeShortcutsCustomizeTest",
+            "status": "passou",
+            "tempo": "0.071",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-002 C02 no maximo quatro atalhos",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-002 C01 escolher atalhos - secoes e destinos com os ids do servico",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.003",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-002 a escolha vale na hora e é enviada",
+            "classe": "com.myfamilypal.core.navigation.MemberPreferencesStoreTest",
+            "status": "passou",
+            "tempo": "0.025",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-ATALHO-002] C01 as opções são as seções de cada destino e os destinos sem seções, na ordem do membro (options)",
+            "classe": "MFPNavigationTests.HomeShortcutsTests",
+            "status": "passou",
+            "tempo": "0.002771042",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-ATALHO-002] C02 a escolha vale na hora e fica nas preferências do membro (savedInPreferences)",
+            "classe": "MFPNavigationTests.HomeShortcutsTests",
+            "status": "passou",
+            "tempo": "0.002838042",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-ATALHO-002] C03 no máximo quatro: o quinto é recusado (atMostFour)",
+            "classe": "MFPNavigationTests.HomeShortcutsTests",
+            "status": "passou",
+            "tempo": "0.002817375",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "56646e923"
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "ADR-0070 Preferências do membro > [RF-INI-ATALHO-002] [RF-APP-NAV-010] grava atalhos e ordem e emite UserPreferencesUpdated",
@@ -735,8 +887,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "17 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1169,6 +1321,65 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-ATALHO-003 C03 restaurar padrao tambem volta os atalhos",
+            "classe": "com.myfamilypal.app.ui.HomeShortcutsCustomizeTest",
+            "status": "passou",
+            "tempo": "0.156",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-003 C01 destinos em Mais viram atalhos",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-ATALHO-003 C02 sem Mais nao ha atalho padrao e id desconhecido some",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-ATALHO-003] C01 sem escolha e com cinco destinos ou menos não há atalho padrão (noDefaultWithFive)",
+            "classe": "MFPNavigationTests.HomeShortcutsTests",
+            "status": "passou",
+            "tempo": "0.002703416",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-ATALHO-003] C02 sem escolha, os destinos que ficam em Mais viram atalhos (defaultFromMore)",
+            "classe": "MFPNavigationTests.HomeShortcutsTests",
+            "status": "passou",
+            "tempo": "0.002712",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "56646e923"
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "ADR-0070 Preferências do membro > [RF-INI-ATALHO-003] null volta ao padrão e lista vazia é \"nenhum atalho\"",
@@ -1341,8 +1552,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "9 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1660,11 +1871,198 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos em ordem",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.01",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-PASSOS-001 C03 quem não é administrador não vê adicionar membros",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-PASSOS-001 C05 tudo feito ou dispensado esconde a área",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-PASSOS-001 C04 sem assistente lançado o passo não aparece",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-PASSOS-001 C01 família recém-criada vê os quatro passos e cada um leva à tela certa",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.133",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.152",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.085",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.116",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.106",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.123",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-001] inicio-familia-nova expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.12",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos em ordem (fourSteps)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000480291",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C04 sem assistente lançado o passo não aparece (noAssistant)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000518125",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C05 tudo feito ou dispensado esconde a área (allDoneHides)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000621833",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C03 quem não é administrador não vê adicionar membros (notAdmin)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000624917",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos (newFamilySteps)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001448917",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-001] C01 família recém-criada: os quatro passos",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.624",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-PASSOS-001 e -002 Primeiros passos > [RF-INI-PASSOS-001] C01 Família recém-criada: quatro passos, na ordem",
@@ -1800,13 +2198,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Família recém-criada",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Família recém-criada",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-familia-nova-compact-escuro-nativo.png",
             "and-inicio-familia-nova-compact-nativo.png",
@@ -1861,13 +2274,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Membro que entra numa família já organizada",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Membro que entra numa família já organizada",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -1894,7 +2322,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "3/9 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
+          "detalhe": "7/9 linhas critério × componente; sem linha no registro: C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -1911,8 +2339,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "24 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1930,21 +2358,11 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/27 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and, C02 Mockado × ios, C02 Screenshot × and…"
+          "detalhe": "10/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and, C02 Mockado × ios, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web…"
         }
       ],
       "sem_linha": [
         {
-          "cenario": "C01",
-          "titulo": "Família recém-criada",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Família recém-criada",
-          "componente": "app-ios"
-        },
-        {
           "cenario": "C02",
           "titulo": "Cada passo leva à tela certa",
           "componente": "app-android"
@@ -1952,16 +2370,6 @@
         {
           "cenario": "C02",
           "titulo": "Cada passo leva à tela certa",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Membro que entra numa família já organizada",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Membro que entra numa família já organizada",
           "componente": "app-ios"
         }
       ],
@@ -1969,20 +2377,6 @@
       "casos_faltas": [
         {
           "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Família recém-criada"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Família recém-criada"
-        },
-        {
-          "caso": "C01",
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
@@ -2057,20 +2451,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Cada passo leva à tela certa"
-        },
-        {
-          "caso": "C03",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Membro que entra numa família já organizada"
-        },
-        {
-          "caso": "C03",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro que entra numa família já organizada"
         },
         {
           "caso": "C03",
@@ -2123,11 +2503,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -2219,11 +2599,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -2306,6 +2686,61 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-PASSOS-002 C01 o passo feito sai da lista",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.066",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-002] inicio-passo-feito compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.075",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-PASSOS-002] inicio-passo-feito compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.067",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-PASSOS-002] C01 o passo feito fica marcado como feito (stepDone)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000518709",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-PASSOS-002] C01 o passo feito sai da lista",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.584",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-PASSOS-001 e -002 Primeiros passos > [RF-INI-PASSOS-002] C01 Passo concluído e C02 treino cadastrado",
@@ -2447,8 +2882,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "8 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -2832,6 +3267,43 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-PASSOS-003 C01 dispensar sem conexao vale na hora e envia quando volta",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.026",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-PASSOS-003 C01 dispensar esconde os primeiros passos",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.074",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos (dismissSteps)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001264875",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "ADR-0070 Preferências do membro > [RF-INI-PASSOS-003] dispensar os primeiros passos é da própria conta e não muda a de outro membro",
@@ -2984,8 +3456,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "8 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3283,11 +3755,152 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-001 C01 saudação por período e primeiro nome",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.011",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-001 C02 de manhã a saudação é bom dia",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.15",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-001 C01 saudação com o primeiro nome e a data do aparelho",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.046",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "3.094",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.135",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.173",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.129",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.168",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.151",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-001] C01 saudação por período e primeiro nome (greeting)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000631708",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C06 a saudação muda às 5h, 12h e 18h sem sair da tela (nextChange)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000533334",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] C01 enquanto o contexto carrega, a saudação usa o nome da sessão (loadingUsesSessionName)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.000991792",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-001 Saudação com o nome e a data > [RF-INI-RESUMO-001] C01 Bom dia de 5h00 até 11h59",
@@ -3524,13 +4137,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Bom dia",
+              "componente": "and",
+              "nivel": "unitário",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Bom dia",
+              "componente": "ios",
+              "nivel": "unitário",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-familia-nova-compact-escuro-nativo.png",
             "and-inicio-familia-nova-compact-nativo.png",
@@ -3564,10 +4192,18 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Boa tarde",
+              "componente": "and",
+              "nivel": "unitário",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "app-android",
             "app-ios"
           ],
           "status": "aviso",
@@ -3691,11 +4327,19 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C06 A saudação muda com o Início aberto",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "app-android",
-            "app-ios"
+            "app-android"
           ],
           "status": "aviso",
           "capturas": []
@@ -3785,7 +4429,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "8/24 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "12/24 linhas critério × componente; sem linha no registro: C02 × iOS, C03 × Android, C03 × iOS, C04 × Android, C04 × iOS, C05 × Android… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -3802,8 +4446,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "22 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -3821,26 +4465,11 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "23/66 caso × componente com teste na camada; faltam: C01 Unitário × and, C01 Unitário × ios, C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C02 Unitário × and, C02 Unitário × ios, C02 Mockado × and…"
+          "detalhe": "27/66 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C02 Unitário × ios, C02 Mockado × and, C02 Mockado × ios, C02 Mockado × web, C03 Unitário × and…"
         }
       ],
       "sem_linha": [
         {
-          "cenario": "C01",
-          "titulo": "Bom dia",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Bom dia",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Boa tarde",
-          "componente": "app-android"
-        },
-        {
           "cenario": "C02",
           "titulo": "Boa tarde",
           "componente": "app-ios"
@@ -3879,11 +4508,6 @@
           "cenario": "C06",
           "titulo": "A saudação muda com o Início aberto",
           "componente": "app-android"
-        },
-        {
-          "cenario": "C06",
-          "titulo": "A saudação muda com o Início aberto",
-          "componente": "app-ios"
         },
         {
           "cenario": "C07",
@@ -3910,20 +4534,6 @@
       "casos_faltas": [
         {
           "caso": "C01",
-          "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Bom dia"
-        },
-        {
-          "caso": "C01",
-          "camada": "unitário",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Bom dia"
-        },
-        {
-          "caso": "C01",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
@@ -3942,13 +4552,6 @@
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Bom dia"
-        },
-        {
-          "caso": "C02",
-          "camada": "unitário",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Boa tarde"
         },
         {
           "caso": "C02",
@@ -4109,13 +4712,6 @@
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "A saudação muda com o Início aberto"
-        },
-        {
-          "caso": "C06",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "A saudação muda com o Início aberto"
         },
         {
@@ -4218,11 +4814,11 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4266,7 +4862,7 @@
             "unitário": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -4462,7 +5058,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4613,6 +5209,179 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-002 C05 aviso dispensado fica dispensado e vai para o servico",
+            "classe": "com.myfamilypal.core.navigation.HomeShortcutsTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-002 C01 ordem dos avisos e dispensa por item",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.004",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-002 C04 ver convite abre o membro",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.118",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-002 C01 o aviso do topo mostra a posição e dispensar mostra o próximo",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.107",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "3.094",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.135",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.173",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.129",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.168",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.151",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-002] inicio-aviso-dispensado compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.119",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-002] inicio-aviso-dispensado compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.099",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-002] C01 ordem dos avisos e dispensa por item (notices)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.001160584",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C01 dispensar o aviso do topo mostra o próximo e fica nas preferências (dismissNotice)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001359708",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C02 aviso dispensado: o próximo da pilha",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.756",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-002] C03 nada pendente: sem avisos",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.588",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "servico-identidade-familia": [
           {
             "nome": "ADR-0070 Preferências do membro > [RF-INI-RESUMO-002] dispensa por item: duas dispensas de aparelhos diferentes não se anulam",
@@ -4965,8 +5734,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "28 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -5585,6 +6354,230 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-003 C08 sem cardápio não há cartão",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-003 C03 depois da última refeição do dia vem a de amanhã",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-003 C01 a próxima refeição é a da janela atual",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.001",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-003 C04 até as 4h vale o lanche da noite de ontem",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-003 C01 próxima refeição com o selo de rascunho abre a refeição no cardápio",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.324",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-003 C04 às 23h é o lanche da noite",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.051",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "3.094",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.135",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.173",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.129",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.168",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.151",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-003] inicio-nada-pendente compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.122",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-003] inicio-nada-pendente compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.105",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-003] inicio-lanche-da-noite compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.069",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-003] inicio-lanche-da-noite compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.071",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-003] C03 depois da última refeição do dia vem a de amanhã (tomorrowMeal)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.001430625",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C04 até as 4h vale o lanche da noite de ontem (lateSnack)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.001044917",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C01 a próxima refeição é a da janela atual (currentMeal)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.001530625",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C08 sem cardápio não há cartão (noMenuNoCard)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000508333",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-003] C04 às 23h é o lanche da noite",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.642",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-003 Próxima refeição da família > [RF-INI-RESUMO-003] C01 Refeição da janela atual",
@@ -6006,8 +6999,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "32 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -6866,11 +7859,119 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-004 C01 próximo treino hoje, amanhã ou na data",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.002",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-004 C01 próximo treino de amanhã com a hora",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.07",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "3.094",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.135",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.173",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.129",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.168",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.151",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-004] C01 próximo treino hoje, amanhã ou na data (nextWorkoutDays)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.001087709",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-004 Próximo treino de quem está usando > [RF-INI-RESUMO-004] C01 Próximo treino amanhã às 18:00",
@@ -7008,13 +8109,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Próximo treino",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Próximo treino",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-compact-escuro-nativo.png",
             "and-inicio-compact-nativo.png",
@@ -7121,7 +8237,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "3/9 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
+          "detalhe": "5/9 linhas critério × componente; sem linha no registro: C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -7138,8 +8254,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "14 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -7157,20 +8273,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/27 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and, C02 Mockado × ios, C02 E2E × and…"
+          "detalhe": "11/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × and, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Próximo treino",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Próximo treino",
-          "componente": "app-ios"
-        },
         {
           "cenario": "C02",
           "titulo": "Sem plano de treino",
@@ -7194,20 +8300,6 @@
       ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Próximo treino"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Próximo treino"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -7329,11 +8421,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7516,11 +8608,43 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-005 C01 a entrada do assistente abre o Assistente",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.192",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-005 e -006 Assistente > [RF-INI-RESUMO-005] C01 Abrir o assistente pelo Início",
@@ -7599,10 +8723,18 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Abrir o assistente pelo Início",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "app-android",
             "app-ios"
           ],
           "status": "aviso",
@@ -7632,7 +8764,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "1/3 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS (`auditoria_dev.py ligar`)"
+          "detalhe": "2/3 linhas critério × componente; sem linha no registro: C01 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -7649,8 +8781,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "4 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -7668,15 +8800,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/9 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "2/9 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web"
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Abrir o assistente pelo Início",
-          "componente": "app-android"
-        },
         {
           "cenario": "C01",
           "titulo": "Abrir o assistente pelo Início",
@@ -7685,13 +8812,6 @@
       ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Abrir o assistente pelo Início"
-        },
         {
           "caso": "C01",
           "camada": "mockado",
@@ -7750,7 +8870,7 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -7841,11 +8961,89 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-006 C01 cardápio escondido no ambiente não gera aviso",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-006 C01 receitas escondidas no ambiente tiram o passo",
+            "classe": "com.myfamilypal.feature.home.HomeRulesTest",
+            "status": "passou",
+            "tempo": "0.0",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-006 C01 Alimentação escondida no ambiente não lê nem mostra cardápio e receitas",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.059",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-006 C01 sem o Assistente lançado não há entrada nem passo",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.037",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-006] C01 cardápio escondido no ambiente não gera aviso (hiddenMenuNoNotice)",
+            "classe": "MFPFeatureHomeTests.HomeRulesTests",
+            "status": "passou",
+            "tempo": "0.000565625",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-006] C01 Alimentação escondida no ambiente não lê nem mostra cardápio e receitas (hiddenNutrition)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001474667",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-PASSOS-001 e -002 Primeiros passos > [RF-INI-RESUMO-006] C01 sem o Assistente lançado, o passo do assistente não aparece",
@@ -7924,13 +9122,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Módulos futuros não aparecem",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Módulos futuros não aparecem",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -7956,8 +9169,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "1/3 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS (`auditoria_dev.py ligar`)"
+          "status": "ok",
+          "detalhe": "3/3 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -7974,8 +9187,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "8 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -7993,37 +9206,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/9 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "3/9 caso × componente com teste na camada; faltam: C01 Screenshot × and, C01 Screenshot × ios, C01 Screenshot × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web"
         }
       ],
-      "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Módulos futuros não aparecem",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Módulos futuros não aparecem",
-          "componente": "app-ios"
-        }
-      ],
+      "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Módulos futuros não aparecem"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Módulos futuros não aparecem"
-        },
         {
           "caso": "C01",
           "camada": "screenshot",
@@ -8075,11 +9263,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8166,11 +9354,170 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-007 C01 o treino que falha mostra o erro no lugar dele e o resto aparece",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.09",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-007 C04 sem conexão a ação do aviso de cardápio não abre e explica",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.136",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "RF-INI-RESUMO-007 um serviço que falha devolve o erro só daquele cartão",
+            "classe": "com.myfamilypal.feature.home.HttpHomeGatewayTest",
+            "status": "passou",
+            "tempo": "0.145",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-erro-treino compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.063",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-erro-treino compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.065",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-sem-conexao compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.089",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-sem-conexao compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.069",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-acao-sem-conexao compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.147",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-acao-sem-conexao compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.085",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-carregando compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.056",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-007] inicio-carregando compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.065",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele e o resto aparece (workoutFailsAlone)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001516459",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.618",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-007] C02 sem conexão: o resumo guardado com a hora",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.634",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-007] C04 sem conexão a ação que muda dados da família explica",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.209",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-002 Pilha de avisos que pedem ação > [RF-INI-RESUMO-002] C03 Dispensar mostra o próximo, e a dispensa vai para o serviço (RF-INI-RESUMO-007 C04)",
@@ -8346,13 +9693,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Um cartão falha, os outros continuam",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Um cartão falha, os outros continuam",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-erro-treino-compact-escuro-nativo.png",
             "and-inicio-erro-treino-compact-nativo.png",
@@ -8379,13 +9741,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Sem conexão",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Sem conexão",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift`",
+              "onde": "Local",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-sem-conexao-compact-escuro-nativo.png",
             "and-inicio-sem-conexao-compact-nativo.png",
@@ -8445,13 +9822,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Ação sem conexão",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Ação sem conexão",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift`",
+              "onde": "Local",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-acao-sem-conexao-compact-escuro-nativo.png",
             "and-inicio-acao-sem-conexao-compact-nativo.png",
@@ -8523,7 +9915,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "5/15 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS… (`auditoria_dev.py ligar`)"
+          "detalhe": "11/15 linhas critério × componente; sem linha no registro: C03 × Android, C03 × iOS, C05 × Android, C05 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -8540,8 +9932,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "21 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -8559,31 +9951,11 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "20/33 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Mockado × and, C02 Mockado × ios, C03 Mockado × and, C03 Mockado × ios, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "26/33 caso × componente com teste na camada; faltam: C03 Mockado × and, C03 Mockado × ios, C03 E2E × and, C03 E2E × ios, C03 E2E × web, C05 Mockado × and, C05 Mockado × ios"
         }
       ],
       "sem_linha": [
         {
-          "cenario": "C01",
-          "titulo": "Um cartão falha, os outros continuam",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Um cartão falha, os outros continuam",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Sem conexão",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Sem conexão",
-          "componente": "app-ios"
-        },
-        {
           "cenario": "C03",
           "titulo": "Abrir já mostra o que estava guardado",
           "componente": "app-android"
@@ -8591,16 +9963,6 @@
         {
           "cenario": "C03",
           "titulo": "Abrir já mostra o que estava guardado",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C04",
-          "titulo": "Ação sem conexão",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C04",
-          "titulo": "Ação sem conexão",
           "componente": "app-ios"
         },
         {
@@ -8616,34 +9978,6 @@
       ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Um cartão falha, os outros continuam"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Um cartão falha, os outros continuam"
-        },
-        {
-          "caso": "C02",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Sem conexão"
-        },
-        {
-          "caso": "C02",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sem conexão"
-        },
         {
           "caso": "C03",
           "camada": "mockado",
@@ -8680,20 +10014,6 @@
           "titulo": "Abrir já mostra o que estava guardado"
         },
         {
-          "caso": "C04",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ação sem conexão"
-        },
-        {
-          "caso": "C04",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Ação sem conexão"
-        },
-        {
           "caso": "C05",
           "camada": "mockado",
           "abrev": "and",
@@ -8716,11 +10036,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8750,11 +10070,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8832,11 +10152,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8943,11 +10263,117 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
+        },
+        {
+          "id": "E2",
+          "data": "2026-12-14",
+          "sha": "56646e923",
+          "onde": "Local (JVM, Gradle)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/`"
         }
       ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "RF-INI-RESUMO-008 C01 os cartões vêm na ordem passos, aviso, refeição, treino",
+            "classe": "com.myfamilypal.feature.home.HomeScreenTest",
+            "status": "passou",
+            "tempo": "0.047",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "3.094",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio compact escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.135",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.173",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio medium escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.129",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.168",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "captura[[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-003][RF-INI-RESUMO-004][RF-INI-RESUMO-008] inicio expanded escuro]",
+            "classe": "com.myfamilypal.feature.home.capturas.HomeScreenshotTest",
+            "status": "passou",
+            "tempo": "0.151",
+            "criterios": [],
+            "suite": "unit-jvm",
+            "sha": "56646e923"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-INI-RESUMO-008] C01 o Início do protótipo: aviso do convite, jantar em rascunho e treino de amanhã (prototypeHome)",
+            "classe": "MFPFeatureHomeTests.HomeModelTests",
+            "status": "passou",
+            "tempo": "0.001548834",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "home",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-001] [RF-INI-RESUMO-002] [RF-INI-RESUMO-003] [RF-INI-RESUMO-004] [RF-INI-RESUMO-005] [RF-INI-RESUMO-008] Início do protótipo",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "1.796",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          },
+          {
+            "nome": "[RF-INI-RESUMO-008] carregando: os lugares dos cartões",
+            "classe": "HomeSnapshotTests",
+            "status": "passou",
+            "tempo": "0.396",
+            "criterios": [],
+            "suite": "snapshots",
+            "sha": "56646e923"
+          }
+        ],
         "web-app": [
           {
             "nome": "RF-INI-RESUMO-008 Layout por tamanho de tela > [RF-INI-RESUMO-008] C01 Celular: uma coluna, na ordem avisos, refeição, treino, atalhos e assistente",
@@ -9026,13 +10452,28 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Celular",
+              "componente": "and",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt`",
+              "onde": "Local (JVM, Gradle)",
+              "execucao": "E2",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Celular",
+              "componente": "ios",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E2",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-android",
-            "app-ios"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "and-inicio-compact-escuro-nativo.png",
             "and-inicio-compact-nativo.png",
@@ -9118,7 +10559,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "2/6 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
+          "detalhe": "4/6 linhas critério × componente; sem linha no registro: C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -9135,8 +10576,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -9154,20 +10595,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/12 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Mockado × and, C02 Mockado × ios"
+          "detalhe": "10/12 caso × componente com teste na camada; faltam: C02 Mockado × and, C02 Mockado × ios"
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Celular",
-          "componente": "app-android"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Celular",
-          "componente": "app-ios"
-        },
         {
           "cenario": "C02",
           "titulo": "Tablet e computador",
@@ -9181,20 +10612,6 @@
       ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Celular"
-        },
-        {
-          "caso": "C01",
-          "camada": "mockado",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Celular"
-        },
         {
           "caso": "C02",
           "camada": "mockado",
@@ -9218,11 +10635,11 @@
             "mockado": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -9295,7 +10712,7 @@
     "parciais": 14,
     "nao_iniciados": 0,
     "cenarios": 51,
-    "cenarios_ok": 0,
+    "cenarios_ok": 9,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
@@ -9323,8 +10740,8 @@
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 0,
-        "aviso": 7,
+        "ok": 1,
+        "aviso": 6,
         "falha": 0,
         "na": 7,
         "adiado": 0
@@ -9347,8 +10764,8 @@
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 0,
-        "aviso": 14,
+        "ok": 14,
+        "aviso": 0,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -9380,6 +10797,62 @@
     }
   },
   "suites": [
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-android__unit-jvm.xml",
+      "passou": 126,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 126,
+      "sha": "56646e923",
+      "data": "2026-12-14T09:46:44",
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :feature:home:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__core.xml",
+      "passou": 80,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 80,
+      "sha": "56646e923",
+      "data": "2026-12-14T09:46:49",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "home",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__home.xml",
+      "passou": 23,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 23,
+      "sha": "56646e923",
+      "data": "2026-12-14T09:46:55",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__snapshots.xml",
+      "passou": 11,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 11,
+      "sha": "56646e923",
+      "data": "2026-12-14T09:47:50",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Home scripts/snapshots.sh /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__snapshots /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/reverent-cannon-aafc6a/06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/testes/app-ios__snapshots.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
     {
       "componente": "servico-identidade-familia",
       "nome": "command-side",
@@ -9468,9 +10941,9 @@
       "tema": "escuro",
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9489,9 +10962,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9511,9 +10984,9 @@
       "tema": "escuro",
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9533,9 +11006,9 @@
       "tema": "claro",
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9554,9 +11027,9 @@
       "tema": "escuro",
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9575,9 +11048,9 @@
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9596,9 +11069,9 @@
       "tema": "escuro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9617,9 +11090,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9638,9 +11111,9 @@
       "tema": "escuro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9659,9 +11132,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9695,9 +11168,9 @@
       "tema": "escuro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9731,9 +11204,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9752,9 +11225,9 @@
       "tema": "escuro",
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9773,9 +11246,9 @@
       "tema": "claro",
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9809,9 +11282,9 @@
       "tema": "escuro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9845,9 +11318,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9873,9 +11346,9 @@
       "tema": "escuro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9901,9 +11374,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9929,9 +11402,9 @@
       "tema": "escuro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9957,9 +11430,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -9985,9 +11458,9 @@
       "tema": "escuro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10013,9 +11486,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10036,9 +11509,9 @@
       "tema": "escuro",
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10059,9 +11532,9 @@
       "tema": "claro",
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10095,9 +11568,9 @@
       "tema": "escuro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10131,9 +11604,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10156,9 +11629,9 @@
       "tema": "escuro",
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10181,9 +11654,9 @@
       "tema": "claro",
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10202,9 +11675,9 @@
       "tema": "escuro",
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10223,9 +11696,9 @@
       "tema": "claro",
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10245,9 +11718,9 @@
       "tema": "escuro",
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10267,9 +11740,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
-      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:59:06",
+      "dados": "app com adaptadores simulados",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:46:44",
       "origem": "roborazzi"
     },
     {
@@ -10289,8 +11762,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10310,8 +11783,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10331,8 +11804,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10352,8 +11825,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10373,8 +11846,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10394,8 +11867,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10415,8 +11888,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10436,8 +11909,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:55",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10458,8 +11931,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10480,8 +11953,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10502,8 +11975,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10524,8 +11997,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10546,8 +12019,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10568,8 +12041,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10590,8 +12063,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10612,8 +12085,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10633,8 +12106,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10654,8 +12127,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10675,8 +12148,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10696,8 +12169,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10717,8 +12190,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10738,8 +12211,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10759,8 +12232,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10780,8 +12253,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10801,8 +12274,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10822,8 +12295,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10843,8 +12316,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10864,8 +12337,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10885,8 +12358,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10906,8 +12379,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10927,8 +12400,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10948,8 +12421,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -10984,8 +12457,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11020,8 +12493,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11041,8 +12514,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11062,8 +12535,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11083,8 +12556,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11104,8 +12577,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11125,8 +12598,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11146,8 +12619,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11167,8 +12640,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11188,8 +12661,8 @@
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11224,8 +12697,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11260,8 +12733,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11288,8 +12761,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11316,8 +12789,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11344,8 +12817,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11372,8 +12845,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11400,8 +12873,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11428,8 +12901,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11456,8 +12929,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11484,8 +12957,8 @@
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11507,8 +12980,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11530,8 +13003,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11553,8 +13026,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11576,8 +13049,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11599,8 +13072,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11622,8 +13095,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11645,8 +13118,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11668,8 +13141,8 @@
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11704,8 +13177,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11740,8 +13213,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11776,8 +13249,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11812,8 +13285,8 @@
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11837,8 +13310,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11862,8 +13335,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11887,8 +13360,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11912,8 +13385,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11937,8 +13410,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11962,8 +13435,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11987,8 +13460,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12012,8 +13485,8 @@
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12033,8 +13506,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12054,8 +13527,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12075,8 +13548,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12096,8 +13569,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12117,8 +13590,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12138,8 +13611,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12159,8 +13632,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12180,8 +13653,8 @@
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12202,8 +13675,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12224,8 +13697,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12246,8 +13719,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12268,8 +13741,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12290,8 +13763,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12312,8 +13785,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12334,8 +13807,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:56",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -12356,8 +13829,8 @@
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "914295bd1",
-      "capturado_em": "2026-12-14T09:32:57",
+      "sha": "56646e923",
+      "capturado_em": "2026-12-14T09:47:52",
       "origem": "swift-snapshot-testing"
     },
     {

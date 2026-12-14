@@ -51,6 +51,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Abrir já mostra o que estava guardado | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Ação sem conexão | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Carregando pela primeira vez | web | mockado | `codigo/apps/web-app/modules/home/tests/inicio-tela.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Um cartão falha, os outros continuam | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Um cartão falha, os outros continuam | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeModelTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Sem conexão | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Sem conexão | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local | E2 | passou |
+| C04 Ação sem conexão | and | mockado | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Ação sem conexão | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local | E2 | passou |
 
 ## 2. Execuções
 
@@ -59,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-14 | `20da43f2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#134; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E2 | 2026-12-14 | `56646e923` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#204; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
