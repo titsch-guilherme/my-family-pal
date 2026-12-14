@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-14T17:01:40",
+  "atualizado": "2026-12-14T18:27:35",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1463,6 +1463,12 @@
         "em": "2026-12-14T17:01:40",
         "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-14-r12",
+      "gerada_em": "2026-12-14T18:27:35",
+      "itens": 70,
+      "registrada_em": null
     }
   ],
   "auditorias": [
