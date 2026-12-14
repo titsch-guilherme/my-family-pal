@@ -50,4 +50,41 @@ import Testing
         await model.refresh()
         #expect(out.badge == nil)
     }
+
+    private func module(_ w: World, _ out: Published) -> FamilyModule {
+        let module = FamilyModule(gateway: w.gateway, session: w.session, environment: .dev)
+        module.publishBadge = { out.badge = $0; out.calls += 1 }
+        return module
+    }
+
+    @Test("[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007)")
+    func badgeAtSessionStart() async {
+        let w = World()
+        let out = Published()
+        // Only the module, as the app at session start: no Família screen or list model was created.
+        await module(w, out).refreshBadge()
+        #expect(out.badge == DestinationBadge(count: 1, label: "1 convite falhou"))
+    }
+
+    @Test("[RF-APP-NAV-006] C02 a non-admin gets no badge at session start")
+    func noBadgeAtSessionStartForNonAdmin() async {
+        let w = World("u-marina")
+        let out = Published()
+        await module(w, out).refreshBadge()
+        #expect(out.calls == 1 && out.badge == nil)
+    }
+
+    @Test("[RF-APP-NAV-006] C03 the Família list keeps the badge of the session start up to date")
+    func listUpdatesSessionBadge() async throws {
+        let w = World()
+        let out = Published()
+        let module = module(w, out)
+        await module.refreshBadge()
+        let list = module.listModel()
+        await list.load()
+        let familyId = try #require(list.state.value?.viewer.familyId)
+        _ = try await w.useCases.renewInvite(familyId, memberId: "m-ana3")
+        await list.refresh()
+        #expect(out.badge == nil)
+    }
 }

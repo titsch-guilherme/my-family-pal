@@ -290,6 +290,14 @@ public class FamilyActionModel {
     }
 }
 
+/// Selo de Família na navegação (RF-APP-NAV-006): quantos convites falharam e o texto para o leitor de tela.
+enum FamilyBadge {
+    static func make(count: Int) -> DestinationBadge? {
+        guard count > 0 else { return nil }
+        return DestinationBadge(count: count, label: count == 1 ? T.familyBadgeInviteFailedOne : T.familyBadgeInviteFailedMany("\(count)"))
+    }
+}
+
 /// Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003).
 @Observable @MainActor
 public final class FamilyListModel: FamilyActionModel {
@@ -304,9 +312,7 @@ public final class FamilyListModel: FamilyActionModel {
 
     /// Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos.
     private func publishBadge(_ data: FamilyData) {
-        let count = FamilyRules.failedInviteCount(data.invites, isAdmin: data.viewer.isAdmin)
-        let label = count == 1 ? T.familyBadgeInviteFailedOne : T.familyBadgeInviteFailedMany("\(count)")
-        publishFamilyBadge(count > 0 ? DestinationBadge(count: count, label: label) : nil)
+        publishFamilyBadge(FamilyBadge.make(count: FamilyRules.failedInviteCount(data.invites, isAdmin: data.viewer.isAdmin)))
     }
 
     /// RF-APP-DADOS-001: abre com o que está guardado no aparelho e atualiza em seguida.

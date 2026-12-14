@@ -417,3 +417,26 @@ public extension MfpNavRail {
 public extension EnvironmentValues {
     @Entry var mfpLeadingNavigationWidth: CGFloat = 0
 }
+
+/// Toques no destino atual (RF-APP-NAV-003, APP-P-01): o app informa a contagem do destino de cada tela. A rolagem da
+/// raiz volta ao topo (`mfpScrollsToTopOnReselect`) e, onde a feature tem pilha própria, ela volta à raiz.
+public extension EnvironmentValues {
+    @Entry var mfpReselections: Int = 0
+}
+
+public extension View {
+    /// Rola esta rolagem ao topo quando o membro toca no destino atual (RN-APP-NAV-005). Só reage a toques depois de
+    /// montada: uma tela que aparece já começa no topo.
+    func mfpScrollsToTopOnReselect() -> some View { modifier(ScrollsToTopOnReselect()) }
+}
+
+private struct ScrollsToTopOnReselect: ViewModifier {
+    @Environment(\.mfpReselections) private var reselections
+    @State private var position = ScrollPosition(edge: .top)
+
+    func body(content: Content) -> some View {
+        content
+            .scrollPosition($position)
+            .onChange(of: reselections) { _, _ in withAnimation { position.scrollTo(edge: .top) } }
+    }
+}

@@ -41,7 +41,21 @@ public final class FamilyModule {
         FamilyRootView(module: self, path: path, navigator: navigator)
     }
 
-    func listModel() -> FamilyListModel { FamilyListModel(useCases: useCases, flash: flash, env: data) }
+    /// Onde o selo de Família é publicado (a navegação lê `DestinationBadges.shared`; os testes trocam).
+    public var publishBadge: @MainActor (DestinationBadge?) -> Void = { DestinationBadges.shared.publish(.family, $0) }
+
+    /// Selo de Família ao entrar com sessão (RF-APP-NAV-006, RN-APP-NAV-007): aparece sem abrir Família (cr01 CMP-007).
+    /// A lista o atualiza depois, a cada leitura. Uma leitura que falha deixa o selo como estava.
+    public func refreshBadge() async {
+        guard let count = try? await useCases.failedInviteCount() else { return }
+        publishBadge(FamilyBadge.make(count: count))
+    }
+
+    func listModel() -> FamilyListModel {
+        let model = FamilyListModel(useCases: useCases, flash: flash, env: data)
+        model.publishFamilyBadge = { [weak self] in self?.publishBadge($0) }
+        return model
+    }
     func memberModel(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session, env: data) }
     func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
     func aboutModel() -> AboutModel {

@@ -56,6 +56,7 @@ struct MenuPage<Content: View, Dock: View>: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsToTopOnReselect()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
                 // the FAB and the snackbar, anchored to its bottom, went up to the top of the screen.
