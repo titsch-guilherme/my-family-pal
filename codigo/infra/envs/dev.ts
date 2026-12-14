@@ -36,8 +36,8 @@ export const dev: EnvConfig = {
   mail: { domain: 'dev.my-family-pal.com', from: 'My Family Pal (dev) <no-reply@dev.my-family-pal.com>' },
   // Landing and web-app, deployed by deploy-dev on every merge in main (2026-12-13).
   preview: { inPipeline: true, webApp: true },
-  // Module 02 entered main without its G0 (DEC-330): out of the web-app until each capability passes its own G0.
-  webApp: { hiddenModules: ['foods', 'recipes', 'menu'] },
+  // Module 02 entered main without its G0 (DEC-330); shown in dev, even partial, so Recipes can be validated (DEC-336).
+  // Prod keeps it hidden until each capability passes its own G0.
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,
