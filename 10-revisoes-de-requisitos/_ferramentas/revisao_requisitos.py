@@ -394,11 +394,10 @@ def checar_casos(rid: str, historia: str, bloco: str, comps_rf: set[str], sem_te
     return out
 
 
-# Transição (DEC-262): enquanto os PRs por módulo preenchem as tabelas, RF sem casos de teste ou com casos ainda não
-# aprovados é aviso. Tabela incoerente com os cenários já é falha. Quando todos os módulos tiverem os casos aprovados,
-# as duas constantes passam a FALHA.
-CT_SEM_TABELA = "aviso"
-CT_NAO_APROVADO = "aviso"
+# RF sem a tabela de casos de teste ou com casos ainda não aprovados numa rodada é falha: bloqueia a prontidão
+# (DEC-265, fim da transição de DEC-262, depois que os casos dos módulos 00 a 07 foram aprovados em 2026-12-14).
+CT_SEM_TABELA = "falha"
+CT_NAO_APROVADO = "falha"
 SINAIS_IA = "06-qualidade/avaliacao-do-assistente/sinais.json"
 
 

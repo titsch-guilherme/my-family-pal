@@ -63,7 +63,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Requisito aprovado | Status `rascunho`/`proposto` e sem aprovação numa rodada (ou rejeitado), **ou aprovado e alterado depois** (a aprovação é invalidada mesmo que o documento ainda diga `aprovado`) |
 | | Sem sugestão a confirmar | O RF usa `[sugestão XXX-P-NN]` ainda não decidida |
 | | Uso via assistente | Documento vazio (invariante 5) |
-| | Casos de teste com camada | A tabela **Casos de teste** do RF é incoerente com os cenários: cenário sem linha, linha que não é cenário (`C99`) ou com título diferente, linha sem camada, componente que não é do RF, screenshot ou E2E num componente sem interface ([estratégia de testes §2.9](../06-qualidade/estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)). **Aviso**, na transição (`DEC-262`): RF sem a tabela e casos ainda não aprovados numa rodada |
+| | Casos de teste com camada | A tabela **Casos de teste** do RF é incoerente com os cenários: cenário sem linha, linha que não é cenário (`C99`) ou com título diferente, linha sem camada, componente que não é do RF, screenshot ou E2E num componente sem interface ([estratégia de testes §2.9](../06-qualidade/estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)). Também é **falha** (`DEC-265`): RF sem a tabela e casos ainda não aprovados numa rodada |
 | | Artefatos anexos aprovados | Algum artefato ligado ao RF não está `aprovado` (ou foi alterado depois de aprovado), tem JSON inválido ou não tem arquivo de dados, ou o RF cita `_artefatos/<artefato>` que não existe |
 | Arquitetura | Linha na matriz | RF ausente de `06-qualidade/rastreabilidade` |
 | | ADRs aprovados | Algum ADR da linha não está `aprovado` |

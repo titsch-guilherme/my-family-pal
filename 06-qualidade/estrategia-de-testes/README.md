@@ -196,7 +196,7 @@ Regras:
 3. **A matriz E2E sai da tabela** (`DEC-263`): cada célula E2E vira uma linha de `cobertura-e2e.json` (RF, cenário, plataforma), `coberto` com a jornada ou `nao-coberto` com motivo.
 4. **Aprovação própria** (`DEC-260`): a tabela é revisada e aprovada na rodada do módulo como item "Casos de teste", sem invalidar a aprovação da história ([`10-revisoes-de-requisitos`](../../10-revisoes-de-requisitos/README.md#casos-de-teste-aprovação-própria-dec-260)).
 5. **As duas auditorias conferem** (`DEC-262`, `DEC-263`): a de requisitos, presença e coerência da tabela com os cenários e os componentes; a de desenvolvimento, que cada caso × componente tem teste na camada declarada (registro de validação com `Nível` da camada, captura do roteiro que cita o cenário, linha `coberta` da matriz E2E). No registro de validação, a coluna `Nível` começa pelo nome da camada (`DEC-261`).
-6. **Transição** (`DEC-262`): enquanto os PRs por módulo preenchem as tabelas, RF sem tabela ou com casos não aprovados é aviso na auditoria de requisitos, e a verificação da auditoria de desenvolvimento só informa até a aprovação dos casos. Com todos os módulos aprovados, a falta da tabela passa a bloquear a prontidão.
+6. **Obrigatória** (`DEC-265`, fim da transição de `DEC-262`): RF sem tabela ou com casos ainda não aprovados numa rodada é falha na auditoria de requisitos e bloqueia a prontidão. Na auditoria de desenvolvimento, a verificação só informa enquanto os casos do RF não estão aprovados. RF novo ou cenário novo já nasce com o caso na tabela.
 
 ## 3. Onde cada teste roda: CI × local × `dev` × `prod`
 
