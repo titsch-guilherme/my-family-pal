@@ -5,7 +5,7 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 aprovado_em: 2026-12-12
 ---
 
@@ -23,6 +23,8 @@ Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local,
 Seção "Cardápio", a primeira da alimentação (`RN-APP-NAV-008`). O cardápio é **um só para a família**; cada refeição usa o [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md) aprovado, com as porções de cada membro. A cobertura das metas por pessoa fica num painel (ProgressBar), com visibilidade por `RF-ALI-MACRO-007`. Gerar abre um Sheet com o lanche da noite opcional e substituir o rascunho (pedidos pontuais no backlog, `BL-ALI-CARDAPIO-01`); quando as metas não fecham, um Banner `warning` explica e aponta para receitas ou metas. A geração é feita no serviço (ADR-0050).
 
 Estados e o que cada um mostra: `semana`, `rascunho`, `aprovar` e `aprovado` mostram e aprovam a semana; `vazio`, `gerar`, `gerando` e `avisos` a geração; `refeicao` e `duplicarRefeicao` o ajuste de uma refeição; `duplicarSemana` e `semanaPassada` as semanas anteriores; `hoje` o cardápio do dia.
+
+Navegação (RN-APP-NAV-006): os estados `hoje` são telas internas, abertas com "Voltar"; no `compact` não mostram a barra de abas, e de `medium` em diante o rail continua. Sincronizado com o requisito em 2026-12-14.
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 
