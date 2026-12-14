@@ -22,8 +22,11 @@ export interface PurgeResult {
 }
 
 export interface PasswordAccounts {
-  /** `exists` when the e-mail already has an account (the caller answers the same way, RN-IDF-SENHA-003). */
-  signUp(account: NewPasswordAccount): Promise<'created' | 'exists'>;
+  /**
+   * `exists` when the e-mail already has a confirmed account (password or Google); `pending` when a sign-up of it is
+   * waiting for its code and is younger than 15 minutes. The caller answers the same way to all three (RN-IDF-SENHA-003).
+   */
+  signUp(account: NewPasswordAccount): Promise<'created' | 'exists' | 'pending'>;
   /** Resends the confirmation code; nothing happens (and nothing is said) when there is no unconfirmed account. */
   resendSignUpCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void>;
   /** Sends the new password code; nothing happens (and nothing is said) when there is no password account. */
@@ -44,9 +47,17 @@ export interface PasswordAccounts {
 
 /** Counts code requests per key in a window; returns the count after this one. */
 export interface CodeRequestCounter {
+  /** Adds one to the window that starts at `windowStart` and returns its new total. */
   hit(key: string, windowStart: Date, windowMs: number): Promise<number>;
+  /** Total of a window, without adding (0 when there is none). */
+  count(key: string, windowStart: Date): Promise<number>;
 }
 
 export type PasswordSignInFlag = () => Promise<boolean>;
 /** HMAC-SHA256 with the sign-up signing key (base64url). */
 export type SignUpSigner = (payload: string) => Promise<string>;
+
+/** The "you already have an account" e-mail (RN-IDF-SENHA-003, cr01 IDF-014), in the language of whoever asked. */
+export interface AccountNotices {
+  accountExists(email: string, locale: string): Promise<void>;
+}

@@ -5,7 +5,9 @@ import { createHmac } from 'node:crypto';
 import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, codeRequestSignaturePayload, signUpSignaturePayload } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
 import { CognitoPasswordAccounts, mapCognitoError } from '../src/adapters/outbound/cognito/cognito-password-accounts.ts';
-import { MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
+import { SesAccountNotices } from '../src/adapters/outbound/ses/ses-account-notices.ts';
+import { accountExistsEmail } from '../src/domain/account-exists-email.ts';
+import { MemoryAccountNotices, MemoryCodeRequestCounter, MemoryPasswordAccounts } from '../src/adapters/outbound/memory/memory-password-accounts.ts';
 import { MAX_CODE_REQUESTS_PER_HOUR, UNCONFIRMED_TTL_MS } from '../src/application/password-sign-in.ts';
 import { passwordProblem } from '../src/domain/password-policy.ts';
 import { buildApp } from '../src/main/app.ts';
@@ -20,9 +22,10 @@ const GOOD = 'cavalo bateria grampo';
 const harness = async (options: { enabled?: boolean } = {}) => {
   const accounts = new MemoryPasswordAccounts();
   const counter = new MemoryCodeRequestCounter();
+  const notices = new MemoryAccountNotices();
   let flag = options.enabled ?? true;
   const clock = { current: new Date(START), now: () => new Date(clock.current) };
-  const container = await createLocalContainer(testConfig, { passwordAccounts: accounts, codeRequestCounter: counter, passwordSignInFlag: async () => flag, clock });
+  const container = await createLocalContainer(testConfig, { passwordAccounts: accounts, codeRequestCounter: counter, accountNotices: notices, passwordSignInFlag: async () => flag, clock });
   const app = buildApp(container);
   const post = async (name: string, body: object, headers: Record<string, string> = {}) => {
     const res = await app.inject({ method: 'POST', url: commandUrl(name), headers, payload: body });
@@ -35,7 +38,7 @@ const harness = async (options: { enabled?: boolean } = {}) => {
       'x-dev-actor': JSON.stringify({ userId: 'u-ana', memberships: {}, type: 'user', email, name: 'Ana' }),
     };
   };
-  return { app, container, accounts, counter, clock, post, signedIn, setFlag: (value: boolean) => (flag = value) };
+  return { app, container, accounts, counter, notices, clock, post, signedIn, setFlag: (value: boolean) => (flag = value) };
 };
 
 const codeOf = (body: { code?: string; type?: string }) => body.code ?? body.type ?? '';
@@ -55,13 +58,46 @@ describe('RF-IDF-SENHA-001: criar conta com e-mail e senha', () => {
     expect(signUp?.clientMetadata[SIGN_UP_SIGNATURE]).toBe(createHmac('sha256', KEY).update(signUpSignaturePayload('ana@example.com', issuedAt)).digest('base64url'));
   });
 
-  it('(RF-IDF-SENHA-001) C04 e-mail que já tem conta recebe a mesma resposta', async () => {
+  it('(RF-IDF-SENHA-001) C04 e-mail que já tem conta recebe a mesma resposta, e o dono recebe o aviso', async () => {
     const h = await harness();
     const body = { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' };
     expect((await h.post('SignUpWithPassword', body)).body.result).toEqual({ codeSent: true });
-    const again = await h.post('SignUpWithPassword', body);
+    expect(h.notices.sent).toHaveLength(0);
+    const again = await h.post('SignUpWithPassword', { ...body, locale: 'pt-BR' });
     expect(again.status).toBe(200);
     expect(again.body.result).toEqual({ codeSent: true });
+    // In the language of whoever asked (RN-IDF-SENHA-003, -006).
+    expect(h.notices.sent).toEqual([{ email: 'ana@example.com', locale: 'pt-BR' }]);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 o aviso que falha não muda a resposta, e não sai para cadastro pendente', async () => {
+    const h = await harness();
+    const body = { email: 'ana@example.com', password: GOOD, displayName: 'Ana', locale: 'en-US' };
+    await h.post('SignUpWithPassword', body);
+    h.notices.accountExists = async () => {
+      throw Object.assign(new Error('x'), { name: 'MessageRejected' });
+    };
+    expect((await h.post('SignUpWithPassword', body)).body.result).toEqual({ codeSent: true });
+    const pending = await harness();
+    pending.accounts.signUp = async () => 'pending';
+    expect((await pending.post('SignUpWithPassword', body)).body.result).toEqual({ codeSent: true });
+    expect(pending.notices.sent).toHaveLength(0);
+  });
+
+  it('(RF-IDF-SENHA-001) C04 o texto do aviso é o aprovado (DEC-352) e sai pelo SES do ambiente', async () => {
+    const pt = accountExistsEmail('pt-BR');
+    expect(pt.subject).toBe('Você já tem uma conta no My Family Pal');
+    expect(pt.text).toContain('Se não foi você, ignore este e-mail: nada mudou na sua conta.');
+    expect(pt.html).toContain('&quot;Esqueci minha senha&quot;');
+    expect(accountExistsEmail('en-US').subject).toBe('You already have a My Family Pal account');
+    expect(accountExistsEmail('fr-FR').subject).toBe('You already have a My Family Pal account');
+    const sent: { input: Record<string, unknown> }[] = [];
+    await new SesAccountNotices('My Family Pal <no-reply@my-family-pal.com>', { send: async (c) => void sent.push(c as never) }).accountExists('ana@example.com', 'pt-BR');
+    expect(sent[0]?.input).toMatchObject({
+      FromEmailAddress: 'My Family Pal <no-reply@my-family-pal.com>',
+      Destination: { ToAddresses: ['ana@example.com'] },
+      Content: { Simple: { Subject: { Data: 'Você já tem uma conta no My Family Pal' } } },
+    });
   });
 
   it('(RF-IDF-SENHA-001) C10 recusa o domínio reservado das contas de teste', async () => {
@@ -79,10 +115,24 @@ describe('RF-IDF-SENHA-001: criar conta com e-mail e senha', () => {
     expect(refused.status).toBe(429);
     expect(codeOf(refused.body)).toContain('too-many-attempts');
     expect([...h.counter.hits.keys()].join(' ')).not.toContain('ana@example.com');
-    // Another e-mail and the next hour are counted apart.
+    // Another e-mail is counted apart, and an hour after the last request the e-mail can ask again.
     expect((await h.post('SignUpWithPassword', { ...body, email: 'rui@example.com' })).status).toBe(200);
-    h.clock.current = new Date(START.getTime() + 60 * 60 * 1000);
+    h.clock.current = new Date(START.getTime() + 2 * 60 * 60 * 1000);
     expect((await h.post('SignUpWithPassword', body)).status).toBe(200);
+  });
+
+  it('(RF-IDF-SENHA-006) C05 a hora é deslizante: 5 pedidos no fim de uma hora não liberam mais 5 no começo da seguinte', async () => {
+    const h = await harness();
+    const hour = 60 * 60 * 1000;
+    const top = Math.ceil(START.getTime() / hour) * hour;
+    h.clock.current = new Date(top - 60_000);
+    const body = { email: 'ana@example.com' };
+    for (let i = 0; i < MAX_CODE_REQUESTS_PER_HOUR; i += 1) expect((await h.post('RequestPasswordCode', body)).status).toBe(200);
+    h.clock.current = new Date(top + 60_000);
+    expect((await h.post('RequestPasswordCode', body)).status).toBe(429);
+    // Late in the next hour the previous one barely counts.
+    h.clock.current = new Date(top + 55 * 60_000);
+    expect((await h.post('RequestPasswordCode', body)).status).toBe(200);
   });
 });
 
@@ -272,8 +322,11 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
   it('fora de local/test exige o pool, o client e o id do segredo de assinatura, e lê a chave na partida', async () => {
     const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'prod' };
     expect(() => loadConfig(base)).toThrow(/SIGN_UP_KEY_SECRET_ID/);
-    const config = loadConfig({ ...base, USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' });
-    expect(config.passwordSignIn).toEqual({ accounts: 'cognito', userPoolId: 'pool', clientId: 'client', signingKey: '', signingKeySecretId: 'arn:signing' });
+    const pool = { USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' };
+    expect(() => loadConfig({ ...base, ...pool })).toThrow(/MAIL_FROM/);
+    const from = 'My Family Pal <no-reply@my-family-pal.com>';
+    const config = loadConfig({ ...base, ...pool, MAIL_FROM: from });
+    expect(config.passwordSignIn).toEqual({ accounts: 'cognito', userPoolId: 'pool', clientId: 'client', signingKey: '', signingKeySecretId: 'arn:signing', mailFrom: from });
     const loaded = await withSigningKey(config, async (id) => (id === 'arn:signing' ? 's'.repeat(64) : ''));
     expect(loaded.passwordSignIn.signingKey).toBe('s'.repeat(64));
     await expect(withSigningKey(config, async () => 'curta')).rejects.toThrow(/at least 32/);
@@ -370,7 +423,7 @@ describe('configuração e adaptador do pool (ADR-0071)', () => {
     expect(unconfirmed.sent[3]?.[1]).toMatchObject({ Username: 'ana@example.com', Password: GOOD });
     // Younger than 15 minutes: kept, so a sign-up right after the owner's never replaces it.
     const recent = await run('UNCONFIRMED', 5);
-    expect(recent.result).toBe('exists');
+    expect(recent.result).toBe('pending');
     expect(recent.sent.map(([name]) => name)).toEqual(['SignUpCommand', 'ListUsersCommand']);
     const confirmed = await run('CONFIRMED');
     expect(confirmed.result).toBe('exists');

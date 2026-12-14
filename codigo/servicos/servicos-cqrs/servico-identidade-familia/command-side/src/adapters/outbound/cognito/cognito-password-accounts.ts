@@ -81,7 +81,7 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     this.client = client;
   }
 
-  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists' | 'pending'> {
     if (await this.trySignUp(account)) return 'created';
     // An unconfirmed user of this e-mail never proved it owns the mailbox. Left in place, it would keep the e-mail
     // with someone else's password: the owner's sign-up would answer `exists`, and confirming that user with a resent
@@ -90,8 +90,10 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     const cutoff = this.now().getTime() - UNCONFIRMED_REPLACE_AFTER_MS;
     const natives = await this.nativeUsers(account.email);
     const unconfirmed = natives.filter((user) => user.UserStatus === 'UNCONFIRMED');
-    // A recent unconfirmed sign-up stays (and is answered as `exists`, with no hint on the screen).
-    if (unconfirmed.length === 0 || unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'exists';
+    // A confirmed password user, or none at all (a Google user, refused by the trigger): the account exists.
+    if (unconfirmed.length === 0 || natives.some((user) => user.UserStatus !== 'UNCONFIRMED')) return 'exists';
+    // A recent unconfirmed sign-up stays (no hint on the screen, and no "you already have an account" e-mail).
+    if (unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'pending';
     for (const user of unconfirmed) {
       await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }

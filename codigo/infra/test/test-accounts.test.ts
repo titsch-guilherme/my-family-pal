@@ -154,10 +154,9 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
   it('has no test account route, key, pool permission or purge', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
-    // The rules in prod: one existing schedule, plus the purge of unconfirmed password accounts (RN-IDF-SENHA-005);
-    // never the test account purge.
-    service.resourceCountIs('AWS::Events::Rule', 2);
-    expect(JSON.stringify(service.findResources('AWS::Events::Rule'))).not.toContain('test-account-purge');
+    // No purge schedule; the other rules of the service exist in every environment.
+    const ruleNames = Object.values(service.findResources('AWS::Events::Rule')).map((rule) => (rule as { Properties: { Name: string } }).Properties.Name);
+    expect(ruleNames).not.toContain('mfp-prod-identidade-familia-test-account-purge');
     // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
     expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
@@ -179,7 +178,7 @@ describe('web-app token handler (RF-IDF-AUTH-006)', () => {
     for (const name of ['dev', 'prod'] as const) {
       const { api, service } = synth(name);
       const keys = routeKeys(api);
-      for (const action of ['token', 'refresh', 'logout']) {
+      for (const action of ['token', 'refresh', 'logout', 'password']) {
         expect(keys).toContain(`POST /api/auth/v1/${action}`);
         api.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: `POST /api/auth/v1/${action}`, AuthorizationType: 'NONE' });
       }
@@ -306,5 +305,32 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
         PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]) },
       });
     });
+
+    it(`(RF-IDF-SENHA-001) ${name}: the command function sends the "you already have an account" e-mail only from the environment's domain`, () => {
+      const domain = name === 'prod' ? 'my-family-pal.com' : 'dev.my-family-pal.com';
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-command`).MAIL_FROM).toContain(`@${domain}>`);
+      const policies = JSON.stringify(service.findResources('AWS::IAM::Policy'));
+      expect(policies).toContain(`:identity/${domain}`);
+      expect(policies.match(/"ses:SendEmail"/g)).toHaveLength(1);
+    });
   }
+});
+
+describe('account erasure (RF-IDF-AUTH-010, cr01 IDF-001)', () => {
+  it('in every environment, UserAccountDeleted reaches a function that may only list and delete users of the pool', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      const { service } = synth(name);
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-accounterasure`)).toHaveProperty('USER_POOL_ID');
+      service.hasResourceProperties('AWS::Events::Rule', {
+        Name: `mfp-${name}-identidade-familia-account-erasure`,
+        EventPattern: { 'detail-type': [{ prefix: 'mfp.family.UserAccountDeleted.' }] },
+      });
+      service.hasResourceProperties('AWS::SQS::Queue', { QueueName: `mfp-${name}-identidade-familia-account-erasure-dlq` });
+      service.hasResourceProperties('AWS::IAM::Policy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminDeleteUser'] })]),
+        },
+      });
+    }
+  });
 });
