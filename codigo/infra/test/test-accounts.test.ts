@@ -293,5 +293,13 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
         PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
       });
     });
+
+    it(`(RF-IDF-SENHA-001) ${name}: the command function sends the "you already have an account" e-mail only from the environment's domain`, () => {
+      const domain = name === 'prod' ? 'my-family-pal.com' : 'dev.my-family-pal.com';
+      expect(variablesOf(service, `mfp-${name}-identidade-familia-command`).MAIL_FROM).toContain(`@${domain}>`);
+      const policies = JSON.stringify(service.findResources('AWS::IAM::Policy'));
+      expect(policies).toContain(`:identity/${domain}`);
+      expect(policies.match(/"ses:SendEmail"/g)).toHaveLength(1);
+    });
   }
 });

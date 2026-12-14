@@ -1,6 +1,6 @@
 // In-memory user pool for local runs and tests of e-mail and password sign-in (ADR-0067: never in a Lambda bundle).
 import { DomainError } from '@mfp/service-kit/errors';
-import type { CodeRequestCounter, NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
+import type { AccountNotices, CodeRequestCounter, NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
 
 interface Account {
   password: string;
@@ -17,7 +17,7 @@ export class MemoryPasswordAccounts implements PasswordAccounts {
   /** Code e-mails asked for, with the metadata the trigger would check. */
   readonly codeRequests: { kind: 'resend' | 'reset'; email: string; clientMetadata: Readonly<Record<string, string>> }[] = [];
 
-  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists' | 'pending'> {
     this.signUps.push(account);
     if (this.accounts.has(account.email)) return 'exists';
     this.accounts.set(account.email, { password: account.password, account, signedOut: 0 });
@@ -65,5 +65,13 @@ export class MemoryCodeRequestCounter implements CodeRequestCounter {
     const next = (this.hits.get(id) ?? 0) + 1;
     this.hits.set(id, next);
     return next;
+  }
+}
+
+export class MemoryAccountNotices implements AccountNotices {
+  readonly sent: { email: string; locale: string }[] = [];
+
+  async accountExists(email: string, locale: string): Promise<void> {
+    this.sent.push({ email, locale });
   }
 }

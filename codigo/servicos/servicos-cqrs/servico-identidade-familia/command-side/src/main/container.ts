@@ -5,7 +5,7 @@ import { createCommandHandlers, type CommandEnvelope, type CommandHandlers } fro
 import { createHmac } from 'node:crypto';
 import { createPasswordSignInHandlers, type PasswordSignInHandlers } from '../application/password-sign-in.ts';
 import { createTestAccountHandlers, type TestAccountHandlers } from '../application/test-accounts.ts';
-import type { CodeRequestCounter, PasswordAccounts, PasswordSignInFlag } from '../ports/password-accounts.ts';
+import type { AccountNotices, CodeRequestCounter, PasswordAccounts, PasswordSignInFlag } from '../ports/password-accounts.ts';
 import type { TestAccountDirectory, TestAccountFlag } from '../ports/test-accounts.ts';
 import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { fieldCipherSealer } from '../adapters/outbound/crypto/invite-token-sealer.ts';
@@ -37,6 +37,7 @@ export interface Overrides {
   readonly testAccountFlag?: TestAccountFlag;
   readonly passwordAccounts?: PasswordAccounts;
   readonly codeRequestCounter?: CodeRequestCounter;
+  readonly accountNotices?: AccountNotices;
   readonly passwordSignInFlag?: PasswordSignInFlag;
 }
 
@@ -167,6 +168,12 @@ const passwordSignIn = async (config: Config, overrides: Overrides, clock: Clock
     const { CognitoPasswordAccounts } = await import('../adapters/outbound/cognito/cognito-password-accounts.ts');
     accounts = new CognitoPasswordAccounts(config.passwordSignIn.userPoolId as string, config.passwordSignIn.clientId as string);
   }
+  let notices = overrides.accountNotices;
+  if (!notices) {
+    if (!config.passwordSignIn.mailFrom) throw new Error(`Account notices need MAIL_FROM: ${AWS}`);
+    const { SesAccountNotices } = await import('../adapters/outbound/ses/ses-account-notices.ts');
+    notices = new SesAccountNotices(config.passwordSignIn.mailFrom);
+  }
   let enabled = overrides.passwordSignInFlag;
   if (!enabled) {
     const flags = flagsOf();
@@ -177,6 +184,7 @@ const passwordSignIn = async (config: Config, overrides: Overrides, clock: Clock
     accounts,
     enabled,
     counter,
+    notices,
     clock,
     sign: async (payload) => {
       // Functions that never sign (the test account purge) do not read the key; an unread key never signs.
