@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T21:16:09. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T21:19:04. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**8 de 54 RFs prontos para desenvolvimento (14.8%)**; 47 artefatos bloqueando.
+**53 de 54 RFs prontos para desenvolvimento (98.1%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,16 +33,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T21:16:09. Não edite �
 
 Principais bloqueios:
 
-- Casos de teste de RF-IDF-AUTH-001 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-002 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-003 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-004 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-005 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-006 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-007 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-008 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-009 — alterados depois da aprovação (1 RF)
-- Casos de teste de RF-IDF-AUTH-010 — alterados depois da aprovação (1 RF)
+- Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -56,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r22](revisoes/2026-12-13-r22/) | 2026-12-13 | 2026-12-13 | Guilherme | 46 | 0 | 0 |
 | [2026-12-13-r20](revisoes/2026-12-13-r20/) | 2026-12-13 | 2026-12-13 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r19](revisoes/2026-12-13-r19/) | 2026-12-13 | 2026-12-13 | Guilherme | 54 | 0 | 0 |
 | [2026-12-13-r17](revisoes/2026-12-13-r17/) | 2026-12-13 | 2026-12-13 | — | 8 | 0 | 0 |
