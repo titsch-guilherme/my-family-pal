@@ -328,11 +328,6 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     private val content get() = (state.value as? Load.Ready)?.value
     private val familyId get() = content?.data?.viewer?.familyId
 
-    private companion object {
-        const val NOT_FOUND_RETRIES = 4
-        const val NOT_FOUND_RETRY_DELAY_MS = 700L
-    }
-
     fun rename(name: String, onDone: () -> Unit) {
         val c = content ?: return
         // RF-IDF-MEMBRO-009: the new name shows at once, even while the projection still holds the old one
@@ -447,6 +442,8 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     companion object {
         const val REAUTH = "reauthentication-required"
+        private const val NOT_FOUND_RETRIES = 4
+        private const val NOT_FOUND_RETRY_DELAY_MS = 700L
     }
 }
 
