@@ -17,9 +17,9 @@ Requisito: [RF-APP-DADOS-006](../../../../01-requisitos-funcionais/00-compartilh
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-Sem tela.
+[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Skeleton, Snackbar, TabBar, TopBar
