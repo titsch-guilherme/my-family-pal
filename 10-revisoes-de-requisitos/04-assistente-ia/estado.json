@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-14T08:40:08",
+  "atualizado": "2026-12-14T08:40:55",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -1152,14 +1152,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "982856a1613fa2d4"
+        },
+        {
+          "rodada": "2026-12-14-r06",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "97405f67ce55078e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r05",
+      "rodada": "2026-12-14-r06",
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "982856a1613fa2d4"
+      "hash": "97405f67ce55078e"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -3225,20 +3233,6 @@
       "aprovados": 50,
       "rejeitados": 0,
       "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-14-r05",
-      "gerada_em": "2026-12-14T07:48:26",
-      "itens": 185,
-      "registrada_em": "2026-12-14T08:40:07",
-      "revisor": "Guilherme",
-      "aprovados": 3,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-14T08:40:07",
-        "confirmado_por": "Guilherme, chat do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggy8zD9jgzYJk1Tp98dGrCGZP), 2026-12-14 13:39 UTC"
-      }
     }
   ],
   "auditorias": [
@@ -3263,7 +3257,7 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T08:40:08",
+      "gerado_em": "2026-12-14T08:40:55",
       "total_rf": 50,
       "prontos": 50,
       "percentual": 100.0,
@@ -3274,7 +3268,7 @@
         "PQ": 25,
         "RF": 50,
         "CAP": 8,
-        "ART": 3,
+        "ART": 2,
         "CT": 50,
         "TELA": 3,
         "COMP": 22,

@@ -3,7 +3,7 @@
   "titulo": "04-assistente-ia",
   "sigla": "IA",
   "data": "2026-12-14",
-  "gerado_em": "2026-12-14T08:40:08",
+  "gerado_em": "2026-12-14T08:40:55",
   "total_rf": 50,
   "prontos": 50,
   "percentual": 100.0,
@@ -6495,11 +6495,12 @@
     },
     "ART": {
       "total": 3,
-      "aprovado": 3,
-      "em_revisao": 0,
+      "aprovado": 2,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3
+      "rev_aprovado": 2,
+      "invalidado": 1
     },
     "CT": {
       "total": 50,
@@ -6584,6 +6585,15 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
+    },
+    {
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r26",
+      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
@@ -6631,7 +6641,7 @@
     "RF:RF-IA-FERRAMENTAS-004": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-005": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-006": "aprovado na rodada 2026-12-13-r02",
-    "CAP:catalogo-de-ferramentas": "aprovado na rodada 2026-12-14-r05",
+    "CAP:catalogo-de-ferramentas": "aprovado na rodada 2026-12-14-r06",
     "RF:RF-IA-LIMITES-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-003": "aprovado na rodada 2026-12-13-r02",
@@ -6673,7 +6683,6 @@
     "RF:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r02",
     "CAP:registro-alimentar": "aprovado na rodada 2026-12-13-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-12-r09 de 03-saude-e-exercicios",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r26 de 01-identidade-e-familia",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13 de 01-identidade-e-familia",
     "CT:RF-IA-TREINO-001": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-TREINO-002": "aprovado na rodada 2026-12-13-r04",

@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-SAU
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `servico-saude` — 03-saude-e-exercicios
@@ -30,11 +30,11 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/servico-saude.md) | implementada | pronta |  |
 | 10 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/servico-saude.md) | implementada | pronta |  |
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/servico-saude.md) | implementada | pronta |  |
-| 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/servico-saude.md) | implementada | pronta |  |
+| 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/servico-saude.md) | a atualizar | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/servico-saude.md) | implementada | pronta |  |
 | 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/servico-saude.md) | implementada | pronta |  |
 | 15 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | [spec](../treinos/RF-SAU-TREINO-009/servico-saude.md) | implementada | pronta |  |
-| 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/servico-saude.md) | implementada | pronta |  |
+| 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/servico-saude.md) | a atualizar | pronta |  |
 | 17 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/servico-saude.md) | implementada | pronta |  |
 | 18 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/servico-saude.md) | implementada | pronta |  |
 | 19 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/servico-saude.md) | implementada | pronta |  |

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-14-r17",
+  "gerado_em": "2026-12-14T08:04:06",
+  "exportado_em": "2026-12-14T13:23:33Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 13:23 UTC (\"Pode aprovar\", resposta à mensagem que listava as rodadas 03 r17, 04 r06 e 07 r08).",
+  "itens": {
+    "CAP:treinos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "05203a04dc2e9bd7",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    }
+  }
+}

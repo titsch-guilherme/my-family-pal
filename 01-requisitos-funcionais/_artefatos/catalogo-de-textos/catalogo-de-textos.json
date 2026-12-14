@@ -4510,6 +4510,22 @@
         "web:home"
       ]
     },
+    "data.refreshFailedShowing": {
+      "en-US": "Couldn't refresh, showing data from {time}",
+      "pt-BR": "Não foi possível atualizar, mostrando dados de {time}",
+      "parametros": [
+        "time"
+      ],
+      "nota": "Banner e anúncio quando a atualização pedida falha com dados na tela (servidor fora, erro 5xx, rede sem internet); APP-P-10, CMP-003 do cr01. Some na próxima atualização que der certo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
     "data.offlinePull": {
       "en-US": "Offline. Data is from {time}",
       "pt-BR": "Sem conexão. Os dados são de {time}",

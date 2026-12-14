@@ -1,8 +1,8 @@
 {
   "formato": "mfp-revisao-backlog/1",
   "rodada": "2026-12-14-pedidos",
-  "gerado_em": "2026-12-14T12:17:15Z",
-  "commit": "d4a3490ecbb6ebd264f03b3d26e9a21540406221",
+  "gerado_em": "2026-12-14T13:11:26Z",
+  "commit": "9a41ab0a4803990638f196424672676cdc3ca12c",
   "itens": [
     {
       "grupo": "PROD",
@@ -27,6 +27,27 @@
     },
     {
       "grupo": "PROD",
+      "id": "BL-APP-NAV-01",
+      "titulo": "O aviso de cookies não pode cobrir a navegação do web-app",
+      "modulo": "00-compartilhado (capacidade navegacao-principal)",
+      "origem": "Achado do E2E caixa preta no web-app (2026-12-14)",
+      "data": "2026-12-14",
+      "descricao": "**O aviso de cookies não pode cobrir a navegação do web-app:** na gaveta lateral do web, o aviso de cookies cobre o pé da gaveta. Quando Alimentação abre as suas quatro seções, \"Família\" desce para esse pé, e a pessoa só consegue tocar no destino depois de responder ao aviso. Todos os destinos e seções da gaveta (`RF-APP-NAV-001`, `-002`, `-007`) precisam continuar alcançáveis com o aviso aberto: o aviso reserva o próprio espaço (a gaveta encolhe ou rola acima dele) ou fica fora da área da navegação, nos quatro tamanhos de tela. Relaciona o aviso de consentimento (`RF-LND-COOKIES-001`, EP-20) com a navegação principal",
+      "estado": "proposto",
+      "estado_texto": "proposto; entra na próxima rodada do módulo 00",
+      "links": [
+        [
+          "08-governanca/backlog/README.md",
+          457
+        ]
+      ],
+      "criterio": "",
+      "notas": [],
+      "chave": "BKL:BL-APP-NAV-01",
+      "hash": "93771c6291bb982b"
+    },
+    {
+      "grupo": "PROD",
       "id": "BL-IDF-UNIDADES-01",
       "titulo": "Configuração das unidades de medida do membro",
       "modulo": "01-identidade-e-familia (capacidade cadastro-de-membros), com impacto em 02, 03 e 05",
@@ -38,7 +59,7 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          457
+          458
         ]
       ],
       "criterio": "",
@@ -59,7 +80,7 @@
       "links": [
         [
           "08-governanca/backlog/README.md",
-          458
+          459
         ]
       ],
       "criterio": "",

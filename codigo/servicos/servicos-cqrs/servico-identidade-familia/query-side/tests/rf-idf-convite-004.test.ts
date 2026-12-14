@@ -68,7 +68,7 @@ describe('RF-IDF-CONVITE-004 Convite depois de instalar, outro ambiente e navega
 
   it('[RF-IDF-CONVITE-004] C05 App de outro ambiente instalado: the link uses the environment domain and another environment does not know the invite', async () => {
     const { loadConfig } = await import('../../command-side/src/main/config.ts');
-    const aws = { TABLE_NAME: 'mfp-x-family-write', INVITE_TOKEN_KMS_KEY_ID: 'alias/x', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing' };
+    const aws = { TABLE_NAME: 'mfp-x-family-write', INVITE_TOKEN_KMS_KEY_ID: 'alias/x', USER_POOL_ID: 'pool', PASSWORD_APP_CLIENT_ID: 'client', SIGN_UP_KEY_SECRET_ID: 'arn:signing', MAIL_FROM: 'My Family Pal <no-reply@example.com>' };
     expect(loadConfig({ ...aws, SERVICE_ENV: 'dev' }).inviteBaseUrl).toBe('https://dev.my-family-pal.com');
     expect(loadConfig({ ...aws, SERVICE_ENV: 'prod' }).inviteBaseUrl).toBe('https://my-family-pal.com');
 

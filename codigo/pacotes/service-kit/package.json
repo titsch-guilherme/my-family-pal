@@ -11,7 +11,8 @@
     "./authz": "./src/authz.ts",
     "./crypto": "./src/field-cipher.ts",
     "./flags": "./src/flags.ts",
-    "./local": "./src/local/index.ts"
+    "./local": "./src/local/index.ts",
+    "./secrets": "./src/secrets.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -20,6 +21,7 @@
   "dependencies": {
     "@aws-sdk/client-appconfigdata": "3.1185.0",
     "@aws-sdk/client-kms": "3.1185.0",
+    "@aws-sdk/client-secrets-manager": "3.1185.0",
     "@mfp/contracts": "workspace:*",
     "fastify": "5.12.8",
     "pino": "10.4.0"

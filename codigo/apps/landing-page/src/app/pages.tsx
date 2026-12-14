@@ -22,6 +22,8 @@ export interface PageDefinition {
   readonly description: string;
   /** Out of the sitemap and `noindex` (no content of their own, or personal links). */
   readonly noindex?: boolean;
+  /** A personal link from an email (token in the fragment): never redirected by the saved language. */
+  readonly personalLink?: boolean;
   /** Same page in each language (hreflang); `null` on reserved addresses and on the 404. */
   readonly alternates: Readonly<Record<SiteLocale, string>> | null;
   /** Path sent to analytics: never a token (`/invite/:token`). */
@@ -56,7 +58,7 @@ function localizedPages(locale: SiteLocale): PageDefinition[] {
       staticLocation: path,
       title: meta[id].title,
       description: meta[id].description,
-      ...(NOINDEX.has(id) ? { noindex: true } : {}),
+      ...(NOINDEX.has(id) ? { noindex: true, personalLink: true } : {}),
       alternates: alternatesOf(PAGE_PATHS[id]),
       analyticsPath: path,
       Component: COMPONENTS[id],

@@ -3,7 +3,7 @@
 // EventBridge Pipe -> bus) and the command/query routes (ADR-0018). Every resource is created directly in the given
 // stack, under the construct ids the identity stack always used, so moving code here changes no logical id. Every
 // function has X-Ray active tracing and every service gets the same minimum alarms (ADR-0011, alertas-e-slos §2).
-import { Duration, RemovalPolicy, type Stack } from 'aws-cdk-lib';
+import { Duration, type Stack } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
@@ -16,10 +16,13 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as pipes from 'aws-cdk-lib/aws-pipes';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { pseudonymSecretName } from '../data-stack.ts';
 import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
+import { retainInProd } from '../removal.ts';
 
 /** `source` of the events a service publishes on the bus (the Pipe sets it; the CloudEvent carries the same value). */
 export const eventSource = (service: string): string => `mfp/servico-${service}`;
@@ -52,9 +55,40 @@ export const serviceFunctions =
       logGroup: new logs.LogGroup(scope, `${name}Logs`, {
         logGroupName: `/aws/lambda/${prefix}-${name.toLowerCase()}`,
         retention: config.observability.logRetentionDays,
-        removalPolicy: RemovalPolicy.DESTROY,
+        removalPolicy: retainInProd(config),
       }),
     });
+
+export interface PseudonymSecretAccess {
+  /** Only the secret's name (`PSEUDONYM_SECRET_ID`): the function reads the value at the cold start. */
+  readonly variables: Readonly<Record<string, string>>;
+  /** Lets a function read the secret, decrypting with the environment key only through Secrets Manager. */
+  readonly grantRead: (fn: lambda.IFunction) => void;
+}
+
+/**
+ * HMAC key of `actor_hash`/`family_hash` (secret created by `mfp-<env>-data`). Only its name goes into the Lambda
+ * configuration and the service reads the value at the cold start (`resolveSecretVariables` of the service kit): a
+ * resolved value would sit in the function's variables, readable by anyone with `lambda:GetFunctionConfiguration`
+ * (TRV-009). The HTTP apps and the workers refuse to start in prod without it.
+ */
+export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.IKey): PseudonymSecretAccess => {
+  const name = pseudonymSecretName(config.name);
+  const secret = secretsmanager.Secret.fromSecretNameV2(scope, 'PseudonymSecret', name);
+  return {
+    variables: { PSEUDONYM_SECRET_ID: name },
+    grantRead: (fn) => {
+      secret.grantRead(fn);
+      fn.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['kms:Decrypt'],
+          resources: [key.keyArn],
+          conditions: { StringEquals: { 'kms:ViaService': `secretsmanager.${scope.region}.amazonaws.com` } },
+        }),
+      );
+    },
+  };
+};
 
 /** Projector queue with its DLQ (5 receives, 14 days) feeding the projector function with partial batch failures. */
 export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): { queue: sqs.Queue; dlq: sqs.Queue } => {
@@ -62,11 +96,13 @@ export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.F
     queueName: `${prefix}-projector-dlq`,
     retentionPeriod: Duration.days(14),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
   });
   const queue = new sqs.Queue(scope, 'ProjectorQueue', {
     queueName: `${prefix}-projector`,
     visibilityTimeout: Duration.seconds(180),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
+    enforceSSL: true,
     deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
   });
   projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
@@ -108,7 +144,7 @@ export const outboxRelay = (
     logGroup: new logs.LogGroup(scope, 'OutboxEnricherLogs', {
       logGroupName: `/aws/lambda/${prefix}-outbox-enricher`,
       retention: config.observability.logRetentionDays,
-      removalPolicy: RemovalPolicy.DESTROY,
+      removalPolicy: retainInProd(config),
     }),
   });
   // Records the Pipe still cannot deliver after its retries land here instead of being dropped: a lost outbox record
@@ -133,6 +169,8 @@ export const outboxRelay = (
     source: streamArn,
     sourceParameters: {
       dynamoDbStreamParameters: {
+        // A replaced pipe skips what was written while it did not exist (TRV-007): see the outbox runbook in
+        // 07-devops/operacao. TRIM_HORIZON would resend 24 h of events instead.
         startingPosition: 'LATEST',
         batchSize: 10,
         maximumRetryAttempts: 10,

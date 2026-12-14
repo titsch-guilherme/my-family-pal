@@ -95,6 +95,34 @@ describe('web-app modules per environment', () => {
     expect(webAppConfigRemotes(outdir)).toEqual(['account', 'family', 'home', 'workouts', 'goals']);
   });
 
+  it('removes from the site the files of a module hidden after it was published (TRV-006)', () => {
+    const resources = (JSON.parse(previewTemplate(synthPreview('prod'), 'prod')) as { Resources: Record<string, { Type: string; Properties: Record<string, unknown> }> }).Resources;
+    const prune = Object.entries(resources).find(([logical, r]) => r.Type === 'Custom::CDKBucketDeployment' && logical.startsWith('RemotesPrune'))?.[1];
+    expect(prune?.Properties).toMatchObject({
+      DestinationBucketKeyPrefix: 'site/app/remotes/',
+      Prune: true,
+      Exclude: ['account/*', 'family/*', 'home/*', 'workouts/*', 'goals/*'],
+    });
+  });
+
+  it('refuses prod with credentials of another account (TRV-005)', () => {
+    const base = { ...prod, account: '555555555555', apexZone: { name: 'x', writerRoleArn: 'arn:aws:iam::333333333333:role/x' } };
+    const saved = { account: process.env.CDK_DEFAULT_ACCOUNT, placeholders: process.env.MFP_PLACEHOLDER_IDS };
+    try {
+      // Placeholder ids never match real credentials, so the check runs only with the real ones.
+      delete process.env.MFP_PLACEHOLDER_IDS;
+      process.env.CDK_DEFAULT_ACCOUNT = '444444444444';
+      expect(() => validate(base)).toThrow(/another AWS account/);
+      process.env.CDK_DEFAULT_ACCOUNT = '555555555555';
+      expect(() => validate(base)).not.toThrow();
+    } finally {
+      for (const [key, value] of [['CDK_DEFAULT_ACCOUNT', saved.account], ['MFP_PLACEHOLDER_IDS', saved.placeholders]] as const) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
+  });
+
   it('publishes in dev every module', () => {
     const outdir = synthPreview('dev');
     expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual(shownInDev());
