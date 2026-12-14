@@ -148,10 +148,13 @@ export {
   type StepProgressProps,
 } from './health.tsx';
 export {
+  ASSISTIVE_ONLY,
   DataStatus,
   PullToRefresh,
   RefreshIcon,
   formatDataTime,
+  isWaitingForNetwork,
+  refetchSucceeded,
   useOnlineStatus,
   useScreenRefresh,
   type DataStatusProps,

@@ -10,7 +10,7 @@ export function GetAppCta({ placement, showNote = false }: { readonly placement:
   const site = useSite();
   // Pre-rendered HTML has no device: it shows the computer options and adapts after hydration.
   const [platform, setPlatform] = useState<Platform>('other');
-  useEffect(() => setPlatform(detectPlatform(globalThis.navigator?.userAgent)), []);
+  useEffect(() => setPlatform(detectPlatform(globalThis.navigator?.userAgent, globalThis.navigator?.maxTouchPoints)), []);
 
   if (site.mode === 'waitlist') return <>{site.renderWaitlist(placement)}</>;
 

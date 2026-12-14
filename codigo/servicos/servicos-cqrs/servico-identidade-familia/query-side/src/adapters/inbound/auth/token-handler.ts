@@ -7,6 +7,7 @@
 //   POST /api/auth/v1/token    { code, codeVerifier, redirectUri } -> exchanges the code, sets the cookie
 //   POST /api/auth/v1/refresh  (cookie)                            -> new access/ID tokens
 //   POST /api/auth/v1/logout   (cookie)                            -> revokes the refresh token, clears the cookie
+//   POST /api/auth/v1/password { email, password }                 -> password sign-in (ADR-0071), sets the cookie
 //   POST /api/auth/v1/session  { refreshToken }                    -> only where E2E test accounts exist (ADR-0066)
 //
 // CSRF: SameSite=Strict cookie, plus the `x-mfp-auth` header (not in the CORS allow list, so a cross-site page cannot
@@ -30,6 +31,11 @@ export interface CognitoTokens {
   exchangeCode(input: { code: string; codeVerifier: string; redirectUri: string }): Promise<TokenSet>;
   refresh(refreshToken: string): Promise<TokenSet>;
   revoke(refreshToken: string): Promise<void>;
+  /**
+   * `InitiateAuth` USER_PASSWORD_AUTH with the web-app client (ADR-0071). Throws an `Error` named after the Cognito
+   * exception (`NotAuthorizedException`, `UserNotConfirmedException`, `UserLambdaValidationException`...).
+   */
+  signInWithPassword(email: string, password: string): Promise<TokenSet>;
 }
 
 export interface TokenHandlerOptions {
@@ -81,6 +87,23 @@ export function readCookie(event: HttpEvent): string | null {
   }
   return null;
 }
+
+/**
+ * RN-IDF-SENHA-008: a wrong password and an unknown e-mail answer the same. A correct password of an account still
+ * waiting for its code says so (the screen offers the code, RF-IDF-SENHA-002). The pre authentication trigger refuses
+ * every password sign-in while the flag is off (RN-IDF-SENHA-011).
+ */
+const passwordError = (failure: unknown): HttpResult => {
+  const name = failure instanceof Error ? failure.name : '';
+  const message = failure instanceof Error ? failure.message : '';
+  if (name === 'UserNotConfirmedException') return error(403, 'not-confirmed');
+  if (name === 'UserLambdaValidationException') return error(403, /disabled/i.test(message) ? 'password-sign-in-disabled' : 'forbidden');
+  if (name === 'LimitExceededException' || name === 'TooManyRequestsException' || /attempts exceeded/i.test(message)) return error(429, 'too-many-attempts');
+  if (name === 'NotAuthorizedException' || name === 'UserNotFoundException' || name === 'PasswordResetRequiredException' || name === 'no-tokens') {
+    return error(401, 'incorrect-credentials');
+  }
+  return error(502, 'sign-in-failed');
+};
 
 function header(event: HttpEvent, name: string): string | undefined {
   const headers = event.headers ?? {};
@@ -149,6 +172,22 @@ export function createTokenHandler(options: TokenHandlerOptions) {
         const refreshToken = readCookie(event);
         if (refreshToken) await options.cognito.revoke(refreshToken).catch(() => undefined);
         return json(200, {}, [clearCookie()]);
+      }
+      case 'password': {
+        // IDF-012 (cr01): the password sign-in of the web-app goes through here, like the Google code exchange, so the
+        // refresh token lands in the HttpOnly cookie in every environment and the browser never sees it.
+        const body = parseBody(event);
+        const email = body?.['email'];
+        const password = body?.['password'];
+        if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password || email.length > 254 || password.length > 256) {
+          return error(400, 'invalid-request');
+        }
+        try {
+          const tokens = await options.cognito.signInWithPassword(email.trim().toLowerCase(), password);
+          return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
+        } catch (failure) {
+          return passwordError(failure);
+        }
       }
       case 'session': {
         if (!options.allowSessionImport) return error(404, 'not-found');

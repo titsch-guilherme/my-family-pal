@@ -11,7 +11,7 @@ import { loadConfig } from '../src/main/config.ts';
 import { LOCAL_WAITLIST_SECRET } from '../src/main/local.ts';
 import { resolveSecrets } from '../src/main/secrets.ts';
 import { workerFor } from '../src/main/worker.ts';
-import { JOIN, START, makeApp, testConfig } from './helpers.ts';
+import { JOIN, START, makeApp, testConfig, tokenFrom } from './helpers.ts';
 
 const keys = createHmacTokenKeys(LOCAL_WAITLIST_SECRET);
 const silent = workerFor({ ...testConfig, logLevel: 'silent' }, 'test');
@@ -226,5 +226,22 @@ describe('alteração concorrente (DEC-335)', () => {
     };
     expect((await post('JoinWaitlist', JOIN)).statusCode).toBe(200);
     expect(calls).toBe(2);
+  });
+
+  it('cr01 LND-008: LeaveWaitlist cancelled by a concurrent change tries again and keeps the uniform answer', async () => {
+    const { post, mailer, entries, deliverEmails } = await makeApp();
+    await post('JoinWaitlist', JOIN);
+    await deliverEmails();
+    const token = tokenFrom(mailer.sent[0]?.text ?? '', 'leave');
+    const remove = entries.remove.bind(entries);
+    let calls = 0;
+    entries.remove = (commit) => {
+      calls += 1;
+      return calls === 1 ? Promise.reject(new ConcurrentChangeError()) : remove(commit);
+    };
+    expect((await post('LeaveWaitlist', { token })).statusCode).toBe(200);
+    expect(calls).toBe(2);
+    expect(await entries.findByEmailHash(keys.hashEmail('ana@example.com'))).toBeUndefined();
+    expect(entries.outbox.at(-1)?.type).toBe('WaitlistEntryRemoved');
   });
 });

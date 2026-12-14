@@ -3,7 +3,7 @@ id: REV-IA-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/04-assistente-ia/estado.json]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Correções mecânicas — 04-assistente-ia
@@ -14,3 +14,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 |---|---|---|---|---|---|
 | 2026-12-13 | Tela assistente-ia/AcoesDoAssistente | DIV-088 | DEC-003: vale o RF aprovado | RF-IA-LIMITES-013 mudou só o rótulo da linha escrita pela ferramenta (observado em uso, ADR-0053); a tela não muda | `53c5f035` → `53c5f035` |
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-089 | DEC-122: textos do 03 (r13) e de dependentes do 01 (r11, r12, r15) já aprovados; nenhuma chave do 04 mudou | — | `d39e5cf5` → `a735f85b` |
+| 2026-12-14 | Artefato ART-DADOS-EXEMPLO | DIV-154 | DEC-435: RN-IA-LIMITES-007 e IA-P-19 já decidem o prazo do cartão pendente | 17 cartões pendentes dos dados de exemplo do 04 ganharam expiresAt (createdAt + 5 min na confirmação, + 30 min na proposta) | `731b892c` → `01ce53f4` |
