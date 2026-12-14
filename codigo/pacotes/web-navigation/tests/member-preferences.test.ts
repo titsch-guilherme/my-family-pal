@@ -1,0 +1,207 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  applyUpdate,
+  configureMemberPreferences,
+  getMemberPreferences,
+  retryMemberPreferences,
+  updateMemberPreferences,
+  type PreferencesBackend,
+  type PreferencesUpdate,
+} from '../src/index.ts';
+
+const at = (m: number) => new Date(Date.UTC(2026, 11, 8, 12, m));
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+const fakeBackend = (remote = { dismissedNotices: [] as { key: string; dismissedAt: string }[] }) => {
+  const saved: PreferencesUpdate[] = [];
+  let online = true;
+  const backend: PreferencesBackend = {
+    load: async () => remote,
+    save: async (u) => {
+      if (!online) throw new Error('offline');
+      saved.push(u);
+    },
+  };
+  return { backend, saved, setOnline: (v: boolean) => (online = v) };
+};
+
+afterEach(() => configureMemberPreferences(null));
+
+describe('ADR-0070 preferências do membro no web-app', () => {
+  it('[RF-INI-ATALHO-002] a escolha vale na hora e é enviada ao serviço', async () => {
+    const f = fakeBackend();
+    configureMemberPreferences(f.backend, { now: () => at(1) });
+    await tick();
+    updateMemberPreferences({ homeShortcuts: ['nutrition/recipes', 'health/measurements'] });
+    expect(getMemberPreferences().preferences.homeShortcuts?.value).toEqual(['nutrition/recipes', 'health/measurements']);
+    await tick();
+    expect(f.saved).toEqual([{ homeShortcuts: { value: ['nutrition/recipes', 'health/measurements'], updatedAt: at(1).toISOString() } }]);
+    expect(getMemberPreferences().pending).toBe(false);
+  });
+
+  it('[RF-INI-RESUMO-007] C04 sem conexão a dispensa vale na aba e é enviada quando a conexão volta', async () => {
+    const f = fakeBackend();
+    configureMemberPreferences(f.backend, { now: () => at(2) });
+    await tick();
+    f.setOnline(false);
+    updateMemberPreferences({ dismissNotice: 'failed-invite:01ANA' });
+    await tick();
+    expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:01ANA']);
+    expect(getMemberPreferences().pending).toBe(true);
+    f.setOnline(true);
+    await retryMemberPreferences();
+    expect(f.saved.at(-1)?.notices).toEqual([{ key: 'failed-invite:01ANA', dismissed: true, updatedAt: at(2).toISOString() }]);
+    expect(getMemberPreferences().pending).toBe(false);
+  });
+
+  it('[RF-INI-PASSOS-003] vale a mais recente por campo ao ler o serviço', async () => {
+    const remote = {
+      firstStepsDismissed: { value: true, updatedAt: at(5).toISOString() },
+      homeShortcuts: { value: ['assistant'], updatedAt: at(1).toISOString() },
+      dismissedNotices: [],
+    };
+    const f = fakeBackend(remote);
+    const load = vi.spyOn(f.backend, 'load');
+    configureMemberPreferences(f.backend, { now: () => at(3) });
+    updateMemberPreferences({ homeShortcuts: ['family'] });
+    await tick();
+    await tick();
+    expect(load).toHaveBeenCalled();
+    const p = getMemberPreferences().preferences;
+    expect(p.firstStepsDismissed?.value).toBe(true);
+    expect(p.homeShortcuts?.value).toEqual(['family']);
+  });
+
+  it('desfazer uma dispensa mais antiga não apaga uma dispensa mais nova', () => {
+    const base = { dismissedNotices: [{ key: 'no-menu:2026-12-14', dismissedAt: at(5).toISOString() }] };
+    const next = applyUpdate(base, { notices: [{ key: 'no-menu:2026-12-14', dismissed: false, updatedAt: at(4).toISOString() }] });
+    expect(next.dismissedNotices).toHaveLength(1);
+  });
+
+  it('sair da conta esquece as preferências', async () => {
+    const f = fakeBackend();
+    configureMemberPreferences(f.backend, { now: () => at(1) });
+    updateMemberPreferences({ firstStepsDismissed: true });
+    configureMemberPreferences(null);
+    expect(getMemberPreferences().preferences).toEqual({ dismissedNotices: [] });
+  });
+
+  it('[RF-INI-RESUMO-002] C05 um aviso dispensado durante o envio não volta com a leitura do serviço', async () => {
+    let release: () => void = () => undefined;
+    const backend: PreferencesBackend = {
+      load: async () => ({ dismissedNotices: [] }),
+      save: () => new Promise<void>((r) => (release = r)),
+    };
+    configureMemberPreferences(backend, { now: () => at(5) });
+    await tick();
+    updateMemberPreferences({ dismissNotice: 'failed-invite:I-ANA' });
+    await tick();
+    const { refreshMemberPreferences } = await import('../src/index.ts');
+    await refreshMemberPreferences(); // the service does not have it yet
+    expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:I-ANA']);
+    release();
+    await tick();
+  });
+
+  it('[RF-APP-NAV-010] C08 ao trocar de conta, o que esperava envio não vai com a sessão da outra', async () => {
+    const a = fakeBackend();
+    const b = fakeBackend();
+    configureMemberPreferences(a.backend, { now: () => at(6) });
+    await tick();
+    a.setOnline(false);
+    updateMemberPreferences({ homeShortcuts: ['assistant'] });
+    await tick();
+    configureMemberPreferences(b.backend); // straight to another account
+    await tick();
+    await retryMemberPreferences();
+    expect(b.saved).toEqual([]);
+    expect(getMemberPreferences().preferences.homeShortcuts).toBeUndefined();
+  });
+
+  describe('mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01)', () => {
+    const memoryStorage = () => {
+      const data = new Map<string, string>();
+      return {
+        data,
+        getItem: (k: string) => data.get(k) ?? null,
+        setItem: (k: string, v: string) => void data.set(k, v),
+        removeItem: (k: string) => void data.delete(k),
+      };
+    };
+
+    it('[RF-APP-NAV-010] C01 recarregar logo depois de salvar mantém a nova ordem e a reenvia', async () => {
+      const storage = memoryStorage();
+      // The service has not answered yet when the page reloads.
+      const slow: PreferencesBackend = { load: async () => ({ dismissedNotices: [] }), save: () => new Promise<void>(() => undefined) };
+      configureMemberPreferences(slow, { now: () => at(3), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'family', 'health'] });
+      expect(storage.data.has('mfp.preferences.pending.u-1')).toBe(true);
+      // The reloaded page: a new connection for the same member reads what waited on the device.
+      const f = fakeBackend();
+      configureMemberPreferences(f.backend, { member: 'u-1', storage });
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+      await tick();
+      await tick();
+      expect(f.saved.at(-1)?.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+      expect(storage.data.has('mfp.preferences.pending.u-1')).toBe(false);
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family', 'health']);
+    });
+
+    it('[RF-APP-NAV-010] C01 sair da conta apaga do aparelho o que não foi enviado', async () => {
+      const storage = memoryStorage();
+      const f = fakeBackend();
+      f.setOnline(false);
+      configureMemberPreferences(f.backend, { now: () => at(3), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'health'] });
+      configureMemberPreferences(null);
+      expect(storage.data.size).toBe(0);
+    });
+
+    it('[RF-APP-NAV-010] C01 a mudança fica guardada até o serviço aceitar, só para o mesmo membro', async () => {
+      const storage = memoryStorage();
+      const f = fakeBackend();
+      f.setOnline(false);
+      configureMemberPreferences(f.backend, { now: () => at(4), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'health'] });
+      await tick();
+      expect(JSON.parse(storage.data.get('mfp.preferences.pending.u-1') ?? '{}').navigationOrder.value).toEqual(['home', 'health']);
+      // Another member on the same device does not see it.
+      const other = fakeBackend();
+      configureMemberPreferences(other.backend, { member: 'u-2', storage });
+      expect(getMemberPreferences().preferences.navigationOrder).toBeUndefined();
+      await tick();
+      expect(other.saved).toEqual([]);
+    });
+
+    it('[RF-APP-NAV-010] C01 falha do serviço com conexão é reenviada sozinha, esperando mais a cada vez', async () => {
+      vi.useFakeTimers();
+      try {
+        let failures = 2;
+        const saved: PreferencesUpdate[] = [];
+        const flaky: PreferencesBackend = {
+          load: async () => ({ dismissedNotices: [] }),
+          save: async (u) => {
+            if (failures-- > 0) throw new Error('503');
+            saved.push(u);
+          },
+        };
+        configureMemberPreferences(flaky, { now: () => at(6), member: 'u-1', storage: memoryStorage() });
+        await vi.advanceTimersByTimeAsync(0);
+        updateMemberPreferences({ navigationOrder: ['home', 'family'] });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(saved).toEqual([]);
+        await vi.advanceTimersByTimeAsync(2_000); // first retry, fails again
+        expect(saved).toEqual([]);
+        await vi.advanceTimersByTimeAsync(4_000); // second retry waits twice as long
+        expect(saved.at(-1)?.navigationOrder?.value).toEqual(['home', 'family']);
+        expect(getMemberPreferences().pending).toBe(false);
+      } finally {
+        configureMemberPreferences(null);
+        vi.useRealTimers();
+      }
+    });
+  });
+});

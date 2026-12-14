@@ -94,16 +94,18 @@ export class DynamoWriteStore implements WriteStore {
     }
     const stateCount = transactItems.length;
     for (const event of commit.events) transactItems.push({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, commit.meta), now) } });
-    transactItems.push({
-      Put: {
-        TableName,
-        Item: idempotencyItem(commit.idempotency),
-        // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
-        ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
-        ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
-      },
-    });
-    const idempotencyIndex = transactItems.length - 1;
+    if (commit.idempotency) {
+      transactItems.push({
+        Put: {
+          TableName,
+          Item: idempotencyItem(commit.idempotency),
+          // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
+          ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+          ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
+        },
+      });
+    }
+    const idempotencyIndex = commit.idempotency ? transactItems.length - 1 : -1;
     try {
       await this.#client.send(new TransactWriteCommand({ TransactItems: transactItems }));
     } catch (error) {

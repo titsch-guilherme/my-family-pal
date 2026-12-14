@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Validação — RF-SAU-TREINO-006 Plano semanal de treinos
@@ -26,8 +26,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sem lembrete` | `51ad413b91a126ad` | E2 |
 | RN | `RN-SAU-TREINO-005` | `1fcd3423acbd1aa4` | E2 |
 | RN | `RN-SAU-TREINO-010` | `063a33190a695ff3` | E2 |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `10db1056aad1bc6e` | E2 |
-| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `ea72f65be931893b` | E2 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `605ca1d84624fc02` | E2 |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` | E2 |
 | Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` | E2 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
@@ -93,6 +93,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E2 |
+| V2 | 2026-12-14 | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 10db1056→605ca1d8; Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` ea72f65b→0c20c35c | — | C01: só o x-assistant mudou (nome único da ferramenta e descrição, cr01 AST-012), e o corpo, o resultado e a autorização do contrato são os mesmos; C02: só o x-assistant mudou (nome único da ferramenta e descrição, cr01 AST-012), e o corpo, o resultado e a autorização do contrato são os mesmos; C03: só o x-assistant mudou (nome único da ferramenta e descrição, cr01 AST-012), e o corpo, o resultado e a autorização do contrato são os mesmos; C04: só o x-assistant mudou (nome único da ferramenta e descrição, cr01 AST-012), e o corpo, o resultado e a autorização do contrato são os mesmos | E2 |
 
 ## 5. Critérios retirados
 

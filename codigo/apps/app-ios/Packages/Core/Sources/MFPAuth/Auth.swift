@@ -33,11 +33,15 @@ public protocol SessionProvider: Sendable {
     func accessToken() async -> String?
     func currentSession() async -> Session?
     func signIn() async -> SignInOutcome
+    /// Signs in again even with a live session, so the new token carries a fresh `auth_time`: the reauthentication of
+    /// destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Defaults to `signIn()`.
+    func reauthenticate() async -> SignInOutcome
     func signOut() async
 }
 
 extension SessionProvider {
     public func currentSession() async -> Session? { await accessToken() == nil ? nil : Session(userId: "unknown") }
     public func signIn() async -> SignInOutcome { .failed }
+    public func reauthenticate() async -> SignInOutcome { await signIn() }
 }
 

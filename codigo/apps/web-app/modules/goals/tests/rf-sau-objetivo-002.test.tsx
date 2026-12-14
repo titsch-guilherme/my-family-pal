@@ -30,6 +30,29 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(first.map((e) => [e.value, e.date])).toEqual([[86, state.today]]);
   });
 
+  it('[RF-SAU-OBJETIVO-002] C01 de volta à lista, o objetivo criado aparece mesmo com a leitura atrasada', async () => {
+    // E2E journey 06 against dev (2026-12-14): the list read right after CMD-CreateGoal still said "Nenhum objetivo ainda".
+    let behind = 0;
+    await renderGoals('/goals', {
+      edit: (s) => (s.viewerMemberId = MARINA),
+      gateway: (real) => ({
+        createGoal: async (...args) => {
+          const created = await real.createGoal(...args);
+          behind = 2;
+          return created;
+        },
+        listGoals: async (...args) => (behind-- > 0 ? [] : real.listGoals(...args)),
+      }),
+    });
+    await click('Criar o primeiro objetivo');
+    await click('Continuar');
+    type('Valor de partida', '86');
+    type('Alvo', '78');
+    await click('Criar objetivo');
+    expect(await screen.findByRole('heading', { name: 'Objetivos', level: 1 })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: /Chegar a 78 kg/ }, { timeout: 4500 })).toBeTruthy();
+  });
+
   it('[RF-SAU-OBJETIVO-002] C02 Medida corporal', async () => {
     const { state } = await renderGoals('/goals/new', { edit: (s) => (s.viewerMemberId = MARINA) });
     await click(/Medida corporal/, 'radio');

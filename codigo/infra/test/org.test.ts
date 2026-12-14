@@ -110,6 +110,30 @@ describe('baseline', () => {
     for (const action of ['dynamodb:Query', 'dynamodb:Scan', 'kms:Decrypt', 'secretsmanager:GetSecretValue']) expect(policy).toContain(action);
     expect(PLAN_DENIED_READS).toContain('logs:GetLogEvents');
   });
+  it('denies the plan role the function configuration, parameters, traces and RUM data, and no lookup role (TRV-019)', () => {
+    const statements = role('mfp-ci-plan').Properties.Policies.flatMap((p: any) => p.PolicyDocument.Statement);
+    const denied = statements.filter((s: any) => s.Effect === 'Deny').flatMap((s: any) => [s.Action].flat());
+    for (const action of [
+      'lambda:GetFunctionConfiguration',
+      'ssm:GetParameter',
+      'ssm:GetParameters',
+      'ssm:GetParametersByPath',
+      'rum:GetAppMonitorData',
+      'xray:BatchGetTraces',
+      'xray:GetTraceSummaries',
+    ]) {
+      expect(denied).toContain(action);
+    }
+    const assumable = statements.filter((s: any) => s.Effect === 'Allow' && [s.Action].flat().includes('sts:AssumeRole'));
+    expect(assumable).toEqual([]);
+  });
+  it('leaves the plan role only the CDK bootstrap version among the SSM parameters, for cdk diff', () => {
+    const statements = role('mfp-ci-plan').Properties.Policies.flatMap((p: any) => p.PolicyDocument.Statement);
+    const ssm = statements.find((s: any) => s.Sid === 'NoParameterReadsOutsideCdkBootstrap');
+    expect(ssm).toMatchObject({ Effect: 'Deny', Action: ['ssm:GetParameter', 'ssm:GetParameters'] });
+    expect(ssm.Resource).toBeUndefined();
+    expect(JSON.stringify(ssm.NotResource)).toContain(':parameter/cdk-bootstrap/hnb659fds/version');
+  });
   it('has no asset, so it can be a StackSet template', () => {
     const resources = Object.values<any>(baseline.Resources);
     expect(resources.filter((r) => r.Metadata?.['aws:asset:path'])).toEqual([]);

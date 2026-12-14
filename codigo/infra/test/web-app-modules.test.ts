@@ -14,8 +14,9 @@ const outdirs: string[] = [];
 afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 const HIDDEN_IN_PROD = ['foods', 'recipes', 'menu', 'assistant'];
-// Module 02 entered main without its G0 (DEC-330): hidden in dev too until each capability passes its own G0.
-const HIDDEN_IN_DEV = ['foods', 'recipes', 'menu'];
+// Module 02 entered main without its G0 (DEC-330): shown in dev to validate it (DEC-336), still hidden in prod.
+// The Assistant stays out of dev until the api-agente is deployed there, as in the Android and iOS apps (cr01, AST-002).
+const HIDDEN_IN_DEV = ['assistant'];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
 const synthPreview = (env: 'dev' | 'prod'): string => {
@@ -77,10 +78,11 @@ describe('web-app modules per environment', () => {
     expect(ids).toEqual([...WEB_APP_MODULES]);
   });
 
-  it('hides in prod the modules whose service is not deployed there, and in dev the module 02 ones', () => {
+  it('hides in prod the modules whose service is not deployed there, and in dev only the Assistant', () => {
     expect(launchedWebAppModules(prod).filter((id) => HIDDEN_IN_PROD.includes(id))).toEqual([]);
     expect(launchedWebAppModules(prod)).toEqual(['account', 'family', 'home', 'workouts', 'goals']);
     expect(launchedWebAppModules(dev)).toEqual(shownInDev());
+    expect(launchedWebAppModules(dev)).not.toContain('assistant');
   });
 
   it('refuses unknown ids and hiding the modules the shell needs', () => {
@@ -96,7 +98,35 @@ describe('web-app modules per environment', () => {
     expect(webAppConfigRemotes(outdir)).toEqual(['account', 'family', 'home', 'workouts', 'goals']);
   });
 
-  it('publishes in dev every module but the module 02 ones', () => {
+  it('removes from the site the files of a module hidden after it was published (TRV-006)', () => {
+    const resources = (JSON.parse(previewTemplate(synthPreview('prod'), 'prod')) as { Resources: Record<string, { Type: string; Properties: Record<string, unknown> }> }).Resources;
+    const prune = Object.entries(resources).find(([logical, r]) => r.Type === 'Custom::CDKBucketDeployment' && logical.startsWith('RemotesPrune'))?.[1];
+    expect(prune?.Properties).toMatchObject({
+      DestinationBucketKeyPrefix: 'site/app/remotes/',
+      Prune: true,
+      Exclude: ['account/*', 'family/*', 'home/*', 'workouts/*', 'goals/*'],
+    });
+  });
+
+  it('refuses prod with credentials of another account (TRV-005)', () => {
+    const base = { ...prod, account: '555555555555', apexZone: { name: 'x', writerRoleArn: 'arn:aws:iam::333333333333:role/x' } };
+    const saved = { account: process.env.CDK_DEFAULT_ACCOUNT, placeholders: process.env.MFP_PLACEHOLDER_IDS };
+    try {
+      // Placeholder ids never match real credentials, so the check runs only with the real ones.
+      delete process.env.MFP_PLACEHOLDER_IDS;
+      process.env.CDK_DEFAULT_ACCOUNT = '444444444444';
+      expect(() => validate(base)).toThrow(/another AWS account/);
+      process.env.CDK_DEFAULT_ACCOUNT = '555555555555';
+      expect(() => validate(base)).not.toThrow();
+    } finally {
+      for (const [key, value] of [['CDK_DEFAULT_ACCOUNT', saved.account], ['MFP_PLACEHOLDER_IDS', saved.placeholders]] as const) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
+  });
+
+  it('publishes in dev every module but the Assistant', () => {
     const outdir = synthPreview('dev');
     expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual(shownInDev());
     expect(webAppConfigRemotes(outdir)).toEqual(shownInDev());

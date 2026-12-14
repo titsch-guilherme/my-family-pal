@@ -2,7 +2,7 @@ import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import { describe, expect, it } from 'vitest';
 import { DynamoIdentityRepository } from '../src/adapters/outbound/dynamodb/dynamo-identity-repository.ts';
 import { Draft } from '../src/domain/draft.ts';
-import type { UserAccount } from '../src/domain/model.ts';
+import type { Family, Invite, UserAccount } from '../src/domain/model.ts';
 import { createFamily } from '../src/domain/rules.ts';
 import { ConcurrentUpdateError, type Commit } from '../src/ports/identity-repository.ts';
 
@@ -93,4 +93,112 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     const conflict = recorder(canceled(['TransactionConflict']));
     await expect(new DynamoIdentityRepository(conflict.client, 't').commit(commitOfCreateFamily())).rejects.toBeInstanceOf(ConcurrentUpdateError);
   });
+
+  it('lists the overdue open invites with a filtered, paginated scan (cr01 IDF-007)', async () => {
+    const pages = [
+      { Items: [{ familyId: 'F1', inviteId: 'I1' }], LastEvaluatedKey: { PK: 'x' } },
+      { Items: [{ familyId: 'F2', inviteId: 'I2' }] },
+    ];
+    const sent: Array<{ input: Record<string, unknown> }> = [];
+    const client = { send: (command: unknown) => (sent.push(command as never), Promise.resolve(pages[sent.length - 1])) };
+    const found = await new DynamoIdentityRepository(client, 't').listOverdueInvites(NOW);
+    expect(found).toEqual([{ familyId: 'F1', inviteId: 'I1' }, { familyId: 'F2', inviteId: 'I2' }]);
+    expect(sent[0]?.input).toMatchObject({
+      FilterExpression: '#entity = :invite AND #status = :open AND #expiresAt <= :now',
+      ExpressionAttributeValues: { ':invite': 'Invite', ':open': 'open', ':now': NOW.toISOString() },
+    });
+    expect(sent[1]?.input.ExclusiveStartKey).toEqual({ PK: 'x' });
+  });
+
+  it('[RF-IDF-FAMILIA-008] deletes a family with a long invite history: the transaction stays under 100 items, invites go in batches (cr01 IDF-009)', async () => {
+    const invites: Invite[] = Array.from({ length: 40 }, (_, i) => ({
+      inviteId: `INV${i}`,
+      type: 'join',
+      targetMemberId: `M${i}`,
+      invitedName: `Pessoa ${i}`,
+      tokenHash: `hash-${i}`,
+      createdByMemberId: 'M-ADMIN',
+      createdAt: NOW.toISOString(),
+      expiresAt: NOW.toISOString(),
+      status: 'revoked',
+    }));
+    const family: Family = {
+      familyId: 'F1',
+      name: 'Casa',
+      createdBy: 'U1',
+      createdAt: NOW.toISOString(),
+      version: 7,
+      members: [{ memberId: 'M-ADMIN', userId: 'U1', kind: 'adult', role: 'admin', displayName: 'Ana', createdAt: NOW.toISOString() } as never],
+      invites,
+    };
+    const commit: Commit = {
+      ...commitOfCreateFamily(),
+      before: { family, users: new Map([[user.userId, user]]) },
+      change: { family: null, users: [{ ...user, familyId: undefined, version: 2 } as UserAccount], deletedUserIds: [], events: [] },
+    };
+    const sent: Array<{ constructor: { name: string }; input: Record<string, unknown> }> = [];
+    let unprocessedOnce = true;
+    const client = {
+      send: (command: unknown) => {
+        const c = command as (typeof sent)[number];
+        sent.push(c);
+        if (c.constructor.name === 'BatchWriteCommand' && unprocessedOnce) {
+          unprocessedOnce = false;
+          const requests = (c.input.RequestItems as Record<string, unknown[]>).t ?? [];
+          return Promise.resolve({ UnprocessedItems: { t: requests.slice(0, 2) } });
+        }
+        return Promise.resolve({});
+      },
+    };
+    await new DynamoIdentityRepository(client, 't', () => NOW).commit(commit);
+
+    const transaction = sent.find((c) => c.constructor.name === 'TransactWriteCommand')?.input.TransactItems as unknown[];
+    expect(transaction.length).toBeLessThanOrEqual(100);
+    expect(JSON.stringify(transaction)).toContain('FAMILY#F1');
+    expect(JSON.stringify(transaction)).not.toContain('INVITE#');
+    expect(sent.findIndex((c) => c.constructor.name === 'TransactWriteCommand')).toBe(0);
+    const batches = sent.filter((c) => c.constructor.name === 'BatchWriteCommand');
+    const deleted = batches.flatMap((c) => (c.input.RequestItems as Record<string, Array<{ DeleteRequest: { Key: { PK: string; SK: string } } }>>).t ?? []);
+    expect(batches.every((c) => ((c.input.RequestItems as Record<string, unknown[]>).t ?? []).length <= 25)).toBe(true);
+    // 40 invites x (INVITE, INVITETOKEN, INVITEREF), plus the 2 retried once.
+    expect(deleted).toHaveLength(122);
+    expect(new Set(deleted.map((d) => `${d.DeleteRequest.Key.PK}|${d.DeleteRequest.Key.SK}`)).size).toBe(120);
+    expect(deleted.map((d) => d.DeleteRequest.Key.PK)).toContain('INVITETOKEN#hash-39');
+    expect(deleted.map((d) => d.DeleteRequest.Key.PK)).toContain('INVITEREF#INV0');
+  });
+
+  it('[RF-IDF-CONVITE-013] the family left and the family joined go in the same transaction, each under its version (cr01 IDF-006)', async () => {
+    const member = (memberId: string, userId: string) =>
+      ({ memberId, userId, kind: 'adult', role: 'admin', status: 'active', displayName: memberId, createdAt: NOW.toISOString() }) as never;
+    const left: Family = { familyId: 'OLD', name: 'Antiga', createdBy: 'U1', createdAt: NOW.toISOString(), version: 3, members: [member('M-OLD', 'U1')], invites: [] };
+    const joined: Family = { familyId: 'NEW', name: 'Nova', createdBy: 'U2', createdAt: NOW.toISOString(), version: 5, members: [member('M-NEW', 'U2')], invites: [] };
+    const commit: Commit = {
+      ...commitOfCreateFamily(),
+      before: { family: joined, users: new Map([[user.userId, user]]), leaving: left },
+      change: {
+        family: { ...joined, version: 6, members: [...joined.members, member('M-U1', 'U1')] },
+        users: [{ ...user, familyId: 'NEW', memberId: 'M-U1', version: 2 } as UserAccount],
+        deletedUserIds: [],
+        events: [],
+        otherFamilies: [{ before: left, after: null }],
+      },
+    };
+    const { sent, client } = recorder();
+    await new DynamoIdentityRepository(client, 't', () => NOW).commit(commit);
+    expect(sent).toHaveLength(1);
+    const items = sent[0]!.input.TransactItems;
+    const oldMeta = items.find((i) => (i.Delete as { Key?: { PK: string; SK: string } } | undefined)?.Key?.PK === 'FAMILY#OLD');
+    expect(oldMeta?.Delete?.ExpressionAttributeValues).toEqual({ ':v': 3 });
+    const newMeta = items.find((i) => i.Put?.Item?.PK === 'FAMILY#NEW' && i.Put.Item.SK === 'META');
+    expect(newMeta?.Put?.ExpressionAttributeValues).toEqual({ ':v': 5 });
+    expect(items.some((i) => i.Put?.Item?.SK === 'MEMBER#M-U1')).toBe(true);
+  });
+
+  it('a failed transaction deletes no invite item', async () => {
+    const race = recorder(canceled(['ConditionalCheckFailed']));
+    const commit = commitOfCreateFamily();
+    await expect(new DynamoIdentityRepository(race.client, 't').commit(commit)).rejects.toBeInstanceOf(ConcurrentUpdateError);
+    expect(race.sent).toHaveLength(1);
+  });
 });
+

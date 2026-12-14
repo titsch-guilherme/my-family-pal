@@ -34,6 +34,20 @@ export {
   type DestinationBadge,
   type DestinationBadges,
 } from './badges.ts';
+export {
+  applyUpdate,
+  configureMemberPreferences,
+  getMemberPreferences,
+  refreshMemberPreferences,
+  retryMemberPreferences,
+  subscribeMemberPreferences,
+  updateMemberPreferences,
+  type MemberPreferences,
+  type PreferencesBackend,
+  type PreferencesState,
+  type PreferencesUpdate,
+} from './member-preferences.ts';
+export { MAX_HOME_SHORTCUTS, resolveShortcuts, shortcutOptions, toggleShortcut, type ShortcutOption } from './shortcuts.ts';
 export { arrangeNavItems, MAX_PRIMARY_DESTINATIONS, type NavAccent, type NavIcon, type NavItem } from './nav-item.ts';
 export {
   DEFAULT_SITE_LOCALE,

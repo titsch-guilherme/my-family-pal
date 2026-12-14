@@ -95,7 +95,7 @@
       "plataforma": "and",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+      "nota": "Os apps de dev não mostram os cinco destinos à jornada: os do celular têm três (sem Alimentação e Assistente), e no web-app a jornada não conta com o Assistente, que está sendo escondido na build de dev (PR 174). A jornada confere a ordem padrão dos demais: Início, Alimentação, Saúde e Família no web; Início, Saúde e Família no celular."
     },
     {
       "rf": "RF-APP-NAV-001",
@@ -104,7 +104,7 @@
       "plataforma": "ios",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+      "nota": "Os apps de dev não mostram os cinco destinos à jornada: os do celular têm três (sem Alimentação e Assistente), e no web-app a jornada não conta com o Assistente, que está sendo escondido na build de dev (PR 174). A jornada confere a ordem padrão dos demais: Início, Alimentação, Saúde e Família no web; Início, Saúde e Família no celular."
     },
     {
       "rf": "RF-APP-NAV-001",
@@ -113,7 +113,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+      "nota": "Os apps de dev não mostram os cinco destinos à jornada: os do celular têm três (sem Alimentação e Assistente), e no web-app a jornada não conta com o Assistente, que está sendo escondido na build de dev (PR 174). A jornada confere a ordem padrão dos demais: Início, Alimentação, Saúde e Família no web; Início, Saúde e Família no celular."
     },
     {
       "rf": "RF-APP-NAV-001",
@@ -136,8 +136,9 @@
       "cenario": "C03",
       "titulo": "Módulo que ainda não existe não aparece",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "Com Alimentação lançada no web-app de dev, o único módulo que pode faltar é o Assistente (escondido na build de dev pelo PR 174), e a jornada não depende dele, nem para dizer que aparece, nem que falta."
     },
     {
       "rf": "RF-APP-NAV-003",
@@ -522,7 +523,7 @@
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+      "nota": "A jornada reordena e confere a ordem neste aparelho. O app do Android já guarda a ordem na conta (ADR-0070), mas a jornada ainda não confere a mesma ordem num segundo aparelho da pessoa."
     },
     {
       "rf": "RF-APP-NAV-010",
@@ -530,15 +531,16 @@
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "ios",
       "situacao": "a-cobrir",
-      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+      "nota": "A jornada reordena e confere a ordem neste aparelho, mas no iOS a ordem só fica guardada no aparelho: o app ainda não lê nem grava a preferência no serviço (ADR-0070), então \"a mesma ordem nos outros aparelhos\" não acontece nele."
     },
     {
       "rf": "RF-APP-NAV-010",
       "cenario": "C01",
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "Defeito conhecido em dev (2026-12-14, com a thread do Início): a ordem salva volta ao padrão quando a página recarrega logo depois de \"Salvar\", porque o envio da preferência não é esperado nem repetido quando o serviço falha. A jornada confere o requisito como está escrito e para nesse passo até a correção."
     },
     {
       "rf": "RF-APP-NAV-010",

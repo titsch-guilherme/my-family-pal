@@ -65,6 +65,8 @@ fun MfpApp(
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
     navigationOrderStore: NavigationOrderStore? = null,
+    /** Member preferences (ADR-0070): Home shortcuts in Personalizar navegação. */
+    memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore? = null,
     /** Destinos da variante (ADR-0051): em dev e prod só os implementados. */
     available: AvailableDestinations = AvailableDestinations.All,
     onExit: () -> Unit = {},
@@ -103,6 +105,9 @@ fun MfpApp(
     val savedOrder by (navigationOrderStore?.order ?: defaultOrder).collectAsStateWithLifecycle()
     val order = MfpDestination.normalize(savedOrder, available.ordered)
     val arranged = MfpDestination.arrange(order)
+    val noPreferences = remember { MutableStateFlow(com.myfamilypal.core.navigation.PreferencesState()) }
+    val preferences by (memberPreferences?.state ?: noPreferences).collectAsStateWithLifecycle()
+    val homeShortcuts = com.myfamilypal.core.navigation.HomeShortcuts.resolve(preferences.preferences.homeShortcuts?.value, order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
 
@@ -138,7 +143,7 @@ fun MfpApp(
 
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
-        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, available, onBack = navigator::back) }
+        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, available, memberPreferences, onBack = navigator::back) }
     }
 
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
@@ -159,9 +164,10 @@ fun MfpApp(
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
             LocalDestinationSections provides sections,
-            LocalDestinationReselections provides nav.reselections,
+            LocalDestinationReselections provides nav.reselectionsOf(current),
             LocalNavigationOrderStore provides navigationOrderStore,
             LocalAvailableDestinations provides available,
+            com.myfamilypal.core.navigation.LocalHomeShortcuts provides homeShortcuts,
         ) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.
             Box(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {

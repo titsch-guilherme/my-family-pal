@@ -22,7 +22,7 @@ export interface FamilyDirectory {
   readonly members: ReadonlyArray<DirectoryMember>;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'ACTIVE';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -136,6 +136,15 @@ export interface SessionExercise {
   readonly skipped?: boolean;
 }
 
+/**
+ * Marker of the member's session in progress (id = memberId), written with a version condition by Start and removed
+ * by Finish and Discard: two concurrent starts cannot both succeed (RN-SAU-EXECUCAO-010, cr01 SAU-009).
+ */
+export interface ActiveSessionMarker extends DocBase<'ACTIVE'> {
+  readonly memberId: string;
+  readonly sessionId: string;
+}
+
 export interface Session extends DocBase<'SESSION'> {
   readonly memberId: string;
   /** `in_progress` (guided, kept in the service for the web-app and the assistant, ADR-0038) or `completed`. */
@@ -240,7 +249,7 @@ export interface HealthProfile extends DocBase<'PROFILE'> {
   readonly updatedAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile;
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | ActiveSessionMarker;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -250,6 +259,7 @@ export interface DocMap {
   readonly ENTRY: ProgressEntry;
   readonly ASSESSMENT: BodyAssessment;
   readonly PROFILE: HealthProfile;
+  readonly ACTIVE: ActiveSessionMarker;
 }
 
 export interface DocKey {

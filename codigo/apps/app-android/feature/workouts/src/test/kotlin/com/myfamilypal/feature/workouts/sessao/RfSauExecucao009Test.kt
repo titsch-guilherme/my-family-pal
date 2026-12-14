@@ -23,6 +23,7 @@ class RfSauExecucao009Test {
             override suspend fun get(key: String) = map[key]
             override suspend fun put(key: String, json: String) { map[key] = json }
             override suspend fun clear() = map.clear()
+            override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
         }
         val first = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-1" }
         val started = (first.start(GUILHERME, PULL1).ok() as com.myfamilypal.feature.workouts.application.session.StartResult.Started).session

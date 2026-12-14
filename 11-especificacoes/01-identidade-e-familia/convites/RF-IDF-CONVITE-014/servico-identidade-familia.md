@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-014-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-014
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 32daaf2ed1a99ebe
-atualizado: 2026-12-13
+base: 94eaef4c6a77c590
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-CONVITE-014 · servico-identidade-familia — Convite de vínculo de conta Google a perfil de dependente
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Criar convite de vínculo` | `d59575cbdcb33ba8` |
 | RN | `RN-IDF-CONVITE-001` | `da77a896575af413` |
 | RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` |
-| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `e1b297f5a9fd0c31` |
+| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` |
 | Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` |
 <!-- gerado:fim -->
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-CONVITE-001` (33d4f34c→da77a896) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |

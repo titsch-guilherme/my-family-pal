@@ -167,34 +167,29 @@ class SessionUseCases(
 
     /**
      * Saves the session (RN-SAU-EXECUCAO-008, RN-SAU-TREINO-006): it is kept with the workout, the date, the duration and
-     * who logged; the workout shows "feito hoje" and the plan moves to the next day. With the options, the workout gets
-     * the changes and today's loads (RN-SAU-EXECUCAO-006). Nothing logged: nothing to save.
+     * who logged; the workout shows "feito hoje" and the plan moves to the next day. The options (RN-SAU-EXECUCAO-006)
+     * go in the same FinishWorkoutSession, so the service applies them with the session, once, even after a save
+     * offline (cr01 SAU-005). Nothing logged: nothing to save.
      */
     suspend fun save(s: WorkoutSession, options: SaveOptions = SaveOptions()): MfpResult<SavedOutcome> {
-        val done: CompletedSession = SessionRules.complete(s, today(), now()) ?: return MfpResult.Failure(MfpError.Validation(code = "no_sets"))
+        val done: CompletedSession = SessionRules.complete(s, today(), now(), options) ?: return MfpResult.Failure(MfpError.Validation(code = "no_sets"))
         val receipt = when (val r = archive.save(done)) {
             is MfpResult.Success -> r.value
             is MfpResult.Failure -> return r
         }
+        // "Próximo: Dia 3, Pernas 1": the day after the one done, read from the plan the service moves on by itself.
         var nextDay: Int? = null
         var nextName: String? = null
         if (s.workoutId != null) {
-            val workout = (workouts.get(s.workoutId) as? MfpResult.Success)?.value
-            if (workout != null) {
-                workouts.save(workout.copy(exercises = SessionRules.updatedExercises(s, workout.exercises, options), lastSessionOn = today()))
-                val plan = (workouts.activePlan(s.memberId) as? MfpResult.Success)?.value
-                val position = plan?.cycle?.indexOf(workout.id)?.takeIf { it >= 0 }
-                if (plan != null && position != null) {
-                    val advanced = plan.copy(lastDonePosition = position)
-                    workouts.savePlan(advanced)
-                    Plans.nextPosition(advanced)?.let { p ->
-                        nextDay = p + 1
-                        nextName = advanced.cycle[p]?.let { (workouts.get(it) as? MfpResult.Success)?.value?.name }
-                    }
+            val plan = (workouts.activePlan(s.memberId) as? MfpResult.Success)?.value
+            val position = plan?.cycle?.indexOf(s.workoutId)?.takeIf { it >= 0 }
+            if (plan != null && position != null) {
+                val advanced = plan.copy(lastDonePosition = position)
+                Plans.nextPosition(advanced)?.let { p ->
+                    nextDay = p + 1
+                    nextName = advanced.cycle[p]?.let { (workouts.get(it) as? MfpResult.Success)?.value?.name }
                 }
             }
-        } else if (!options.saveAsNewWorkout.isNullOrBlank()) {
-            workouts.save(Workout(ids.newId(), s.memberId, options.saveAsNewWorkout.trim(), s.exercises.map { it.item }, lastSessionOn = today()))
         }
         drafts.remove(s.id)
         alerts.sessionEnded()

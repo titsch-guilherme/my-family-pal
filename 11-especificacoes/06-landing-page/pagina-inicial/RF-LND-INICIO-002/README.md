@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INICIO-002
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial]
 afeta: [landing-page]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-LND-INICIO-002 — Proposta de valor e chamada principal (hero)

@@ -23,39 +23,73 @@ export interface WaitlistLinkPageProps {
 
 type View = 'checking' | 'confirmed' | 'expired' | 'left' | 'launched' | 'error';
 
+/** What the command answered; the view also depends on the mode, which may arrive after it (cr01 LND-005). */
+type Outcome = 'checking' | 'confirmed' | 'unavailable' | 'left' | 'error';
+
+/** Done results kept for this tab, so the page in the other language shows them without a token (cr01 LND-005). */
+const RESULT_KEY = 'mfp_wl_result';
+
 function readToken(): string | null {
-  const token = parseLinkToken(window.location.hash);
-  if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-  return token;
+  return typeof window === 'undefined' ? null : parseLinkToken(window.location.hash);
 }
+
+function storedResult(action: 'confirm' | 'leave'): Outcome | null {
+  try {
+    const value = window.sessionStorage.getItem(RESULT_KEY);
+    if (action === 'confirm' && value === 'confirm:confirmed') return 'confirmed';
+    if (action === 'leave' && value === 'leave:left') return 'left';
+  } catch {
+    // Storage blocked: the page just runs without the remembered result.
+  }
+  return null;
+}
+
+function storeResult(action: 'confirm' | 'leave', outcome: Outcome) {
+  if (outcome !== 'confirmed' && outcome !== 'left') return;
+  try {
+    window.sessionStorage.setItem(RESULT_KEY, `${action}:${outcome}`);
+  } catch {
+    // Storage blocked: switching language shows the page without the result, as before.
+  }
+}
+
+const viewOf = (outcome: Outcome, mode: 'waitlist' | 'launch'): View => (outcome === 'unavailable' ? (mode === 'launch' ? 'launched' : 'expired') : outcome);
 
 export function WaitlistLinkPage(props: WaitlistLinkPageProps) {
   const t = WAITLIST_TEXTS[props.locale];
   const { confirm, leave } = useWaitlist();
-  const [view, setView] = useState<View>('checking');
-  const [token, setToken] = useState<string | null>(null);
+  const { action } = props;
+  // Read once, during the first render on the client: no later effect, mode change or retry depends on the
+  // fragment, which is removed from the address bar right after (cr01 LND-004/-005).
+  const [token] = useState(readToken);
+  const [outcome, setOutcome] = useState<Outcome>('checking');
   const [againSent, setAgainSent] = useState(false);
 
   const run = useCallback(
     async (value: string | null) => {
-      setView('checking');
-      if (props.action === 'leave') {
-        setView((await leave(value)) === 'left' ? 'left' : 'error');
-        return;
+      setOutcome('checking');
+      let next: Outcome;
+      if (action === 'leave') {
+        const left = await leave(value);
+        next = left === 'left' ? 'left' : 'error';
+      } else {
+        const confirmed: ConfirmOutcome = await confirm(value);
+        next = confirmed === 'confirmed' ? 'confirmed' : confirmed === 'error' ? 'error' : 'unavailable';
       }
-      const outcome: ConfirmOutcome = await confirm(value);
-      if (outcome === 'confirmed') setView('confirmed');
-      else if (outcome === 'error') setView('error');
-      else setView(props.mode === 'launch' ? 'launched' : 'expired');
+      storeResult(action, next);
+      setOutcome(next);
     },
-    [props.action, props.mode, confirm, leave],
+    [action, confirm, leave],
   );
 
   useEffect(() => {
-    const value = readToken();
-    setToken(value);
-    void run(value);
-  }, [run]);
+    if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    const remembered = token ? null : storedResult(action);
+    if (remembered) setOutcome(remembered);
+    else void run(token);
+  }, [token, action, run]);
+
+  const view = viewOf(outcome, props.mode);
 
   const links = (primary: 'features' | 'home') => {
     const features = (

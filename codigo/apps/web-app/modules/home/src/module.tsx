@@ -1,5 +1,6 @@
 // Exposed as `./Module` (Module Federation). Contract: FeatureModule from @mfp/web-navigation/react.
 
+import { SnackbarProvider } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
@@ -17,7 +18,9 @@ const homeModule: FeatureModule<'home'> = {
       path: 'home',
       element: (
         <HomeDependenciesProvider>
-          <Outlet />
+          <SnackbarProvider>
+            <Outlet />
+          </SnackbarProvider>
         </HomeDependenciesProvider>
       ),
       children: [{ index: true, element: <HomePage /> }],

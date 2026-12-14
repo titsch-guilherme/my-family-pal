@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-LND
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Fila de `app-ios` — 06-landing-page
@@ -17,7 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/app-ios.md](../../00-design-system/Accordion/app-ios.md) | obsoleta | pronta |
+| Accordion | [Accordion/app-ios.md](../../00-design-system/Accordion/app-ios.md) | em implementação | pronta |
 | ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | em implementação | pronta |
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |

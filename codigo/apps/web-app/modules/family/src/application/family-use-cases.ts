@@ -61,11 +61,11 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
       if (options.registerFirst) await gateway.registerUserAccount(CURRENT_TERMS_VERSION);
       return gateway.acceptInvite(token);
     },
-    /** RF-IDF-CONVITE-013: leave the current family, then accept (two commands; the invite stays valid if the second fails). */
-    switchFamilyAndAccept: async (currentFamilyId: string, token: string) => {
-      await gateway.leaveFamily(currentFamilyId);
-      return gateway.acceptInvite(token);
-    },
+    /**
+     * RF-IDF-CONVITE-013: leave the current family and accept in one command (cr01 IDF-006). Two commands left the sole
+     * adult without any family when the accept failed after the leave had deleted theirs.
+     */
+    switchFamilyAndAccept: (token: string) => gateway.acceptInvite(token, { leaveCurrentFamily: true }),
     /** RF-IDF-AUTH-010 */
     deleteAccount: () => gateway.deleteUserAccount(),
   };

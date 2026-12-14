@@ -36,8 +36,12 @@ export interface Commit {
   readonly deletes: ReadonlyArray<Delete>;
   readonly events: ReadonlyArray<DomainEvent>;
   readonly meta: EventMetadata;
-  /** Written in the SAME transaction as state and outbox (ADR-0019/0020); `after-response` stores ignore it. */
-  readonly idempotency: IdempotencyRecord;
+  /**
+   * Written in the SAME transaction as state and outbox (ADR-0019/0020); `after-response` stores ignore it. Absent only
+   * in the follow-up commits of a command that did not fit in one transaction (DEC-338): the command's own commit
+   * carries it.
+   */
+  readonly idempotency?: IdempotencyRecord;
 }
 
 /**

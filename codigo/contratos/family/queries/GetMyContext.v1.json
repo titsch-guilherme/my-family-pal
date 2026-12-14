@@ -129,6 +129,11 @@
           ],
           "format": "date-time",
           "description": "Quando a pessoa aceitou a versão de termsAcceptedVersion (RN-IDF-AUTH-011); mostrado em Sobre o app (RN-IDF-SOBRE-004). Nulo em contas projetadas antes deste campo."
+        },
+        "currentTermsVersion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Versão dos Termos de Uso e da Política de Privacidade em vigor no serviço (RN-IDF-AUTH-011), a mesma que o RegisterUserAccount aceita. termsAcceptedVersion diferente dela pede novo aceite, e o app envia esta versão. Opcional para clientes tolerarem servidor anterior a este campo (IDF-003)."
         }
       },
       "required": [

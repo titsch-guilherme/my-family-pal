@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-012
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga

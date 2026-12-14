@@ -46,6 +46,27 @@ describe('PKCE', () => {
     expect(url.searchParams.get('scope')).toBe('openid mfp-api/family.read');
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
     expect(url.searchParams.get('identity_provider')).toBe('Google');
+    expect(url.searchParams.has('prompt')).toBe(false);
+  });
+
+  it('[RF-IDF-AUTH-010] reauthentication asks for a fresh sign-in with prompt=login (cr01 IDF-002)', async () => {
+    const navigate = vi.fn<(url: string) => void>();
+    const data = new Map<string, string>();
+    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
+    const provider = createCognitoSessionProvider({
+      domain: 'https://auth.dev.my-family-pal.com',
+      clientId: 'web-app',
+      redirectUri: 'https://dev.my-family-pal.com/app/auth/callback',
+      scopes: ['openid'],
+      identityProvider: 'Google',
+      transientStorage: storage,
+      navigate,
+      fetch: vi.fn<typeof fetch>(),
+    } as never);
+    await provider.signIn({ returnTo: '/profile', reauthenticate: true });
+    const authorize = new URL(navigate.mock.calls[0]![0]);
+    expect(authorize.searchParams.get('prompt')).toBe('login');
+    expect(authorize.searchParams.get('identity_provider')).toBe('Google');
   });
 });
 
@@ -111,6 +132,7 @@ describe('adaptador Cognito', () => {
     await provider.signIn({ returnTo: '/invite/abc' });
     const authorize = new URL(navigate.mock.calls[0]![0]);
     const state = authorize.searchParams.get('state')!;
+    expect(authorize.searchParams.has('prompt')).toBe(false);
 
     const result = await provider.handleRedirectCallback(`${base.redirectUri}?code=xyz&state=${state}`);
     expect(result.returnTo).toBe('/invite/abc');

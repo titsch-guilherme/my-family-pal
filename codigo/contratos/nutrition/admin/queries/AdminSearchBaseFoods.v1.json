@@ -12,7 +12,14 @@
     "requirements": [
       "RF-BKO-CATBASE-001"
     ],
-    "status": "proposto"
+    "status": "proposto",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "term"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [

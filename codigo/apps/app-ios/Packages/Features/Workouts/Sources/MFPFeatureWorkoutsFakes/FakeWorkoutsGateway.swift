@@ -38,6 +38,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finished: [WorkoutSession] = []
     public private(set) var discarded: [String] = []
     var offline = false
+    /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
+    var finishRefusal: WorkoutsError?
     var nextId = 1
 
     public init(viewer: String = FakeWorkoutsGateway.guilherme, seed: Seed = .prototype) {
@@ -60,6 +62,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
+    public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
     public func setHistory(memberId: String, exerciseId: String, _ entries: [ExerciseHistoryEntry]) {
@@ -182,6 +185,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
         try check()
+        if let finishRefusal { throw finishRefusal }
         guard !finished.contains(where: { $0.id == s.id }) else { return SessionFinish() } // idempotente por sessão
         finished.append(s)
         finishOptions[s.id] = options

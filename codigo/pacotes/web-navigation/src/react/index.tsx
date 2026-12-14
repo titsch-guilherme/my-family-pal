@@ -4,7 +4,9 @@
 
 import { createContext, useContext, type ReactNode } from 'react';
 import { Link, Navigate, Outlet, useRoutes, type RouteObject } from 'react-router';
+import type { DestinationId } from '../destinations.ts';
 import type { NavItem } from '../nav-item.ts';
+import type { ShortcutOption } from '../shortcuts.ts';
 import { MODULE_MOUNTS, type ModuleId } from '../modules.ts';
 
 /**
@@ -20,6 +22,12 @@ export interface FeatureModule<TId extends string = ModuleId> {
   readonly title: string;
   readonly routes: readonly RouteObject[];
   readonly navItems: readonly NavItem[];
+  /**
+   * Optional: drawn once by the host while there is a session, whatever screen is open, and draws nothing. For work
+   * that must not wait for the person to open the module, such as publishing a destination badge (RF-APP-NAV-006,
+   * RN-APP-NAV-007; CMP-007 of cr01). It brings its own providers.
+   */
+  readonly sessionEffects?: ReactNode;
 }
 
 export class FeatureModuleContractError extends Error {
@@ -118,4 +126,29 @@ export function DestinationSectionNav(props: { readonly className?: string }) {
       ))}
     </nav>
   );
+}
+
+/** What the shell tells the modules about the member's navigation (the Home draws shortcuts and steps from it). */
+export interface MainNavigationValue {
+  /** Destinations launched in this environment, in member order (RN-APP-NAV-002, RN-INI-RESUMO-006). */
+  readonly launched: readonly DestinationId[];
+  /**
+   * Sections launched here (`nutrition/menu`, `health/workouts`). A module hidden in the environment (`hiddenModules`,
+   * DEC-330) takes its section out; `undefined` = every section of the launched destinations.
+   */
+  readonly sections?: readonly string[];
+  /** Home shortcuts to show (RN-INI-ATALHO-001, -003, -004). */
+  readonly shortcuts: readonly ShortcutOption[];
+}
+
+const MainNavigationContext = createContext<MainNavigationValue | null>(null);
+
+/** Provided by the shell around the module routes. */
+export function MainNavigationProvider(props: { readonly value: MainNavigationValue | null; readonly children?: ReactNode }) {
+  return <MainNavigationContext.Provider value={props.value}>{props.children}</MainNavigationContext.Provider>;
+}
+
+/** `null` without the shell (standalone remote). */
+export function useMainNavigation(): MainNavigationValue | null {
+  return useContext(MainNavigationContext);
 }

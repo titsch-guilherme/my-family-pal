@@ -1,0 +1,88 @@
+import Foundation
+import MFPContracts
+import MFPTesting
+import Testing
+@testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
+
+/// The FinishWorkoutSession the iOS app sends is the shared fixture of `codigo/contratos/health/fixtures`, which the
+/// health service runs through the real command (cr01 SAU-001, SAU-017), and a refused save never loses the workout
+/// (cr01 SAU-002).
+@Suite struct FinishBodyContractTests {
+    static let start = ISO8601DateFormatter().date(from: "2026-12-08T10:00:00Z")!
+
+    static func fixtureSession() -> WorkoutSession {
+        let at = { (minutes: Double) in start.addingTimeInterval(minutes * 60) }
+        let bench = SessionExercise(id: "e-1", exercise: ex("barbell-bench-press"), sets: [
+            SessionSet(target: SetTarget(reps: 10, loadKg: 60), value: LoggedSet(loadKg: 60, reps: 10), done: true, completedAt: at(5)),
+            SessionSet(target: SetTarget(reps: 10, loadKg: 60), value: LoggedSet(loadKg: 60, reps: 10)),
+            SessionSet(target: SetTarget(reps: 8, loadKg: 62.5), value: LoggedSet(loadKg: 62.5, reps: 8), done: true, completedAt: at(12)),
+        ], restSeconds: 90)
+        let plank = SessionExercise(id: "e-2", exercise: ex("plank"), sets: [
+            SessionSet(target: SetTarget(durationSeconds: 45), value: LoggedSet(durationSeconds: 45), done: true, completedAt: at(20)),
+        ], restSeconds: 60)
+        var s = WorkoutSession(id: "S-FIXTURE-IOS", memberId: "guilherme", recordedBy: "guilherme", workoutId: nil, workoutName: "Treino livre",
+                               startedAt: start, exercises: [bench, plank])
+        s.lastActivityAt = at(40)
+        s.endedAt = at(40)
+        return s
+    }
+
+    static func json(_ data: Data) throws -> NSDictionary {
+        try #require(try JSONSerialization.jsonObject(with: data) as? NSDictionary)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-009] C02 the Finish body is the shared fixture the service accepts")
+    func fixture() throws {
+        let url = try ContractSchema.url("health", "fixtures", "FinishWorkoutSession").deletingLastPathComponent()
+            .appendingPathComponent("FinishWorkoutSession.ios.json")
+        let fixture = try #require(try Self.json(Data(contentsOf: url))["body"] as? NSDictionary)
+        let request = HTTPWorkoutsGateway.finishRequest(Self.fixtureSession(), familyId: "f-1", options: .init())
+        let body = NSMutableDictionary(dictionary: try Self.json(JSONEncoder().encode(request)))
+        body.removeObject(forKey: "familyId")
+        // MFP_UPDATE_FIXTURES=1 swift test: writes the body this build sends; then run the service test before committing.
+        if ProcessInfo.processInfo.environment["MFP_UPDATE_FIXTURES"] == "1" {
+            let file: NSDictionary = ["body": body, "expect": ["setCount": 3]]
+            try JSONSerialization.data(withJSONObject: file, options: [.prettyPrinted, .sortedKeys]).write(to: url)
+        }
+        #expect(body == fixture, "The body changed: if the service accepts the new one (rf-sau-execucao-contrato.test.ts), write it to \(url.path): \(body)")
+    }
+
+    @Test("cr01 SAU-001 only done sets go, each with its own position and when it was logged")
+    func completedAt() throws {
+        let request = HTTPWorkoutsGateway.finishRequest(Self.fixtureSession(), familyId: "f-1", options: .init())
+        let sets = request.exercises[0].sets
+        #expect(sets.map(\.setIndex) == [0, 2])
+        #expect(sets.allSatisfy { $0.completedAt != nil })
+    }
+
+    @Test("cr01 SAU-002 a save the service refuses keeps the session on the device")
+    func refusedKeepsTheSession() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.uc.persist(s, language: .ptBR)
+        await w.gateway.refuseFinish(WorkoutsError(.validation, "no-sets-done"))
+        await #expect(throws: WorkoutsError.self) { try await w.uc.save(s) }
+        #expect(await w.uc.ongoing(memberId: World.g)?.id == s.id, "the session is still open to retry or discard")
+        #expect(await w.store.pendingUploads().isEmpty)
+        await w.gateway.refuseFinish(nil)
+        #expect(try await w.uc.save(s) == .saved)
+        #expect(await w.uc.ongoing(memberId: World.g) == nil)
+    }
+
+    @Test("cr01 SAU-002 a queued session the service refuses by rule leaves the queue; a network failure keeps it")
+    func syncDropsOnlyDefinitiveRefusals() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.gateway.setOffline(true)
+        #expect(try await w.uc.save(s) == .savedOffline)
+        await w.uc.syncPending()
+        #expect(await w.store.pendingUploads().count == 1)
+        await w.gateway.setOffline(false)
+        await w.gateway.refuseFinish(WorkoutsError(.validation, "invalid"))
+        await w.uc.syncPending()
+        #expect(await w.store.pendingUploads().isEmpty)
+    }
+}

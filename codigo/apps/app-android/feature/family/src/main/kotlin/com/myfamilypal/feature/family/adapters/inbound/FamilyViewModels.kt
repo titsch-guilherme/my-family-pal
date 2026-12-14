@@ -140,20 +140,27 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     protected val _savedAt = MutableStateFlow<Long?>(null)
     val savedAt: StateFlow<Long?> = _savedAt.asStateFlow()
 
-    /** Uma atualização pedida terminou: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04). */
+    /** Uma atualização pedida terminou: a tela anuncia "Atualizado", ou a falha (RF-APP-DADOS-002 C04). */
     private val _refreshed = MutableStateFlow(0)
     val refreshed: StateFlow<Int> = _refreshed.asStateFlow()
+
+    /**
+     * A última atualização falhou (servidor fora, 5xx, rede sem internet) e a tela continua com os dados que tinha: o
+     * aviso com a hora deles (APP-P-10). Some na próxima leitura que der certo (CMP-003 do cr01).
+     */
+    private val _refreshFailed = MutableStateFlow(false)
+    val refreshFailed: StateFlow<Boolean> = _refreshFailed.asStateFlow()
 
     init {
         // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha (o aviso some com `online`).
         env?.let { e -> viewModelScope.launch { e.connectivity.online.drop(1).filter { it }.collect { refresh() } } }
     }
 
-    /** Busca de novo e guarda; termina quando os dados chegaram (ou falharam). */
-    protected open suspend fun reload() = Unit
+    /** Busca de novo e guarda; termina quando os dados chegaram (`true`) ou falharam (`false`). */
+    protected open suspend fun reload(): Boolean = true
 
     open fun refresh() {
-        viewModelScope.launch { reload() }
+        viewModelScope.launch { if (reload()) _refreshFailed.value = false }
     }
 
     /** Puxar para atualizar ou "Atualizar" (RF-APP-DADOS-002): uma de cada vez; sem conexão, avisa com a hora dos dados. */
@@ -163,7 +170,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         _refreshing.value = true
         viewModelScope.launch {
             try {
-                reload()
+                // "Atualizado" only when it worked; a failure is announced as such and keeps the notice on.
+                _refreshFailed.value = !reload()
                 _refreshed.value += 1
             } finally {
                 _refreshing.value = false
@@ -240,6 +248,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             _busy.value = false
             when (result) {
                 is MfpResult.Success -> {
+                    commandDone()
                     onSuccess(result.value)
                     if (leavesScreen) {
                         // The screen is gone for good (left the family, member removed): reading it again would only
@@ -256,6 +265,13 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     companion object {
         /** After a command, the waits before each new read while no read has shown the change. */
         val SETTLE_DELAYS_MS = listOf(1_000L, 2_000L, 4_000L, 8_000L)
+
+        private val commands = java.util.concurrent.atomic.AtomicInteger()
+
+        /** A command of the module succeeded: a list shown again after it may still be read behind (see `refreshOnReturn`). */
+        internal fun commandDone() = commands.incrementAndGet()
+
+        internal fun commandCount() = commands.get()
     }
 }
 
@@ -275,7 +291,7 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
         }
     }
 
-    override suspend fun reload() {
+    override suspend fun reload(): Boolean {
         when (val r = useCases.loadFamily()) {
             is MfpResult.Success -> {
                 _state.value = Load.Ready(r.value)
@@ -284,6 +300,7 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
                     _savedAt.value = at
                     e.snapshots.write(r.value.toSnapshot(e.snapshots.read()?.profiles.orEmpty(), at))
                 }
+                return true
             }
             is MfpResult.Failure -> if (r.error === NoFamily) {
                 emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
@@ -291,16 +308,25 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
                 _state.value = Load.Failed(r.error)
             }
         }
+        return false
     }
 
     /**
      * The list is shown again (first time, or back from a profile). A profile may have just changed the family
      * (member removed, invite cancelled) and the projection may still hold the old list for a moment, so the list is
-     * read now and, while it still comes as it was, again after 1 and 2 s.
+     * read now and, while it still comes as it was, again after 1 and 2 s. With no command since the list was last
+     * shown there is nothing to wait for, and it is one read (review of PR 147).
      */
     fun refreshOnReturn() {
-        viewModelScope.launch { settle(shown() ?: return@launch reload(), null, SETTLE_DELAYS_MS.take(2)) }
+        val changed = commandCount() != seenCommands
+        seenCommands = commandCount()
+        viewModelScope.launch {
+            val before = shown()
+            if (before == null || !changed) reload() else settle(before, null, SETTLE_DELAYS_MS.take(2))
+        }
     }
+
+    private var seenCommands = commandCount()
 
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
@@ -344,14 +370,14 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         }
     }
 
-    override suspend fun reload() {
-        val id = memberId ?: return
+    override suspend fun reload(): Boolean {
+        val id = memberId ?: return true
         // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003); só um erro sem nada guardado vira estado de erro.
         val keep = _state.value is Load.Ready
         val data = when (val r = useCases.loadFamily()) {
             is MfpResult.Failure -> {
                 if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
-                return
+                return false
             }
             is MfpResult.Success -> r.value
         }
@@ -371,8 +397,12 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
                     _savedAt.value = at
                     e.snapshots.write(data.toSnapshot(e.snapshots.read()?.profiles.orEmpty() + (id to p.value), at))
                 }
+                return true
             }
-            is MfpResult.Failure -> if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
+            is MfpResult.Failure -> {
+                if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
+                return false
+            }
         }
     }
 
@@ -717,8 +747,8 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun switchAndAccept() {
         val t = token ?: return
-        val current = (state.value as? State.OtherFamily)?.data?.viewer?.familyId ?: return
-        act({ useCases.switchFamilyAndAccept(current, t) }, onFailure = ::handle) {
+        if (state.value !is State.OtherFamily) return
+        act({ useCases.switchFamilyAndAccept(t) }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

@@ -1,0 +1,1342 @@
+{
+  "modulo": "07-inicio",
+  "capturas": [
+    {
+      "arquivo": "and-inicio-acao-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "acaoSemConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
+      "roteiro": "inicio-acao-sem-conexao",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-acao-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "acaoSemConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
+      "roteiro": "inicio-acao-sem-conexao",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-aviso-dispensado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "avisoDispensado",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
+      "roteiro": "inicio-aviso-dispensado",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-aviso-dispensado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "avisoDispensado",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
+      "roteiro": "inicio-aviso-dispensado",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-carregando-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Primeira abertura: espaços reservados",
+      "roteiro": "inicio-carregando",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-carregando-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira abertura: espaços reservados",
+      "roteiro": "inicio-carregando",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-com-atalhos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-com-atalhos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-com-atalhos-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-com-atalhos-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-erro-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "erroTreino",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
+      "roteiro": "inicio-erro-treino",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-erro-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "erroTreino",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
+      "roteiro": "inicio-erro-treino",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-familia-nova-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-lanche-da-noite-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "lancheDaNoite",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04",
+        "RF-INI-RESUMO-003:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "23:00: lanche da noite no cardápio",
+      "roteiro": "inicio-lanche-da-noite",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-lanche-da-noite-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "lancheDaNoite",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04",
+        "RF-INI-RESUMO-003:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "23:00: lanche da noite no cardápio",
+      "roteiro": "inicio-lanche-da-noite",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-nada-pendente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "nadaPendente",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C02",
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-RESUMO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "roteiro": "inicio-nada-pendente",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-nada-pendente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "nadaPendente",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C02",
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-RESUMO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "roteiro": "inicio-nada-pendente",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-passo-feito-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
+      "roteiro": "inicio-passo-feito",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-passo-feito-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
+      "roteiro": "inicio-passo-feito",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão: o resumo carregado fica com a hora",
+      "roteiro": "inicio-sem-conexao",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-inicio-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Inicio",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: o resumo carregado fica com a hora",
+      "roteiro": "inicio-sem-conexao",
+      "dados": "adaptadores em memória do protótipo (FakeHomeGateway)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:59:06",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "web-inicio-acao-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "acaoSemConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
+      "roteiro": "inicio-acao-sem-conexao",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-aviso-dispensado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "avisoDispensado",
+      "rfs": [
+        "RF-INI-RESUMO-002"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-002:C01",
+        "RF-INI-RESUMO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
+      "roteiro": "inicio-aviso-dispensado",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-carregando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "carregando",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira abertura: espaços reservados",
+      "roteiro": "inicio-carregando",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-com-atalhos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-com-atalhos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "comAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-001"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Atalhos escolhidos: Receitas e Medidas",
+      "roteiro": "inicio-com-atalhos",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-erro-treino-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "erroTreino",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
+      "roteiro": "inicio-erro-treino",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-familia-nova-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-familia-nova-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-familia-nova-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-familia-nova-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "familiaNova",
+      "rfs": [
+        "RF-INI-PASSOS-001",
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-PASSOS-003"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-001:C01",
+        "RF-INI-RESUMO-001:C01",
+        "RF-INI-RESUMO-003:C08",
+        "RF-INI-RESUMO-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
+      "roteiro": "inicio-familia-nova",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-lanche-da-noite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "lancheDaNoite",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C04",
+        "RF-INI-RESUMO-003:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "23:00: lanche da noite no cardápio",
+      "roteiro": "inicio-lanche-da-noite",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "inicio",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003",
+        "RF-INI-RESUMO-004",
+        "RF-INI-RESUMO-005",
+        "RF-INI-RESUMO-006",
+        "RF-INI-RESUMO-008",
+        "RF-INI-ATALHO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C03",
+        "RF-INI-RESUMO-001:C07",
+        "RF-INI-RESUMO-002:C02",
+        "RF-INI-RESUMO-003:C03",
+        "RF-INI-RESUMO-003:C07",
+        "RF-INI-RESUMO-004:C01",
+        "RF-INI-RESUMO-008:C01",
+        "RF-INI-RESUMO-008:C02",
+        "RF-INI-ATALHO-003:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
+      "roteiro": "inicio",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-nada-pendente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "nadaPendente",
+      "rfs": [
+        "RF-INI-RESUMO-001",
+        "RF-INI-RESUMO-002",
+        "RF-INI-RESUMO-003"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-001:C02",
+        "RF-INI-RESUMO-002:C06",
+        "RF-INI-RESUMO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "roteiro": "inicio-nada-pendente",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:53:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-passo-feito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
+      "roteiro": "inicio-passo-feito",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-inicio-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Inicio",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-INI-RESUMO-007"
+      ],
+      "criterios": [
+        "RF-INI-RESUMO-007:C02",
+        "RF-INI-RESUMO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: o resumo carregado fica com a hora",
+      "roteiro": "inicio-sem-conexao",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-personalizar-atalhos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizarAtalhos",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
+      "roteiro": "personalizar-atalhos",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-personalizar-atalhos-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "atalhosLimite",
+      "rfs": [
+        "RF-INI-ATALHO-002"
+      ],
+      "criterios": [
+        "RF-INI-ATALHO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
+      "roteiro": "personalizar-atalhos-limite",
+      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
+      "sha": "3a23798f",
+      "capturado_em": "2026-12-14T00:54:31",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-14T00:59:06"
+}

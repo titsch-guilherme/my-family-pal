@@ -10,3 +10,13 @@ import androidx.navigation3.runtime.NavKey
 fun interface NavEntryInstaller {
     fun install(scope: EntryProviderScope<NavKey>)
 }
+
+/**
+ * Work a `feature` module does while there is a session, whatever screen is open: e.g. publish a destination badge
+ * from the moment the person enters the app, not only after they open the module (RF-APP-NAV-006, RN-APP-NAV-007;
+ * CMP-007 of cr01). Contributed through Hilt multibinding (`@Provides @IntoSet`); `:app` calls [onSession] when the
+ * session starts, changes account or ends.
+ */
+fun interface SessionObserver {
+    fun onSession(signedIn: Boolean)
+}
