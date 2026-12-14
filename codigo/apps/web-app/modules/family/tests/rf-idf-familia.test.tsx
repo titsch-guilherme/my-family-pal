@@ -3,7 +3,9 @@ import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import familyModule from '../src/module.tsx';
-import { button, dialog, family, member, renderFamily } from './harness.tsx';
+import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
+import type { MyContext } from '../src/domain/family.ts';
+import { NOW, button, dialog, family, member, renderFamily } from './harness.tsx';
 
 afterEach(cleanup);
 
@@ -27,6 +29,40 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     await renderFamily('/family/create', { as: 'u-casey' });
     fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('[RF-IDF-FAMILIA-001] C01 a família criada vale na hora, mesmo com o contexto do servidor atrasado', async () => {
+    // GetMyContext is a projection: right after CMD-CreateFamily it may still say "no family" (or the family just left).
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-casey';
+    const real = createFakeFamilyGateway(state);
+    let lagging = 0;
+    const { queryClient } = await renderFamily('/family/create', {
+      state,
+      gateway: {
+        createFamily: async (name) => {
+          const created = await real.createFamily(name);
+          lagging = 2;
+          return created;
+        },
+        getMyContext: async (options) => {
+          const context = await real.getMyContext(options);
+          return lagging-- > 0 ? { ...context, family: null } : context;
+        },
+      },
+    });
+    fireEvent.click(await button('Criar família'));
+    expect(await screen.findByText('Início')).toBeTruthy();
+    const created = [...state.families.values()].find((f) => f.name === 'Família de Casey')!;
+    const family = () => queryClient.getQueryData<MyContext>(['family', 'context'])?.family;
+    expect(family()).toMatchObject({ familyId: created.familyId, memberId: created.members[0]!.memberId, role: 'admin' });
+    // A lagging answer never replaces it; once the projection agrees, its answer is the one kept.
+    await queryClient.refetchQueries({ queryKey: ['family', 'context'] });
+    expect(lagging).toBe(0);
+    expect(family()?.familyId).toBe(created.familyId);
+    await queryClient.refetchQueries({ queryKey: ['family', 'context'] });
+    expect(lagging).toBeLessThan(0);
+    expect(family()).toMatchObject({ familyId: created.familyId, name: 'Família de Casey' });
   });
 
   it('[RF-IDF-FAMILIA-001] quem já tem família vai para a tela Família', async () => {

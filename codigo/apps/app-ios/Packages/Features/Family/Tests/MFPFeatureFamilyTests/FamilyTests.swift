@@ -84,6 +84,48 @@ struct World {
         #expect(model.state.value?.family.name == "Casa Silva")
     }
 
+    @Test("[RF-IDF-FAMILIA-003] C01 o nome novo da família aparece na hora, sem esperar a projeção")
+    func renameFamilyShowsAtOnce() async {
+        // E2E journey 02 against dev (2026-12-13): the list kept the old name after "Salvar".
+        let w = World()
+        let model = FamilyListModel(useCases: FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway)), flash: FamilyFlash())
+        await model.refresh()
+        #expect(await model.rename("  Casa   Silva "))
+        #expect(model.state.value?.family.name == "Casa Silva")
+    }
+
+    @Test("[RF-IDF-MEMBRO-001] C01 o perfil recém-criado abre mesmo com a leitura atrasada")
+    func justCreatedProfileOpens() async {
+        // E2E journey 02 against dev (2026-12-13): the profile opened before the read model had the new member.
+        let w = World()
+        let gateway = LaggingRenameGateway(base: w.gateway, profileMisses: Misses(2))
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: gateway), flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(model.state.value?.member.memberId == "m-lia1")
+    }
+
+    @Test("[RF-IDF-FAMILIA-002] C03 um membro que não existe termina em não encontrado")
+    func missingMemberIsNotFound() async {
+        let w = World()
+        let model = MemberModel(memberId: "m-nao-existe", useCases: w.useCases, flash: w.flash, session: w.session)
+        await model.refresh()
+        if case .failed(let e) = model.state { #expect(e.kind == .notFound) } else { Issue.record("esperava não encontrado") }
+    }
+
+    @Test("[RF-IDF-FAMILIA-007] C01 o dependente removido some da lista na hora, mesmo com a leitura atrasada")
+    func removedDependentLeavesTheListAtOnce() async {
+        // E2E journey 02 against dev (2026-12-13): back on the list, the removed dependent was still there.
+        let w = World()
+        let useCases = FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway, lagRemoval: true))
+        let member = MemberModel(memberId: "m-lia1", useCases: useCases, flash: w.flash, session: w.session)
+        await member.refresh()
+        #expect(await member.remove())
+        let list = FamilyListModel(useCases: useCases, flash: w.flash)
+        await list.refresh()
+        #expect(list.state.value?.members.contains { $0.memberId == "m-lia1" } == false)
+        #expect(list.state.value?.members.contains { $0.memberId == "m-marina1" } == true)
+    }
+
     @Test("[RF-IDF-FAMILIA-004] C01 promove membro a administrador")
     func promotes() async {
         let w = World()
@@ -437,20 +479,33 @@ struct World {
     }
 }
 
-/// Accepts CMD-UpdateMemberProfile without changing the read model, like a projection that has not caught up yet.
+private actor Misses {
+    private var left: Int
+    init(_ left: Int) { self.left = left }
+    func take() -> Bool { if left > 0 { left -= 1; return true }; return false }
+}
+
+/// Accepts CMD-UpdateMemberProfile and CMD-RenameFamily without changing the read model, like a projection that has not caught up yet.
 private struct LaggingRenameGateway: FamilyGateway {
     let base: FakeFamilyGateway
+    /// How many reads of a profile still answer "not found" (a member the read model does not have yet).
+    var profileMisses: Misses?
+    /// CMD-RemoveMember is accepted, but the read model still lists the member.
+    var lagRemoval = false
     func getMyContext() async throws -> MyContext? { try await base.getMyContext() }
     func getFamily(_ familyId: String) async throws -> FamilySummary { try await base.getFamily(familyId) }
     func listMembers(_ familyId: String) async throws -> [MemberItem] { try await base.listMembers(familyId) }
-    func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile { try await base.getMemberProfile(familyId, memberId: memberId) }
+    func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {
+        if let profileMisses, await profileMisses.take() { throw FamilyError(.notFound) }
+        return try await base.getMemberProfile(familyId, memberId: memberId)
+    }
     func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] { try await base.listPendingInvites(familyId) }
     func getInvitePreview(_ token: String) async throws -> InvitePreview { try await base.getInvitePreview(token) }
     func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL { try await base.getInviteShareLink(familyId, inviteId: inviteId) }
     func createFamily(name: String) async throws -> String { try await base.createFamily(name: name) }
-    func renameFamily(_ familyId: String, name: String) async throws { try await base.renameFamily(familyId, name: name) }
+    func renameFamily(_ familyId: String, name: String) async throws {}
     func changeMemberRole(_ familyId: String, memberId: String, role: MemberRole) async throws { try await base.changeMemberRole(familyId, memberId: memberId, role: role) }
-    func removeMember(_ familyId: String, memberId: String) async throws { try await base.removeMember(familyId, memberId: memberId) }
+    func removeMember(_ familyId: String, memberId: String) async throws { if !lagRemoval { try await base.removeMember(familyId, memberId: memberId) } }
     func leaveFamily(_ familyId: String) async throws { try await base.leaveFamily(familyId) }
     func addDependent(_ familyId: String, displayName: String) async throws -> String { try await base.addDependent(familyId, displayName: displayName) }
     func updateMemberProfile(_ familyId: String, memberId: String, displayName: String) async throws {}

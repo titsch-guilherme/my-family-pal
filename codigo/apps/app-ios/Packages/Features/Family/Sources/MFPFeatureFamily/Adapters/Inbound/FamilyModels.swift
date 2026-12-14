@@ -30,7 +30,21 @@ public struct ShareRequest: Identifiable, Equatable, Sendable {
 public final class FamilyFlash {
     public var toast: String?
     public var leftFamily: String?
+    /// Members removed on this device that the read model may still list for a moment (E2E journey 02 against dev,
+    /// 2026-12-13: the list showed the dependent that had just been removed). Each one stays hidden until the read
+    /// model drops it or the time passes.
+    private(set) var removedMembers: [String: Date] = [:]
+    static let removedMemberWindow: TimeInterval = 30
     public init() {}
+
+    func memberRemoved(_ memberId: String, now: Date = Date()) { removedMembers[memberId] = now.addingTimeInterval(Self.removedMemberWindow) }
+
+    /// The members without the ones just removed; forgets the ones the read model no longer lists. Says whether any is still hidden.
+    func withoutRemoved(_ members: [MemberItem], now: Date = Date()) -> (members: [MemberItem], hiding: Bool) {
+        let listed = Set(members.map(\.memberId))
+        removedMembers = removedMembers.filter { listed.contains($0.key) && $0.value > now }
+        return (members.filter { removedMembers[$0.memberId] == nil }, !removedMembers.isEmpty)
+    }
 }
 
 /// Último estado conhecido da família no aparelho (RF-APP-DADOS-001): a tela abre com ele e atualiza em seguida.
@@ -181,9 +195,20 @@ public final class FamilyListModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            if let data = try await useCases.loadFamily() {
+            if let loaded = try await useCases.loadFamily() {
+                let shown = flash.withoutRemoved(loaded.members)
+                let data = shown.hiding
+                    ? FamilyData(context: loaded.context, viewer: loaded.viewer, family: loaded.family, members: shown.members, invites: loaded.invites)
+                    : loaded
                 state = .ready(data)
                 if let env { savedAt = await env.write(data) }
+                if shown.hiding {
+                    // The read model has not caught up: ask again once it has had time to.
+                    Task { [weak self] in
+                        try? await Task.sleep(for: Self.settledReloadDelay)
+                        await self?.refresh()
+                    }
+                }
             } else { noFamily = true }
         } catch {
             if state.value == nil { state = .failed(asFamilyError(error)) }
@@ -192,7 +217,14 @@ public final class FamilyListModel: FamilyActionModel {
 
     public func rename(_ name: String) async -> Bool {
         guard let id = state.value?.viewer.familyId else { return false }
-        return await act { try await useCases.renameFamily(id, name: name) } != nil
+        // RF-IDF-FAMILIA-003: the new name shows at once, even while the projection still holds the old one
+        // (E2E journey 02 against dev, 2026-12-13).
+        return await act({ try await useCases.renameFamily(id, name: name) }, optimistic: { [self] in
+            guard let now = state.value else { return }
+            let family = FamilySummary(familyId: now.family.familyId, name: FamilyRules.normalizeName(name),
+                                       adminMemberIds: now.family.adminMemberIds, activeMemberCount: now.family.activeMemberCount)
+            state = .ready(FamilyData(context: now.context, viewer: now.viewer, family: family, members: now.members, invites: now.invites))
+        }) != nil
     }
 }
 
@@ -246,13 +278,30 @@ public final class MemberModel: FamilyActionModel {
     override public func refresh() async {
         do {
             guard let data = try await useCases.loadFamily() else { noFamily = true; return }
-            let profile = try await useCases.gateway.getMemberProfile(data.viewer.familyId, memberId: memberId)
+            let profile = try await profileOnceProjected(data.viewer.familyId)
             state = .ready(Content(data: data, profile: profile))
             if let env { savedAt = await env.write(data, profile: profile) }
         } catch {
             // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
             let e = asFamilyError(error)
             if state.value == nil || e.kind != .network { state = .failed(e) }
+        }
+    }
+
+    /// How many times, and how far apart, a profile that is not on screen yet is asked for again when the read model
+    /// answers "not found": a member that was just created opens before the projection has it (E2E journey 02 against
+    /// dev, 2026-12-13). After that, the member really does not exist.
+    static let notFoundRetries = 4
+    static let notFoundRetryDelay: Duration = .milliseconds(700)
+
+    private func profileOnceProjected(_ familyId: String) async throws -> MemberProfile {
+        var left = state.value == nil ? Self.notFoundRetries : 0
+        while true {
+            do { return try await useCases.gateway.getMemberProfile(familyId, memberId: memberId) } catch {
+                guard left > 0, asFamilyError(error).kind == .notFound else { throw error }
+                left -= 1
+                try? await Task.sleep(for: Self.notFoundRetryDelay)
+            }
         }
     }
 
@@ -278,6 +327,7 @@ public final class MemberModel: FamilyActionModel {
     public func remove() async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.removeMember(c.data.viewer.familyId, memberId: memberId) } != nil
+        if ok { flash.memberRemoved(memberId) }
         if ok && c.member.kind == .dependent { flash.toast = T.dependentRemoved(c.member.displayName) }
         return ok
     }

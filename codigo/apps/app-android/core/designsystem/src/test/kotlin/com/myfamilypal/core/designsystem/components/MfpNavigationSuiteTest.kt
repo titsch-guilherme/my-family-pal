@@ -1,8 +1,14 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -129,5 +135,27 @@ class MfpNavigationSuiteTest {
     fun `RF-APP-NAV-006 C02 sem falha nenhum destino leva selo`() {
         show(badge = null)
         assertEquals(0, compose.onAllNodesWithText("1").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `RF-APP-NAV-005 C05 a tela guarda o que lembra quando o teclado esconde a barra`() {
+        var showTabBar by mutableStateOf(true)
+        compose.setContent {
+            MfpTheme {
+                MfpNavigationSuite(destinations = destinations(), selected = "Família", onSelect = {}, showTabBar = showTabBar) {
+                    var open by remember { mutableStateOf(false) }
+                    BasicText(if (open) "diálogo aberto" else "abrir", Modifier.clickable { open = true })
+                }
+            }
+        }
+        compose.onNodeWithText("abrir").performClick()
+        showTabBar = false
+        compose.waitForIdle()
+        assertEquals(0, compose.onAllNodesWithTagCount(MfpNavTags.TAB_BAR), "barra")
+        compose.onNodeWithText("diálogo aberto").assertExists()
+        showTabBar = true
+        compose.waitForIdle()
+        compose.onNodeWithText("diálogo aberto").assertExists()
     }
 }
