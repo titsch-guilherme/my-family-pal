@@ -6,7 +6,8 @@ import { assertFamilyMember } from '@mfp/service-kit/authz';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { normalize } from '../domain/food-view.ts';
 import { byRecipeName, recipeDetail, recipeItem, recipeMatches, type Meal, type RecipeRecord } from '../domain/recipe-view.ts';
-import { addDays, utcDate } from '../domain/dates.ts';
+import { addDays } from '../domain/dates.ts';
+import { localDateOf } from '../domain/local-date.ts';
 import type { RecordMirror } from '../ports/read-model.ts';
 import type { Clock } from './member-queries.ts';
 import type { MenuRecord } from './menu-queries.ts';
@@ -26,6 +27,8 @@ export interface RecipeQuery {
   readonly actor: Actor;
   readonly familyId: string;
   readonly recipeId: string;
+  /** Client's IANA time zone (DEC-333): which menu weeks are not over yet. */
+  readonly timeZone?: string | undefined;
 }
 
 export function createRecipeQueries(views: RecordMirror, clock: Clock = { now: () => new Date() }) {
@@ -53,12 +56,12 @@ export function createRecipeQueries(views: RecordMirror, clock: Clock = { now: (
       assertFamilyMember(q.actor, q.familyId);
       const recipe = await views.getRecord<RecipeRecord>(q.familyId, 'recipe', q.recipeId);
       if (!recipe) throw new NotFoundError('Recipe not found.', 'recipe-not-found');
-      // RF-ALI-RECEITA-004 C02 and -005 C02: the weeks not over yet whose menu uses the recipe (Sunday on or after
-      // yesterday in UTC, as the past-week rule of DEC-104 item 6), so editing and deleting can say so.
-      const yesterday = addDays(utcDate(clock.now()), -1);
+      // RF-ALI-RECEITA-004 C02 and -005 C02: the weeks not over yet whose menu uses the recipe (Sunday on or after the
+      // client's today, as the past-week rule), so editing and deleting can say so.
+      const today = localDateOf(clock.now(), q.timeZone);
       const menus = await views.listRecords<MenuRecord>(q.familyId, 'menu', '');
       const menuWeeks = menus
-        .filter((m) => addDays(m.weekStart, 6) >= yesterday && m.meals.some((x) => x.recipe.recipeId === q.recipeId))
+        .filter((m) => addDays(m.weekStart, 6) >= today && m.meals.some((x) => x.recipe.recipeId === q.recipeId))
         .map((m) => m.weekStart)
         .sort();
       return { ...recipeDetail(recipe), menuWeeks };

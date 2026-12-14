@@ -111,10 +111,10 @@ export const mondayOf = (date: string): string => {
 
 /**
  * RN-ALI-CARDAPIO-011: the current and future weeks can be planned; past weeks are read-only. "Today" is the client's
- * day, which the service does not know: a week counts as past only when its Sunday is before yesterday in UTC.
+ * day, in the time zone of the request (DEC-333): a week is past when its Sunday is before today.
  */
-export function assertNotPast(weekStart: string, todayUtc: string): void {
-  if (addDays(weekStart, 6) < addDays(todayUtc, -1)) fail('past-week', 'Past weeks are read-only.', 409);
+export function assertNotPast(weekStart: string, today: string): void {
+  if (addDays(weekStart, 6) < today) fail('past-week', 'Past weeks are read-only.', 409);
 }
 
 /** Calorie target that counts: the informed one, or 4/4/9 when the three macros exist (RN-ALI-DIARIO-003). */
