@@ -19,6 +19,22 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(fake.state.session.sessions.has(GUILHERME)).toBe(false);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C01 depois de salvar, uma leitura atrasada não traz "Treino em andamento" de volta', async () => {
+    // E2E journey 06 against dev (2026-12-14): the list opened after saving still read the session as active.
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const saved = fake.state.session.sessions.get(GUILHERME)!;
+    const read = fake.session.getActiveSession.bind(fake.session);
+    let behind = false;
+    fake.session.getActiveSession = async (memberId, call) => (behind && memberId === GUILHERME ? saved : read(memberId, call));
+    await click('Salvar treino');
+    await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
+    behind = true;
+    await heading('Treinos');
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByText('Treino em andamento')).toBeNull();
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças', async () => {
     const fake = await open('/workouts/session/summary?state=resumo');
     await heading('Treino concluído');
