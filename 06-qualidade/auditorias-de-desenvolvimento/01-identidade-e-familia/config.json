@@ -39,6 +39,12 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "web-auth",
+      "pasta": "codigo/pacotes/web-auth",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "landing-page",
       "nome": "landing",
       "pasta": "codigo/apps/landing-page",

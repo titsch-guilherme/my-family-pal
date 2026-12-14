@@ -178,8 +178,8 @@ Cenário: Continuar no navegador ou link aberto no computador
 | C01 App instalado | id-fam | and | — | and, ios | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 | C02 App não instalado em celular | — | — | land | land | — |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | — | and | — | — | depende de instalar o app, fora do E2E; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
-| C04 O link funciona em qualquer ambiente | and, ios, land | — | — | and, ios, land | — |
-| C05 App de outro ambiente instalado | and, ios, land | — | — | — | — |
+| C04 O link funciona em qualquer ambiente | and, ios | — | — | and, ios, land | — |
+| C05 App de outro ambiente instalado | and, ios | — | — | — | — |
 | C06 Continuar no navegador ou link aberto no computador | — | — | — | land | — |
 
 ### RF-IDF-CONVITE-005 — Validade e uso único do convite (decidido em 2026-12-07, PQ-020)
@@ -370,7 +370,7 @@ Cenário: Token inexistente não revela nada
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Convite expirado, usado, cancelado ou inexistente | — | land, web | and, ios, land, web | and, ios, land, web |
-| C02 Token inexistente não revela nada | and, ios, land, web | — | and, ios, land, web | and, ios, land, web |
+| C02 Token inexistente não revela nada | and, ios | land, web | and, ios, land, web | and, ios, land, web |
 
 ### RF-IDF-CONVITE-012 — Convidado já é membro desta família
 

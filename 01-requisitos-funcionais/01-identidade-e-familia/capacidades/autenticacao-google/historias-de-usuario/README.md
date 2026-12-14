@@ -147,9 +147,9 @@ Cenário: Usuário sem família e sem convite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Usuário que já participa de uma família | and, ios, web, id-fam | — | — | and, ios, web |
+| C01 Usuário que já participa de uma família | and, ios, id-fam | web | — | and, ios, web |
 | C02 Login iniciado pelo aceite de convite | — | and, web | — | and, ios, web |
-| C03 Usuário sem família e sem convite | and, ios, web | — | and, ios, web | and, ios, web |
+| C03 Usuário sem família e sem convite | and, ios | web | and, ios, web | and, ios, web |
 
 ### RF-IDF-AUTH-006 — Sessão mantida entre aberturas
 
@@ -182,8 +182,8 @@ Cenário: Abrir um endereço do web-app com sessão válida
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Reabrir o app com sessão válida | web, id-fam | and | — | and, ios, web | — |
-| C02 Sessão expirada ou revogada | and, ios, web, id-fam | and | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C01 Reabrir o app com sessão válida | and, web, id-fam | — | — | and, ios, web | — |
+| C02 Sessão expirada ou revogada | and, ios, web, id-fam | — | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 | C03 Abrir um endereço do web-app com sessão válida | web | — | — | web | — |
 
 ### RF-IDF-AUTH-007 — Login cancelado ou com falha
@@ -276,7 +276,7 @@ Cenário: Mesma regra de destino
 |---|---|---|---|---|
 | C01 Acesso ao web-app sem sessão em qualquer ambiente | — | web | web | web |
 | C02 Conta não convidada no ambiente dev | — | web | — | — |
-| C03 Mesma regra de destino | web | — | — | web |
+| C03 Mesma regra de destino | — | web | — | web |
 
 ### RF-IDF-AUTH-010 — Excluir conta
 
