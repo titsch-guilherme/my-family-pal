@@ -15,8 +15,9 @@ Valem para **toda tela que mostra dados do usuário ou da família**, em qualque
 **Como** membro, **quero** que a tela mostre na hora o que eu já tinha visto e se atualize sozinha, **para** não esperar a rede para ver minhas informações.
 
 - Origem: INI-P-05 (revisão r01 do `07-inicio`); ADR-0042; `RNF-DISP-007`.
-- Regras: `RN-APP-DADOS-001`, `RN-APP-DADOS-002`.
+- Regras: `RN-APP-DADOS-001`, `RN-APP-DADOS-002`, `RN-APP-DADOS-007` (esqueleto com brilho, `BL-APP-DADOS-01`, revisto em 2026-12-14).
 - Fluxo: `FL-APP-DADOS-01`.
+- Design: componente [Skeleton](../../../../../05-design/design-system/componentes/2-em-revisao/Skeleton/README.md).
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
@@ -31,7 +32,18 @@ Cenário: Abrir com o que está guardado
 Cenário: Primeira vez no aparelho
   Dado que o Guilherme nunca abriu Família neste aparelho
   Quando ele abre Família
-  Então a tela mostra o estado de carregamento até os dados chegarem
+  Então a tela mostra o esqueleto da lista de membros, com o brilho, até os dados chegarem (RN-APP-DADOS-007)
+  E o leitor de tela anuncia "Carregando membros" uma vez
+
+Cenário: Primeira vez com movimento reduzido
+  Dado que o aparelho do Guilherme está com "reduzir movimento" ligado
+  Quando ele abre Família pela primeira vez
+  Então o esqueleto aparece parado, sem o brilho
+
+Cenário: Carga rápida não pisca
+  Dado que o Guilherme nunca abriu Família neste aparelho
+  Quando os dados chegam em até 300 ms
+  Então a lista aparece direto, sem o esqueleto
 
 Cenário: Navegador
   Dado que o Guilherme usa o web-app
@@ -46,7 +58,9 @@ Cenário: Navegador
 |---|---|---|---|---|
 | C01 Abrir com o que está guardado | and, ios, web | and, ios, web | — | and, ios, web |
 | C02 Primeira vez no aparelho | — | and, ios, web | and, ios, web | — |
-| C03 Navegador | web | web | — | — |
+| C03 Primeira vez com movimento reduzido | — | and, ios, web | and, ios, web | — |
+| C04 Carga rápida não pisca | and, ios, web | — | — | — |
+| C05 Navegador | web | web | — | — |
 
 ### RF-APP-DADOS-002 — Puxar para atualizar (decidido em 2026-12-10, APP-P-09)
 
@@ -211,3 +225,52 @@ Cenário: Trabalho em andamento previsto em requisito
 | C02 Conflito de preferência entre aparelhos | and, ios, web | — | — | — |
 | C03 Trabalho em andamento previsto em requisito | and, ios, web | — | — | — |
 
+### RF-APP-DADOS-006 — Voltar de uma criação atualiza a tela de origem
+
+**Como** membro, **quero** que a tela de onde saí para criar algo já mostre o que criei quando eu voltar, **para** não achar que a criação falhou.
+
+- Origem: pedido do responsável (2026-12-14, thread do E2E caixa preta, `BL-APP-DADOS-02`): "criou um objetivo e, ao voltar da tela de criar para a lista de objetivos, a lista continuou mostrando que não havia nenhum". Primeiro round de melhorias (`DEC-520`).
+- Regras: `RN-APP-DADOS-008`.
+- Fluxo: `FL-APP-DADOS-03`.
+- Componentes: app-android, app-ios, web-app.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Criar e voltar
+  Dado que o Guilherme está na lista de objetivos, que não tem nenhum objetivo
+  Quando ele cria o objetivo "Correr 5 km" e volta para a lista
+  Então a lista mostra "Correr 5 km" assim que ele volta, sem puxar para atualizar
+  E o estado vazio não aparece
+
+Cenário: A lista já tinha itens
+  Dado que a lista de membros de Família tem 4 pessoas
+  Quando o Guilherme adiciona a Bia e volta para Família
+  Então a Bia aparece no lugar dela na lista, sem a tela piscar nem a rolagem pular
+
+Cenário: Voltar sem criar
+  Dado que o Guilherme abriu "Novo objetivo" a partir da lista de objetivos
+  Quando ele cancela e volta
+  Então a lista fica como estava, sem buscar de novo
+
+Cenário: O serviço ainda não mostra o item novo
+  Dado que o serviço confirmou a criação do objetivo, mas a leitura ainda não tem o item (projeção atrasada)
+  Quando o Guilherme volta para a lista
+  Então o objetivo novo aparece mesmo assim, com os dados que ele acabou de salvar
+  E a lista se acerta sozinha quando a leitura alcança
+
+Cenário: Criação feita por outro caminho
+  Dado que o Guilherme criou uma receita pelo assistente
+  Quando ele abre a lista de receitas
+  Então a receita aparece (RN-APP-DADOS-001: a tela abre e atualiza sozinha)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Criar e voltar | and, ios, web | and, ios, web | — | and, ios, web |
+| C02 A lista já tinha itens | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Voltar sem criar | and, ios, web | — | — | — |
+| C04 O serviço ainda não mostra o item novo | and, ios, web | and, ios, web | — | — |
+| C05 Criação feita por outro caminho | — | — | — | and, ios, web |

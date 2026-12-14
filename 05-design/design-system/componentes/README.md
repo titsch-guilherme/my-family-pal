@@ -62,6 +62,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [Card](3-aprovado/Card/README.md) | `mfp-card` + `--filled`, `--elevated`, `--brand`, `--interactive`; `__header`, `__overline`, `__title` (`--display`), `__body`, `__actions` | protótipos | — |
 | [MealCard](3-aprovado/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
 | [ProgressBar](3-aprovado/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
+| [Skeleton](2-em-revisao/Skeleton/README.md) | `mfp-skeleton` + `__row`, `__lines`, `__shape--text`, `--text-sm`, `--title`, `--circle`, `--block`, `--chip` | `BL-APP-DADOS-01` (primeiro carregamento, `RN-APP-DADOS-007`) | em revisão |
 | [EmptyState](3-aprovado/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
 | [ProgressChart](3-aprovado/ProgressChart/README.md) | `mfp-progress-chart` | Objetivos e medidas | — |
 | Chart (barras de progresso semanal) | — | protótipo inicial (Objetivo) | planejado |

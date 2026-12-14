@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-14T07:18:55",
+  "atualizado": "2026-12-14T16:54:47",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1290,6 +1290,24 @@
       "aprovados": 15,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-14-r11",
+      "gerada_em": "2026-12-14T16:54:29",
+      "itens": 69,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-14-r11",
+      "gerada_em": "2026-12-14T16:54:40",
+      "itens": 69,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-14-r11",
+      "gerada_em": "2026-12-14T16:54:47",
+      "itens": 70,
+      "registrada_em": null
     }
   ],
   "auditorias": [

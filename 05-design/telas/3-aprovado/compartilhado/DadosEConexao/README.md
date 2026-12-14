@@ -2,10 +2,10 @@
 id: TELA-APP-DADOS
 status: aprovado
 modulo: compartilhado
-componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar]
+componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar, Skeleton]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 aprovado_em: 2026-12-11
 ---
 
@@ -17,10 +17,10 @@ Mostra, sobre a lista de Família (aprovada em [`Familia`](../../identidade-e-fa
 
 | | |
 |---|---|
-| Estados (`?state=`) | `guardado`, `atualizando`, `primeiraVez`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` |
+| Estados (`?state=`) | `guardado`, `atualizando`, `primeiraVez`, `voltouDaCriacao`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` |
 | Tamanhos de tela | `compact` e `medium` (gesto de puxar); `expanded` e `large` (botão "Atualizar" na TopBar do `web-app`, APP-P-09) |
 | Requisitos | RF-APP-DADOS-001 a RF-APP-DADOS-004 |
-| Componentes do design system | [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
+| Componentes do design system | [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Skeleton](../../../../design-system/componentes/2-em-revisao/Skeleton/README.md) |
 
 ## Estado por requisito
 
@@ -28,7 +28,8 @@ Mostra, sobre a lista de Família (aprovada em [`Familia`](../../identidade-e-fa
 |---|---|---|
 | `guardado` | A lista aparece na hora com o que está guardado; com conexão não há aviso de dado antigo | RF-APP-DADOS-001, -003 (APP-P-10) |
 | `atualizando` | Só o ProgressBar indeterminado no topo, sem texto; o botão "Atualizar" fica indisponível enquanto atualiza | RF-APP-DADOS-001, -003 |
-| `primeiraVez` | Nada guardado: ProgressBar e linhas de espera até os dados chegarem | RF-APP-DADOS-001 |
+| `primeiraVez` | Nada guardado: o esqueleto com brilho da lista de membros (componente Skeleton) até os dados chegarem; parado com "reduzir movimento"; o leitor de tela ouve "Carregando membros" | RF-APP-DADOS-001 (revisto em 2026-12-14, `BL-APP-DADOS-01`) |
+| `voltouDaCriacao` | De volta de "Adicionar membro": a Bia já aparece na lista, no lugar dela, sem esqueleto nem estado vazio; o ProgressBar no topo mostra a busca em segundo plano | RF-APP-DADOS-006 (`BL-APP-DADOS-02`) |
 | `puxando` | No celular, o indicador circular aparece no topo da lista; na janela larga, o botão "Atualizar" faz o mesmo e o progresso vai para o ProgressBar | RF-APP-DADOS-002 |
 | `meioDaLista` | A lista está rolada: arrastar para baixo só rola, sem atualizar | RF-APP-DADOS-002 |
 | `atualizado` | Fim da atualização: a tela não muda de lugar; o leitor de tela anuncia "Atualizado" | RF-APP-DADOS-002 |
