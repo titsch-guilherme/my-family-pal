@@ -3,6 +3,7 @@ package com.myfamilypal.feature.workouts.adapters.inbound
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.application.CopySource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
@@ -81,7 +82,8 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     private val ui get() = (_state.value as? Load.Ready)?.value
 
-    fun load(memberId: String? = this.memberId) {
+    /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
+    fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
         viewModelScope.launch { refresh(keepView = false) }
     }
@@ -99,7 +101,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     private fun edit(change: (PlanUi) -> PlanUi) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
 
-    fun selectMember(id: String) = load(id)
+    fun selectMember(id: String) {
+        MfpDestinationMember.select(id)
+        load(id)
+    }
     fun showDay(show: Boolean) = edit { it.copy(dayTab = show) }
     fun openDay(position: Int) = edit { it.copy(dayPosition = position, workoutId = null, dayTab = true) }
     fun openWorkout(id: String) = edit { it.copy(workoutId = id, dayPosition = null, dayTab = true) }

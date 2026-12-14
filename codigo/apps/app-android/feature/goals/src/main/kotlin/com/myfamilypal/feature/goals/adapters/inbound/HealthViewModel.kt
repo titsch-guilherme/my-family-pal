@@ -115,6 +115,15 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
 
     fun ready(): HealthSnapshot? = (_snapshot.value as? Load.Ready)?.value
 
+    /**
+     * The member chosen in another section may have joined the family after this screen read it (the screen stays alive
+     * behind the others): when the screen shows again it reads again, so the member shows instead of the viewer.
+     */
+    protected fun refreshIfUnknown(memberId: String?) {
+        val s = ready() ?: return
+        if (memberId != null && s.member(memberId) == null) refresh()
+    }
+
     open fun refresh() {
         viewModelScope.launch {
             _snapshot.value = when (val r = useCases.snapshot()) {
