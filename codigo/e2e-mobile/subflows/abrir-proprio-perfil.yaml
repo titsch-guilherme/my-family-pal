@@ -6,10 +6,12 @@ name: abrir o próprio perfil pela aba Família
     visible: "Família"
     timeout: 30000
 - tapOn: "Família"
+# A própria linha existe para qualquer papel; "Adicionar membro" só para quem administra.
 - extendedWaitUntil:
-    visible: "Adicionar membro"
+    visible: "${NOME} \\(você\\)"
     timeout: 20000
 - tapOn: "${NOME} \\(você\\)"
+# O perfil do adulto tem o título "Seu perfil"; o do dependente com conta vinculada mostra só o nome e "Sair da conta".
 - extendedWaitUntil:
-    visible: "Seu perfil"
+    visible: "Seu perfil|Sair da conta"
     timeout: 15000

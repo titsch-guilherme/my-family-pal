@@ -1,0 +1,217 @@
+appId: ${APP_ID}
+name: "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app"
+tags:
+  - 01-identidade-e-familia
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 04 — Sobre o app (módulo 01). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a família e
+# lê tudo o que a tela "Sobre o app" oferece. App `dev`, API e Cognito de dev; nada simulado. As páginas legais que
+# abrem são as publicadas no mesmo ambiente.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-SOBRE-001 · C01 Link visto por qualquer membro; C02 Abrir a tela Sobre o app
+#   RF-IDF-SOBRE-002 · C01 Conteúdo da tela
+#   RF-IDF-SOBRE-003 · C01 Versão aceita visível; C02 Abrir os Termos de Uso; C04 Mesmo ambiente
+#   RF-IDF-SOBRE-004 · C01 Lista de bibliotecas; C02 Fontes e ícones empacotados; C03 Texto completo da licença
+#   RF-IDF-SOBRE-005 · C01 Seção de dados acima das bibliotecas; C02 Open Food Facts; C03 USDA FoodData Central
+#   RF-IDF-SOBRE-006 · C01 Perguntas agrupadas por assunto; C02 Abrir uma resposta
+# O app de dev não tem os módulos de alimentação e do assistente: os grupos "Alimentação" e "Assistente" das
+# perguntas e o botão "Pergunte ao assistente" não aparecem (RF-IDF-SOBRE-006 C03), e o caso C05 fica sem cobertura
+# aqui. A política em inglês (RF-IDF-SOBRE-003 C03) pede o aparelho em en-US e fica no web.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Família: depois da lista de membros, o item "Sobre o app" com a descrição.
+- runFlow: ../../subflows/abrir-familia.yaml
+- assertVisible: "Bia Teste \\(você\\)"
+- assertVisible:
+    text: "Sobre o app"
+    below: "Bia Teste \\(você\\)"
+- assertVisible: "Perguntas frequentes, termos e licenças"
+- takeScreenshot: ${PLAT}-e2e-04-familia
+
+# Abrir Sobre o app: título, nome, versão instalada e os quatro itens, nesta ordem; voltar leva à Família.
+- tapOn: "Sobre o app"
+- extendedWaitUntil:
+    visible: "Licenças e atribuições"
+    timeout: 15000
+- assertVisible: "My Family Pal"
+- assertVisible: "Versão [0-9]+(\\.[0-9]+)+.* \\([0-9]+\\)"
+- assertVisible: "Perguntas frequentes"
+- assertVisible:
+    text: "Termos de Uso"
+    below: "Perguntas frequentes"
+- assertVisible:
+    text: "Política de Privacidade"
+    below: "Termos de Uso"
+- assertVisible:
+    text: "Licenças e atribuições"
+    below: "Política de Privacidade"
+- takeScreenshot: ${PLAT}-e2e-04-sobre-o-app
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- tapOn: "Sobre o app"
+- extendedWaitUntil:
+    visible: "Licenças e atribuições"
+    timeout: 15000
+
+# Termos e política: versão e data aceitas (a conta aceitou agora há pouco, hoje).
+# A data aparece no fuso do aparelho, que no emulador e no simulador é o do Mac que roda a jornada.
+- evalScript: "${var d = new Date(); output.hoje = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear()}"
+# O espaço em volta do "·" é comum no Android e sem quebra no iOS: o "." casa os dois. No iOS o item é um elemento só
+# ("Termos de Uso, Versão …"); no Android o título e a versão são textos separados.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          text: "Versão [0-9.]+.·.aceita em ${output.hoje}"
+          below: "Termos de Uso"
+      - assertVisible:
+          text: "Versão [0-9.]+.·.aceita em ${output.hoje}"
+          below: "Política de Privacidade"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: "Termos de Uso, Versão [0-9.]+.·.aceita em ${output.hoje}"
+      - assertVisible: "Política de Privacidade, Versão [0-9.]+.·.aceita em ${output.hoje}"
+
+# Os Termos de Uso abrem no navegador dentro do app, no domínio do mesmo ambiente; fechar volta à tela.
+- tapOn: "Termos de Uso"
+- extendedWaitUntil:
+    visible: ".*dev\\.my-family-pal\\.com.*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Termos de uso"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-04-termos
+- runFlow: ../../subflows/fechar-navegador-do-app.yaml
+- extendedWaitUntil:
+    visible: "Licenças e atribuições"
+    timeout: 15000
+# A Política de Privacidade abre no mesmo ambiente.
+- tapOn: "Política de Privacidade"
+- extendedWaitUntil:
+    visible: ".*dev\\.my-family-pal\\.com.*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Política de privacidade"
+    timeout: 30000
+- runFlow: ../../subflows/fechar-navegador-do-app.yaml
+- extendedWaitUntil:
+    visible: "Licenças e atribuições"
+    timeout: 15000
+
+# Perguntas frequentes: grupos por assunto, perguntas fechadas; abrir, abrir outra e fechar.
+- tapOn: "Perguntas frequentes"
+- extendedWaitUntil:
+    visible: "Como convido alguém para a família\\?"
+    timeout: 15000
+- assertVisible: "(?i)Família e convites"
+- assertVisible: "(?i)Saúde e treinos"
+- assertVisible: "(?i)Conta e privacidade"
+- assertNotVisible: "(?i)Alimentação"
+- assertNotVisible: "Na tela Família, toque em Adicionar membro.*"
+- tapOn: "Como convido alguém para a família\\?"
+- extendedWaitUntil:
+    visible: "Na tela Família, toque em Adicionar membro, escreva o nome e compartilhe o link pelo app que preferir. O link vale por 7 dias e pode ser usado uma vez. Só administradores convidam."
+    timeout: 10000
+- tapOn: "Meu filho precisa de conta Google\\?"
+- assertVisible: "Na tela Família, toque em Adicionar membro.*"
+- takeScreenshot: ${PLAT}-e2e-04-perguntas
+- tapOn: "Como convido alguém para a família\\?"
+- extendedWaitUntil:
+    notVisible: "Na tela Família, toque em Adicionar membro.*"
+    timeout: 10000
+# Fim da lista: o contato por e-mail.
+- scrollUntilVisible:
+    element: "Escreva para support@my-family-pal.com"
+    direction: DOWN
+- assertVisible: "Não encontrou o que procurava\\?"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Licenças e atribuições"
+    timeout: 15000
+
+# Licenças e atribuições: "Dados e conteúdo" antes das bibliotecas, com Open Food Facts e USDA e seus links.
+- tapOn: "Licenças e atribuições"
+- extendedWaitUntil:
+    visible: "Open Food Facts"
+    timeout: 15000
+- assertVisible: "(?i)Dados e conteúdo"
+- assertVisible: "Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License \\(ODbL\\). Os conteúdos individuais estão sob a Database Contents License."
+- assertVisible:
+    text: "Ver a fonte"
+    below: "Open Food Facts"
+- assertVisible:
+    text: "Ver a licença"
+    below: "Open Food Facts"
+- assertVisible: "USDA FoodData Central"
+- assertVisible: "Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público \\(CC0 1.0\\)."
+- assertVisible:
+    text: "Ver a fonte"
+    below: "USDA FoodData Central"
+- assertVisible:
+    text: "Ver a licença"
+    below: "USDA FoodData Central"
+- assertVisible:
+    text: "(?i)Bibliotecas de código aberto"
+    below: "USDA FoodData Central"
+- assertVisible: "Componentes de terceiros incluídos nesta versão do app, com a licença de cada um."
+- takeScreenshot: ${PLAT}-e2e-04-licencas
+
+# Bibliotecas: nome, versão e licença; as fontes e os ícones empacotados estão na lista, em ordem alfabética.
+- scrollUntilVisible:
+    element: "DM Sans"
+    direction: DOWN
+    timeout: 60000
+- assertVisible:
+    text: "[0-9.]+.·.OFL-1.1"
+    below: "DM Sans"
+- scrollUntilVisible:
+    element: "Fraunces"
+    direction: DOWN
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Lucide"
+    direction: DOWN
+    timeout: 60000
+- assertVisible:
+    text: "[0-9.]+.·.ISC"
+    below: "Lucide"
+# O texto completo da licença de um componente abre e volta para a lista.
+- tapOn: "Lucide"
+- extendedWaitUntil:
+    visible: "Licença"
+    timeout: 15000
+- assertVisible: "(?s).*Permission to use, copy, modify, and/or distribute this software.*"
+- takeScreenshot: ${PLAT}-e2e-04-licenca
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Lucide"
+    timeout: 15000
+- assertVisible: "Licenças e atribuições"

@@ -143,7 +143,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     val navigator = LocalMfpNavigator.current
     var renaming by remember { mutableStateOf(false) }
     CollectEffects(viewModel.effect, snackbar)
-    LaunchedEffect(Unit) { viewModel.refresh() }
+    LaunchedEffect(Unit) { viewModel.refreshOnReturn() }
 
     val ready = (state as? Load.Ready)?.value
     val wide = familyListDetail() && ready != null

@@ -60,7 +60,7 @@ public struct GoalsListView: View {
         }
         .mfpDialog(item: $model.actionsFor) { g in actionsSheet(g) }
         .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
-        .task { if model.state == .loading { await model.refresh() } }
+        .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
         .onChange(of: model.session.flash) { _, f in show(f) }
         .onAppear { show(model.session.flash) }
         .mfpDialog(item: $model.reachedPrompt) { g in reachedDialog(g) }

@@ -45,6 +45,8 @@ import com.myfamilypal.core.navigation.MfpLaunch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
+import com.myfamilypal.core.navigation.MfpDestinationMember
+import com.myfamilypal.core.navigation.onSessionChange
 import kotlinx.coroutines.flow.MutableStateFlow
 
 private val moreIcon = mfpStrokeIcon("More", MfpNavGlyphs.MORE, 1.8f)
@@ -87,6 +89,8 @@ fun MfpApp(
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
     LaunchedEffect(signedIn) {
         MfpLaunch.afterSessionChange(signedIn, nav.top)?.let(nav::reset)
+        navigationOrderStore?.onSessionChange(signedIn)
+        if (!signedIn) MfpDestinationMember.select(null)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.

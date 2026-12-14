@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: voltar uma tela
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Voltar"

@@ -1,0 +1,617 @@
+{
+  "modulo": "00-compartilhado",
+  "plataformas": [
+    "and",
+    "ios",
+    "web"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-APP-DADOS-001",
+      "cenario": "C01",
+      "titulo": "Abrir com o que está guardado",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-001",
+      "cenario": "C01",
+      "titulo": "Abrir com o que está guardado",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-001",
+      "cenario": "C01",
+      "titulo": "Abrir com o que está guardado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-002",
+      "cenario": "C01",
+      "titulo": "Puxar para atualizar no celular",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-002",
+      "cenario": "C01",
+      "titulo": "Puxar para atualizar no celular",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-002",
+      "cenario": "C04",
+      "titulo": "Computador (decidido em 2026-12-10, APP-P-09)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-003",
+      "cenario": "C03",
+      "titulo": "Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-003",
+      "cenario": "C03",
+      "titulo": "Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-DADOS-003",
+      "cenario": "C03",
+      "titulo": "Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C01",
+      "titulo": "Os cinco destinos de hoje, na ordem padrão",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C01",
+      "titulo": "Os cinco destinos de hoje, na ordem padrão",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C01",
+      "titulo": "Os cinco destinos de hoje, na ordem padrão",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "Os apps de dev não têm os cinco destinos: o web-app tem quatro (sem Alimentação) e os do celular têm três (sem Alimentação e Assistente). A jornada confere a ordem padrão dos que existem."
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C03",
+      "titulo": "Módulo que ainda não existe não aparece",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C03",
+      "titulo": "Módulo que ainda não existe não aparece",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "cenario": "C03",
+      "titulo": "Módulo que ainda não existe não aparece",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C01",
+      "titulo": "Voltar a um destino retoma onde parou",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C01",
+      "titulo": "Voltar a um destino retoma onde parou",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C01",
+      "titulo": "Voltar a um destino retoma onde parou",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C02",
+      "titulo": "Rascunho não se perde ao trocar de destino",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C02",
+      "titulo": "Rascunho não se perde ao trocar de destino",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C02",
+      "titulo": "Rascunho não se perde ao trocar de destino",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "nota": "A jornada ainda não deixa um rascunho num destino para trocar de destino e voltar."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C03",
+      "titulo": "Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C03",
+      "titulo": "Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "cenario": "C03",
+      "titulo": "Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-004",
+      "cenario": "C03",
+      "titulo": "Teclado no navegador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C01",
+      "titulo": "Telas de entrada sem navegação",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C01",
+      "titulo": "Telas de entrada sem navegação",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C01",
+      "titulo": "Telas de entrada sem navegação",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C02",
+      "titulo": "Telas raiz com navegação",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C02",
+      "titulo": "Telas raiz com navegação",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C02",
+      "titulo": "Telas raiz com navegação",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C03",
+      "titulo": "Tela interna no celular",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C03",
+      "titulo": "Tela interna no celular",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "cenario": "C03",
+      "titulo": "Tela interna no celular",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "nota": "A jornada do web roda em janela larga; falta um trecho em janela estreita."
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C01",
+      "titulo": "Seções de Saúde",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C01",
+      "titulo": "Seções de Saúde",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C01",
+      "titulo": "Seções de Saúde",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C02",
+      "titulo": "O membro escolhido acompanha a troca de seção",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C02",
+      "titulo": "O membro escolhido acompanha a troca de seção",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C02",
+      "titulo": "O membro escolhido acompanha a troca de seção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C03",
+      "titulo": "Seção lembrada ao voltar ao destino",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C03",
+      "titulo": "Seção lembrada ao voltar ao destino",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C03",
+      "titulo": "Seção lembrada ao voltar ao destino",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C05",
+      "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)",
+      "plataforma": "and",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O destino Alimentação não foi lançado nos apps de dev."
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C05",
+      "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)",
+      "plataforma": "ios",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O destino Alimentação não foi lançado nos apps de dev."
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C05",
+      "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O destino Alimentação não foi lançado nos apps de dev."
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C06",
+      "titulo": "Voltar do Android leva à seção anterior",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C07",
+      "titulo": "Voltar do navegador leva à seção anterior",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C08",
+      "titulo": "Na primeira seção aberta, vale o voltar da navegação principal",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "cenario": "C09",
+      "titulo": "Trocar de seção pelo seletor também empilha",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C01",
+      "titulo": "Mesmos destinos",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C01",
+      "titulo": "Mesmos destinos",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C01",
+      "titulo": "Mesmos destinos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C02",
+      "titulo": "O conteúdo segue as permissões do módulo",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C02",
+      "titulo": "O conteúdo segue as permissões do módulo",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "cenario": "C02",
+      "titulo": "O conteúdo segue as permissões do módulo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "cenario": "C01",
+      "titulo": "Endereço de cada destino (decidido em 2026-12-10, APP-P-04)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "cenario": "C02",
+      "titulo": "Recarregar mantém o lugar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "cenario": "C03",
+      "titulo": "Voltar e avançar do navegador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "cenario": "C04",
+      "titulo": "Voltar do Android numa tela interna",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "cenario": "C05",
+      "titulo": "Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C01",
+      "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
+      "plataforma": "and",
+      "situacao": "a-cobrir",
+      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C01",
+      "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir",
+      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C01",
+      "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "nota": "A jornada reordena e confere a ordem neste aparelho, mas a ordem só fica guardada no aparelho: não há leitura nem gravação da preferência do membro no serviço, então \"a mesma ordem nos outros aparelhos\" não acontece ainda."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    }
+  ],
+  "atualizado": "2026-12-14"
+}

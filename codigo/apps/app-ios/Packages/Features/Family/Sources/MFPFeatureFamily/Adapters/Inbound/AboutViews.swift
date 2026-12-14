@@ -2,6 +2,9 @@ import Foundation
 import MFPConfig
 import MFPDesignSystem
 import MFPNavigation
+#if canImport(UIKit)
+import SafariServices
+#endif
 import SwiftUI
 
 // About the app (prototype identidade-e-familia/SobreApp; RF-IDF-SOBRE-001 to -006). Internal screens of Family:
@@ -125,15 +128,42 @@ private struct AboutFrame: ViewModifier {
     let title: String
     let back: Bool
     @Environment(\.openURL) private var openURL
+    @State private var page: InAppPage?
 
     func body(content: Content) -> some View {
         content
             .mfpTopBar(title, back: back, backLabel: T.commonBack)
             .mfpHidesTabBarOnPhone()
             .modifier(ToastOverlay(flash: model.flash, internalScreen: true))
-            .onAppear { model.opener = { openURL($0) } }
+            .onAppear { model.opener = { open($0) } }
+            #if canImport(UIKit)
+            .fullScreenCover(item: $page) { InAppBrowser(url: $0.url).ignoresSafeArea() }
+            #endif
+    }
+
+    /// A web page opens in the system browser inside the app, and closing it comes back to this screen
+    /// (RF-IDF-SOBRE-003 C02); anything else (the e-mail address) goes to the app the system picks.
+    private func open(_ url: URL) {
+        #if canImport(UIKit)
+        if url.scheme == "http" || url.scheme == "https" { page = InAppPage(url: url); return }
+        #endif
+        openURL(url)
     }
 }
+
+private struct InAppPage: Identifiable {
+    let url: URL
+    var id: URL { url }
+}
+
+#if canImport(UIKit)
+/// The system browser as a sheet of the app (`SFSafariViewController`): its own "OK" closes it.
+private struct InAppBrowser: UIViewControllerRepresentable {
+    let url: URL
+    func makeUIViewController(context: Context) -> SFSafariViewController { SFSafariViewController(url: url) }
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
+}
+#endif
 
 /// Hub: name, version and build, and the four items (RF-IDF-SOBRE-002, -003).
 struct AboutView: View {

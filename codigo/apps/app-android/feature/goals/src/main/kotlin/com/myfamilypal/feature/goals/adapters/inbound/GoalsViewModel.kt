@@ -19,10 +19,13 @@ import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import dagger.hilt.android.lifecycle.HiltViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Objetivos: the goals of a member by status, create in 3 steps, actions, edit, complete, archive, delete. */
@@ -43,9 +46,13 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
     private var started = false
 
     fun start(memberId: String?) {
-        if (started) return
+        if (started) return refreshIfUnknown(_memberId.value)
         started = true
-        _memberId.value = memberId
+        // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here, and a later choice
+        // there reaches this screen too.
+        if (memberId != null) MfpDestinationMember.select(memberId)
+        _memberId.value = memberId ?: MfpDestinationMember.selected.value
+        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null && id != _memberId.value) show(id) } }
         refresh()
     }
 
@@ -56,6 +63,11 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         s.goalsOf(selectedMember(s).id).filter { it.status == _tab.value }.map { GoalRules.progress(it, s) }
 
     fun selectMember(id: String) {
+        MfpDestinationMember.select(id)
+        show(id)
+    }
+
+    private fun show(id: String) {
         _memberId.value = id
         _tab.value = GoalStatus.Active
         _create.value = null
