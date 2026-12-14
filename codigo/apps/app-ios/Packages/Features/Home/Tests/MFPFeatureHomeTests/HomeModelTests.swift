@@ -1,0 +1,108 @@
+import Foundation
+import MFPNavigation
+import Testing
+@testable import MFPFeatureHome
+@testable import MFPFeatureHomeFakes
+
+/// The Home's state on iOS (07-inicio): each card from its owning module, each failure in its own place, modules hidden
+/// in the variant neither read nor shown, and the member's dismissals in their preferences (ADR-0070).
+@MainActor @Suite struct HomeModelTests {
+    /// Counts the reads, to show a hidden module is never read.
+    private actor Reads { var names: [String] = []; func add(_ n: String) { names.append(n) } }
+
+    private struct Counting: HomeGateway {
+        let inner: FakeHomeGateway
+        let reads: Reads
+        func myContext() async throws -> HomeContext { await reads.add("context"); return try await inner.myContext() }
+        func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
+            await reads.add("menu"); return try await inner.weekMenu(familyId: familyId, weekStart: weekStart)
+        }
+        func failedInvites(familyId: String) async throws -> [FailedInvite] { await reads.add("invites"); return try await inner.failedInvites(familyId: familyId) }
+        func workoutPlan(familyId: String, memberId: String) async throws -> WorkoutPlanView? {
+            await reads.add("plan"); return try await inner.workoutPlan(familyId: familyId, memberId: memberId)
+        }
+        func otherMembers(familyId: String, memberId: String) async throws -> Int { try await inner.otherMembers(familyId: familyId, memberId: memberId) }
+        func recipes(familyId: String) async throws -> Int { await reads.add("recipes"); return try await inner.recipes(familyId: familyId) }
+        func ownWorkouts(familyId: String, memberId: String) async throws -> Int { try await inner.ownWorkouts(familyId: familyId, memberId: memberId) }
+        func ownConversations() async throws -> Int? { try await inner.ownConversations() }
+    }
+
+    private func model(_ state: String? = nil, gateway: (any HomeGateway)? = nil, launched: HomeLaunched = HomeLaunched()) async -> HomeModel {
+        let m = HomeModel(gateway: gateway ?? FakeHomeGateway(state: state), preferences: MemberPreferencesStore(),
+                          clock: { FakeHomeGateway.timeOf(state) })
+        await m.start(launched)
+        return m
+    }
+
+    @Test("[RF-INI-RESUMO-009] cada cartão vem da consulta do serviço dono")
+    func readsEachOwner() async {
+        let reads = Reads()
+        _ = await model(gateway: Counting(inner: FakeHomeGateway(), reads: reads))
+        let names = await reads.names
+        #expect(["context", "menu", "invites", "plan", "recipes"].allSatisfy(names.contains))
+    }
+
+    @Test("[RF-INI-RESUMO-008] C01 o Início do protótipo: aviso do convite, jantar em rascunho e treino de amanhã")
+    func prototypeHome() async {
+        let m = await model()
+        #expect(m.context.value?.displayName == "Guilherme")
+        #expect(m.notices.value?.map(\.key) == ["failed-invite:I-ANA", "draft-menu:MENU-2026-12-07"])
+        #expect(m.meal.value??.meal.recipeName == "Salada de grão-de-bico")
+        #expect(m.workout.value??.day == .tomorrow)
+        #expect(m.steps.value.map { $0 == nil } == true)
+    }
+
+    @Test("[RF-INI-RESUMO-007] C01 o treino que falha mostra o erro no lugar dele e o resto aparece")
+    func workoutFailsAlone() async {
+        let m = await model("erroTreino")
+        if case .failed = m.workout {} else { Issue.record("o treino deveria falhar sozinho") }
+        #expect(m.meal.value??.meal.recipeName == "Salada de grão-de-bico")
+        #expect(m.notices.value?.isEmpty == false)
+    }
+
+    @Test("[RF-INI-RESUMO-002] C01 dispensar o aviso do topo mostra o próximo e fica nas preferências")
+    func dismissNotice() async {
+        let m = await model()
+        m.dismissNotice("failed-invite:I-ANA")
+        #expect(m.notices.value?.map(\.key) == ["draft-menu:MENU-2026-12-07"])
+        #expect(m.preferences.preferences.isDismissed("failed-invite:I-ANA"))
+    }
+
+    @Test("[RF-INI-PASSOS-001] C01 família recém-criada vê os quatro passos")
+    func newFamilySteps() async {
+        let m = await model("familiaNova")
+        #expect(m.steps.value??.map(\.step) == [.addMembers, .firstRecipe, .firstWorkout, .talkToAssistant])
+        #expect(m.meal.value.map { $0 == nil } == true)
+    }
+
+    @Test("[RF-INI-PASSOS-003] C01 dispensar esconde os primeiros passos")
+    func dismissSteps() async {
+        let m = await model("familiaNova")
+        m.dismissSteps()
+        #expect(m.steps.value.map { $0 == nil } == true)
+        #expect(m.preferences.preferences.firstStepsDismissed?.value == true)
+    }
+
+    @Test("[RF-INI-RESUMO-006] C01 Alimentação escondida no ambiente não lê nem mostra cardápio e receitas")
+    func hiddenNutrition() async {
+        let reads = Reads()
+        let m = await model("familiaNova", gateway: Counting(inner: FakeHomeGateway(state: "familiaNova"), reads: reads),
+                            launched: HomeLaunched(assistant: false, menu: false, recipes: false, workouts: true))
+        let names = await reads.names
+        #expect(!names.contains("menu") && !names.contains("recipes"))
+        #expect(m.meal.value.map { $0 == nil } == true)
+        #expect(m.steps.value??.map(\.step) == [.addMembers, .firstWorkout])
+    }
+
+    @Test("[RF-INI-RESUMO-001] C01 enquanto o contexto carrega, a saudação usa o nome da sessão")
+    func loadingUsesSessionName() async {
+        let m = HomeModel(gateway: FakeHomeGateway(state: "carregando"), preferences: MemberPreferencesStore(),
+                          clock: { FakeHomeGateway.timeOf("carregando") })
+        m.sessionName = "Guilherme Silva"
+        let task = Task { await m.start(HomeLaunched()) }
+        await Task.yield()
+        if case .loading = m.context {} else { Issue.record("deveria estar carregando") }
+        #expect(m.sessionName == "Guilherme Silva")
+        task.cancel()
+    }
+}

@@ -9,6 +9,7 @@ enum T {
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
     static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var homeError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
     static var homeTitle: String { pick("Início", "Home") }
     static var navMenu: String { pick("Alimentação", "Food") }
     static var navWorkouts: String { pick("Saúde", "Health") }

@@ -48,4 +48,48 @@ class MemberPreferencesStoreTest {
         assertEquals(listOf(PreferencesUpdate(homeShortcuts = Timed(listOf("health/measurements"), at.toString()))), backend.saved)
         assertEquals(false, store.state.value.pending)
     }
+
+    private class MemoryStorage : PendingPreferencesStorage {
+        val data = mutableMapOf<String, String>()
+        override fun read(member: String) = data[member]
+        override fun write(member: String, value: String?) { if (value == null) data.remove(member) else data[member] = value }
+    }
+
+    private class Backend(var online: Boolean = true, val hang: Boolean = false) : PreferencesBackend {
+        val saved = mutableListOf<PreferencesUpdate>()
+        override suspend fun load() = MemberPreferences()
+        override suspend fun save(update: PreferencesUpdate) {
+            if (hang) CompletableDeferred<Unit>().await()
+            if (!online) error("offline")
+            saved += update
+        }
+    }
+
+    @Test fun `RF-APP-NAV-010 C01 a ordem salva sobrevive a fechar o app antes do serviço responder`() = runTest {
+        val storage = MemoryStorage()
+        val before = MemberPreferencesStore(storage) { at }
+        before.configure(Backend(online = false), member = "u-1")
+        before.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("family", "health")))
+        assertEquals(true, storage.data.containsKey("u-1"))
+        // The app opens again: a new store for the same member shows the order at once and sends it.
+        val after = MemberPreferencesStore(storage) { at }
+        val backend = Backend()
+        after.configure(backend, member = "u-1")
+        assertEquals(listOf("family", "health"), after.state.value.preferences.navigationOrder?.value)
+        assertEquals(listOf("family", "health"), backend.saved.last().navigationOrder?.value)
+        assertEquals(false, storage.data.containsKey("u-1"))
+        assertEquals(false, after.state.value.pending)
+    }
+
+    @Test fun `RF-APP-NAV-010 C01 outro membro não herda e sair da conta apaga o que não foi enviado`() = runTest {
+        val storage = MemoryStorage()
+        val store = MemberPreferencesStore(storage) { at }
+        store.configure(Backend(online = false), member = "u-1")
+        store.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("health")))
+        val other = MemberPreferencesStore(storage) { at }
+        other.configure(Backend(), member = "u-2")
+        assertNull(other.state.value.preferences.navigationOrder)
+        store.configure(null)
+        assertEquals(false, storage.data.containsKey("u-1"))
+    }
 }

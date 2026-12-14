@@ -20,20 +20,19 @@ public final class AppRouter: Navigator {
     /// Aumenta quando o membro toca no destino atual já na raiz: a tela rola ao topo (APP-P-01).
     public var reselections = 0
 
-    /// Ordem dos destinos do membro (RN-APP-NAV-013), guardada no aparelho. Valer em todos os aparelhos dele depende do
-    /// endpoint de preferências do membro (adaptador remoto a fazer).
-    public var navigationOrder: [Tab]
+    /// Preferências do membro (ADR-0070): a ordem dos destinos vale em todos os aparelhos dele (RN-APP-NAV-013).
+    @ObservationIgnored public let preferences: MemberPreferencesStore
+    /// Ordem dos destinos do membro (RN-APP-NAV-013), lida das preferências dele no serviço.
+    public var navigationOrder: [Tab] { Tab.normalize(preferences.preferences.navigationOrder?.value ?? nil, available: available) }
     /// Destinos que esta variante do app mostra (ADR-0051): a Mock mostra todos; Dev e Prod só os que têm serviço
     /// implementado. Os demais não aparecem na navegação, no "Mais", no Personalizar nem nos atalhos.
     public let available: [Tab]
-    @ObservationIgnored private let defaults: UserDefaults
 
-    /// `defaults` guarda a ordem dos destinos no aparelho (testes passam um domínio próprio); `available` são os destinos
-    /// da variante, na ordem padrão.
-    public init(defaults: UserDefaults = .standard, available: [Tab] = Tab.defaultOrder) {
-        self.defaults = defaults
+    /// `preferences`: as do membro com sessão (o app liga o serviço ao entrar); `available` são os destinos da variante,
+    /// na ordem padrão.
+    public init(preferences: MemberPreferencesStore = MemberPreferencesStore(), available: [Tab] = Tab.defaultOrder) {
+        self.preferences = preferences
         self.available = Tab.defaultOrder.filter(available.contains)
-        navigationOrder = Tab.normalize(defaults.stringArray(forKey: AppRouter.orderKey), available: self.available)
     }
 
     /// Ordem padrão só com os destinos da variante (o "Restaurar padrão" do Personalizar volta a ela).
@@ -45,11 +44,13 @@ public final class AppRouter: Navigator {
         return available.contains(tab)
     }
 
-    public static let orderKey = "mfp.navigation.order"
+    /// Chave antiga da ordem guardada só no aparelho (antes da ADR-0070); o app a apaga ao abrir.
+    public static let legacyOrderKey = "mfp.navigation.order"
 
-    public func saveNavigationOrder(_ order: [Tab]?) {
-        if let order { defaults.set(order.map(\.rawValue), forKey: Self.orderKey) } else { defaults.removeObject(forKey: Self.orderKey) }
-        navigationOrder = Tab.normalize(order?.map(\.rawValue), available: available)
+    /// Salva a ordem (`nil` = padrão) nas preferências do membro: vale na hora e vai ao serviço (RF-APP-NAV-010 C01).
+    @discardableResult
+    public func saveNavigationOrder(_ order: [Tab]?) -> Task<Void, Never> {
+        preferences.update(navigationOrder: .set(order.map { $0.map(\.rawValue).filter { $0 != Tab.fixedFirst.rawValue } }))
     }
 
     /// Seção atual de um destino com seções.
@@ -146,11 +147,11 @@ public final class AppRouter: Navigator {
     }
 
     /// Sessão encerrada (sair, excluir conta): volta à introdução; um convite aberto continua na frente.
-    /// A ordem dos destinos é de cada membro (RN-APP-NAV-013) e, sem o endpoint de preferências, fica só no aparelho:
-    /// a sessão encerrada a apaga, para quem entrar depois não herdar a de outro membro (DEC-034).
+    /// As preferências são de cada membro (RN-APP-NAV-013): a sessão encerrada as esquece no aparelho, para quem entrar
+    /// depois não herdar as de outro membro (DEC-034); elas continuam no serviço.
     public func sessionEnded() {
         familyPath = []
-        saveNavigationOrder(nil)
+        preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         go(to: .intro)
     }

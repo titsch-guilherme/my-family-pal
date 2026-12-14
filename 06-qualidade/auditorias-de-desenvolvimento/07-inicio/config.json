@@ -1,5 +1,5 @@
 {
-  "descricao": "Suítes que provam o módulo 07 (Início). Mesmo formato do config.json do módulo 01. Começa pelo web-app e pelas preferências do membro no servico-identidade-familia (ADR-0070); Android e iOS entram com o código de cada plataforma. Sem adiamentos: os cartões leem as consultas que os módulos 01, 02 e 03 já servem.",
+  "descricao": "Suítes que provam o módulo 07 (Início). Mesmo formato do config.json do módulo 01. Começa pelo web-app e pelas preferências do membro no servico-identidade-familia (ADR-0070); Android e iOS: testes unitários das preferências, dos atalhos e do Início, e as capturas nativas. Sem adiamentos: os cartões leem as consultas que os módulos 01, 02 e 03 já servem.",
   "aderencia_minima": 0.95,
   "suites": [
     {
@@ -31,6 +31,50 @@
       "nome": "web-navigation",
       "pasta": "codigo/pacotes/web-navigation",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "pasta": "codigo/apps/app-android",
+      "requer": [
+        "$ANDROID_HOME",
+        "local.properties"
+      ],
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :feature:home:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "feature/home",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "home",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Home",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Home scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
     }
   ],
   "excecoes_aderencia": [],
