@@ -31,7 +31,7 @@ describe('caso de uso GetInvitePreview', () => {
   });
 
   it('passes the preview on and turns a technical failure into `error`', async () => {
-    const preview = { state: 'valid', familyName: 'Silva', inviterFirstName: 'Ana' } as const;
+    const preview = { state: 'valid', type: 'join', familyName: 'Silva', inviterFirstName: 'Ana' } as const;
     expect(await createGetInvitePreview(createFakeInvitePreviewGateway({ preview }))(TOKEN)).toEqual(preview);
     expect(await createGetInvitePreview(createFakeInvitePreviewGateway({ failWith: new Error('x') }))(TOKEN)).toEqual({ state: 'error' });
   });
@@ -42,10 +42,15 @@ describe('adaptador HTTP', () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ state: 'valid', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Beto' }), { status: 200, headers: { 'content-type': 'application/json' } }));
     const http = createFetchHttpClient({ baseUrl: '', fetch: fetchMock as unknown as typeof fetch });
     const preview = await createHttpInvitePreviewGateway(http).getPreview(parseInviteToken(TOKEN)!);
-    expect(preview).toEqual({ state: 'valid', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Beto' });
+    expect(preview).toEqual({ state: 'valid', type: 'join', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Beto' });
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain('/api/family/v1/queries/GetInvitePreview?inviteToken=');
     expect(new Headers(init.headers).has('authorization')).toBe(false);
+  });
+
+  it('[RF-IDF-CONVITE-014] keeps the invite type: a link invite is not a join invite (cr01 IDF-008)', async () => {
+    const http = { request: async () => ({ status: 200, headers: new Headers(), data: { state: 'valid', type: 'link', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Lia' }, correlationId: 'c' }) };
+    expect(await createHttpInvitePreviewGateway(http as never).getPreview(parseInviteToken(TOKEN)!)).toMatchObject({ state: 'valid', type: 'link' });
   });
 
   it('resposta fora do contrato vira `unavailable`', async () => {
@@ -69,7 +74,7 @@ function renderInvite(gateway: Fake, path: string, opts: { locale?: SiteLocale; 
   );
 }
 
-const VALID = { state: 'valid', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Pedro' } as const;
+const VALID = { state: 'valid', type: 'join', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Pedro' } as const;
 const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36';
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148';
 
@@ -103,6 +108,18 @@ describe('domain: plan per device (RN-IDF-CONVITE-018)', () => {
 
 describe('InvitePage (tela ConviteWeb)', () => {
   afterEach(() => vi.restoreAllMocks());
+
+  it('[RF-IDF-CONVITE-014] a link invite asks to link the account to the dependent profile, in both languages (cr01 IDF-008)', async () => {
+    withUserAgent(ANDROID_UA);
+    const link = { ...VALID, type: 'link', invitedName: 'Lia' } as const;
+    const first = renderInvite(createFakeInvitePreviewGateway({ preview: link }), `/invite/${TOKEN}`);
+    expect(await screen.findByRole('heading', { name: "Link your Google account to Lia's profile" })).toBeTruthy();
+    expect(screen.getByText('Link invite from Ana')).toBeTruthy();
+    expect(screen.queryByText("Join Ana's family")).toBeNull();
+    first.unmount();
+    renderInvite(createFakeInvitePreviewGateway({ preview: link }), `/invite/${TOKEN}`, { locale: 'pt-BR' });
+    expect(await screen.findByRole('heading', { name: 'Vincular sua conta Google ao perfil de Lia' })).toBeTruthy();
+  });
 
   it('[RF-IDF-CONVITE-004] C02 Android without the app: invite, Google Play badge with the token and "Continue in the browser"', async () => {
     withUserAgent(ANDROID_UA);
