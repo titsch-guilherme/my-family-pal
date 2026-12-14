@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T20:26:44",
+  "atualizado": "2026-12-14T08:06:53",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -3384,6 +3384,12 @@
       "aprovados": 57,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-14-r04",
+      "gerada_em": "2026-12-14T08:06:49",
+      "itens": 177,
+      "registrada_em": null
     }
   ],
   "auditorias": [
@@ -3400,6 +3406,27 @@
         "PQ": 13,
         "RF": 57,
         "CAP": 8,
+        "ART": 2,
+        "CT": 57,
+        "TELA": 9,
+        "FLUXO": 3,
+        "COMP": 16,
+        "ADR": 11
+      }
+    },
+    {
+      "data": "2026-12-14",
+      "gerado_em": "2026-12-14T08:05:46",
+      "total_rf": 57,
+      "prontos": 57,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-14-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 57,
+        "CAP": 7,
         "ART": 2,
         "CT": 57,
         "TELA": 9,
