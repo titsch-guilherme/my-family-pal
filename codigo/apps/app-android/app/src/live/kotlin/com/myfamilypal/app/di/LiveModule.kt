@@ -15,7 +15,6 @@ import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.navigation.AvailableDestinations
-import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
@@ -112,7 +111,7 @@ object LiveModule {
     @Provides
     fun provideHomeClock(): HomeClock = HomeClock { java.time.LocalDateTime.now() }
 
-    /** Alimentação (02): servico-alimentacao por HTTP; o destino fica escondido até o módulo passar no G0. */
+    /** Alimentação (02): servico-alimentacao por HTTP; visível em dev e escondida em prod até o G0 (VariantDestinations). */
     @Provides
     @Singleton
     fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http
@@ -151,8 +150,7 @@ object LiveModule {
     fun providePreferencesBackend(http: com.myfamilypal.app.preferences.HttpPreferencesBackend): com.myfamilypal.core.navigation.PreferencesBackend = http
 
     @Provides
-    fun provideAvailableDestinations(): AvailableDestinations =
-        AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Health, MfpDestination.Family))
+    fun provideAvailableDestinations(): AvailableDestinations = AvailableDestinations(VariantDestinations.available)
 }
 
 /** Sessão de um build sem Cognito configurado: nunca entra e diz por quê no log. */
