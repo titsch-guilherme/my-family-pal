@@ -422,3 +422,33 @@ describe('Lacunas da navegação principal no web', () => {
     expect(isCurrentInMore(seven, 'health')).toBe(false);
   });
 });
+
+describe('RF-INI-ATALHO-002 Escolher os atalhos do Início (Personalizar navegação)', () => {
+  it('[RF-INI-ATALHO-002] C01 Escolher atalhos: Receitas e Medidas, na ordem marcada', async () => {
+    await renderShell('/settings/navigation');
+    await screen.findByRole('heading', { name: 'Atalhos no Início' });
+    expect(screen.getByText('Até 4 atalhos')).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Receitas/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /Medidas/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    expect(store.getShortcuts('dev-user')).toEqual(['nutrition/recipes', 'health/measurements']);
+    expect(store.get('dev-user')).toBeNull();
+  });
+
+  it('[RF-INI-ATALHO-002] C02 Limite de atalhos: com quatro marcados, as outras opções ficam indisponíveis', async () => {
+    store.setShortcuts('dev-user', ['nutrition/recipes', 'health/measurements', 'health/workouts', 'nutrition/diary']);
+    await renderShell('/settings/navigation');
+    await screen.findByRole('heading', { name: 'Atalhos no Início' });
+    expect((screen.getByRole('checkbox', { name: /Assistente/ }) as HTMLInputElement).disabled).toBe(true);
+    expect((screen.getByRole('checkbox', { name: /Receitas/ }) as HTMLInputElement).disabled).toBe(false);
+  });
+
+  it('[RF-INI-ATALHO-003] C03 Restaurar padrão também devolve os atalhos ao padrão', async () => {
+    store.setShortcuts('dev-user', ['nutrition/recipes']);
+    await renderShell('/settings/navigation');
+    fireEvent.click(await screen.findByRole('button', { name: 'Restaurar padrão' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
+    expect(store.getShortcuts('dev-user')).toBeNull();
+  });
+});

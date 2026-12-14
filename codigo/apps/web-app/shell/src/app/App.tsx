@@ -9,6 +9,7 @@ import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
 import { CustomizeNavigationPage } from '../navigation/CustomizeNavigationPage.tsx';
+import { MemberPreferencesSync } from '../navigation/preferences-sync.tsx';
 import { ConsentNotice } from '../site/ConsentNotice.tsx';
 import type { ConsentStore } from '@mfp/web-consent';
 import type { SiteLocale } from '@mfp/web-navigation';
@@ -69,6 +70,7 @@ export function App(props: {
       <RemoteRegistryProvider registry={props.registry}>
         <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
           <PageViewTracker />
+          <MemberPreferencesSync />
           <AppRoutes />
           <ConsentNotice store={props.consentStore} locale={props.locale} />
         </BrowserRouter>
