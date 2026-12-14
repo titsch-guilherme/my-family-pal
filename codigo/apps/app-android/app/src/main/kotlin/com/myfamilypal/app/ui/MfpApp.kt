@@ -101,6 +101,9 @@ fun MfpApp(
     val savedOrder by (navigationOrderStore?.order ?: defaultOrder).collectAsStateWithLifecycle()
     val order = MfpDestination.normalize(savedOrder, available.ordered)
     val arranged = MfpDestination.arrange(order)
+    val noPreferences = remember { MutableStateFlow(com.myfamilypal.core.navigation.PreferencesState()) }
+    val preferences by (memberPreferences?.state ?: noPreferences).collectAsStateWithLifecycle()
+    val homeShortcuts = com.myfamilypal.core.navigation.HomeShortcuts.resolve(preferences.preferences.homeShortcuts?.value, order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
 
@@ -160,6 +163,7 @@ fun MfpApp(
             LocalDestinationReselections provides nav.reselections,
             LocalNavigationOrderStore provides navigationOrderStore,
             LocalAvailableDestinations provides available,
+            com.myfamilypal.core.navigation.LocalHomeShortcuts provides homeShortcuts,
         ) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.
             Box(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {

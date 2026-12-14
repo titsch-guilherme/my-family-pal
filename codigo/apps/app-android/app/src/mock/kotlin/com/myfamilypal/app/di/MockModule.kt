@@ -27,8 +27,9 @@ import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
 import com.myfamilypal.feature.recipes.fake.FakeRecipesState
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
-import com.myfamilypal.feature.home.domain.DayHighlightRepository
-import com.myfamilypal.feature.home.fake.FakeDayHighlightRepository
+import com.myfamilypal.feature.home.domain.HomeClock
+import com.myfamilypal.feature.home.domain.HomeGateway
+import com.myfamilypal.feature.home.fake.FakeHomeGateway
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
@@ -85,8 +86,12 @@ object MockModule {
         return FakeFamilyGateway(state)
     }
 
+    /** Início (07): os dados do protótipo Inicio, no dia dele (terça, 8 de dezembro, 19:30). */
     @Provides
-    fun provideDayHighlightRepository(): DayHighlightRepository = FakeDayHighlightRepository()
+    fun provideHomeGateway(): HomeGateway = FakeHomeGateway()
+
+    @Provides
+    fun provideHomeClock(): HomeClock = HomeClock { FakeHomeGateway.timeOf(null) }
 
     /** O "agora" dos dados de exemplo: 12 de dezembro de 2026, 16:10. */
     @Provides

@@ -60,3 +60,6 @@ object HomeShortcuts {
         else -> current + id
     }
 }
+
+/** Home shortcuts of whoever is using the app (RN-INI-ATALHO-001, -003, -004); provided by the `:app`, empty in previews. */
+val LocalHomeShortcuts = androidx.compose.runtime.compositionLocalOf<List<ShortcutOption>> { emptyList() }

@@ -68,4 +68,7 @@
     <string name="home_steps_load_error">Não foi possível carregar os primeiros passos</string>
     <string name="home_shortcuts_title">Atalhos</string>
     <string name="home_assistant_entry">Peça algo ao assistente…</string>
+
+    <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
+    <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
 </resources>

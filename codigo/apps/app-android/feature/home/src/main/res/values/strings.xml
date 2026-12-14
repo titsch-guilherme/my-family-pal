@@ -68,4 +68,7 @@
     <string name="home_steps_load_error">Couldn\'t load the getting started steps</string>
     <string name="home_shortcuts_title">Shortcuts</string>
     <string name="home_assistant_entry">Ask the assistant something…</string>
+
+    <string name="menu_range_same_month">%3$s %1$s to %2$s</string>
+    <string name="menu_range_two_months">%2$s %1$s to %4$s %3$s</string>
 </resources>

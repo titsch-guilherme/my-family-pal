@@ -63,4 +63,6 @@ enum T {
     static var homeStepsLoadError: String { pick("Não foi possível carregar os primeiros passos", "Couldn't load the getting started steps") }
     static var homeShortcutsTitle: String { pick("Atalhos", "Shortcuts") }
     static var homeAssistantEntry: String { pick("Peça algo ao assistente…", "Ask the assistant something…") }
+    static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
+    static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
 }
