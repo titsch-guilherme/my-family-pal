@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-003
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 7e3edf3cac73a256
-atualizado: 2026-12-13
+base: d296db00ae8c1e05
+atualizado: 2026-12-14
 ---
 
 # RF-IA-CONVERSA-003 · api-agente — O assistente sabe quem é o usuário
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pedido para agir como outra pessoa` | `8f5c3871fe7880dd` |
 | Cenário | `Pronome em primeira pessoa` | `30a3d5aa5ccb3d00` |
 | RN | `RN-IA-CONVERSA-004` | `1dcd5be596405d13` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
 | Ferramenta | `get_current_user_context` | `1e57e9710e9998d7` |
 <!-- gerado:fim -->
 
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-003` (06c4d2ab→d1acc056) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
