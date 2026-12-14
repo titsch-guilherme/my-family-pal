@@ -1,0 +1,257 @@
+{
+  "modulo": "02-alimentacao",
+  "sha": "35a67d03",
+  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
+  "gerado_em": "2026-12-14T07:25:22",
+  "telas": {
+    "AdicionarAlimento": {
+      "hash": "bce2f6fd9df408da",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Alimentos": {
+      "hash": "5ad90d05602637d0",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 3
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Cardapio": {
+      "hash": "dcdf4f0aea50f067",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 3
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 4
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 4
+        }
+      },
+      "mudou": {}
+    },
+    "Diario": {
+      "hash": "6ae18fd53fa0ba4d",
+      "por_tamanho": {
+        "compact": {
+          "nav": "barra",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 3
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 2,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 3
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 2,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 3
+        }
+      },
+      "mudou": {}
+    },
+    "MetaNutricional": {
+      "hash": "a0614053ea169dda",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 1
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "Receitas": {
+      "hash": "5d05522a030964a2",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "total",
+          "estados_diferentes": 3
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 2,
+          "dock": "fim",
+          "estados_diferentes": 3
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 3
+        }
+      },
+      "mudou": {}
+    },
+    "Restricoes": {
+      "hash": "03f4311fbdfcf894",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 1
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    }
+  },
+  "escopo": {},
+  "achados": [],
+  "aceitos": [],
+  "resumo": {
+    "telas": 7,
+    "celulas": 324,
+    "telas_mudadas": 0,
+    "bloqueios": 0,
+    "conferir": 0,
+    "aceitos": 0
+  }
+}
