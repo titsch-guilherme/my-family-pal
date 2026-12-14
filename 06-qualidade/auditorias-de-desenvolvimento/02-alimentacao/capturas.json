@@ -30020,7 +30020,787 @@
       "sha": "72fd1b39",
       "capturado_em": "2026-12-13T00:28:59",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-acoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ações da receita",
+      "roteiro": "receitas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-acoes-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ações da receita",
+      "roteiro": "receitas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-acoes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ações da receita",
+      "roteiro": "receitas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-acoes-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "acoes",
+      "rfs": [
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ações da receita",
+      "roteiro": "receitas-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-criar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-RECEITA-003"
+      ],
+      "criterios": [
+        "C01",
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Criar receita com as refeições em que se aplica",
+      "roteiro": "receitas-criar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-criar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-RECEITA-003"
+      ],
+      "criterios": [
+        "C01",
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Criar receita com as refeições em que se aplica",
+      "roteiro": "receitas-criar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-criar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-RECEITA-003"
+      ],
+      "criterios": [
+        "C01",
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Criar receita com as refeições em que se aplica",
+      "roteiro": "receitas-criar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-criar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "criar",
+      "rfs": [
+        "RF-ALI-RECEITA-003"
+      ],
+      "criterios": [
+        "C01",
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Criar receita com as refeições em que se aplica",
+      "roteiro": "receitas-criar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-detalhe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-009"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-002:C01",
+        "RF-ALI-RECEITA-009:C01",
+        "RF-ALI-RECEITA-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receita: ingredientes, valores e nutrientes por porção",
+      "roteiro": "receitas-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-detalhe-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-009"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-002:C01",
+        "RF-ALI-RECEITA-009:C01",
+        "RF-ALI-RECEITA-009:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receita: ingredientes, valores e nutrientes por porção",
+      "roteiro": "receitas-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-detalhe-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-009"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-002:C01",
+        "RF-ALI-RECEITA-009:C01",
+        "RF-ALI-RECEITA-009:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receita: ingredientes, valores e nutrientes por porção",
+      "roteiro": "receitas-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-detalhe-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-009"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-002:C01",
+        "RF-ALI-RECEITA-009:C01",
+        "RF-ALI-RECEITA-009:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receita: ingredientes, valores e nutrientes por porção",
+      "roteiro": "receitas-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-editar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-RECEITA-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar receita",
+      "roteiro": "receitas-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-editar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-RECEITA-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Editar receita",
+      "roteiro": "receitas-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-editar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-RECEITA-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Editar receita",
+      "roteiro": "receitas-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-editar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-RECEITA-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Editar receita",
+      "roteiro": "receitas-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluida-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receita excluída",
+      "roteiro": "receitas-excluida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:40:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receita excluída",
+      "roteiro": "receitas-excluida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:40:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receita excluída",
+      "roteiro": "receitas-excluida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:40:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluida-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluida",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receita excluída",
+      "roteiro": "receitas-excluida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:40:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Excluir receita que está no cardápio",
+      "roteiro": "receitas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluir-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Excluir receita que está no cardápio",
+      "roteiro": "receitas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluir-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Excluir receita que está no cardápio",
+      "roteiro": "receitas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-excluir-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "excluir",
+      "rfs": [
+        "RF-ALI-RECEITA-005"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Excluir receita que está no cardápio",
+      "roteiro": "receitas-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ingrediente numa medida do alimento",
+      "roteiro": "receitas-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ingrediente numa medida do alimento",
+      "roteiro": "receitas-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ingrediente numa medida do alimento",
+      "roteiro": "receitas-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-008"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ingrediente numa medida do alimento",
+      "roteiro": "receitas-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:39:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-lista-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-001:C01",
+        "RF-ALI-RECEITA-001:C02",
+        "RF-ALI-RESTRICAO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Receitas da família, com aviso de restrição",
+      "roteiro": "receitas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-lista-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-001:C01",
+        "RF-ALI-RECEITA-001:C02",
+        "RF-ALI-RESTRICAO-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Receitas da família, com aviso de restrição",
+      "roteiro": "receitas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-lista-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-001:C01",
+        "RF-ALI-RECEITA-001:C02",
+        "RF-ALI-RESTRICAO-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Receitas da família, com aviso de restrição",
+      "roteiro": "receitas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-lista-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "criterios": [
+        "RF-ALI-RECEITA-001:C01",
+        "RF-ALI-RECEITA-001:C02",
+        "RF-ALI-RESTRICAO-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Receitas da família, com aviso de restrição",
+      "roteiro": "receitas-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-RECEITA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem receitas",
+      "roteiro": "receitas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-vazio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-RECEITA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem receitas",
+      "roteiro": "receitas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-vazio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-RECEITA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem receitas",
+      "roteiro": "receitas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-vazio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-RECEITA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem receitas",
+      "roteiro": "receitas-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 19644)",
+      "sha": "0c5c2cee",
+      "capturado_em": "2026-12-13T22:38:47",
+      "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T21:36:01"
+  "atualizado": "2026-12-13T22:40:14"
 }
