@@ -61,8 +61,44 @@ struct World {
         #expect(model.next == .home)
         let nobody = World("u-nova")
         let other = CreateFamilyModel(useCases: nobody.useCases, flash: nobody.flash, session: nobody.session)
+        other.newAccountAwaitingRead = { false }
         await other.refresh()
         #expect(other.next == .terms)
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the account was created, the read model took 9.5 s to have it, and
+    // "Criar sua família" sent the person back to the terms without a word.
+    @Test("[RF-IDF-AUTH-011] C01 conta recém-criada que a leitura ainda não tem: criar família espera em vez de voltar aos termos")
+    func createWaitsForTheNewAccount() async {
+        let w = World("u-casey")
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.contextMisses = Misses(3)
+        let model = CreateFamilyModel(useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
+        var awaiting = true
+        model.newAccountAwaitingRead = { awaiting }
+        model.newAccountRead = { awaiting = false }
+        model.settleSleep = { _ in }
+        await model.refresh()
+        #expect(model.next == nil)
+        #expect(model.state == .ready("Casey Lima"))
+        #expect(model.name == "Família de Casey")
+        #expect(!awaiting)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 se a conta não aparece depois das esperas, criar família mostra a falha e não volta aos termos")
+    func createFailsInsteadOfGoingBackToTheTerms() async {
+        let w = World("u-casey")
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.contextMisses = Misses(100)
+        let model = CreateFamilyModel(useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
+        model.newAccountAwaitingRead = { true }
+        model.newAccountRead = {}
+        let waits = Counter()
+        model.settleSleep = { _ in await waits.add() }
+        await model.refresh()
+        #expect(model.next == nil)
+        #expect(model.state == .failed(FamilyError(.notFound, "account-not-registered")))
+        #expect(await waits.count == 4)
     }
 
     @Test("[RF-IDF-FAMILIA-002] C01 lista você primeiro, com pendentes e dependentes")
@@ -695,7 +731,12 @@ private struct LaggingRenameGateway: FamilyGateway {
     var lateConvert: LateCommand?
     /// Counts every read of the member list (one per reload of a screen).
     var reads: Counter?
-    func getMyContext() async throws -> MyContext? { try await base.getMyContext() }
+    /// How many reads of the context still answer "no account" (an account the read model does not have yet).
+    var contextMisses: Misses?
+    func getMyContext() async throws -> MyContext? {
+        if let contextMisses, await contextMisses.take() { return nil }
+        return try await base.getMyContext()
+    }
     func getFamily(_ familyId: String) async throws -> FamilySummary { try await base.getFamily(familyId) }
     func listMembers(_ familyId: String) async throws -> [MemberItem] { await reads?.add(); await lateConvert?.beforeRead(); return try await base.listMembers(familyId) }
     func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {

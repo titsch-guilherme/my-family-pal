@@ -2,7 +2,7 @@
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpError } from '@mfp/web-networking';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import familyModule from '../src/module.tsx';
 import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
 import type { MyContext } from '../src/domain/family.ts';
@@ -24,6 +24,48 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     fireEvent.click(await button('Criar família'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect([...state.families.values()].some((f) => f.name === 'Família de Casey')).toBe(true);
+  });
+
+  // E2E journey 01 against dev (2026-12-14): the account was created, the read model took 9.5 s to have it, and
+  // "Criar sua família" sent the person back to the terms without a word.
+  const noAccount = () => new HttpError({ kind: 'http', status: 404, correlationId: 'test', problem: { type: 'about:blank', title: 'x', status: 404, code: 'account-not-registered' } });
+
+  it('[RF-IDF-AUTH-011] C01 conta recém-criada que a leitura ainda não tem: "Criar sua família" espera em vez de voltar aos termos', async () => {
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let behind = 1;
+    await renderFamily({ pathname: '/family/create', state: { accountCreated: true } }, {
+      as: 'u-casey',
+      state,
+      gateway: { getMyContext: async () => (behind-- > 0 ? Promise.reject(noAccount()) : real.getMyContext()) },
+    });
+    expect(await screen.findByRole('progressbar')).toBeTruthy();
+    const field = (await screen.findByLabelText('Nome da família', undefined, { timeout: 3000 })) as HTMLInputElement;
+    expect(field.value).toBe('Família de Casey');
+    expect(screen.queryByText('Conta')).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-011] C01 se a conta não aparece depois das esperas, mostra a falha com "Tentar de novo" e não volta aos termos', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      let reads = 0;
+      await renderFamily({ pathname: '/family/create', state: { accountCreated: true } }, {
+        as: 'u-casey',
+        gateway: { getMyContext: async () => Promise.reject((reads += 1, noAccount())) },
+      });
+      await vi.advanceTimersByTimeAsync(16_000);
+      expect(await screen.findByText('Não foi possível criar a família. Verifique a conexão e tente de novo.')).toBeTruthy();
+      expect(await button('Tentar de novo')).toBeTruthy();
+      expect(screen.queryByText('Conta')).toBeNull();
+      expect(reads).toBe(5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('[RF-IDF-FAMILIA-001] sem conta e sem ter acabado de aceitar os termos, vai para os termos', async () => {
+    await renderFamily('/family/create', { as: 'u-casey', gateway: { getMyContext: async () => Promise.reject(noAccount()) } });
+    expect(await screen.findByText('Conta')).toBeTruthy();
   });
 
   it('[RF-IDF-FAMILIA-001] C03 nome vazio desabilita "Criar família"', async () => {

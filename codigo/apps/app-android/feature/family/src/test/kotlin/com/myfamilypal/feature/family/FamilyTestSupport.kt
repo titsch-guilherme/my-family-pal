@@ -33,6 +33,8 @@ class World(user: String = "u-guilherme") {
 
     init {
         LeftFamily.clear()
+        com.myfamilypal.core.common.NewAccount.awaitingRead = false
+        com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.takeExpectedOnList()
     }
 
     fun family() = state.families.getValue("f-1")

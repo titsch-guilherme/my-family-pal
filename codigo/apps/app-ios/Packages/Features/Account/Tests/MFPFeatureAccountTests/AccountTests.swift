@@ -1,3 +1,4 @@
+import Synchronization
 import Foundation
 import MFPAuth
 import MFPConfig
@@ -47,9 +48,19 @@ import MFPAuthFakes
         // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.
         let gateway = LaggingAccountGateway(readsUntilVisible: 3)
         let waits = WaitLog()
-        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }).acceptTerms()
+        let marks = MarkLog()
+        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }, awaitingRead: { marks.add($0) }).acceptTerms()
         #expect(await gateway.reads == 3)
         #expect(await waits.count == 2)
+        #expect(marks.all == [true, false])
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the read model took 9.5 s, longer than every wait here.
+    @Test("[RF-IDF-AUTH-011] C01 se a leitura não alcança a conta nas esperas, a tela seguinte fica sabendo que a conta existe")
+    func acceptLeavesWordOfTheNewAccount() async throws {
+        let marks = MarkLog()
+        try await AccountUseCases(gateway: LaggingAccountGateway(readsUntilVisible: 100), wait: { _ in }, awaitingRead: { marks.add($0) }).acceptTerms()
+        #expect(marks.all == [true])
     }
 
     @Test("[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta")
@@ -241,6 +252,12 @@ private actor LaggingAccountGateway: AccountGateway {
     }
     func registerUserAccount(termsVersion: String) async throws { registered = true }
     func deleteUserAccount() async throws {}
+}
+
+private final class MarkLog: Sendable {
+    private let marks = Mutex<[Bool]>([])
+    func add(_ value: Bool) { marks.withLock { $0.append(value) } }
+    var all: [Bool] { marks.withLock { $0 } }
 }
 
 private actor WaitLog {

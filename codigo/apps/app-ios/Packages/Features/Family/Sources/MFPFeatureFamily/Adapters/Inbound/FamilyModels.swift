@@ -1,5 +1,6 @@
 import Foundation
 import MFPAuth
+import MFPCommon
 import MFPNavigation
 import MFPNetworking
 import MFPStorage
@@ -660,9 +661,29 @@ public final class CreateFamilyModel: FamilyActionModel {
 
     public var leftFamily: String? { flash.leftFamily }
 
+    /// Whether an account created in this run still waits for a read, and how a read that shows it says so
+    /// (`NewAccount`; the tests replace them).
+    var newAccountAwaitingRead: @MainActor () -> Bool = { NewAccount.awaitingRead }
+    var newAccountRead: @MainActor () -> Void = { NewAccount.awaitingRead = false }
+
     override public func refresh() async {
         do {
-            guard let context = try await useCases.gateway.getMyContext() else { next = .terms; return }
+            // Right after the terms were accepted the read model may not have the account yet. Going back to the
+            // terms then left the person there with the account created and no notice (E2E journey 01 against dev,
+            // 2026-12-14: the projection took 9.5 s). So "no account" is asked again with the settle waits, the
+            // screen loading, and after the last one it is a failed load, with "Tentar de novo". Without a new
+            // account, no account goes to the terms as before.
+            var read = try await useCases.gateway.getMyContext()
+            for delay in settleDelays where read == nil && newAccountAwaitingRead() {
+                state = .loading
+                await settleSleep(delay)
+                read = try await useCases.gateway.getMyContext()
+            }
+            guard let context = read else {
+                if newAccountAwaitingRead() { state = .failed(FamilyError(.notFound, "account-not-registered")) } else { next = .terms }
+                return
+            }
+            newAccountRead()
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }

@@ -12,7 +12,12 @@ import accountModule from '../src/module.tsx';
 document.documentElement.lang = 'pt-BR';
 
 function Where() {
-  return <p data-testid="where">{useLocation().pathname}</p>;
+  const location = useLocation();
+  return (
+    <p data-testid="where" data-state={JSON.stringify(location.state ?? null)}>
+      {location.pathname}
+    </p>
+  );
 }
 
 export async function renderAccount(path: string, state: FakeAccountState = createFakeAccountState()) {

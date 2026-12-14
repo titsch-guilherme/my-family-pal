@@ -29,7 +29,7 @@ export interface Harness {
 }
 
 export async function renderFamily(
-  path: string,
+  path: string | { readonly pathname: string; readonly state?: unknown },
   options: {
     readonly as?: string;
     readonly signedIn?: boolean;
