@@ -37,6 +37,8 @@ Regras do E2E (valem para Maestro e Playwright; a redação normativa fica na [e
 
 ### 2. Login por e-mail e senha: só para contas de teste, só em dev
 
+> **Revisto pelo [ADR-0071](0071-login-por-email-e-senha-atras-de-toggle.md) (proposto, 2026-12-14):** o login por senha passa a ser do produto, em dev e prod atrás do toggle, e a conta de teste entra pelo mesmo formulário. Continuam valendo desta seção: mesmo pool, mesmos tokens, `USER_PASSWORD_AUTH` e o domínio reservado das contas de teste. Os itens 1, 4 e 5 da seção 3 mudam como diz o ADR-0071, seção 7.
+
 - O login por senha usa o **mesmo pool do Cognito** e emite os **mesmos tokens** do login Google (o gatilho de pré-geração de token inclui `mfp:uid` e `mfp:memberships` do mesmo jeito). Depois do login, nada no app nem nos serviços sabe a diferença: é isso que mantém o E2E real.
 - Os clientes chamam `InitiateAuth` do Cognito com o fluxo `USER_PASSWORD_AUTH` (uma chamada HTTPS, sem SDK). Não há tela de cadastro, verificação de e-mail, troca de senha nem "esqueci minha senha".
 - Só existem como usuários com senha as **contas de teste**: e-mail gerado pelo servidor no domínio reservado `e2e.my-family-pal.test` (o TLD `.test` não existe na internet, RFC 2606; nenhuma mensagem é enviada). Conta Google e conta de teste nunca colidem.

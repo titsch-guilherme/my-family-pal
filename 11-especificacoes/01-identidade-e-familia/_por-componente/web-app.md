@@ -78,5 +78,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 36 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/web-app.md) | a fazer | pronta |  |
 | 37 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/web-app.md) | a fazer | pronta |  |
 | 38 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/web-app.md) | a fazer | pronta |  |
-| 39 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/web-app.md) | a fazer | bloqueada |  |
-| 40 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/web-app.md) | a fazer | pronta |  |
+| 39 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/web-app.md) | a fazer | bloqueada |  |
+| 40 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/web-app.md) | a fazer | bloqueada |  |
+| 41 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/web-app.md) | a fazer | bloqueada |  |
+| 42 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/web-app.md) | a fazer | bloqueada |  |
+| 43 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/web-app.md) | a fazer | bloqueada |  |
+| 44 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/web-app.md) | a fazer | bloqueada |  |
+| 45 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/web-app.md) | a fazer | bloqueada |  |
+| 46 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/web-app.md) | a fazer | bloqueada |  |
+| 47 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/web-app.md) | a fazer | bloqueada |  |
+| 48 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/web-app.md) | a fazer | pronta |  |

@@ -71,7 +71,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
 | EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
 | EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
-| EP-14 E-mail e senha | a fazer | — |
+| EP-14 E-mail e senha | em andamento (RFs propostos em 2026-12-14, `DEC-350`) | ADR-0071 |
 | EP-15 Custos | em progresso | Budgets e anomalia feitos; dashboard de custos a fazer |
 | EP-16 i18n e unidades | em progresso | unidade configurável geral; catálogo dos EUA no PR 67 |
 | EP-17 Perfil e termos | em progresso | "Sair da família", "Excluir conta" e aviso de dependente feitos no 01; textos legais finais (PQ-179, PQ-205) |
@@ -299,12 +299,13 @@ Itens derivados das decisões de [`atas-e-decisoes/2026-12-07-revisao-do-respons
 
 | Item | Origem |
 |---|---|
-| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001 |
-| Vincular conta Google a usuário existente | PQ-059 |
+| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-001` a `-007`, `-009` |
+| Vincular conta Google a usuário existente | PQ-059. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-008` |
 | Criar senha para usuário autenticado via Google | PQ-059 |
-| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001 |
+| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001. Regras revistas em 2026-12-14 (`RN-IDF-AUTH-001`, `-002`); telas depois da aprovação dos RFs |
+| Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04` | RISCO-001; PQ-221; ADR-0071, seção 8 |
 
-Depende de: EP-04. Se a App Store ainda exigir Sign in with Apple, abrir item para Apple como IdP.
+Depende de: EP-04. Sign in with Apple já tem item (acima); decidir antes da primeira submissão.
 
 ### EP-15 — Monitoramento de custos (AWS e LLM) e orçamentos
 
