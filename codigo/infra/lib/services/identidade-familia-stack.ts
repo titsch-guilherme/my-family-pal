@@ -116,7 +116,10 @@ export class IdentidadeFamiliaStack extends Stack {
     props.flags.grantRead(command);
     secretsmanager.Secret.fromSecretNameV2(this, 'SignUpKey', signUpSigningKeySecretName(config.name)).grantRead(command);
     // ListUsers finds the password user of an e-mail, so a Google user of the same e-mail is never signed out.
-    command.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'], resources: [props.userPool.userPoolArn] }));
+    // AdminDeleteUser replaces an unconfirmed password user when the owner of the e-mail signs up (pre-account takeover).
+    command.addToRolePolicy(
+      new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'], resources: [props.userPool.userPoolArn] }),
+    );
     if (testAccounts) grantTestAccounts(command);
     if (testAccountKey) {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));

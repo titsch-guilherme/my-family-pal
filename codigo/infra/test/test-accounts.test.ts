@@ -155,9 +155,9 @@ describe('prod has no test account (RF-IDF-TESTE-003)', () => {
     expect(routeKeys(api).filter((key) => key.includes('TestAccount'))).toEqual([]);
     service.resourceCountIs('AWS::SecretsManager::Secret', 0);
     service.resourceCountIs('AWS::Events::Rule', 1);
-    // The only pool permission in prod is the sign-out of password sign-in (ADR-0071); none of the test accounts.
+    // The only pool permissions in prod are those of password sign-in (ADR-0071): sign-out and replacing an unconfirmed user.
     const actions = JSON.stringify(service.toJSON()).match(/cognito-idp:[A-Za-z]+/g) ?? [];
-    expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
+    expect([...new Set(actions)].sort()).toEqual(['cognito-idp:AdminDeleteUser', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:ListUsers']);
     const variables = variablesOf(service, 'mfp-prod-identidade-familia-command');
     expect(variables.TEST_ACCOUNTS).toBeUndefined();
     expect(variables.TEST_ACCOUNT_KEY).toBeUndefined();
@@ -280,14 +280,14 @@ describe('password sign-in commands (RF-IDF-SENHA-001, -004, -007, -009)', () =>
       expect(routes.find((r) => r.Properties.RouteKey === 'POST /api/family/v1/commands/ChangePassword')).toBeUndefined();
     });
 
-    it(`(RF-IDF-SENHA-009) ${name}: the command function reads the flag, the signing key by name and may sign users out`, () => {
+    it(`(RF-IDF-SENHA-009) ${name}: the command function reads the flag, the signing key by name, may sign users out and replace an unconfirmed user`, () => {
       const variables = variablesOf(service, `mfp-${name}-identidade-familia-command`);
       expect(variables.SIGN_UP_KEY_SECRET_ID).toBe(`mfp/${name}/identity/sign-up-signing-key`);
       expect(variables.PASSWORD_APP_CLIENT_ID).toBeDefined();
       expect(variables.USER_POOL_ID).toBeDefined();
       expect(variables.FLAGS_APPCONFIG_APPLICATION).toBeDefined();
       service.hasResourceProperties('AWS::IAM::Policy', {
-        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'] })]) },
+        PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut', 'cognito-idp:AdminDeleteUser'] })]) },
       });
     });
   }
