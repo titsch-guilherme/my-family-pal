@@ -7,6 +7,7 @@
 
 import { ActionDock, Banner, BannerIcon, Button, Card, Checkbox, Dialog, Field, MuscleLegend, MuscleMap, Screen, StatGroup, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
@@ -16,6 +17,7 @@ import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { formatKg, formatNumber, formatWeekdayDate, listAnd } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
+import { keys } from './library-common.tsx';
 import { useSessionData } from './session-state.ts';
 import { t } from './texts.ts';
 
@@ -34,6 +36,7 @@ const muscleList = (muscles: ReadonlyArray<Muscle>) => listAnd(muscles.map((m) =
 
 function Summary({ household, member, session, setSession }: { readonly household: Household; readonly member: Member; readonly session: ActiveSession; readonly setSession: (s: ActiveSession | null) => void }) {
   const uc = useSessionUseCases();
+  const client = useQueryClient();
   const proto = useProtoState();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
@@ -63,6 +66,13 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const recordsText = summary.recordCount === 1 ? t.summary.countRecordsOne(1) : t.summary.countRecords(summary.recordCount);
   const viewerName = household.members.find((m) => m.memberId === household.viewerMemberId)?.displayName ?? member.displayName;
 
+  // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the
+  // session just saved or discarded, until some other read replaced it (E2E journey 06 against dev, 2026-12-14).
+  const ended = () => {
+    client.setQueryData([...keys.plan(member.memberId), 'session'], null);
+    void client.invalidateQueries({ queryKey: keys.plan(member.memberId) });
+  };
+
   const save = async () => {
     setSaving(true);
     try {
@@ -78,6 +88,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
         return;
       }
       setSession(null);
+      ended();
       if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
       navigate(plan);
     } catch {
@@ -89,6 +100,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const discard = async () => {
     await uc.discard(session);
     setSession(null);
+    ended();
     navigate(plan);
   };
 

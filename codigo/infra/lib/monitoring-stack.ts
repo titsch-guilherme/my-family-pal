@@ -12,7 +12,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { api5xxAlarm, apiLatencyAlarm, lambdaAlarms, type AlarmTarget } from './observability/alarms.ts';
 
 /** Services whose EMF metrics the dashboards show (namespace `MyFamilyPal/<service>`). */
-const SERVICES = ['servico-identidade-familia'] as const;
+const SERVICES = ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera'] as const;
 
 export interface MonitoringStackProps extends StackProps {
   readonly alarms: AlarmTarget;
@@ -27,8 +27,10 @@ export class MonitoringStack extends Stack {
 
     api5xxAlarm(this, target, 'Api5xx', apiId);
     apiLatencyAlarm(this, target, 'ApiLatency', apiId);
-    // Cognito triggers (alertas-e-slos §2, "Cognito/Auth"): a failing pre token generation blocks every login.
-    for (const trigger of ['presignup', 'pretoken']) {
+    // Cognito triggers (alertas-e-slos §2, "Cognito/Auth"): a failing pre token generation blocks every login, a failing
+    // pre authentication every password sign-in, and custom message every code e-mail (ADR-0071; TRV-017). Cognito calls
+    // them, so the API shows no 5xx when they fail.
+    for (const trigger of ['presignup', 'pretoken', 'preauth', 'custommessage']) {
       const fn = lambda.Function.fromFunctionName(this, `Trigger-${trigger}`, `${prefix}-identidade-familia-${trigger}`);
       lambdaAlarms(this, target, `Trigger${trigger}`, fn, `identidade-familia-${trigger}`);
     }
