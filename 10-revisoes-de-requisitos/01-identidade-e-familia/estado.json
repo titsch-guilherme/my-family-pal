@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-14T06:12:37",
+  "atualizado": "2026-12-14T06:15:13",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4301,6 +4301,20 @@
           "hash": "0952bf9df3a75eba"
         },
         {
+          "rodada": "2026-12-13-r24",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-334: só destinos novos em chaves já aprovadas",
+          "divergencias": [
+            "DIV-152"
+          ],
+          "hash": "e9017f9cd28a063f",
+          "hash_anterior": "0952bf9df3a75eba",
+          "feedback": "correção mecânica (DEC-334: só destinos novos em chaves já aprovadas); DIV-152"
+        },
+        {
           "rodada": "2026-12-13-r26",
           "data": "2026-12-14",
           "revisor": "Guilherme",
@@ -7369,20 +7383,20 @@
     },
     {
       "data": "2026-12-14",
-      "gerado_em": "2026-12-14T06:10:00",
+      "gerado_em": "2026-12-14T06:15:13",
       "total_rf": 63,
-      "prontos": 54,
-      "percentual": 85.7,
-      "bloqueios": 3,
+      "prontos": 63,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-14-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 21,
+        "PQ": 24,
         "RF": 63,
         "CAP": 7,
         "ART": 1,
         "CT": 63,
-        "TELA": 14,
+        "TELA": 19,
         "FLUXO": 4,
         "COMP": 18,
         "ADR": 20

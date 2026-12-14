@@ -8,7 +8,7 @@ atualizado: 2026-12-14
 
 # Rodada 2026-12-13-r26 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-14T11:11:58.000Z · registrado em 2026-12-14T06:12:37
+Revisor: **Guilherme** · exportado em 2026-12-14T11:11:58.000Z · registrado em 2026-12-14T06:15:02
 
 Resultado: **15 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 15 itens.
 
