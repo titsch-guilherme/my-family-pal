@@ -115,6 +115,10 @@ export class DynamoHealthRepository implements HealthRepository {
         const reasons = error.CancellationReasons ?? [];
         if (reasons[idempotencyIndex]?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
         if (reasons.slice(0, stateCount).some((r) => r?.Code === 'ConditionalCheckFailed')) throw new ConcurrentUpdateError();
+        // Two transactions on the same item at the same moment: DynamoDB cancels one with `TransactionConflict` and no
+        // condition failed. It is a concurrent change like any other, retried on fresh state (it was an unhandled 500:
+        // E2E journey 05 against dev, 2026-12-14, two changes to one workout in a row).
+        if (reasons.some((r) => r?.Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       }
       throw error;
     }

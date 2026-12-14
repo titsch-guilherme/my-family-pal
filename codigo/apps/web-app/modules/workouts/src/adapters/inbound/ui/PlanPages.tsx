@@ -97,6 +97,7 @@ export function PlanPage() {
   const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[] } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const save = useCommand(uc.saveExercises);
+  const sending = useRef<Promise<unknown>>(Promise.resolve());
   const setPlan = useCommand(uc.setPlan);
   const copy = useCommand(uc.copy);
   const remove = useCommand(uc.deleteWorkout);
@@ -135,8 +136,17 @@ export function PlanPage() {
 
   const commit = async (next: WorkoutExercise[]) => {
     if (!workout) return;
-    setDraft({ workoutId: workout.workoutId, exercises: next });
-    await save.mutateAsync([workout, next]);
+    const target = workout;
+    setDraft({ workoutId: target.workoutId, exercises: next });
+    // One command at a time: two changes in a row to the same workout reached the service together and one of them
+    // failed (E2E journey 05 against dev, 2026-12-14). A change that was not saved does not stay on screen.
+    const sent = sending.current.then(() => save.mutateAsync([target, next]));
+    sending.current = sent.catch(() => undefined);
+    try {
+      await sent;
+    } catch {
+      setDraft((shown) => (shown && shown.exercises === next ? null : shown));
+    }
   };
   const removeAt = async (index: number, keepShown = false) => {
     if (!workout) return;

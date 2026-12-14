@@ -71,6 +71,13 @@ describe('DynamoHealthRepository (tabela -write, uma TransactWriteItems)', () =>
     await expect(new DynamoHealthRepository(race.client, 't').commit(commitOf())).rejects.toBeInstanceOf(ConcurrentUpdateError);
   });
 
+  it('duas transações no mesmo item ao mesmo tempo (TransactionConflict) são uma alteração concorrente, não um erro interno', async () => {
+    const conflict = recorder({}, canceled(['TransactionConflict']));
+    await expect(new DynamoHealthRepository(conflict.client, 't').commit(commitOf())).rejects.toBeInstanceOf(ConcurrentUpdateError);
+    const onKey = recorder({}, canceled([undefined, undefined, undefined, undefined, 'TransactionConflict']));
+    await expect(new DynamoHealthRepository(onKey.client, 't').commit(commitOf())).rejects.toBeInstanceOf(ConcurrentUpdateError);
+  });
+
   it('lê por família (consistente) e filtra por membro; o diretório vem da tabela -read', async () => {
     const { client, sent } = recorder({ Items: [{ PK: 'FAMILY#F1', SK: 'WORKOUT#W1', entity: 'WORKOUT', ...existing }, { PK: 'FAMILY#F1', SK: 'WORKOUT#W9', ...existing, id: 'W9', memberId: 'm2' }] });
     const docs = await new DynamoHealthRepository(client, 't').list('F1', 'WORKOUT', 'm1');
