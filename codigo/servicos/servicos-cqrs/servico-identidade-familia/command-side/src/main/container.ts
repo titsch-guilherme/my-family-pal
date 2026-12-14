@@ -2,6 +2,7 @@ import { FLAG_PASSWORD_SIGN_IN } from '@mfp/contracts';
 import { IDEMPOTENCY_TTL_SECONDS, formatTraceparent, newSpanId, newTraceId, ulid, uuid, type IdempotencyStore, type LocalIdentity } from '@mfp/service-kit';
 import { flagsFromEnvironment } from '@mfp/service-kit/flags';
 import { createCommandHandlers, type CommandEnvelope, type CommandHandlers } from '../application/commands.ts';
+import { replayingInviteLinks } from '../application/invite-link-replay.ts';
 import { createHmac } from 'node:crypto';
 import { createPasswordSignInHandlers, type PasswordSignInHandlers } from '../application/password-sign-in.ts';
 import { createTestAccountHandlers, type TestAccountHandlers } from '../application/test-accounts.ts';
@@ -88,7 +89,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   return {
     config,
     ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
-    idempotencyStore,
+    idempotencyStore: replayingInviteLinks(idempotencyStore, sealer, config.inviteBaseUrl),
     handlers,
     testAccounts: await testAccounts(config, overrides, { repo, clock, ids, handlers }),
     passwordSignIn: await passwordSignIn(config, overrides, clock, codeRequestCounter),

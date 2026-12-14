@@ -125,7 +125,8 @@ export class IdentidadeFamiliaStack extends Stack {
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
     }
     props.writeTable.grantReadWriteData(command);
-    props.key.grantEncrypt(command);
+    // Decrypt too: a replayed invite command rebuilds its link from the sealed token (cr01 IDF-005).
+    props.key.grantEncryptDecrypt(command);
 
     // Query side: reads its projections; opens invite tokens for "share again" (ADR-0041).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
