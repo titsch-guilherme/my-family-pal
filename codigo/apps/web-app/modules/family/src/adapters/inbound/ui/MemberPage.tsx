@@ -45,7 +45,7 @@ import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
 import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
-import { forgetFamily, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
+import { forgetFamily, httpStatus, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
 
 interface Shared {
@@ -818,7 +818,16 @@ export function MemberPage() {
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 
-  if (profile.error) {
+  // Only a 404 says the member is gone. Any other failure (no connection, the service busy) keeps what the screen
+  // already had or offers to try again: saying "the member may have left" there would be wrong.
+  if (profile.error && httpStatus(profile.error) !== 404 && !profile.data) {
+    return (
+      <Screen centered topBar={<DetailBar title={t.family.title} />}>
+        <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void profile.refetch()}>{t.common.retry}</Button>} />
+      </Screen>
+    );
+  }
+  if (profile.error && httpStatus(profile.error) === 404) {
     return (
       <Screen centered topBar={<DetailBar title={t.member.notFound} />}>
         <EmptyState role="alert" title={t.member.notFound} body={t.member.notFoundBody} actions={<Link className="mfp-button mfp-button--outline" to={routes.family.root()}>{t.common.backToFamily}</Link>} />

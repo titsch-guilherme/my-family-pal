@@ -18,6 +18,7 @@ e2e-mobile/
 ```
 
 - **Conta vazia:** toda jornada começa com `runScript: scripts/pre-voo.js`, que cria a conta pela API e deixa `output.conta` (`email`, `senha`, `nome`). A senha é sorteada a cada execução. Uma segunda conta na mesma jornada: `env: { CONTA: "outra", NOME: "..." }` e `output.outra`.
+- **Várias contas num aparelho:** uma por vez, com `subflows/trocar-de-conta.yaml` (sai pelo próprio perfil e entra com a outra). O link de um convite sai da folha de compartilhamento do sistema, como a pessoa convidada o recebe (`subflows/copiar-link-do-convite.yaml` deixa em `output.link`); a jornada não pede o link à API. A tela do convite sem sessão só tem o botão do Google: a conta de teste entra antes e abre o link com a sessão aberta.
 - **Limpeza:** `onFlowComplete: - runScript: ../../scripts/limpeza.js`, com a jornada passando ou falhando. O que sobrar, o expurgo diário de dev apaga em 24 h.
 - **Uma iteração, o máximo de cenários:** a jornada encadeia os cenários na ordem em que uma pessoa os viveria e não volta ao começo entre eles. Cenário novo entra numa jornada que já passa pela tela, não num arquivo novo.
 - **Cobertura:** cada cenário que a jornada percorre é marcado na matriz `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json` (`cobertura_e2e.py verificar`); o que não dá para cobrir leva um motivo da lista fechada.
