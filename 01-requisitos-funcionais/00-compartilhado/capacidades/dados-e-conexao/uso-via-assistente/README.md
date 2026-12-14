@@ -28,3 +28,5 @@ Cenário: Assistente sem conexão
   Quando ele abre o Assistente
   Então o campo de mensagem fica indisponível com "Sem conexão. Tente quando estiver online"
 ```
+
+Criação pelo assistente (`RF-APP-DADOS-006` C05, 2026-12-14): o que o assistente cria, edita ou exclui com confirmação segue a `RN-APP-DADOS-008` como qualquer ação do app: as telas que mostram o item atualizam os dados guardados e o mostram quando a pessoa as abre.

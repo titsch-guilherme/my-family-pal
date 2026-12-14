@@ -16,23 +16,24 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T07:18:55. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T17:01:58. Não edite à mão._
 
 ## Prontidão atual (2026-12-14)
 
-**14 de 15 RFs prontos para desenvolvimento (93.3%)**; 1 artefatos bloqueando.
+**14 de 16 RFs prontos para desenvolvimento (87.5%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 15 | 15 | 0 |
+| Requisito | 16 | 16 | 0 |
 | Pergunta em aberto | 10 | 3 | 0 |
 | ADR | 6 | 6 | 0 |
-| Componente | 15 | 15 | 0 |
+| Componente | 16 | 16 | 0 |
 | Tela | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (1 RF)
+- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (2 RF)
+- RF-APP-DADOS-006: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -45,6 +46,9 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
 | [2026-12-13-r09](revisoes/2026-12-13-r09/) | 2026-12-13 | 2026-12-13 | Guilherme | 15 | 0 | 0 |
 | [2026-12-12-r08](revisoes/2026-12-12-r08/) | 2026-12-12 | 2026-12-12 | Guilherme | 3 | 0 | 0 |
 | [2026-12-12-r07](revisoes/2026-12-12-r07/) | 2026-12-12 | 2026-12-12 | Guilherme | 2 | 0 | 0 |

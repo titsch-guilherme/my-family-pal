@@ -51,9 +51,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Primeira vez no aparelho | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Primeira vez no aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Primeira vez no aparelho | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Navegador | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Navegador | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Navegador | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Primeira vez com movimento reduzido | and | mockado | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C03 Primeira vez com movimento reduzido | ios | mockado | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C03 Primeira vez com movimento reduzido | web | mockado | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C04 Carga rápida não pisca | and | unidade | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C04 Carga rápida não pisca | ios | unidade | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C04 Carga rápida não pisca | web | unidade | N/A — cenário novo da rodada r11 do 00 (`BL-APP-DADOS-01`, `RN-APP-DADOS-007`); o teste entra no PR de implementação do esqueleto | — | — | pendente |
+| C05 Navegador | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Navegador | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/DataAndConnectionTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Navegador | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
