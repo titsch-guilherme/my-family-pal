@@ -1,6 +1,6 @@
 {
   "catalogo": "ART-EXERCICIOS",
-  "versao": "2026-12-14",
+  "versao": "2026-12-15",
   "fonte": {
     "repo": "https://github.com/yuhonas/free-exercise-db",
     "commit": "1970b4a8326c2e2f65d289aca7f9b7420fddf48e",
@@ -11,6 +11,7 @@
   "curados": 45,
   "ligados": 45,
   "gerados": 842,
+  "revisados": 842,
   "inativos": 12,
-  "sha256": "05749b038edf35a29f95ce047dd53230e6b22f97f09f0f8936d0272837f8dd63"
+  "sha256": "126596074099254f1bae1dda3117f4f899bced815703f70866d2a12eea41646e"
 }

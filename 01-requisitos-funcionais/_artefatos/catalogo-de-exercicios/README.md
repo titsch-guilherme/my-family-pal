@@ -6,7 +6,7 @@ modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
@@ -34,9 +34,19 @@ Aprovado na r18 do 03 (`BL-SAU-CARGA-01`, [ADR-0074](../../../03-arquitetura/01-
 
 - os 45 exercícios curados ficam com os ids, nomes e passos; o item da fonte que é o mesmo exercício está ligado a eles (`LINKS` no gerador) e não entra de novo;
 - os outros 842 entram com músculos, equipamento e tipo de registro mapeados para as listas fechadas daqui; 12 que não encaixam entram como `inactive` (lista no `relatorio.md` do gerador);
-- nomes e passos em pt-BR vêm de tradução automática no Mac (Translation da Apple, sem serviço externo), marcada `translation: machine` em cada item até a revisão humana (PQ-355); `source` aponta o item da fonte;
+- nomes e passos em pt-BR partem de tradução automática no Mac (Translation da Apple, sem serviço externo), marcada `translation: machine`; o item revisado fica `translation: reviewed` (seção abaixo, PQ-355); `source` aponta o item da fonte;
 - as imagens do repositório **não** entram (`SAU-P-17`); `illustration` continua `null`;
 - o arquivo fica no git e os apps embutem a cópia (Android em `resources/health`, iOS em `Resources/exercise-catalog.json` do pacote Workouts, web pelo `generate-exercise-catalog.mjs`).
+
+## Revisão do texto em pt-BR e da classificação (2026-12-15)
+
+Versão `2026-12-15`, a pedido do responsável ("pente fino nas traduções"). A revisão foi feita pelo Claude, não por um profissional de educação física; a aprovação do responsável é o PR. Os 45 curados, os ids, a ordem e o texto em en-US não mudaram.
+
+- **842 de 842 gerados** têm nome, sinônimos de busca e passos em pt-BR revisados, com os nomes usados nas academias do Brasil. Todos estão `translation: reviewed`, inclusive os 12 `inactive` (os sem passos têm só nome e sinônimos).
+- **148 exercícios** tiveram músculos, equipamento ou tipo de registro corrigidos. A lista, com o valor anterior e o motivo, está no [`relatorio.md`](../../../codigo/ferramentas-de-carga/exercicios/relatorio.md) do gerador.
+- As correções ficam em arquivos ao lado do gerador (`revisao-nomes.pt-BR.json`, `revisao-passos.pt-BR.json`, `revisao-classificacao.json`) e entram em toda geração. **Não corrija este `.json` à mão:** mude a revisão e rode o gerador ([como fazer](../../../codigo/ferramentas-de-carga/README.md#exercícios)).
+- **Limite conhecido:** a lista fechada não tem adutores, trapézio nem pescoço. Adutores seguem em quadríceps, trapézio em ombros ou costas, e os de pescoço continuam `inactive`.
+- **Schema:** `translation` aceita `reviewed` e cada passo pode ter até 1.500 caracteres. O limite anterior, 200, já era menor que os passos em inglês da fonte.
 
 ## Regras do artefato
 

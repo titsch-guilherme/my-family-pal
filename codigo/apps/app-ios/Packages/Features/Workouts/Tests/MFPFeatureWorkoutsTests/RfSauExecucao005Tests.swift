@@ -66,7 +66,8 @@ import Testing
         m.openAdd()
         m.query = "encolhimento"
         await m.search()
-        #expect(m.found.map(\.id) == ["dumbbell-shrug"])
+        // O catálogo gerado tem outros encolhimentos (barra, cabo, máquina); o curado vem primeiro.
+        #expect(m.found.first?.id == "dumbbell-shrug")
         await m.addAfterCurrent(m.found[0])
         let after = try #require(f.session)
         #expect(after.exercises[4].exercise.id == "dumbbell-shrug" && after.currentIndex == 4 && after.exercises[4].sets.count == 3)
