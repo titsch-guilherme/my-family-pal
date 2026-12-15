@@ -5,6 +5,7 @@
 
 import type { CopyResult, LibraryGateway, PlanInput, WorkoutInput } from '../../domain/library-gateway.ts';
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
+import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
 import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
@@ -369,6 +370,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
           ...(source ? { similarTo: source } : {}),
         },
         search.locale ?? state.locale,
+        rankSwaps,
       );
       // Typed text: the same relevance search as the real app (ADR-0076), over what the filters left.
       const ranked = search.text?.trim()

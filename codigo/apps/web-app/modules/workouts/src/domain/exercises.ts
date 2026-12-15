@@ -3,7 +3,6 @@
 // estimated 1RM (RN-SAU-EXERCICIO-006) and the personal records (RN-SAU-EXERCICIO-007). Pure (R2): the locale comes
 // in as an argument.
 
-import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { EXERCISE_CATALOG } from './exercises-catalog.generated.ts';
 import { estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from './workouts.ts';
 
@@ -140,20 +139,18 @@ export function matchesFilters(exercise: SearchableExercise, query: LibraryQuery
 export const sharedPrimaryMuscles = (exercise: ExerciseSummary, source: ExerciseSummary): number => exercise.primaryMuscles.filter((m) => source.primaryMuscles.includes(m)).length;
 
 /**
- * Swap suggestions for `source` in the order of RN-SAU-TREINO-014 (`rankSwaps`, shared with the service), without the
- * exercise itself and those the workout already has (`exclude`). Used by the plan's swap, the library's swap mode and
- * the session's swap-today sheet.
- */
-export const swapSuggestions = <T extends ExerciseSummary>(candidates: ReadonlyArray<T>, source: ExerciseSummary, exclude: ReadonlyArray<string>, locale: Locale): T[] =>
-  rankSwaps(candidates.filter((e) => !exclude.includes(e.exerciseId)), source, locale);
-
-/**
  * Search of the library (RN-SAU-EXERCICIO-004): name and synonyms without accents or case; muscle (primary or
  * secondary) and equipment filters; exact match first, then the ones the member used (most recent first), then
  * alphabetical. In a swap, the order of RN-SAU-TREINO-014.
  */
-export function searchLibrary<T extends SearchableExercise>(all: ReadonlyArray<T>, query: LibraryQuery, locale: Locale): T[] {
-  if (query.similarTo) return rankSwaps(all.filter((e) => matchesFilters(e, query)), query.similarTo, locale);
+/**
+ * The order of RN-SAU-TREINO-014 for a swap. It is `rankSwaps` of @mfp/contracts (shared with the service and the native
+ * apps), which the domain may not import (R2): the adapter passes it in.
+ */
+export type RankSwaps = <T extends SearchableExercise>(candidates: ReadonlyArray<T>, source: SearchableExercise, locale: Locale) => T[];
+
+export function searchLibrary<T extends SearchableExercise>(all: ReadonlyArray<T>, query: LibraryQuery, locale: Locale, rankSwaps?: RankSwaps): T[] {
+  if (query.similarTo && rankSwaps) return rankSwaps(all.filter((e) => matchesFilters(e, query)), query.similarTo, locale);
   const key = (e: T): Array<number | string> => {
     const used = e.lastUsedAt ? -Date.parse(e.lastUsedAt) : Number.POSITIVE_INFINITY;
     return [isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
