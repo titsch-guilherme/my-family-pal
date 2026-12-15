@@ -1,9 +1,7 @@
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DynamoBaseCatalog } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
-import { buildIndex, ftsQuery, readArtifact, SqliteBaseIndex } from '../src/adapters/outbound/sqlite/base-index.ts';
+import { BaseSearchIndex, buildIndex, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
 import type { BaseFoodView } from '../src/domain/food-view.ts';
 
 const food = (foodId: string, name: string, category: string, extra: Partial<BaseFoodView> = {}): BaseFoodView => ({
@@ -33,16 +31,12 @@ const FOODS = [
   food('usda-6', 'Old item', 'fruits', { active: false }),
 ];
 
-const index = () => {
-  const path = join(mkdtempSync(join(tmpdir(), 'mfp-index-')), 'catalogo-base.sqlite');
-  buildIndex(path, FOODS);
-  return new SqliteBaseIndex(path);
-};
+const index = () => new BaseSearchIndex(buildIndex(FOODS).json);
 
 const none = new Set<string>();
 
 describe('RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5)', () => {
-  it('[RF-ALI-ALIMENTO-017] o índice acha por começo de palavra, sem acento, e na ordem do nome', () => {
+  it('[RF-ALI-ALIMENTO-017] o índice acha por começo de palavra e sem acento (ordem por relevância: ADR-0075)', () => {
     const i = index();
     expect(i.search({ needle: 'appl', exclude: none, offset: 0, limit: 10 })).toEqual({ ids: ['usda-3', 'usda-4'], total: 2 });
     expect(i.search({ needle: 'feijao carioca', exclude: none, offset: 0, limit: 10 }).ids).toEqual(['usda-2']);
@@ -57,7 +51,6 @@ describe('RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (AD
   });
 
   it('[RF-ALI-ALIMENTO-017] aspas e símbolos do texto não quebram a consulta', () => {
-    expect(ftsQuery('a"b (c)')).toBe('"a"* "b"* "c"*');
     expect(index().search({ needle: 'apples"', exclude: none, offset: 0, limit: 5 }).ids).toEqual(['usda-3', 'usda-4']);
   });
 
@@ -66,9 +59,9 @@ describe('RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (AD
     const manifest = JSON.parse(readFileSync(new URL('../../../../../ferramentas-de-carga/alimentos/artefato/manifesto.json', import.meta.url), 'utf8')) as { contagem: { itens: number } };
     const items = readArtifact(gz);
     expect(items).toHaveLength(manifest.contagem.itens);
-    const path = join(mkdtempSync(join(tmpdir(), 'mfp-index-')), 'catalogo-base.sqlite');
-    expect(buildIndex(path, items)).toBe(items.filter((x) => x.active).length);
-    expect(new SqliteBaseIndex(path).search({ needle: 'cheddar', exclude: none, offset: 0, limit: 1 }).total).toBeGreaterThan(0);
+    const built = buildIndex(items);
+    expect(built.count).toBe(items.filter((x) => x.active).length);
+    expect(new BaseSearchIndex(built.json).search({ needle: 'cheddar', exclude: none, offset: 0, limit: 1 }).total).toBeGreaterThan(0);
   });
 
   it('[RF-ALI-ALIMENTO-017] o catálogo no DynamoDB lê só a página e acha o código de barras pelo ponteiro GTIN', async () => {

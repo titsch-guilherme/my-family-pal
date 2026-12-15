@@ -44,7 +44,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     source ??= new DynamoWriteModelSource(client, config.writeTableName as string);
     if (!baseCatalog) {
       const { DynamoBaseCatalog } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
-      const { lazyIndex } = await import('../adapters/outbound/sqlite/packaged-index.ts');
+      const { lazyIndex } = await import('../adapters/outbound/search/packaged-index.ts');
       baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, lazyIndex());
     }
   }

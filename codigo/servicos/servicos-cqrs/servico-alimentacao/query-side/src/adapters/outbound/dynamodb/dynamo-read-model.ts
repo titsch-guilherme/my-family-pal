@@ -192,7 +192,7 @@ export class DynamoWriteModelSource implements WriteModelSource {
   }
 }
 
-/** What the base catalog needs of the name index (`SqliteBaseIndex`). */
+/** What the base catalog needs of the name index (`BaseSearchIndex`). */
 export interface BaseIndex {
   search(q: BaseSearch): { ids: string[]; total: number };
 }
