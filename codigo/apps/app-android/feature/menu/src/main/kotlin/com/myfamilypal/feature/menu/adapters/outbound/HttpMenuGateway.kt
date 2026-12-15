@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.ApproveWeeklyMenuBody
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
@@ -68,10 +69,10 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
         api.query<WeeklyMenuResponse>(N.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { it.menu?.toDomain() }
 
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
-        api.command<GenerateWeeklyMenuBody, GenerateWeeklyMenuResult>(
+        api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
             GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack)),
-        ).map { it.warnings }
+        ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
         val body = UpdateMenuMealBody(familyId, menuId, slot.date.toString(), slot.meal.wire, recipeId, servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null })

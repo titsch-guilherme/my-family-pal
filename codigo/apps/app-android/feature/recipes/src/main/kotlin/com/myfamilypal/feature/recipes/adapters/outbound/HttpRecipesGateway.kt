@@ -3,6 +3,7 @@ package com.myfamilypal.feature.recipes.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.CreateRecipeBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
@@ -74,7 +75,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
 
     override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> {
         val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes)
-        return api.command<CreateRecipeBody, RecipeIdResult>(N.createRecipe, body).map { it.recipeId }
+        return api.command<CreateRecipeBody, CommandResult<RecipeIdResult>>(N.createRecipe, body).map { it.result.recipeId }
     }
 
     override suspend fun updateRecipe(familyId: String, recipeId: String, input: RecipeInput): MfpResult<Unit> {
