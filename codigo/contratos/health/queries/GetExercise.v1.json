@@ -149,10 +149,11 @@
           "type": "array",
           "items": {
             "type": "string",
-            "maxLength": 300
+            "maxLength": 1500
           },
           "minItems": 0,
-          "maxItems": 10
+          "maxItems": 30,
+          "description": "Passos no idioma pedido. O limite por passo é o mesmo do ART-EXERCICIOS."
         },
         "illustration": {
           "type": [
