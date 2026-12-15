@@ -87,21 +87,24 @@ public struct MfpMiniAvatar: View {
 /// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
 /// pt de largura (`--mfp-size-sheet-max`). `closeLabel`: botão Fechar (IconButton de 44 com o X) à direita do título,
 /// como no `mfp-sheet__header` aprovado. O véu cobre a tela toda, TopBar inclusive (r11, decisão 5).
+/// `maxHeightFraction`: altura máxima em relação à tela (0.9 no CSS), para folhas com lista que rola.
 public struct MfpContainedSheet<Content: View>: View {
     let title: String?
     let closeLabel: String?
+    let maxHeightFraction: CGFloat
     let onDismiss: () -> Void
     let content: Content
-    public init(_ title: String?, closeLabel: String? = nil, onDismiss: @escaping () -> Void,
+    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, onDismiss: @escaping () -> Void,
                 @ViewBuilder content: () -> Content) {
-        self.title = title; self.closeLabel = closeLabel; self.onDismiss = onDismiss; self.content = content()
+        self.title = title; self.closeLabel = closeLabel; self.maxHeightFraction = maxHeightFraction
+        self.onDismiss = onDismiss; self.content = content()
     }
     public var body: some View {
         ZStack(alignment: .bottom) {
             MfpColor.scrim
                 .contentShape(.rect)
                 .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
+            HeightCap(fraction: maxHeightFraction) { VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
                 if let title, let closeLabel {
@@ -123,9 +126,21 @@ public struct MfpContainedSheet<Content: View>: View {
             .padding(.bottom, MfpSpace.s6)
             .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
             .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
-            .accessibilityAddTraits(.isModal)
+            .accessibilityAddTraits(.isModal) }
         }
         .transition(.move(edge: .bottom))
+    }
+}
+
+/// Oferece ao conteúdo no máximo uma fração da altura disponível; o conteúdo menor fica com a altura dele.
+private struct HeightCap: Layout {
+    let fraction: CGFloat
+    private func capped(_ p: ProposedViewSize) -> ProposedViewSize { ProposedViewSize(width: p.width, height: p.height.map { $0 * fraction }) }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(capped(proposal)) ?? .zero
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 

@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "388fceeab",
+  "sha": "fe92c7699",
   "base": "809ccf14b4aa359f0bcd10d85c9ab022d4d0c4b5",
-  "gerado_em": "2026-12-15T08:24:54",
+  "gerado_em": "2026-12-15T09:13:34",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "ExecucaoTreino": {
-      "hash": "1f142f51b6839cd0",
+      "hash": "f0ab8ad059a5c172",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -108,8 +108,8 @@
         "trocarBusca": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ]
       }
     },

@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -118,7 +119,7 @@ internal fun muscleMap(primary: Set<String>, secondary: Set<String>): Map<MfpMus
 
 /**
  * Bottom sheet contained in the screen (mfp-sheet--contained over mfp-scrim--contained): `bg-surface-raised`, 28 dp
- * top corners, the handle, 20 dp sides; the scrim closes it.
+ * top corners, the handle, 20 dp sides, at most 90% of the screen height; the scrim closes it.
  */
 @Composable
 internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
@@ -126,6 +127,11 @@ internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, cont
     Box(Modifier.matchParentSize().background(c.scrim).clickable(interactionSource = rememberSource(), indication = null, onClick = onDismiss))
     Column(
         Modifier.align(Alignment.BottomCenter).widthIn(max = 640.dp).fillMaxWidth()
+            .layout { measurable, constraints ->
+                val max = if (constraints.hasBoundedHeight) (constraints.maxHeight * 0.9f).toInt() else constraints.maxHeight
+                val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = max))
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
             .background(c.bgSurfaceRaised, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             .clickable(interactionSource = rememberSource(), indication = null) {}
             .navigationBarsPadding()

@@ -47,7 +47,7 @@ export interface SearchableExercise extends ExerciseSummary {
 }
 
 /** The base exercises of the catalog in one language. */
-export function catalogExercises(locale: Locale): Array<Exercise & { readonly synonyms: ReadonlyArray<string> }> {
+export function catalogExercises(locale: Locale): Array<Exercise & { readonly synonyms: ReadonlyArray<string>; readonly curated: boolean }> {
   return EXERCISE_CATALOG.exercises.map((e) => ({
     exerciseId: e.id,
     origin: 'base',
@@ -60,6 +60,8 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     steps: e.steps[locale],
     illustration: e.illustration,
     status: e.status === 'inactive' ? 'inactive' : 'active',
+    // The hand-written items have no source: the search puts them a little above the imported ones (ADR-0076).
+    curated: e.source === undefined,
   }));
 }
 

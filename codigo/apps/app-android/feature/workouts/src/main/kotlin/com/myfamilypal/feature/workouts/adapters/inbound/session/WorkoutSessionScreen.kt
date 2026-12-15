@@ -602,10 +602,10 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
     }
 }
 
-/** "Costas · bíceps · cabo": primary muscles, secondary muscles and the equipment (the lists of the in-session sheets). */
+/** "Costas · bíceps · cabo": primary muscles, up to two secondary muscles and the equipment (the lists of the in-session sheets). */
 @Composable
 private fun pickerMeta(x: Exercise, v: ExerciseVocabulary): String {
     val primary = x.primaryMuscles.mapIndexed { i, m -> if (i == 0) v.muscle(m) else lower(v.muscle(m)) }.joinToString(", ")
-    val secondary = x.secondaryMuscles.map { lower(v.muscle(it)) }.joinToString(", ")
+    val secondary = x.secondaryMuscles.take(2).map { lower(v.muscle(it)) }.joinToString(", ")
     return listOf(primary, secondary, lower(v.equipment(x.equipment))).filter { it.isNotEmpty() }.joinToString(DOT)
 }

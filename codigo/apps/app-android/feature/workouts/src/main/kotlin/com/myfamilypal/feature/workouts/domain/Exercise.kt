@@ -126,7 +126,7 @@ object ExerciseSearch {
      */
     fun search(all: List<Exercise>, query: ExerciseQuery, lastUsed: Map<String, Instant>, locale: Locale = Locale.forLanguageTag("pt-BR")): List<Exercise> {
         val found = all.filter { matches(it, query) }
-        if (ExerciseRelevance.terms(query.text).isNotEmpty()) return ExerciseRelevance.rank(found, query.text, lastUsed.keys, locale)
+        if (ExerciseRelevance.terms(query.text).isNotEmpty()) return ExerciseRelevance.rank(found, query.text, lastUsed.keys)
         val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
         return found.sortedWith(
             compareBy<Exercise> { e -> if (lastUsed.containsKey(e.id)) 0 else 1 }

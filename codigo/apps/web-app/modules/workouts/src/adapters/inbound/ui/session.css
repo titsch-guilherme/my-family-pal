@@ -75,3 +75,6 @@
 
 /* Task screens without a TabBar: the snackbar sits near the bottom, over the dock (proto-snackbar--no-tabbar). */
 body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+
+/* A search with many results scrolls inside the sheet: without this the list is cut and the rest cannot be reached. */
+.mfp-sheet > .mfp-list--divided { overflow-y: auto; }

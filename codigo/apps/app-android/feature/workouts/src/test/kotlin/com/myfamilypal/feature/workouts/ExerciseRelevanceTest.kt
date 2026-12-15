@@ -16,7 +16,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.time.Instant
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -24,7 +23,6 @@ import kotlin.test.assertTrue
 
 /** ADR-0076: the relevance search of the library against the reference searches the web, service and iOS tests read too. */
 class ExerciseRelevanceTest {
-    private val ptBr = Locale.forLanguageTag("pt-BR")
 
     private fun repoFile(path: String): File =
         generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }.map { File(it, path) }.first { it.isFile }
@@ -32,7 +30,7 @@ class ExerciseRelevanceTest {
     private fun exercise(id: String, name: String, synonyms: List<String> = emptyList(), curated: Boolean = false, primary: String = Muscles.BACK, secondary: List<String> = emptyList()) =
         Exercise(id, ExerciseOrigin.Base, name, listOf(primary), secondary, Equipment.BARBELL, LogType.WeightReps, synonyms, curated = curated)
 
-    private fun ids(all: List<Exercise>, text: String, used: Set<String> = emptySet()) = ExerciseRelevance.rank(all, text, used, ptBr).map { it.id }
+    private fun ids(all: List<Exercise>, text: String, used: Set<String> = emptySet()) = ExerciseRelevance.rank(all, text, used).map { it.id }
 
     @Test
     fun `(RF-SAU-EXERCICIO-001) ADR-0076 buscas de referencia`() {
