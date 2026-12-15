@@ -245,8 +245,9 @@ internal fun ChipRow(label: String, content: @Composable () -> Unit) {
 internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(3.dp)
-    // 22 dp in the layout (as the native checkbox), with a 44 dp touch area around it.
-    Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+    // 22 dp with a 44 dp touch area around it. As in the radio, the native margin (4 dp left, 3 dp elsewhere) is part of
+    // its footprint in the row.
+    Box(Modifier.padding(start = 4.dp, end = 3.dp, top = 3.dp, bottom = 3.dp).size(22.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.requiredSize(44.dp).toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle() }).semantics { contentDescription = label })
         Box(
             Modifier.size(22.dp).background(if (checked) c.actionPrimaryBg else c.bgSurface, shape).border(if (checked) 0.dp else 1.5.dp, c.borderControl, shape),
