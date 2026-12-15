@@ -62,7 +62,8 @@
         "description": "Papel do operador (RN-BKO-ACESSO-007)."
       },
       "minItems": 1,
-      "maxItems": 4
+      "maxItems": 4,
+      "uniqueItems": true
     },
     "reason": {
       "type": "object",
@@ -146,7 +147,8 @@
           "description": "Papel do operador (RN-BKO-ACESSO-007)."
         },
         "minItems": 0,
-        "maxItems": 4
+        "maxItems": 4,
+        "uniqueItems": true
       },
       "current": {
         "type": "array",
@@ -161,7 +163,8 @@
           "description": "Papel do operador (RN-BKO-ACESSO-007)."
         },
         "minItems": 0,
-        "maxItems": 4
+        "maxItems": 4,
+        "uniqueItems": true
       }
     },
     "required": [

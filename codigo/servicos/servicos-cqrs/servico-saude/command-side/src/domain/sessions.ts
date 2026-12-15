@@ -219,9 +219,21 @@ export const startSession = (
     createdAt: work.now,
   };
   work.put(session);
+  // The marker is written with the version read (absent: must not exist), so a second concurrent start of the same
+  // member fails the commit, retries and then sees this session in progress (cr01 SAU-009).
+  const marker = work.get('ACTIVE', input.memberId);
+  work.put({ kind: 'ACTIVE', id: input.memberId, familyId: work.familyId, memberId: input.memberId, version: marker?.version ?? 0, sessionId: session.id });
   work.emit('WorkoutSessionStarted', { sessionId: session.id, memberId: session.memberId, workoutId: session.workoutId, recordedBy: actor.memberId }, session.memberId, session.id);
   return session;
 };
+
+/** Removes the member's in-progress marker when it points to this session (Finish, Discard). */
+const releaseMarker = (work: Work, memberId: string, sessionId: string): void => {
+  if (work.get('ACTIVE', memberId)?.sessionId === sessionId) work.remove('ACTIVE', memberId);
+};
+
+/** Longest session the contract accepts (`durationMinutes` up to 1440 in FinishWorkoutSession's result). */
+const MAX_SESSION_MINUTES = 1440;
 
 const inProgress = (session: Session): Session => {
   if (session.status !== 'in_progress') throw new ConflictError('A sessão já foi concluída.', 'session-already-completed');
@@ -414,7 +426,10 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     workout = work.get('WORKOUT', input.workoutId);
     if (workout && workout.memberId !== input.memberId) throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
   }
-  const exercises = sessionExercises(work, input.exercises, existing?.exercises ?? []);
+  // A session the device kept to itself (mobile, never started here) sends only the sets that were done. When none of
+  // them carries `completedAt` (app builds before cr01 SAU-001), every set sent counts as done at `finishedAt`.
+  const marked = input.exercises.some((e) => e.sets.some((set) => set.completedAt !== undefined));
+  const exercises = sessionExercises(work, input.exercises, existing?.exercises ?? [], !existing && !marked ? { allDone: input.finishedAt } : {});
   const note = noteOf(input.note, '/note');
   const draft: Session = {
     kind: 'SESSION',
@@ -429,7 +444,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     startedAt: input.startedAt,
     finishedAt: input.finishedAt,
     performedAt: input.startedAt,
-    durationMinutes: Math.max(1, Math.round((finished - started) / 60000)),
+    durationMinutes: Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round((finished - started) / 60000))),
     exercises,
     ...(note ? { note } : {}),
     recordedBy: existing?.recordedBy ?? actor.memberId,
@@ -445,6 +460,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   }
   const session = advancePlan(work, draft);
   work.put(session);
+  releaseMarker(work, session.memberId, session.id);
   work.emit(
     'WorkoutSessionCompleted',
     {
@@ -512,6 +528,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
 export const discardSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, sessionId: string) => {
   const session = inProgress(managedSession(work, directory, actor, sessionId));
   work.remove('SESSION', sessionId);
+  releaseMarker(work, session.memberId, sessionId);
   work.emit('WorkoutSessionDiscarded', { sessionId, memberId: session.memberId }, session.memberId, sessionId);
   return { sessionId, discarded: true };
 };
@@ -600,15 +617,26 @@ export const updateSession = (work: Work, directory: FamilyDirectory, actor: Dir
   const note = patch.note !== undefined ? noteOf(patch.note, '/note') : session.note;
   const { note: _old, ...rest } = session;
   const performedAt = patch.performedAt ?? session.performedAt;
+  const exercises = patch.exercises
+    ? sessionExercises(work, patch.exercises, session.exercises, session.mode === 'quick' ? { allDone: performedAt } : {})
+    : session.exercises;
+  // A saved session keeps at least one set done, as when it was finished (cr01 SAU-013): otherwise it is deleted.
+  if (doneSets({ exercises }) === 0) {
+    throw invalid('no-sets-done', 'Nenhuma série foi registrada: exclua a sessão em vez de salvá-la vazia.', '/exercises');
+  }
+  // A corrected date moves the whole period, so start, end and date stay coherent.
+  const shift = new Date(performedAt).getTime() - new Date(session.performedAt).getTime();
+  const moved = (at: string | null) => (at === null || shift === 0 ? at : new Date(new Date(at).getTime() + shift).toISOString());
   const next: Session = {
     ...rest,
     performedAt,
+    startedAt: moved(session.startedAt) ?? session.startedAt,
+    finishedAt: moved(session.finishedAt),
     durationMinutes: patch.durationMinutes ?? session.durationMinutes,
-    exercises: patch.exercises
-      ? sessionExercises(work, patch.exercises, session.exercises, session.mode === 'quick' ? { allDone: performedAt } : {})
-      : session.exercises,
+    exercises,
     ...(note ? { note } : {}),
     lastActivityAt: work.now,
+    revision: session.revision + 1,
   };
   work.put(next);
   work.emit('WorkoutSessionUpdated', { sessionId, memberId: session.memberId }, session.memberId, sessionId);

@@ -21,6 +21,8 @@ import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
+import com.myfamilypal.feature.account.domain.StartDestination
+import com.myfamilypal.feature.account.domain.AccountRules
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -122,6 +124,8 @@ class AccountTest {
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+        // The mark of the new account belongs to the session that accepted (review of PR 219).
+        assertEquals("user-1", com.myfamilypal.core.common.NewAccount.userId)
     }
 
     @Test
@@ -140,6 +144,21 @@ class AccountTest {
         assertIs<MfpResult.Success<Unit>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
         assertEquals(3, readsAfter)
         assertEquals(2, waits.size)
+        assertEquals(false, com.myfamilypal.core.common.NewAccount.awaitingRead)
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the read model took 9.5 s, longer than every wait here.
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 se a leitura nao alcanca a conta nas esperas, a tela seguinte fica sabendo que a conta existe`() = runTest(main.dispatcher) {
+        com.myfamilypal.core.common.NewAccount.awaitingRead = false
+        val never = object : AccountGateway {
+            override suspend fun getMyContext(): MfpResult<AccountContext?> = MfpResult.Success(null)
+            override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit)
+            override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        assertIs<MfpResult.Success<Unit>>(AccountUseCases(never) { }.acceptTerms())
+        assertEquals(true, com.myfamilypal.core.common.NewAccount.awaitingRead)
+        com.myfamilypal.core.common.NewAccount.awaitingRead = false
     }
 
     @Test
@@ -240,6 +259,24 @@ class AccountTest {
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), termsNavs.single())
         // Com a versão atual aceita, a próxima abertura segue direto para o início.
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    // cr01 IDF-003: the service says which version is in force; this build's constant is only a fallback.
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 a versão em vigor vem do serviço - pede o aceite e envia a versão do serviço`() = runTest(main.dispatcher) {
+        val served = "terms-0.2+privacy-0.2"
+        val gateway = FakeAccountGateway(AccountContext("u-1", "Guilherme Silva", "Família de Guilherme", "m-1", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = served))
+        assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(gateway.context))
+        assertIs<MfpResult.Success<Unit>>(AccountUseCases(gateway) {}.acceptTerms())
+        assertEquals(served, gateway.acceptedVersion)
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 sem a versão do serviço vale a deste build`() {
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(null))
+        assertEquals(CURRENT_TERMS_VERSION, AccountRules.termsInForce(noFamily))
+        assertEquals(StartDestination.CreateFamily, AccountRules.startDestination(noFamily.copy(termsAcceptedVersion = CURRENT_TERMS_VERSION)))
     }
 
     @Test

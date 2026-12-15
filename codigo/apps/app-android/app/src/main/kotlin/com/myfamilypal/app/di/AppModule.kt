@@ -34,10 +34,48 @@ object AppModule {
     @Singleton
     fun provideFeatureFlags(): FeatureFlags = StaticFeatureFlags()
 
+    /** Preferences of the signed-in member (ADR-0070): navigation order, Home shortcuts, first steps and notices. */
     @Provides
     @Singleton
-    fun provideNavigationOrderStore(preferences: com.myfamilypal.core.storage.UserPreferences): com.myfamilypal.core.navigation.NavigationOrderStore =
-        com.myfamilypal.app.ui.PreferencesNavigationOrderStore(preferences, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
+    fun provideMemberPreferencesStore(@dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context): com.myfamilypal.core.navigation.MemberPreferencesStore =
+        com.myfamilypal.core.navigation.MemberPreferencesStore(com.myfamilypal.app.preferences.SharedPreferencesPendingStorage(context))
+
+    @Provides
+    @Singleton
+    fun provideMemberPreferencesSync(
+        store: com.myfamilypal.core.navigation.MemberPreferencesStore,
+        backend: com.myfamilypal.core.navigation.PreferencesBackend,
+        connectivity: com.myfamilypal.core.networking.ConnectivityMonitor,
+    ): com.myfamilypal.app.preferences.MemberPreferencesSync =
+        com.myfamilypal.app.preferences.MemberPreferencesSync(store, backend, connectivity, appScope)
+
+    @Provides
+    @Singleton
+    fun provideNavigationOrderStore(store: com.myfamilypal.core.navigation.MemberPreferencesStore): com.myfamilypal.core.navigation.NavigationOrderStore =
+        com.myfamilypal.app.preferences.MemberPreferencesNavigationOrderStore(store, appScope)
+
+    /** The device's data follows the signed-in account (cr01 CMP-001, DEC-445). */
+    @Provides
+    @Singleton
+    fun provideSessionDataCleanup(
+        cache: com.myfamilypal.core.storage.LocalCache,
+        health: com.myfamilypal.feature.goals.application.HealthUseCases,
+    ): com.myfamilypal.app.session.SessionDataCleanup =
+        com.myfamilypal.app.session.SessionDataCleanup(cache) {
+            // Items just created and not yet read belong to the account that leaves (RN-APP-DADOS-008, DEC-531).
+            health.forgetSaved()
+            com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.forgetAdded()
+        }
+
+    /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
+    @Provides
+    @Singleton
+    fun providePendingWorkSync(
+        archive: com.myfamilypal.feature.workouts.domain.session.SessionArchive,
+        connectivity: com.myfamilypal.core.networking.ConnectivityMonitor,
+    ): com.myfamilypal.app.session.PendingWorkSync = com.myfamilypal.app.session.PendingWorkSync(archive, connectivity, appScope)
+
+    private val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 }
 
 /** Opções lidas do intent que abriu o app. Em dev e prod não há nenhuma; na variante mock, as dos testes E2E. */

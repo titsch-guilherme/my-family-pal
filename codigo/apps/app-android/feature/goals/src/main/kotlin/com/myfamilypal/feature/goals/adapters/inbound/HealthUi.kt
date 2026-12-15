@@ -62,6 +62,7 @@ import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.goals.R
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.HealthMember
@@ -237,7 +238,7 @@ internal fun HealthFrame(
                 Column(Modifier.fillMaxSize()) {
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         Column(
-                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                            Modifier.fillMaxSize().verticalScroll(rememberDestinationScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)

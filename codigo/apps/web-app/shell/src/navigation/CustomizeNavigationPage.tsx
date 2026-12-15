@@ -1,15 +1,28 @@
 // Customize navigation (RF-APP-NAV-010, RN-APP-NAV-013): the member reorders the destinations by dragging (or with the
 // "Mover para cima/baixo" buttons, an alternative without dragging), Home stays fixed first and "Restaurar padrão"
 // goes back to the factory order, with confirmation. With more than five, the destinations past the fourth go in "Mais".
-// No approved prototype yet: built with the approved TopBar, ListItem, IconButton, Button, ActionDock and Dialog.
+// The same screen chooses the Home shortcuts (RF-INI-ATALHO-002, up to four, in the order checked); "Restaurar padrão"
+// also puts the shortcuts back to the default (RN-INI-ATALHO-003). Approved prototype: NavegacaoPrincipal (personalizar*).
 
-import { ActionDock, Button, Dialog, IconButton, iconButtonClass, ListItem, ListItemIcon, Screen, TopBar, useSnackbar } from '@mfp/ui';
-import { arrangeDestinations, DEFAULT_ORDER, FIXED_FIRST, isDefaultOrder, moveDestination, placeDestination, routes, type DestinationId } from '@mfp/web-navigation';
+import { ActionDock, Button, Checkbox, Dialog, IconButton, iconButtonClass, ListItem, ListItemIcon, Screen, TopBar, useSnackbar } from '@mfp/ui';
+import {
+  arrangeDestinations,
+  DEFAULT_ORDER,
+  FIXED_FIRST,
+  isDefaultOrder,
+  MAX_HOME_SHORTCUTS,
+  moveDestination,
+  placeDestination,
+  routes,
+  shortcutOptions,
+  toggleShortcut,
+  type DestinationId,
+} from '@mfp/web-navigation';
 import { useEffect, useState, type DragEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { NavGlyph } from '../layout/NavGlyph.tsx';
 import { t } from '../texts.ts';
-import { destinationLabel } from './labels.ts';
+import { destinationLabel, sectionLabel } from './labels.ts';
 import { useNavigationOrder } from './navigation-context.tsx';
 
 const Arrow = ({ up }: { readonly up: boolean }) => (
@@ -31,7 +44,7 @@ const Back = () => (
 );
 
 export function CustomizeNavigationPage() {
-  const { destinations, order, save, restoreDefault } = useNavigationOrder();
+  const { destinations, order, save, chosenShortcuts, shortcuts, saveShortcuts, restoreDefault } = useNavigationOrder();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const [draft, setDraft] = useState<readonly DestinationId[]>(order);
@@ -40,6 +53,12 @@ export function CustomizeNavigationPage() {
   const [announcement, setAnnouncement] = useState('');
 
   useEffect(() => setDraft(order), [order]);
+
+  // Shortcuts: the ones shown today are the starting point (default included); saved only if the member changed them.
+  const shownIds = shortcuts.map((s) => s.id).join();
+  const [picked, setPicked] = useState<readonly string[]>(() => shortcuts.map((s) => s.id));
+  useEffect(() => setPicked(shownIds ? shownIds.split(',') : []), [shownIds]);
+  const shortcutsChanged = picked.join() !== shownIds;
 
   const { bar, more } = arrangeDestinations(draft);
   const available = DEFAULT_ORDER.filter((id) => draft.includes(id));
@@ -57,7 +76,8 @@ export function CustomizeNavigationPage() {
   };
 
   const onSave = () => {
-    save(draft);
+    if (draft.join() !== order.join()) save(draft);
+    if (shortcutsChanged) saveShortcuts(picked);
     snackbar({ text: t.navigation.saved });
     void navigate(-1);
   };
@@ -125,7 +145,7 @@ export function CustomizeNavigationPage() {
       }
       dock={
         <ActionDock>
-          <Button onClick={onSave} disabled={draft.join() === order.join()}>
+          <Button onClick={onSave} disabled={draft.join() === order.join() && !shortcutsChanged}>
             {t.common.save}
           </Button>
         </ActionDock>
@@ -167,8 +187,34 @@ export function CustomizeNavigationPage() {
           </ul>
         </>
       ) : null}
+      <section
+        aria-labelledby="home-shortcuts-title"
+        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--mfp-space-2)', marginTop: 'var(--mfp-space-4)' }}
+      >
+        <h2 className="mfp-text-title" id="home-shortcuts-title">
+          {t.navigation.homeShortcutsTitle}
+        </h2>
+        <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+          {t.navigation.homeShortcutsLimit}
+        </p>
+        {shortcutOptions(destinations).map((option) => {
+          const checked = picked.includes(option.id);
+          return (
+            <Checkbox
+              key={option.id}
+              label={option.section ? sectionLabel(option.section) : destinationLabel(option.destination)}
+              description={option.section ? destinationLabel(option.destination) : undefined}
+              checked={checked}
+              disabled={!checked && picked.length >= MAX_HOME_SHORTCUTS}
+              onChange={() => setPicked((current) => toggleShortcut(current, option.id))}
+            />
+          );
+        })}
+      </section>
       <div>
-        <Button variant="secondary" disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available)} onClick={() => setConfirming(true)}>
+        <Button
+          variant="secondary"
+          disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available) && chosenShortcuts === null} onClick={() => setConfirming(true)}>
           {t.navigation.restore}
         </Button>
       </div>

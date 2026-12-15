@@ -36,16 +36,19 @@ import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMa
 import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
+import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
 export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands & MenuCommands;
 
-const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
+const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
   correlationId: ctx.correlationId,
   traceparent: ctx.traceparent,
   idempotency,
+  // Client's IANA time zone (DEC-333): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
+  timeZone: timeZoneOf(request.headers['x-time-zone']),
 });
 
 /** HTTP input adapter: one route per contract in `codigo/contratos/nutrition/commands`. No business rule here. */

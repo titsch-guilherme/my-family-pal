@@ -34,6 +34,8 @@ export interface PasswordSignInConfig {
   /** HMAC key of the sign-up signature and the code limit; empty until `withSecrets` reads `signingKeySecretId`. */
   readonly signingKey: string;
   readonly signingKeySecretId?: string;
+  /** Sender of the "you already have an account" e-mail through SES (`MAIL_FROM`); none in local/test (memory). */
+  readonly mailFrom?: string;
 }
 
 export const MIN_SIGNING_KEY_LENGTH = 32;
@@ -44,11 +46,12 @@ const passwordSignInConfig = (vars: Readonly<Record<string, string | undefined>>
   const userPoolId = vars.USER_POOL_ID;
   const clientId = vars.PASSWORD_APP_CLIENT_ID;
   const signingKeySecretId = vars.SIGN_UP_KEY_SECRET_ID;
+  const mailFrom = vars.MAIL_FROM;
   if (!local) {
-    if (!userPoolId || !clientId || !signingKeySecretId) {
-      throw new Error('USER_POOL_ID, PASSWORD_APP_CLIENT_ID and SIGN_UP_KEY_SECRET_ID are required outside local/test (ADR-0071).');
+    if (!userPoolId || !clientId || !signingKeySecretId || !mailFrom) {
+      throw new Error('USER_POOL_ID, PASSWORD_APP_CLIENT_ID, SIGN_UP_KEY_SECRET_ID and MAIL_FROM are required outside local/test (ADR-0071).');
     }
-    return { accounts: 'cognito', userPoolId, clientId, signingKey: '', signingKeySecretId };
+    return { accounts: 'cognito', userPoolId, clientId, signingKey: '', signingKeySecretId, mailFrom };
   }
   return {
     accounts: userPoolId && clientId ? 'cognito' : 'memory',
@@ -56,6 +59,7 @@ const passwordSignInConfig = (vars: Readonly<Record<string, string | undefined>>
     clientId,
     signingKey: signingKeySecretId ? '' : LOCAL_SIGNING_KEY,
     ...(signingKeySecretId ? { signingKeySecretId } : {}),
+    ...(mailFrom ? { mailFrom } : {}),
   };
 };
 

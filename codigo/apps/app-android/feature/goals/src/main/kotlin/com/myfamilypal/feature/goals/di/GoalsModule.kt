@@ -14,6 +14,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import javax.inject.Singleton
 
 /**
  * Goals, progress and body assessment (module 03). The [HealthGateway] adapter is chosen by the :app per variant
@@ -24,7 +25,9 @@ import dagger.multibindings.IntoSet
 @InstallIn(SingletonComponent::class)
 object GoalsModule {
     /** "Today" comes from the gateway: the device clock over HTTP, the seed's day in the fake. */
+    /** One for the app: the goals saved here and not yet read (RN-APP-DADOS-008) are seen by every screen. */
     @Provides
+    @Singleton
     fun provideHealthUseCases(gateway: HealthGateway) = HealthUseCases(gateway)
 
     @Provides

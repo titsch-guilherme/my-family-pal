@@ -65,7 +65,9 @@ import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.avatarToneFor
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -174,7 +176,8 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         }) else null,
     ) {
         when (val s = state) {
-            Load.Loading -> MfpProgressBar(stringResource(R.string.family_loading))
+            // First load: nothing for 300 ms, then the skeleton of the member list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
+            Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.family_loading)) }
             is Load.Failed -> MfpEmptyState(
                 title = stringResource(if (s.error is MfpError.Forbidden) R.string.family_no_access else R.string.family_load_error),
                 tone = MfpTone.Danger,

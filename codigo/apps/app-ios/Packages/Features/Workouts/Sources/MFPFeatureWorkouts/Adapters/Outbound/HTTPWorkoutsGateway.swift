@@ -320,16 +320,20 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     static func finishRequest(_ s: WorkoutSession, familyId: String, options: SaveOptions) -> FinishWorkoutSessionRequest {
         let g = groups(s.exercises.map(\.supersetId))
+        let finished = s.endedAt ?? s.lastActivityAt
+        // Séries registradas antes de o campo existir contam no fim da sessão (cr01 SAU-001).
+        let at = { (set: SessionSet) in iso(min(max(set.completedAt ?? finished, s.startedAt), finished)) }
         let exercises = s.exercises.enumerated().map { i, ex in
             FinishSessionExerciseDTO(exerciseId: ex.exercise.id, exerciseName: ex.exercise.names.pt,
                                      sets: ex.sets.enumerated().filter { $0.element.done }.map { k, set in
-                                         HistorySetDTO(setIndex: k, reps: set.value.reps, durationSeconds: set.value.durationSeconds, loadKg: set.value.loadKg)
+                                         HistorySetDTO(setIndex: k, reps: set.value.reps, durationSeconds: set.value.durationSeconds, loadKg: set.value.loadKg,
+                                                       completedAt: at(set))
                                      },
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
                                      skipped: ex.skipped ? true : nil)
         }
         return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
-                                           startedAt: iso(s.startedAt), finishedAt: iso(s.endedAt ?? s.lastActivityAt), exercises: exercises,
+                                           startedAt: iso(s.startedAt), finishedAt: iso(finished), exercises: exercises,
                                            note: s.note.isEmpty ? nil : s.note,
                                            updateWorkout: options.updateWorkout ? true : nil, useTodayLoadsAsTargets: options.useTodayLoads ? true : nil,
                                            saveAsNewWorkoutName: options.newWorkoutName,

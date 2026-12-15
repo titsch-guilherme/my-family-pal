@@ -1,3 +1,4 @@
+import Synchronization
 import Foundation
 import MFPAuth
 import MFPConfig
@@ -28,14 +29,38 @@ import MFPAuthFakes
         #expect(AccountRules.startDestination(current) == .createFamily)
     }
 
+    // cr01 IDF-003: the service says which version is in force; this build's constant is only a fallback.
+    @Test("[RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço")
+    func servedTermsVersion() async throws {
+        let served = "terms-0.2+privacy-0.2"
+        let context = AccountContext(userId: "u-1", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-1", termsAcceptedVersion: currentTermsVersion, currentTermsVersion: served)
+        #expect(AccountRules.startDestination(context) == .terms)
+        let gateway = FakeAccountGateway(context: context)
+        try await AccountUseCases(gateway: gateway).acceptTerms()
+        #expect(await gateway.acceptedVersion == served)
+        #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
+        #expect(AccountRules.termsInForce(nil) == currentTermsVersion)
+        #expect(AccountRules.termsInForce(noFamily) == currentTermsVersion)
+    }
+
     @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
     func acceptWaitsForTheReadModel() async throws {
         // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.
         let gateway = LaggingAccountGateway(readsUntilVisible: 3)
         let waits = WaitLog()
-        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }).acceptTerms()
+        let marks = MarkLog()
+        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }, awaitingRead: { marks.add($0) }).acceptTerms()
         #expect(await gateway.reads == 3)
         #expect(await waits.count == 2)
+        #expect(marks.all == [true, false])
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the read model took 9.5 s, longer than every wait here.
+    @Test("[RF-IDF-AUTH-011] C01 se a leitura não alcança a conta nas esperas, a tela seguinte fica sabendo que a conta existe")
+    func acceptLeavesWordOfTheNewAccount() async throws {
+        let marks = MarkLog()
+        try await AccountUseCases(gateway: LaggingAccountGateway(readsUntilVisible: 100), wait: { _ in }, awaitingRead: { marks.add($0) }).acceptTerms()
+        #expect(marks.all == [true])
     }
 
     @Test("[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta")
@@ -74,9 +99,13 @@ import MFPAuthFakes
     func acceptsTerms() async {
         let gateway = FakeAccountGateway(context: nil)
         let model = TermsModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider())
+        // The mark of the new account belongs to the session that accepted (review of PR 219).
+        var owner: String?
+        model.newAccountOwner = { owner = $0 }
         await model.accept()
         #expect(await gateway.acceptedVersion == currentTermsVersion)
         #expect(model.next == .familyCreate)
+        #expect(owner == "user-1")
     }
 
     @Test("[RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada")
@@ -227,6 +256,12 @@ private actor LaggingAccountGateway: AccountGateway {
     }
     func registerUserAccount(termsVersion: String) async throws { registered = true }
     func deleteUserAccount() async throws {}
+}
+
+private final class MarkLog: Sendable {
+    private let marks = Mutex<[Bool]>([])
+    func add(_ value: Bool) { marks.withLock { $0.append(value) } }
+    var all: [Bool] { marks.withLock { $0 } }
 }
 
 private actor WaitLog {

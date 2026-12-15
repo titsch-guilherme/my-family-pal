@@ -48,7 +48,9 @@ export function TermsPage() {
     try {
       const next = await useCases.acceptTerms();
       await client.invalidateQueries();
-      navigate(next === 'home' ? routes.home.root() : routes.family.create(), { replace: true });
+      // `accountCreated`: the read model may not have the new account yet, and "Criar sua família" waits for it
+      // instead of sending the person back here (E2E journey 01 against dev, 2026-12-14).
+      navigate(next === 'home' ? routes.home.root() : routes.family.create(), { replace: true, state: { accountCreated: true } });
     } catch {
       setFailed(true);
     } finally {

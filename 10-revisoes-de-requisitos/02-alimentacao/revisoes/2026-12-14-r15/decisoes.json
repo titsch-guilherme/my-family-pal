@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-14-r15",
+  "gerado_em": "2026-12-14T16:50:32",
+  "exportado_em": "2026-12-14T22:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 22:01 UTC (\"r11 ok r15 ok\", resposta do responsável à mensagem do coordenador sobre os lotes 1 e 2 do primeiro round de melhorias).",
+  "itens": {
+    "RF:RF-ALI-ALIMENTO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8ccb6b9bc637ecba",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-017",
+      "titulo": "Gerar o catálogo inicial de alimentos e aplicá-lo no deploy"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "97c0b330defe55c6",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "CT:RF-ALI-ALIMENTO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5cd537f31936d8a8",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-017 · casos de teste",
+      "titulo": "Gerar o catálogo inicial de alimentos e aplicá-lo no deploy"
+    },
+    "ADR:ADR-0074": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6d54a5457427946",
+      "tipo": "ADR",
+      "id": "ADR-0074",
+      "titulo": "Cargas de dados como artefato versionado aplicado no deploy"
+    }
+  }
+}

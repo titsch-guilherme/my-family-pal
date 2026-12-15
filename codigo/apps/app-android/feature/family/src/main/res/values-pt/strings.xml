@@ -263,6 +263,7 @@
     <string name="data_refreshing">Atualizando</string>
     <string name="data_refreshed">Atualizado</string>
     <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
+    <string name="data_refresh_failed_showing">Não foi possível atualizar, mostrando dados de %1$s</string>
     <string name="data_offline_pull">Sem conexão. Os dados são de %1$s</string>
     <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
 
@@ -327,4 +328,6 @@
     <string name="about_faq_more">Não encontrou o que procurava?</string>
     <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
     <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>
+
+    <string name="family_meta_adult_password">E-mail e senha · %1$s</string>
 </resources>

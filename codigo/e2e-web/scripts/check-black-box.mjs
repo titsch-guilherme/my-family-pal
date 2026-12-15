@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Fails when an E2E journey stops being a black box (ADR-0066, estratégia de testes §2.7, rule 1): no mock variant, no
 // `mfp.*` launch argument, no network interception, no forged identity, no simulated adapter, no fixed credential.
-// Usage: node scripts/check-black-box.mjs [folder ...]   (default: journeys and support of this package)
+// Usage: node scripts/check-black-box.mjs [--base <git ref>] [folder ...]   (default: journeys and support of this package)
+// `--base` is accepted so the CI calls this check and the one of e2e-mobile the same way; here it changes nothing,
+// because the web journeys have no list of legacy flows to compare with the base.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,8 +37,26 @@ export const check = (text) =>
       : FORBIDDEN.filter(([pattern]) => pattern.test(line)).map(([, rule]) => ({ line: index + 1, rule, text: line.trim() })),
   );
 
+/** Folders to check and the base ref, from the command line. `--base` without a ref is an error, not a folder. */
+export const parseArgs = (argv) => {
+  const args = [...argv];
+  const at = args.indexOf('--base');
+  let base;
+  if (at >= 0) {
+    [, base] = args.splice(at, 2);
+    if (!base || base.startsWith('--')) throw new Error('--base needs a git ref');
+  }
+  return { base, folders: args.length ? args.map((p) => resolve(p)) : [join(HERE, 'journeys'), join(HERE, 'support')] };
+};
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const folders = process.argv.length > 2 ? process.argv.slice(2).map((p) => resolve(p)) : [join(HERE, 'journeys'), join(HERE, 'support')];
+  let folders;
+  try {
+    ({ folders } = parseArgs(process.argv.slice(2)));
+  } catch (error) {
+    console.error(error.message);
+    process.exit(2);
+  }
   let failures = 0;
   let files = 0;
   for (const folder of folders) {

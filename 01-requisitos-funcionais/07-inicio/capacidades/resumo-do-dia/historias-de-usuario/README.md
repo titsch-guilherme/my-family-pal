@@ -146,8 +146,8 @@ Cenário: Refeição da janela atual
 
 Cenário: Troca de janela
   Dado que são 14h01 no fuso do aparelho
-  E o cardápio de hoje tem lanche e jantar
-  Então o Início mostra "Próxima refeição · Lanche"
+  E o cardápio de hoje tem lanche da tarde e jantar
+  Então o Início mostra "Próxima refeição · Lanche da tarde"
 
 Cenário: Jantar até as 22h
   Dado que são 19h30

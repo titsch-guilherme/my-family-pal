@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 // Card (05-design/design-system/componentes/3-aprovado/Card).
@@ -77,12 +78,12 @@ fun MfpCard(
 
 /** Card overline: 12 sp 700, uppercase, `text-secondary` ("Objetivo de Guilherme", "Jantar · 19:30"). */
 @Composable
-fun MfpCardOverline(text: String, modifier: Modifier = Modifier) {
+fun MfpCardOverline(text: String, modifier: Modifier = Modifier, color: androidx.compose.ui.graphics.Color = MfpTheme.colors.textSecondary) {
     Text(
         text.uppercase(),
         modifier,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = MaterialTheme.typography.labelSmall.letterSpacing),
-        color = MfpTheme.colors.textSecondary,
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.06.em),
+        color = color,
     )
 }
 

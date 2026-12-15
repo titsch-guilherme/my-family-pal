@@ -16,6 +16,8 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { ApexZoneRef } from './apex-zone.ts';
 import { infraFunction, webDist } from './paths.ts';
+import { retainInProd } from './removal.ts';
+import { amplifyCustomHeaders, NO_INDEX_ROBOTS, noIndex } from './web-headers.ts';
 
 export interface PreviewStackProps extends StackProps {
   /** Built in this stack's scope: its values come from SSM parameters, not from cross-stack exports. */
@@ -35,18 +37,6 @@ export interface PreviewStackProps extends StackProps {
 }
 
 const BRANCH = 'main';
-const SECURITY_HEADERS = `customHeaders:
-  - pattern: '**'
-    headers:
-      - key: Strict-Transport-Security
-        value: max-age=31536000; includeSubDomains
-      - key: X-Content-Type-Options
-        value: nosniff
-      - key: X-Frame-Options
-        value: DENY
-      - key: Referrer-Policy
-        value: strict-origin-when-cross-origin
-`;
 
 export class PreviewStack extends Stack {
   readonly origin: string;
@@ -61,12 +51,15 @@ export class PreviewStack extends Stack {
       name: `mfp-${config.name}-preview`,
       description: `My Family Pal ${config.name}: stopgap web origin until CloudFront is available`,
       platform: 'WEB',
-      customHeaders: SECURITY_HEADERS,
+      // Same headers as the edge, CSP included (TRV-015); outside prod, X-Robots-Tag noindex (LND-014).
+      customHeaders: amplifyCustomHeaders(config),
       // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
         { source: '/invite/<*>', target: '/invite/index.html', status: '200' },
         ...(props.webApp ? [{ source: '</^\\/app(\\/[^.]*)?$/>', target: '/app/index.html', status: '200' }] : []),
+        // A missing page under /pt-br/ gets the pt-BR 404 page, so the client hydrates the page it renders (LND-012).
+        { source: '/pt-br/<*>', target: '/pt-br/404.html', status: '404' },
         { source: '/<*>', target: '/404.html', status: '404' },
       ],
     });
@@ -115,7 +108,10 @@ export class PreviewStack extends Stack {
 
     const deployments: s3deploy.BucketDeployment[] = [];
     const site = (name: string, dir: string, prefix: string, runtimeConfig?: object) => {
-      const sources = [s3deploy.Source.asset(dir, { exclude: ['config.json'] })];
+      // Outside prod the landing's robots.txt (Allow, prod sitemap) is replaced by one that disallows everything (LND-014).
+      const robots = prefix === '' && noIndex(config);
+      const sources = [s3deploy.Source.asset(dir, { exclude: ['config.json', ...(robots ? ['robots.txt', 'sitemap.xml'] : [])] })];
+      if (robots) sources.push(s3deploy.Source.data('robots.txt', NO_INDEX_ROBOTS));
       if (runtimeConfig) sources.push(s3deploy.Source.jsonData('config.json', runtimeConfig));
       deployments.push(new s3deploy.BucketDeployment(this, name, {
         destinationBucket: bucket,
@@ -129,6 +125,17 @@ export class PreviewStack extends Stack {
     if (props.webApp) {
       site('Shell', webDist('web-app/shell'), 'app/', runtimeConfig.webApp);
       for (const remote of props.remotes) site(`Remote${remote}`, webDist(`web-app/modules/${remote}`), `app/remotes/${remote}/`);
+      // The deployments above keep old files (prune: false), so a page still open can load the chunks it knows. A module
+      // hidden after it was published would stay reachable that way (DEC-167, TRV-006): this deployment prunes every
+      // folder under `app/remotes/` but the published ones.
+      deployments.push(new s3deploy.BucketDeployment(this, 'RemotesPrune', {
+        destinationBucket: bucket,
+        destinationKeyPrefix: 'site/app/remotes/',
+        sources: [s3deploy.Source.jsonData('published.json', props.remotes)],
+        prune: true,
+        exclude: props.remotes.map((remote) => `${remote}/*`),
+        memoryLimit: 512,
+      }));
     }
 
     const start = {
@@ -178,7 +185,7 @@ export class PreviewStack extends Stack {
         logGroup: new logs.LogGroup(this, `${id}Logs`, {
           logGroupName: `/aws/lambda/${name}-${entry.toLowerCase()}`,
           retention: config.observability.logRetentionDays,
-          removalPolicy: RemovalPolicy.DESTROY,
+          removalPolicy: retainInProd(config),
         }),
       });
     const onEvent = handler('DomainOnEvent', 'onEvent');
@@ -198,7 +205,7 @@ export class PreviewStack extends Stack {
       isCompleteHandler: isComplete,
       queryInterval: Duration.minutes(1),
       totalTimeout: Duration.hours(2),
-      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: RemovalPolicy.DESTROY }),
+      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: retainInProd(config) }),
     });
     const domain = new CustomResource(this, 'ApexDomain', {
       serviceToken: provider.serviceToken,

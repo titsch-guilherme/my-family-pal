@@ -3,6 +3,7 @@
 
 import { Badge, Button, EmptyState, Screen } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
+import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
 import { addDays, mealsOf, mondayOf } from '../../../domain/menu.ts';
 import { weekdayInText } from './format.ts';
@@ -55,11 +56,16 @@ export function TodayPage() {
           <Badge tone="warning">{t.menu.statusDraft}</Badge>
         </p>
       ) : null}
+      {/* Labels and cards are items of the page itself (prototype Cardapio, `hoje`). */}
       {groups.map((g) => (
-        <div key={g.date} className="mfp-nutri-stack">
+        <Fragment key={g.date}>
           <p className="mfp-nutri-group">{`${g.when}, ${weekdayInText(g.date)} ${Number(g.date.slice(8))}`}</p>
-          {g.meals.length === 0 ? <p className="mfp-nutri-note">{t.menu.noMealsDay}</p> : g.meals.map((m) => <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} />)}
-        </div>
+          {g.meals.length === 0 ? (
+            <p className="mfp-nutri-note">{t.menu.noMealsDay}</p>
+          ) : (
+            g.meals.map((m) => <FamilyMealCard key={`${m.date}:${m.meal}`} meal={m} context={ctx} adjustTo={ctx.canEdit ? `${routes.menu.root()}/meal?week=${mondayOf(m.date)}&date=${m.date}&meal=${m.meal}` : undefined} />)
+          )}
+        </Fragment>
       ))}
     </Screen>
   );

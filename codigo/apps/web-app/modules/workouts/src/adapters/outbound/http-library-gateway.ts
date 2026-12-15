@@ -75,7 +75,11 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     },
     getWorkoutPlan: (memberId, call) => get<PlanView>('GetWorkoutPlan', { memberId }, call),
     setWorkoutPlan: async (memberId, plan, planId) => {
-      await send('SetWorkoutPlan', { memberId, ...(planId ? { planId } : {}), plan });
+      // Only what the contract of the command has: the screen builds the change from the plan it read, which carries
+      // its id and other fields, and the service refuses any property it does not know (400 on dev, 2026-12-14).
+      const days = plan.days?.map((d) => ({ weekday: d.weekday, workoutId: d.workoutId, ...(d.time !== undefined ? { time: d.time } : {}) }));
+      const cycle = plan.cycle?.map((c) => ({ workoutId: c.workoutId }));
+      await send('SetWorkoutPlan', { memberId, ...(planId ? { planId } : {}), plan: { name: plan.name, model: plan.model, ...(plan.model === 'weekly' ? { days } : { cycle }) } });
     },
   };
 }

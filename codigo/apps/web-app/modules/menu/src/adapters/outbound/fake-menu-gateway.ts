@@ -39,15 +39,15 @@ const recipe = (recipeId: string, name: string, meals: Meal[], kcal: number, [pr
 });
 
 export const FAKE_MENU_RECIPES: ReadonlyArray<FakeRecipe> = [
-  recipe('receita-pao-com-ovos-mexidos', 'Pão com ovos mexidos', ['breakfast'], 380, [20, 40, 15], { allergens: ['egg', 'wheat', 'gluten-cereals'] }),
-  recipe('receita-frango-ao-curry-com-arroz', 'Frango ao curry com arroz', ['lunch', 'dinner'], 620, [43, 65, 19], {
+  recipe('receita-pao-com-ovos-mexidos', 'Pão com ovos mexidos', ['breakfast'], 380, [28, 43, 11], { allergens: ['egg', 'wheat', 'gluten-cereals'] }),
+  recipe('receita-frango-ao-curry-com-arroz', 'Frango ao curry com arroz', ['lunch', 'dinner'], 620, [43, 65, 21], {
     allergens: ['milk'],
     notForDiets: ['vegetarian', 'vegan'],
     allergenSources: { milk: ['creme de leite'] },
   }),
-  recipe('receita-iogurte-com-granola', 'Iogurte com granola', ['afternoon_snack'], 234, [12, 30, 7], { allergens: ['milk', 'gluten-cereals'], allergenSources: { milk: ['iogurte natural'] } }),
-  recipe('receita-omelete-de-legumes', 'Omelete de legumes', ['breakfast', 'dinner'], 410, [27, 6, 31], { allergens: ['egg'] }),
-  recipe('receita-arroz-com-frango-grelhado', 'Arroz com frango grelhado', ['lunch', 'dinner'], 620, [46, 70, 14], { notForDiets: ['vegetarian', 'vegan'] }),
+  recipe('receita-iogurte-com-granola', 'Iogurte com granola', ['afternoon_snack'], 234, [12, 32, 6], { allergens: ['milk', 'gluten-cereals'], allergenSources: { milk: ['iogurte natural'] } }),
+  recipe('receita-omelete-de-legumes', 'Omelete de legumes', ['breakfast', 'dinner'], 410, [36, 15, 23], { allergens: ['egg'] }),
+  recipe('receita-arroz-com-frango-grelhado', 'Arroz com frango grelhado', ['lunch', 'dinner'], 620, [39, 62, 24], { notForDiets: ['vegetarian', 'vegan'] }),
   recipe('receita-sopa-de-legumes-com-frango', 'Sopa de legumes com frango', ['dinner'], 350, [28, 32, 11], { notForDiets: ['vegetarian', 'vegan'] }),
   recipe('receita-salada-de-grao-de-bico', 'Salada de grão-de-bico', ['lunch', 'dinner'], 350, [16, 44, 12]),
   recipe('receita-mamao-com-aveia', 'Mamão com aveia', ['breakfast', 'afternoon_snack'], 210, [7, 38, 4], { allergens: ['gluten-cereals'] }),
@@ -161,7 +161,7 @@ const wait = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : P
 
 export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState(), latency = 0): MenuGateway {
   const today = FAKE_TODAY;
-  const isPast = (weekStart: string) => addDays(weekStart, 6) < addDays(today, -1);
+  const isPast = (weekStart: string) => addDays(weekStart, 6) < today; // the service rule (DEC-333)
   const adult = () => {
     if (state.persona === 'dependent') throw new MenuError('adult-required');
   };
@@ -192,7 +192,8 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
       return { ...structuredClone(menu), coverage: [], warnings: (menu.warnings ?? []).filter((w) => !w.startsWith('coverage:')) };
     },
     async generateMenu(_familyId, weekStart, options) {
-      await wait(latency * 4);
+      // Generating takes a few seconds in the service (ADR-0050): long enough to see the `gerando` state.
+      await wait(latency * 20);
       adult();
       if (isPast(weekStart)) throw new MenuError('past-week');
       if (state.recipes.length === 0) throw new MenuError('no-recipes');

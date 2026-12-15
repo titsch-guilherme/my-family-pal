@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-14-r12",
+  "gerado_em": "2026-12-14T18:27:35",
+  "exportado_em": "2026-12-14T22:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do projeto em 2026-12-14 23:39 UTC (\"aprovado\").",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "89436302932d65ac",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6e40de8fe6813090",
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão"
+    }
+  }
+}

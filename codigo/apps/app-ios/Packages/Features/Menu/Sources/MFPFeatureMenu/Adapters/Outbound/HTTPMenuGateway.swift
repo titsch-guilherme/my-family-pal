@@ -70,8 +70,11 @@ public actor HTTPMenuGateway: MenuGateway {
         let data = try await command(NutritionContracts.generateWeeklyMenu,
                                      GenerateWeeklyMenuBody(familyId: familyId, weekStart: weekStart.iso, replaceExisting: replaceExisting,
                                                             options: GenerateMenuOptionsDTO(includeLateSnack: includeLateSnack)))
-        return (try? JSONDecoder().decode(GenerateWeeklyMenuResult.self, from: data))?.warnings ?? []
+        return (try? JSONDecoder().decode(CommandReply<GenerateWeeklyMenuResult>.self, from: data))?.result.warnings ?? []
     }
+
+    /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
+    private struct CommandReply<T: Decodable>: Decodable { let result: T }
 
     public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(

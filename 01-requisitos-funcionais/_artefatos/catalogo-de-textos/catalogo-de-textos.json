@@ -284,7 +284,15 @@
       ]
     },
     "home": {
-      "descricao": "Início (esqueleto)."
+      "descricao": "Início do adulto: saudação, primeiros passos, pilha de avisos, próxima refeição, próximo treino, atalhos e atalho do assistente.",
+      "capacidades": [
+        "CAP-INI-RESUMO",
+        "CAP-INI-PASSOS",
+        "CAP-INI-ATALHO"
+      ],
+      "telas": [
+        "inicio/Inicio"
+      ]
     },
     "menu": {
       "descricao": "Cardápio semanal: semana, cobertura das metas, gerar, ajustar, aprovar e repetir.",
@@ -484,6 +492,21 @@
         "identidade-e-familia/FamiliaAdaptativa",
         "identidade-e-familia/InicioDependente"
       ]
+    },
+    "password": {
+      "descricao": "Login por e-mail e senha: entrar, criar conta, código por e-mail, esqueci a senha e trocar a senha (ADR-0071).",
+      "capacidades": [
+        "CAP-IDF-SENHA"
+      ],
+      "telas": [
+        "identidade-e-familia/LoginComSenha",
+        "identidade-e-familia/CriarConta",
+        "identidade-e-familia/CodigoEmail",
+        "identidade-e-familia/EsqueciSenha",
+        "identidade-e-familia/TrocarSenha",
+        "identidade-e-familia/PerfilAdulto",
+        "identidade-e-familia/AceitarConvite"
+      ]
     }
   },
   "textos": {
@@ -628,6 +651,9 @@
         "web:shell",
         "web:family",
         "web:account",
+        "android:home",
+        "ios:home",
+        "web:home",
         "web:foods",
         "android:recipes",
         "ios:recipes",
@@ -728,7 +754,11 @@
         "android:menu",
         "ios:foods",
         "ios:recipes",
-        "ios:menu"
+        "ios:menu",
+        "android:goals",
+        "android:workouts",
+        "ios:goals",
+        "ios:workouts"
       ]
     },
     "common.signOut": {
@@ -770,6 +800,7 @@
         "android:recipes",
         "android:foods",
         "android:assistant",
+        "ios:home",
         "ios:foods",
         "ios:recipes",
         "ios:menu"
@@ -845,7 +876,10 @@
         "ios:menu",
         "web:shell",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
@@ -858,7 +892,10 @@
         "ios:app",
         "ios:workouts",
         "web:shell",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:workouts": "workouts_title"
@@ -874,7 +911,10 @@
         "ios:app",
         "ios:assistant",
         "web:shell",
-        "web:assistant"
+        "web:assistant",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:assistant": "assistant_title"
@@ -888,7 +928,10 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -915,7 +958,9 @@
         "ios:foods",
         "web:shell",
         "web:foods",
-        "android:app"
+        "android:app",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:home": "home_foods",
@@ -934,6 +979,8 @@
         "web:shell",
         "web:recipes",
         "android:app",
+        "ios:home",
+        "web:home",
         "web:menu"
       ],
       "chaves": {
@@ -955,7 +1002,9 @@
         "android:app",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "ios:home",
+        "web:home"
       ],
       "chaves": {
         "android:home": "home_goals",
@@ -1164,31 +1213,51 @@
     "intro.testEmail": {
       "en-US": "E-mail",
       "pt-BR": "E-mail",
-      "destinos": ["android:account", "ios:account", "web:shell"],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
     "intro.testPassword": {
       "en-US": "Password",
       "pt-BR": "Senha",
-      "destinos": ["android:account", "ios:account", "web:shell"],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
     "intro.testSignIn": {
       "en-US": "Sign in with e-mail",
       "pt-BR": "Entrar com e-mail",
-      "destinos": ["android:account", "ios:account", "web:shell"],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
     "intro.testSignInFailed": {
       "en-US": "Incorrect e-mail or password.",
       "pt-BR": "E-mail ou senha incorretos.",
-      "destinos": ["android:account", "ios:account", "web:shell"],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
     "intro.testOnly": {
       "en-US": "Test accounts only in this environment.",
       "pt-BR": "Só para contas de teste neste ambiente.",
-      "destinos": ["android:account", "ios:account", "web:shell"],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
     "start.loading": {
@@ -1358,7 +1427,10 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "profile.googleAccount": {
@@ -4144,7 +4216,10 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.measurements": {
@@ -4160,7 +4235,10 @@
         "ios:goals",
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.menuSection": {
@@ -4171,6 +4249,9 @@
         "android:app",
         "ios:app",
         "web:shell",
+        "android:home",
+        "ios:home",
+        "web:home",
         "web:menu",
         "android:menu",
         "ios:menu"
@@ -4327,8 +4408,8 @@
       ]
     },
     "navigation.restoreBody": {
-      "en-US": "The navigation goes back to Home, Food, Health, Assistant and Family.",
-      "pt-BR": "A navegação volta para Início, Alimentação, Saúde, Assistente e Família.",
+      "en-US": "The navigation goes back to Home, Food, Health, Assistant and Family, and the shortcuts on Home go back to the default.",
+      "pt-BR": "A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.",
       "nota": "Corpo da confirmação.",
       "destinos": [
         "android:app",
@@ -4386,7 +4467,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.refreshing": {
@@ -4396,7 +4480,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.refreshed": {
@@ -4406,7 +4493,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineShowing": {
@@ -4419,7 +4509,26 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "data.refreshFailedShowing": {
+      "en-US": "Couldn't refresh, showing data from {time}",
+      "pt-BR": "Não foi possível atualizar, mostrando dados de {time}",
+      "parametros": [
+        "time"
+      ],
+      "nota": "Banner e anúncio quando a atualização pedida falha com dados na tela (servidor fora, erro 5xx, rede sem internet); APP-P-10, CMP-003 do cr01. Some na próxima atualização que der certo.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlinePull": {
@@ -4432,7 +4541,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "data.offlineAction": {
@@ -4442,7 +4554,10 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.breakfast": {
@@ -4457,7 +4572,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.lunch": {
@@ -4472,7 +4590,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.afternoonSnack": {
@@ -4487,7 +4608,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.dinner": {
@@ -4502,7 +4626,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.lateSnack": {
@@ -4517,7 +4644,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.meal": {
@@ -5007,7 +5137,10 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nutrition.yesterday": {
@@ -5037,22 +5170,28 @@
         "web:recipes",
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "nav.diary": {
       "en-US": "Diary",
       "pt-BR": "Diário",
-      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário.",
       "destinos": [
-        "android:app",
-        "ios:app",
-        "web:shell",
         "android:foods",
         "ios:foods",
         "web:foods",
+        "android:home",
+        "ios:home",
+        "web:home",
+        "android:app",
+        "ios:app",
+        "web:shell",
         "web:menu"
-      ]
+      ],
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário."
     },
     "addFood.title": {
       "en-US": "Add food",
@@ -7506,7 +7645,10 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "android:home",
+        "ios:home",
+        "web:home"
       ]
     },
     "menu.coverageToday": {
@@ -7706,6 +7848,41 @@
         "meals",
         "restrictions"
       ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.withoutFor": {
+      "en-US": "without {what} for {member}",
+      "pt-BR": "sem {what} para {member}",
+      "parametros": [
+        "what",
+        "member"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.dietFor": {
+      "en-US": "{diet} diet for {member}",
+      "pt-BR": "dieta {diet} para {member}",
+      "parametros": [
+        "diet",
+        "member"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.noRestrictionsAtTable": {
+      "en-US": "with no restrictions at the table",
+      "pt-BR": "sem restrições à mesa",
       "destinos": [
         "android:menu",
         "ios:menu",
@@ -11029,6 +11206,283 @@
       ],
       "nota": "Texto de apoio do campo quando os botões de foto e de ditado estão visíveis; o rótulo acessível continua sendo assistant.inputLabel."
     },
+    "home.greetingMorning": {
+      "en-US": "Good morning, {name}",
+      "pt-BR": "Bom dia, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "5h00 a 11h59 no horário local do aparelho (RN-INI-RESUMO-001).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.greetingAfternoon": {
+      "en-US": "Good afternoon, {name}",
+      "pt-BR": "Boa tarde, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "12h00 a 17h59 no horário local.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.greetingEvening": {
+      "en-US": "Good evening, {name}",
+      "pt-BR": "Boa noite, {name}",
+      "parametros": [
+        "name"
+      ],
+      "nota": "18h00 a 4h59 no horário local.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.loading": {
+      "en-US": "Loading Home",
+      "pt-BR": "Carregando o Início",
+      "nota": "Rótulo para leitor de tela enquanto os cartões carregam.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepsTitle": {
+      "en-US": "Getting started",
+      "pt-BR": "Primeiros passos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepAddMembers": {
+      "en-US": "Add members",
+      "pt-BR": "Adicionar membros",
+      "nota": "Só para administradores (RN-INI-PASSOS-001).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepFirstRecipe": {
+      "en-US": "Add your first recipe",
+      "pt-BR": "Cadastrar a primeira receita",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepFirstWorkout": {
+      "en-US": "Add your first workout",
+      "pt-BR": "Cadastrar o primeiro treino",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepTalkToAssistant": {
+      "en-US": "Talk to the assistant",
+      "pt-BR": "Falar com o assistente",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.dismiss": {
+      "en-US": "Dismiss",
+      "pt-BR": "Dispensar",
+      "nota": "Esconde os primeiros passos ou o aviso do topo da pilha.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticePosition": {
+      "en-US": "{position} of {total}",
+      "pt-BR": "{position} de {total}",
+      "parametros": [
+        "position:number",
+        "total:number"
+      ],
+      "nota": "Posição na pilha de avisos; só aparece com mais de um aviso.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeMenuWeek": {
+      "en-US": "Week of {range}",
+      "pt-BR": "Semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "nota": "{range} é o intervalo da semana formatado no idioma do app (ex.: \"7 a 13 de dezembro\", \"December 7 to 13\").",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeDraftMenu": {
+      "en-US": "The menu draft is ready for you to review",
+      "pt-BR": "O rascunho do cardápio está pronto para você revisar",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeDraftMenuAction": {
+      "en-US": "Review menu",
+      "pt-BR": "Revisar cardápio",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeNoMenu": {
+      "en-US": "There's no menu for this week yet",
+      "pt-BR": "Ainda não há cardápio para esta semana",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeNoMenuAction": {
+      "en-US": "Generate menu",
+      "pt-BR": "Gerar cardápio",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeFailedInvite": {
+      "en-US": "The invite for {name} wasn't delivered",
+      "pt-BR": "O convite para {name} não foi entregue",
+      "parametros": [
+        "name"
+      ],
+      "nota": "Só para administradores; o mesmo item do selo de Família (RN-APP-NAV-007).",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticeFailedInviteAction": {
+      "en-US": "View invite",
+      "pt-BR": "Ver convite",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.nextMeal": {
+      "en-US": "Next meal · {meal}",
+      "pt-BR": "Próxima refeição · {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.mealLoadError": {
+      "en-US": "Couldn't load the meal",
+      "pt-BR": "Não foi possível carregar a refeição",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.workoutLoadError": {
+      "en-US": "Couldn't load the workout",
+      "pt-BR": "Não foi possível carregar o treino",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.noticesLoadError": {
+      "en-US": "Couldn't load the notices",
+      "pt-BR": "Não foi possível carregar os avisos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.stepsLoadError": {
+      "en-US": "Couldn't load the getting started steps",
+      "pt-BR": "Não foi possível carregar os primeiros passos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.shortcutsTitle": {
+      "en-US": "Shortcuts",
+      "pt-BR": "Atalhos",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "home.assistantEntry": {
+      "en-US": "Ask the assistant something…",
+      "pt-BR": "Peça algo ao assistente…",
+      "nota": "Atalho do assistente (Composer --entry); abre o Assistente com o foco no campo.",
+      "destinos": [
+        "android:home",
+        "ios:home",
+        "web:home"
+      ]
+    },
+    "navigation.homeShortcutsTitle": {
+      "en-US": "Shortcuts on Home",
+      "pt-BR": "Atalhos no Início",
+      "nota": "Seção de Personalizar navegação (RN-INI-ATALHO-002).",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
+    "navigation.homeShortcutsLimit": {
+      "en-US": "Up to 4 shortcuts",
+      "pt-BR": "Até 4 atalhos",
+      "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell"
+      ]
+    },
     "menu.rangeSameMonth": {
       "en-US": "{month} {start} to {end}",
       "pt-BR": "{start} a {end} de {month}",
@@ -11043,7 +11497,10 @@
         "web:menu",
         "web:recipes",
         "android:recipes",
-        "ios:recipes"
+        "ios:recipes",
+        "web:home",
+        "android:home",
+        "ios:home"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -11062,7 +11519,10 @@
         "web:menu",
         "web:recipes",
         "android:recipes",
-        "ios:recipes"
+        "ios:recipes",
+        "web:home",
+        "android:home",
+        "ios:home"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -13484,7 +13944,10 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "android:home",
+        "ios:home",
+        "web:home"
       ],
       "nota": "Plano por dia da semana (RF-SAU-TREINO-006). when: ex. workouts.tomorrowAt."
     },
@@ -17894,6 +18357,637 @@
         "web:family"
       ],
       "nota": "Sugestão IDF-P-19. Contato público decidido em LND-P-03."
+    },
+    "password.or": {
+      "en-US": "or",
+      "pt-BR": "ou",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.signInWithEmail": {
+      "en-US": "Sign in with e-mail",
+      "pt-BR": "Entrar com e-mail",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.noAccount": {
+      "en-US": "No account yet?",
+      "pt-BR": "Ainda não tem conta?",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.createAccount": {
+      "en-US": "Create account",
+      "pt-BR": "Criar conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.email": {
+      "en-US": "E-mail",
+      "pt-BR": "E-mail",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.password": {
+      "en-US": "Password",
+      "pt-BR": "Senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.showPassword": {
+      "en-US": "Show password",
+      "pt-BR": "Mostrar senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.hidePassword": {
+      "en-US": "Hide password",
+      "pt-BR": "Ocultar senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.forgot": {
+      "en-US": "Forgot my password",
+      "pt-BR": "Esqueci minha senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.signIn": {
+      "en-US": "Sign in",
+      "pt-BR": "Entrar",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.signingIn": {
+      "en-US": "Signing in…",
+      "pt-BR": "Entrando…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.wrongCredentials": {
+      "en-US": "Incorrect e-mail or password.",
+      "pt-BR": "E-mail ou senha incorretos.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.locked": {
+      "en-US": "Too many attempts. Wait a few minutes and try again, or use \"Forgot my password\".",
+      "pt-BR": "Muitas tentativas. Espere alguns minutos e tente de novo, ou use \"Esqueci minha senha\".",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.emailRequired": {
+      "en-US": "Enter your e-mail.",
+      "pt-BR": "Informe o e-mail.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.passwordRequired": {
+      "en-US": "Enter your password.",
+      "pt-BR": "Informe a senha.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.emailInvalid": {
+      "en-US": "Enter a valid e-mail.",
+      "pt-BR": "Informe um e-mail válido.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.passwordCreated": {
+      "en-US": "Password created. Sign in with your new password.",
+      "pt-BR": "Senha criada. Entre com a nova senha.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.createTitle": {
+      "en-US": "Create account",
+      "pt-BR": "Criar conta",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.createIntro": {
+      "en-US": "Use your name and an e-mail you can open: we will send you a code.",
+      "pt-BR": "Use seu nome e um e-mail que você consegue abrir: vamos mandar um código.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.passwordHelp": {
+      "en-US": "10 to 64 characters. A phrase you can remember works well.",
+      "pt-BR": "De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.passwordLength": {
+      "en-US": "Use 10 to 64 characters.",
+      "pt-BR": "Use de 10 a 64 caracteres.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.passwordEqualsEmail": {
+      "en-US": "Choose a password different from your e-mail.",
+      "pt-BR": "Escolha uma senha diferente do seu e-mail.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.passwordCommon": {
+      "en-US": "This password is too common. Choose another one.",
+      "pt-BR": "Essa senha é muito comum. Escolha outra.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.creating": {
+      "en-US": "Creating account…",
+      "pt-BR": "Criando conta…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.haveAccount": {
+      "en-US": "Already have an account?",
+      "pt-BR": "Já tem conta?",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.tooMany": {
+      "en-US": "Too many attempts. Wait a few minutes and try again.",
+      "pt-BR": "Muitas tentativas. Espere alguns minutos e tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.confirmTitle": {
+      "en-US": "Confirm your e-mail",
+      "pt-BR": "Confirme seu e-mail",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.codeSent": {
+      "en-US": "We sent a 6-digit code to {email}.",
+      "pt-BR": "Enviamos um código de 6 dígitos para {email}.",
+      "parametros": [
+        "email"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.code": {
+      "en-US": "Code",
+      "pt-BR": "Código",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.codeHelp": {
+      "en-US": "Check your inbox and spam folder.",
+      "pt-BR": "Confira a caixa de entrada e o spam.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.confirm": {
+      "en-US": "Confirm",
+      "pt-BR": "Confirmar",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.confirming": {
+      "en-US": "Confirming…",
+      "pt-BR": "Confirmando…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.codeWrong": {
+      "en-US": "Incorrect code. Check the e-mail and try again.",
+      "pt-BR": "Código incorreto. Confira o e-mail e tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.codeExpired": {
+      "en-US": "This code expired. Ask for a new one.",
+      "pt-BR": "Este código venceu. Peça um novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.resend": {
+      "en-US": "Resend code",
+      "pt-BR": "Reenviar código",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.resendIn": {
+      "en-US": "Resend in {time}",
+      "pt-BR": "Reenviar em {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.resent": {
+      "en-US": "We sent a new code.",
+      "pt-BR": "Enviamos um novo código.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.forgotTitle": {
+      "en-US": "Forgot my password",
+      "pt-BR": "Esqueci minha senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.forgotIntro": {
+      "en-US": "Enter the e-mail of your account to get a code.",
+      "pt-BR": "Informe o e-mail da sua conta para receber um código.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.sendCode": {
+      "en-US": "Send code",
+      "pt-BR": "Enviar código",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.sending": {
+      "en-US": "Sending…",
+      "pt-BR": "Enviando…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.forgotSent": {
+      "en-US": "If there is an account with this e-mail, we sent a code.",
+      "pt-BR": "Se houver uma conta com este e-mail, enviamos um código.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.newPasswordTitle": {
+      "en-US": "Create a new password",
+      "pt-BR": "Criar nova senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.newPassword": {
+      "en-US": "New password",
+      "pt-BR": "Nova senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:account"
+      ]
+    },
+    "password.saveNewPassword": {
+      "en-US": "Save new password",
+      "pt-BR": "Salvar nova senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.devRestricted": {
+      "en-US": "This environment is for invited people only.",
+      "pt-BR": "Este ambiente é só para convidados.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.changeTitle": {
+      "en-US": "Change password",
+      "pt-BR": "Trocar senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.changeIntro": {
+      "en-US": "You stay signed in here. We sign you out on your other devices.",
+      "pt-BR": "Você continua conectado aqui. Saímos da sua conta nos outros aparelhos.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.currentPassword": {
+      "en-US": "Current password",
+      "pt-BR": "Senha atual",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.currentWrong": {
+      "en-US": "Incorrect current password.",
+      "pt-BR": "Senha atual incorreta.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.save": {
+      "en-US": "Save",
+      "pt-BR": "Salvar",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.saving": {
+      "en-US": "Saving…",
+      "pt-BR": "Salvando…",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.changed": {
+      "en-US": "Password changed. We signed you out on your other devices.",
+      "pt-BR": "Senha trocada. Saímos da sua conta nos outros aparelhos.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.profileItem": {
+      "en-US": "Change password",
+      "pt-BR": "Trocar senha",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:account"
+      ]
+    },
+    "password.nameRequired": {
+      "en-US": "Enter your name.",
+      "pt-BR": "Informe seu nome.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.createFailed": {
+      "en-US": "Could not create the account. Try again.",
+      "pt-BR": "Não foi possível criar a conta. Tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.sendFailed": {
+      "en-US": "Could not send the code. Try again.",
+      "pt-BR": "Não foi possível enviar o código. Tente de novo.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "profile.passwordAccount": {
+      "en-US": "E-mail and password",
+      "pt-BR": "E-mail e senha",
+      "destinos": [
+        "android:account"
+      ],
+      "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
+    },
+    "family.metaAdultPassword": {
+      "en-US": "E-mail and password · {role}",
+      "pt-BR": "E-mail e senha · {role}",
+      "parametros": [
+        "role"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Adulto com conta de senha (ADR-0071)."
+    },
+    "password.acceptTerms": {
+      "en-US": "I have read and accept the {terms} and the {privacy}.",
+      "pt-BR": "Li e aceito os {terms} e a {privacy}.",
+      "parametros": [
+        "terms",
+        "privacy"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.createWithEmail": {
+      "en-US": "Create account with e-mail",
+      "pt-BR": "Criar conta com e-mail",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.lengthOk": {
+      "en-US": "10 to 64 characters · right length",
+      "pt-BR": "De 10 a 64 caracteres · tamanho certo",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.lengthMissing": {
+      "en-US": "10 to 64 characters · {count} to go",
+      "pt-BR": "De 10 a 64 caracteres · faltam {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.inviteSignIn": {
+      "en-US": "Sign in to accept {inviter}'s invite.",
+      "pt-BR": "Entre para aceitar o convite de {inviter}.",
+      "parametros": [
+        "inviter"
+      ],
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
+    },
+    "password.inviteAccept": {
+      "en-US": "Sign in with e-mail and accept",
+      "pt-BR": "Entrar com e-mail e aceitar",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell",
+        "web:family"
+      ]
+    },
+    "password.confirmedNoMatch": {
+      "en-US": "Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.",
+      "pt-BR": "Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.",
+      "destinos": [
+        "android:account",
+        "ios:account",
+        "web:shell"
+      ]
     }
   }
 }

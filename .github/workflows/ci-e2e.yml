@@ -1,0 +1,40 @@
+# Black-box check of the E2E journeys (ADR-0066, estratégia de testes §2.7). Linux runner, no secret, no device: it
+# reads the journey files only. Fails when a journey uses the mock variant, an `mfp.*` launch argument, network
+# interception, a forged identity or a fixed credential; when a mobile flow outside the debt list does not sign in with
+# the test account; and when the debt list of old mock flows (LEGACY) grows against the base of the pull request.
+name: ci-e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  caixa-preta:
+    name: caixa-preta
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: codigo/.nvmrc
+      - name: Mobile journeys (Maestro)
+        working-directory: codigo/e2e-mobile
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then node scripts/check-black-box.mjs --base "$BASE"; else node scripts/check-black-box.mjs; fi
+          node --test scripts/check-black-box.test.mjs
+      - name: Web journeys (Playwright)
+        working-directory: codigo/e2e-web
+        run: node scripts/check-black-box.mjs

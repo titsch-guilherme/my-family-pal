@@ -97,37 +97,57 @@ describe('mfp-<env>-svc-saude', () => {
     }
     const command = functionNamed('mfp-dev-saude-command')[1].Properties.Environment?.Variables ?? {};
     expect(command).toMatchObject({ SERVICE_ENV: 'dev', STORE: 'dynamodb', SERVICE_VERSION: 'test' });
-    expect(Object.keys(command)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'PSEUDONYM_SECRET']));
+    expect(Object.keys(command)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'PSEUDONYM_SECRET_ID']));
     const query = functionNamed('mfp-dev-saude-query')[1].Properties.Environment?.Variables ?? {};
-    expect(Object.keys(query)).toEqual(expect.arrayContaining(['TABLE_NAME', 'WRITE_TABLE_NAME', 'PSEUDONYM_SECRET']));
+    expect(Object.keys(query)).toEqual(expect.arrayContaining(['TABLE_NAME', 'WRITE_TABLE_NAME', 'PSEUDONYM_SECRET_ID']));
+  });
+
+  it('passes only the name of the pseudonymization secret and lets each service function read it (TRV-009, TRV-010)', () => {
+    for (const name of ['command', 'query', 'projector']) {
+      const [, fn] = functionNamed(`mfp-dev-saude-${name}`);
+      const variables = fn.Properties.Environment?.Variables ?? {};
+      expect(variables).toMatchObject({ PSEUDONYM_SECRET_ID: 'mfp/dev/observability/pseudonym-secret' });
+      expect(variables).not.toHaveProperty('PSEUDONYM_SECRET');
+      const roleId = fn.Properties.Role['Fn::GetAtt'][0];
+      const statements = Object.values(t.findResources('AWS::IAM::Policy'))
+        .filter((p) => JSON.stringify(p.Properties.Roles).includes(roleId))
+        .flatMap((p) => p.Properties.PolicyDocument.Statement as Array<{ Action: unknown; Condition?: unknown }>);
+      expect(statements).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ Action: expect.arrayContaining(['secretsmanager:GetSecretValue']) }),
+          expect.objectContaining({ Action: 'kms:Decrypt', Condition: { StringEquals: { 'kms:ViaService': 'secretsmanager.us-east-1.amazonaws.com' } } }),
+        ]),
+      );
+    }
   });
 
   it('traces every function with X-Ray (ADR-0014)', () => {
     t.allResourcesProperties('AWS::Lambda::Function', { TracingConfig: { Mode: 'Active' } });
   });
 
-  it('carries the minimum alarms of a CQRS service (ADR-0011, alertas-e-slos §2)', () => {
-    const alarms = Object.values(t.findResources('AWS::CloudWatch::Alarm')).map((a) => a.Properties as { AlarmName: unknown });
-    const names = alarms.map((a) => a.AlarmName).filter((n): n is string => typeof n === 'string');
-    expect(names).toEqual(
-      expect.arrayContaining([
-        ...['command', 'query', 'projector', 'outbox-enricher'].flatMap((f) => [`mfp-dev-high-lambda-saude-${f}-errors`, `mfp-dev-high-lambda-saude-${f}-throttles`]),
-        'mfp-dev-critical-dlq-saude-projector',
-        'mfp-dev-critical-dlq-saude-outbox',
-        'mfp-dev-high-queue-saude-projector-age',
-        'mfp-dev-critical-dynamodb-saude-write-throttles',
-        'mfp-dev-critical-dynamodb-saude-read-system-errors',
-      ]),
-    );
-    // One failed-invocations alarm per subscription rule (health and family events); their names carry the rule token.
-    const ruleAlarms = alarms.filter((a) => typeof a.AlarmName !== 'string' && JSON.stringify(a.AlarmName).includes('-failed'));
-    expect(ruleAlarms).toHaveLength(2);
+  it('carries only the DLQ alarms of a CQRS service, in prod (ADR-0011, ADR-0073)', () => {
+    const names = (template: Template) =>
+      Object.values(template.findResources('AWS::CloudWatch::Alarm')).map((a) => (a.Properties as { AlarmName: unknown }).AlarmName);
+    expect(names(t)).toEqual([]);
+    expect(names(synth(prod).svc).sort()).toEqual(['mfp-prod-critical-dlq-saude-outbox', 'mfp-prod-critical-dlq-saude-projector']);
   });
 
   it('keeps every function log group with the environment retention', () => {
     t.resourceCountIs('AWS::Logs::LogGroup', 4);
     t.allResourcesProperties('AWS::Logs::LogGroup', { RetentionInDays: 14, LogGroupName: Match.stringLikeRegexp('^/aws/lambda/mfp-dev-saude-') });
     synth(prod).svc.allResourcesProperties('AWS::Logs::LogGroup', { RetentionInDays: 30 });
+  });
+
+  it('keeps the log groups when a prod stack is deleted or replaced, and drops them in dev (TRV-008)', () => {
+    for (const group of Object.values(synth(prod).svc.findResources('AWS::Logs::LogGroup'))) expect(group).toMatchObject({ DeletionPolicy: 'Retain' });
+    for (const group of Object.values(t.findResources('AWS::Logs::LogGroup'))) expect(group).toMatchObject({ DeletionPolicy: 'Delete' });
+  });
+
+  it('refuses access without TLS to the projector queue and its DLQ (TRV-016)', () => {
+    const policies = Object.values(t.findResources('AWS::SQS::QueuePolicy')).map((p) => JSON.stringify(p.Properties));
+    for (const queue of ['ProjectorQueue', 'ProjectorDlq']) {
+      expect(policies.some((p) => p.includes(queue) && p.includes('"aws:SecureTransport":"false"'))).toBe(true);
+    }
   });
 
   it('routes /api/health commands and queries through the JWT authorizer only', () => {

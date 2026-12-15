@@ -106,7 +106,7 @@ Namespace `MyFamilyPal/<service>`; dimensões `env`, `service`, mais as indicada
 
 - [ ] Logger JSON configurado com campos obrigatórios (pino via `@mfp/service-kit` no back-end, com teste de formato); `retentionInDays` no IaC.
 - [ ] `traceparent` aceito e propagado (entrada e saída).
-- [ ] Métricas nativas com alarmes mínimos (ver [`alertas-e-slos.md`](alertas-e-slos.md)).
+- [ ] Métricas nativas com alarmes mínimos (ver [`alertas-e-slos.md`](alertas-e-slos.md)); alarme próprio só para o que os alarmes da conta não veem, com o custo por mês no PR (ADR-0073).
 - [ ] Nenhum dado proibido nos campos (revisão de PR + teste automatizado de redação).
 - [ ] Flags registradas no catálogo, se houver (ver [`feature-toggles.md`](feature-toggles.md)).
 - [ ] Painel do componente no dashboard do ambiente.

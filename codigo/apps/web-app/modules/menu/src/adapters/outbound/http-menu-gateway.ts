@@ -2,6 +2,7 @@
 // role and the members come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import { withTimeZone } from './nutrition-http-client.ts';
 import type { Member, MemberRestrictions, MenuContext, RecipeInfo, RecipeOption, WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type Call, type MenuGateway } from '../../domain/menu-gateway.ts';
 
@@ -29,7 +30,8 @@ interface RecipeDetail {
   readonly ingredients: ReadonlyArray<{ readonly name: string; readonly allergens?: ReadonlyArray<string> }>;
 }
 
-export function createHttpMenuGateway(http: HttpClient): MenuGateway {
+export function createHttpMenuGateway(client: HttpClient): MenuGateway {
+  const http = withTimeZone(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
   const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {

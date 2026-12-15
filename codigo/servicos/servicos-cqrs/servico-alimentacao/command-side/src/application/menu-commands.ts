@@ -4,7 +4,7 @@
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { utcDate } from '../domain/dates.ts';
+import { localDateOf } from '../domain/local-date.ts';
 import type { Meal } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
 import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
@@ -17,20 +17,25 @@ import {
   newMenu,
   snapshotOf,
   updateMeal,
+  type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
 } from '../domain/menu.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
-import { listRecipes } from './recipe-commands.ts';
+import type { FamilyFood } from '../domain/food.ts';
+import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
+
+/** The base catalog gives the category of base foods used as ingredients. */
+export type MenuDeps = RecipeDeps;
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface GenerateWeeklyMenuBody {
   readonly familyId: string;
   readonly weekStart: string;
   readonly replaceExisting?: boolean;
-  readonly options?: { readonly includeLateSnack?: boolean };
+  readonly options?: { readonly includeLateSnack?: boolean; readonly constraints?: ReadonlyArray<MenuConstraint> };
 }
 
 export interface UpdateMenuMealBody {
@@ -98,10 +103,10 @@ const loadMembers = async (deps: RunDeps, familyId: string): Promise<MenuMember[
   );
 };
 
-export function menuCommands(deps: RunDeps) {
+export function menuCommands(deps: MenuDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
-  const today = () => utcDate(now());
+  const today = (env: CommandEnvelope) => localDateOf(now(), env.timeZone);
 
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
     const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
@@ -120,7 +125,7 @@ export function menuCommands(deps: RunDeps) {
     run(deps, env, async () => {
       const member = await adultMember(deps, env.actor, ref.familyId);
       const stored = await findMenu(ref);
-      assertNotPast(stored.data.weekStart, today());
+      assertNotPast(stored.data.weekStart, today(env));
       const members = await loadMembers(deps, ref.familyId);
       const { menu, changed } = await change(stored.data, members, member.memberId, now());
       return {
@@ -130,15 +135,30 @@ export function menuCommands(deps: RunDeps) {
       };
     });
 
+  /** Category of each food of the recipes: the family's copy, else the base item (for `exclude_category`). */
+  const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Recipe>) => {
+    const ids = [...new Set(recipes.flatMap((r) => r.ingredients.map((g) => g.foodId)))];
+    const found = await Promise.all(
+      ids.map(async (foodId) => {
+        const family = await deps.store.get<FamilyFood>(familyId, 'food', foodId);
+        const food = family?.data ?? (await deps.baseCatalog.get(foodId));
+        return [foodId, food?.category ?? null] as const;
+      }),
+    );
+    return new Map(found);
+  };
+
   return {
     /** CMD-GenerateWeeklyMenu (RF-ALI-CARDAPIO-002, -006, -009; RF-ALI-RESTRICAO-004). */
     generateWeeklyMenu: (env: CommandEnvelope, body: GenerateWeeklyMenuBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
         const weekStart = checkWeekStart(body.weekStart);
-        assertNotPast(weekStart, today());
+        assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
         const [recipes, members] = await Promise.all([listRecipes(deps.store, body.familyId), loadMembers(deps, body.familyId)]);
+        const constraints = body.options?.constraints ?? [];
+        const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, recipes.map((r) => r.data)) : new Map<string, string | null>();
         const menu = newMenu({
           familyId: body.familyId,
           menuId: nextId(),
@@ -146,6 +166,8 @@ export function menuCommands(deps: RunDeps) {
           recipes: recipes.map((r) => r.data),
           members,
           includeLateSnack: body.options?.includeLateSnack ?? current?.data.includeLateSnack ?? false,
+          constraints,
+          categoryOf: (foodId) => categories.get(foodId) ?? null,
           createdBy: member.memberId,
           now: now(),
           previousVersion: current?.version ?? 0,
@@ -180,7 +202,7 @@ export function menuCommands(deps: RunDeps) {
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
         const stored = await findMenu(body);
-        assertNotPast(stored.data.weekStart, today());
+        assertNotPast(stored.data.weekStart, today(env));
         const menu = approve(stored.data, await loadMembers(deps, body.familyId), member.memberId, now());
         return {
           puts: [putMenu(menu, stored.version)],
@@ -195,7 +217,7 @@ export function menuCommands(deps: RunDeps) {
         const member = await adultMember(deps, env.actor, body.familyId);
         const sourceWeek = checkWeekStart(body.sourceWeekStart);
         const targetWeek = checkWeekStart(body.targetWeekStart);
-        assertNotPast(targetWeek, today());
+        assertNotPast(targetWeek, today(env));
         if (sourceWeek === targetWeek) throw new DomainError('same-week', 'Choose another week as the destination.');
         const source = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', sourceWeek);
         if (!source) throw new NotFoundError('Menu not found in the family.', 'menu-not-found');

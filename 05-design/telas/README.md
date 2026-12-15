@@ -18,6 +18,7 @@ telas/
 ├── saude-e-exercicios.md        índice das telas de treinos (rascunho)
 ├── alimentacao.md               índice das telas de alimentação (rascunho)
 ├── backoffice.md                índice das telas do backoffice (aprovadas)
+├── inicio.md                    índice das telas do Início (módulo 07)
 ├── _compartilhado/              runtime dos protótipos (_runtime/) e moldura (proto.css); não é design
 ├── 1-rascunho/<modulo>/<Tela>/  em elaboração
 ├── 2-em-revisao/<modulo>/<Tela>/ prontas para a revisão do responsável
@@ -30,12 +31,12 @@ O front matter do `README.md` de cada tela lista os componentes usados (`compone
 
 | Módulo | Índice | Telas |
 |---|---|---|
-| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 13 telas |
+| Identidade e família | [`identidade-e-familia.md`](identidade-e-familia.md) | 19 telas (5 em revisão: login por e-mail e senha) |
 | Landing-page (`my-family-pal.com`) | [`landing-page.md`](landing-page.md) | 7 telas (incluindo os e-mails da lista de espera), em `1-rascunho` |
 | Saúde e exercícios (treinos) | [`saude-e-exercicios.md`](saude-e-exercicios.md) | 4 telas, em `1-rascunho` (2026-12-09) |
 | Alimentação (cardápio, diário, receitas, alimentos) | [`alimentacao.md`](alimentacao.md) | 7 telas, em `1-rascunho` (2026-12-12) |
 | Backoffice v1 (painel da equipe, `web-admin-app`) | [`backoffice.md`](backoffice.md) | 9 telas, aprovadas na r02 do 05 (2026-12-13) |
-| Início, Alimentação, Saúde (objetivos e progresso), Assistente | — | Ainda não desenhadas com o design system; esboço no [protótipo inicial arquivado](../_arquivo/0-prototipo-inicial/README.md) |
+| Início (módulo 07) | [`inicio.md`](inicio.md) | 1 tela (Inicio), desenhada em 2026-12-14 (`DEC-310`) |
 
 ## Como abrir
 

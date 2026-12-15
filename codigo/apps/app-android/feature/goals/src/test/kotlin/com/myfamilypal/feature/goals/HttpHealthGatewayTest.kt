@@ -76,6 +76,13 @@ class HttpHealthGatewayTest {
         {"entryId":"e-2","measureId":"body-weight","performanceName":null,"value":81.4,"unit":"kg","date":"2026-12-08","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-12-08T11:00:00Z","editedAt":null},
         {"entryId":"e-1","measureId":"body-weight","performanceName":null,"value":86,"unit":"kg","date":"2026-10-06","source":"manual","assessmentId":null,"isGoalInitial":true,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-10-06T11:00:00Z","editedAt":null}],"targetValue":78}"""
     private val fatHistory = """{"items":[{"entryId":"e-fat","measureId":"body-fat-percentage","performanceName":null,"value":14.9,"unit":"%","date":"2026-12-08","source":"estimated_from_skinfolds","assessmentId":"a-1","createdBy":"m-gui","editedBy":null,"createdAt":"2026-12-08T10:30:00Z","editedAt":null}],"targetValue":null}"""
+    /** An earlier goal (and its starting entry) put before the others, for the tests that need two goals of one measure. */
+    private var olderGoals = ""
+    private var olderEntries = ""
+
+    /** GetProgressHistory with only the member: every entry, of every measure (DEC-193). */
+    private val memberHistory = goalHistory.substringBefore("],\"targetValue\"") + "," +
+        fatHistory.substringAfter("[").substringBefore("],\"targetValue\"") + "],\"targetValue\":null}"
     private val assessments = """{"items":[{"assessmentId":"a-1","date":"2026-12-08","protocolId":"jackson-pollock-3-male","measureCount":3,"estimatedBodyFatPercent":14.9}]}"""
     private val profile = """{"memberId":"m-gui","sex":"male","birthDate":"1996-03-14","heightCm":null,"activityLevel":null,"restingEnergyKcal":null,"updatedAt":"2026-11-03T10:00:00Z"}"""
 
@@ -89,12 +96,10 @@ class HttpHealthGatewayTest {
             name == "GetMyContext" -> respond(context, HttpStatusCode.OK, json)
             name == "ListFamilyMembers" -> respond(members, HttpStatusCode.OK, json)
             request.method == HttpMethod.Post -> commandAnswer().let { (text, status) -> respond(text, status, if (status.value >= 400) problem else json) }
-            name == "ListGoals" -> respond(if (q["memberId"] == "m-gui") goals else """{"items":[]}""", HttpStatusCode.OK, json)
+            name == "ListGoals" -> respond(if (q["memberId"] == "m-gui") goals.replace("[", "[$olderGoals") else """{"items":[]}""", HttpStatusCode.OK, json)
             name == "ListBodyAssessments" -> respond(if (q["memberId"] == "m-gui") assessments else """{"items":[]}""", HttpStatusCode.OK, json)
-            name == "GetProgressHistory" && q["goalId"] == "g-1" -> respond(goalHistory, HttpStatusCode.OK, json)
-            name == "GetProgressHistory" && q["measureId"] == "body-weight" && q["memberId"] == "m-gui" -> respond(goalHistory, HttpStatusCode.OK, json)
-            name == "GetProgressHistory" && q["measureId"] == "body-fat-percentage" && q["memberId"] == "m-gui" -> respond(fatHistory, HttpStatusCode.OK, json)
-            name == "GetProgressHistory" -> respond("""{"items":[],"targetValue":null}""", HttpStatusCode.OK, json)
+            name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") && q["memberId"] == "m-gui" -> respond(memberHistory.replace("[", "[$olderEntries"), HttpStatusCode.OK, json)
+            name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") -> respond("""{"items":[],"targetValue":null}""", HttpStatusCode.OK, json)
             name == "GetHealthProfile" -> respond(profile, HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, problem)
         }
@@ -225,6 +230,31 @@ class HttpHealthGatewayTest {
             val params = c.request.url.parameters.names().associateWith { c.request.url.parameters[it]!! }
             assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", c.name, params), "${c.name} $params")
         }
+    }
+
+    @Test
+    fun `DEC-485 the snapshot asks three health queries per visible member, never one per measure or goal`() = runTest {
+        gateway().snapshot().ok()
+        val reads = calls.filter { it.request.method == HttpMethod.Get && it.name != "GetMyContext" && it.name != "ListFamilyMembers" }
+        // Guilherme, Marina and Theo: ListGoals, GetProgressHistory and ListBodyAssessments each.
+        assertEquals(9, reads.size, reads.map { it.name to it.request.url.parameters.names() }.toString())
+        assertEquals(3, reads.count { it.name == "GetProgressHistory" })
+        assertTrue(reads.filter { it.name == "GetProgressHistory" }.all { it.request.url.parameters.names() == setOf("familyId", "memberId") })
+    }
+
+    @Test
+    fun `the goal's starting entry is the one created with it, even with another goal of the same measure`() = runTest {
+        olderGoals = """{"goalId":"g-0","memberId":"m-gui","type":"body_weight","measureId":"body-weight","performanceName":null,"unit":"kg",
+            "title":"Chegar a 84 kg","initialValue":88,"targetValue":84,"currentValue":86,"direction":"decrease","percentComplete":50,"remaining":2,
+            "deadline":null,"status":"archived","targetReached":false,"entryCount":1,"createdAt":"2026-08-01T12:00:00Z","statusChangedAt":"2026-10-06T10:00:00Z"},"""
+        // Edited later (value 87.5): the value is not what links the entry to the goal.
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":87.5,"unit":"kg","date":"2026-08-01","source":"manual",
+            "assessmentId":null,"isGoalInitial":true,"createdBy":"m-gui","editedBy":"m-gui","createdAt":"2026-08-01T12:00:00Z","editedAt":"2026-08-02T09:00:00Z"},"""
+        val s = gateway().snapshot().ok()
+        assertEquals("e-1", s.goal("g-1")!!.initialEntryId)
+        assertEquals(LocalDate.of(2026, 10, 6), s.goal("g-1")!!.initialDate)
+        assertEquals("e-0", s.goal("g-0")!!.initialEntryId)
+        assertEquals(LocalDate.of(2026, 8, 1), s.goal("g-0")!!.initialDate)
     }
 
     @Test

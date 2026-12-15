@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-014
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-ALI-DIARIO-014 — Resumo do dia: consumido, restante e por macro
@@ -18,8 +18,8 @@ Requisito: [RF-ALI-DIARIO-014](../../../../01-requisitos-funcionais/02-alimentac
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)

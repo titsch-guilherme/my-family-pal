@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-012-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-012
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 27d62985922e9593
-atualizado: 2026-12-09
+base: e320797f03f0525a
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-CONVITE-012 · servico-identidade-familia — Convidado já é membro desta família
@@ -80,7 +80,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-CONVITE-012` | `fdc58655130c4518` |
 | Cenário | `Conta já pertence à família do convite` | `986a76254c4906bb` |
 | RN | `RN-IDF-CONVITE-013` | `f68e767a602b7a2b` |
-| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `e1b297f5a9fd0c31` |
+| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |

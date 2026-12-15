@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-SENHA-009-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-SENHA-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 4e49ecdf025120b2
-atualizado: 2026-12-13
+base: 153b1a8315578ab9
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-SENHA-009 · app-ios — Toggle no servidor e na interface, em dev e prod
@@ -25,12 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | CriarConta, LoginComSenha |
+| Componentes do design system em `3-aprovado` | ✅ | 5 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-24 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -49,7 +50,75 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md) | `preenchido`, `vazio`, `semAceite`, `digitando`, `criando`, `emailInvalido`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`, `limite`, `erroRede`, `devRestrito` | compact, medium, expanded, large | [CriarConta.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/CriarConta.dc.html) | 3-aprovado |
+| [LoginComSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/README.md) | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` | compact, medium, expanded, large | [LoginComSenha.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/LoginComSenha.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| CriarConta | compact | sem navegação | 1 | — | — | o próprio |
+| CriarConta | medium | sem navegação | 1 | — | — | o próprio |
+| CriarConta | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| CriarConta | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| LoginComSenha | compact | sem navegação | 1 | — | — | o próprio |
+| LoginComSenha | medium | sem navegação | 1 | — | — | o próprio |
+| LoginComSenha | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| LoginComSenha | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CriarConta | `mfp-banner` | `danger`, `warning` | `MfpBanner` | ✓ |
+| CriarConta | `mfp-button` | `block`, `lg`, `primary` | `MfpButton` | ✓ |
+| CriarConta | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| CriarConta | `mfp-field` | `error` | `MfpField` | ✓ |
+| CriarConta | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| CriarConta | `mfp-link` | — | `MfpLink` | falta |
+| CriarConta | `mfp-spinner` | — | `MfpSpinner` | falta |
+| LoginComSenha | `mfp-banner` | `danger`, `info`, `success`, `warning` | `MfpBanner` | ✓ |
+| LoginComSenha | `mfp-button` | `block`, `google`, `lg`, `outline` | `MfpButton` | ✓ |
+| LoginComSenha | `mfp-field` | `error` | `MfpField` | ✓ |
+| LoginComSenha | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| LoginComSenha | `mfp-link` | — | `MfpLink` | falta |
+| LoginComSenha | `mfp-spinner` | — | `MfpSpinner` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- CriarConta: `.pw-head`: gap 16px
+- CriarConta: `.pw-center`: margin 0
+- LoginComSenha: `.login-lockup`: gap 12px
+- LoginComSenha: `.login-hint`: margin 0
+- LoginComSenha: `.login-or`: margin 0 · gap 12px
+- LoginComSenha: `.login-or::before, .login-or::after`: height 1px
+- LoginComSenha: `.login-lockup` (min-width: 840px): gap 16px
+- LoginComSenha: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -100,6 +169,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
 | RN | `RN-IDF-SENHA-015` | `3783cdd54b2896dc` |
 | Contrato | `codigo/contratos/family/queries/GetFeatureFlags.v1.json` | `73b9b541db5b7576` |
+| Tela | `identidade-e-familia/CriarConta` | `745131750beb544f` |
+| Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +189,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Componente `Banner` (novo); Componente `Button` (novo); Componente `Checkbox` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Tela `identidade-e-familia/CriarConta` (novo); Tela `identidade-e-familia/LoginComSenha` (novo) |

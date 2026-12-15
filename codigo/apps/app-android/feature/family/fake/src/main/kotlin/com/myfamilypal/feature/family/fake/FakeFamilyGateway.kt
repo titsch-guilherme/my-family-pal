@@ -235,8 +235,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         removeFromFamily(f, target)
     }
 
-    override suspend fun leaveFamily(familyId: String) = run {
-        val f = familyOf(familyId)
+    override suspend fun leaveFamily(familyId: String) = run { leave(familyOf(familyId)) }
+
+    private fun leave(f: FakeFamily) {
         val viewer = viewerIn(f)
         // RN-IDF-FAMILIA-009: o dependente não sai por conta própria; só o responsável o remove.
         if (viewer.kind == MemberKind.Dependent) fail(MfpError.Forbidden("dependent-cannot-leave"))
@@ -248,7 +249,6 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         } else {
             removeFromFamily(f, viewer)
         }
-        Unit
     }
 
     override suspend fun addDependent(familyId: String, displayName: String) = run {
@@ -321,12 +321,14 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         if (invite.type == InviteType.Join && target.status == MemberStatus.Pending) f.members.remove(target)
     }
 
-    override suspend fun acceptInvite(token: String) = run {
+    override suspend fun acceptInvite(token: String, leaveCurrentFamily: Boolean) = run {
         val user = me()
         val (f, invite) = findByToken(token) ?: fail(MfpError.Validation(code = "invite-unavailable"))
         if (user.familyId == f.familyId) fail(MfpError.Conflict("already-member-of-this-family"))
         if (invite.status == "accepted") fail(MfpError.Conflict("invite-already-used"))
         if (!isOpen(invite)) fail(MfpError.Validation(code = "invite-unavailable"))
+        // Like the service: every check on the invite passes before the current family changes (cr01 IDF-006).
+        user.familyId?.takeIf { leaveCurrentFamily }?.let { leave(familyOf(it)) }
         if (user.familyId != null) fail(MfpError.Conflict("already-in-family"))
         val target = memberOf(f, invite.targetMemberId)
         target.userId = user.userId

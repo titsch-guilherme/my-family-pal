@@ -6,7 +6,8 @@ import { arrangeDestinations, isCurrentInMore, normalizeOrder, publishDestinatio
 import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useEffect } from 'react';
 import { Link, MemoryRouter, Navigate, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
@@ -266,6 +267,21 @@ describe('RF-APP-NAV-006 Selo de atenção', () => {
   });
 });
 
+describe('RF-APP-NAV-006 Selo publicado ao entrar (cr01 CMP-007)', () => {
+  function BadgeEffect() {
+    useEffect(() => {
+      publishDestinationBadge('family', { count: 2, label: '2 convites falharam' });
+      return () => publishDestinationBadge('family', null);
+    }, []);
+    return null;
+  }
+  it('[RF-APP-NAV-006] C01 o shell desenha os sessionEffects dos módulos: o selo aparece no Início sem abrir Família', async () => {
+    await renderShell('/home', 390, undefined, { ...modules, family: { ...modules.family!, sessionEffects: <BadgeEffect /> } });
+    await screen.findByRole('heading', { name: 'Hoje' });
+    await waitFor(() => expect(within(mainNav()).getByRole('link', { name: /Família/ }).textContent).toBe('2Família, 2 convites falharam'));
+  });
+});
+
 describe('RF-APP-NAV-007 Seções dentro de um destino', () => {
   it('[RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas', async () => {
     await renderShell('/home');
@@ -462,5 +478,35 @@ describe('Lacunas da navegação principal no web', () => {
     expect(drawer).toEqual(seven);
     expect(isCurrentInMore(seven, 'calendar')).toBe(true);
     expect(isCurrentInMore(seven, 'health')).toBe(false);
+  });
+});
+
+describe('RF-INI-ATALHO-002 Escolher os atalhos do Início (Personalizar navegação)', () => {
+  it('[RF-INI-ATALHO-002] C01 Escolher atalhos: Receitas e Medidas, na ordem marcada', async () => {
+    await renderShell('/settings/navigation');
+    await screen.findByRole('heading', { name: 'Atalhos no Início' });
+    expect(screen.getByText('Até 4 atalhos')).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Receitas/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /Medidas/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    expect(store.getShortcuts('dev-user')).toEqual(['nutrition/recipes', 'health/measurements']);
+    expect(store.get('dev-user')).toBeNull();
+  });
+
+  it('[RF-INI-ATALHO-002] C02 Limite de atalhos: com quatro marcados, as outras opções ficam indisponíveis', async () => {
+    store.setShortcuts('dev-user', ['nutrition/recipes', 'health/measurements', 'health/workouts', 'nutrition/diary']);
+    await renderShell('/settings/navigation');
+    await screen.findByRole('heading', { name: 'Atalhos no Início' });
+    expect((screen.getByRole('checkbox', { name: /Assistente/ }) as HTMLInputElement).disabled).toBe(true);
+    expect((screen.getByRole('checkbox', { name: /Receitas/ }) as HTMLInputElement).disabled).toBe(false);
+  });
+
+  it('[RF-INI-ATALHO-003] C03 Restaurar padrão também devolve os atalhos ao padrão', async () => {
+    store.setShortcuts('dev-user', ['nutrition/recipes']);
+    await renderShell('/settings/navigation');
+    fireEvent.click(await screen.findByRole('button', { name: 'Restaurar padrão' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
+    expect(store.getShortcuts('dev-user')).toBeNull();
   });
 });

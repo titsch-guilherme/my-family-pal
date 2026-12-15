@@ -1,0 +1,254 @@
+// Journey 05 of module 03 — Exercises and workouts. Black box against the real dev environment (ADR-0066): one empty
+// test account creates its family with a dependent, walks the exercise library, creates an exercise of the family,
+// builds a workout, puts it in a plan, copies it to the dependent and deletes it. Nothing is mocked or intercepted.
+//
+// Covers (requirement · case), as the coverage matrix of the module records:
+//   RF-SAU-EXERCICIO-001 · C01 Buscar por nome; C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado;
+//                          C05 Escolher vários para o treino
+//   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
+//   RF-SAU-EXERCICIO-003 · C01 Criar; C02 Campos mínimos; C03 Sem grupo muscular
+//   RF-SAU-EXERCICIO-004 · C02 Excluir em uso; C03 Exercício base não é editável
+//   RF-SAU-TREINO-001 · C01 Lista; C02 Sem treinos
+//   RF-SAU-TREINO-002 · C01 Detalhe
+//   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração
+//   RF-SAU-TREINO-004 · C01 Atualizar carga
+//   RF-SAU-TREINO-005 · C01 Exclusão
+//   RF-SAU-TREINO-008 · C01 Responsável
+//   RF-SAU-TREINO-011 · C01 Séries diferentes; C02 Séries iguais; C03 Ajuste em lote
+//   RF-SAU-TREINO-012 · C02 Reordenar sem arrastar
+//   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
+//   RF-SAU-TREINO-014 · C01 Sugestões de troca; C02 Troca mantém as séries
+//   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
+//   RF-SAU-TREINO-016 · C02 Copiar para um dependente; C03 Cópia independente
+// The journey also builds a plan by structure with the workout and a rest day; the cases of the plan
+// (RF-SAU-TREINO-006 and -010) are not claimed: they are written for arrangements this journey does not build yet.
+import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+
+const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
+const whose = (page) => page.getByRole('group', { name: /^De quem são/ });
+const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
+const results = (page) => page.getByRole('list', { name: 'Exercícios', exact: true });
+const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
+const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
+const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
+const OWN = 'Subida no caixote';
+
+test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, accounts, env }) => {
+  test.setTimeout(420_000);
+  page.setDefaultTimeout(30_000);
+  const admin = await accounts.create('Ana Teste');
+
+  await test.step('conta vazia: família com um dependente', async () => {
+    await openSignIn(page, env);
+    await signInWithPassword(page, admin);
+    await page.getByRole('button', { name: 'Aceitar e criar conta' }).click();
+    await page.getByRole('button', { name: 'Criar família' }).click();
+    // Início greets the person by name since module 07; the address says it is the home screen.
+    await expect(page).toHaveURL(/\/home$/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
+    await page.getByRole('link', { name: 'Adicionar membro' }).click();
+    await page.getByLabel('Nome', { exact: true }).fill('Leo');
+    await page.getByRole('checkbox', { name: /É dependente/ }).check();
+    await page.getByRole('button', { name: 'Adicionar à família' }).click();
+    await expect(page).toHaveURL(/\/family\/members\//);
+  });
+
+  await test.step('Treinos sem nenhum treino', async () => {
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Novo treino' })).toBeVisible();
+  });
+
+  await test.step('biblioteca: buscar por nome, filtrar por grupo e equipamento', async () => {
+    await page.getByRole('link', { name: 'Biblioteca de exercícios' }).click();
+    await search(page).fill('remada');
+    await expect(results(page).getByText('Remada curvada com barra')).toBeVisible();
+    await expect(results(page).getByText('Remada unilateral com halter')).toBeVisible();
+    await expect(results(page).getByText('Agachamento livre')).toHaveCount(0);
+    await search(page).fill('');
+    const groups = page.getByRole('group', { name: 'Filtrar por grupo muscular' });
+    const equipment = page.getByRole('group', { name: 'Filtrar por equipamento' });
+    await groups.getByRole('button', { name: 'Costas' }).click();
+    await expect(groups.getByRole('button', { name: 'Costas' })).toHaveAttribute('aria-pressed', 'true');
+    await equipment.getByRole('button', { name: 'Halteres' }).click();
+    await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(groups.getByRole('button', { name: 'Costas' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(results(page).getByText('Pullover com halter')).toBeVisible();
+    await expect(results(page).getByText('Remada curvada com barra')).toHaveCount(0);
+    await equipment.getByRole('button', { name: 'Halteres' }).click();
+    await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'false');
+    await groups.getByRole('button', { name: 'Todos' }).click();
+    await expect(groups.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  await test.step('detalhe de um exercício base: origem, músculos, como fazer e o aviso; não tem como editar', async () => {
+    await search(page).fill('supino reto');
+    await results(page).getByRole('link', { name: /^Supino reto com barra/ }).click();
+    await expect(page.getByRole('heading', { name: 'Supino reto com barra', level: 1 })).toBeVisible();
+    await expect(page.getByText('Biblioteca do My Family Pal')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Músculos' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Como fazer' })).toBeVisible();
+    await expect(page.getByText('Este app não substitui orientação de um profissional de educação física.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Duplicar como exercício da família' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Editar/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Excluir/ })).toHaveCount(0);
+    await page.goBack();
+  });
+
+  await test.step('nada encontrado leva a criar o exercício da família: campos mínimos, sem grupo muscular', async () => {
+    await search(page).fill(OWN);
+    await expect(page.getByRole('heading', { name: 'Nenhum exercício com esse nome' })).toBeVisible();
+    await page.getByRole('link', { name: 'Criar exercício da família' }).click();
+    const name = page.getByRole('textbox', { name: 'Nome' });
+    await expect(name).toHaveValue(OWN);
+    await name.fill('');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByText('Digite um nome de 1 a 80 caracteres.')).toBeVisible();
+    await expect(page.getByText('Escolha como registrar.')).toBeVisible();
+    await name.fill(OWN);
+    await page.getByRole('combobox', { name: 'Como registrar' }).selectOption({ label: 'Só repetições' });
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    // The exercise just created opens, even while the read model catches up.
+    await expect(page.getByRole('heading', { name: OWN, level: 1 })).toBeVisible();
+    await expect(page.getByText('Não foi possível carregar')).toHaveCount(0);
+  });
+
+  await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await search(page).fill('supino reto');
+    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
+    await search(page).fill('prancha');
+    await page.getByRole('checkbox', { name: 'Escolher Prancha', exact: true }).check();
+    await search(page).fill(OWN);
+    await expect(results(page).getByText('Da família')).toBeVisible();
+    await page.getByRole('checkbox', { name: `Escolher ${OWN}` }).check();
+    await page.getByRole('button', { name: /^Adicionar 3/ }).click();
+    await expect(dayExercises(page)).toHaveCount(3);
+    // Every set comes with a target: repetitions, or seconds in an exercise by duration.
+    await expect(dayExercises(page).nth(0)).toContainText('3 × 12');
+    await expect(dayExercises(page).nth(1)).toContainText('3 × 60 s');
+    await expect(page.getByText(/^Duração estimada do dia: cerca de \d+ min$/)).toBeVisible();
+  });
+
+  await test.step('séries com alvos diferentes; a ordem muda sem arrastar; mais um exercício não desfaz o que foi ajustado', async () => {
+    await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
+    await dialog(page).getByRole('button', { name: /Editar séries e descanso/ }).click();
+    await expect(dialog(page).getByRole('textbox', { name: 'Descanso entre séries' })).toHaveValue('1:30');
+    await dialog(page).getByRole('textbox', { name: 'Repetições da série 3' }).fill('8');
+    await dialog(page).getByRole('textbox', { name: 'Carga da série 1' }).fill('60');
+    await dialog(page).getByRole('button', { name: 'Pronto' }).click();
+    await expect(dayExercises(page).nth(0)).toContainText('3 × 12, 12, 8');
+    await page.getByRole('button', { name: 'Ações de Prancha' }).click();
+    await dialog(page).getByRole('button', { name: 'Mover para cima' }).click();
+    await expect(dayExercises(page).nth(0)).toContainText('Prancha');
+    await expect(dayExercises(page).nth(1)).toContainText('Supino reto com barra');
+    await page.getByRole('link', { name: 'Adicionar exercício' }).click();
+    await search(page).fill('remada curvada');
+    await page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }).check();
+    await page.getByRole('button', { name: /^Adicionar 1/ }).click();
+    await expect(dayExercises(page)).toHaveCount(4);
+    await expect(dayExercises(page).nth(0)).toContainText('Prancha');
+    await expect(dayExercises(page).nth(1)).toContainText('3 × 12, 12, 8');
+  });
+
+  await test.step('treino sem nome não salva; com nome, aparece na lista com o detalhe', async () => {
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByText('Digite um nome de 1 a 60 caracteres.')).toBeVisible();
+    await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    // The list has the workout right after saving, without reloading.
+    await expect(workouts(page).filter({ hasText: 'Treino A' })).toContainText('4 exercícios');
+    const detail = page.getByRole('region', { name: 'Detalhe do dia' });
+    await expect(detail.getByRole('heading', { name: 'Treino A' })).toBeVisible();
+    await expect(detail.getByText(/^Cerca de \d+ min · 4 exercícios · descanso padrão 1:30$/)).toBeVisible();
+    await expect(dayExercises(page).nth(0)).toContainText('3 × 60 s');
+    await expect(dayExercises(page).nth(1)).toContainText('3 × 12, 12, 8');
+    await expect(page.getByRole('button', { name: 'Iniciar este treino' })).toBeVisible();
+    await page.reload();
+    await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
+  });
+
+  await test.step('no treino salvo: carga em todas as séries, superset feito e desfeito, troca que mantém as séries', async () => {
+    await page.getByRole('button', { name: 'Ações de Remada curvada com barra' }).click();
+    await dialog(page).getByRole('button', { name: /Editar séries e descanso/ }).click();
+    await dialog(page).getByRole('textbox', { name: 'Carga da série 1' }).fill('40');
+    await dialog(page).getByRole('checkbox', { name: /Aplicar às séries seguintes/ }).check();
+    await dialog(page).getByRole('button', { name: 'Pronto' }).click();
+    await expect(dayExercises(page).filter({ hasText: 'Remada curvada com barra' })).toContainText('3 × 12 · 40 kg');
+    await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
+    await dialog(page).getByRole('button', { name: /Fazer superset com/ }).click();
+    await dialog(page).getByRole('button', { name: new RegExp(`^${OWN}`) }).click();
+    await expect(page.getByRole('list', { name: 'Superset' })).toBeVisible();
+    await page.getByRole('button', { name: 'Desfazer superset' }).click();
+    await expect(page.getByRole('list', { name: 'Superset' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
+    await dialog(page).getByRole('button', { name: /Trocar por outro/ }).click();
+    await expect(dialog(page)).toContainText('Mesmos músculos · peito');
+    await dialog(page).getByRole('button', { name: /^Crucifixo com halteres/ }).click();
+    await expect(dayExercises(page).filter({ hasText: 'Supino reto com barra' })).toHaveCount(0);
+    await expect(dayExercises(page).filter({ hasText: 'Crucifixo com halteres' })).toBeVisible();
+    await expect(dayExercises(page).filter({ hasText: 'Crucifixo com halteres' })).toContainText('3 × 12, 12, 8');
+  });
+
+  await test.step('exercício da família em uso: excluir avisa de quantos treinos ele sai, e ele sai', async () => {
+    await page.getByRole('link', { name: 'Biblioteca de exercícios' }).click();
+    await search(page).fill(OWN);
+    await results(page).getByRole('link', { name: new RegExp(`^${OWN}`) }).click();
+    await page.getByRole('link', { name: 'Editar exercício' }).click();
+    await page.getByRole('button', { name: 'Excluir' }).click();
+    await expect(page.getByRole('alertdialog')).toContainText('Ele sai de 1 treino. As sessões já registradas ficam.');
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Excluir' }).click();
+    await search(page).fill(OWN);
+    await expect(page.getByRole('heading', { name: 'Nenhum exercício com esse nome' })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await workouts(page).filter({ hasText: 'Treino A' }).click();
+    await expect(dayExercises(page)).toHaveCount(3);
+    await expect(dayExercises(page).filter({ hasText: OWN })).toHaveCount(0);
+    // What was changed before is all there: nothing was undone by a read that was behind.
+    await expect(dayExercises(page).filter({ hasText: 'Remada curvada com barra' })).toContainText('3 × 12 · 40 kg');
+    await expect(dayExercises(page).filter({ hasText: 'Crucifixo com halteres' })).toBeVisible();
+  });
+
+  await test.step('plano por estrutura com o treino e uma folga: o treino é o próximo', async () => {
+    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await expect(dialog(page).getByRole('radio', { name: /Por estrutura/ })).toBeChecked();
+    await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano de teste');
+    await dialog(page).getByRole('button', { name: 'Salvar' }).click();
+    const plan = page.getByRole('region', { name: 'Plano ativo' });
+    await expect(plan.getByText('Plano de teste')).toBeVisible();
+    await expect(plan.getByText(/Por estrutura · .* · próximo: Dia 1, Treino A/)).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ })).toContainText('Próximo');
+    await page.getByRole('button', { name: 'Adicionar folga' }).click();
+    await expect(plan.getByText(/1 treino, 1 folga/)).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem')).toHaveCount(2);
+  });
+
+  await test.step('o responsável vê os treinos do dependente, vazios, e copia o treino para ele', async () => {
+    await whose(page).getByRole('link', { name: 'Leo' }).click();
+    await expect(page.getByText(/^Treinos do Leo\. Você é responsável por ele/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
+    await whose(page).getByRole('link', { name: 'Você' }).click();
+    await page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ }).click();
+    await page.getByRole('button', { name: 'Ações do treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Copiar para…' }).click();
+    await dialog(page).getByRole('radio', { name: /Leo/ }).check();
+    await dialog(page).getByRole('button', { name: /^Copiar/ }).click();
+    await whose(page).getByRole('link', { name: 'Leo' }).click();
+    await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
+  });
+
+  await test.step('excluir o treino: ele sai da lista e do plano', async () => {
+    await whose(page).getByRole('link', { name: 'Você' }).click();
+    await page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ }).click();
+    await page.getByRole('button', { name: 'Ações do treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Excluir treino' }).click();
+    await expect(page.getByRole('alertdialog', { name: 'Excluir “Treino A”?' })).toContainText('Ele sai do plano. As sessões já registradas ficam.');
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Excluir' }).click();
+    await expect(page.getByText('Treino A')).toHaveCount(0);
+    // The copy of the dependent is his own: it stays.
+    await whose(page).getByRole('link', { name: 'Leo' }).click();
+    await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
+  });
+});

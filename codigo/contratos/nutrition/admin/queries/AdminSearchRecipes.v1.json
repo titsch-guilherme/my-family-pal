@@ -13,7 +13,14 @@
       "RF-BKO-API-004"
     ],
     "status": "proposto",
-    "mirrorOf": "QRY-SearchRecipes"
+    "mirrorOf": "QRY-SearchRecipes",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [
@@ -179,6 +186,23 @@
                 "minimum": 1,
                 "maximum": 50,
                 "description": "Rendimento em porções."
+              },
+              "meals": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "breakfast",
+                    "lunch",
+                    "afternoon_snack",
+                    "dinner",
+                    "late_snack"
+                  ],
+                  "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                },
+                "minItems": 0,
+                "maxItems": 5,
+                "description": "Refeições em que a receita se aplica, para a linha da lista (RF-ALI-RECEITA-001 C01; DEC-103)."
               },
               "prepMinutes": {
                 "type": "integer",

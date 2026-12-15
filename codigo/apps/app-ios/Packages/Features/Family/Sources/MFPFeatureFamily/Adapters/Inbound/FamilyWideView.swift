@@ -109,6 +109,7 @@ struct FamilyWideView: View {
                 .padding(.top, MfpSpace.s2)
                 .padding(.bottom, MfpSpace.s6)
             }
+            .mfpScrollsToTopOnReselect()
             .frame(width: 360)
             .accessibilityLabel(T.familyListLabel)
             Group {
@@ -211,7 +212,7 @@ struct FamilyWideView: View {
         } else if case .failed = list.state {
             MfpEmptyState(T.familyLoadError, tone: .danger) { MfpButton(T.commonRetry, variant: .outline) { Task { await list.refresh() } } }
         } else {
-            ProgressView(T.familyLoading).frame(maxWidth: .infinity)
+            MfpFirstLoad { MfpSkeletonList(label: T.familyLoading) }.frame(maxWidth: .infinity)
         }
     }
 

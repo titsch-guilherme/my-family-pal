@@ -8,6 +8,7 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.NewAccount
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.networking.ConnectivityMonitor
@@ -18,7 +19,10 @@ import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.domain.FamilySummary
 import com.myfamilypal.feature.family.domain.InviteLink
 import com.myfamilypal.feature.family.domain.InvitePreview
+import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.MemberItem
+import com.myfamilypal.feature.family.domain.MemberKind
+import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MyContext
@@ -113,6 +117,9 @@ internal fun FamilySnapshot.toData(): FamilyData? {
     return FamilyData(context, viewer, family, members, invites)
 }
 
+/** What the family list shows once the read has a command's effect on [subject] (a member, an invite, the family). */
+class ListEffect(val subject: String, val shows: (FamilyData) -> Boolean)
+
 /** Base com efeitos, carregamento e o padrão "command → recarrega agora e de novo em seguida". */
 abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, protected val env: FamilyDataEnvironment? = null) : ViewModel() {
     private val effects = Channel<FamilyEffect>(Channel.BUFFERED)
@@ -140,20 +147,27 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     protected val _savedAt = MutableStateFlow<Long?>(null)
     val savedAt: StateFlow<Long?> = _savedAt.asStateFlow()
 
-    /** Uma atualização pedida terminou: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04). */
+    /** Uma atualização pedida terminou: a tela anuncia "Atualizado", ou a falha (RF-APP-DADOS-002 C04). */
     private val _refreshed = MutableStateFlow(0)
     val refreshed: StateFlow<Int> = _refreshed.asStateFlow()
+
+    /**
+     * A última atualização falhou (servidor fora, 5xx, rede sem internet) e a tela continua com os dados que tinha: o
+     * aviso com a hora deles (APP-P-10). Some na próxima leitura que der certo (CMP-003 do cr01).
+     */
+    private val _refreshFailed = MutableStateFlow(false)
+    val refreshFailed: StateFlow<Boolean> = _refreshFailed.asStateFlow()
 
     init {
         // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha (o aviso some com `online`).
         env?.let { e -> viewModelScope.launch { e.connectivity.online.drop(1).filter { it }.collect { refresh() } } }
     }
 
-    /** Busca de novo e guarda; termina quando os dados chegaram (ou falharam). */
-    protected open suspend fun reload() = Unit
+    /** Busca de novo e guarda; termina quando os dados chegaram (`true`) ou falharam (`false`). */
+    protected open suspend fun reload(): Boolean = true
 
     open fun refresh() {
-        viewModelScope.launch { reload() }
+        viewModelScope.launch { if (reload()) _refreshFailed.value = false }
     }
 
     /** Puxar para atualizar ou "Atualizar" (RF-APP-DADOS-002): uma de cada vez; sem conexão, avisa com a hora dos dados. */
@@ -163,7 +177,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         _refreshing.value = true
         viewModelScope.launch {
             try {
-                reload()
+                // "Atualizado" only when it worked; a failure is announced as such and keeps the notice on.
+                _refreshFailed.value = !reload()
                 _refreshed.value += 1
             } finally {
                 _refreshing.value = false
@@ -178,38 +193,83 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         _actionError.value = null
     }
 
+    /** What the screen shows, to tell a read that brought the change from one that is still behind; `null` when it keeps none. */
+    protected open fun shown(): Any? = null
+
+    /** Puts back what the screen showed: an optimistic write over a read that is still behind. */
+    protected open fun show(value: Any) = Unit
+
     /**
-     * Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta).
-     * [optimistic]: the screen already shows what the command guarantees, so only the late reload runs (an immediate
-     * one could bring back the old projection and undo it). [leavesScreen]: the action closes the screen and what it
-     * showed no longer exists, so nothing is reloaded.
+     * Reads again while the projection catches up (DEC-372 of the app do iOS, brought here on the review of PR 141 and
+     * PR 146; no fixed waits). [before] is what the screen showed before the command.
+     * - No optimistic write ([written] null): one read now; while the read has not shown the command's own effect
+     *   ([confirmed] says so), another after each wait. With the projection up to date it is one read. Without
+     *   [confirmed] the sign is "the screen no longer shows [before]", which a late effect of an earlier command also
+     *   satisfies (E2E journey 03 against dev, 2026-12-14: demoting right after promoting stopped at the first read,
+     *   which only brought the promotion to the list), so a command whose effect can be read passes [confirmed].
+     * - Optimistic write: the first read comes after the first wait. A read that still brings [before] is shown with
+     *   the write applied again and the next wait follows; the first read that brings something else is the
+     *   projection, and it stays. After the last wait the read stays whatever it is.
+     * A screen that keeps no state ([before] null) is read now and once more after the first wait.
+     */
+    protected suspend fun settle(before: Any?, written: Any?, delays: List<Long> = SETTLE_DELAYS_MS, confirmed: ((Any?) -> Boolean)? = null) {
+        if (before == null) {
+            refresh()
+            delay(delays.first())
+            refresh()
+            return
+        }
+        if (written == null) {
+            reload()
+            for (wait in delays) {
+                if (confirmed?.invoke(shown()) ?: (shown() != before)) return
+                delay(wait)
+                reload()
+            }
+            return
+        }
+        for ((index, wait) in delays.withIndex()) {
+            delay(wait)
+            reload()
+            if (shown() != before || written == before || index == delays.lastIndex) return
+            show(written)
+        }
+    }
+
+    /**
+     * Roda um command; sucesso → [onSuccess] e novas leituras ([settle]); falha → [actionError] (e o resultado volta).
+     * [optimistic]: the screen already shows what the command guarantees, so a read that is still behind does not
+     * undo it. [leavesScreen]: the action closes the screen and what it showed no longer exists, so nothing is
+     * reloaded. [confirmed]: what this screen shows once the read has the command's effect (see [settle]).
+     * [onList]: what the family list shows once it has it; the list waits for it when it is shown again
+     * ([FamilyViewModel.refreshOnReturn]).
      */
     protected fun <T> act(
         block: suspend () -> MfpResult<T>,
         onFailure: (MfpError) -> Boolean = { false },
         optimistic: Boolean = false,
         leavesScreen: Boolean = false,
+        confirmed: ((Any?) -> Boolean)? = null,
+        onList: ListEffect? = null,
         onSuccess: (T) -> Unit = {},
     ) {
         if (_busy.value || !requireOnline()) return
         viewModelScope.launch {
             _busy.value = true
             _actionError.value = null
+            val before = shown()
             val result = block()
             _busy.value = false
             when (result) {
                 is MfpResult.Success -> {
+                    commandDone()
+                    onList?.let(::expectOnList)
                     onSuccess(result.value)
                     if (leavesScreen) {
                         // The screen is gone for good (left the family, member removed): reading it again would only
                         // queue a late "go to Criar sua família" that replaces whatever the person opens next.
-                    } else if (optimistic) {
-                        delay(REFRESH_SETTLED_MS)
-                        refresh()
                     } else {
-                        refresh()
-                        delay(REFRESH_AGAIN_MS)
-                        refresh()
+                        settle(before, if (optimistic) shown() else null, confirmed = confirmed)
                     }
                 }
                 is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
@@ -218,9 +278,66 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
     }
 
     companion object {
-        const val REFRESH_AGAIN_MS = 1_000L
-        /** Reload after an optimistic write, once the projection has caught up. */
-        const val REFRESH_SETTLED_MS = 3_000L
+        /** After a command, the waits before each new read while no read has shown the change. */
+        val SETTLE_DELAYS_MS = listOf(1_000L, 2_000L, 4_000L, 8_000L)
+
+        private val commands = java.util.concurrent.atomic.AtomicInteger()
+
+        /** A command of the module succeeded: a list shown again after it may still be read behind (see `refreshOnReturn`). */
+        internal fun commandDone() = commands.incrementAndGet()
+
+        internal fun commandCount() = commands.get()
+
+        private val expectedOnList = LinkedHashMap<String, (FamilyData) -> Boolean>()
+
+        /**
+         * A command succeeded and the family list, when shown again, has to bring this before it stops reading. A later
+         * command on the same subject replaces the earlier one (promoted, then removed: only "gone" is waited for).
+         */
+        internal fun expectOnList(effect: ListEffect) = synchronized(expectedOnList) {
+            expectedOnList.remove(effect.subject)
+            expectedOnList[effect.subject] = effect.shows
+        }
+
+        /** How long a member added here waits for the read model (the settle of DEC-372 takes up to 15 s). */
+        const val SAVED_MEMBER_MS = 60_000L
+
+        /** A member added here; [since] = the first read that did not bring it (the wait counts from there). */
+        private class Added(val member: MemberItem, val invite: PendingInvite?, var since: Long? = null)
+
+        private val savedMembers = LinkedHashMap<String, Added>()
+
+        /**
+         * A member was just added (dependent, or adult invited): the family list shows it on the way back even while the
+         * read model does not have it yet (RN-APP-DADOS-008, FL-APP-DADOS-03), and keeps reading until a read brings it.
+         */
+        internal fun rememberAdded(member: MemberItem, invite: PendingInvite?) {
+            synchronized(savedMembers) { savedMembers[member.memberId] = Added(member, invite) }
+            expectOnList(ListEffect("member:${member.memberId}") { !isAddedPending(member.memberId) })
+        }
+
+        /** The member is still shown from what was saved here: no read has brought it. */
+        internal fun isAddedPending(memberId: String): Boolean = synchronized(savedMembers) { memberId in savedMembers }
+
+        /** The read, plus the members added here that it does not bring yet; a member the read brings is forgotten. */
+        internal fun withAdded(data: FamilyData, now: Long): FamilyData = synchronized(savedMembers) {
+            savedMembers.entries.removeAll { (id, saved) ->
+                data.members.any { it.memberId == id } || now - (saved.since ?: now.also { saved.since = it }) > SAVED_MEMBER_MS
+            }
+            if (savedMembers.isEmpty()) return data
+            data.copy(
+                members = data.members + savedMembers.values.map { it.member },
+                invites = data.invites + savedMembers.values.mapNotNull { it.invite }.filter { i -> data.invites.none { it.inviteId == i.inviteId } },
+            )
+        }
+
+        /** Forgets every member added here: the session ended or another account signed in (they are this account's). */
+        fun forgetAdded() = synchronized(savedMembers) { savedMembers.clear() }
+
+        /** What the list still has to bring; taken once, by the list that is shown again. */
+        internal fun takeExpectedOnList(): List<(FamilyData) -> Boolean> = synchronized(expectedOnList) {
+            expectedOnList.values.toList().also { expectedOnList.clear() }
+        }
     }
 }
 
@@ -240,15 +357,18 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
         }
     }
 
-    override suspend fun reload() {
+    override suspend fun reload(): Boolean {
         when (val r = useCases.loadFamily()) {
             is MfpResult.Success -> {
-                _state.value = Load.Ready(r.value)
+                // What the person just added shows even while the read is behind (RN-APP-DADOS-008); the device keeps
+                // only what the service read.
+                _state.value = Load.Ready(withAdded(r.value, env?.now?.invoke() ?: System.currentTimeMillis()))
                 env?.let { e ->
                     val at = e.now()
                     _savedAt.value = at
                     e.snapshots.write(r.value.toSnapshot(e.snapshots.read()?.profiles.orEmpty(), at))
                 }
+                return true
             }
             is MfpResult.Failure -> if (r.error === NoFamily) {
                 emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
@@ -256,24 +376,41 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
                 _state.value = Load.Failed(r.error)
             }
         }
+        return false
     }
 
     /**
      * The list is shown again (first time, or back from a profile). A profile may have just changed the family
      * (member removed, invite cancelled) and the projection may still hold the old list for a moment, so the list is
-     * read now and once more when the projection has settled.
+     * read now and, while it still comes as it was, again after 1 and 2 s. With no command since the list was last
+     * shown there is nothing to wait for, and it is one read (review of PR 147).
+     *
+     * A command that said what the list shows once the read has it (`onList` of `act`) is waited for by that effect,
+     * with every wait: "the list changed" was also true when the read only brought an earlier command (E2E journey 03
+     * against dev, 2026-12-14: a member promoted and then removed stayed on the list, now as administrator).
      */
     fun refreshOnReturn() {
+        val changed = commandCount() != seenCommands
+        seenCommands = commandCount()
+        val expected = takeExpectedOnList()
         viewModelScope.launch {
-            reload()
-            delay(REFRESH_SETTLED_MS)
-            reload()
+            val before = shown()
+            when {
+                before == null || !changed -> reload()
+                expected.isEmpty() -> settle(before, null, SETTLE_DELAYS_MS.take(2))
+                else -> settle(before, null) { now -> (now as? FamilyData)?.let { data -> expected.all { it(data) } } == true }
+            }
         }
     }
 
+    private var seenCommands = commandCount()
+
+    override fun shown(): Any? = (_state.value as? Load.Ready)?.value
+
     fun rename(name: String, onDone: () -> Unit) {
         val familyId = (state.value as? Load.Ready)?.value?.viewer?.familyId ?: return
-        act({ useCases.renameFamily(familyId, name) }) { onDone() }
+        val renamed = FamilyRules.normalizeName(name)
+        act({ useCases.renameFamily(familyId, name) }, confirmed = { (it as? FamilyData)?.family?.name == renamed }) { onDone() }
     }
 }
 
@@ -311,14 +448,14 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         }
     }
 
-    override suspend fun reload() {
-        val id = memberId ?: return
+    override suspend fun reload(): Boolean {
+        val id = memberId ?: return true
         // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003); só um erro sem nada guardado vira estado de erro.
         val keep = _state.value is Load.Ready
         val data = when (val r = useCases.loadFamily()) {
             is MfpResult.Failure -> {
                 if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
-                return
+                return false
             }
             is MfpResult.Success -> r.value
         }
@@ -338,13 +475,23 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
                     _savedAt.value = at
                     e.snapshots.write(data.toSnapshot(e.snapshots.read()?.profiles.orEmpty() + (id to p.value), at))
                 }
+                return true
             }
-            is MfpResult.Failure -> if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
+            is MfpResult.Failure -> {
+                if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
+                return false
+            }
         }
     }
 
     private val content get() = (state.value as? Load.Ready)?.value
     private val familyId get() = content?.data?.viewer?.familyId
+
+    override fun shown(): Any? = content
+
+    override fun show(value: Any) {
+        if (value is Content) _state.value = Load.Ready(value)
+    }
 
     fun rename(name: String, onDone: () -> Unit) {
         val c = content ?: return
@@ -364,19 +511,30 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */
     fun renameFamily(name: String, onDone: () -> Unit) {
         val c = content ?: return
-        act({ useCases.renameFamily(c.data.viewer.familyId, name) }) { onDone() }
+        val renamed = FamilyRules.normalizeName(name)
+        act(
+            { useCases.renameFamily(c.data.viewer.familyId, name) },
+            confirmed = { (it as? Content)?.data?.family?.name == renamed },
+            onList = ListEffect("family") { it.family.name == renamed },
+        ) { onDone() }
     }
 
     fun changeRole(role: MemberRole) {
         val c = content ?: return
-        act({ useCases.changeRole(c.data.viewer.familyId, c.member.memberId, role) }) {
+        val id = c.member.memberId
+        act(
+            { useCases.changeRole(c.data.viewer.familyId, id, role) },
+            confirmed = { (it as? Content)?.member?.role == role },
+            onList = ListEffect("member:$id") { data -> data.members.firstOrNull { it.memberId == id }?.role == role },
+        ) {
             if (c.own) emit(FamilyEffect.Back)
         }
     }
 
     fun remove() {
         val c = content ?: return
-        act({ useCases.removeMember(c.data.viewer.familyId, c.member.memberId) }, leavesScreen = true) {
+        val id = c.member.memberId
+        act({ useCases.removeMember(c.data.viewer.familyId, id) }, leavesScreen = true, onList = ListEffect("member:$id") { data -> data.members.none { it.memberId == id } }) {
             if (c.member.kind == com.myfamilypal.feature.family.domain.MemberKind.Dependent) emit(FamilyEffect.Snackbar(Message.DependentRemoved))
             emit(FamilyEffect.Back)
         }
@@ -440,7 +598,8 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun revokeInvite(invite: PendingInvite, leaveScreen: Boolean) {
         val id = familyId ?: return
-        act({ useCases.revokeInvite(id, invite.inviteId) }) {
+        val gone = { data: FamilyData -> data.invites.none { it.inviteId == invite.inviteId } }
+        act({ useCases.revokeInvite(id, invite.inviteId) }, confirmed = { it !is Content || gone(it.data) }, onList = ListEffect("invite:${invite.inviteId}", gone)) {
             if (leaveScreen) {
                 emit(FamilyEffect.Snackbar(Message.InviteCancelled))
                 emit(FamilyEffect.Back)
@@ -450,12 +609,15 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun unlink() {
         val c = content ?: return
-        act({ useCases.unlinkAccount(c.data.viewer.familyId, c.member.memberId) })
+        act({ useCases.unlinkAccount(c.data.viewer.familyId, c.member.memberId) }, confirmed = { (it as? Content)?.member?.hasLinkedAccount == false })
     }
 
     fun convertToAdult() {
         val c = content ?: return
-        act({ useCases.convertToAdult(c.data.viewer.familyId, c.member.memberId) })
+        act(
+            { useCases.convertToAdult(c.data.viewer.familyId, c.member.memberId) },
+            confirmed = { (it as? Content)?.member?.kind == com.myfamilypal.feature.family.domain.MemberKind.Adult },
+        )
     }
 
     companion object {
@@ -516,11 +678,19 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
             // A member without the admin role adds only dependents (Convite `membro`, DIV-015).
             if (f.dependent || !viewer.isAdmin) {
                 act({ useCases.addDependent(viewer.familyId, name) }) { memberId ->
+                    rememberAdded(
+                        MemberItem(memberId, name, MemberKind.Dependent, role = null, status = MemberStatus.Active, isGuardianOf = true),
+                        invite = null,
+                    )
                     emit(FamilyEffect.Snackbar(Message.DependentCreated))
                     emit(FamilyEffect.Navigate(MfpRoute.FamilyMember(memberId), replace = true))
                 }
             } else {
                 act({ useCases.inviteAdult(viewer.familyId, name) }) { link ->
+                    rememberAdded(
+                        MemberItem(link.memberId, name, MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
+                        PendingInvite(link.inviteId, link.type, link.memberId, name, InviteState.Open, link.expiresAt),
+                    )
                     emit(FamilyEffect.Share(name, link.url, FamilyRules.firstName(context.displayName)))
                     emit(FamilyEffect.Snackbar(Message.AfterShare))
                     emit(FamilyEffect.Back)
@@ -546,11 +716,27 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
 
     override fun refresh() {
         viewModelScope.launch {
-            when (val r = useCases.gateway.getMyContext()) {
+            // Right after the terms were accepted the read model may not have the account yet ([NewAccount]). Going back
+            // to the terms then left the person there with the account created and no notice (E2E journey 01 against
+            // dev, 2026-12-14: the projection took 9.5 s). So "no account" is asked again with the settle waits, the
+            // screen loading, and after the last one it is a failed load, with "Tentar de novo". Without a new
+            // account, no account goes to the terms as before.
+            // Only for the person who accepted them: someone else on the same device goes to the terms.
+            val awaited = NewAccount.awaitingReadFor(session.session.value?.userId)
+            var r = useCases.gateway.getMyContext()
+            for (wait in SETTLE_DELAYS_MS) {
+                if (!awaited || r !is MfpResult.Success || r.value != null) break
+                _state.value = Load.Loading
+                delay(wait)
+                r = useCases.gateway.getMyContext()
+            }
+            when (r) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val context = r.value
+                    if (context != null && awaited) NewAccount.awaitingRead = false
                     when {
+                        context == null && awaited -> _state.value = Load.Failed(MfpError.NotFound("account-not-registered"))
                         context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
                         // Right after leaving, the read model may still show the old family (the projection lags the
                         // command): the person has just left it, so the screen stays. Any other family (an invite
@@ -678,8 +864,8 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun switchAndAccept() {
         val t = token ?: return
-        val current = (state.value as? State.OtherFamily)?.data?.viewer?.familyId ?: return
-        act({ useCases.switchFamilyAndAccept(current, t) }, onFailure = ::handle) {
+        if (state.value !is State.OtherFamily) return
+        act({ useCases.switchFamilyAndAccept(t) }, onFailure = ::handle) {
             emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
         }
     }

@@ -17,11 +17,11 @@ import MFPFeatureWorkouts
 import MFPNavigation
 
 /// Variantes Dev e Prod (ADR-0051): login real no Cognito do ambiente (ADR-0015) e os serviços por HTTP. Só existem
-/// os destinos com serviço implementado (Início, base da navegação, Saúde e Família); os outros ficam fora da navegação e
+/// os destinos com serviço implementado e liberados no ambiente (Início, Saúde e Família; Alimentação só em dev); os outros ficam fora da navegação e
 /// dos atalhos até o serviço deles existir. Este target não liga nenhum produto `*Fakes`.
 extension AppDependencies {
-    /// Destinos com serviço implementado. Um módulo novo entra aqui quando o serviço dele chegar a dev.
-    static let liveDestinations: [MFPNavigation.Tab] = [.home, .health, .family]
+    /// Destinos com serviço implementado e liberado no ambiente (`LiveDestinations`, DEC-343).
+    static func liveDestinations(_ environment: AppEnvironment) -> [MFPNavigation.Tab] { LiveDestinations.tabs(isDev: environment == .dev) }
 
     static func variant(bundle: Bundle = .main) -> AppDependencies {
         // Firebase do ambiente (Crashlytics; ADR-0012, ADR-0057). O plist vem de Firebase/<Dev|Prod> no build.
@@ -54,11 +54,12 @@ extension AppDependencies {
         }
         let environment = config.environment
         let unavailable = UnavailableRepository()
-        return AppDependencies(config: config, session: session, available: liveDestinations) { client, session, data in
+        return AppDependencies(config: config, session: session, available: liveDestinations(environment),
+                               preferences: { HTTPPreferencesBackend(client: $0) }) { client, session, data in
             FeatureModules(
                 account: AccountModule(client: client, session: session, environment: environment, testSignIn: testSignIn),
                 family: FamilyModule(client: client, session: session, environment: environment, data: data),
-                home: HomeModule(repository: unavailable),
+                home: .live(client: client),
                 foods: FoodsModule(client: client),
                 recipes: RecipesModule(client: client),
                 menu: MenuModule(client: client),
@@ -103,8 +104,7 @@ private struct UnconfiguredSessionProvider: SessionProvider {
 }
 
 /// Porta dos módulos ainda sem serviço: nunca é chamada, porque os destinos deles não aparecem em Dev e Prod.
-private struct UnavailableRepository: HomeRepository, AssistantRepository {
+private struct UnavailableRepository: AssistantRepository {
     struct NotImplemented: Error {}
-    func load() async throws -> HomeOverview { throw NotImplemented() }
     func load() async throws -> AssistantOverview { throw NotImplemented() }
 }

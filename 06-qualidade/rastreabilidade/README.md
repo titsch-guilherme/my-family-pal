@@ -43,21 +43,22 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-APP-NAV-001 | Destinos principais e ordem padrão | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | AUT 12/12 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001.md)) |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | AUT 15/15 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002.md)) |
-| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | AUT 12/12 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003.md)) |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | EA 11/14 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004.md)) |
-| RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | AUT 15/15 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005.md)) |
-| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | AUT 9/9 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006.md)) |
-| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | AUT 27/27 ⚠ revalidar (5) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md)) |
-| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | AUT 6/6 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008.md)) |
-| RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | AUT 10/10 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009.md)) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | AUT 24/24 ⚠ revalidar (3) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010.md)) |
-| RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | AUT 9/9 ⚠ revalidar (1) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001.md)) |
-| RF-APP-DADOS-002 | Puxar para atualizar (e botão "Atualizar" em telas largas) | apps | — | RNF-DISP-007, RNF-USAB-010 | ADR-0042, ADR-0028 | Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente) | AUT 18/18 ⚠ revalidar (1) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002.md)) |
-| RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 9/9 ⚠ revalidar (1) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md)) |
-| RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 9/9 ⚠ revalidar (1) ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md)) |
+| RF-APP-NAV-001 | Destinos principais e ordem padrão | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | TabBar, NavigationRail; 3 Familia, 13 InicioDependente | AUT 12/12 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001.md)) |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | 9 FamiliaAdaptativa (`?size=`) | AUT 16/16 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002.md)) |
+| RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | AUT 12/12 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003.md)) |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | EA 11/14 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004.md)) |
+| RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | AUT 15/15 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005.md)) |
+| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | AUT 13/13 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006.md)) |
+| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | AUT 27/27 ⚠ revalidar (6) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md)) |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | AUT 6/6 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008.md)) |
+| RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | AUT 10/10 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009.md)) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | AUT 24/24 ⚠ revalidar (4) ([registro](../validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010.md)) |
+| RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | AUT 26/26 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001.md)) |
+| RF-APP-DADOS-002 | Puxar para atualizar (e botão "Atualizar" em telas largas) | apps | — | RNF-DISP-007, RNF-USAB-010 | ADR-0042, ADR-0028 | Telas com dados dos módulos 01, 03 e 07 (revisão de design pendente) | AUT 18/18 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002.md)) |
+| RF-APP-DADOS-003 | Sem conexão, a tela continua legível | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 11/11 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md)) |
+| RF-APP-DADOS-004 | Sem conexão, ações da família ficam indisponíveis | apps | — | RNF-DISP-007 | ADR-0042 | n/p | AUT 12/12 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md)) |
 | RF-APP-DADOS-005 | Preferências e trabalho em andamento entram na fila | apps | — | RNF-DISP-007 | ADR-0042, ADR-0038 | n/p | EA 0/3 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-005.md)) |
+| RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | EA 28/28 ([registro](../validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md)) |
 
 ### 1.1 Identidade e família (`RF-IDF-*`)
 
@@ -104,15 +105,15 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | and, ios, web, id-fam | — | RNF-SEG-019, RNF-MANUT-016 | ADR-0066, ADR-0071 | 11 Login (com o toggle ligado, telas novas a desenhar) | EA 13/13 ⚠ revalidar (13) ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-002.md)) |
 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | id-fam, infra, and, ios, web | CMD-CreateTestAccount, QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0066, ADR-0071, ADR-0013 | — (sem tela) | EA 8/8 ⚠ revalidar (6) ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-003.md)) |
 | RF-IDF-TESTE-004 | Apagar contas de teste | id-fam, infra | CMD-DeleteTestAccount | RNF-SEG-019 | ADR-0066 | — (sem tela) | EA 8/8 ([registro](../validacoes/01-identidade-e-familia/login-de-teste/RF-IDF-TESTE-004.md)) |
-| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (a publicar) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-002 | Confirmar o e-mail com código | and, ios, web, id-fam, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-003 | Entrar com e-mail e senha | and, ios, web, id-fam | — (Cognito) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-004 | Esqueci minha senha | and, ios, web, id-fam, infra | CMD-ConfirmPasswordReset (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-005 | Regras de senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword, CMD-ConfirmPasswordReset, CMD-ChangePassword (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login e telas novas (a desenhar) | — |
-| RF-IDF-SENHA-006 | Bloqueio por tentativas | and, ios, web, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 11 Login | — |
-| RF-IDF-SENHA-007 | Trocar a senha no perfil | and, ios, web, infra | CMD-ChangePassword (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | Perfil e tela nova (a desenhar) | — |
+| RF-IDF-SENHA-001 | Criar conta com e-mail e senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (a publicar) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha, 16 CriarConta, 17 CodigoEmail | — |
+| RF-IDF-SENHA-002 | Confirmar o e-mail com código | and, ios, web, id-fam, infra | — (Cognito) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 17 CodigoEmail; 15 LoginComSenha | — |
+| RF-IDF-SENHA-003 | Entrar com e-mail e senha | and, ios, web, id-fam | — (Cognito) | RNF-SEG-019, RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha; 11 AceitarConvite | — |
+| RF-IDF-SENHA-004 | Esqueci minha senha | and, ios, web, id-fam, infra | CMD-ConfirmPasswordReset (a publicar) | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 18 EsqueciSenha, 17 CodigoEmail, 15 LoginComSenha | — |
+| RF-IDF-SENHA-005 | Regras de senha | and, ios, web, id-fam, infra | CMD-SignUpWithPassword, CMD-ConfirmPasswordReset, CMD-ChangePassword | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 16 CriarConta, 17 CodigoEmail, 19 TrocarSenha | — |
+| RF-IDF-SENHA-006 | Bloqueio por tentativas | and, ios, web, id-fam, infra | CMD-SignUpWithPassword (limite de códigos); resto no Cognito | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 15 LoginComSenha; 16, 17, 18 | — |
+| RF-IDF-SENHA-007 | Trocar a senha no perfil | and, ios, web, id-fam, infra | CMD-ChangePassword | RNF-SEG-020 | ADR-0071, ADR-0015, ADR-0013 | 7 PerfilAdulto, 19 TrocarSenha | — |
 | RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | id-fam, infra | — (gatilhos do Cognito) | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | — (sem tela) | — |
-| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | and, ios, web, id-fam, infra | QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | 11 Login | — |
+| RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | and, ios, web, id-fam, infra | QRY-GetFeatureFlags | RNF-SEG-019 | ADR-0071, ADR-0015, ADR-0013 | 1 Login (desligado); 15 LoginComSenha (ligado) | — |
 
 #### Cadastro de membros (`cadastro-de-membros`)
 
@@ -205,6 +206,7 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001 | ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
+| RF-IA-CONVERSA-018 | Assistente pausado pela equipe | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-SEG-017 | ADR-0072 | R1 Assistente (estado novo) | NI |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)
 
@@ -267,7 +269,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 8/8 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md)) |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 8/8 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md)) |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 12/12 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md)) |
-| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | EA 0/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md)) |
+| RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | EA 7/7 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md)) |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -400,7 +402,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | CMD-StartWorkoutSession, QRY-GetActiveWorkoutSession, EVT-WorkoutSessionStarted | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | AUT 16/16 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-001.md)) |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | CMD-StartWorkoutSession, QRY-GetActiveWorkoutSession, EVT-WorkoutSessionStarted | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | AUT 17/17 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-001.md)) |
 | RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | CMD-LogWorkoutSet | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | AUT 28/28 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-002.md)) |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-003.md)) |
 | RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | ADR-0039, ADR-0040 | R1 ExecucaoTreino | AUT 36/36 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-004.md)) |
@@ -408,7 +410,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | AUT 8/8 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-006.md)) |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | and, ios, web, sau, agente | CMD-FinishWorkoutSession, QRY-GetWorkoutSessionSummary, QRY-ListPersonalRecords, EVT-WorkoutSessionCompleted | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | AUT 16/16 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-007.md)) |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkout, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDiscarded | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | AUT 20/20 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-008.md)) |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession, QRY-GetExerciseHistory | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-009.md)) |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession, QRY-GetExerciseHistory | RNF-DISP-007, RNF-ANDROID-DISP-001 | ADR-0018 | R1 ExecucaoTreino | AUT 18/18 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-009.md)) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-010.md)) |
 
 #### Progresso (`progresso`)
@@ -435,7 +437,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminSetToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores | NI |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores | NI |
@@ -460,11 +462,11 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-ACAO-002 | Bloquear e desbloquear família | admin, mcp, id-fam | `CMD-AdminBlockFamily`, `CMD-AdminUnblockFamily` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
 | RF-BKO-ACAO-003 | Encerrar as sessões do usuário | admin, mcp, id-fam | `CMD-AdminEndUserSessions` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
 | RF-BKO-ACAO-004 | Cancelar convite pendente | admin, mcp, id-fam | `CMD-AdminRevokeInvite` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
-| RF-BKO-ACAO-005 | Promover adulto a administrador da família | admin, mcp, id-fam | `CMD-AdminPromoteMember` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-ACAO-005 | Promover adulto a administrador da família | admin, mcp, id-fam | `CMD-AdminPromoteMember`, `CMD-AdminDemoteMember` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
 | RF-BKO-ACAO-006 | Remover membro da família | admin, mcp, id-fam | `CMD-AdminRemoveMember` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
 | RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | admin, mcp, id-fam | `CMD-AdminExportUserData`, `QRY-AdminGetUserDataExport` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
 | RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | admin, mcp, id-fam | `CMD-AdminDeleteUserAccount` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
-| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | admin, mcp, id-fam | `CMD-AdminUnblockUser`, `CMD-AdminUnblockFamily`, `CMD-AdminPromoteMember`, `CMD-AdminBlockUser`, `CMD-AdminBlockFamily`, `CMD-AdminRevokeInvite` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario, 4 FichaFamilia | NI |
+| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | admin, mcp, id-fam | `CMD-AdminUnblockUser`, `CMD-AdminUnblockFamily`, `CMD-AdminPromoteMember`, `CMD-AdminDemoteMember`, `CMD-AdminBlockUser`, `CMD-AdminBlockFamily`, `CMD-AdminRevokeInvite` | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario, 4 FichaFamilia | NI |
 
 #### API de gestão (`api-de-gestao`)
 
@@ -475,7 +477,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-API-003 | Gerir o cardápio de uma família pela API | admin, mcp, id-fam, ali, sau | `QRY-AdminGetWeeklyMenu`, `CMD-AdminGenerateWeeklyMenu`, `CMD-AdminUpdateMenuMeal` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
 | RF-BKO-API-004 | Gerir as receitas de uma família pela API | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchRecipes`, `QRY-AdminGetRecipe`, `CMD-AdminCreateRecipe`, `CMD-AdminUpdateRecipe`, `CMD-AdminDeleteRecipe` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
 | RF-BKO-API-005 | Gerir alimentos, metas e restrições pela API | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchFoods`, `QRY-AdminGetFood`, `CMD-AdminCreateFood`, `CMD-AdminUpdateFood`, `CMD-AdminDeleteFood`, `QRY-AdminGetMemberMacroTargets`, `CMD-AdminSetMemberMacroTargets`, `QRY-AdminGetDietaryRestrictions`, `CMD-AdminSetDietaryRestrictions`, `QRY-AdminGetFoodDiary` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
-| RF-BKO-API-006 | Executar as ações de família pela API | admin, mcp, id-fam, ali, sau | `CMD-AdminBlockUser`, `CMD-AdminUnblockUser`, `CMD-AdminBlockFamily`, `CMD-AdminUnblockFamily`, `CMD-AdminEndUserSessions`, `CMD-AdminExportUserData`, `CMD-AdminRevokeInvite`, `CMD-AdminPromoteMember`, `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
+| RF-BKO-API-006 | Executar as ações de família pela API | admin, mcp, id-fam, ali, sau | `CMD-AdminBlockUser`, `CMD-AdminUnblockUser`, `CMD-AdminBlockFamily`, `CMD-AdminUnblockFamily`, `CMD-AdminEndUserSessions`, `CMD-AdminExportUserData`, `CMD-AdminRevokeInvite`, `CMD-AdminPromoteMember`, `CMD-AdminDemoteMember`, `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
 | RF-BKO-API-007 | Contrato publicado e versionado | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
 | RF-BKO-API-008 | Erros, limites e repetição segura | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
 | RF-BKO-API-009 | Gerir treinos e objetivos de um membro pela API | admin, mcp, id-fam, ali, sau | `QRY-AdminListWorkouts`, `QRY-AdminGetWorkout`, `QRY-AdminGetWorkoutPlan`, `CMD-AdminCreateWorkout`, `CMD-AdminUpdateWorkout`, `CMD-AdminDeleteWorkout`, `CMD-AdminSetWorkoutPlan`, `QRY-AdminListGoals`, `QRY-AdminGetGoal`, `CMD-AdminCreateGoal`, `CMD-AdminUpdateGoal`, `CMD-AdminDeleteGoal`, `QRY-AdminGetProgressHistory`, `QRY-AdminListBodyAssessments` | RNF-ADMIN-API-001, RNF-ADMIN-API-003, RNF-ADMIN-API-004, RNF-PRIV-013 | ADR-0060, ADR-0061 | sem tela (API e MCP) | NI |
@@ -516,6 +518,8 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | admin, mcp, agente | `CMD-AdminSetAssistantRequestLimits` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
 | RF-BKO-USOIA-005 | Ver o consumo do assistente por família | admin, mcp, agente | `QRY-AdminGetAssistantUsage` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente | NI |
 | RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | admin, mcp, agente | `QRY-AdminListAssistantSettingChanges` | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant` | RNF-AGENTE-SEG-017, RNF-AGENTE-SEG-018, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-AGENTE-SEG-019, RNF-AGENTE-QUAL-005, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 7 UsoDoAssistente | NI |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
@@ -603,36 +607,36 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 ### 1.7 Início (`RF-INI-*`)
 
-O Início não tem contrato próprio: cada cartão usa as consultas do módulo dono. Tela: `P0 Main.dc.html` (protótipo inicial arquivado); a tela do adulto ainda não foi desenhada.
+O Início não tem contrato próprio: cada cartão usa as consultas do módulo dono, e as preferências do membro (dispensas e atalhos) usam `CMD-UpdateMyPreferences` e `QRY-GetMyPreferences` do serviço de identidade e família (ADR-0070, DEC-311). Tela: `Inicio` (`05-design/telas/3-aprovado/inicio/Inicio`, aprovada na rodada 07 r06) e, para a escolha dos atalhos, `NavegacaoPrincipal` (`personalizarAtalhos`, `atalhosLimite`).
 
 #### Primeiros passos (`primeiros-passos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 6/6 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
 
 #### Resumo do dia (`resumo-do-dia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | n/p | NI |
-| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | Inicio `inicio` | EA 26/26 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-001.md)) |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | QRY-ListPendingInvites, QRY-GetWeeklyMenu, CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-011 | ADR-0042, ADR-0070 | Inicio `inicio`, `avisoDispensado`, `nadaPendente` | EA 21/21 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-002.md)) |
+| RF-INI-RESUMO-003 | Próxima refeição da família | apps | QRY-GetWeeklyMenu | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `lancheDaNoite` | EA 27/27 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-003.md)) |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | QRY-GetWorkoutPlan | RNF-DESEMP-001 | ADR-0042 | Inicio `inicio`, `erroTreino` | EA 11/11 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-004.md)) |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 3/3 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-005.md)) |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | Inicio `inicio` | EA 4/4 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-006.md)) |
+| RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | Inicio `carregando`, `erroTreino`, `semConexao`, `acaoSemConexao` | EA 13/13 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-007.md)) |
+| RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | Inicio `inicio` (`?size=`) | EA 4/4 ([registro](../validacoes/07-inicio/resumo-do-dia/RF-INI-RESUMO-008.md)) |
 
 #### Atalhos (`atalhos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `comAtalhos` | EA 9/9 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-001.md)) |
+| RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | NavegacaoPrincipal `personalizarAtalhos`, `atalhosLimite` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-002.md)) |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `inicio`; NavegacaoPrincipal `personalizarAtalhos` | EA 8/8 ([registro](../validacoes/07-inicio/atalhos/RF-INI-ATALHO-003.md)) |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

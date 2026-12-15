@@ -1,8 +1,13 @@
 package com.myfamilypal.feature.family
 
+import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.test.core.app.ApplicationProvider
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -12,6 +17,8 @@ import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.performClick
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.designsystem.components.SKELETON_SHINE_TAG
+import com.myfamilypal.core.designsystem.components.SKELETON_STILL_TAG
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
@@ -97,14 +104,75 @@ class DataAndConnectionTest {
         assertEquals(0, count("Carregando"))
     }
 
+    /** The skeleton waits 300 ms before it shows (RN-APP-DADOS-007). */
+    private fun pastDelay() {
+        compose.mainClock.advanceTimeBy(400)
+        compose.waitForIdle()
+    }
+
+    private fun skeleton(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes()
+
     @Test
-    fun `(RF-APP-DADOS-001) C02 primeira vez sem nada guardado mostra o carregamento`() {
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the skeleton of the member list until the data arrives`() {
         val w = World()
         val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
         family(w, g)
-        assertTrue(count("Carregando") > 0 || compose.onAllNodesWithText("Marina", substring = true).fetchSemanticsNodes().isEmpty())
+        pastDelay()
+        val shown = skeleton(SKELETON_SHINE_TAG)
+        assertEquals(1, shown.size, "one skeleton, with the shine")
+        // Announced once, as one node: the shapes are out of the accessibility tree.
+        assertEquals("Carregando membros", shown.single().config[SemanticsProperties.ContentDescription].single())
+        assertEquals(LiveRegionMode.Polite, shown.single().config[SemanticsProperties.LiveRegion])
+        assertTrue(compose.onAllNodesWithText("Marina", substring = true).fetchSemanticsNodes().isEmpty())
         g.hold!!.complete(Unit)
         compose.waitForIdle()
+        assertTrue(count("Marina") > 0)
+        assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty(), "the skeleton leaves when the data arrives")
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - a failed first read leaves the skeleton for the error`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred(); networkDown = true }
+        family(w, g)
+        pastDelay()
+        assertEquals(1, skeleton(SKELETON_SHINE_TAG).size)
+        g.hold!!.complete(Unit)
+        compose.waitForIdle()
+        assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty())
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C03 Primeira vez com movimento reduzido - the skeleton stands still`() {
+        val resolver = ApplicationProvider.getApplicationContext<android.content.Context>().contentResolver
+        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        try {
+            val w = World()
+            val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+            family(w, g)
+            pastDelay()
+            assertEquals(1, skeleton(SKELETON_STILL_TAG).size, "still, without the shine")
+            assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty())
+            g.hold!!.complete(Unit)
+            compose.waitForIdle()
+        } finally {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        }
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C04 Carga rapida nao pisca - data within 300 ms shows the list without the skeleton`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { FamilyRoute(FamilyViewModel(FamilyUseCases(g), w.data)) } }
+        }
+        compose.mainClock.advanceTimeBy(250)
+        assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty())
+        g.hold!!.complete(Unit)
+        repeat(10) { compose.mainClock.advanceTimeBy(100) }
+        assertTrue(skeleton(SKELETON_SHINE_TAG).isEmpty(), "never drawn")
         assertTrue(count("Marina") > 0)
     }
 
@@ -148,6 +216,29 @@ class DataAndConnectionTest {
         compose.waitForIdle()
         assertTrue(count("Atualizado") > 0)
         compose.mainClock.autoAdvance = true
+    }
+
+    // cr01 CMP-003 (APP-P-10, DEC-415): online, a refresh that fails (server down, network without internet) keeps the
+    // list with the notice and the time, and is announced as a failure, never as "Atualizado".
+    @Test
+    fun `(RF-APP-DADOS-002) C04 a refresh that fails keeps the list, shows the notice and is not announced as done`() {
+        val w = World()
+        val g = Controlled(w.gateway)
+        val vm = family(w, g)
+        g.networkDown = true
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { vm.userRefresh() }
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
+        assertEquals(0, count("Atualizado"))
+        assertTrue(count("Não foi possível atualizar, mostrando dados de") > 0, "the failure notice with the time")
+        assertTrue(count("Marina") > 0, "the list stays on screen")
+        compose.mainClock.autoAdvance = true
+        g.networkDown = false
+        compose.runOnIdle { vm.userRefresh() }
+        compose.waitForIdle()
+        assertEquals(0, count("Não foi possível atualizar"))
+        assertEquals(false, vm.refreshFailed.value)
     }
 
     @Test

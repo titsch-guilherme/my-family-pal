@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-14-r19",
+  "gerado_em": "2026-12-14T18:19:14",
+  "exportado_em": "2026-12-14T22:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do projeto em 2026-12-14 23:22 UTC (\"Aprovado o r19\").",
+  "itens": {
+    "ART:catalogo-de-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "53b28a32575fdd27",
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "89436302932d65ac",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}

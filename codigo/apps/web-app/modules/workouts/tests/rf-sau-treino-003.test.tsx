@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-003 — Criar treino.
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { THEO } from '../src/adapters/outbound/fake-household.ts';
 import { copyTargets } from '../src/domain/members.ts';
@@ -41,6 +41,40 @@ describe('RF-SAU-TREINO-003', () => {
     await screen.findByText('Supino reto com barra');
     const bench = { exerciseId: 'barbell-bench-press', sets: [{}, {}, {}], restSeconds: 90, supersetGroup: null };
     await expect(fake.library.createWorkout('m-guilherme', { name: 'Sem alvo', exercises: [bench] as never })).rejects.toThrow('set-target-required');
+  });
+
+  it('[RF-SAU-TREINO-003] C01 as séries já ajustadas ficam ao voltar da biblioteca com mais um exercício', async () => {
+    // E2E journey 05 against dev (2026-12-14): adding a second exercise brought the first one back to the default sets.
+    const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20B');
+    fireEvent.click(await button('Ações de Supino reto com barra'));
+    fireEvent.click(await button(/Editar séries e descanso/));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Supino reto com barra · séries' }));
+    fireEvent.change(sheet.getByRole('textbox', { name: 'Repetições da série 1' }), { target: { value: '8' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
+    fireEvent.click(await screen.findByRole('link', { name: 'Adicionar exercício' }));
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'prancha' } });
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Escolher Prancha' }));
+    fireEvent.click(await button(/^Adicionar 1/));
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(newWorkouts(fake, 'Treino B')).toHaveLength(1));
+    const [bench, plank] = newWorkouts(fake, 'Treino B')[0]!.exercises;
+    expect(bench!.sets.map((x) => x.reps)).toEqual([8, 12, 12]);
+    expect(plank!.sets.map((x) => x.durationSeconds)).toEqual([60, 60, 60]);
+  });
+
+  it('[RF-SAU-TREINO-003] C04 as séries ajustadas no treino novo de um membro não aparecem no treino novo de outro', async () => {
+    // Review of PR 146: the draft of the new workout was one for the whole module.
+    await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Meu');
+    fireEvent.click(await button('Ações de Supino reto com barra'));
+    fireEvent.click(await button(/Editar séries e descanso/));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Supino reto com barra · séries' }));
+    fireEvent.change(sheet.getByRole('textbox', { name: 'Repetições da série 1' }), { target: { value: '8' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
+    expect((await screen.findByText('Supino reto com barra')).closest('li')!.textContent).toContain('3 × 8, 12, 12');
+    cleanup();
+    await renderWorkouts(`/workouts/new?ex=barbell-bench-press&name=Dele&member=${THEO}`);
+    expect((await screen.findByText('Supino reto com barra')).closest('li')!.textContent).toContain('3 × 12');
+    expect(screen.getByText('Supino reto com barra').closest('li')!.textContent).not.toContain('8, 12, 12');
   });
 
   it('[RF-SAU-TREINO-003] C02 Exercício por duração', async () => {

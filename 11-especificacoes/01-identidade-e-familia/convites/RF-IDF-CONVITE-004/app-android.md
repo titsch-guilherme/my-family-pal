@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-004-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 682f214641688772
-atualizado: 2026-12-13
+base: 02b9c08161d513b2
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-CONVITE-004 · app-android — Abertura do link (app instalado ou não)
@@ -53,8 +53,21 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [AceitarConvite](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/README.md) | `carregando`, `valido`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` | compact, medium, expanded, large | [AceitarConvite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html) | 3-aprovado |
+| [AceitarConvite](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/README.md) | `carregando`, `valido`, `validoComSenha`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` | compact, medium, expanded, large | [AceitarConvite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html) | 3-aprovado |
 | [ConviteWeb](../../../../05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md) | `android`, `ios`, `indisponivel` | compact, medium, expanded, large | [ConviteWeb.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| AceitarConvite | compact | sem navegação | 1 | — | — | o próprio |
+| AceitarConvite | medium | sem navegação | 1 | — | — | o próprio |
+| AceitarConvite | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| AceitarConvite | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| ConviteWeb | compact | sem navegação | 1 | — | — | o próprio |
+| ConviteWeb | medium | sem navegação | 1 | — | — | o próprio |
+| ConviteWeb | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| ConviteWeb | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -116,6 +129,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-210** (2026-12-13): (DEC-152 a DEC-169 e DEC-192 a DEC-209 são de outras threads.) **`pronto` do 01 recortado ao "Sobre o app".** O `auditoria_dev.py pronto 01-identidade-e-familia` falha em bloqueios anteriores à DEC-053 que não são da capacidade (matriz dos 136 cenários do módulo, 63 estados fora do roteiro, dados de exemplo do 01 in… _(vigente (confirmada por Guilherme em 2026-12-13: escolhida num cartão de decisão; registro autorizado por ele em 2026-12-14 00:38 UTC))_
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -168,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` |
 | RN | `RN-IDF-CONVITE-018` | `4e2b9fc8e8eabb51` |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` |
-| Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` |
+| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` |
 | Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -200,3 +215,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/AceitarConvite` (d67a1e89→8e8304c3) |

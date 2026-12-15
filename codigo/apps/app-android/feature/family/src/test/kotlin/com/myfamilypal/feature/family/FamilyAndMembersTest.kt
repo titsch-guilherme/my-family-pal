@@ -7,6 +7,7 @@ import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
 import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Load
@@ -20,6 +21,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -51,6 +53,134 @@ class FamilyAndMembersTest {
         advanceUntilIdle()
         assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.first())
         assertNotNull(w.state.users.getValue("u-casey").familyId)
+    }
+
+    // E2E journey 01 against dev (2026-12-14): the account was created, the read model took 9.5 s to have it, and
+    // "Criar sua família" sent the person back to the terms without a word.
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 conta recem-criada que a leitura ainda nao tem, criar familia espera em vez de voltar aos termos`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        com.myfamilypal.core.common.NewAccount.awaitingRead = true // the terms were accepted in this run
+        com.myfamilypal.core.common.NewAccount.userId = w.session.session.value?.userId
+        var behind = 3
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = if (behind-- > 0) MfpResult.Success(null) else w.gateway.getMyContext()
+        }
+        val vm = CreateFamilyViewModel(FamilyUseCases(lagging), w.session)
+        val effects = effectsOf(vm)
+        runCurrent()
+        assertIs<Load.Loading>(vm.state.value)
+        advanceUntilIdle()
+        assertEquals("Casey", FamilyRules.firstName(assertIs<Load.Ready<CreateFamilyViewModel.Content>>(vm.state.value).value.displayName))
+        assertTrue(effects.isEmpty())
+        assertFalse(com.myfamilypal.core.common.NewAccount.awaitingRead)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 se a conta nao aparece depois das esperas, criar familia mostra a falha e nao volta aos termos`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        com.myfamilypal.core.common.NewAccount.awaitingRead = true // the terms were accepted in this run
+        com.myfamilypal.core.common.NewAccount.userId = w.session.session.value?.userId
+        var reads = 0
+        val never = object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = MfpResult.Success(null).also { reads += 1 }
+        }
+        val vm = CreateFamilyViewModel(FamilyUseCases(never), w.session)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        assertIs<Load.Failed>(vm.state.value)
+        assertEquals(1 + FamilyBaseViewModel.SETTLE_DELAYS_MS.size, reads)
+        assertTrue(effects.none { it == FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true) })
+    }
+
+    // Review of PR 219: the mark outlived the session, and whoever signed in next on the device saw the failed load
+    // instead of the terms.
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 outra pessoa que entra depois no mesmo aparelho, sem conta, vai para os termos`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        com.myfamilypal.core.common.NewAccount.awaitingRead = true
+        com.myfamilypal.core.common.NewAccount.userId = "someone-else"
+        val none = object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = MfpResult.Success(null)
+        }
+        val vm = CreateFamilyViewModel(FamilyUseCases(none), w.session)
+        val effects = effectsOf(vm)
+        runCurrent()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true), effects.single())
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-001) sem conta e sem ter acabado de aceitar os termos, criar familia vai para os termos`() = runTest(main.dispatcher) {
+        val w = World("u-casey")
+        val none = object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = MfpResult.Success(null)
+        }
+        val vm = CreateFamilyViewModel(FamilyUseCases(none), w.session)
+        val effects = effectsOf(vm)
+        runCurrent()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true), effects.single())
+    }
+
+    // E2E journey 03 against dev (2026-12-14): "Remover papel" right after "Tornar administrador". The first read after
+    // the second command brought the list with the first one and the profile still without the second; "something
+    // changed" was true, the reads stopped and the profile kept "Administrador" until the person left the screen.
+    @Test
+    fun `(RF-IDF-FAMILIA-005) C01 o papel e lido de novo ate a leitura trazer o efeito do proprio comando`() = runTest(main.dispatcher) {
+        val w = World()
+        val staleList = (w.gateway.listMembers("f-1") as MfpResult.Success).value
+        var listBehind = true
+        var demotionHeld = false
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = if (listBehind) MfpResult.Success(staleList) else w.gateway.listMembers(familyId)
+            override suspend fun changeMemberRole(familyId: String, memberId: String, role: MemberRole): MfpResult<Unit> =
+                if (role == MemberRole.Member) MfpResult.Success(Unit).also { demotionHeld = true } else w.gateway.changeMemberRole(familyId, memberId, role)
+        }
+        val vm = MemberViewModel(FamilyUseCases(lagging), w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.changeRole(MemberRole.Admin)
+        advanceUntilIdle()
+        assertEquals(MemberRole.Admin, content(vm).member.role)
+        assertEquals(MemberRole.Member, content(vm).data.members.first { it.memberId == "m-marina1" }.role) // the list is still behind
+        listBehind = false
+        vm.changeRole(MemberRole.Member)
+        runCurrent()
+        assertTrue(demotionHeld)
+        assertEquals(MemberRole.Admin, content(vm).member.role) // the read came before the projection
+        w.gateway.changeMemberRole("f-1", "m-marina1", MemberRole.Member) // the projection catches up
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(MemberRole.Member, content(vm).member.role)
+    }
+
+    // Same journey, run 3: a member promoted and then removed stayed on the list, now as administrator.
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 de volta a lista, ela espera o membro removido sair e nao para na mudanca do comando anterior`() = runTest(main.dispatcher) {
+        val w = World()
+        var removalHeld = false
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun removeMember(familyId: String, memberId: String): MfpResult<Unit> = MfpResult.Success(Unit).also { removalHeld = true }
+        }
+        val useCases = FamilyUseCases(lagging)
+        val list = FamilyViewModel(useCases, w.data)
+        advanceUntilIdle()
+        assertEquals(MemberRole.Member, ready(list).members.first { it.memberId == "m-marina1" }.role)
+        val profile = MemberViewModel(useCases, w.session, w.data)
+        profile.load("m-marina1")
+        advanceUntilIdle()
+        profile.changeRole(MemberRole.Admin)
+        advanceUntilIdle()
+        profile.remove()
+        advanceUntilIdle()
+        assertTrue(removalHeld)
+        list.refreshOnReturn()
+        runCurrent()
+        // The read brought the promotion (the list changed) and not the removal yet.
+        assertEquals(MemberRole.Admin, ready(list).members.first { it.memberId == "m-marina1" }.role)
+        w.gateway.removeMember("f-1", "m-marina1") // the projection catches up
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertTrue(ready(list).members.none { it.memberId == "m-marina1" })
     }
 
     @Test
@@ -365,6 +495,68 @@ class FamilyAndMembersTest {
         runCurrent()
         assertEquals("Mari", content(vm).member.displayName)
         assertEquals("Mari", content(vm).data.members.first { it.memberId == "m-marina1" }.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C01 a leitura atrasada não traz o nome antigo de volta, e a projeção em dia fica`() = runTest(main.dispatcher) {
+        // DEC-372 brought to Android (review of PR 141 and PR 146): backoff with confirmation, no fixed wait. The
+        // projection takes 5 s here, longer than the old single wait of 3 s, which brought the old name back.
+        val w = World("u-marina")
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val vm = MemberViewModel(FamilyUseCases(lagging), w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.rename("Mari") {}
+        runCurrent()
+        advanceTimeBy(1_001) // first new read: still the old name
+        runCurrent()
+        assertEquals("Mari", content(vm).member.displayName)
+        advanceTimeBy(2_000) // second: still behind
+        runCurrent()
+        assertEquals("Mari", content(vm).member.displayName)
+        assertEquals("Mari", content(vm).data.members.first { it.memberId == "m-marina1" }.displayName)
+        w.gateway.updateMemberProfile("f-1", "m-marina1", "Mari T.") // the projection catches up, as the service keeps it
+        advanceTimeBy(4_000)
+        runCurrent()
+        assertEquals("Mari T.", content(vm).member.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C01 com a projeção em dia, uma leitura só depois do comando`() = runTest(main.dispatcher) {
+        val w = World()
+        var reads = 0
+        val counting = object : FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = w.gateway.listMembers(familyId).also { reads += 1 }
+        }
+        val vm = FamilyViewModel(FamilyUseCases(counting), w.data)
+        advanceUntilIdle()
+        val opened = reads
+        vm.rename("Casa nova") {}
+        advanceUntilIdle()
+        assertEquals(opened + 1, reads)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C01 com a projeção atrasada, lê de novo em 1, 2, 4 e 8 s e para`() = runTest(main.dispatcher) {
+        val w = World()
+        var reads = 0
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun listMembers(familyId: String) = w.gateway.listMembers(familyId).also { reads += 1 }
+            override suspend fun renameFamily(familyId: String, name: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val vm = FamilyViewModel(FamilyUseCases(lagging), w.data)
+        advanceUntilIdle()
+        val opened = reads
+        vm.rename("Casa nova") {}
+        runCurrent()
+        assertEquals(opened + 1, reads)
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(opened + 2, reads)
+        advanceUntilIdle()
+        assertEquals(opened + 1 + com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.SETTLE_DELAYS_MS.size, reads)
     }
 
     @Test

@@ -1,0 +1,198 @@
+---
+id: ESP-RF-APP-DADOS-006-app-ios
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: thread lote 1 (PR 233)
+rf: RF-APP-DADOS-006
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
+afeta: [app-ios]
+base: c0af4b0f6c9ea252
+atualizado: 2026-12-14
+---
+
+# RF-APP-DADOS-006 · app-ios — Voltar de uma criação atualiza a tela de origem
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-APP-DADOS-006](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario/README.md#rf-app-dados-006--voltar-de-uma-criação-atualiza-a-tela-de-origem) · capacidade `dados-e-conexao` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro, quero que a tela de onde saí para criar algo já mostre o que criei quando eu voltar, para não achar que a criação falhou.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r11 (2026-12-14) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | DadosEConexao |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureDados-e-conexao` em `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureDados-e-conexao/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) | `guardado`, `atualizando`, `primeiraVez`, `voltouDaCriacao`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` | compact, medium, expanded, large | [DadosEConexao.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| DadosEConexao | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
+| DadosEConexao | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+
+- DadosEConexao: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-ios.md](../../../00-design-system/Skeleton/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| DadosEConexao | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| DadosEConexao | `mfp-avatar` | `tone-` | `MfpAvatar` | ✓ |
+| DadosEConexao | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| DadosEConexao | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| DadosEConexao | `mfp-button` | `lg`, `primary` | `MfpButton` | ✓ |
+| DadosEConexao | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| DadosEConexao | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| DadosEConexao | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| DadosEConexao | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| DadosEConexao | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
+| DadosEConexao | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| DadosEConexao | `mfp-spinner` | — | `MfpSpinner` | falta |
+| DadosEConexao | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| DadosEConexao | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- DadosEConexao: `.data-pull`: padding 4px 0 0
+- DadosEConexao: `.data-pull__puck`: width 40px · height 40px · border-radius 999px
+- DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
+- DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e…
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-170** (2026-12-13): Fechamento visual do módulo 01 depois da rodada r14 (protótipos Familia e FamiliaAdaptativa). (1) **Causa corrigida no código, não exceção:** a faixa de 4 dp do indicador discreto de atualização (DadosEConexao) ocupava espaço acima de toda tela de dados no Android e no iOS e empurrava o conteúdo 4 dp para baixo; ago…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-APP-DADOS-008` | **Criação reflete na origem:** quando uma ação de criar, editar ou excluir é confirmada pelo serviço, o app atualiza na hora os dados guardados das telas que mostram aquele item (lista, detalhe, contagens do Início), com o que acabou de salvar, e marca essas telas para buscar de novo em segundo plano quando voltarem a aparecer. Voltar sem confirmar nada não busca de novo. Se a leitura do serviço ainda não tem o item (projeção atrasada, `minVersion` do CQRS), o item salvo continua visível até a leitura alcançar. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-DISP-007](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0042](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
+|---|---|---|---|
+| C01 Criar e voltar | cobre | Unitário, Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados006Tests.swift` |
+| C02 A lista já tinha itens | cobre | Unitário, Mockado, Screenshot | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados006Tests.swift` |
+| C03 Voltar sem criar | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados006Tests.swift` |
+| C04 O serviço ainda não mostra o item novo | cobre | Unitário, Mockado | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados006Tests.swift` |
+| C05 Criação feita por outro caminho | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Dados-e-conexao/Tests/MFPFeatureDados-e-conexaoTests/RfAppDados006Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-006] <título do cenário>`, para `grep -r RF-APP-DADOS-006 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** [RF-APP-DADOS-006.md](../../../../06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-APP-DADOS-006 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 00-compartilhado --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-APP-DADOS-006` | `18f068849a68dfe2` |
+| Cenário | `A lista já tinha itens` | `c28a525382e32425` |
+| Cenário | `Criar e voltar` | `2b096f65bc8b101b` |
+| Cenário | `Criação feita por outro caminho` | `ba058a640fe947a8` |
+| Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` |
+| Cenário | `Voltar sem criar` | `b9a30ebba00dbbe1` |
+| RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` |
+| Tela | `compartilhado/DadosEConexao` | `6e40de8fe6813090` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `Skeleton` | `c8647067f71a50b5` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-14 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | status a fazer → implementada | thread lote 1 (PR 233) |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `ProgressBar` (novo); Componente `Skeleton` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/DadosEConexao` (novo) |
+| 2026-12-14 | status a atualizar → implementada | thread lote 1 (PR 233) |

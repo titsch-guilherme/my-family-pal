@@ -30,7 +30,18 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var sessionProvider: SessionProvider
 
+    /** Work of the feature modules that follows the session (destination badges, CMP-007 of cr01). */
+    @Inject lateinit var sessionObservers: Set<@JvmSuppressWildcards com.myfamilypal.core.navigation.SessionObserver>
+
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
+
+    @Inject lateinit var memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore
+
+    @Inject lateinit var preferencesSync: com.myfamilypal.app.preferences.MemberPreferencesSync
+
+    @Inject lateinit var sessionDataCleanup: com.myfamilypal.app.session.SessionDataCleanup
+
+    @Inject lateinit var pendingWork: com.myfamilypal.app.session.PendingWorkSync
 
     /** Destinos da variante (ADR-0051). */
     @Inject lateinit var availableDestinations: AvailableDestinations
@@ -50,6 +61,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
+            // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
+            androidx.compose.runtime.LaunchedEffect(session?.userId) {
+                preferencesSync.onSession(session?.userId)
+                // What the device kept belongs to the account signed in (cr01 CMP-001); then what waited is sent.
+                sessionDataCleanup.onSession(session?.userId)
+                sessionObservers.forEach { it.onSession(session != null) }
+                if (session != null) pendingWork.poke()
+            }
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
@@ -57,12 +76,19 @@ class MainActivity : ComponentActivity() {
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
                     navigationOrderStore = navigationOrderStore,
+                    memberPreferences = memberPreferences,
                     available = availableDestinations,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
                 )
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Back in front: send the workouts saved without a connection (cr01 SAU-003).
+        if (sessionProvider.session.value != null) pendingWork.poke()
     }
 
     override fun onNewIntent(intent: Intent) {

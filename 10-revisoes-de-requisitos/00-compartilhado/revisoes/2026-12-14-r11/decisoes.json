@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-14-r11",
+  "gerado_em": "2026-12-14T16:54:47",
+  "exportado_em": "2026-12-14T22:01:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-14 22:01 UTC (\"r11 ok r15 ok\", resposta do responsável à mensagem do coordenador sobre os lotes 1 e 2 do primeiro round de melhorias).",
+  "itens": {
+    "RF:RF-APP-DADOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f8d657a55b036ada",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho"
+    },
+    "RF:RF-APP-DADOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6cab35f5602f6cd",
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-006",
+      "titulo": "Voltar de uma criação atualiza a tela de origem"
+    },
+    "CAP:dados-e-conexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ef765ad75bb2b29",
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao"
+    },
+    "CT:RF-APP-DADOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "914312fb2d4917c5",
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-001 · casos de teste",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho"
+    },
+    "CT:RF-APP-DADOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc494fc64b535f50",
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-006 · casos de teste",
+      "titulo": "Voltar de uma criação atualiza a tela de origem"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "814a2beba54266dc",
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão"
+    },
+    "COMP:Skeleton": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c8647067f71a50b5",
+      "tipo": "COMP",
+      "id": "Skeleton",
+      "titulo": "Skeleton (esqueleto com brilho)"
+    }
+  }
+}

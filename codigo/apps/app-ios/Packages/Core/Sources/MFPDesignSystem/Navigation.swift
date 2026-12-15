@@ -401,6 +401,10 @@ extension MfpGlyph {
     public static let more = "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
     public static let arrowUp = "M12 19V5M5 12l7-7 7 7"
     public static let arrowDown = "M12 5v14M19 12l-7 7-7-7"
+    /// "Atualizar" (DadosEConexao; Início from 600 pt).
+    public static let refresh = "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"
+    /// Medidas (Home shortcut of the Measurements section).
+    public static let measurements = "M4 17 17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2"
 }
 
 public extension MfpNavRail {
@@ -412,4 +416,27 @@ public extension MfpNavRail {
 /// que se centra na janela inteira (como o snackbar do protótipo) saber o deslocamento.
 public extension EnvironmentValues {
     @Entry var mfpLeadingNavigationWidth: CGFloat = 0
+}
+
+/// Toques no destino atual (RF-APP-NAV-003, APP-P-01): o app informa a contagem do destino de cada tela. A rolagem da
+/// raiz volta ao topo (`mfpScrollsToTopOnReselect`) e, onde a feature tem pilha própria, ela volta à raiz.
+public extension EnvironmentValues {
+    @Entry var mfpReselections: Int = 0
+}
+
+public extension View {
+    /// Rola esta rolagem ao topo quando o membro toca no destino atual (RN-APP-NAV-005). Só reage a toques depois de
+    /// montada: uma tela que aparece já começa no topo.
+    func mfpScrollsToTopOnReselect() -> some View { modifier(ScrollsToTopOnReselect()) }
+}
+
+private struct ScrollsToTopOnReselect: ViewModifier {
+    @Environment(\.mfpReselections) private var reselections
+    @State private var position = ScrollPosition(edge: .top)
+
+    func body(content: Content) -> some View {
+        content
+            .scrollPosition($position)
+            .onChange(of: reselections) { _, _ in withAnimation { position.scrollTo(edge: .top) } }
+    }
 }

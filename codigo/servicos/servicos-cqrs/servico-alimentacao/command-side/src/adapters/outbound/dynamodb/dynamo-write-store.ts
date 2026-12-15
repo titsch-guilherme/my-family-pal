@@ -94,16 +94,18 @@ export class DynamoWriteStore implements WriteStore {
     }
     const stateCount = transactItems.length;
     for (const event of commit.events) transactItems.push({ Put: { TableName, Item: toOutboxItem(toCloudEvent(event, commit.meta), now) } });
-    transactItems.push({
-      Put: {
-        TableName,
-        Item: idempotencyItem(commit.idempotency),
-        // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
-        ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
-        ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
-      },
-    });
-    const idempotencyIndex = transactItems.length - 1;
+    if (commit.idempotency) {
+      transactItems.push({
+        Put: {
+          TableName,
+          Item: idempotencyItem(commit.idempotency),
+          // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
+          ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+          ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
+        },
+      });
+    }
+    const idempotencyIndex = commit.idempotency ? transactItems.length - 1 : -1;
     try {
       await this.#client.send(new TransactWriteCommand({ TransactItems: transactItems }));
     } catch (error) {
@@ -111,6 +113,10 @@ export class DynamoWriteStore implements WriteStore {
         const reasons = error.CancellationReasons ?? [];
         if (reasons[idempotencyIndex]?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
         if (reasons.slice(0, stateCount).some((r) => r.Code === 'ConditionalCheckFailed')) throw new ConcurrentUpdateError();
+        // Two transactions on the same item at the same moment: DynamoDB cancels one with `TransactionConflict` and no
+        // condition failed. It is a concurrent change like any other, retried on fresh state and 409 in the end (it was
+        // an unhandled 500; DEC-335, as DEC-385 for health and identity).
+        if (reasons.some((r) => r?.Code === 'TransactionConflict')) throw new ConcurrentUpdateError();
       }
       throw error;
     }

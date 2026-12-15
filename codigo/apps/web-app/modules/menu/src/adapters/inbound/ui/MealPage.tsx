@@ -1,7 +1,7 @@
 // Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
 // member's serving, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010 and RF-ALI-RESTRICAO-004 C04.
 
-import { ActionDock, Banner, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -9,15 +9,15 @@ import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, kcalText, mealInText, mealName, restrictionName, servingText, weekdayInText } from './format.ts';
-import { ClearIcon, CopyIcon, SearchIcon, SwapIcon } from './icons.tsx';
+import { allergenName, dayLong, dietName, kcalText, mealInText, mealName, memberName, restrictionName, servingText, weekdayInText } from './format.ts';
+import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
 import { useMenuAction, useMenuContext, useRecipeInfo, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
 /** RN-ALI-RESTRICAO-006: "Contém leite: atenção à intolerância à lactose de Guilherme", per member who eats the meal. */
-export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions: ReadonlyArray<MemberRestrictions>, context: MenuContext): string[] {
+export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions: ReadonlyArray<MemberRestrictions>, context: MenuContext, diets = true): string[] {
   if (!recipe) return [];
   const out: string[] = [];
   for (const r of restrictions) {
@@ -26,9 +26,9 @@ export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions
       const restriction = RESTRICTIONS.find((x) => r.restrictions.includes(x.id) && (x.allergens as readonly string[]).includes(allergen));
       const sources = recipe.allergenSources?.[allergen];
       const what = sources?.length ? `${allergenName(allergen)} (${sources.join(', ')})` : allergenName(allergen);
-      out.push(t.nutrition.restrictionWarning(what, restriction ? restrictionName(restriction.id) : allergenName(allergen), name));
+      out.push(`${t.nutrition.restrictionWarning(what, restriction ? restrictionName(restriction.id) : allergenName(allergen), name)}.`);
     }
-    if (r.diet && recipe.notForDiets.includes(r.diet)) out.push(t.diary.dietWarning(dietName(r.diet), name));
+    if (diets && r.diet && recipe.notForDiets.includes(r.diet)) out.push(t.diary.dietWarning(dietName(r.diet), name));
   }
   return out;
 }
@@ -86,6 +86,10 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
 
   const save = async () => {
     if (invalid) return;
+    if (changed.length === 0 && recipeId === meal.recipeId) {
+      void navigate(back);
+      return;
+    }
     const done = await action.run(() =>
       gateway.updateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal, ...(recipeId !== meal.recipeId ? { recipeId } : {}), ...(changed.length ? { servings: changed } : {}) }),
     );
@@ -121,7 +125,9 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
     if (reasons.length > 0) setConfirm({ recipe: r, reasons });
     else setRecipeId(r.recipeId);
   };
-  const warnings = restrictionWarnings(recipe.data, restrictions.data ?? [], context);
+  // The page shows the allergen conflicts, as the recipe detail (prototype Cardapio, `refeicao`); a diet conflict is
+  // asked when the recipe is swapped in (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04).
+  const warnings = restrictionWarnings(recipe.data, restrictions.data ?? [], context, false);
   return (
     <Screen
       centered
@@ -129,55 +135,59 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       topBar={<MenuBar title={t.menu.adjustMeal} back={back} />}
       dock={
         <ActionDock>
-          <Button block busy={action.busy} disabled={invalid || (changed.length === 0 && recipeId === meal.recipeId)} onClick={() => void save()}>
-            {t.menu.save}
-          </Button>
+          <div className="mfp-nutri-dock">
+            <Button busy={action.busy} disabled={invalid} onClick={() => void save()}>
+              {t.menu.save}
+            </Button>
+          </div>
         </ActionDock>
       }
     >
-      <p className="mfp-nutri-note">{`${dayLong(meal.date)} · ${mealName(meal.meal)}`}</p>
-      {action.error ? (
-        <Banner tone="danger" role="alert">
-          {commandErrorText(action.error)}
-        </Banner>
-      ) : null}
-      <FamilyMealCard meal={shown} context={context} />
-      {warnings.map((w) => (
-        <Banner key={w} tone="warning">
-          {w}
-        </Banner>
-      ))}
-      <section className="mfp-nutri-panel" aria-label={t.menu.servings}>
-        <h2>{t.menu.servings}</h2>
-        <div className="mfp-nutri-fields">
-          {context.members.map((m) => {
-            const manual = meal.servings.find((s) => s.memberId === m.memberId)?.manual;
-            return (
-              <Field
-                key={m.memberId}
-                label={m.displayName}
-                inputMode="decimal"
-                value={texts[m.memberId] ?? ''}
-                help={manual ? t.menu.manualServing : undefined}
-                error={parsed[m.memberId] === null ? t.menu.servingsHint : undefined}
-                onChange={(e) => setTexts((s) => ({ ...s, [m.memberId]: e.target.value }))}
-              />
-            );
-          })}
-        </div>
-        <p className="mfp-nutri-note">{t.menu.servingsHint}</p>
-      </section>
-      <ul className="mfp-list">
-        <li>
-          <ListItem as="button" leading={<SwapIcon />} title={t.menu.swapRecipe} onClick={() => setSheet('swap')} />
-        </li>
-        <li>
-          <ListItem as="button" leading={<CopyIcon />} title={t.menu.repeatOtherDays} onClick={() => setSheet('repeat')} />
-        </li>
-        <li>
-          <ListItem as="button" leading={<ClearIcon />} title={t.menu.leaveEmpty} onClick={() => void clear()} />
-        </li>
-      </ul>
+      <div className="mfp-nutri-stack">
+        <p className="mfp-nutri-note">{`${dayLong(meal.date)} · ${mealName(meal.meal)}`}</p>
+        {action.error ? (
+          <Banner tone="danger" role="alert">
+            {commandErrorText(action.error)}
+          </Banner>
+        ) : null}
+        <FamilyMealCard meal={shown} context={context} />
+        {warnings.map((w) => (
+          <Banner key={w} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
+            {w}
+          </Banner>
+        ))}
+        <section className="mfp-nutri-panel" aria-label={t.menu.servings}>
+          <h2>{t.menu.servings}</h2>
+          <div className="mfp-nutri-fields">
+            {context.members.map((m) => {
+              const manual = meal.servings.find((s) => s.memberId === m.memberId)?.manual;
+              return (
+                <Field
+                  key={m.memberId}
+                  label={memberName(context.members, m.memberId, context.memberId)}
+                  inputMode="decimal"
+                  value={texts[m.memberId] ?? ''}
+                  help={manual ? t.menu.manualServing : undefined}
+                  error={parsed[m.memberId] === null ? t.menu.servingsHint : undefined}
+                  onChange={(e) => setTexts((s) => ({ ...s, [m.memberId]: e.target.value }))}
+                />
+              );
+            })}
+          </div>
+          <p className="mfp-nutri-note">{t.menu.servingsHint}</p>
+        </section>
+        <ul className="mfp-list">
+          <li>
+            <ListItem as="button" title={t.menu.swapRecipe} onClick={() => setSheet('swap')} />
+          </li>
+          <li>
+            <ListItem as="button" title={t.menu.repeatOtherDays} onClick={() => setSheet('repeat')} />
+          </li>
+          <li>
+            <ListItem as="button" title={t.menu.leaveEmpty} onClick={() => void clear()} />
+          </li>
+        </ul>
+      </div>
       <SwapSheet
         open={sheet === 'swap'}
         meal={meal.meal}
@@ -236,9 +246,9 @@ function SwapSheet(props: { readonly open: boolean; readonly meal: Meal; readonl
   );
 }
 
-/** "Repetir o almoço de terça em": the other days of the week from today on (RF-ALI-CARDAPIO-010). */
+/** "Repetir o almoço de terça em": the other days of the week (RF-ALI-CARDAPIO-010; the week is not over yet). */
 function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: string; readonly busy: boolean; readonly onClose: () => void; readonly onRepeat: (dates: string[]) => void }) {
-  const days = weekDays(mondayOf(props.meal.date)).filter((d) => d !== props.meal.date && d >= props.today);
+  const days = weekDays(mondayOf(props.meal.date)).filter((d) => d !== props.meal.date);
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (d: string) => setPicked((p) => (p.includes(d) ? p.filter((x) => x !== d) : [...p, d].sort()));
   return (
@@ -247,15 +257,15 @@ function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: strin
       title={t.menu.repeatMealIn(mealInText(props.meal.meal), weekdayInText(props.meal.date))}
       onClose={props.onClose}
       closeLabel={t.common.close}
-      actions={
-        <Button block busy={props.busy} disabled={picked.length === 0} onClick={() => props.onRepeat(picked)}>
-          {(picked.length === 1 ? t.menu.repeatInDays : t.menu.repeatInDaysPlural)(String(Math.max(1, picked.length)))}
-        </Button>
-      }
     >
-      {days.map((d) => (
-        <Checkbox key={d} label={dayLong(d)} checked={picked.includes(d)} onChange={() => toggle(d)} />
-      ))}
+      <div className="mfp-nutri-sheet-body">
+        {days.map((d) => (
+          <Checkbox key={d} label={dayLong(d)} checked={picked.includes(d)} onChange={() => toggle(d)} />
+        ))}
+        <Button block busy={props.busy} disabled={picked.length === 0} onClick={() => props.onRepeat(picked)}>
+          {(picked.length <= 1 ? t.menu.repeatInDays : t.menu.repeatInDaysPlural)(String(Math.max(1, picked.length)))}
+        </Button>
+      </div>
     </Sheet>
   );
 }

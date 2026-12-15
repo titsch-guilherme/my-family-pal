@@ -19,9 +19,9 @@
   },
   "x-assistant": {
     "exposed": true,
-    "tool": "set_workout_plan | set_workout_schedule",
+    "tool": "set_workout_plan",
     "confirmation": "none",
-    "description": "Cria ou altera o plano de treino do membro e o torna o plano ativo (no máximo um ativo; os outros ficam inativos e podem ser reativados com `planId`)."
+    "description": "Cria ou altera o plano de treino do membro e o torna o plano ativo (no máximo um ativo; os outros ficam inativos e podem ser reativados com `planId`). Também serve para \"montar a agenda\" ou \"o cronograma\" de treinos."
   },
   "type": "object",
   "additionalProperties": false,

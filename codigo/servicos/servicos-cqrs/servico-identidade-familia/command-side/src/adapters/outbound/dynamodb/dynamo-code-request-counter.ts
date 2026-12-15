@@ -1,4 +1,4 @@
-import { UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { GetCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { CodeRequestCounter } from '../../../ports/password-accounts.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
@@ -26,5 +26,12 @@ export class DynamoCodeRequestCounter implements CodeRequestCounter {
       }),
     )) as { Attributes?: { hits?: number } };
     return result.Attributes?.hits ?? 1;
+  }
+
+  async count(key: string, windowStart: Date): Promise<number> {
+    const result = (await this.#client.send(
+      new GetCommand({ TableName: this.#tableName, Key: { PK: `CODELIMIT#${key}#${windowStart.getTime()}`, SK: 'CODELIMIT' }, ConsistentRead: true }),
+    )) as { Item?: { hits?: number } };
+    return result.Item?.hits ?? 0;
   }
 }

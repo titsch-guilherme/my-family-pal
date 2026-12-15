@@ -18,8 +18,6 @@
 .data-pull { display: flex; justify-content: center; padding: 4px 0 0; }
 .data-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
 .data-progress-slot { min-height: 4px; margin: 0 16px; }
-.data-skeleton { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
-.data-skeleton__row { height: 56px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); }
 .data-scrolled .data-intro { display: none; }
 .data-scrolled .mfp-list { margin-top: -40px; }
 </style>
@@ -80,8 +78,8 @@
           </section>
         </sc-if>
         <sc-if value="{{isFirstLoad}}">
-          <div class="data-skeleton" aria-hidden="true">
-            <div class="data-skeleton__row"></div><div class="data-skeleton__row"></div><div class="data-skeleton__row"></div><div class="data-skeleton__row"></div>
+          <div class="mfp-skeleton" role="status" aria-label="Carregando membros">
+            <div class="mfp-skeleton__row" aria-hidden="true"><span class="mfp-skeleton__shape mfp-skeleton__shape--circle"></span><span class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text-sm"></span></span><span class="mfp-skeleton__shape mfp-skeleton__shape--chip"></span></div><div class="mfp-skeleton__row" aria-hidden="true"><span class="mfp-skeleton__shape mfp-skeleton__shape--circle"></span><span class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text-sm"></span></span><span class="mfp-skeleton__shape mfp-skeleton__shape--chip"></span></div><div class="mfp-skeleton__row" aria-hidden="true"><span class="mfp-skeleton__shape mfp-skeleton__shape--circle"></span><span class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text-sm"></span></span><span class="mfp-skeleton__shape mfp-skeleton__shape--chip"></span></div><div class="mfp-skeleton__row" aria-hidden="true"><span class="mfp-skeleton__shape mfp-skeleton__shape--circle"></span><span class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text-sm"></span></span><span class="mfp-skeleton__shape mfp-skeleton__shape--chip"></span></div><div class="mfp-skeleton__row" aria-hidden="true"><span class="mfp-skeleton__shape mfp-skeleton__shape--circle"></span><span class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text-sm"></span></span><span class="mfp-skeleton__shape mfp-skeleton__shape--chip"></span></div>
           </div>
         </sc-if>
         <sc-if value="{{hasList}}">
@@ -160,7 +158,8 @@ class Component extends DCLogic {
     const defs = [
       ['guardado', 'Abre na hora com o que está guardado (com conexão)'],
       ['atualizando', 'Atualizando em segundo plano: só o indicador no topo'],
-      ['primeiraVez', 'Primeira vez no aparelho: carregando'],
+      ['primeiraVez', 'Primeira vez no aparelho: esqueleto com brilho'],
+      ['voltouDaCriacao', 'Voltou de Adicionar membro: a Bia já está na lista'],
       ['puxando', 'Puxar para atualizar (indicador no topo da lista)'],
       ['meioDaLista', 'Rolou até o meio: arrastar só rola'],
       ['atualizado', 'Atualização concluída (leitor de tela ouve "Atualizado")'],
@@ -190,6 +189,8 @@ class Component extends DCLogic {
       { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
     ];
+    // RF-APP-DADOS-006: de volta de Adicionar membro, a Bia já aparece no lugar dela, sem esqueleto nem estado vazio
+    if (state === 'voltouDaCriacao') members.splice(1, 0, { init: 'B', avatar: av(1), name: 'Bia', meta: 'Convite compartilhado · aguardando', ...wait });
 
     const offline = ['semConexao', 'puxarSemConexao', 'acaoIndisponivel'].includes(state);
     const isFirstLoad = state === 'primeiraVez';
@@ -210,9 +211,9 @@ class Component extends DCLogic {
       tabs, members, savedAt,
       offline: offline ? 'true' : 'false',
       showOfflineBanner: offline,
-      refreshBusy: (state === 'atualizando' || isPulling || isFirstLoad) ? 'true' : 'false',
+      refreshBusy: (state === 'atualizando' || state === 'voltouDaCriacao' || isPulling || isFirstLoad) ? 'true' : 'false',
       showRefreshButton: wide,
-      showProgress: state === 'atualizando' || isFirstLoad || (isPulling && wide),
+      showProgress: state === 'atualizando' || state === 'voltouDaCriacao' || (isPulling && wide),
       progressLabel: isFirstLoad ? 'Carregando membros' : 'Atualizando',
       isPulling: isPulling && !wide,
       isFirstLoad,

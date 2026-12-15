@@ -1,0 +1,27 @@
+{
+  "body": {
+    "memberId": "guilherme",
+    "sessionId": "S-FIXTURE-ANDROID",
+    "workoutId": null,
+    "startedAt": "2026-12-08T10:00:00Z",
+    "finishedAt": "2026-12-08T10:40:00Z",
+    "exercises": [
+      {
+        "exerciseId": "barbell-bench-press",
+        "sets": [
+          { "setIndex": 0, "reps": 10, "loadKg": 60, "completedAt": "2026-12-08T10:05:00Z" },
+          { "setIndex": 2, "reps": 8, "loadKg": 62.5, "completedAt": "2026-12-08T10:12:00Z" }
+        ],
+        "restSeconds": 90
+      },
+      {
+        "exerciseId": "plank",
+        "sets": [
+          { "setIndex": 0, "durationSeconds": 45, "completedAt": "2026-12-08T10:20:00Z" }
+        ],
+        "restSeconds": 60
+      }
+    ]
+  },
+  "expect": { "setCount": 3 }
+}

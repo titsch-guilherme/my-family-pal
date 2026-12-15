@@ -24,6 +24,8 @@ public struct MyContextDTO: Codable, Equatable, Sendable {
     public let termsAcceptedVersion: String?
     /// When the accepted version was accepted (ISO 8601), for "Sobre o app" (RF-IDF-SOBRE-003).
     public let termsAcceptedAt: String?
+    /// Version in force on the service (RN-IDF-AUTH-011, cr01 IDF-003); absent from older services.
+    public let currentTermsVersion: String?
 }
 
 public struct FamilyDTO: Codable, Equatable, Sendable {
@@ -105,6 +107,8 @@ public enum FamilyContracts {
     public static let listPendingInvitesPath = q("ListPendingInvites")
     public static let getInvitePreviewPath = q("GetInvitePreview")
     public static let getInviteShareLinkPath = q("GetInviteShareLink")
+    /// Member preferences (ADR-0070): navigation order, Home shortcuts, first steps and dismissed notices.
+    public static let getMyPreferencesPath = q("GetMyPreferences")
 
     public static let createFamily = c("CreateFamily")
     public static let renameFamily = c("RenameFamily")
@@ -122,4 +126,5 @@ public enum FamilyContracts {
     public static let acceptInvite = c("AcceptInvite")
     public static let registerUserAccount = c("RegisterUserAccount")
     public static let deleteUserAccount = c("DeleteUserAccount")
+    public static let updateMyPreferences = c("UpdateMyPreferences")
 }

@@ -1,0 +1,167 @@
+import MFPDesignSystem
+import MFPNavigation
+import SwiftUI
+import Testing
+import UIKit
+@testable import My_Family_Pal_Mock
+
+/// Native capture tests of the main navigation and of data and connection on iOS (00-compartilhado, ADR-0044): the
+/// whole app frame (`RootView`) of the Mock variant, with the in-memory adapters (Guilherme's seed family), in each
+/// state of `roteiro-de-captura.json`. Writes `ios-<id>-<size>.png` to the `MFP_SNAPSHOTS_DIR` folder (without the
+/// variable it only renders). They run on the simulator, hosted by the Mock app: `MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh`.
+/// Design adherence compares these captures; the end-to-end journeys (Maestro, real dev) prove the behaviour and are
+/// not compared with the prototype (ADR-0066).
+@MainActor @Suite(.serialized) struct NavigationSnapshotTests {
+    enum Size: String {
+        case compact, medium, expanded, large
+        /// Same measurements as comparar-design.cjs; iPhone in compact and iPad (regular width) in the others.
+        var screen: CGSize {
+            switch self {
+            case .compact: CGSize(width: 390, height: 844)
+            case .medium: CGSize(width: 673, height: 841)
+            case .expanded: CGSize(width: 1024, height: 768)
+            case .large: CGSize(width: 1440, height: 900)
+            }
+        }
+    }
+
+    /// The Mock app as a launch builds it (`AppDependencies.variant()`), signed in, with the launch options of the
+    /// E2E personas (`mfp.persona`, `mfp.offline`) given the way the app reads them.
+    private func app(persona: String = "admin", offline: Bool = false, keepCache: Bool = false) async -> AppDependencies {
+        let defaults = UserDefaults.standard
+        defaults.set(persona, forKey: "mfp.persona")
+        defaults.set(offline ? "1" : "0", forKey: "mfp.offline")
+        defaults.set("dev-user", forKey: "mfp.session.user")
+        DestinationBadges.shared.publish(.family, nil)
+        let dependencies = AppDependencies.variant()
+        if !keepCache { await dependencies.cache.removeAll() }
+        await dependencies.launch()
+        return dependencies
+    }
+
+    /// Renders the screen in a window of the Mock app that hosts the tests, lets the screens load what they show, and
+    /// writes the image of that window. No safe area, like Roborazzi on Android and the captures of the feature
+    /// packages: the prototype frame (390×844 etc.) is the app area, without status or gesture bars.
+    private func capture<V: View>(_ id: String, _ size: Size = .compact, @ViewBuilder _ screen: () -> V,
+                                  after act: @MainActor () -> Void = {}) async throws {
+        let root = screen()
+            .tint(MfpTint.color)
+            .environment(\.locale, Locale(identifier: "pt_BR"))
+        let controller = UIHostingController(rootView: root)
+        controller.traitOverrides.horizontalSizeClass = size == .compact ? .compact : .regular
+        controller.traitOverrides.verticalSizeClass = .regular
+        controller.traitOverrides.userInterfaceIdiom = size == .compact ? .phone : .pad
+        controller.traitOverrides.userInterfaceStyle = .light
+        controller.traitOverrides.preferredContentSizeCategory = .large
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let frame = CGRect(origin: .zero, size: size.screen)
+        window.frame = frame
+        window.rootViewController = controller
+        window.isHidden = false
+        defer { window.isHidden = true }
+        window.layoutIfNeeded()
+        let bars = window.safeAreaInsets
+        controller.additionalSafeAreaInsets = UIEdgeInsets(top: -bars.top, left: -bars.left, bottom: -bars.bottom, right: -bars.right)
+        // The screens read from the in-memory adapters in their own tasks; the image is taken when they are at rest.
+        try await settle()
+        act()
+        try await settle()
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2
+        let image = UIGraphicsImageRenderer(size: size.screen, format: format).image { _ in
+            window.drawHierarchy(in: frame, afterScreenUpdates: true)
+        }
+        let png = try #require(image.pngData())
+        #expect(image.size == size.screen)
+        if let folder = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map({ URL(fileURLWithPath: $0) }) {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try png.write(to: folder.appendingPathComponent("ios-\(id)-\(size.rawValue).png"))
+        }
+    }
+
+    private func settle() async throws {
+        for _ in 0..<10 {
+            try await Task.sleep(for: .milliseconds(100))
+            await Task.yield()
+        }
+    }
+
+    /// The app opens on the account's destination (Início, once the opening screen has read the family); then the
+    /// person goes to Família, the only area with data in the three apps (the example content of the script).
+    private func family(_ id: String, _ size: Size = .compact, persona: String = "admin",
+                        path: [MFPNavigation.Route] = []) async throws {
+        let d = await app(persona: persona)
+        try await capture(id, size, { RootView(dependencies: d, router: d.router) }, after: {
+            #expect(d.router.entry == nil, "the app is past the opening screens")
+            d.router.select(.family)
+            d.router.familyPath = path
+        })
+    }
+
+    @Test("[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra")
+    func navBarra() async throws { try await family("nav-barra") }
+
+    @Test("[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail")
+    func navRail() async throws { try await family("nav-rail", .medium) }
+
+    @Test("[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta")
+    func navGaveta() async throws {
+        try await family("nav-gaveta", .expanded)
+        try await family("nav-gaveta", .large)
+    }
+
+    @Test("[RF-APP-NAV-005] nav-tela-interna")
+    func navTelaInterna() async throws { try await family("nav-tela-interna", path: [.familyMember(id: "m-marina1")]) }
+
+    @Test("[RF-APP-NAV-010] nav-mais-personalizar")
+    func navMaisPersonalizar() async throws { try await family("nav-mais-personalizar", path: [.familyMember(id: "m-guilherme")]) }
+
+    /// What `router.showingNavigationSettings` presents over the app (a full-screen cover).
+    @Test("[RF-APP-NAV-010] nav-personalizar")
+    func navPersonalizar() async throws {
+        let d = await app()
+        try await capture("nav-personalizar") { CustomizeNavigationView(router: d.router) }
+    }
+
+    /// Ana's invite expired: Família carries the badge once the administrator's list loads.
+    @Test("[RF-APP-NAV-006] nav-selo")
+    func navSelo() async throws {
+        try await family("nav-selo")
+        #expect(DestinationBadges.shared.badges[.family]?.count == 1)
+    }
+
+    @Test("[RF-APP-NAV-007] nav-secoes")
+    func navSecoes() async throws {
+        let d = await app()
+        try await capture("nav-secoes") { RootView(dependencies: d, router: d.router) } after: { d.router.select(.health) }
+    }
+
+    /// Lia, with the linked dependent account: the family without "Adicionar membro".
+    @Test("[RF-APP-NAV-008] nav-dependente")
+    func navDependente() async throws { try await family("nav-dependente", persona: "dependente") }
+
+    /// Back to Família after another destination: what the device kept shows at once.
+    @Test("[RF-APP-DADOS-001] dados-guardado")
+    func dadosGuardado() async throws {
+        let d = await app()
+        try await capture("dados-guardado") { RootView(dependencies: d, router: d.router) } after: { d.router.select(.family) }
+        try await capture("dados-guardado") { RootView(dependencies: d, router: d.router) } after: {
+            d.router.select(.home)
+            d.router.select(.family)
+        }
+    }
+
+    /// The list right after it was read again (the pull gesture itself is the system's).
+    @Test("[RF-APP-DADOS-002] dados-atualizado")
+    func dadosAtualizado() async throws { try await family("dados-atualizado") }
+
+    /// The family was read with a connection; the app opens again without one and shows what the device kept.
+    @Test("[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao")
+    func dadosSemConexao() async throws {
+        let online = await app()
+        try await capture("dados-sem-conexao") { RootView(dependencies: online, router: online.router) } after: { online.router.select(.family) }
+        let offline = await app(offline: true, keepCache: true)
+        try await capture("dados-sem-conexao") { RootView(dependencies: offline, router: offline.router) } after: { offline.router.select(.family) }
+    }
+}

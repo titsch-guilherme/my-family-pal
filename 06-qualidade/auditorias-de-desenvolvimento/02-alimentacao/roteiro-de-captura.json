@@ -1143,10 +1143,16 @@
       "esperar": "Rascunho. Ajuste o que quiser"
      },
      {
+      "pausa": 4500
+     },
+     {
       "clicar": "Mais ações"
      },
      {
-      "clicar": "Gerar cardápio"
+      "clicar": {
+       "texto": "Gerar cardápio",
+       "ultimo": true
+      }
      },
      {
       "esperar": "Substituir o rascunho atual"
@@ -1232,6 +1238,9 @@
      },
      {
       "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "pausa": 4500
      }
     ],
     "tamanhos": [
@@ -1275,6 +1284,9 @@
      },
      {
       "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "pausa": 4500
      }
     ],
     "tamanhos": [
@@ -1447,6 +1459,9 @@
     "passos": [
      {
       "clicar": "Repetir em outros dias"
+     },
+     {
+      "clicar": "Quinta, 10"
      }
     ],
     "tamanhos": [

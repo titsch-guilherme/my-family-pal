@@ -115,4 +115,15 @@ public final class DestinationBadges {
     public func publish(_ tab: Tab, _ badge: DestinationBadge?) {
         if let badge, badge.count > 0 { badges[tab] = badge } else { badges[tab] = nil }
     }
+    /// Sessão encerrada: os selos eram do membro que saiu.
+    public func clearAll() { badges = [:] }
+}
+
+/// Destinos dos apps Dev e Prod (ADR-0051, decisão 6): só o que tem serviço e foi liberado no ambiente. A Alimentação
+/// (02) entrou na main sem o G0 (DEC-330) e aparece só em dev, mesmo parcial, para o responsável validar (DEC-336,
+/// DEC-343); prod a recebe com o G0 do módulo. O Assistente segue fora dos dois.
+public enum LiveDestinations {
+    public static func tabs(isDev: Bool) -> [Tab] {
+        isDev ? [.home, .nutrition, .health, .family] : [.home, .health, .family]
+    }
 }

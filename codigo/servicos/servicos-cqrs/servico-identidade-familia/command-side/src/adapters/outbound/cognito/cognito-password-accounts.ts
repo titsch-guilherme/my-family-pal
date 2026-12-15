@@ -8,12 +8,14 @@ import {
   ChangePasswordCommand,
   CognitoIdentityProviderClient,
   ConfirmForgotPasswordCommand,
+  ForgotPasswordCommand,
   GlobalSignOutCommand,
   ListUsersCommand,
+  ResendConfirmationCodeCommand,
   SignUpCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { DomainError } from '@mfp/service-kit/errors';
-import type { NewPasswordAccount, PasswordAccounts } from '../../../ports/password-accounts.ts';
+import type { NewPasswordAccount, PasswordAccounts, PurgeResult } from '../../../ports/password-accounts.ts';
 
 /**
  * An unconfirmed user younger than this is kept: otherwise someone who signs up right after the owner would replace
@@ -49,26 +51,37 @@ export const mapCognitoError = (error: unknown): unknown => {
   }
 };
 
+/** No account to send a code to: the same answer as a sent code. */
+const QUIET_CODE_ERRORS = new Set(['UserNotFoundException', 'InvalidParameterException', 'NotAuthorizedException']);
+/** Only an existing account gets these; logged, and still the same answer. */
+const LOGGED_CODE_ERRORS = new Set(['LimitExceededException', 'CodeDeliveryFailureException']);
+
+type Log = (entry: Readonly<Record<string, string>>) => void;
+const defaultLog: Log = (entry) => console.warn(JSON.stringify(entry));
+
 export class CognitoPasswordAccounts implements PasswordAccounts {
   private readonly client: CognitoIdentityProviderClient;
   private readonly userPoolId: string;
   private readonly clientId: string;
 
   private readonly now: () => Date;
+  private readonly log: Log;
 
   constructor(
     userPoolId: string,
     clientId: string,
     client: CognitoIdentityProviderClient = new CognitoIdentityProviderClient({}),
     now: () => Date = () => new Date(),
+    log: Log = defaultLog,
   ) {
     this.now = now;
+    this.log = log;
     this.userPoolId = userPoolId;
     this.clientId = clientId;
     this.client = client;
   }
 
-  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists'> {
+  async signUp(account: NewPasswordAccount): Promise<'created' | 'exists' | 'pending'> {
     if (await this.trySignUp(account)) return 'created';
     // An unconfirmed user of this e-mail never proved it owns the mailbox. Left in place, it would keep the e-mail
     // with someone else's password: the owner's sign-up would answer `exists`, and confirming that user with a resent
@@ -77,8 +90,10 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     const cutoff = this.now().getTime() - UNCONFIRMED_REPLACE_AFTER_MS;
     const natives = await this.nativeUsers(account.email);
     const unconfirmed = natives.filter((user) => user.UserStatus === 'UNCONFIRMED');
-    // A recent unconfirmed sign-up stays (and is answered as `exists`, with no hint on the screen).
-    if (unconfirmed.length === 0 || unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'exists';
+    // A confirmed password user, or none at all (a Google user, refused by the trigger): the account exists.
+    if (unconfirmed.length === 0 || natives.some((user) => user.UserStatus !== 'UNCONFIRMED')) return 'exists';
+    // A recent unconfirmed sign-up stays (no hint on the screen, and no "you already have an account" e-mail).
+    if (unconfirmed.some((user) => !user.created || user.created.getTime() > cutoff)) return 'pending';
     for (const user of unconfirmed) {
       await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
     }
@@ -117,6 +132,64 @@ export class CognitoPasswordAccounts implements PasswordAccounts {
     return (out.Users ?? []).flatMap((user) =>
       user.Username && user.UserStatus !== 'EXTERNAL_PROVIDER' ? [{ Username: user.Username, UserStatus: user.UserStatus, created: user.UserCreateDate }] : [],
     );
+  }
+
+  /**
+   * RN-IDF-SENHA-005: daily, users that never confirmed their e-mail within 7 days are deleted and the e-mail is free
+   * again. Only `UNCONFIRMED` users are listed: a Google user (`EXTERNAL_PROVIDER`) or a confirmed one never is. One
+   * failed delete does not stop the others; the next run tries again.
+   */
+  async purgeUnconfirmed(createdBefore: Date): Promise<PurgeResult> {
+    let listed = 0;
+    let deleted = 0;
+    let failed = 0;
+    let token: string | undefined;
+    do {
+      const page = await this.client.send(
+        new ListUsersCommand({ UserPoolId: this.userPoolId, Filter: 'cognito:user_status = "UNCONFIRMED"', Limit: 60, ...(token ? { PaginationToken: token } : {}) }),
+      );
+      for (const user of page.Users ?? []) {
+        listed += 1;
+        if (!user.Username || user.UserStatus !== 'UNCONFIRMED' || !user.UserCreateDate || user.UserCreateDate.getTime() >= createdBefore.getTime()) continue;
+        try {
+          await this.client.send(new AdminDeleteUserCommand({ UserPoolId: this.userPoolId, Username: user.Username }));
+          deleted += 1;
+        } catch (error) {
+          // Already gone (the owner signed up again and replaced it) is not a failure.
+          if (nameOf(error) !== 'UserNotFoundException') failed += 1;
+        }
+      }
+      token = page.PaginationToken;
+    } while (token);
+    return { listed, deleted, failed };
+  }
+
+  async resendSignUpCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    await this.quietly(() => this.client.send(new ResendConfirmationCodeCommand({ ClientId: this.clientId, Username: email, ClientMetadata: { ...clientMetadata } })));
+  }
+
+  async requestPasswordCode(email: string, clientMetadata: Readonly<Record<string, string>>): Promise<void> {
+    await this.quietly(() => this.client.send(new ForgotPasswordCommand({ ClientId: this.clientId, Username: email, ClientMetadata: { ...clientMetadata } })));
+  }
+
+  /**
+   * A code request answers the same whether or not there is an account to send it to (RN-IDF-SENHA-003, -007): no user,
+   * an account already confirmed, a Google-only user or no verified e-mail are not errors for the caller. Cognito's own
+   * per-user limit and a failed delivery only happen when the account exists, so they are not errors either: they go to
+   * the log, without the e-mail, and the caller gets the same answer (security review of PR 144).
+   */
+  private async quietly(send: () => Promise<unknown>): Promise<void> {
+    try {
+      await send();
+    } catch (error) {
+      const name = nameOf(error);
+      if (QUIET_CODE_ERRORS.has(name)) return;
+      if (LOGGED_CODE_ERRORS.has(name)) {
+        this.log({ level: 'warn', msg: 'code e-mail not sent', reason: name });
+        return;
+      }
+      throw mapCognitoError(error);
+    }
   }
 
   async confirmReset(email: string, code: string, password: string): Promise<void> {

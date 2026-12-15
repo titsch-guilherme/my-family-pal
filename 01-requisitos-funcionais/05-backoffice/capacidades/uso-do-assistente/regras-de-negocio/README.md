@@ -3,7 +3,7 @@ id: RN-BKO-USOIA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app, mcp-backoffice, api-agente]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # regras-de-negocio — uso-do-assistente
@@ -20,3 +20,5 @@ atualizado: 2026-12-13
 | RN-BKO-USOIA-006 | **Exceção por família:** tem valor, motivo e data final opcional; sem data final, aparece na lista de exceções para revisão mensal. Uma família tem no máximo uma exceção. Quando a exceção acaba, vale o teto padrão do momento. | | RF-BKO-USOIA-003 |
 | RN-BKO-USOIA-007 | **Faixas dos limites por pedido:** chamadas de ferramenta 1 a 20; chamadas ao modelo 1 a 12; duração 10 a 120 s; tokens de entrada 5 mil a 100 mil; repetições em erro temporário 0 a 2; correções 0 a 3. Fora da faixa, o `api-agente` rejeita a leitura e usa o valor padrão do repositório (ADR-0063 §7). | ADR-0063 §7; | RF-BKO-USOIA-004 |
 | RN-BKO-USOIA-008 | **Consumo:** vem dos eventos do agente (`turn.completed` e `turn.limited`, sinais `SIN-IA-15` e `SIN-IA-14`), agregados por família e por mês. Nunca mostra conteúdo de conversa (IA-P-12, `RN-BKO-VISAO-*`). Ver o consumo de uma família é leitura registrada na trilha, como abrir a ficha. | ADR-0053; `sinais.json` | RF-BKO-USOIA-005 |
+| RN-BKO-USOIA-009 | **Pausa do assistente:** por pessoa ou por família inteira, com motivo obrigatório e data final opcional; uma pessoa ou família tem no máximo uma pausa ativa. Só o Administrador da plataforma pausa e retoma, com passkey (`RN-BKO-USOIA-002`); Suporte e Leitura veem a pausa e o motivo. Vale em até 1 minuto. Pausas sem data aparecem numa lista para revisão semanal. A família vê só o aviso do `RF-IA-CONVERSA-018`, nunca o motivo. Nesta fase, nenhum alerta pausa sozinho (`PQ-349`). | ADR-0072 §2 e §4; DEC-500 | RF-BKO-USOIA-007 |
+| RN-BKO-USOIA-010 | **Confirmação a mais por ferramenta:** o nível só sobe em relação ao contrato (`none` < `simple` < `reinforced`); o nível condicional do contrato só pode virar `reinforced`. Tem motivo e data final opcional; ao terminar, vale o contrato. Baixar abaixo do contrato não existe na tela nem na API: exige mudar o contrato, com revisão e deploy. A tela mostra, por ferramenta, a proporção de cartões confirmados em 30 dias e marca para revisão as com 20 ou mais cartões e mais de 95% confirmados (`RNF-AGENTE-QUAL-005`). | ADR-0072 §3 e §5; DEC-500 | RF-BKO-USOIA-008 |

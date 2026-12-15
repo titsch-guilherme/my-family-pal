@@ -65,6 +65,11 @@ fun MfpButton(
     icon: ImageVector? = null,
     large: Boolean = false,
     size: MfpButtonSize = if (large) MfpButtonSize.Large else MfpButtonSize.Medium,
+    /**
+     * On a Brand card (`.mfp-card--brand`): Secondary becomes `bg-surface` / `text-primary` and Text takes
+     * `text-on-brand`, as the web.
+     */
+    onBrand: Boolean = false,
 ) {
     val c = MfpTheme.colors
     val disabled = !enabled
@@ -98,7 +103,7 @@ fun MfpButton(
         ) { content() }
         MfpButtonStyle.Secondary -> FilledTonalButton(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = disabledColors(ButtonDefaults.filledTonalButtonColors(containerColor = c.actionSecondaryBg, contentColor = c.actionSecondaryFg)),
+            colors = disabledColors(ButtonDefaults.filledTonalButtonColors(containerColor = if (onBrand) c.bgSurface else c.actionSecondaryBg, contentColor = if (onBrand) c.textPrimary else c.actionSecondaryFg)),
         ) { content() }
         MfpButtonStyle.Danger -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
@@ -117,7 +122,7 @@ fun MfpButton(
         ) { content() }
         MfpButtonStyle.Text -> TextButton(
             action, m, enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = ButtonDefaults.textButtonColors(contentColor = c.actionSecondaryFg, disabledContentColor = c.textDisabled),
+            colors = ButtonDefaults.textButtonColors(contentColor = if (onBrand) c.textOnBrand else c.actionSecondaryFg, disabledContentColor = c.textDisabled),
         ) { content() }
     }
 }

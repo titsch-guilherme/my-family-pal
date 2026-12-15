@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-DADOS-002
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-APP-DADOS-002 — Puxar para atualizar
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Snackbar, TabBar, TopBar
+[DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, IconButton, ListItem, NavigationRail, ProgressBar, Skeleton, Snackbar, TabBar, TopBar

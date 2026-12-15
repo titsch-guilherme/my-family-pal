@@ -1,5 +1,5 @@
-import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
-import type { BaseCatalogSource, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
+import { type BaseFoodView, type FamilyFoodView, matches, normalize } from '../../../domain/food-view.ts';
+import type { BaseCatalogSource, BaseSearch, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
 import { MemoryMirror } from './memory-mirror.ts';
 
 const key = (familyId: string, foodId: string) => `${familyId}#${foodId}`;
@@ -67,11 +67,18 @@ export class MemoryBaseCatalog implements BaseCatalogSource {
     this.#items = new Map(items.map((i) => [i.foodId, i]));
   }
 
-  async list() {
-    return [...this.#items.values()];
+  async search(q: BaseSearch) {
+    const all = [...this.#items.values()]
+      .filter((b) => b.active && !q.exclude.has(b.foodId) && (q.category === undefined || b.category === q.category) && matches(b, q.needle))
+      .sort((a, b) => normalize(a.name).localeCompare(normalize(b.name)));
+    return { items: all.slice(q.offset, q.offset + q.limit), total: all.length };
   }
 
   async get(foodId: string) {
     return this.#items.get(foodId);
+  }
+
+  async byBarcode(barcode: string) {
+    return [...this.#items.values()].find((b) => b.active && b.barcode === barcode);
   }
 }

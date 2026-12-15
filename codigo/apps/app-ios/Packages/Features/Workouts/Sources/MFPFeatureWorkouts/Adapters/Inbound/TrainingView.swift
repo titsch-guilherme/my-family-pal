@@ -66,6 +66,7 @@ public struct TrainingView: View {
                     .padding(.bottom, 96)
                     .frame(maxWidth: .infinity)
                 }
+                .mfpScrollsToTopOnReselect()
                 .safeAreaInset(edge: .bottom, spacing: 0) { dock }
             }
             .background(MfpColor.bgApp)
@@ -239,6 +240,9 @@ public struct TrainingView: View {
                     dayDetail(d)
                 }
             }
+        } else if model.state == .loading {
+            // First load: the skeleton of the plan after 300 ms (RN-APP-DADOS-007).
+            MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
         }
     }
 

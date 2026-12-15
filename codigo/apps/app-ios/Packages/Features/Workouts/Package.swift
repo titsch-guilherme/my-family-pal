@@ -25,7 +25,9 @@ let package = Package(
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
                 .product(name: "MFPNotifications", package: "Core"),
-            ]
+            ],
+            // Base exercise catalog (ART-EXERCICIOS), copied from 01-requisitos-funcionais by the catalog generator.
+            resources: [.copy("Resources/exercise-catalog.json")]
         ),
         .target(
             name: "MFPFeatureWorkoutsFakes",

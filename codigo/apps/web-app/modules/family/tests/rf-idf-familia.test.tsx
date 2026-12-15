@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { HttpError } from '@mfp/web-networking';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import familyModule from '../src/module.tsx';
 import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
 import type { MyContext } from '../src/domain/family.ts';
@@ -23,6 +24,48 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     fireEvent.click(await button('Criar família'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect([...state.families.values()].some((f) => f.name === 'Família de Casey')).toBe(true);
+  });
+
+  // E2E journey 01 against dev (2026-12-14): the account was created, the read model took 9.5 s to have it, and
+  // "Criar sua família" sent the person back to the terms without a word.
+  const noAccount = () => new HttpError({ kind: 'http', status: 404, correlationId: 'test', problem: { type: 'about:blank', title: 'x', status: 404, code: 'account-not-registered' } });
+
+  it('[RF-IDF-AUTH-011] C01 conta recém-criada que a leitura ainda não tem: "Criar sua família" espera em vez de voltar aos termos', async () => {
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let behind = 1;
+    await renderFamily({ pathname: '/family/create', state: { accountCreated: true } }, {
+      as: 'u-casey',
+      state,
+      gateway: { getMyContext: async () => (behind-- > 0 ? Promise.reject(noAccount()) : real.getMyContext()) },
+    });
+    expect(await screen.findByRole('progressbar')).toBeTruthy();
+    const field = (await screen.findByLabelText('Nome da família', undefined, { timeout: 3000 })) as HTMLInputElement;
+    expect(field.value).toBe('Família de Casey');
+    expect(screen.queryByText('Conta')).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-011] C01 se a conta não aparece depois das esperas, mostra a falha com "Tentar de novo" e não volta aos termos', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      let reads = 0;
+      await renderFamily({ pathname: '/family/create', state: { accountCreated: true } }, {
+        as: 'u-casey',
+        gateway: { getMyContext: async () => Promise.reject((reads += 1, noAccount())) },
+      });
+      await vi.advanceTimersByTimeAsync(16_000);
+      expect(await screen.findByText('Não foi possível criar a família. Verifique a conexão e tente de novo.')).toBeTruthy();
+      expect(await button('Tentar de novo')).toBeTruthy();
+      expect(screen.queryByText('Conta')).toBeNull();
+      expect(reads).toBe(5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('[RF-IDF-FAMILIA-001] sem conta e sem ter acabado de aceitar os termos, vai para os termos', async () => {
+    await renderFamily('/family/create', { as: 'u-casey', gateway: { getMyContext: async () => Promise.reject(noAccount()) } });
+    expect(await screen.findByText('Conta')).toBeTruthy();
   });
 
   it('[RF-IDF-FAMILIA-001] C03 nome vazio desabilita "Criar família"', async () => {
@@ -63,6 +106,39 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     await queryClient.refetchQueries({ queryKey: ['family', 'context'] });
     expect(lagging).toBeLessThan(0);
     expect(family()).toMatchObject({ familyId: created.familyId, name: 'Família de Casey' });
+  });
+
+  it('[RF-IDF-FAMILIA-001] C01 a lista aberta logo depois de criar, com a leitura ainda recusada, tenta de novo sozinha', async () => {
+    // E2E journey 03 against dev (2026-12-14): ListMembers answered 403 right after CMD-CreateFamily and the screen
+    // stayed on "Você não tem acesso a esta família".
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-casey';
+    const real = createFakeFamilyGateway(state);
+    let refused = 0;
+    let reads = 0;
+    await renderFamily('/family/create', {
+      state,
+      gateway: {
+        createFamily: async (name) => {
+          const created = await real.createFamily(name);
+          refused = 1;
+          return created;
+        },
+        listMembers: async (familyId, call) => {
+          reads += 1;
+          if (refused-- > 0) throw new HttpError({ kind: 'http', status: 403, correlationId: 'fake', problem: { type: 'about:blank', title: 'not-a-family-member', status: 403, code: 'not-a-family-member' } });
+          return real.listMembers(familyId, call);
+        },
+      },
+    });
+    fireEvent.click(await button('Criar família'));
+    // Longer on "Início" than the first wait: the reads after the command have stopped (no family screen open).
+    await screen.findByRole('link', { name: 'Abrir a família' });
+    await new Promise((r) => setTimeout(r, 1300));
+    fireEvent.click(screen.getByRole('link', { name: 'Abrir a família' }));
+    expect(await screen.findByText('Casey (você)', {}, { timeout: 4000 })).toBeTruthy();
+    expect(reads).toBe(2);
+    expect(screen.queryByText('Você não tem acesso a esta família')).toBeNull();
   });
 
   it('[RF-IDF-FAMILIA-001] quem já tem família vai para a tela Família', async () => {
@@ -120,6 +196,25 @@ describe('RF-IDF-FAMILIA-002 Tela Família', () => {
     busy = false;
     fireEvent.click(await button('Tentar de novo'));
     expect(await screen.findByText('Você controla tudo')).toBeTruthy();
+  });
+
+  it('[RF-IDF-FAMILIA-002] C03 perfil que falha uma vez por serviço ocupado (503) é lido de novo sem a pessoa pedir', async () => {
+    // Found by the E2E journeys against dev under load: the profile was the one read of the app that never tried
+    // again, so a single busy answer left "Não foi possível carregar os membros" on screen.
+    const { HttpError } = await import('@mfp/web-networking');
+    let failures = 1;
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    await renderFamily('/family/members/m-lia1', {
+      state,
+      appRetries: true,
+      gateway: {
+        getMemberProfile: (...args) =>
+          failures-- > 0 ? Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'c' })) : real.getMemberProfile(...args),
+      },
+    });
+    expect(await screen.findByText('Você controla tudo', undefined, { timeout: 4000 })).toBeTruthy();
+    expect(screen.queryByText('Não foi possível carregar os membros')).toBeNull();
   });
 
   it('[RF-IDF-FAMILIA-002] C03 perfil de quem não está mais na família (404) diz "Membro não encontrado"', async () => {

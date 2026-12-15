@@ -2,6 +2,25 @@
   "modulo": "00-compartilhado",
   "capturas": [
     {
+      "arquivo": "and-dados-atualizado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
+      "roteiro": "dados-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-dados-atualizado-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -21,6 +40,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-dados-guardado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-dados-guardado-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -38,6 +76,26 @@
       "sha": "16ba0271",
       "capturado_em": "2026-12-12T17:13:44",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "and-dados-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
     },
     {
       "arquivo": "and-dados-sem-conexao-compact.png",
@@ -60,6 +118,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-barra-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-barra-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -79,6 +158,28 @@
       "sha": "16ba0271",
       "capturado_em": "2026-12-12T17:13:44",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-APP-NAV-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
+      "roteiro": "nav-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
     },
     {
       "arquivo": "and-nav-dependente-compact.png",
@@ -103,6 +204,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-gaveta-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-gaveta-expanded.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -122,6 +244,27 @@
       "sha": "65259393",
       "capturado_em": "2026-12-12T17:51:49",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-gaveta-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
     },
     {
       "arquivo": "and-nav-gaveta-large.png",
@@ -145,6 +288,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-mais-personalizar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-mais-personalizar-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -164,6 +326,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-personalizar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-personalizar-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -181,6 +362,27 @@
       "sha": "16ba0271",
       "capturado_em": "2026-12-12T17:13:44",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-rail-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "roteiro": "nav-rail",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
     },
     {
       "arquivo": "and-nav-rail-medium.png",
@@ -204,6 +406,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-secoes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
+      "roteiro": "nav-secoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-secoes-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -221,6 +442,27 @@
       "sha": "16ba0271",
       "capturado_em": "2026-12-12T17:13:44",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-selo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "rfs": [
+        "RF-APP-NAV-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
+      "roteiro": "nav-selo",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
     },
     {
       "arquivo": "and-nav-selo-compact.png",
@@ -244,6 +486,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-nav-tela-interna-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "45ecea59e",
+      "capturado_em": "2026-12-14T17:43:13",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-nav-tela-interna-compact.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -261,6 +522,25 @@
       "sha": "16ba0271",
       "capturado_em": "2026-12-12T17:13:44",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-dados-atualizado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
+      "roteiro": "dados-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-atualizado-compact.png",
@@ -282,6 +562,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-dados-guardado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-dados-guardado-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -299,6 +598,26 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:12",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact.png",
@@ -321,6 +640,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-nav-barra-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-nav-barra-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -340,6 +680,28 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:13",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-APP-NAV-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
+      "roteiro": "nav-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-dependente-compact.png",
@@ -364,6 +726,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-nav-gaveta-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-nav-gaveta-expanded.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -383,6 +766,27 @@
       "sha": "65259393",
       "capturado_em": "2026-12-12T17:51:49",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-gaveta-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-gaveta-large.png",
@@ -406,6 +810,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-nav-mais-personalizar-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -425,6 +848,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-nav-personalizar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-nav-personalizar-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -442,6 +884,27 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:13",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-rail-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "roteiro": "nav-rail",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-rail-medium.png",
@@ -465,6 +928,25 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "ios-nav-secoes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
+      "roteiro": "nav-secoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
+    },
+    {
       "arquivo": "ios-nav-secoes-compact.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -482,6 +964,27 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:13",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-selo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "rfs": [
+        "RF-APP-NAV-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
+      "roteiro": "nav-selo",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-selo-compact.png",
@@ -503,6 +1006,25 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:13",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-tela-interna-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7f9c9df9",
+      "capturado_em": "2026-12-14T18:21:48",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-nav-tela-interna-compact.png",
@@ -537,9 +1059,9 @@
       "tema": "claro",
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:23",
       "origem": "playwright"
     },
     {
@@ -556,9 +1078,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:06",
       "origem": "playwright"
     },
     {
@@ -575,9 +1097,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:08",
       "origem": "playwright"
     },
     {
@@ -595,9 +1117,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:12",
       "origem": "playwright"
     },
     {
@@ -616,9 +1138,9 @@
       "tema": "claro",
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:51:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:49",
       "origem": "playwright"
     },
     {
@@ -638,9 +1160,9 @@
       "tema": "claro",
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:20",
       "origem": "playwright"
     },
     {
@@ -659,9 +1181,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:53",
       "origem": "playwright"
     },
     {
@@ -680,9 +1202,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:55",
       "origem": "playwright"
     },
     {
@@ -699,9 +1221,9 @@
       "tema": "claro",
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:04",
       "origem": "playwright"
     },
     {
@@ -718,9 +1240,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:59",
       "origem": "playwright"
     },
     {
@@ -737,9 +1259,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:01",
       "origem": "playwright"
     },
     {
@@ -758,9 +1280,9 @@
       "tema": "claro",
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:51:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:51",
       "origem": "playwright"
     },
     {
@@ -777,9 +1299,9 @@
       "tema": "claro",
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:17",
       "origem": "playwright"
     },
     {
@@ -798,9 +1320,9 @@
       "tema": "claro",
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:19:15",
       "origem": "playwright"
     },
     {
@@ -817,11 +1339,11 @@
       "tema": "claro",
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 4177)",
-      "sha": "65259393",
-      "capturado_em": "2026-12-12T17:52:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 40742)",
+      "sha": "3265c5a65",
+      "capturado_em": "2026-12-14T17:18:57",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-12T17:52:27"
+  "atualizado": "2026-12-14T18:21:48"
 }

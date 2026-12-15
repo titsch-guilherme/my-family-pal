@@ -49,9 +49,12 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     private func command<B: Encodable, R: Decodable>(_ path: String, _ body: B, as: R.Type) async throws -> R {
         let data = try await command(path, body)
-        guard let r = try? JSONDecoder().decode(R.self, from: data) else { throw FoodsError(.network, "invalid-response") }
-        return r
+        guard let r = try? JSONDecoder().decode(CommandReply<R>.self, from: data) else { throw FoodsError(.network, "invalid-response") }
+        return r.result
     }
+
+    /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
+    private struct CommandReply<T: Decodable>: Decodable { let result: T }
 
     // MARK: Context
 

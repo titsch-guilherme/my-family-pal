@@ -1,5 +1,6 @@
 import Foundation
 import MFPAuth
+import MFPCommon
 import MFPNavigation
 import MFPNetworking
 import MFPStorage
@@ -34,15 +35,28 @@ public final class FamilyFlash {
     /// 2026-12-13: the list showed the dependent that had just been removed). Each one stays hidden until the read
     /// model drops it or the time passes.
     private(set) var removedMembers: [String: Date] = [:]
-    static let removedMemberWindow: TimeInterval = 30
+    nonisolated static let removedMemberWindow: TimeInterval = 30
     /// The family the person has just left on this device, which the read model may still report for a moment
     /// (E2E journey 03 against dev, 2026-12-14: after "Sair da família" the app opened "Início" of the family left).
     private var familyJustLeft: (id: String, until: Date)?
+    /// Until when the family created on this device may still be missing from the read model (E2E journey 01 on iOS
+    /// against dev, 2026-12-14: CreateFamily was projected 1.25 s later, the context read in between said "no
+    /// family", and Família sent the person back to "Criar sua família").
+    private var familyJustCreatedUntil: Date?
     public init() {}
+
+    func familyCreated(now: Date = Date()) { familyJustCreatedUntil = now.addingTimeInterval(Self.removedMemberWindow) }
+
+    /// Whether "no family" in the context may be the read model still behind the family just created.
+    func hasJustCreatedFamily(now: Date = Date()) -> Bool { familyJustCreatedUntil.map { $0 > now } ?? false }
+
+    /// A read showed the family: nothing to wait for anymore.
+    func familyRead() { familyJustCreatedUntil = nil }
 
     func familyLeft(_ familyId: String, name: String, now: Date = Date()) {
         leftFamily = name
         familyJustLeft = (familyId, now.addingTimeInterval(Self.removedMemberWindow))
+        familyJustCreatedUntil = nil
     }
 
     /// Whether the context still names the family just left because the read model has not caught up.
@@ -59,6 +73,10 @@ public final class FamilyFlash {
         case role(memberId: String, MemberRole)
         case memberName(memberId: String, String)
         case familyName(String)
+        /// A member just added (dependent, or adult invited with the invite): the family list shows it after the
+        /// others on the way back while the read model does not list it yet (RN-APP-DADOS-008, FL-APP-DADOS-03).
+        /// `by` = the member signed in who added it: another account on the same device never sees it (review of PR 230).
+        case memberAdded(MemberItem, invite: PendingInvite?, by: String)
 
         /// What the change is about: a newer change to the same thing replaces the older one.
         var subject: String {
@@ -66,6 +84,7 @@ public final class FamilyFlash {
             case let .role(memberId, _): "role:\(memberId)"
             case let .memberName(memberId, _): "name:\(memberId)"
             case .familyName: "family-name"
+            case let .memberAdded(m, _, _): "added:\(m.memberId)"
             }
         }
 
@@ -75,6 +94,7 @@ public final class FamilyFlash {
                 data.members.first { $0.memberId == memberId }?.role == role && data.family.adminMemberIds.contains(memberId) == (role == .admin)
             case let .memberName(memberId, name): data.members.first { $0.memberId == memberId }?.displayName == name
             case let .familyName(name): data.family.name == name
+            case let .memberAdded(m, _, _): data.members.contains { $0.memberId == m.memberId }
             }
         }
 
@@ -98,13 +118,25 @@ public final class FamilyFlash {
                               activeMemberCount: f.activeMemberCount)
             case let .familyName(name):
                 FamilySummary(familyId: f.familyId, name: name, adminMemberIds: f.adminMemberIds, activeMemberCount: f.activeMemberCount)
-            case .memberName: f
+            case .memberName, .memberAdded: f
             }
         }
 
         func applied(to data: FamilyData) -> FamilyData {
-            FamilyData(context: data.context, viewer: data.viewer, family: applied(to: data.family), members: data.members.map(applied(to:)),
-                       invites: data.invites)
+            if case let .memberAdded(m, invite, by) = self {
+                guard data.viewer.memberId == by, !data.members.contains(where: { $0.memberId == m.memberId }) else { return data }
+                let invites = invite.map { i in data.invites.contains { $0.inviteId == i.inviteId } ? data.invites : data.invites + [i] }
+                return FamilyData(context: data.context, viewer: data.viewer, family: data.family, members: data.members + [m],
+                                  invites: invites ?? data.invites)
+            }
+            return FamilyData(context: data.context, viewer: data.viewer, family: applied(to: data.family), members: data.members.map(applied(to:)),
+                              invites: data.invites)
+        }
+
+        /// How long the change waits for the read model: a member added, as long as on the web and Android (60 s).
+        var window: TimeInterval {
+            if case .memberAdded = self { return FamilyFlash.addedMemberWindow }
+            return FamilyFlash.removedMemberWindow
         }
     }
 
@@ -112,11 +144,16 @@ public final class FamilyFlash {
 
     /// The command was accepted: until a read shows the change, or the time passes, reads are shown with it applied.
     func changed(_ change: Change, now: Date = Date()) {
-        changes[change.subject] = (change, now.addingTimeInterval(Self.removedMemberWindow))
+        changes[change.subject] = (change, now.addingTimeInterval(change.window))
     }
+
+    nonisolated static let addedMemberWindow: TimeInterval = 60
 
     /// Whether some change made on this device is still waiting for the read model.
     var awaitingChanges: Bool { !changes.isEmpty }
+
+    /// Whether a member added on this device is still shown from what was saved here (no read has listed it).
+    var awaitingAddedMembers: Bool { changes.values.contains { if case .memberAdded = $0.change { true } else { false } } }
 
     /// What was read, with the changes the read model does not show yet applied over it. Forgets the changes the
     /// read confirms and the ones whose time has passed.
@@ -191,20 +228,33 @@ public class FamilyActionModel {
     public private(set) var refreshing = false
     /// Hora dos dados na tela (RN-APP-DADOS-004).
     public internal(set) var savedAt: Date?
-    /// Conta as atualizações pedidas que terminaram: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04).
+    /// Conta as atualizações pedidas que terminaram: a tela anuncia "Atualizado", ou a falha (RF-APP-DADOS-002 C04).
     public private(set) var refreshedCount = 0
+    /// A última leitura falhou (servidor fora, 5xx, rede sem internet) e a tela continua com os dados que tinha: o
+    /// aviso com a hora deles (APP-P-10, DEC-415). Some na próxima leitura que der certo (CMP-003 do cr01).
+    public internal(set) var refreshFailed = false
+    /// Registration of the reconnect refresh: dropped with the model, so screens that closed stop refreshing (CMP-006).
+    @ObservationIgnored private var reconnect: ReconnectRegistration?
 
     init(useCases: FamilyUseCases, flash: FamilyFlash, env: FamilyDataEnvironment? = nil) {
         self.useCases = useCases; self.flash = flash; self.env = env
         // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha.
-        env?.connectivity.onReconnect { [weak self] in Task { await self?.refresh() } }
+        reconnect = env?.connectivity.onReconnect { [weak self] in Task { await self?.refresh() } }
     }
 
     /// Há conexão (RF-APP-DADOS-003/-004); sem ambiente, sempre.
     public var isOnline: Bool { env?.connectivity.isOnline ?? true }
 
     /// "Sem conexão, mostrando dados de 14:32" com dados na tela e sem rede; `nil` com conexão.
-    public func offlineText(hasData: Bool) -> String? { !isOnline && hasData ? T.dataOfflineShowing(dataTime(savedAt)) : nil }
+    /// "Não foi possível atualizar, mostrando dados de 14:32" quando a última leitura falhou com dados na tela.
+    public func offlineText(hasData: Bool) -> String? {
+        guard hasData else { return nil }
+        if !isOnline { return T.dataOfflineShowing(dataTime(savedAt)) }
+        return refreshFailed ? T.dataRefreshFailedShowing(dataTime(savedAt)) : nil
+    }
+
+    /// What the screen reader hears when a refresh the person asked for ends.
+    public var refreshedAnnouncement: String { refreshFailed ? T.dataRefreshFailedShowing(dataTime(savedAt)) : T.dataRefreshed }
 
     func refresh() async {}
 
@@ -232,9 +282,29 @@ public class FamilyActionModel {
     /// projection costs one read, and longer after, so a slow one (dev under load) is still caught.
     var settleDelays: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
 
+    /// How a wait between reloads passes. The tests replace it, so they follow the waits without depending on real
+    /// time (a test that slept and counted was flaky on a busy machine).
+    var settleSleep: @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) }
+
+    /// The reloads that follow the last write. It ends when a read shows the write or after the last wait.
+    private(set) var settling: Task<Void, Never>?
+
     /// Counts the reads that brought something different from what was on screen: a read that changed after a write
     /// is the read model catching up.
     var readChanges = 0
+
+    /// `loadFamily`, asked again with the settle waits while the context still lacks the family created on this
+    /// device. If it never shows, the load fails (the screen offers to try again) instead of answering "no family",
+    /// which sends the person to "Criar sua família".
+    func loadFamilyOnceProjected() async throws -> FamilyData? {
+        var data = try await useCases.loadFamily()
+        for delay in settleDelays where data == nil && flash.hasJustCreatedFamily() {
+            await settleSleep(delay)
+            data = try await useCases.loadFamily()
+        }
+        if data != nil { flash.familyRead() } else if flash.hasJustCreatedFamily() { throw FamilyError(.notFound, "family-not-projected") }
+        return data
+    }
 
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
@@ -251,12 +321,13 @@ public class FamilyActionModel {
             let mark = readChanges
             if let optimistic { optimistic() } else { await refresh() }
             let waited = optimistic != nil
-            Task { [weak self] in
+            let sleep = settleSleep
+            settling = Task { [weak self] in
                 for delay in self?.settleDelays ?? [] {
                     // Optimistic: done once no change is waiting for the read model. Otherwise: once a read differs
                     // from what the screen had before the write.
                     guard let self, waited ? self.flash.awaitingChanges : self.readChanges == mark else { return }
-                    try? await Task.sleep(for: delay)
+                    await sleep(delay)
                     await self.refresh()
                 }
             }
@@ -266,6 +337,14 @@ public class FamilyActionModel {
             if !handle(e) { actionError = e }
             return nil
         }
+    }
+}
+
+/// Selo de Família na navegação (RF-APP-NAV-006): quantos convites falharam e o texto para o leitor de tela.
+enum FamilyBadge {
+    static func make(count: Int) -> DestinationBadge? {
+        guard count > 0 else { return nil }
+        return DestinationBadge(count: count, label: count == 1 ? T.familyBadgeInviteFailedOne : T.familyBadgeInviteFailedMany("\(count)"))
     }
 }
 
@@ -283,9 +362,7 @@ public final class FamilyListModel: FamilyActionModel {
 
     /// Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos.
     private func publishBadge(_ data: FamilyData) {
-        let count = FamilyRules.failedInviteCount(data.invites, isAdmin: data.viewer.isAdmin)
-        let label = count == 1 ? T.familyBadgeInviteFailedOne : T.familyBadgeInviteFailedMany("\(count)")
-        publishFamilyBadge(count > 0 ? DestinationBadge(count: count, label: label) : nil)
+        publishFamilyBadge(FamilyBadge.make(count: FamilyRules.failedInviteCount(data.invites, isAdmin: data.viewer.isAdmin)))
     }
 
     /// RF-APP-DADOS-001: abre com o que está guardado no aparelho e atualiza em seguida.
@@ -299,7 +376,7 @@ public final class FamilyListModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            if let loaded = try await useCases.loadFamily() {
+            if let loaded = try await loadFamilyOnceProjected() {
                 let shown = flash.withoutRemoved(loaded.members)
                 let listed = shown.hiding
                     ? FamilyData(context: loaded.context, viewer: loaded.viewer, family: loaded.family, members: shown.members, invites: loaded.invites)
@@ -308,9 +385,11 @@ public final class FamilyListModel: FamilyActionModel {
                 let data = flash.withChanges(listed)
                 if state != .ready(data) { readChanges += 1 }
                 state = .ready(data)
+                refreshFailed = false
                 if let env { savedAt = await env.write(data) }
-                if shown.hiding {
-                    // The read model has not caught up: ask again once it has had time to.
+                if shown.hiding || flash.awaitingAddedMembers {
+                    // The read model has not caught up (a member removed still listed, or one added not yet listed):
+                    // ask again once it has had time to.
                     let delay = settledReloadDelay
                     Task { [weak self] in
                         try? await Task.sleep(for: delay)
@@ -319,7 +398,7 @@ public final class FamilyListModel: FamilyActionModel {
                 }
             } else { noFamily = true }
         } catch {
-            if state.value == nil { state = .failed(asFamilyError(error)) }
+            if state.value == nil { state = .failed(asFamilyError(error)) } else { refreshFailed = true }
         }
     }
 
@@ -376,17 +455,18 @@ public final class MemberModel: FamilyActionModel {
 
     override public func refresh() async {
         do {
-            guard let data = try await useCases.loadFamily() else { noFamily = true; return }
+            guard let data = try await loadFamilyOnceProjected() else { noFamily = true; return }
             let read = try await profileOnceProjected(data.viewer.familyId)
             // A read that still lacks a change made on this device does not undo it on screen.
             let content = Content(data: flash.withChanges(data), profile: flash.withChanges(read))
             if state != .ready(content) { readChanges += 1 }
             state = .ready(content)
+            refreshFailed = false
             if let env { savedAt = await env.write(content.data, profile: content.profile) }
         } catch {
             // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
             let e = asFamilyError(error)
-            if state.value == nil || e.kind != .network { state = .failed(e) }
+            if state.value == nil || e.kind != .network { state = .failed(e) } else { refreshFailed = true }
         }
     }
 
@@ -605,10 +685,16 @@ public final class AddMemberModel: FamilyActionModel {
         guard let context = current, let viewer = FamilyRules.viewer(of: context) else { return nil }
         if dependent || !viewer.isAdmin {
             guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
+            flash.changed(.memberAdded(MemberItem(memberId: id, displayName: clean, kind: .dependent, role: nil, status: .active, isGuardianOf: true),
+                                       invite: nil, by: viewer.memberId))
             flash.toast = T.addDependentCreated(clean)
             return .dependent(memberId: id)
         }
         guard let link = await act({ try await useCases.inviteAdult(viewer.familyId, name: clean) }) else { return nil }
+        flash.changed(.memberAdded(MemberItem(memberId: link.memberId, displayName: clean, kind: .adult, role: .member, status: .pending),
+                                   invite: PendingInvite(inviteId: link.inviteId, type: link.type, targetMemberId: link.memberId,
+                                                         invitedName: clean, state: .open, expiresAt: link.expiresAt),
+                                   by: viewer.memberId))
         flash.toast = T.familyAfterShare(clean)
         return .shared(ShareRequest(name: clean, url: link.url, inviter: FamilyRules.firstName(context.displayName)))
     }
@@ -631,9 +717,31 @@ public final class CreateFamilyModel: FamilyActionModel {
 
     public var leftFamily: String? { flash.leftFamily }
 
+    /// Whether an account created in this run still waits for a read, and how a read that shows it says so
+    /// (`NewAccount`; the tests replace them).
+    var newAccountAwaitingRead: @MainActor (String?) -> Bool = { NewAccount.awaitingRead(for: $0) }
+    var newAccountRead: @MainActor () -> Void = { NewAccount.awaitingRead = false }
+
     override public func refresh() async {
         do {
-            guard let context = try await useCases.gateway.getMyContext() else { next = .terms; return }
+            // Right after the terms were accepted the read model may not have the account yet. Going back to the
+            // terms then left the person there with the account created and no notice (E2E journey 01 against dev,
+            // 2026-12-14: the projection took 9.5 s). So "no account" is asked again with the settle waits, the
+            // screen loading, and after the last one it is a failed load, with "Tentar de novo". Without a new
+            // account, no account goes to the terms as before.
+            // Only for the person who accepted them: someone else on the same device goes to the terms.
+            let awaited = newAccountAwaitingRead(await session.currentSession()?.userId)
+            var read = try await useCases.gateway.getMyContext()
+            for delay in settleDelays where read == nil && awaited {
+                state = .loading
+                await settleSleep(delay)
+                read = try await useCases.gateway.getMyContext()
+            }
+            guard let context = read else {
+                if awaited { state = .failed(FamilyError(.notFound, "account-not-registered")) } else { next = .terms }
+                return
+            }
+            if awaited { newAccountRead() }
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
@@ -647,6 +755,7 @@ public final class CreateFamilyModel: FamilyActionModel {
         guard FamilyRules.isValidName(name) else { return }
         created = true
         if await act({ try await useCases.createFamily(name: name) }) != nil {
+            flash.familyCreated()
             flash.leftFamily = nil
             next = .home
         } else {
@@ -724,8 +833,8 @@ public final class InviteModel: FamilyActionModel {
     }
 
     public func switchAndAccept() async {
-        guard case let .otherFamily(_, data, _, _) = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(currentFamilyId: data.viewer.familyId, token: token) }, handle: handle) != nil {
+        guard case .otherFamily = state else { return }
+        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil {
             accepted = true
         }
     }

@@ -37,9 +37,9 @@ Cenário: Busca curta demais
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Busca encontra itens do catálogo base e da família | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Busca sem resultado | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Busca curta demais | ali | and, ios, web | — | and, ios, web |
+| C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
+| C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
+| C03 Busca curta demais | ali | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
@@ -72,10 +72,10 @@ Cenário: Código inválido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Produto encontrado pela câmera | — | and, ios | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
-| C02 Código digitado | — | and, ios | — | and, ios | — |
-| C03 Acesso à câmera negado | — | and, ios | — | — | permissão da câmera fora do E2E |
-| C04 Código inválido | ali | and, ios | and, ios | and, ios | — |
+| C01 Produto encontrado pela câmera | — | — | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
+| C02 Código digitado | — | — | — | and, ios | — |
+| C03 Acesso à câmera negado | — | — | — | and, ios | o E2E nega a permissão da câmera no aparelho (DEC-340) |
+| C04 Código inválido | ali | — | and, ios | and, ios | — |
 
 ## Consulta e catálogo da família
 
@@ -100,8 +100,8 @@ Cenário: Dependente com conta vinculada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Detalhes | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Dependente com conta vinculada | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Detalhes | ali | — | and, ios, web | and, ios, web |
+| C02 Dependente com conta vinculada | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-004 — Adicionar alimento do catálogo base ao catálogo da família
 
@@ -129,9 +129,9 @@ Cenário: Porção inválida
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Adicionar | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Já adicionado | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Porção inválida | ali | and, ios, web | — | and, ios, web |
+| C01 Adicionar | — | — | and, ios, web | and, ios, web |
+| C02 Já adicionado | — | — | and, ios, web | and, ios, web |
+| C03 Porção inválida | ali | — | — | and, ios, web |
 
 ## Alimentos próprios
 
@@ -160,9 +160,9 @@ Cenário: Valores impossíveis
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Cadastro válido | ali | and, ios, web | — | and, ios, web |
-| C02 Dados obrigatórios ausentes | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 Valores impossíveis | ali | and, ios, web | — | and, ios, web |
+| C01 Cadastro válido | ali | — | — | and, ios, web |
+| C02 Dados obrigatórios ausentes | ali | — | and, ios, web | and, ios, web |
+| C03 Valores impossíveis | ali | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-006 — Editar alimento próprio
 
@@ -186,8 +186,8 @@ Cenário: Item do catálogo base
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Edição propaga para receitas | ali | and, ios, web | — | and, ios, web |
-| C02 Item do catálogo base | — | and, ios, web | — | and, ios, web |
+| C01 Edição propaga para receitas | ali | — | — | and, ios, web |
+| C02 Item do catálogo base | — | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-007 — Excluir alimento próprio
 
@@ -211,8 +211,8 @@ Cenário: Alimento em uso
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Exclusão de alimento sem uso | ali | and, ios, web | — | and, ios, web |
-| C02 Alimento em uso | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Exclusão de alimento sem uso | ali | — | — | and, ios, web |
+| C02 Alimento em uso | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-008 — Código de barras não encontrado
 
@@ -232,7 +232,7 @@ Cenário: Código desconhecido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Código desconhecido | — | ali, and, ios | and, ios | and, ios |
+| C01 Código desconhecido | — | — | and, ios | and, ios |
 
 ### RF-ALI-ALIMENTO-009 — Catálogo base somente leitura para a família
 
@@ -256,7 +256,7 @@ Cenário: Item desativado no catálogo base
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Tentativa de alterar item do base | ali | ali | — | — |
+| C01 Tentativa de alterar item do base | ali | — | — | — |
 | C02 Item desativado no catálogo base | ali | — | — | — |
 
 ### RF-ALI-ALIMENTO-010 — Medidas do alimento ("Quanto?")
@@ -286,9 +286,9 @@ Cenário: Adicionar uma medida a um alimento da família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Escolher a medida | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Medida de volume do catálogo | ali | and, ios, web | — | and, ios, web |
-| C03 Adicionar uma medida a um alimento da família | — | and, ios, web | — | and, ios, web |
+| C01 Escolher a medida | ali | — | and, ios, web | and, ios, web |
+| C02 Medida de volume do catálogo | ali | — | — | and, ios, web |
+| C03 Adicionar uma medida a um alimento da família | — | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-011 — Alimento líquido em mililitros
 
@@ -311,8 +311,8 @@ Cenário: Unidade imperial
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Cadastrar em mL | ali | and, ios, web | — | and, ios, web |
-| C02 Unidade imperial | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Cadastrar em mL | ali | — | — | and, ios, web |
+| C02 Unidade imperial | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-012 — Categoria do alimento
 
@@ -334,8 +334,8 @@ Cenário: Filtrar a busca
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Escolher a categoria | — | and, ios, web | — | and, ios, web |
-| C02 Filtrar a busca | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Escolher a categoria | — | — | — | and, ios, web |
+| C02 Filtrar a busca | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-013 — Informação nutricional completa
 
@@ -362,9 +362,9 @@ Cenário: Cadastrar nutrientes opcionais
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Detalhe com nutrientes | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Nutriente não informado | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Cadastrar nutrientes opcionais | ali | and, ios, web | — | and, ios, web |
+| C01 Detalhe com nutrientes | ali | — | and, ios, web | and, ios, web |
+| C02 Nutriente não informado | — | — | and, ios, web | and, ios, web |
+| C03 Cadastrar nutrientes opcionais | ali | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-014 — Distribuição das calorias por macro
 
@@ -388,8 +388,8 @@ Cenário: Alimento sem calorias de macros
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Distribuição no detalhe | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Alimento sem calorias de macros | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Distribuição no detalhe | ali | — | and, ios, web | and, ios, web |
+| C02 Alimento sem calorias de macros | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-015 — Selo de alimento verificado
 
@@ -412,8 +412,8 @@ Cenário: Alimento da família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Item curado do catálogo base | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Alimento da família | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Item curado do catálogo base | ali | — | and, ios, web | and, ios, web |
+| C02 Alimento da família | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-016 — Cadastrar alimento com os valores de uma porção do rótulo
 
@@ -443,15 +443,15 @@ Cenário: Nome da porção obrigatório na porção personalizada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Valores por porção | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Etapas | — | and, ios, web | — | and, ios, web |
-| C03 Nome da porção obrigatório na porção personalizada | ali | and, ios, web | — | and, ios, web |
+| C01 Valores por porção | ali | — | and, ios, web | and, ios, web |
+| C02 Etapas | — | — | — | and, ios, web |
+| C03 Nome da porção obrigatório na porção personalizada | ali | — | — | and, ios, web |
 
-### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos (carga única)
+### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
 
 **Como** equipe do produto, **quero** gerar uma vez um artefato com o catálogo inicial de alimentos, **para** que a primeira versão do app já tenha alimentos para buscar e ler pelo código de barras, sem depender do backoffice pronto.
 
-- Origem: (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046): "Fazer um requisito 1-off para gerar um artefato com o catálogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice". Regras: `RN-ALI-ALIMENTO-019`, `-001`, `-017`.
+- Origem: (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046): "Fazer um requisito 1-off para gerar um artefato com o catálogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice". Regras: `RN-ALI-ALIMENTO-019`, `-001`, `-017`. Revisto em 2026-12-14 (primeiro round de melhorias, `BL-ALI-CARGA-01`, ADR-0074): a carga é um artefato aplicado pelo deploy, e versões novas podem ser aplicadas enquanto o backoffice não existe.
 
 ```gherkin
 Cenário: Gerar o artefato
@@ -466,16 +466,27 @@ Cenário: Open Food Facts em partição separada
   Então os itens do Open Food Facts ficam na partição "open-food-facts", com a atribuição da ODbL
   E nenhum item mistura campos das duas fontes
 
-Cenário: Carga no serviço
-  Dado o artefato gerado e conferido
-  Quando o serviço de alimentação sobe pela primeira vez num ambiente
-  Então o catálogo base é carregado a partir do artefato
+Cenário: Carga aplicada no deploy
+  Dado o artefato gerado e conferido, com o manifesto no repositório
+  Quando o deploy do serviço de alimentação roda num ambiente (dev no merge; prod com a aprovação do responsável)
+  Então o catálogo base é carregado a partir do artefato, depois de conferido o hash do manifesto
   E a busca por "banana" e a leitura de um GTIN do Branded Foods encontram itens
 
-Cenário: Depois da carga inicial
-  Dado que o catálogo base já foi carregado
-  Quando é preciso importar ou corrigir itens
-  Então isso é feito no backoffice (RF-BKO-CATBASE-*), e o script de carga inicial não roda de novo
+Cenário: Deploy com a mesma versão do artefato
+  Dado que a versão do artefato já foi aplicada no ambiente
+  Quando o deploy roda de novo
+  Então nenhum item do catálogo base é gravado
+
+Cenário: Versão nova do artefato
+  Dado que um item do catálogo base saiu da versão nova do artefato
+  Quando o deploy aplica a versão nova
+  Então o item fica inativo e sai da busca, sem ser apagado
+  E os registros do diário e as receitas que apontam para ele continuam como estão
+
+Cenário: Item corrigido no backoffice
+  Dado que um item do catálogo base foi corrigido no backoffice (RF-BKO-CATBASE-*)
+  Quando o deploy aplica uma versão nova do artefato que também muda esse item
+  Então a correção do backoffice é mantida e o conflito vai para o relatório da carga
 ```
 
 **Casos de teste**
@@ -484,6 +495,8 @@ Cenário: Depois da carga inicial
 |---|---|---|---|---|
 | C01 Gerar o artefato | ali | — | — | — |
 | C02 Open Food Facts em partição separada | ali | — | — | — |
-| C03 Carga no serviço | ali | ali | — | — |
-| C04 Depois da carga inicial | ali | — | — | — |
+| C03 Carga aplicada no deploy | ali | — | — | — |
+| C04 Deploy com a mesma versão do artefato | ali | — | — | — |
+| C05 Versão nova do artefato | ali | — | — | — |
+| C06 Item corrigido no backoffice | ali | — | — | — |
 

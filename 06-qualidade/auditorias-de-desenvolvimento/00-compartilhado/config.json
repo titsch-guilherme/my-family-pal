@@ -23,6 +23,12 @@
     },
     {
       "componente": "web-app",
+      "nome": "goals",
+      "pasta": "codigo/apps/web-app/modules/goals",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "ui-web",
       "pasta": "codigo/pacotes/ui-web",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
@@ -35,8 +41,13 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest",
-      "resultados": "**/build/test-results/**/TEST-*.xml"
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "app/build/outputs/roborazzi",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
     },
     {
       "componente": "app-ios",
@@ -55,28 +66,38 @@
       "resultados": ".build/xunit*.xml"
     },
     {
-      "componente": "app-android",
-      "nome": "maestro",
-      "pasta": "codigo/e2e-mobile",
-      "requer": "maestro",
-      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.mock true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
-      "capturas": {
-        "pasta": "{saida_dir}",
-        "plataforma": "and",
-        "origem": "maestro"
-      }
+      "componente": "app-ios",
+      "nome": "goals",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Goals",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
     },
     {
       "componente": "app-ios",
-      "nome": "maestro",
-      "pasta": "codigo/e2e-mobile",
-      "requer": "maestro",
-      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh {saida_dir} {saida}",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
-        "origem": "maestro"
+        "origem": "xctest-render"
       }
+    },
+    {
+      "componente": "app-android",
+      "nome": "e2e",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "sh scripts/rodar.sh and 00-compartilhado {saida_dir}; s=$?; cp {saida_dir}/junit.xml {saida} 2>/dev/null; exit $s"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "e2e",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "sh scripts/rodar.sh ios 00-compartilhado {saida_dir}; s=$?; cp {saida_dir}/junit.xml {saida} 2>/dev/null; exit $s"
     }
   ],
   "adiamentos": [
@@ -127,255 +148,429 @@
   ],
   "excecoes_aderencia": [
     {
-      "arquivo": "and-dados-sem-conexao-compact.png",
+      "arquivo": "and-dados-atualizado-compact-nativo.png",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.9172,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.105,
+          "x": 0.062,
+          "y": 0.649,
+          "w": 0.923,
+          "h": 0.123
+        }
+      ]
+    },
+    {
+      "arquivo": "and-dados-guardado-compact-nativo.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.9172,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.105,
+          "x": 0.062,
+          "y": 0.649,
+          "w": 0.923,
+          "h": 0.123
+        }
+      ]
+    },
+    {
+      "arquivo": "and-dados-sem-conexao-compact-nativo.png",
       "tela": "DadosEConexao",
       "estado": "semConexao",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
+      "decisao": "DEC-468",
       "prototipo_hash": "9feec32fef256741",
-      "aderencia": 0.9399,
-      "regioes": []
+      "aderencia": 0.9293,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0712,
+          "x": 0.062,
+          "y": 0.73,
+          "w": 0.923,
+          "h": 0.095
+        }
+      ]
     },
     {
-      "arquivo": "and-nav-barra-compact.png",
+      "arquivo": "and-nav-barra-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.9093,
-      "regioes": []
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9316,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.105,
+          "x": 0.062,
+          "y": 0.645,
+          "w": 0.923,
+          "h": 0.123
+        }
+      ]
     },
     {
-      "arquivo": "and-nav-dependente-compact.png",
+      "arquivo": "and-nav-dependente-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "dependente",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.9459,
-      "regioes": []
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.8946,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0949,
+          "x": 0.062,
+          "y": 0.436,
+          "w": 0.923,
+          "h": 0.114
+        }
+      ]
     },
     {
-      "arquivo": "and-nav-gaveta-expanded.png",
+      "arquivo": "and-nav-gaveta-expanded-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",
       "tamanho": "expanded",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.6952,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9513,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0374,
-          "x": 0.094,
-          "y": 0.344,
-          "w": 0.352,
-          "h": 0.177
-        },
-        {
           "tipo": "a mais",
-          "area": 0.0363,
-          "x": 0.742,
-          "y": 0.427,
-          "w": 0.234,
-          "h": 0.094
+          "area": 0.0276,
+          "x": 0.094,
+          "y": 0.698,
+          "w": 0.367,
+          "h": 0.104
         }
       ]
     },
     {
-      "arquivo": "and-nav-gaveta-large.png",
+      "arquivo": "and-nav-gaveta-large-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",
       "tamanho": "large",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.6295,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.7252,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.0298,
+          "area": 0.0423,
           "x": 0,
-          "y": 0.284,
-          "w": 0.211,
-          "h": 0.151
+          "y": 0.32,
+          "w": 0.261,
+          "h": 0.676
         }
       ]
     },
     {
-      "arquivo": "and-nav-personalizar-compact.png",
+      "arquivo": "and-nav-personalizar-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "personalizar",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.8867,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.8217,
       "regioes": []
     },
     {
-      "arquivo": "and-nav-rail-medium.png",
+      "arquivo": "and-nav-rail-medium-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",
       "tamanho": "medium",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.7256,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9407,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0381,
-          "x": 0.593,
-          "y": 0.893,
-          "w": 0.404,
+          "tipo": "a mais",
+          "area": 0.0744,
+          "x": 0.142,
+          "y": 0.589,
+          "w": 0.831,
           "h": 0.105
         }
       ]
     },
     {
-      "arquivo": "and-nav-secoes-compact.png",
+      "arquivo": "and-nav-secoes-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "secoes",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.8079,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.6304,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0417,
-          "x": 0.058,
-          "y": 0.354,
-          "w": 0.913,
+          "tipo": "a mais",
+          "area": 0.3423,
+          "x": 0.062,
+          "y": 0.427,
+          "w": 0.923,
+          "h": 0.389
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0718,
+          "x": 0.062,
+          "y": 0.815,
+          "w": 0.923,
+          "h": 0.085
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-selo-compact-nativo.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9316,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.105,
+          "x": 0.062,
+          "y": 0.645,
+          "w": 0.923,
+          "h": 0.123
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-dados-atualizado-compact-nativo.png",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.917,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0955,
+          "x": 0.062,
+          "y": 0.654,
+          "w": 0.923,
+          "h": 0.114
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-dados-guardado-compact-nativo.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.917,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0955,
+          "x": 0.062,
+          "y": 0.654,
+          "w": 0.923,
+          "h": 0.114
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.8348,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0773,
+          "x": 0.062,
+          "y": 0.725,
+          "w": 0.923,
+          "h": 0.104
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0215,
+          "x": 0.369,
+          "y": 0.005,
+          "w": 0.431,
           "h": 0.066
         }
       ]
     },
     {
-      "arquivo": "and-nav-selo-compact.png",
+      "arquivo": "ios-nav-barra-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
-      "estado": "selo",
+      "estado": "padrao",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.9093,
-      "regioes": []
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.934,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1035,
+          "x": 0.062,
+          "y": 0.645,
+          "w": 0.923,
+          "h": 0.123
+        }
+      ]
     },
     {
-      "arquivo": "ios-dados-sem-conexao-compact.png",
-      "tela": "DadosEConexao",
-      "estado": "semConexao",
+      "arquivo": "ios-nav-dependente-compact-nativo.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "9feec32fef256741",
-      "aderencia": 0.8561,
-      "regioes": []
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.8844,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0935,
+          "x": 0.062,
+          "y": 0.436,
+          "w": 0.923,
+          "h": 0.114
+        }
+      ]
     },
     {
-      "arquivo": "ios-nav-gaveta-expanded.png",
+      "arquivo": "ios-nav-gaveta-expanded-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",
       "tamanho": "expanded",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.8965,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9488,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.0331,
+          "tipo": "a mais",
+          "area": 0.0279,
           "x": 0.094,
-          "y": 0.885,
-          "w": 0.883,
-          "h": 0.115
+          "y": 0.698,
+          "w": 0.367,
+          "h": 0.104
         }
       ]
     },
     {
-      "arquivo": "ios-nav-gaveta-large.png",
-      "tela": "NavegacaoPrincipal",
-      "estado": "padrao",
-      "tamanho": "large",
-      "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.6692,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0202,
-          "x": 0.244,
-          "y": 0.902,
-          "w": 0.739,
-          "h": 0.098
-        }
-      ]
-    },
-    {
-      "arquivo": "ios-nav-personalizar-compact.png",
+      "arquivo": "ios-nav-personalizar-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "personalizar",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.8476,
-      "regioes": []
-    },
-    {
-      "arquivo": "ios-nav-rail-medium.png",
-      "tela": "NavegacaoPrincipal",
-      "estado": "padrao",
-      "tamanho": "medium",
-      "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.6333,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.7942,
       "regioes": [
         {
           "tipo": "faltando",
-          "area": 0.1269,
-          "x": 0.142,
-          "y": 0.399,
-          "w": 0.831,
-          "h": 0.181
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0279,
-          "x": 0.593,
-          "y": 0.893,
-          "w": 0.404,
-          "h": 0.105
+          "area": 0.0608,
+          "x": 0.062,
+          "y": 0.692,
+          "w": 0.308,
+          "h": 0.218
         }
       ]
     },
     {
-      "arquivo": "ios-nav-secoes-compact.png",
+      "arquivo": "ios-nav-rail-medium-nativo.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.9386,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0672,
+          "x": 0.142,
+          "y": 0.589,
+          "w": 0.831,
+          "h": 0.095
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-secoes-compact-nativo.png",
       "tela": "NavegacaoPrincipal",
       "estado": "secoes",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-042",
-      "prototipo_hash": "bf829e5771e60677",
-      "aderencia": 0.7868,
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.6273,
       "regioes": [
         {
-          "tipo": "faltando",
-          "area": 0.1086,
-          "x": 0.06,
-          "y": 0.298,
-          "w": 0.915,
-          "h": 0.154
+          "tipo": "a mais",
+          "area": 0.4253,
+          "x": 0.062,
+          "y": 0.417,
+          "w": 0.923,
+          "h": 0.483
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-selo-compact-nativo.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-468",
+      "prototipo_hash": "86cbe1e19befbb25",
+      "aderencia": 0.934,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1035,
+          "x": 0.062,
+          "y": 0.645,
+          "w": 0.923,
+          "h": 0.123
         }
       ]
     },

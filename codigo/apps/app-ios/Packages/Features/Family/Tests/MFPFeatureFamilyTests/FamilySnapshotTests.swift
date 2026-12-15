@@ -99,6 +99,37 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio")
     func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio", largo: false) }
 
+    // The confirmations of the member screen, in compact as in the capture script: the screen starts with the dialog the
+    // button opens (`MemberView.opening`), drawn by the app's own Dialog over it.
+
+    @Test("[RF-IDF-FAMILIA-004] promover-admin")
+    func promoverAdmin() async throws { try await confirmacao("m-marina1", "promover-admin", .promote) }
+
+    @Test("[RF-IDF-FAMILIA-006] remover-membro")
+    func removerMembro() async throws { try await confirmacao("m-marina1", "remover-membro", .remove) }
+
+    @Test("[RF-IDF-CONVITE-007] pendente-cancelar")
+    func pendenteCancelar() async throws { try await confirmacao("m-pedro2", "pendente-cancelar", .cancelInvite) }
+
+    @Test("[RF-IDF-AUTH-010] excluir-conta")
+    func excluirConta() async throws { try await confirmacao("m-guilherme", "excluir-conta", .deleteAccount) }
+
+    @Test("[RF-IDF-AUTH-008] sair-conta")
+    func sairConta() async throws { try await confirmacao("m-guilherme", "sair-conta", .signOut) }
+
+    @Test("[RF-IDF-MEMBRO-009] pendente-corrigir-nome")
+    func pendenteCorrigirNome() async throws {
+        let w = World()
+        let model = await w.loaded("m-pedro2")
+        try await Captura.gravar("pendente-corrigir-nome", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator(), renaming: true) }
+    }
+
+    private func confirmacao(_ id: String, _ caso: String, _ dialogo: MemberDialog) async throws {
+        let w = World()
+        let model = await w.loaded(id)
+        try await Captura.gravar(caso, tamanhos: [.compact]) { MemberView(model: model, navigator: navigator(), opening: dialogo) }
+    }
+
     @Test("[RF-IDF-CONVITE-009][RF-IDF-CONVITE-004] aceitar-convite")
     func aceitarConvite() async throws {
         // Prototype "valido" state: valid invite, without a session (Sign in with Google and accept).

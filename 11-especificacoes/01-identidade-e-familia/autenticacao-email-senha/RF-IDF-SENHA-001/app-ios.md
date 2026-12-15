@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-SENHA-001-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-SENHA-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 8d6c0fa4cbed6e9a
-atualizado: 2026-12-13
+base: 822409c112fdba1c
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-SENHA-001 · app-ios — Criar conta com e-mail e senha
@@ -25,12 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r24 (2026-12-14) |
-| Auditoria de prontidão do RF | ⛔ | Contratos no catálogo: CMD-SignUpWithPassword; Schema em codigo/contratos: Sem schema: CMD-SignUpWithPassword; Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/identidade-e-familia/ cita o RF. Matriz: 11 Login e telas novas (a desenhar) |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
-| Schemas dos contratos em `codigo/contratos` | ⛔ | sem schema: CMD-SignUpWithPassword |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | CriarConta |
+| Componentes do design system em `3-aprovado` | ✅ | 5 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-22 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -43,13 +44,64 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
-| `CMD-SignUpWithPassword` | envia (`POST`, com `Idempotency-Key` por tentativa) | ⛔ sem schema | — |
+| `CMD-SignUpWithPassword` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SignUpWithPassword.v1.json](../../../../codigo/contratos/family/commands/SignUpWithPassword.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 
 Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md) | `preenchido`, `vazio`, `semAceite`, `digitando`, `criando`, `emailInvalido`, `senhaCurta`, `senhaIgualEmail`, `senhaComum`, `limite`, `erroRede`, `devRestrito` | compact, medium, expanded, large | [CriarConta.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/CriarConta.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| CriarConta | compact | sem navegação | 1 | — | — | o próprio |
+| CriarConta | medium | sem navegação | 1 | — | — | o próprio |
+| CriarConta | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| CriarConta | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CriarConta | `mfp-banner` | `danger`, `warning` | `MfpBanner` | ✓ |
+| CriarConta | `mfp-button` | `block`, `lg`, `primary` | `MfpButton` | ✓ |
+| CriarConta | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| CriarConta | `mfp-field` | `error` | `MfpField` | ✓ |
+| CriarConta | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| CriarConta | `mfp-link` | — | `MfpLink` | falta |
+| CriarConta | `mfp-spinner` | — | `MfpSpinner` | falta |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- CriarConta: `.pw-head`: gap 16px
+- CriarConta: `.pw-center`: margin 0
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -59,9 +111,9 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 |---|---|
 | `RN-IDF-SENHA-001` | Conta de e-mail e senha é uma conta do app como a conta Google. Onde os RFs e as regras de `autenticacao-google`, `convites`, `gestao-de-familia` e `cadastro-de-membros` dizem "conta Google" (entrar, aceitar convite, vincular conta a um dependente, excluir conta), vale **qualquer conta do app**, Google ou e-mail e senha. A exceção é o que depende do Google por natureza: a foto da conta Google no primeiro acesso (`RN-IDF-AUTH-003`) e a aba do Google (`RN-IDF-AUTH-012`). Conta de senha começa sem foto. |
 | `RN-IDF-SENHA-002` | O cadastro pede só **nome** (1 a 60 caracteres), **e-mail** e **senha**, mais o aceite dos Termos de Uso e da Política de Privacidade, registrado como em `RN-IDF-AUTH-011`. Nada além de nome e e-mail é coletado na criação da conta (Diretriz 4.8 da App Store, primeiro critério). |
-| `RN-IDF-SENHA-003` | O e-mail é guardado e comparado em minúsculas, sem espaços nas pontas. Criar conta com e-mail que já tem conta (de senha ou Google) **não diz isso na tela**: o app segue para a tela do código, e o dono do e-mail recebe um aviso com o caminho para entrar ou recuperar a senha. Assim a tela não revela quem tem conta. |
+| `RN-IDF-SENHA-003` | O e-mail é guardado e comparado em minúsculas, sem espaços nas pontas. Criar conta com e-mail que já tem conta (de senha ou Google) **não diz isso na tela**: o app segue para a tela do código, e o dono do e-mail recebe um aviso com o caminho para entrar ou recuperar a senha. Assim a tela não revela quem tem conta. Cadastro **não confirmado** não conta como conta: se o e-mail tem só um cadastro de senha não confirmado criado **há mais de 15 minutos**, o novo cadastro o substitui (nome e senha novos) e o código vai para o e-mail; com menos de 15 minutos, o cadastro pendente fica e o novo recebe a mesma resposta, sem código. Assim um cadastro feito com o e-mail de outra pessoa não prende o e-mail nem confirma a senha de quem o fez. Os textos do aviso e dos códigos estão em [Textos dos e-mails](#textos-dos-e-mails). |
 | `RN-IDF-SENHA-004` | Senha: de **10 a 64 caracteres**, qualquer caractere (espaço e emoji inclusive), **sem regra de composição** (não exige maiúscula, número nem símbolo) e sem troca periódica obrigatória. É recusada se for igual ao e-mail ou à parte antes do "@", ou se estiver na lista de senhas mais comuns mantida no serviço. As mesmas regras valem no app (para avisar cedo) e no servidor (para valer de verdade), no cadastro, em "Esqueci a senha" e em "Trocar senha": o tamanho também é imposto pela política do pool do Cognito; as demais regras, pelo `servico-identidade-familia`, que é o único caminho de cadastro, nova senha e troca de senha (ADR-0071). |
-| `RN-IDF-SENHA-005` | A conta nasce **com o e-mail não confirmado** e não entra até confirmar. Conta não confirmada em **7 dias** é apagada por uma rotina diária, e o e-mail volta a ficar livre. |
+| `RN-IDF-SENHA-005` | A conta nasce **com o e-mail não confirmado** e não entra até confirmar. Conta não confirmada em **7 dias** é apagada por uma rotina diária, e o e-mail volta a ficar livre. Antes disso, um novo cadastro com o mesmo e-mail pode substituí-la (`RN-IDF-SENHA-003`). Ao confirmar o código, o app entra com a senha que a pessoa digitou no cadastro; se ela não entrar (o cadastro confirmado era de outra pessoa com o mesmo e-mail), o app leva direto a "Esqueci minha senha", e a dona do e-mail cria uma nova senha. |
 | `RN-IDF-SENHA-010` | **Google primeiro, senha depois:** e-mail que já entra só com Google não ganha conta de senha pelo cadastro (`RN-IDF-SENHA-003`); o aviso por e-mail manda usar "Continuar com Google". Criar senha para conta Google segue no backlog (`BL-IDF-AUTH-03`). Excluir a conta remove os dois meios de entrada. |
 | `RN-IDF-SENHA-011` | O login por e-mail e senha aparece só quando as **duas** condições valem: (a) o toggle de servidor `auth.password-sign-in.enabled` (AWS AppConfig) está ligado no ambiente; (b) o toggle de interface está ligado: nos apps, `auth_password_sign_in_ui_enabled` do Firebase Remote Config do projeto do ambiente; no web, o próprio `auth.password-sign-in.enabled`, recebido por `QRY-GetFeatureFlags`. Falha na leitura vale como desligado. Com (a) desligado, o servidor recusa cadastro, login por senha, pedido de código e renovação de sessão de conta que só tem senha; o login com Google não muda. **Dev e prod usam a mesma regra e a mesma build**; o que muda é o valor dos toggles em cada ambiente. |
 | `RN-IDF-SENHA-012` | **Dev:** o cadastro só aceita e-mails da lista de convidados de dev (a mesma das contas Google, `/mfp/dev/auth/allowed-emails`). **Todos os ambientes:** o domínio `e2e.my-family-pal.test` é reservado para contas de teste criadas pela API (`RF-IDF-TESTE-001`, só em dev) e é recusado no cadastro pela tela. |
@@ -115,12 +167,19 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Termos não aceitos` | `aae3513a41909ee6` |
 | RN | `RN-IDF-SENHA-001` | `262e9e4836e2e7b6` |
 | RN | `RN-IDF-SENHA-002` | `f6f9a00ee91ec097` |
-| RN | `RN-IDF-SENHA-003` | `a1431727028dc51d` |
+| RN | `RN-IDF-SENHA-003` | `225e7362bcc52846` |
 | RN | `RN-IDF-SENHA-004` | `36cf02e1ed7aa856` |
-| RN | `RN-IDF-SENHA-005` | `eb9c541dce32b30d` |
+| RN | `RN-IDF-SENHA-005` | `a54bfed8d80d28dc` |
 | RN | `RN-IDF-SENHA-010` | `e1079f78bb4b43c8` |
 | RN | `RN-IDF-SENHA-011` | `4e2aff0e8b09bb1e` |
 | RN | `RN-IDF-SENHA-012` | `917dbc77ae4f461a` |
+| Contrato | `codigo/contratos/family/commands/SignUpWithPassword.v1.json` | `9567335747e8b558` |
+| Tela | `identidade-e-familia/CriarConta` | `745131750beb544f` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -134,3 +193,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-14 | base alterada | Componente `Banner` (novo); Componente `Button` (novo); Componente `Checkbox` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Contrato `codigo/contratos/family/commands/SignUpWithPassword.v1.json` (novo); RN `RN-IDF-SENHA-003` (a1431727→225e7362); RN `RN-IDF-SENHA-005` (eb9c541d→a54bfed8); Tela `identidade-e-familia/CriarConta` (novo) |

@@ -25,7 +25,6 @@ import com.myfamilypal.feature.goals.domain.HealthMember
 import com.myfamilypal.feature.goals.domain.HealthProfile
 import com.myfamilypal.feature.goals.domain.HealthProfileField
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
-import com.myfamilypal.feature.goals.domain.MeasureCatalog
 import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
@@ -129,8 +128,9 @@ class HttpHealthGateway(
     // ------------------------------------------------------------------------------------------- queries
 
     /**
-     * The visible members' goals, entries and assessments. GetProgressHistory needs a goal, a measure or a performance:
-     * the entries come from each goal and from each catalog measure, merged by id.
+     * The visible members' goals, entries and assessments: three queries per member (ListGoals, ListBodyAssessments and
+     * one GetProgressHistory with only the member, which returns all of the member's entries, DEC-193). Asking one
+     * GetProgressHistory per goal and per catalog measure made ~27 calls per member and hit the API's rate limit (DEC-485).
      */
     override suspend fun snapshot(): MfpResult<HealthSnapshot> = coroutineScope {
         val ctx = when (val c = context(refresh = true)) {
@@ -161,26 +161,24 @@ class HttpHealthGateway(
     private suspend fun memberData(familyId: String, memberId: String): MfpResult<MemberData> = coroutineScope {
         val base = mapOf("familyId" to familyId, "memberId" to memberId)
         val goalsCall = async { query<ListGoalsResponse>("ListGoals", base) }
+        val historyCall = async { query<ProgressHistoryResponse>("GetProgressHistory", base) }
         val assessmentsCall = async { query<ListBodyAssessmentsResponse>("ListBodyAssessments", base) }
         val goals = when (val r = goalsCall.await()) {
             is MfpResult.Failure -> return@coroutineScope r
             is MfpResult.Success -> r.value.items
         }
-        val histories = (goals.map { base + ("goalId" to it.goalId) } + MeasureCatalog.measures.map { base + ("measureId" to it.id) })
-            .map { params -> async { query<ProgressHistoryResponse>("GetProgressHistory", params) } }
-            .awaitAll()
-        histories.firstOrNull { it is MfpResult.Failure }?.let { return@coroutineScope it as MfpResult.Failure }
-        val items = histories.map { (it as MfpResult.Success).value.items }
-        val entries = linkedMapOf<String, ProgressEntryDto>()
-        items.forEach { list -> list.forEach { entries.putIfAbsent(it.entryId, it) } }
+        val entries = when (val r = historyCall.await()) {
+            is MfpResult.Failure -> return@coroutineScope r
+            is MfpResult.Success -> r.value.items.distinctBy { it.entryId }
+        }
         val assessments = when (val r = assessmentsCall.await()) {
             is MfpResult.Failure -> return@coroutineScope r
             is MfpResult.Success -> r.value.items
         }
         MfpResult.Success(
             MemberData(
-                goals = goals.mapIndexed { i, g -> g.toDomain(items[i]) },
-                entries = entries.values.map { it.toDomain(memberId) },
+                goals = goals.map { g -> g.toDomain(initialEntryOf(g, entries)) },
+                entries = entries.map { it.toDomain(memberId) },
                 assessments = assessments.map {
                     BodyAssessment(it.assessmentId, memberId, LocalDate.parse(it.date), it.protocolId, it.measureCount, it.estimatedBodyFatPercent)
                 },
@@ -312,8 +310,23 @@ class HttpHealthGateway(
         }
     }
 
-    private fun GoalDto.toDomain(history: List<ProgressEntryDto>): Goal {
-        val initial = history.firstOrNull { it.isGoalInitial == true }
+    /**
+     * The goal's starting entry among all of the member's entries. The service creates it with the goal, in the same
+     * instant (`createdAt`), with the goal's measure or performance; its value may be edited later, so the value is not
+     * used. Without an exact instant, the starting entry of the same measure created closest to the goal.
+     */
+    private fun initialEntryOf(goal: GoalDto, entries: List<ProgressEntryDto>): ProgressEntryDto? {
+        val candidates = entries.filter { e ->
+            e.isGoalInitial == true && if (goal.measureId != null) e.measureId == goal.measureId
+            else e.performanceName.equals(goal.performanceName, ignoreCase = true) && e.unit == goal.unit
+        }
+        val created = goal.createdAt?.let(Instant::parse) ?: return candidates.singleOrNull()
+        return candidates.minByOrNull { e ->
+            e.createdAt?.let { kotlin.math.abs(Instant.parse(it).toEpochMilli() - created.toEpochMilli()) } ?: Long.MAX_VALUE
+        }
+    }
+
+    private fun GoalDto.toDomain(initial: ProgressEntryDto?): Goal {
         val goalStatus = when (status) {
             "active" -> GoalStatus.Active
             "completed" -> GoalStatus.Completed

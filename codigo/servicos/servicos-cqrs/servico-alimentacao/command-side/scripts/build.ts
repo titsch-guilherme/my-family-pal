@@ -1,31 +1,39 @@
 // Empacotamento Lambda: bundle ESM único, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zip e publicação ficam no IaC/CI.
+import { copyFileSync } from 'node:fs';
 import { build } from 'esbuild';
+import { ARTIFACT_FILE, MANIFEST_FILE } from '../src/main/base-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
-const entries = { index: 'src/main/lambda.ts' };
+// `lambda`: the command API. `base-catalog-load`: the load applied at deploy (ADR-0074), with the artifact next to it.
+const functions = { lambda: 'src/main/lambda.ts', 'base-catalog-load': 'src/main/base-catalog-load-lambda.ts' } as const;
 
-assertNoLocalCode(await build({
-  entryPoints: entries,
-  outdir: 'dist/lambda',
-  outExtension: { '.js': '.mjs' },
-  bundle: true,
-  platform: 'node',
-  target: 'node26',
-  format: 'esm',
-  sourcemap: true,
-  minify: false,
-  // Dependências CJS (pino, fastify...) usam require/__dirname dentro do bundle ESM.
-  banner: {
-    js: [
-      "import { createRequire as __mfpCreateRequire } from 'node:module';",
-      "import { fileURLToPath as __mfpFileURLToPath } from 'node:url';",
-      "import { dirname as __mfpDirname } from 'node:path';",
-      'const require = __mfpCreateRequire(import.meta.url);',
-      'const __filename = __mfpFileURLToPath(import.meta.url);',
-      'const __dirname = __mfpDirname(__filename);',
-    ].join('\n'),
-  },
-  logLevel: 'info',
-  metafile: true,
-}));
+for (const [name, entry] of Object.entries(functions)) {
+  assertNoLocalCode(await build({
+    entryPoints: { index: entry },
+    outdir: `dist/${name}`,
+    outExtension: { '.js': '.mjs' },
+    bundle: true,
+    platform: 'node',
+    target: 'node26',
+    format: 'esm',
+    sourcemap: true,
+    minify: false,
+    // Dependências CJS (pino, fastify...) usam require/__dirname dentro do bundle ESM.
+    banner: {
+      js: [
+        "import { createRequire as __mfpCreateRequire } from 'node:module';",
+        "import { fileURLToPath as __mfpFileURLToPath } from 'node:url';",
+        "import { dirname as __mfpDirname } from 'node:path';",
+        'const require = __mfpCreateRequire(import.meta.url);',
+        'const __filename = __mfpFileURLToPath(import.meta.url);',
+        'const __dirname = __mfpDirname(__filename);',
+      ].join('\n'),
+    },
+    logLevel: 'info',
+    metafile: true,
+  }));
+}
+
+const artifactDir = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/', import.meta.url);
+for (const file of [ARTIFACT_FILE, MANIFEST_FILE]) copyFileSync(new URL(file, artifactDir), `dist/base-catalog-load/${file}`);

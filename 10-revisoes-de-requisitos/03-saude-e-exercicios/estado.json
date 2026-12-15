@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-13T19:15:36",
+  "atualizado": "2026-12-14T18:22:31",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2306,14 +2306,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d6d57c67b9885096"
+        },
+        {
+          "rodada": "2026-12-14-r17",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "05203a04dc2e9bd7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-14-r17",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d6d57c67b9885096"
+      "hash": "05203a04dc2e9bd7"
     },
     "ART:catalogo-de-exercicios": {
       "tipo": "ART",
@@ -2335,14 +2343,48 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "39e41a907c6dfe63"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "5cba142ba9d60a3a",
+          "confirmado_por": "Guilherme, thread do projeto, \"pode seguir com o r18, aprovado\", 2026-12-14 22:05 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-12-r09 (39e41a90 → 5cba142b)"
+        },
+        {
+          "rodada": "2026-12-14-r18",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5cba142ba9d60a3a"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-14",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "53b28a32575fdd27",
+          "confirmado_por": "Guilherme, thread do projeto, \"Aprovado o r19\", 2026-12-14 23:22 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-14-r18 (5cba142b → 53b28a32)"
+        },
+        {
+          "rodada": "2026-12-14-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "53b28a32575fdd27"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r09",
-      "data": "2026-12-12",
+      "rodada": "2026-12-14-r19",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "39e41a907c6dfe63"
+      "hash": "53b28a32575fdd27"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -2973,14 +3015,22 @@
           "hash": "f9dafa35dbb888d1",
           "hash_anterior": "0c97799e2984b3e7",
           "feedback": "correção mecânica (DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)); DIV-083"
+        },
+        {
+          "rodada": "2026-12-14-r19",
+          "data": "2026-12-14",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "89436302932d65ac"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-14-r19",
+      "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f9dafa35dbb888d1"
+      "hash": "89436302932d65ac"
     },
     "COMP:NavigationRail": {
       "tipo": "COMP",
@@ -4206,6 +4256,48 @@
       "aprovados": 47,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-14-r17",
+      "gerada_em": "2026-12-14T08:04:06",
+      "itens": 172,
+      "registrada_em": "2026-12-14T08:24:08",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T08:24:08",
+        "confirmado_por": "Guilherme, chat do projeto em 2026-12-14 13:23 UTC (\"Pode aprovar\")"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r18",
+      "gerada_em": "2026-12-14T16:50:36",
+      "itens": 172,
+      "registrada_em": "2026-12-14T17:05:12",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T17:05:12",
+        "confirmado_por": "Guilherme, thread do projeto, \"pode seguir com o r18, aprovado\", 2026-12-14 22:05 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-14-r19",
+      "gerada_em": "2026-12-14T18:19:14",
+      "itens": 172,
+      "registrada_em": "2026-12-14T18:22:31",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-14T18:22:31",
+        "confirmado_por": "Guilherme, thread do projeto, \"Aprovado o r19\", 2026-12-14 23:22 UTC"
+      }
     }
   ],
   "auditorias": [

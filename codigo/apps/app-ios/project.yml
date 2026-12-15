@@ -75,6 +75,8 @@ packages:
   Workouts: { path: Packages/Features/Workouts }
   Goals: { path: Packages/Features/Goals }
   Assistant: { path: Packages/Features/Assistant }
+  # Só nos testes do app Mock: telas montadas e tocadas com ViewInspector (camada mockado, DEC-291)
+  ViewInspector: { url: https://github.com/nalexn/ViewInspector, exactVersion: 0.10.5 }
   # Firebase (ADR-0012, ADR-0057): só o target MyFamilyPal (Dev e Prod) liga; o Mock não fala com o Firebase.
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk
@@ -280,10 +282,30 @@ targets:
       - { package: Goals, product: MFPFeatureGoalsFakes }
       - { package: Assistant, product: MFPFeatureAssistantFakes }
 
+  # Native capture tests of the app frame (main navigation, data and connection; 00-compartilhado, ADR-0044): the whole
+  # Mock app, with the in-memory adapters, rendered in each state of the capture script. Run by `MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh`.
+  MyFamilyPalMockTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MyFamilyPalMockTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: MyFamilyPalMockTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/My Family Pal Mock.app/My Family Pal Mock"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+      configs:
+        Mock:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.mock.tests
+    dependencies:
+      - { target: MyFamilyPalMock }
+      - { package: ViewInspector }
+
 schemes:
   MyFamilyPal-Mock:
     build: { targets: { MyFamilyPalMock: all } }
     run: { config: Mock }
+    test: { config: Mock, targets: [MyFamilyPalMockTests] }
     archive: { config: Mock }
   MyFamilyPal-Dev:
     build: { targets: { MyFamilyPal: all } }

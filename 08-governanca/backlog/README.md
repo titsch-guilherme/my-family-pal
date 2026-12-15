@@ -3,7 +3,7 @@ id: GOV-BACKLOG
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 08-governanca/backlog/revisoes/2026-12-13-situacao-dos-requisitos.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
 afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Backlog
@@ -71,7 +71,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
 | EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
 | EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
-| EP-14 E-mail e senha | em andamento (RFs propostos em 2026-12-14, `DEC-350`) | ADR-0071 |
+| EP-14 E-mail e senha | em progresso: o login por e-mail e senha saiu do épico e está implementado no serviço (`RF-IDF-SENHA-*`, ADR-0071, `DEC-350`); as telas seguem pelos RFs | criar senha para quem entrou com Google; Sign in with Apple |
 | EP-15 Custos | em progresso | Budgets e anomalia feitos; dashboard de custos a fazer |
 | EP-16 i18n e unidades | em progresso | unidade configurável geral; catálogo dos EUA no PR 67 |
 | EP-17 Perfil e termos | em progresso | "Sair da família", "Excluir conta" e aviso de dependente feitos no 01; textos legais finais (PQ-179, PQ-205) |
@@ -299,13 +299,12 @@ Itens derivados das decisões de [`atas-e-decisoes/2026-12-07-revisao-do-respons
 
 | Item | Origem |
 |---|---|
-| Criar usuário com e-mail e senha (Cognito) em todas as plataformas | PQ-059; RISCO-001. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-001` a `-007`, `-009` |
-| Vincular conta Google a usuário existente | PQ-059. **Virou RF em 2026-12-14:** `RF-IDF-SENHA-008` |
 | Criar senha para usuário autenticado via Google | PQ-059 |
-| Rever `RF-IDF-AUTH-003` ("login só Google") e as telas de login com o login equivalente | PQ-059; RISCO-001. Regras revistas em 2026-12-14 (`RN-IDF-AUTH-001`, `-002`); telas depois da aprovação dos RFs |
 | Entrar com Apple (Sign in with Apple), `BL-IDF-AUTH-04` | RISCO-001; PQ-221; ADR-0071, seção 8 |
 
 Depende de: EP-04. Sign in with Apple já tem item (acima); decidir antes da primeira submissão.
+
+Removidos em 2026-12-14 a pedido do responsável, porque o login por e-mail e senha foi implementado e segue pelos requisitos (capacidade `autenticacao-email-senha`, `RF-IDF-SENHA-001` a `-009`, ADR-0071, rodadas r24 e r26 do módulo 01): criar usuário com e-mail e senha (`BL-IDF-AUTH-01`), vincular conta Google a usuário existente (`BL-IDF-AUTH-02`) e rever `RF-IDF-AUTH-003` e as telas de login (`RN-IDF-AUTH-001` e `-002` revistas; telas aprovadas na r26). Continuam aqui: criar senha para quem entrou com Google (`BL-IDF-AUTH-03`) e Sign in with Apple (`BL-IDF-AUTH-04`).
 
 ### EP-15 — Monitoramento de custos (AWS e LLM) e orçamentos
 
@@ -324,9 +323,9 @@ Depende de: EP-01, EP-10.
 | i18n en-US (primário) e pt-BR (secundário) desde o início em todos os clientes (idioma e formatação) | PQ-147; PQ-001 |
 | Código, rotas e URLs em inglês (regra HARD); renomear identificadores antigos em português (tokens de accent etc.) | RNF-MANUT-015, RNF-I18N-010; PQ-239 |
 | Unidade de medida configurável, com armazenamento em SI e conversão só na apresentação | PQ-147; modos simples e granular por capacidade em `BL-IDF-UNIDADES-01` |
-| Catálogo de alimentos dos EUA (USDA FoodData Central, Open Food Facts), TACO/TBCA como secundária | PQ-147; PES-03; PQ-200 |
+| Catálogo de alimentos dos EUA (USDA FoodData Central, Open Food Facts), TACO/TBCA como secundária | PQ-147; PES-03; PQ-200; fontes decididas no ADR-0046; carga em `BL-ALI-CARGA-01` |
 
-Depende de: EP-07. Bloqueado por: fonte do catálogo dos EUA (PQ-200).
+Depende de: EP-07. A fonte dos EUA está decidida no ADR-0046 (aprovado em 2026-12-12); da PQ-200 só segue aberto quando entra o catálogo do Brasil (TACO/TBCA).
 
 ### EP-17 — Perfil: sair da família, excluir conta e termos de uso
 
@@ -455,10 +454,66 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 | BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | **virou requisito em 2026-12-13:** `RF-IDF-SOBRE-004` e `RF-IDF-SOBRE-005` (capacidade `sobre-o-app`); precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
 | BL-APP-DADOS-01 | **Carregamento com esqueleto e brilho (skeleton com shimmer)** em toda tela: enquanto os dados não chegam, a tela mostra o esqueleto do próprio conteúdo com o efeito de brilho, no lugar do indicador genérico, nas três plataformas (Android, iOS e web). Pede componente no design system, respeito a "reduzir movimento" e anúncio de carregamento para leitor de tela | `00-compartilhado` (capacidade `dados-e-conexao`, que já define o estado de carregamento) | Pedido do responsável (2026-12-13, thread do E2E caixa preta) | proposto; entra na próxima rodada do módulo 00 |
 | BL-APP-DADOS-02 | **Atualizar a tela de origem ao voltar de uma ação de criar:** quando a pessoa sai de uma tela para concluir uma criação e volta, a tela se atualiza sozinha. Exemplo do responsável: criou um objetivo e, ao voltar da tela de criar para a lista de objetivos, a lista continuou mostrando que não havia nenhum | `00-compartilhado` (capacidade `dados-e-conexao`) | Pedido do responsável (2026-12-14, thread do E2E caixa preta) | proposto; entra na próxima rodada do módulo 00 |
+| BL-APP-NAV-01 | **O aviso de cookies não pode cobrir a navegação do web-app:** na gaveta lateral do web, o aviso de cookies cobre o pé da gaveta. Quando Alimentação abre as suas quatro seções, "Família" desce para esse pé, e a pessoa só consegue tocar no destino depois de responder ao aviso. Todos os destinos e seções da gaveta (`RF-APP-NAV-001`, `-002`, `-007`) precisam continuar alcançáveis com o aviso aberto: o aviso reserva o próprio espaço (a gaveta encolhe ou rola acima dele) ou fica fora da área da navegação, nos quatro tamanhos de tela. Relaciona o aviso de consentimento (`RF-LND-COOKIES-001`, EP-20) com a navegação principal | `00-compartilhado` (capacidade `navegacao-principal`) | Achado do E2E caixa preta no web-app (2026-12-14) | proposto; entra na próxima rodada do módulo 00 |
+| BL-APP-NAV-02 | **Atualizar o protótipo compartilhado da navegação e de dados e conexão para o que os apps mostram hoje:** as capturas nativas do módulo 00 ficam abaixo de 95% de aderência por diferenças de conteúdo entre o exemplo do protótipo e o app, não de navegação: o cartão "Sobre o app" em Família (aprovado na r18 do módulo 01, depois do protótipo `compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`), o conteúdo de exemplo de Seções e a tela de Personalizar navegação. Atualizar os dois protótipos uma vez para as três plataformas e reaprovar deve dispensar boa parte das 21 exceções de aderência da `DEC-468` | `00-compartilhado` (capacidades `navegacao-principal` e `dados-e-conexao`) | Capturas de estado nativas do módulo 00 (2026-12-14, thread do E2E caixa preta); decisão do responsável no cartão de 2026-12-14 14:37 UTC | proposto; entra na próxima rodada do módulo 00 |
 | BL-IDF-UNIDADES-01 | **Configuração das unidades de medida do membro:** sub-tela do membro na tela Família onde cada pessoa escolhe as unidades em que vê e registra os valores. Dois modos: **simples**, com as predefinições Imperial (US) e Internacional (BR); e **granular**, com uma unidade por capacidade do app. Exemplo do responsável: mora nos EUA e é brasileiro; tira as medidas corporais em mm e o peso corporal em kg, mas registra as cargas da academia em lb. Capacidades afetadas: medidas e peso corporal (`03-saude-e-exercicios`, capacidades `objetivos` e `progresso`), cargas dos treinos (`treinos` e `execucao-de-treino`), porções, ingredientes e energia da alimentação (`02-alimentacao`: `catalogo-de-alimentos`, `catalogo-de-receitas`, `diario-alimentar`) e a ficha do usuário no backoffice (`RN-BKO-VISAO-003`). Armazenamento continua em SI e a conversão só na apresentação (`RNF-I18N-008`, PQ-147); o padrão de quem não configurou segue o locale. Detalha o item "Unidade de medida configurável" do EP-16, que hoje prevê só métrico ou imperial por usuário | `01-identidade-e-familia` (capacidade `cadastro-de-membros`), com impacto em 02, 03 e 05 | Pedido do responsável (2026-12-14, project chat) | proposto; entra na próxima rodada do módulo 01 |
-| BL-IDF-PERFIL-01 | **Área "zona de perigo" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram "Excluir conta" (`RF-IDF-AUTH-010`) e "Sair da família" (`RF-IDF-FAMILIA-008`). O pedido cita "excluir família", que hoje não existe como ação própria: a família só some quando o último administrador exclui a conta (estado `ExcluirContaUltimoAdmin`). A rodada decide se a zona ganha também uma ação "Excluir família" para o administrador. Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual | `01-identidade-e-familia` (capacidades `autenticacao-google` e `gestao-de-familia`, tela `PerfilAdulto`) | Pedido do responsável (2026-12-14, project chat) | proposto; entra na próxima rodada do módulo 01 |
+| BL-IDF-PERFIL-01 | **Área "zona de perigo" (danger zone) no perfil do membro:** as ações destrutivas ficam juntas numa seção própria no fim da tela, separada das outras ações, com título, cor de perigo do design system e uma explicação curta do que cada ação apaga, nas três plataformas. Entram "Excluir conta" (`RF-IDF-AUTH-010`) e "Sair da família" (`RF-IDF-FAMILIA-008`). O pedido citava "excluir família", que não existe como ação própria (a família só some quando o último administrador exclui a conta, estado `ExcluirContaUltimoAdmin`). **Decidido pelo responsável em 2026-12-14:** a zona fica só com as ações que já existem; não se cria a ação "Excluir família". Pede variante de seção no design system e a reaprovação da tela `PerfilAdulto` (`05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto`); a confirmação reforçada (`mfp-dialog`) continua igual | `01-identidade-e-familia` (capacidades `autenticacao-google` e `gestao-de-familia`, tela `PerfilAdulto`) | Pedido do responsável (2026-12-14, project chat) | proposto; entra na próxima rodada do módulo 01 |
 
 Removido: `BL-IDF-SOBRE-01` (FAQ remoto editável no backoffice), tirado do backlog pelo responsável em 2026-12-14. O FAQ fica só dentro do app, no catálogo de textos (`RF-IDF-SOBRE-006`, `RN-IDF-SOBRE-007`).
+
+## Primeiro round de melhorias (2026-12-14)
+
+Pedido do responsável no project chat em 2026-12-14 ([prompt](../../98-prompt/2026-12-14-022-primeiro-round-de-melhorias.md); `DEC-520`, faixa `DEC-520` a `DEC-599` repartida entre as threads do round). Cada lote passa por **design → RF/RNF/ADR com rodada de revisão aprovada pelo responsável → implementação** (web primeiro, depois Android e iOS, regra 22), em threads pequenas, sem quebrar os releases. Valem o E2E caixa preta (ADR-0066), nenhum mock na AWS (ADR-0067), review da thread "Revisar código dos PRs abertos" antes do merge e deploy em `prod` só com o ok do responsável. O round pausa quando o uso semanal da conta chegar a 97%.
+
+Os quatro itens já cadastrados acima entram no round sem mudar de texto: `BL-APP-DADOS-01`, `BL-APP-DADOS-02`, `BL-IDF-PERFIL-01` e `BL-IDF-UNIDADES-01`.
+
+### Itens novos
+
+| ID | Item | Módulo dono (capacidade) | Lote |
+|---|---|---|---|
+| BL-APP-CARGA-01 | **Carga de dados como artefato aplicado no deploy**, sem backoffice: um formato e um mecanismo únicos para as cargas de alimentos, exercícios e receitas (artefato versionado, idempotente, aplicado pelo pipeline em `dev` e `prod`). Decidir por ADR onde o artefato mora (no git, comprimido, ou gerado e pré-carregado no S3 com o hash no git) e como a carga convive com as correções futuras do backoffice (ADR-0046, item 1) | transversal (`servico-alimentacao`, `servico-saude`, `codigo/infra`) | 2 |
+| BL-ALI-CARGA-01 | **Carga do catálogo base de alimentos** das duas fontes já escolhidas no ADR-0046 (aprovado em 2026-12-12): USDA FoodData Central (Foundation, SR Legacy, Branded com GTIN) e Open Food Facts em partição separada sob ODbL. Fecha a pergunta 2 do ADR-0046 (tamanho da carga). Atribuição na área de licenças (`RF-IDF-SOBRE-004`, `-005`) antes de ir para `prod` | `02-alimentacao` (`catalogo-de-alimentos`, `RF-ALI-ALIMENTO-017`) | 2 |
+| BL-SAU-CARGA-01 | **Atualizar o catálogo inicial de exercícios** a partir de um repositório aberto: proposta [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense, domínio público; mais de 800 exercícios com músculos, equipamento e imagens) ou equivalente de licença compatível. Mapear para o `catalogo-de-exercicios.json` atual (ids estáveis, músculos, equipamento, nomes em en-US e pt-BR) e aplicar pelo mesmo mecanismo do `BL-APP-CARGA-01` | `03-saude-e-exercicios` (`exercicios`; `_artefatos/catalogo-de-exercicios`) | 2 |
+| BL-ALI-CARGA-02 | **Catálogo base de receitas** carregado da planilha do responsável (todas as abas): as receitas ficam disponíveis para todos, não entram na família automaticamente e são incorporadas pela tela de Receitas (copiar para a família). Só entram nome genérico do prato, rendimento e ingredientes com quantidade; sem modo de preparo nem marca, e o link da receita original fica como dado interno (`DEC-521`). Depende da carga de alimentos (`BL-ALI-CARGA-01`) aplicada: cada ingrediente é ligado a um alimento do catálogo, e o que não casar vai para revisão. Pede RF novo em `catalogo-de-receitas` (busca no base, incorporar), ingredientes ligados ao catálogo base de alimentos e o mesmo mecanismo de carga. Depende do `BL-ALI-CARGA-01` (ingredientes) e do acesso à planilha | `02-alimentacao` (`catalogo-de-receitas`) | 3 |
+| BL-IDF-IDIOMA-01 | **Idioma do app escolhido pelo membro:** configuração na tela do membro (en-US, pt-BR, ou "do sistema"). No Android, idioma por app do sistema (`LocaleManager`, `locales_config`, [app languages](https://developer.android.com/guide/topics/resources/app-languages)); no iOS, o idioma por app dos Ajustes; no web, a preferência do membro (ADR-0070). Liga-se ao `RNF-I18N-*` | `01-identidade-e-familia` (`cadastro-de-membros`) | 4 |
+| BL-SAU-EXERCICIO-01 | **Filtro de exercícios recolhido** na tela Adicionar exercício: um ícone de filtro abre os filtros; fechados, só os filtros escolhidos aparecem, como chips com "x" para tirar. Pede variante removível no componente de chip do design system | `03-saude-e-exercicios` (`exercicios`) | 5 |
+| BL-SAU-EXERCICIO-02 | **Atalho para criar exercício da família** ao lado do ícone de filtro, com uma dica curta | `03-saude-e-exercicios` (`exercicios`) | 5 |
+| BL-SAU-PLANO-04 | **Texto que descreve a opção escolhida** ("Por estrutura", "Por dia da semana") no diálogo Criar plano | `03-saude-e-exercicios` (`treinos`) | 5 |
+| BL-SAU-PLANO-05 | **Rotação é o modo padrão** dos treinos num plano novo | `03-saude-e-exercicios` (`treinos`) | 5 |
+| BL-SAU-PLANO-08 | **"Plano" passa a "Plano de treino"** em todos os textos (catálogo de textos, nos dois idiomas) | `03-saude-e-exercicios` (`treinos`) | 5 |
+| BL-SAU-PLANO-06 | **Excluir um treino de um plano** | `03-saude-e-exercicios` (`treinos`) | 5 |
+| BL-SAU-EXECUCAO-01 | **Deslizar para o lado na tela de execução do treino** para ir de um exercício ao outro (o pedido termina em "mover entre o"; leitura adotada: entre os exercícios do treino, a confirmar na rodada) | `03-saude-e-exercicios` (`execucao-de-treino`) | 5 |
+| BL-SAU-PLANO-01 | **Tela de planos de treino:** um plano ativo por membro e o catálogo de planos da família; plano arquivado vai para o catálogo. Fluxo: sem plano, ou depois de arquivar, aparecem duas ações, "Criar plano" e "Escolher plano" (do catálogo) | `03-saude-e-exercicios` (`treinos`) | 6 |
+| BL-SAU-PLANO-02 | **Treino nunca fica solto no plano:** ao adicionar, ele já entra num dia da semana ou na rotação; a seção "Outros treinos" deixa de existir | `03-saude-e-exercicios` (`treinos`) | 6 |
+| BL-SAU-PLANO-03 | **Dar nome ao treino antes de criá-lo**, igual nos dois caminhos (botão "Adicionar treino" e criação do plano); hoje o fluxo vai direto aos exercícios | `03-saude-e-exercicios` (`treinos`) | 6 |
+| BL-SAU-PLANO-07 | **Arquivar e excluir plano** na tela de visão geral | `03-saude-e-exercicios` (`treinos`) | 6 |
+| BL-ALI-NAV-01 | **Diário como primeira aba** de Alimentação | `02-alimentacao` (navegação do módulo; `RF-APP-NAV-*`) | 7 |
+| BL-ALI-NAV-02 | **Deslizar para o lado** no Cardápio e no Diário (dia anterior e seguinte) | `02-alimentacao` (`cardapio-semanal`, `diario-alimentar`) | 7 |
+| BL-ALI-CARDAPIO-01 | **Avisos do Cardápio dispensáveis e empilhados:** cada aviso pode ser dispensado; vários avisos se empilham num só, que se expande ao tocar (como as notificações do Android); os avisos que o guia assistido substitui deixam de aparecer | `02-alimentacao` (`cardapio-semanal`) | 7 e 8 |
+| BL-ALI-GUIA-01 | **Guia assistido de primeiro uso do cardápio:** passos para o cardápio sair consistente (meta calculada para cada adulto; pelo menos 2 ou 3 receitas por refeição: café da manhã, almoço e lanche), com o progresso de cada passo. Componente reutilizável pelo `BL-INI-GUIA-01` | `02-alimentacao` (`cardapio-semanal`), componente no design system | 8 |
+| BL-INI-GUIA-01 | **Guia introdutório no Início**, por módulo: Alimentação (cardápio, receita, alimento, primeira refeição no diário) e Saúde (criar plano, criar treino, criar objetivo, registrar progresso), reutilizando o guia do `BL-ALI-GUIA-01`. Relaciona-se com os primeiros passos de `RF-INI-*` | `07-inicio` | 8 |
+| BL-APP-MARCA-01 | **Novo logo do app** sem o "F", só com a `mfp-brand-art` (ícone dos apps, favicon, landing) | `05-design` (marca), ADR de marca se mudar o ícone das lojas | 9 |
+| BL-APP-MARCA-02 | **Logo para tema claro e escuro:** Android (ícone adaptativo e temático) e iOS (o iOS 18 em diante tem variantes clara, escura e tingida do ícone; no iOS 26 pelo Icon Composer), e o logo dentro do app por tema | `05-design` (marca) | 9 |
+| BL-INI-LAYOUT-01 | **Novo layout do Início** com a `mfp-brand-art` como referência, mais fluido e dinâmico | `07-inicio` | 9 |
+| BL-ALI-BUSCA-00 | **Relevância e pt-BR na busca de alimentos** (ADR-0075, aprovado em 2026-12-15, G + D): MiniSearch embarcado no lugar do FTS5, com nome-cabeça, plural, erro de digitação e categoria rebaixada; nomes pt-BR no catálogo base, buscáveis | `02-alimentacao` (`catalogo-de-alimentos`, `RN-ALI-ALIMENTO-007`) | fora de lote (pedido de 2026-12-15) |
+| BL-ALI-BUSCA-01 | **Lista curada de alimentos comuns** (ADR-0075, opção C): o item típico de cada alimento ganha reforço forte na busca (resolve "rice", "milk") | `02-alimentacao` (`catalogo-de-alimentos`) | a priorizar |
+| BL-ALI-BUSCA-02 | **Busca aprende com o uso** (ADR-0075, opção F): alimentos mais lançados pela família primeiro; depois popularidade agregada, respeitando `RNF-PRIV-004` | `02-alimentacao` (`catalogo-de-alimentos`) | a priorizar |
+
+### Lotes, em ordem
+
+Ordem pensada para cada lote sair num release próprio e para não disputar o Mac (um build pesado por vez; emulador e simulador reservados à thread do E2E). Lotes sem dependência começam primeiro; no máximo duas threads do round ao mesmo tempo.
+
+| Lote | Itens | Etapas | Depende de |
+|---|---|---|---|
+| 1 | `BL-APP-DADOS-02`, `BL-APP-DADOS-01` | rodada do módulo 00 (`dados-e-conexao`: RF e componente de esqueleto com brilho) → web → Android → iOS | — |
+| 2 | `BL-APP-CARGA-01`, `BL-ALI-CARGA-01`, `BL-SAU-CARGA-01` | ADR do artefato de carga (rodada) → ferramenta de geração + aplicação no pipeline → carga em `dev` → `prod` com ok | — (só serviço e infra; não usa emulador) |
+| 3 | `BL-ALI-CARGA-02` | RF do catálogo base de receitas (rodada) → artefato → telas | lote 2; acesso à planilha |
+| 4 | `BL-IDF-PERFIL-01`, `BL-IDF-UNIDADES-01`, `BL-IDF-IDIOMA-01` | uma rodada do módulo 01 (tela do membro) → web → Android → iOS | — (unidades toca 02 e 03 na apresentação) |
+| 5 | `BL-SAU-EXERCICIO-01`, `-02`, `BL-SAU-PLANO-04`, `-05`, `-06`, `-08`, `BL-SAU-EXECUCAO-01` | rodada do módulo 03 (ajustes de tela) → web → Android → iOS | — |
+| 6 | `BL-SAU-PLANO-01`, `-02`, `-03`, `-07` | rodada do módulo 03 (planos e catálogo, contratos) → serviço → web → Android → iOS | lote 5 |
+| 7 | `BL-ALI-NAV-01`, `BL-ALI-NAV-02`, parte de empilhar e dispensar do `BL-ALI-CARDAPIO-01` | rodada do módulo 02 → plataformas | Cardápio na `main` (PR 135) |
+| 8 | `BL-ALI-GUIA-01`, `BL-INI-GUIA-01`, resto do `BL-ALI-CARDAPIO-01` | design do guia → rodadas 02 e 07 → plataformas | lotes 3 e 7 |
+| 9 | `BL-APP-MARCA-01`, `BL-APP-MARCA-02`, `BL-INI-LAYOUT-01` | design da marca (aprovação) → ícones nas lojas e apps → layout do Início | — (pode adiantar o design) |
 
 ## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
 

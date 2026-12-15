@@ -50,8 +50,32 @@ export interface UserView {
   readonly termsAcceptedAt?: string | undefined;
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
+  /** The account owner's preferences (ADR-0070), as the command side stores them; only `GetMyPreferences` reads them. */
+  readonly preferences?: PreferencesView | undefined;
   readonly version: number;
 }
+
+interface TimedView<T> {
+  readonly value: T;
+  readonly updatedAt: string;
+}
+
+export interface PreferencesView {
+  readonly navigationOrder?: TimedView<ReadonlyArray<string> | null> | undefined;
+  readonly homeShortcuts?: TimedView<ReadonlyArray<string> | null> | undefined;
+  readonly firstStepsDismissed?: TimedView<boolean> | undefined;
+  readonly notices?: ReadonlyArray<{ readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }> | undefined;
+}
+
+/** Result of QRY-GetMyPreferences: only the fields ever chosen, and the dismissed notice keys, most recent first. */
+export const myPreferences = (p: PreferencesView | undefined) => ({
+  ...(p?.navigationOrder ? { navigationOrder: { value: p.navigationOrder.value, updatedAt: p.navigationOrder.updatedAt } } : {}),
+  ...(p?.homeShortcuts ? { homeShortcuts: { value: p.homeShortcuts.value, updatedAt: p.homeShortcuts.updatedAt } } : {}),
+  ...(p?.firstStepsDismissed
+    ? { firstStepsDismissed: { value: p.firstStepsDismissed.value, updatedAt: p.firstStepsDismissed.updatedAt } }
+    : {}),
+  dismissedNotices: (p?.notices ?? []).filter((n) => n.dismissed).map((n) => ({ key: n.key, dismissedAt: n.updatedAt })),
+});
 
 /** What the public acceptance page may show before login (RN-IDF-CONVITE-015), keyed by the token hash. */
 export interface InvitePreviewView {

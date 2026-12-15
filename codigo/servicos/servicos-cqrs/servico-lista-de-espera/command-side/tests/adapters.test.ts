@@ -11,7 +11,7 @@ import { loadConfig } from '../src/main/config.ts';
 import { LOCAL_WAITLIST_SECRET } from '../src/main/local.ts';
 import { resolveSecrets } from '../src/main/secrets.ts';
 import { workerFor } from '../src/main/worker.ts';
-import { START, testConfig } from './helpers.ts';
+import { JOIN, START, makeApp, testConfig, tokenFrom } from './helpers.ts';
 
 const keys = createHmacTokenKeys(LOCAL_WAITLIST_SECRET);
 const silent = workerFor({ ...testConfig, logLevel: 'silent' }, 'test');
@@ -199,5 +199,49 @@ describe('secrets at cold start', () => {
       PSEUDONYM_SECRET: 'value-of-p',
     });
     expect(await resolveSecrets({ WAITLIST_SECRET: 'given', WAITLIST_SECRET_ID: 'x' }, () => Promise.reject(new Error('not read')))).toMatchObject({ WAITLIST_SECRET: 'given' });
+  });
+});
+
+describe('alteração concorrente (DEC-335)', () => {
+  it('tenta de novo e, se a concorrência continua, responde 409 em vez de 500', async () => {
+    const { post, entries } = await makeApp();
+    let calls = 0;
+    entries.save = () => {
+      calls += 1;
+      return Promise.reject(new ConcurrentChangeError());
+    };
+    const response = await post('JoinWaitlist', JOIN);
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({ code: 'concurrent-update' });
+    expect(calls).toBe(3);
+  });
+
+  it('uma concorrência passageira se resolve na nova tentativa', async () => {
+    const { post, entries } = await makeApp();
+    const save = entries.save.bind(entries);
+    let calls = 0;
+    entries.save = (commit) => {
+      calls += 1;
+      return calls === 1 ? Promise.reject(new ConcurrentChangeError()) : save(commit);
+    };
+    expect((await post('JoinWaitlist', JOIN)).statusCode).toBe(200);
+    expect(calls).toBe(2);
+  });
+
+  it('cr01 LND-008: LeaveWaitlist cancelled by a concurrent change tries again and keeps the uniform answer', async () => {
+    const { post, mailer, entries, deliverEmails } = await makeApp();
+    await post('JoinWaitlist', JOIN);
+    await deliverEmails();
+    const token = tokenFrom(mailer.sent[0]?.text ?? '', 'leave');
+    const remove = entries.remove.bind(entries);
+    let calls = 0;
+    entries.remove = (commit) => {
+      calls += 1;
+      return calls === 1 ? Promise.reject(new ConcurrentChangeError()) : remove(commit);
+    };
+    expect((await post('LeaveWaitlist', { token })).statusCode).toBe(200);
+    expect(calls).toBe(2);
+    expect(await entries.findByEmailHash(keys.hashEmail('ana@example.com'))).toBeUndefined();
+    expect(entries.outbox.at(-1)?.type).toBe('WaitlistEntryRemoved');
   });
 });

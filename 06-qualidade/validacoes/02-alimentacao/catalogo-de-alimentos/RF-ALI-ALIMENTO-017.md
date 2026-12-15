@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 ---
 
 # Validação — RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos (carga única)
@@ -31,10 +31,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gerar o artefato |  |  |  |  |  |  |
-| C02 Open Food Facts em partição separada |  |  |  |  |  |  |
-| C03 Carga no serviço |  |  |  |  |  |  |
-| C04 Depois da carga inicial |  |  |  |  |  |  |
+| C01 Gerar o artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Open Food Facts em partição separada | servico-alimentacao | — | N/A — o Branded Foods com GTIN e o Open Food Facts entram no segundo PR da carga (artefato grande no S3, ADR-0074 item 2; `DEC-540`) | — | — | pendente |
+| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Deploy com a mesma versão do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Versão nova do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Item corrigido no backoffice | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -42,6 +45,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-14 | `ba6782b0` | Local (Vitest) | passou | branch `claude/lote2-carga-alimentos` (PR da carga de alimentos, primeiro PR do lote 2) |
+| E2 | 2026-12-15 | `9480a821` | Local (Vitest) | passou | PR 241: índice trocado por MiniSearch (ADR-0075); `query-side/tests/rf-ali-alimento-017.test.ts` e `busca-relevancia.test.ts`, 121 testes do query-side passaram |
 
 ## 3. RNF verificados junto
 
@@ -61,6 +66,8 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| Carga no serviço (substituído por "Carga aplicada no deploy", ADR-0074) | 2026-12-14 | 02 r15 | — | nunca executado |
+| Depois da carga inicial (substituído pelos cenários de versão nova e de correção do backoffice, ADR-0074) | 2026-12-14 | 02 r15 | — | nunca executado |
 
 ## 6. Desvios e observações
 

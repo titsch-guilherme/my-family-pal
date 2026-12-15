@@ -46,10 +46,10 @@ Cenário: Dia vazio
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Dia com registros e meta completa | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Acima da meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 Membro sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C04 Dia vazio | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Dia com registros e meta completa | ali | — | and, ios, web | and, ios, web |
+| C02 Acima da meta | ali | — | and, ios, web | and, ios, web |
+| C03 Membro sem meta | ali | — | and, ios, web | and, ios, web |
+| C04 Dia vazio | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-002 — Navegar entre dias
 
@@ -89,11 +89,11 @@ Cenário: Dia futuro sem cardápio
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Dia anterior pelas setas | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Escolher a data no calendário | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Dia futuro mostra o planejado | ali | and, ios, web | and, ios, web | and, ios, web |
-| C04 Planejado não conta como consumido | ali | and, ios, web | — | and, ios, web |
-| C05 Dia futuro sem cardápio | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Dia anterior pelas setas | — | — | and, ios, web | and, ios, web |
+| C02 Escolher a data no calendário | — | — | and, ios, web | and, ios, web |
+| C03 Dia futuro mostra o planejado | ali | — | and, ios, web | and, ios, web |
+| C04 Planejado não conta como consumido | ali | — | — | and, ios, web |
+| C05 Dia futuro sem cardápio | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-003 — Registrar um alimento numa refeição
 
@@ -139,12 +139,12 @@ Cenário: Alimento com restrição do membro
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Registro com a medida do alimento | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Trocar a medida | ali | and, ios, web | — | and, ios, web |
-| C03 Escolher outra refeição | ali | and, ios, web | — | and, ios, web |
-| C04 Cadastrar a partir da busca | ali | and, ios, web | and, ios, web | and, ios, web |
-| C05 Quantidade inválida | ali | and, ios, web | — | and, ios, web |
-| C06 Alimento com restrição do membro | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Registro com a medida do alimento | ali | — | and, ios, web | and, ios, web |
+| C02 Trocar a medida | ali | — | — | and, ios, web |
+| C03 Escolher outra refeição | ali | — | — | and, ios, web |
+| C04 Cadastrar a partir da busca | ali | — | and, ios, web | and, ios, web |
+| C05 Quantidade inválida | ali | — | — | and, ios, web |
+| C06 Alimento com restrição do membro | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
 
@@ -184,10 +184,10 @@ Cenário: Dependente com conta
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Produto encontrado | ali | — | — | — | câmera fora do E2E; o código digitado (C03) cobre o registro |
-| C02 Pouca luz | — | and, ios | — | — | câmera e luz fora do E2E |
-| C03 Digitar o código | — | and, ios | — | and, ios | — |
-| C04 Produto não encontrado | ali | and, ios | — | and, ios | — |
-| C05 Dependente com conta | ali | and, ios | — | and, ios | — |
+| C02 Pouca luz | — | — | — | — | não automatizado: a leitura do código pela câmera fica fora do E2E (DEC-340) |
+| C03 Digitar o código | — | — | — | and, ios | — |
+| C04 Produto não encontrado | ali | — | — | and, ios | — |
+| C05 Dependente com conta | ali | — | — | and, ios | — |
 
 ### RF-ALI-DIARIO-005 — Registrar uma receita da família
 
@@ -218,9 +218,9 @@ Cenário: A receita muda depois
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Registrar porções de uma receita | ali | and, ios, web | — | and, ios, web |
-| C02 Receita na lista de busca, com adição rápida | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 A receita muda depois | ali | and, ios, web | — | and, ios, web |
+| C01 Registrar porções de uma receita | ali | — | — | and, ios, web |
+| C02 Receita na lista de busca, com adição rápida | ali | — | and, ios, web | and, ios, web |
+| C03 A receita muda depois | ali | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-006 — Registrar a refeição planejada no cardápio ("Comi o planejado")
 
@@ -253,10 +253,10 @@ Cenário: Membro sem meta
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Comi o planejado | ali | and, ios, web | — | and, ios, web |
-| C02 Comi diferente | ali | and, ios, web | — | and, ios, web |
-| C03 Sem cardápio para a refeição | — | and, ios, web | and, ios, web | and, ios, web |
-| C04 Membro sem meta | ali | and, ios, web | — | and, ios, web |
+| C01 Comi o planejado | ali | — | — | and, ios, web |
+| C02 Comi diferente | ali | — | — | and, ios, web |
+| C03 Sem cardápio para a refeição | — | — | and, ios, web | and, ios, web |
+| C04 Membro sem meta | ali | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 
@@ -282,9 +282,9 @@ Cenário: Valor fora do limite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Calorias rápidas | ali | and, ios, web | — | and, ios, web |
-| C02 Com macros | ali | and, ios, web | — | and, ios, web |
-| C03 Valor fora do limite | ali | and, ios, web | — | and, ios, web |
+| C01 Calorias rápidas | ali | — | — | and, ios, web |
+| C02 Com macros | ali | — | — | and, ios, web |
+| C03 Valor fora do limite | ali | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-008 — Editar e remover um registro
 
@@ -311,9 +311,9 @@ Cenário: Remover
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Editar a quantidade | ali | and, ios, web | — | and, ios, web |
-| C02 Mover para outra refeição | ali | and, ios, web | — | and, ios, web |
-| C03 Remover | — | and, ios, web | — | and, ios, web |
+| C01 Editar a quantidade | ali | — | — | and, ios, web |
+| C02 Mover para outra refeição | ali | — | — | and, ios, web |
+| C03 Remover | — | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-009 — Favoritos e recentes
 
@@ -341,9 +341,9 @@ Cenário: Favoritos são de cada membro
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Marcar favorito | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Recentes | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 Favoritos são de cada membro | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Marcar favorito | ali | — | and, ios, web | and, ios, web |
+| C02 Recentes | ali | — | and, ios, web | and, ios, web |
+| C03 Favoritos são de cada membro | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-010 — Copiar uma refeição de outro dia
 
@@ -367,8 +367,8 @@ Cenário: Refeição de destino já tem itens
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Copiar o café da manhã de ontem | ali | and, ios, web | — | and, ios, web |
-| C02 Refeição de destino já tem itens | ali | and, ios, web | — | and, ios, web |
+| C01 Copiar o café da manhã de ontem | ali | — | — | and, ios, web |
+| C02 Refeição de destino já tem itens | ali | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-011 — Diário de outro membro (adulto e dependente)
 
@@ -401,10 +401,10 @@ Cenário: Outro adulto da família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Responsável registra para o dependente | ali | and, ios, web | — | and, ios, web |
-| C02 Adulto vê o diário de outro adulto | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Dependente com conta vê só o próprio | ali | and, ios, web | and, ios, web | and, ios, web |
-| C04 Outro adulto da família | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Responsável registra para o dependente | ali | — | — | and, ios, web |
+| C02 Adulto vê o diário de outro adulto | — | — | and, ios, web | and, ios, web |
+| C03 Dependente com conta vê só o próprio | ali | — | and, ios, web | and, ios, web |
+| C04 Outro adulto da família | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-012 — Nutrientes do dia
 
@@ -427,8 +427,8 @@ Cenário: Nutriente com dado parcial
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Nutrientes somados | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Nutriente com dado parcial | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Nutrientes somados | ali | — | and, ios, web | and, ios, web |
+| C02 Nutriente com dado parcial | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-013 — Faixa recomendada de calorias por refeição
 
@@ -456,9 +456,9 @@ Cenário: Sem meta de calorias
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Faixa no jantar | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Lanche da noite desligado | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Sem meta de calorias | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Faixa no jantar | ali | — | and, ios, web | and, ios, web |
+| C02 Lanche da noite desligado | — | — | and, ios, web | and, ios, web |
+| C03 Sem meta de calorias | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-014 — Resumo do dia: consumido, restante e por macro
 
@@ -497,11 +497,11 @@ Cenário: Resumo compacto ao adicionar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Resumo com meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Ajustar a meta pelo resumo | ali | and, ios, web | — | and, ios, web |
-| C03 Acima da meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C04 Sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
-| C05 Resumo compacto ao adicionar | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Resumo com meta | ali | — | and, ios, web | and, ios, web |
+| C02 Ajustar a meta pelo resumo | ali | — | — | and, ios, web |
+| C03 Acima da meta | ali | — | and, ios, web | and, ios, web |
+| C04 Sem meta | ali | — | and, ios, web | and, ios, web |
+| C05 Resumo compacto ao adicionar | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição
 
@@ -531,9 +531,9 @@ Cenário: Exercício
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Escolher a refeição | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Lanche da noite desligado | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Exercício | ali | and, ios, web | — | and, ios, web |
+| C01 Escolher a refeição | — | — | and, ios, web | and, ios, web |
+| C02 Lanche da noite desligado | — | — | and, ios, web | and, ios, web |
+| C03 Exercício | ali | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-016 — Detalhe da refeição registrada
 
@@ -563,9 +563,9 @@ Cenário: Sem meta de calorias
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Refeição abaixo da faixa | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Ajustar a refeição | — | and, ios, web | — | and, ios, web |
-| C03 Sem meta de calorias | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Refeição abaixo da faixa | ali | — | and, ios, web | and, ios, web |
+| C02 Ajustar a refeição | — | — | — | and, ios, web |
+| C03 Sem meta de calorias | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-017 — Adicionar vários alimentos de uma vez
 
@@ -591,6 +591,6 @@ Cenário: Desistir
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Juntar e registrar | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Desistir | ali | and, ios, web | — | and, ios, web |
+| C01 Juntar e registrar | ali | — | and, ios, web | and, ios, web |
+| C02 Desistir | ali | — | — | and, ios, web |
 

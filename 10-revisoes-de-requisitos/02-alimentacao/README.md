@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T06:11:40. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-14T17:02:32. Não edite à mão._
 
 ## Prontidão atual (2026-12-14)
 
@@ -26,7 +26,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-14T06:11:40. Não edite �
 |---|---|---|---|
 | Requisito | 71 | 71 | 0 |
 | Pergunta em aberto | 36 | 36 | 0 |
-| ADR | 13 | 12 | 0 |
+| ADR | 14 | 13 | 0 |
 | Componente | 28 | 28 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
@@ -45,6 +45,12 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
+| [2026-12-14-r14](revisoes/2026-12-14-r14/) | 2026-12-14 | 2026-12-14 | Guilherme | 3 | 0 | 0 |
+| [2026-12-14-r13](revisoes/2026-12-14-r13/) | 2026-12-14 | — | — | — | — | — |
+| [2026-12-14-r12](revisoes/2026-12-14-r12/) | 2026-12-14 | 2026-12-14 | Guilherme | 70 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
+| [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r10](revisoes/2026-12-13-r10/) | 2026-12-13 | 2026-12-13 | Guilherme | 8 | 0 | 0 |
 | [2026-12-13-r09](revisoes/2026-12-13-r09/) | 2026-12-13 | 2026-12-13 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r08](revisoes/2026-12-13-r08/) | 2026-12-13 | 2026-12-13 | Guilherme | 71 | 0 | 0 |

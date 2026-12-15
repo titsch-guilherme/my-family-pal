@@ -8,6 +8,7 @@ import getWeeklyMenu from '@mfp/contracts/nutrition/queries/GetWeeklyMenu.v1.jso
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import searchFoods from '@mfp/contracts/nutrition/queries/SearchFoods.v1.json' with { type: 'json' };
+import { timeZoneOf } from '../../../domain/local-date.ts';
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
 import type { Meal } from '../../../domain/recipe-view.ts';
 import type { QueryHandlers } from '../../../main/container.ts';
@@ -48,13 +49,13 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ...base,
     name: 'GetFoodDiary',
     querySchema: params(getFoodDiary),
-    handler: ({ actor, query }) => handlers.getFoodDiary({ actor, ...query }),
+    handler: ({ actor, query, request }) => handlers.getFoodDiary({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
   registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
     ...base,
     name: 'ListRecentAndFavoriteItems',
     querySchema: params(listRecentAndFavoriteItems),
-    handler: ({ actor, query }) => handlers.listRecentAndFavoriteItems({ actor, ...query }),
+    handler: ({ actor, query, request }) => handlers.listRecentAndFavoriteItems({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
   registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean }, unknown>(app, {
     ...base,
@@ -78,7 +79,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ...base,
     name: 'GetRecipe',
     querySchema: params(getRecipe),
-    handler: ({ actor, query }) => handlers.getRecipe({ actor, ...query }),
+    handler: ({ actor, query, request }) => handlers.getRecipe({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
   registerQuery<{ familyId: string; weekStart?: string; date?: string }, unknown>(app, {
     ...base,

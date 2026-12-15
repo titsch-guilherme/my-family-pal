@@ -88,6 +88,10 @@ describe('RF-LND-INICIO-003 baixar o app por dispositivo', () => {
   it('[RF-LND-INICIO-003] iPhone ou iPad', () => {
     expect(planGetApp(detectPlatform(UA.iphone), LISTINGS).stores.map((s) => s.id)).toEqual(['app-store']);
     expect(detectPlatform('Mozilla/5.0 (iPad; CPU OS 19_0 like Mac OS X)')).toBe('ios');
+    // cr01 LND-011: Safari on iPadOS 13+ sends a Mac user agent; the touch screen tells it apart from a Mac.
+    expect(detectPlatform(UA.desktop, 5)).toBe('ios');
+    expect(detectPlatform(UA.desktop, 0)).toBe('other');
+    expect(detectPlatform(UA.desktop)).toBe('other');
   });
 
   it('[RF-LND-INICIO-003] Computador', async () => {

@@ -26,10 +26,13 @@ export function createConfirmWaitlistEmail(gateway: WaitlistGateway) {
   };
 }
 
-/** CMD-LeaveWaitlist: unknown or reused tokens get the same success (RF-LND-ESPERA-005 "Link usado de novo"). */
+/**
+ * CMD-LeaveWaitlist: unknown or reused tokens get the same success (RF-LND-ESPERA-005 "Link usado de novo").
+ * A link without a valid token removed nothing, so it never claims the email was deleted (cr01 LND-004).
+ */
 export function createLeaveWaitlist(gateway: WaitlistGateway) {
   return async (token: string | null): Promise<LeaveOutcome> => {
-    if (!token) return 'left';
+    if (!token) return 'incomplete';
     try {
       await gateway.leave(token);
       return 'left';

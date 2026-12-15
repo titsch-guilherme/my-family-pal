@@ -15,8 +15,9 @@ describe('RF-ALI-CARDAPIO-006 Gerar de novo, substituindo o cardápio existente'
     const sheet = await openGenerate();
     const generate = within(sheet).getByRole('button', { name: 'Gerar' }) as HTMLButtonElement;
     expect(within(sheet).getByText('O cardápio de agora é descartado e o novo nasce em rascunho.')).toBeTruthy();
-    expect(generate.disabled).toBe(true);
-    fireEvent.click(within(sheet).getByRole('checkbox', { name: /Substituir o cardápio aprovado/ }));
+    // The approved prototype (r11, DEC-337) opens with "Substituir" checked: the warning plus Gerar is the simple confirmation.
+    expect((within(sheet).getByRole('checkbox', { name: /Substituir o cardápio aprovado/ }) as HTMLInputElement).checked).toBe(true);
+    expect(h.calls.generateMenu).not.toHaveBeenCalled();
     fireEvent.click(generate);
     await waitFor(() => expect(screen.getByText('7 a 13 de dezembro · rascunho')).toBeTruthy());
     expect(h.calls.generateMenu).toHaveBeenCalledWith('familia-exemplo', WEEK, { replaceExisting: true, includeLateSnack: false });

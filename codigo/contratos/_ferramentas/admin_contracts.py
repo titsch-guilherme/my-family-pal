@@ -102,6 +102,7 @@ INT0 = {"type": "integer", "minimum": 0}
 BOOL = {"type": "boolean"}
 def enum(*v): return {"type": "string", "enum": list(v)}
 def nullable(x): return {"oneOf": [x, {"type": "null"}]}
+def role_list(mn=0): return dict(arr(d("role"), 4, mn), uniqueItems=True)   # a role appears once (code review cr01, BKO-012)
 
 R_ALL = ["platform-admin", "support", "catalog-curator", "read-only"]
 R_SAL = ["platform-admin", "support", "read-only"]
@@ -174,8 +175,10 @@ op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da export
    rfs=["RF-BKO-ACAO-007", "RF-BKO-MCP-006"])
 op(kind="C", svc="family", name="AdminRevokeInvite", desc="Cancela um convite pendente (o link deixa de valer).", roles=R_SA, reason=True, cls="reversible", tool="cancel_invite", mirrors="CMD-RevokeInvite",
    rfs=["RF-BKO-ACAO-004", "RF-BKO-API-006"])
-op(kind="C", svc="family", name="AdminPromoteMember", desc="Torna um adulto ativo administrador da família. Usa o caso de uso de `CMD-ChangeMemberRole` com `role = admin`; o Desfazer é a mesma operação com `role = member`.", roles=R_SA, reason=True, cls="reversible", tool="promote_member", mirrors="CMD-ChangeMemberRole",
-   rfs=["RF-BKO-ACAO-005", "RF-BKO-ACAO-009", "RF-BKO-API-006"])
+op(kind="C", svc="family", name="AdminPromoteMember", desc="Torna um adulto ativo administrador da família. Usa o caso de uso de `CMD-ChangeMemberRole` com `role` fixo em `admin`; o Desfazer é `CMD-AdminDemoteMember`.", roles=R_SA, reason=True, cls="reversible", tool="promote_member", mirrors="CMD-ChangeMemberRole",
+   mirror_const={"role": "admin"}, rfs=["RF-BKO-ACAO-005", "RF-BKO-ACAO-009", "RF-BKO-API-006"])
+op(kind="C", svc="family", name="AdminDemoteMember", desc="Desfaz a promoção: o administrador volta a membro. Usa o caso de uso de `CMD-ChangeMemberRole` com `role` fixo em `member` (não rebaixa o último administrador).", roles=R_SA, reason=True, cls="reversible", tool="demote_member", mirrors="CMD-ChangeMemberRole",
+   mirror_const={"role": "member"}, rfs=["RF-BKO-ACAO-005", "RF-BKO-ACAO-009", "RF-BKO-API-006"])
 op(kind="C", svc="family", name="AdminRemoveMember", desc="Remove um membro da família com as regras do módulo 01 (não remove o último administrador).", roles=R_SA, reason=True, cls="irreversible", tool="remove_member", mirrors="CMD-RemoveMember",
    rfs=["RF-BKO-ACAO-006", "RF-BKO-API-006", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="family", name="AdminDeleteUserAccount", desc="Pedido do titular: exclui a conta com as regras do módulo 01 (`RN-IDF-AUTH-010`); os dados pessoais são apagados em todos os serviços.", roles=R_A, reason=True, cls="irreversible", tool="delete_user_account", mirrors="CMD-DeleteUserAccount",
@@ -276,23 +279,43 @@ op(kind="Q", svc="agent", name="AdminGetAssistantUsage", desc="Consumo do mês: 
    result=obj({"month": s(7), "summary": obj({"costUsd": {"type": "number", "minimum": 0}, "activeFamilies": INT0, "averagePerActiveFamilyUsd": {"type": "number", "minimum": 0}, "targetPerFamilyUsd": d("usd"), "familiesAtCap": INT0, "limitedRequests": d("limitCounts")}),
                "families": arr(obj({"familyId": ID, "familyName": s(120), "costUsd": {"type": "number", "minimum": 0}, "capUsd": d("usd"), "capSource": enum("default", "exception"), "percentOfCap": {"type": "number", "minimum": 0}, "available": BOOL, "resetsOn": DATE, "limitedRequests": d("limitCounts")}), 100),
                "nextCursor": nullable(d("cursor"))}),
-   rfs=["RF-BKO-USOIA-005"], extra_desc="Com `familyId`, `families` traz só ela e o motivo é obrigatório; sem `familyId`, traz o ranking e o motivo é opcional.")
+   rfs=["RF-BKO-USOIA-005"], reason_required_with="familyId", extra_desc="Com `familyId`, `families` traz só ela e o motivo é obrigatório; sem `familyId`, traz o ranking e o motivo é opcional.")
 op(kind="Q", svc="agent", name="AdminListAssistantSettingChanges", desc="Histórico das mudanças de parâmetro (valor anterior, novo, operador ou sistema, canal, motivo), para voltar a um valor anterior.", roles=R_SAL, reason=False, cls="read", tool="list_assistant_setting_changes",
    params=obj({"cursor": d("cursor")}, []),
    result=obj({"items": arr(obj({"at": DT, "setting": enum("monthlyCap", "familyException", "requestLimit"), "familyId": nullable(ID), "field": nullable(s(40)), "previous": {"type": ["number", "string", "null"]}, "current": {"type": ["number", "string", "null"]}, "by": s(120), "channel": nullable(d("channel")), "reason": nullable(s(200))}, ["at", "setting", "previous", "current", "by"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-006"])
 
+# Platform controls of the assistant (ADR-0072): pause per person or family, confirmation that can only be raised.
+CONF_LEVEL = enum("none", "simple", "reinforced")
+PAUSE = obj({"scope": enum("user", "family"), "userId": nullable(ID), "familyId": ID, "until": nullable(DATE), "reasonCategory": d("reasonCategory"), "setBy": s(120), "setAt": DT},
+            ["scope", "userId", "familyId", "until", "setBy", "setAt"])
+OVERRIDE = obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "level": CONF_LEVEL, "until": nullable(DATE), "setBy": s(120), "setAt": DT,
+                "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "cards30d": INT0},
+               ["tool", "contractLevel", "level", "until", "setBy", "setAt"])
+op(kind="Q", svc="agent", name="AdminListAssistantControls", desc="Pausas do assistente e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).", roles=R_SAL, reason=False, cls="read", tool="list_assistant_controls",
+   params=obj({"familyId": ID, "cursor": d("cursor")}, []),
+   result=obj({"pauses": arr(PAUSE, 1000), "confirmationOverrides": arr(OVERRIDE, 200), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 200), "nextCursor": nullable(d("cursor"))}),
+   rfs=["RF-BKO-USOIA-007", "RF-BKO-USOIA-008"])
+op(kind="C", svc="agent", name="AdminSuspendAssistant", desc="Pausa o assistente de uma pessoa ou de uma família inteira, com motivo e data final opcional; vale em até 1 minuto (ADR-0072 §2).", roles=R_A, reason=True, cls="config", tool="suspend_assistant",
+   body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
+op(kind="C", svc="agent", name="AdminResumeAssistant", desc="Retira a pausa do assistente de uma pessoa ou família antes do prazo.", roles=R_A, reason=True, cls="reversible", tool="resume_assistant",
+   body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID}, ["scope", "familyId"]), events=[], rfs=["RF-BKO-USOIA-007"])
+op(kind="C", svc="agent", name="AdminSetToolConfirmationOverride", desc="Exige confirmação a mais numa ferramenta do assistente, só acima do nível do contrato (ADR-0072 §3); valor menor é recusado.", roles=R_A, reason=True, cls="config", tool="set_tool_confirmation_override",
+   body=obj({"tool": s(80), "level": enum("simple", "reinforced"), "until": DATE}, ["tool", "level"]), result=obj({"override": OVERRIDE}), events=[], rfs=["RF-BKO-USOIA-008"])
+op(kind="C", svc="agent", name="AdminRemoveToolConfirmationOverride", desc="Retira a confirmação a mais de uma ferramenta; volta o nível do contrato.", roles=R_A, reason=True, cls="reversible", tool="remove_tool_confirmation_override",
+   body=obj({"tool": s(80)}), events=[], rfs=["RF-BKO-USOIA-008"])
+
 # ------------------------------------------------------------- backoffice (operators, clients, audit)
-OPERATOR = obj({"operatorId": ID, "name": s(120), "email": s(254), "roles": arr(d("role"), 4, 1), "status": enum("invited", "active", "deactivated", "locked"), "factors": obj({"passkeys": INT0, "totp": BOOL}), "lastAccessAt": nullable(DT), "invitedAt": nullable(DT), "inviteExpiresAt": nullable(DT)},
+OPERATOR = obj({"operatorId": ID, "name": s(120), "email": s(254), "roles": role_list(1), "status": enum("invited", "active", "deactivated", "locked"), "factors": obj({"passkeys": INT0, "totp": BOOL}), "lastAccessAt": nullable(DT), "invitedAt": nullable(DT), "inviteExpiresAt": nullable(DT)},
                ["operatorId", "name", "email", "roles", "status", "factors", "lastAccessAt"])
 op(kind="Q", svc="backoffice", name="AdminGetMyOperator", desc="O operador do token: nome, papéis, métodos cadastrados e a validade da passkey recente; o frontend e o MCP montam a navegação e as ferramentas por ele.", roles=R_ALL, reason=False, cls="read", tool="get_my_operator",
    params=obj({}, []), result=obj({"operator": OPERATOR, "channel": d("channel"), "recentPasskeyUntil": nullable(DT), "sessionExpiresAt": DT}), rfs=["RF-BKO-ACESSO-003", "RF-BKO-ACESSO-007", "RF-BKO-MCP-003"])
 op(kind="Q", svc="backoffice", name="AdminListOperators", desc="Operadores do ambiente, com papéis, métodos e situação.", roles=R_A, reason=False, cls="read", tool="list_operators",
    params=obj({"status": enum("invited", "active", "deactivated", "locked"), "cursor": d("cursor")}, []), result=obj({"items": arr(OPERATOR, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-ACESSO-006"])
 op(kind="C", svc="backoffice", name="AdminInviteOperator", desc="Convida um operador (e-mail do domínio da equipe, papel inicial); o convite vale 72 horas.", roles=R_A, reason=True, cls="reversible", tool="invite_operator",
-   body=obj({"email": {"type": "string", "maxLength": 254, "pattern": "^[^@\\s]+@my-family-pal\\.com$"}, "name": s(120), "roles": arr(d("role"), 4, 1)}), result=obj({"operatorId": ID, "inviteExpiresAt": DT}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-002"])
+   body=obj({"email": {"type": "string", "maxLength": 254, "pattern": "^[^@\\s]+@my-family-pal\\.com$"}, "name": s(120), "roles": role_list(1)}), result=obj({"operatorId": ID, "inviteExpiresAt": DT}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-002"])
 op(kind="C", svc="backoffice", name="AdminChangeOperatorRoles", desc="Troca os papéis de um operador; vale na próxima chamada em todos os canais. Sempre resta um administrador da plataforma ativo.", roles=R_A, reason=True, cls="reversible", tool="change_operator_roles",
-   body=obj({"operatorId": ID, "roles": arr(d("role"), 4, 1)}), result=obj({"previous": arr(d("role"), 4), "current": arr(d("role"), 4)}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-007"])
+   body=obj({"operatorId": ID, "roles": role_list(1)}), result=obj({"previous": role_list(), "current": role_list()}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-007"])
 op(kind="C", svc="backoffice", name="AdminDeactivateOperator", desc="Desativa um operador: as sessões e os clientes dele são revogados agora; o histórico na trilha fica.", roles=R_A, reason=True, cls="irreversible", tool="deactivate_operator",
    body=obj({"operatorId": ID}), result=obj({"revokedClients": INT0}), events=[], rfs=["RF-BKO-ACESSO-006", "RF-BKO-ACESSO-004", "RF-BKO-MCP-007"])
 op(kind="C", svc="backoffice", name="AdminResetOperatorFactors", desc="Redefine os métodos de um operador que perdeu os dois; gera um convite novo de 72 horas.", roles=R_A, reason=True, cls="irreversible", tool="reset_operator_factors",
@@ -305,7 +328,7 @@ op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões
    rfs=["RF-BKO-MCP-007"])
 op(kind="C", svc="backoffice", name="AdminRevokeConnectedClient", desc="Revoga uma conexão de cliente (os próprios; de qualquer operador, para o administrador da plataforma).", roles=R_ALL, reason=False, cls="no-undo", tool="revoke_connected_client",
    body=obj({"connectionId": ID}), events=[], rfs=["RF-BKO-MCP-007"])
-AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": arr(d("role"), 4), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
+AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": role_list(), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
              "reason": nullable(d("reason")), "outcome": enum("done", "refused"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
             ["auditId", "at", "operatorId", "operatorName", "roles", "channel", "client", "operation", "target", "reason", "outcome", "errorCode", "correlationId"])
 op(kind="Q", svc="backoffice", name="AdminSearchAuditLog", desc="Consulta a trilha por operador, alvo, operação, canal e período; Suporte e Curador veem só as próprias ações. A consulta também é registrada.", roles=R_ALL, reason=False, cls="read", tool="search_audit_log",
@@ -342,6 +365,7 @@ EVENT_CONSUMERS = {
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }
+HEADER_PARAMS = ("term", "reason")
 ROLE_PT = {"platform-admin": "Admin da plataforma", "support": "Suporte", "catalog-curator": "Curador", "read-only": "Leitura"}
 KIND_DIR = {"C": "commands", "Q": "queries", "E": "events"}
 PREFIX = {"C": "CMD", "Q": "QRY", "E": "EVT"}
@@ -413,6 +437,9 @@ def build(op):
             for k, v in (op.get("mirror_extra") or {}).items():
                 props[k] = copy.deepcopy(v)
                 req.append(k)
+            # One public command, two admin operations with one meaning each (code review cr01, BKO-009).
+            for k, v in (op.get("mirror_const") or {}).items():
+                props[k] = {"const": v, "description": f"Fixo em `{v}` nesta operação."}
         else:
             props = copy.deepcopy(op["body"]["properties"])
             req = list(op["body"].get("required", []))
@@ -451,6 +478,16 @@ def build(op):
             params["properties"]["reason"] = DEFS["reason"]
             if reason is True:
                 params.setdefault("required", []).append("reason")
+            elif op.get("reason_required_with"):
+                # Optional reason that becomes required with a parameter (code review cr01, BKO-011).
+                params["if"] = {"required": [op["reason_required_with"]]}
+                params["then"] = {"required": ["reason"]}
+        # The search term and the reason never travel in the URL (RN-BKO-VISAO-001, RN-BKO-AUDIT-002; code review cr01,
+        # BKO-007): they go in the X-Mfp-Admin-Params header, which no log, trace nor telemetry records.
+        in_header = [k for k in HEADER_PARAMS if k in params["properties"]]
+        if in_header:
+            xc["headerParams"] = {"header": "X-Mfp-Admin-Params", "params": in_header,
+                                  "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"}
         if sensitive:
             result = {"anyOf": [result, DEFS["hidden"]],
                       "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."}

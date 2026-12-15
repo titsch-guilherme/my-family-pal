@@ -5,7 +5,7 @@
 // password flow of the API exist in every environment; the AppConfig flag `auth.password-sign-in.enabled`, read by
 // the triggers, decides whether anyone gets in (off in prod until the owner turns it on, RN-IDF-SENHA-015).
 // While `auth.<env domain>` is not delegated yet, managed login uses the Cognito prefix domain.
-import { CfnOutput, Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, Duration, RemovalPolicy, SecretValue, Stack, Tags, type StackProps } from 'aws-cdk-lib';
 import * as cognito from 'aws-cdk-lib/aws-cognito';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import type * as kms from 'aws-cdk-lib/aws-kms';
@@ -18,6 +18,7 @@ import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
 import type { FlagsAccess } from './flags-stack.ts';
 import { serviceDist } from './paths.ts';
+import { retainInProd } from './removal.ts';
 
 export interface IdentityStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -44,6 +45,10 @@ const codeEmail = (stack: Stack, config: EnvConfig): cognito.UserPoolEmail =>
     ? cognito.UserPoolEmail.withSES({ ...sender(config.mail.from), sesVerifiedDomain: config.mail.domain, sesRegion: stack.region })
     : cognito.UserPoolEmail.withCognito();
 
+/** Tag of the families' user pool: the pre sign-up trigger may manage users only in a pool that carries it (BKO-003). */
+export const USER_POOL_TAG = 'mfp:pool';
+export const USER_POOL_TAG_VALUE = 'users';
+
 export class IdentityStack extends Stack {
   readonly userPool: cognito.UserPool;
   readonly clients: Readonly<Record<AppClientName, cognito.UserPoolClient>>;
@@ -61,7 +66,7 @@ export class IdentityStack extends Stack {
       secretName: signUpSigningKeySecretName(config.name),
       description: 'Signs product self sign-ups of the identity service (ADR-0071); verified by the pre sign-up trigger.',
       generateSecretString: { passwordLength: 64, excludePunctuation: true },
-      removalPolicy: RemovalPolicy.DESTROY,
+      removalPolicy: retainInProd(config),
     });
 
     const triggerFunction = (name: string, handler: string) => {
@@ -90,7 +95,7 @@ export class IdentityStack extends Stack {
         },
         logGroup: new logs.LogGroup(this, `${name}Logs`, {
           retention: config.observability.logRetentionDays,
-          removalPolicy: RemovalPolicy.DESTROY,
+          removalPolicy: retainInProd(config),
         }),
       });
       props.readTable.grantReadData(fn);
@@ -106,17 +111,22 @@ export class IdentityStack extends Stack {
     preSignUp.addEnvironment('SIGN_UP_KEY_SECRET_ID', this.signUpKey.secretArn);
     this.signUpKey.grantRead(preSignUp);
     // Links a first Google sign-in to the password user of the same e-mail, or drops an unconfirmed one (RN-IDF-SENHA-009).
-    // The pool's ARN would make a cycle (the pool references the trigger), so the user pools of this account and region.
+    // The pool's ARN would make a cycle (the pool references the trigger), so the user pools of this account and region
+    // that carry the families' pool tag: never the backoffice operators' pool (ADR-0015, ADR-0060; BKO-003).
     preSignUp.addToRolePolicy(
       new iam.PolicyStatement({
         actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminLinkProviderForUser', 'cognito-idp:AdminDeleteUser'],
         resources: [this.formatArn({ service: 'cognito-idp', resource: 'userpool', resourceName: '*' })],
+        conditions: { StringEquals: { [`aws:ResourceTag/${USER_POOL_TAG}`]: USER_POOL_TAG_VALUE } },
       }),
     );
     const preToken = triggerFunction('PreToken', 'index.preTokenGeneration');
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');
+    // Resend and reset codes only go out with the service's signature, so its code limit holds for direct calls (DEC-353).
+    customMessage.addEnvironment('SIGN_UP_KEY_SECRET_ID', this.signUpKey.secretArn);
+    this.signUpKey.grantRead(customMessage);
 
     this.userPool = new cognito.UserPool(this, 'Users', {
       userPoolName: `mfp-${config.name}-users`,
@@ -143,6 +153,7 @@ export class IdentityStack extends Stack {
       removalPolicy: retain ? RemovalPolicy.RETAIN : RemovalPolicy.DESTROY,
       lambdaTriggers: { preSignUp, preAuthentication, customMessage },
     });
+    Tags.of(this.userPool).add(USER_POOL_TAG, USER_POOL_TAG_VALUE);
     this.userPool.addTrigger(cognito.UserPoolOperation.PRE_TOKEN_GENERATION_CONFIG, preToken, cognito.LambdaVersion.V2_0);
 
     const google = new cognito.UserPoolIdentityProviderGoogle(this, 'Google', {

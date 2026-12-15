@@ -3,7 +3,7 @@ id: HU-IA-CONVERSA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # historias-de-usuario — conversacao
@@ -711,4 +711,49 @@ Cenário: Sem obrigação
 | C03 Sem enviar a conversa | agente | and, ios, web | and, ios, web | and, ios, web |
 | C04 Trocar ou retirar | — | and, ios, web | — | and, ios, web |
 | C05 Sem obrigação | — | and, ios, web | — | and, ios, web |
+
+### RF-IA-CONVERSA-018 — Assistente pausado pela equipe
+
+**Como** membro, **quero** saber quando o assistente foi pausado para mim ou para a minha família, **para** usar as telas enquanto isso e saber a quem recorrer.
+
+- Origem: pedido do responsável (2026-12-14, DEC-500); ADR-0072 §2; `RNF-AGENTE-SEG-017`. Regras: `RN-IA-CONVERSA-023`. Tela: `Assistente` (estado novo, a desenhar). Quem pausa: `RF-BKO-USOIA-007`.
+- Comportamento do modelo, observado em uso: C01, C04.
+
+```gherkin
+Cenário: Pausado com data para voltar
+  Dado que a equipe pausou o assistente da "Família de Guilherme" até "20/12"
+  Quando "Guilherme" abre a aba "Assistente"
+  Então vê o aviso "Assistente pausado" com "O assistente volta em 20/12. As telas do app continuam funcionando."
+  E o campo de mensagem fica desativado
+  E as conversas anteriores continuam visíveis
+
+Cenário: Pausado sem data
+  Dado que a pausa não tem data final
+  Quando o usuário abre a aba "Assistente"
+  Então vê "Assistente pausado" com "As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com"
+
+Cenário: Pausa só de uma pessoa
+  Dado que a equipe pausou o assistente só de "Guilherme"
+  Quando "Ana", adulta da mesma família, abre a aba "Assistente"
+  Então "Ana" usa o assistente normalmente
+
+Cenário: Pausa no meio de uma conversa
+  Dado que a pausa começa durante uma resposta
+  Então a resposta em andamento termina
+  E o pedido seguinte recebe o aviso de pausa, sem chamar o modelo nem executar nada
+
+Cenário: Fim da pausa
+  Quando a equipe retira a pausa ou a data final passa
+  Então o próximo pedido é atendido normalmente, sem reabrir o app
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Pausado com data para voltar | agente | and, ios, web | and, ios, web | — |
+| C02 Pausado sem data | agente | and, ios, web | and, ios, web | — |
+| C03 Pausa só de uma pessoa | agente | — | — | — |
+| C04 Pausa no meio de uma conversa | agente | and, ios, web | — | — |
+| C05 Fim da pausa | agente | and, ios, web | — | — |
 

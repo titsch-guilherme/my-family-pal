@@ -1,11 +1,14 @@
 import type { EnvConfig } from './_schema.ts';
+import { envVar } from './_vars.ts';
 
 // prod lives on the apex (07-devops/ambientes): its records go in the apex zone of `mfp-shared`, not in a zone of its own.
 const origin = 'https://my-family-pal.com';
 
 export const prod: EnvConfig = {
   name: 'prod',
-  account: process.env.MFP_AWS_ACCOUNT_PROD ?? process.env.CDK_DEFAULT_ACCOUNT ?? '',
+  // Never the default account: a shell with the dev profile would create mfp-prod-* in dev (TRV-005). validate() also
+  // refuses a CDK_DEFAULT_ACCOUNT that differs from it.
+  account: process.env.MFP_AWS_ACCOUNT_PROD ?? '',
   region: 'us-east-1',
   domain: { origin, cognitoPrefix: 'mfp-prod-auth' },
   auth: {
@@ -46,8 +49,13 @@ export const prod: EnvConfig = {
   observability: {
     logRetentionDays: 30,
     traceSampling: { reservoirPerSecond: 1, fixedRate: 0.1 },
-    alarmEmail: process.env.MFP_ALARM_EMAIL_PROD ?? '',
+    // Required in prod (validate): the topic of the critical alarms must reach someone (TRV-018).
+    alarmEmail: envVar('MFP_ALARM_EMAIL_PROD', 'alarms@example.com'),
     dataProtection: true,
+    // ADR-0073: every DLQ alarms in prod; ~10x the peak hour of 2026-12.
+    dlqAlarms: true,
+    lambdaErrorsThreshold: 0,
+    logVolumeAlarmMbPerHour: 100,
     rumSessionSampleRate: 0.5,
     synthetics: true,
   },

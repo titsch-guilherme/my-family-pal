@@ -7,6 +7,9 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
     // Licenças de terceiros por variante, em res/raw/aboutlibraries.json (ADR-0068, RF-IDF-SOBRE-004)
     alias(libs.plugins.aboutlibraries.android)
+    // Testes de captura nativos da navegação (ADR-0044, 00-compartilhado): `-Proborazzi.test.record=true` grava em
+    // build/outputs/roborazzi
+    alias(libs.plugins.roborazzi)
 }
 
 /** App client Android do Cognito de prod (pilha mfp-prod-identity, saída androidClientId). Ids públicos, sem segredo. */
@@ -16,6 +19,8 @@ object prodAuth {
 }
 
 android {
+    // Robolectric needs the resources (pt strings, themes) to render screens on the JVM.
+    testOptions.unitTests.isIncludeAndroidResources = true
     defaultConfig {
         applicationId = "com.myfamilypal.app"
         // A CI passa -Pmfp.versionCode (número da execução) para cada build distribuído ser maior que o anterior.
@@ -191,6 +196,13 @@ dependencies {
     "prodImplementation"(libs.firebase.crashlytics)
 
     testImplementation(project(":core:testing"))
+    // Personalizar navegação renderizada na JVM (RF-INI-ATALHO-002, mockado).
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
 }
 
 // Lista de licenças do "Sobre o app" (ADR-0068 item 3): sem rede no build (o POM de cada artefato basta) e modo

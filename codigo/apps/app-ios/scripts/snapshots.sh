@@ -8,6 +8,7 @@
 # (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
 # iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
 # pacotes; $MFP_SNAPSHOT_ONLY (ex.: "WorkoutsSnapshotTests/plano") limita os testes de um pacote.
+# O pacote "App" roda as capturas da moldura do app (MyFamilyPalMockTests, hospedado pelo app Mock; módulo 00).
 set -euo pipefail
 
 [ $# -eq 2 ] || { echo "uso: $0 <pasta_saida> <junit_saida>" >&2; exit 2; }
@@ -39,6 +40,17 @@ trap 'rm -rf "$TMP"' EXIT
 STATUS=0
 RESULTADOS=()
 for PACOTE in ${MFP_SNAPSHOT_PACKAGES:-Family Account Workouts Goals}; do
+  if [ "$PACOTE" = App ]; then
+    # The app frame (main navigation, data and connection; 00-compartilhado): the Mock app hosts MyFamilyPalMockTests.
+    BUNDLE="$TMP/App.xcresult"
+    echo "▶ MyFamilyPal-Mock ($DEST)"
+    ( cd "$RAIZ" && scripts/generate-project.sh >/dev/null && \
+      TEST_RUNNER_MFP_SNAPSHOTS_DIR="$SAIDA" xcodebuild test -quiet \
+        -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Mock -configuration Mock -destination "$DEST" \
+        -derivedDataPath "$TMP/dd-App" -resultBundlePath "$BUNDLE" CODE_SIGNING_ALLOWED=NO ) || STATUS=$?
+    [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
+    continue
+  fi
   ESQUEMA="MFPFeature$PACOTE"
   # With more than one library product (the feature and its Fakes, ADR-0051) SwiftPM puts the test action only in the
   # "<package>-Package" scheme; with a single product, in the package scheme itself.

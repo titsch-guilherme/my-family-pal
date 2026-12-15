@@ -161,6 +161,14 @@
               </div></li>
             </sc-for>
           </ul>
+          <!-- RF-INI-ATALHO-002 / RN-APP-NAV-013: a mesma tela escolhe os atalhos do Início (até quatro, na ordem marcada) -->
+          <section aria-labelledby="atalhos-t" style="display:flex;flex-direction:column;gap:var(--mfp-space-2);margin-top:var(--mfp-space-4)">
+            <h2 class="mfp-text-title" id="atalhos-t">Atalhos no Início</h2>
+            <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Até 4 atalhos</p>
+            <sc-for list="{{shortcutOptions}}" as="c">
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked="{{c.checked}}" disabled="{{c.disabled}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.label}}</span><sc-if value="{{c.meta}}"><span class="mfp-checkbox__description">{{c.meta}}</span></sc-if></span></label>
+            </sc-for>
+          </section>
           <div><button type="button" class="mfp-button mfp-button--secondary" disabled="{{isDefaultOrder}}">Restaurar padrão</button></div>
         </sc-if>
       </div></main>
@@ -218,7 +226,7 @@
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rest-t">
           <h2 class="mfp-dialog__title" id="rest-t">Restaurar a ordem padrão?</h2>
-          <p class="mfp-dialog__body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família.</p>
+          <p class="mfp-dialog__body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família, e os atalhos do Início voltam ao padrão.</p>
           <div class="mfp-dialog__actions">
             <button type="button" class="mfp-button mfp-button--text">Cancelar</button>
             <button type="button" class="mfp-button mfp-button--primary">Restaurar</button>
@@ -280,6 +288,8 @@ class Component extends DCLogic {
       ['maisAberto', '"Mais" aberto, com Personalizar navegação'],
       ['personalizar', 'Personalizar navegação (ordem padrão)'],
       ['personalizarAlterada', 'Personalizar navegação (Assistente em segundo)'],
+      ['personalizarAtalhos', 'Personalizar navegação: Receitas e Medidas como atalhos do Início'],
+      ['atalhosLimite', 'Personalizar navegação: quatro atalhos, as outras opções indisponíveis'],
       ['restaurar', 'Restaurar a ordem padrão (confirmação)'],
       ['salvo', 'Ordem salva (Snackbar)'],
       ['perfilPreferencias', 'Seu perfil: Personalizar navegação depois das ações da conta'],
@@ -334,7 +344,15 @@ class Component extends DCLogic {
       : tabs;
     const moreTabs = over ? tabs.slice(4) : [];
 
-    const isCustomize = ['personalizar', 'personalizarAlterada', 'restaurar'].includes(state);
+    const isCustomize = ['personalizar', 'personalizarAlterada', 'personalizarAtalhos', 'atalhosLimite', 'restaurar'].includes(state);
+    // RN-INI-ATALHO-001/002: atalho para um destino ou uma seção; no máximo quatro (os outros ficam indisponíveis)
+    const picked = state === 'personalizarAtalhos' ? ['recipes', 'measurements']
+      : (state === 'atalhosLimite' ? ['recipes', 'measurements', 'workouts', 'diary'] : []);
+    const shortcutOptions = [
+      ['menu', 'Cardápio', 'Alimentação'], ['diary', 'Diário', 'Alimentação'], ['recipes', 'Receitas', 'Alimentação'], ['foods', 'Alimentos', 'Alimentação'],
+      ['workouts', 'Treinos', 'Saúde'], ['goals', 'Objetivos', 'Saúde'], ['measurements', 'Medidas', 'Saúde'],
+      ['ai', 'Assistente', ''], ['family', 'Família', '']
+    ].map(([id, label, meta]) => ({ id, label, meta, checked: picked.includes(id), disabled: picked.length >= 4 && !picked.includes(id) }));
     const isInternal = state === 'telaInterna';
     const isSections = state === 'secoes' || state === 'secoesAlimentacao';
     const isPrefs = state === 'perfilPreferencias';
@@ -420,7 +438,8 @@ class Component extends DCLogic {
       isMoreOpen: state === 'maisAberto',
       isRestore: state === 'restaurar',
       isSaved: state === 'salvo',
-      isDefaultOrder: !reordered,
+      isDefaultOrder: !reordered && picked.length === 0,
+      shortcutOptions,
       showTabBar,
       railTabs: tabs, drawerTabs, barTabs, moreTabs,
       sections, workouts: isFoodSections ? meals : workoutList, members, order: orderRows

@@ -5057,9 +5057,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5078,9 +5078,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5099,9 +5099,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5120,51 +5120,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-aprovado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "aprovado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Cardápio aprovado",
-      "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-aprovado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "aprovado",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Cardápio aprovado",
-      "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5183,9 +5141,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5204,9 +5162,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5225,9 +5183,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5246,9 +5204,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5267,9 +5225,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5288,51 +5246,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-aprovar-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "aprovar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Aprovar o cardápio",
-      "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-aprovar-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "aprovar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Aprovar o cardápio",
-      "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5351,9 +5267,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5372,9 +5288,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5395,9 +5311,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5418,9 +5334,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5441,9 +5357,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5464,55 +5380,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-avisos-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "avisos",
-      "rfs": [
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-009:C01",
-        "RF-ALI-RESTRICAO-004:C03"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Metas não atendidas",
-      "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-avisos-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "avisos",
-      "rfs": [
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-009:C01",
-        "RF-ALI-RESTRICAO-004:C03"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Metas não atendidas",
-      "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5533,9 +5403,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5556,9 +5426,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5577,9 +5447,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5598,9 +5468,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:57",
       "origem": "roborazzi"
     },
     {
@@ -5619,9 +5489,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5640,51 +5510,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-duplicar-refeicao-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "duplicarRefeicao",
-      "rfs": [
-        "RF-ALI-CARDAPIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Repetir uma refeição em outros dias",
-      "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-duplicar-refeicao-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "duplicarRefeicao",
-      "rfs": [
-        "RF-ALI-CARDAPIO-010"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Repetir uma refeição em outros dias",
-      "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5703,9 +5531,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5724,9 +5552,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5745,9 +5573,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5766,9 +5594,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5787,9 +5615,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5808,51 +5636,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-duplicar-semana-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "duplicarSemana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Repetir uma semana anterior",
-      "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-duplicar-semana-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "duplicarSemana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Repetir uma semana anterior",
-      "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5871,9 +5657,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5892,9 +5678,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5913,9 +5699,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5934,9 +5720,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5955,9 +5741,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -5976,51 +5762,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Gerando",
-      "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerando-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerando",
-      "rfs": [
-        "RF-ALI-CARDAPIO-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Gerando",
-      "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6039,9 +5783,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:21",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6060,9 +5804,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6087,9 +5831,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6114,9 +5858,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6141,9 +5885,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6168,63 +5912,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerar-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-002:C01",
-        "RF-ALI-CARDAPIO-006:C01",
-        "RF-ALI-CARDAPIO-006:C02",
-        "RF-ALI-RESTRICAO-004:C01",
-        "RF-ALI-RESTRICAO-004:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Gerar e substituir o rascunho",
-      "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-gerar-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "gerar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-002:C01",
-        "RF-ALI-CARDAPIO-006:C01",
-        "RF-ALI-CARDAPIO-006:C02",
-        "RF-ALI-RESTRICAO-004:C01",
-        "RF-ALI-RESTRICAO-004:C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Gerar e substituir o rascunho",
-      "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6249,9 +5939,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:58",
       "origem": "roborazzi"
     },
     {
@@ -6276,9 +5966,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6297,9 +5987,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6318,9 +6008,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6339,9 +6029,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6360,51 +6050,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-hoje-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-CARDAPIO-011"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Cardápio de hoje e amanhã",
-      "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-hoje-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "hoje",
-      "rfs": [
-        "RF-ALI-CARDAPIO-011"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Cardápio de hoje e amanhã",
-      "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6423,9 +6071,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6444,9 +6092,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6465,9 +6113,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6486,9 +6134,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6507,9 +6155,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6528,51 +6176,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-rascunho-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "rascunho",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Rascunho para aprovar",
-      "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-rascunho-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "rascunho",
-      "rfs": [
-        "RF-ALI-CARDAPIO-005"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Rascunho para aprovar",
-      "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6591,9 +6197,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6612,9 +6218,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:29:59",
       "origem": "roborazzi"
     },
     {
@@ -6636,9 +6242,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6660,9 +6266,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6684,9 +6290,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6708,57 +6314,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-refeicao-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-004:C01",
-        "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Ajustar uma refeição, restrição de quem come",
-      "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-refeicao-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "refeicao",
-      "rfs": [
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-RESTRICAO-004"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-004:C01",
-        "RF-ALI-CARDAPIO-004:C02",
-        "RF-ALI-RESTRICAO-004:C04"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Ajustar uma refeição, restrição de quem come",
-      "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6780,9 +6338,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6804,9 +6362,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6831,9 +6389,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6858,9 +6416,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6885,9 +6443,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6912,63 +6470,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-semana-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-semana-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "semana",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C01",
-        "RF-ALI-CARDAPIO-003:C01",
-        "RF-ALI-CARDAPIO-003:C02",
-        "RF-ALI-CARDAPIO-003:C03",
-        "RF-ALI-CARDAPIO-008:C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Semana aprovada com a cobertura das metas",
-      "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -6993,9 +6497,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -7020,9 +6524,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:00",
       "origem": "roborazzi"
     },
     {
@@ -7041,9 +6545,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7062,9 +6566,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7083,9 +6587,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7104,51 +6608,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-semana-passada-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "semanaPassada",
-      "rfs": [
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Semana passada, só consulta",
-      "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-semana-passada-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "semanaPassada",
-      "rfs": [
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "criterios": [
-        "C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Semana passada, só consulta",
-      "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7167,9 +6629,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7188,9 +6650,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7211,9 +6673,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7234,9 +6696,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7257,9 +6719,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7280,55 +6742,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-vazio-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-cardapio-vazio-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "Cardapio",
-      "estado": "vazio",
-      "rfs": [
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-012"
-      ],
-      "criterios": [
-        "RF-ALI-CARDAPIO-001:C02"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Semana sem cardápio",
-      "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7349,9 +6765,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -7372,9 +6788,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "ac3dc471",
-      "capturado_em": "2026-12-13T20:39:22",
+      "dados": "app com adaptadores simulados",
+      "sha": "370c5a93e",
+      "capturado_em": "2026-12-14T08:30:01",
       "origem": "roborazzi"
     },
     {
@@ -19163,9 +18579,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19184,9 +18600,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19205,9 +18621,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19226,9 +18642,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19247,9 +18663,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19268,9 +18684,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19289,9 +18705,9 @@
       "tema": "escuro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19310,9 +18726,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19331,9 +18747,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19352,9 +18768,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:54",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19373,9 +18789,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19394,9 +18810,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19415,9 +18831,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19436,9 +18852,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19457,9 +18873,9 @@
       "tema": "escuro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19478,9 +18894,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19501,9 +18917,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19524,9 +18940,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19547,9 +18963,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19570,9 +18986,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19593,9 +19009,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19616,9 +19032,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19639,9 +19055,9 @@
       "tema": "escuro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19662,9 +19078,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19683,9 +19099,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19704,9 +19120,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19725,9 +19141,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19746,9 +19162,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19767,9 +19183,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19788,9 +19204,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19809,9 +19225,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19830,9 +19246,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19851,9 +19267,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19872,9 +19288,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19893,9 +19309,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19914,9 +19330,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19935,9 +19351,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19956,9 +19372,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19977,9 +19393,9 @@
       "tema": "escuro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -19998,9 +19414,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20019,9 +19435,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20040,9 +19456,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20061,9 +19477,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20082,9 +19498,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20103,9 +19519,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20124,9 +19540,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20145,9 +19561,9 @@
       "tema": "escuro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20166,9 +19582,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:13",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20193,9 +19609,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20220,9 +19636,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20247,9 +19663,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20274,9 +19690,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20301,9 +19717,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20328,9 +19744,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20355,9 +19771,9 @@
       "tema": "escuro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20382,9 +19798,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20403,9 +19819,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20424,9 +19840,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20445,9 +19861,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20466,9 +19882,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20487,9 +19903,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20508,9 +19924,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20529,9 +19945,9 @@
       "tema": "escuro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20550,9 +19966,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20571,9 +19987,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:14",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20592,9 +20008,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20613,9 +20029,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20634,9 +20050,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20655,9 +20071,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20676,9 +20092,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20697,9 +20113,9 @@
       "tema": "escuro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20718,9 +20134,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20742,9 +20158,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20766,9 +20182,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20790,9 +20206,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20814,9 +20230,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20838,9 +20254,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20862,9 +20278,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20886,9 +20302,9 @@
       "tema": "escuro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20910,9 +20326,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20937,9 +20353,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:15",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20964,9 +20380,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:55",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -20991,9 +20407,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21018,9 +20434,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21045,9 +20461,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21072,9 +20488,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21099,9 +20515,9 @@
       "tema": "escuro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21126,9 +20542,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21147,9 +20563,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21168,9 +20584,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21189,9 +20605,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21210,9 +20626,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21231,9 +20647,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21252,9 +20668,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21273,9 +20689,9 @@
       "tema": "escuro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21294,9 +20710,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21317,9 +20733,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21340,9 +20756,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21363,9 +20779,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:16",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21386,9 +20802,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:17",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21409,9 +20825,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:17",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21432,9 +20848,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:17",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21455,9 +20871,9 @@
       "tema": "escuro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:17",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -21478,9 +20894,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "adaptadores simulados",
-      "sha": "16a20a46",
-      "capturado_em": "2026-12-13T21:35:56",
+      "dados": "app com adaptadores simulados",
+      "sha": "8af149571",
+      "capturado_em": "2026-12-14T09:31:17",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26179,8 +25595,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:25",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26199,8 +25615,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26219,8 +25635,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26239,8 +25655,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26259,8 +25675,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26279,8 +25695,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26299,8 +25715,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26319,8 +25735,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26341,8 +25757,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:53",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26363,8 +25779,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26385,8 +25801,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26407,8 +25823,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26429,8 +25845,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26451,8 +25867,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:26",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26473,8 +25889,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26495,8 +25911,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26519,8 +25935,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26543,8 +25959,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26567,8 +25983,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26591,8 +26007,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26615,8 +26031,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:27",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26639,8 +26055,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26663,8 +26079,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26687,8 +26103,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26708,8 +26124,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26729,8 +26145,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26750,8 +26166,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26771,8 +26187,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26792,8 +26208,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26813,8 +26229,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26834,8 +26250,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26855,8 +26271,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26876,8 +26292,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26897,8 +26313,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26918,8 +26334,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:28",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26939,8 +26355,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26960,8 +26376,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -26981,8 +26397,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27002,8 +26418,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27023,8 +26439,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27044,8 +26460,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27065,8 +26481,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27086,8 +26502,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27107,8 +26523,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27128,8 +26544,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:29",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27149,8 +26565,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27170,8 +26586,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27191,8 +26607,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27212,8 +26628,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27233,8 +26649,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27254,8 +26670,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27275,8 +26691,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27296,8 +26712,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27317,8 +26733,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27338,8 +26754,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27359,8 +26775,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27383,8 +26799,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27407,8 +26823,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27431,8 +26847,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27455,8 +26871,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:30",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27479,8 +26895,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27503,8 +26919,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27527,8 +26943,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27551,8 +26967,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27572,8 +26988,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27593,8 +27009,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27614,8 +27030,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27635,8 +27051,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27656,8 +27072,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:54",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27677,8 +27093,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:55",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27698,8 +27114,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:55",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -27719,8 +27135,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "69d90187",
-      "capturado_em": "2026-12-13T23:44:55",
+      "sha": "c8ec66662",
+      "capturado_em": "2026-12-14T08:36:31",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -29632,6 +29048,1174 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-cardapio-aprovado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cardápio aprovado",
+      "roteiro": "cardapio-aprovado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cardápio aprovado",
+      "roteiro": "cardapio-aprovado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cardápio aprovado",
+      "roteiro": "cardapio-aprovado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cardápio aprovado",
+      "roteiro": "cardapio-aprovado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Aprovar o cardápio",
+      "roteiro": "cardapio-aprovar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Aprovar o cardápio",
+      "roteiro": "cardapio-aprovar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Aprovar o cardápio",
+      "roteiro": "cardapio-aprovar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-aprovar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "aprovar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Aprovar o cardápio",
+      "roteiro": "cardapio-aprovar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-avisos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "avisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C01",
+        "RF-ALI-RESTRICAO-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Metas não atendidas",
+      "roteiro": "cardapio-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:26:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-avisos-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "avisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C01",
+        "RF-ALI-RESTRICAO-004:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Metas não atendidas",
+      "roteiro": "cardapio-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:26:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-avisos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "avisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C01",
+        "RF-ALI-RESTRICAO-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Metas não atendidas",
+      "roteiro": "cardapio-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:26:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-avisos-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "avisos",
+      "rfs": [
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-009:C01",
+        "RF-ALI-RESTRICAO-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Metas não atendidas",
+      "roteiro": "cardapio-avisos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:26:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-refeicao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarRefeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir uma refeição em outros dias",
+      "roteiro": "cardapio-duplicar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-refeicao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarRefeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Repetir uma refeição em outros dias",
+      "roteiro": "cardapio-duplicar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-refeicao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarRefeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Repetir uma refeição em outros dias",
+      "roteiro": "cardapio-duplicar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-refeicao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarRefeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-010"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Repetir uma refeição em outros dias",
+      "roteiro": "cardapio-duplicar-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-semana-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarSemana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Repetir uma semana anterior",
+      "roteiro": "cardapio-duplicar-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-semana-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarSemana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Repetir uma semana anterior",
+      "roteiro": "cardapio-duplicar-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-semana-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarSemana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Repetir uma semana anterior",
+      "roteiro": "cardapio-duplicar-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-duplicar-semana-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "duplicarSemana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Repetir uma semana anterior",
+      "roteiro": "cardapio-duplicar-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Gerando",
+      "roteiro": "cardapio-gerando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:16",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerando-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gerando",
+      "roteiro": "cardapio-gerando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerando-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gerando",
+      "roteiro": "cardapio-gerando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerando-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerando",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Gerando",
+      "roteiro": "cardapio-gerando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-002:C01",
+        "RF-ALI-CARDAPIO-006:C01",
+        "RF-ALI-CARDAPIO-006:C02",
+        "RF-ALI-RESTRICAO-004:C01",
+        "RF-ALI-RESTRICAO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Gerar e substituir o rascunho",
+      "roteiro": "cardapio-gerar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-002:C01",
+        "RF-ALI-CARDAPIO-006:C01",
+        "RF-ALI-CARDAPIO-006:C02",
+        "RF-ALI-RESTRICAO-004:C01",
+        "RF-ALI-RESTRICAO-004:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gerar e substituir o rascunho",
+      "roteiro": "cardapio-gerar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerar-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-002:C01",
+        "RF-ALI-CARDAPIO-006:C01",
+        "RF-ALI-CARDAPIO-006:C02",
+        "RF-ALI-RESTRICAO-004:C01",
+        "RF-ALI-RESTRICAO-004:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gerar e substituir o rascunho",
+      "roteiro": "cardapio-gerar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-gerar-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "gerar",
+      "rfs": [
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-002:C01",
+        "RF-ALI-CARDAPIO-006:C01",
+        "RF-ALI-CARDAPIO-006:C02",
+        "RF-ALI-RESTRICAO-004:C01",
+        "RF-ALI-RESTRICAO-004:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Gerar e substituir o rascunho",
+      "roteiro": "cardapio-gerar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cardápio de hoje e amanhã",
+      "roteiro": "cardapio-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cardápio de hoje e amanhã",
+      "roteiro": "cardapio-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cardápio de hoje e amanhã",
+      "roteiro": "cardapio-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-hoje-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "hoje",
+      "rfs": [
+        "RF-ALI-CARDAPIO-011"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cardápio de hoje e amanhã",
+      "roteiro": "cardapio-hoje",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-rascunho-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "rascunho",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Rascunho para aprovar",
+      "roteiro": "cardapio-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-rascunho-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "rascunho",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Rascunho para aprovar",
+      "roteiro": "cardapio-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-rascunho-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "rascunho",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Rascunho para aprovar",
+      "roteiro": "cardapio-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:26:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-rascunho-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "rascunho",
+      "rfs": [
+        "RF-ALI-CARDAPIO-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Rascunho para aprovar",
+      "roteiro": "cardapio-rascunho",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:25:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-004:C02",
+        "RF-ALI-RESTRICAO-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrição de quem come",
+      "roteiro": "cardapio-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:27:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-004:C02",
+        "RF-ALI-RESTRICAO-004:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrição de quem come",
+      "roteiro": "cardapio-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-004:C02",
+        "RF-ALI-RESTRICAO-004:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrição de quem come",
+      "roteiro": "cardapio-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-refeicao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "refeicao",
+      "rfs": [
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-RESTRICAO-004"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-004:C01",
+        "RF-ALI-CARDAPIO-004:C02",
+        "RF-ALI-RESTRICAO-004:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Ajustar uma refeição, restrição de quem come",
+      "roteiro": "cardapio-refeicao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semana",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C01",
+        "RF-ALI-CARDAPIO-003:C01",
+        "RF-ALI-CARDAPIO-003:C02",
+        "RF-ALI-CARDAPIO-003:C03",
+        "RF-ALI-CARDAPIO-008:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana aprovada com a cobertura das metas",
+      "roteiro": "cardapio-semana",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-passada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semanaPassada",
+      "rfs": [
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana passada, só consulta",
+      "roteiro": "cardapio-semana-passada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-passada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semanaPassada",
+      "rfs": [
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana passada, só consulta",
+      "roteiro": "cardapio-semana-passada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-passada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semanaPassada",
+      "rfs": [
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana passada, só consulta",
+      "roteiro": "cardapio-semana-passada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-semana-passada-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "semanaPassada",
+      "rfs": [
+        "RF-ALI-CARDAPIO-008"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana passada, só consulta",
+      "roteiro": "cardapio-semana-passada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:28:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-cardapio-vazio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "rfs": [
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-012"
+      ],
+      "criterios": [
+        "RF-ALI-CARDAPIO-001:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Semana sem cardápio",
+      "roteiro": "cardapio-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70065)",
+      "sha": "8c7703ed2",
+      "capturado_em": "2026-12-14T09:24:17",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-receitas-acoes-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -30412,5 +30996,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T23:44:55"
+  "atualizado": "2026-12-14T09:31:17"
 }

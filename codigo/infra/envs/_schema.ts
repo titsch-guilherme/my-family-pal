@@ -1,5 +1,6 @@
 // Configuration of one environment (07-devops/infra-como-codigo §3). Everything that differs between environments
 // lives here; the stacks only read it. AWS account ids come from the environment (public repository).
+import { placeholders } from './_vars.ts';
 
 export interface EnvConfig {
   readonly name: 'dev' | 'prod';
@@ -74,6 +75,12 @@ export interface EnvConfig {
     readonly dataProtection: boolean;
     /** Share of web sessions recorded by CloudWatch RUM (ADR-0014 §3: 10-100%). */
     readonly rumSessionSampleRate: number;
+    /** One alarm per DLQ (ADR-0073): prod only; dev relies on the account-wide Lambda error alarm and the dashboard. */
+    readonly dlqAlarms: boolean;
+    /** Unhandled Lambda errors in 5 min, across the account, above which `lambda-errors` fires (ADR-0073): prod 0, dev a few for E2E and deploys. */
+    readonly lambdaErrorsThreshold: number;
+    /** Hourly CloudWatch Logs ingestion (MB) above which the log volume alarm fires (ADR-0073). */
+    readonly logVolumeAlarmMbPerHour: number;
     /** Availability canaries (ADR-0011: prod only, needs the edge). */
     readonly synthetics: boolean;
   };
@@ -90,10 +97,17 @@ export const launchedWebAppModules = (config: EnvConfig): readonly WebAppModule[
 export const validate = (config: EnvConfig): EnvConfig => {
   if (config.region !== 'us-east-1') throw new Error('Only us-east-1 is allowed (ADR-0002).');
   if (!/^\d{12}$/.test(config.account)) throw new Error(`AWS account of ${config.name} missing: set MFP_AWS_ACCOUNT_${config.name.toUpperCase()}.`);
+  // The credentials in use must be the ones of the account (TRV-005): prod resources never land in another account.
+  const current = process.env.CDK_DEFAULT_ACCOUNT;
+  if (config.name === 'prod' && current && !placeholders() && current !== config.account) {
+    throw new Error(`The credentials in use are for another AWS account than prod (MFP_AWS_ACCOUNT_PROD).`);
+  }
   if (config.name === 'prod' && (!config.data.retainOnDelete || !config.data.deletionProtection)) {
     throw new Error('prod must retain and protect its data.');
   }
   if (config.name === 'prod' && config.auth.restrictToAllowlist) throw new Error('prod is open to any Google account.');
+  // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
+  if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
@@ -102,6 +116,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (traceSampling.fixedRate < 0 || traceSampling.fixedRate > 1 || rumSessionSampleRate < 0 || rumSessionSampleRate > 1) {
     throw new Error('Sampling rates must be between 0 and 1.');
   }
+  if (config.name === 'prod' && !config.observability.dlqAlarms) throw new Error('prod keeps one alarm per DLQ (ADR-0073).');
   if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');

@@ -10,6 +10,7 @@ import {
   AccountExistsError,
   TestAccountsDisabledError,
   UnsignedSignUpError,
+  UnsignedCodeRequestError,
   type NativeUser,
   type PasswordSignIn,
   type UserDirectory,
@@ -18,7 +19,9 @@ import {
 } from '../src/adapters/inbound/cognito/triggers.ts';
 import { staticFlags } from '@mfp/service-kit/flags';
 import { testAccountGate } from '../src/main/test-account-gate.ts';
-import { passwordSignInGate, signUpVerifier } from '../src/main/password-sign-in.ts';
+import { codeRequestVerifier, passwordSignInGate, signUpVerifier } from '../src/main/password-sign-in.ts';
+import { createHmac } from 'node:crypto';
+import { SIGN_UP_ISSUED_AT, SIGN_UP_SIGNATURE, codeRequestSignaturePayload } from '@mfp/contracts';
 import { signSignUp, verifySignUpSignature } from '../src/main/sign-up-signature.ts';
 import { MemoryReadModel } from '../src/adapters/outbound/memory/memory-read-model.ts';
 
@@ -335,6 +338,19 @@ describe('Cognito triggers: the flag closes every password path (RF-IDF-SENHA-00
     await expect(createPreAuthenticationHandler()(preAuth('ana@example.com'))).rejects.toBeInstanceOf(PasswordSignInDisabledError);
   });
 
+  it('(RF-IDF-AUTH-003) C02 pre authentication lets a returning Google user in while the password flag is off', async () => {
+    const google = {
+      triggerSource: 'PreAuthentication_Authentication',
+      userName: 'Google_112034479279914269108',
+      request: { userAttributes: { email: 'ana@example.com', 'cognito:user_status': 'EXTERNAL_PROVIDER', identities: '[{"providerName":"Google"}]' } },
+      response: {},
+    };
+    await expect(createPreAuthenticationHandler(off, off)(google)).resolves.toBeTruthy();
+    await expect(createPreAuthenticationHandler()(google)).resolves.toBeTruthy();
+    // Only the user name tells it apart when the status is missing.
+    await expect(createPreAuthenticationHandler(off, off)({ ...google, request: { userAttributes: { email: 'ana@example.com' } } })).resolves.toBeTruthy();
+  });
+
   it('(RF-IDF-TESTE-003) C03 pre authentication holds test accounts to their own gate', async () => {
     await expect(createPreAuthenticationHandler(on, off)(preAuth(TEST_EMAIL))).resolves.toBeTruthy();
     await expect(createPreAuthenticationHandler(off, on)(preAuth(TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);
@@ -351,9 +367,36 @@ describe('Cognito triggers: the flag closes every password path (RF-IDF-SENHA-00
     expect(pt.response.emailSubject).toBe('Seu código do My Family Pal');
     expect(pt.response.emailMessage).toContain('{####}');
     expect(pt.response.emailMessage).toContain('24 horas');
-    const en = await createCustomMessageHandler(on)(message('CustomMessage_ForgotPassword', 'ana@example.com'));
+    const en = await createCustomMessageHandler(on, async () => true)(message('CustomMessage_ForgotPassword', 'ana@example.com'));
     expect(en.response.emailSubject).toBe('Reset your My Family Pal password');
     expect(en.response.emailMessage).toContain('1 hour');
+  });
+
+  it('(RF-IDF-SENHA-006) C05 a resend or reset code only goes out when the service asked for it, so its code limit holds (DEC-353)', async () => {
+    const key = 'k'.repeat(64);
+    const now = new Date('2026-12-14T12:00:00Z');
+    const verify = codeRequestVerifier(async () => key, () => now);
+    const signed = (kind: 'resend' | 'reset', email: string, at = now) => {
+      const issuedAt = String(at.getTime());
+      return { [SIGN_UP_ISSUED_AT]: issuedAt, [SIGN_UP_SIGNATURE]: createHmac('sha256', key).update(codeRequestSignaturePayload(kind, email, issuedAt)).digest('base64url') };
+    };
+    const withMetadata = (source: string, email: string, clientMetadata?: Record<string, string>) => ({
+      ...message(source, email),
+      request: { ...message(source, email).request, ...(clientMetadata ? { clientMetadata } : {}) },
+    });
+    const handler = createCustomMessageHandler(on, verify);
+    // Direct calls to Cognito with the public client id: no signature, or a signature for something else.
+    await expect(handler(withMetadata('CustomMessage_ForgotPassword', 'ana@example.com'))).rejects.toBeInstanceOf(UnsignedCodeRequestError);
+    await expect(handler(withMetadata('CustomMessage_ResendCode', 'ana@example.com', signed('reset', 'ana@example.com')))).rejects.toBeInstanceOf(UnsignedCodeRequestError);
+    await expect(handler(withMetadata('CustomMessage_ForgotPassword', 'ana@example.com', signed('reset', 'rui@example.com')))).rejects.toBeInstanceOf(UnsignedCodeRequestError);
+    const stale = signed('reset', 'ana@example.com', new Date(now.getTime() - 10 * 60_000));
+    await expect(handler(withMetadata('CustomMessage_ForgotPassword', 'ana@example.com', stale))).rejects.toBeInstanceOf(UnsignedCodeRequestError);
+    // Through the service.
+    await expect(handler(withMetadata('CustomMessage_ForgotPassword', 'Ana@Example.com', signed('reset', 'ana@example.com')))).resolves.toBeTruthy();
+    await expect(handler(withMetadata('CustomMessage_ResendCode', 'ana@example.com', signed('resend', 'ana@example.com')))).resolves.toBeTruthy();
+    // The sign-up code is already signed at pre sign-up; the default verifier refuses every request.
+    await expect(handler(withMetadata('CustomMessage_SignUp', 'ana@example.com'))).resolves.toBeTruthy();
+    await expect(createCustomMessageHandler(on)(withMetadata('CustomMessage_ResendCode', 'ana@example.com', signed('resend', 'ana@example.com')))).rejects.toBeInstanceOf(UnsignedCodeRequestError);
   });
 
   it('leaves other messages to Cognito and sends nothing to the reserved test domain', async () => {

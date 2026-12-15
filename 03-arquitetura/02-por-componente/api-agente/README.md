@@ -1,9 +1,9 @@
 ---
 id: ARQ-COMP-API-AGENTE
 status: proposto
-deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033]
+deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072]
 afeta: [api-agente]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Arquitetura — `api-agente`
@@ -40,7 +40,7 @@ codigo/servicos/api-agente/src/
 ├── auth/          validação do JWT do Cognito (JWKS, iss, token_use, client_id, exp, escopo mfp-agent/chat)
 ├── context/       contexto da requisição: uid, família ativa, papel (claims) + QRY-GetMyContext
 ├── tools/         registro de ferramentas gerado de codigo/contratos (x-assistant.*)
-├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação, marcação de conteúdo de terceiros
+├── policy/        filtro de ferramentas por escopo/papel, regras de confirmação (nível efetivo = máximo entre contrato e `agent-controls`), pausa por pessoa/família, marcação de conteúdo de terceiros
 ├── executor/      execução determinística: valida schema, fixa contexto, chama /api com o token do usuário
 ├── confirmations/ PendingAction (hash, expiração, confirmação/rejeição)
 ├── llm/           adaptador do Bedrock (modelo por configuração), Guardrails, montagem de prompt
@@ -60,6 +60,7 @@ Decisões do módulo 04 (2026-12-13, todas `proposto` até a revisão do respons
 | [ADR-0053](../../01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) | Avaliação do modelo como contexto de qualidade próprio, com portão GA |
 | [ADR-0054](../../01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas (plano, refeição, receita) como ação pendente, salvas de uma vez com compensação |
 | [ADR-0055](../../01-sistema/02-decisoes-adr/0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Foto enviada direto ao armazenamento, lida uma vez e apagada |
+| [ADR-0072](../../01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) | Controles de plataforma: origem `actor.via` nos serviços, pausa por pessoa ou família, confirmação que só endurece sem deploy (perfil `agent-controls` do AppConfig), detecções de segurança (`SIN-IA-17`), fadiga de confirmação e critérios a mais para a PoC do ADR-0007 |
 
 ## Ações lógicas (API do agente)
 
@@ -88,7 +89,7 @@ No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudF
 ## Comunicação com os serviços
 
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
-- Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `traceparent`.
+- Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
 
 ## Estado e cache
@@ -97,7 +98,7 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 
 ## Observabilidade
 
-Logs sem conteúdo de mensagens em produção (ADR-0014), tracing 100% enquanto o volume for baixo, métricas de tokens/custo por família (sem ID em dimensão de métrica — vai em log/EMF conforme ADR-0011), taxa de confirmações/rejeições, `403` vindos dos serviços. Avaliação contínua em `06-qualidade`. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+Logs sem conteúdo de mensagens em produção (ADR-0014), tracing 100% enquanto o volume for baixo, métricas de tokens/custo por família (sem ID em dimensão de métrica — vai em log/EMF conforme ADR-0011), taxa de confirmações/rejeições (com a leitura de fadiga, `RNF-AGENTE-QUAL-005`), `403` vindos dos serviços, e as detecções de segurança por pessoa do ADR-0072 §4 (`SIN-IA-17`, `RNF-AGENTE-SEG-018`). Avaliação contínua em `06-qualidade`. Ver [`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
 ## CI e testes
 

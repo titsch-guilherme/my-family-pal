@@ -5,14 +5,13 @@
 // The "Assistente" dashboard comes with the api-agente; "Custos" with the billing widgets (PQ-038).
 import { Duration, Stack, type StackProps } from 'aws-cdk-lib';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
-import { api5xxAlarm, apiLatencyAlarm, lambdaAlarms, type AlarmTarget } from './observability/alarms.ts';
+import { api5xxAlarm, apiLatencyAlarm, type AlarmTarget } from './observability/alarms.ts';
 
 /** Services whose EMF metrics the dashboards show (namespace `MyFamilyPal/<service>`). */
-const SERVICES = ['servico-identidade-familia'] as const;
+const SERVICES = ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera'] as const;
 
 export interface MonitoringStackProps extends StackProps {
   readonly alarms: AlarmTarget;
@@ -27,11 +26,8 @@ export class MonitoringStack extends Stack {
 
     api5xxAlarm(this, target, 'Api5xx', apiId);
     apiLatencyAlarm(this, target, 'ApiLatency', apiId);
-    // Cognito triggers (alertas-e-slos §2, "Cognito/Auth"): a failing pre token generation blocks every login.
-    for (const trigger of ['presignup', 'pretoken']) {
-      const fn = lambda.Function.fromFunctionName(this, `Trigger-${trigger}`, `${prefix}-identidade-familia-${trigger}`);
-      lambdaAlarms(this, target, `Trigger${trigger}`, fn, `identidade-familia-${trigger}`);
-    }
+    // The Cognito triggers (alertas-e-slos §2, "Cognito/Auth") fail as Lambda errors: the account-wide alarm of
+    // `mfp-<env>-observability` reports them (ADR-0073).
 
     this.dashboards(config, prefix, apiId);
   }

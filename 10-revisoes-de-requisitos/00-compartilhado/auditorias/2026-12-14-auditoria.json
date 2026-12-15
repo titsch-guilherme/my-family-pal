@@ -3,7 +3,7 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-14",
-  "gerado_em": "2026-12-14T06:11:40",
+  "gerado_em": "2026-12-14T07:18:55",
   "total_rf": 15,
   "prontos": 14,
   "percentual": 93.3,
@@ -2018,12 +2018,12 @@
       "rev_aprovado": 2
     },
     "COMP": {
-      "total": 14,
-      "aprovado": 14,
+      "total": 15,
+      "aprovado": 15,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 14
+      "rev_aprovado": 15
     },
     "ADR": {
       "total": 6,
@@ -2097,7 +2097,7 @@
     "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-010": "aprovado na rodada 2026-12-10-r02",
     "CAP:navegacao-principal": "aprovado na rodada 2026-12-12-r08",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r26 de 01-identidade-e-familia",
     "CT:RF-APP-DADOS-001": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-DADOS-002": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-DADOS-003": "aprovado na rodada 2026-12-13-r09",
@@ -2114,12 +2114,13 @@
     "CT:RF-APP-NAV-009": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-010": "aprovado na rodada 2026-12-13-r09",
     "TELA:compartilhado/DadosEConexao": "aprovado na rodada 2026-12-12-r06",
-    "TELA:compartilhado/NavegacaoPrincipal": "aprovado na rodada 2026-12-12-r08",
+    "TELA:compartilhado/NavegacaoPrincipal": "aprovado na rodada 2026-12-13-r10",
     "COMP:ActionDock": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-12-r11 de 03-saude-e-exercicios",

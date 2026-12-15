@@ -6,7 +6,8 @@
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember, assertMemberAccess } from '../domain/access.ts';
-import { addDays, isDate, utcDate } from '../domain/dates.ts';
+import { addDays, isDate } from '../domain/dates.ts';
+import { localDateOf } from '../domain/local-date.ts';
 import {
   byRecordedAt,
   dayNutrients,
@@ -28,6 +29,8 @@ export interface MemberQuery {
   readonly actor: Actor;
   readonly familyId: string;
   readonly memberId: string;
+  /** Client's IANA time zone (DEC-333): "today" for the diary. */
+  readonly timeZone?: string | undefined;
 }
 
 export interface DiaryQuery extends MemberQuery {
@@ -95,7 +98,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
       const targetKcal = effectiveKcal(targets);
       // RN-ALI-DIARIO-005: a future day shows the plan, never records (`estimated`). The planned meals come on every day
       // the menu covers, so today can offer "Comi o planejado" (RF-ALI-DIARIO-006; DEC-104).
-      const future = q.date > addDays(utcDate(clock.now()), 1);
+      const future = q.date > localDateOf(clock.now(), q.timeZone);
       const counted = future ? [] : entries;
       const { nutrients, partialNutrients } = dayNutrients(counted);
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
@@ -123,8 +126,8 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     /** QRY-ListRecentAndFavoriteItems (RF-ALI-DIARIO-009, RN-ALI-DIARIO-009). */
     listRecentAndFavoriteItems: async (q: MemberQuery) => {
       const target = await access(q);
-      const today = addDays(utcDate(clock.now()), 1);
-      const days = Array.from({ length: RECENT_DAYS + 2 }, (_, i) => addDays(today, -i));
+      const today = localDateOf(clock.now(), q.timeZone);
+      const days = Array.from({ length: RECENT_DAYS + 1 }, (_, i) => addDays(today, -i));
       const perDay = await Promise.all(days.map((d) => dayEntries(q.familyId, target.memberId, d)));
       const latestFirst = perDay.flat().filter((e) => e.kind !== 'quick' && e.sourceId !== null).sort((a, b) => byRecordedAt(b, a));
       const seen = new Set<string>();

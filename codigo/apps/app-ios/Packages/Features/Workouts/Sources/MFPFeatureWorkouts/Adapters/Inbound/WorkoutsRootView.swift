@@ -7,6 +7,8 @@ public struct WorkoutsRootView: View {
     let useCases: WorkoutsUseCases
     let sectionNav: AnyView
     let onDepthChange: (Bool) -> Void
+    /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
+    @Environment(\.mfpReselections) private var reselections
     @State private var flow: WorkoutsFlow
     @State private var training: TrainingModel
     @State private var session: SessionModel
@@ -26,6 +28,7 @@ public struct WorkoutsRootView: View {
     public var body: some View {
         screen
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
     }
 

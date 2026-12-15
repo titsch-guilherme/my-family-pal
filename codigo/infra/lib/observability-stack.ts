@@ -16,7 +16,7 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as xray from 'aws-cdk-lib/aws-xray';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
-import type { AlarmTarget } from './observability/alarms.ts';
+import { accountAlarms, type AlarmTarget } from './observability/alarms.ts';
 
 /** Web apps with a RUM app monitor (the web-admin-app gets its own when it is hosted). */
 export const RUM_APPS = ['landing-page', 'web-app'] as const;
@@ -51,22 +51,23 @@ export class ObservabilityStack extends Stack {
     // Alarm topic. dev: e-mail only, "alto" at most (alertas-e-slos §2); prod adds AWS Chatbot later (no channel yet).
     const topic = new sns.Topic(this, 'Alarms', { topicName: `${prefix}-alarms`, displayName: `My Family Pal ${config.name} alarms`, enforceSSL: true });
     if (obs.alarmEmail) topic.addSubscription(new subscriptions.EmailSubscription(obs.alarmEmail));
-    this.alarms = { topic, prefix };
+    this.alarms = { topic, prefix, dlqAlarms: obs.dlqAlarms };
+    accountAlarms(this, this.alarms, obs.lambdaErrorsThreshold);
 
-    // Log volume: `IncomingBytes` of the account far above its usual band (a logging loop costs money fast).
-    const incoming = new cloudwatch.Metric({ namespace: 'AWS/Logs', metricName: 'IncomingBytes', period: Duration.hours(1), statistic: 'Sum' });
+    // Log volume: `IncomingBytes` of the account above a fixed hourly ceiling (a logging loop costs money fast). A fixed
+    // threshold is one alarm metric; the anomaly band it replaces cost three and alarmed on normal deploys (ADR-0073).
     new cloudwatch.CfnAlarm(this, 'LogVolume', {
       alarmName: `${prefix}-medium-logs-incoming-bytes`,
-      alarmDescription: '[medium] CloudWatch Logs ingestion far above its usual band (logging loop?). Runbook: 07-devops/operacao.',
-      comparisonOperator: 'GreaterThanUpperThreshold',
-      evaluationPeriods: 2,
-      thresholdMetricId: 'band',
+      alarmDescription: `[medium] CloudWatch Logs ingestion above ${obs.logVolumeAlarmMbPerHour} MB in an hour (logging loop?). Runbook: 07-devops/operacao.`,
+      comparisonOperator: 'GreaterThanThreshold',
+      evaluationPeriods: 1,
+      threshold: obs.logVolumeAlarmMbPerHour * 1024 * 1024,
       treatMissingData: 'notBreaching',
       alarmActions: [topic.topicArn],
-      metrics: [
-        { id: 'bytes', returnData: true, metricStat: { metric: { namespace: incoming.namespace, metricName: incoming.metricName }, period: 3600, stat: 'Sum' } },
-        { id: 'band', returnData: true, expression: 'ANOMALY_DETECTION_BAND(bytes, 3)', label: 'expected' },
-      ],
+      namespace: 'AWS/Logs',
+      metricName: 'IncomingBytes',
+      period: 3600,
+      statistic: 'Sum',
     });
 
     // X-Ray sampling (ADR-0014 §3). Errors are not guaranteed by head sampling: every error also logs its trace_id.

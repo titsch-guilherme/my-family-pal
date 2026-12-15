@@ -31,8 +31,8 @@ Cenário: Semana sem cardápio
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Ver um dia | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Semana sem cardápio | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Ver um dia | ali | — | and, ios, web | and, ios, web |
+| C02 Semana sem cardápio | — | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-CARDAPIO-002 — Gerar o cardápio da semana
 
@@ -63,9 +63,9 @@ Cenário: Sem receitas
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Geração | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Sem permissão | ali | and, ios, web | — | and, ios, web |
-| C03 Sem receitas | ali | and, ios, web | — | and, ios, web |
+| C01 Geração | ali | — | and, ios, web | and, ios, web |
+| C02 Sem permissão | ali | — | — | and, ios, web |
+| C03 Sem receitas | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-003 — Ver a cobertura das metas por membro e por dia
 
@@ -93,9 +93,9 @@ Cenário: Membro sem meta
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Cobertura do dia | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Valores da meta não aparecem | ali | and, ios, web | and, ios, web | and, ios, web |
-| C03 Membro sem meta | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Cobertura do dia | ali | — | and, ios, web | and, ios, web |
+| C02 Valores da meta não aparecem | ali | — | and, ios, web | and, ios, web |
+| C03 Membro sem meta | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-CARDAPIO-004 — Ajustar uma refeição
 
@@ -123,9 +123,9 @@ Cenário: Receita de categoria incompatível
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Trocar a receita | ali | and, ios, web | — | and, ios, web |
-| C02 Ajustar porção manualmente | ali | and, ios, web | — | and, ios, web |
-| C03 Receita de categoria incompatível | ali | and, ios, web | — | and, ios, web |
+| C01 Trocar a receita | ali | — | — | and, ios, web |
+| C02 Ajustar porção manualmente | ali | — | — | and, ios, web |
+| C03 Receita de categoria incompatível | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-005 — Aprovar o cardápio
 
@@ -150,8 +150,8 @@ Cenário: Edição de cardápio aprovado
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Aprovação | ali | and, ios, web | — | and, ios, web |
-| C02 Edição de cardápio aprovado | ali | and, ios, web | — | and, ios, web |
+| C01 Aprovação | ali | — | — | and, ios, web |
+| C02 Edição de cardápio aprovado | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-006 — Gerar de novo, substituindo o cardápio existente
 
@@ -176,8 +176,8 @@ Cenário: Cancelar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Substituição com confirmação | ali | and, ios, web | — | and, ios, web |
-| C02 Cancelar | — | and, ios, web | — | and, ios, web |
+| C01 Substituição com confirmação | ali | — | — | and, ios, web |
+| C02 Cancelar | — | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas
 
@@ -199,8 +199,8 @@ Cenário: Semana passada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Navegação | — | and, ios, web | and, ios, web | and, ios, web |
-| C02 Semana passada | ali | and, ios, web | and, ios, web | and, ios, web |
+| C01 Navegação | — | — | and, ios, web | and, ios, web |
+| C02 Semana passada | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-CARDAPIO-009 — Avisos quando não é possível atender as metas
 
@@ -228,9 +228,9 @@ Cenário: Poucas receitas
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Cobertura baixa | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Ninguém tem meta | ali | and, ios, web | — | and, ios, web |
-| C03 Poucas receitas | ali | and, ios, web | — | and, ios, web |
+| C01 Cobertura baixa | ali | — | and, ios, web | and, ios, web |
+| C02 Ninguém tem meta | ali | — | — | and, ios, web |
+| C03 Poucas receitas | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-010 — Replicar (duplicar) uma refeição
 
@@ -255,8 +255,8 @@ Cenário: Cópia independente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Replicar uma refeição | ali | and, ios, web | — | and, ios, web |
-| C02 Cópia independente | — | and, ios, web | — | and, ios, web |
+| C01 Replicar uma refeição | ali | — | — | and, ios, web |
+| C02 Cópia independente | — | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-012 — Replicar (duplicar) um cardápio semanal anterior
 
@@ -276,7 +276,7 @@ Cenário: Replicar a semana passada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Replicar a semana passada | ali | and, ios, web | — | and, ios, web |
+| C01 Replicar a semana passada | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-011 — Consultar o cardápio de hoje
 
@@ -299,6 +299,6 @@ Cenário: Cardápio em rascunho
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Hoje | ali | and, ios, web | and, ios, web | and, ios, web |
-| C02 Cardápio em rascunho | — | and, ios, web | and, ios, web | and, ios, web |
+| C01 Hoje | ali | — | and, ios, web | and, ios, web |
+| C02 Cardápio em rascunho | — | — | and, ios, web | and, ios, web |
 

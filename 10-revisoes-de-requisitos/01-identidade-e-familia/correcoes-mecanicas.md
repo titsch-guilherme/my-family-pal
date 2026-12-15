@@ -22,3 +22,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-13 | Artefato ART-DADOS-EXEMPLO | DIV-150 | DEC-151: o merge junta duas versões aprovadas sem sobreposição | Merge da main no PR 72: Sobre o app (r13) + r14 e dependentes | `69e69199` → `731b892c` |
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-151 | DEC-290: o merge da main só junta as chaves aprovadas na r16/r17 (login de teste) e na r18 (Sobre o app) | — | `13f97b8a` → `01f121e0` |
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | — | `0952bf9d` → `e9017f9c` |
+| 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | menu.rangeSameMonth e menu.rangeTwoMonths ganham os destinos de receitas depois da aprovação da r26; textos iguais | `7aec572f` → `451a91a9` |

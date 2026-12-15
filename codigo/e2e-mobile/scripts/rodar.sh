@@ -23,6 +23,23 @@ case "$PLAT" in
   *) echo "plataforma: and ou ios" >&2; exit 2 ;;
 esac
 
+# iOS: o simulador não pode estar com o teclado físico do Mac ligado. Com ele, o teclado de software some enquanto o
+# Maestro digita e volta no toque seguinte; o diálogo sobe e o toque cai fora do botão (README, "Teclado do simulador
+# iOS"). O pré-voo só confere: não muda o aparelho.
+if [ "$PLAT" = ios ]; then
+  SIM=${APARELHO:-$(xcrun simctl list devices booted | sed -n 's/.*(\([0-9A-F-]\{36\}\)) (Booted).*/\1/p' | head -1)}
+  [ -n "$SIM" ] || { echo "Nenhum simulador iOS ligado (xcrun simctl boot <udid>, ou MFP_IOS_DEVICE com o UDID)." >&2; exit 2; }
+  TECLADO=$(defaults export com.apple.iphonesimulator - 2>/dev/null | plutil -extract "DevicePreferences.$SIM.ConnectHardwareKeyboard" raw - 2>/dev/null || echo ausente)
+  case "$TECLADO" in
+    false|0) ;;
+    *)
+      echo "Simulador iOS $SIM com o teclado físico ligado (ConnectHardwareKeyboard=$TECLADO)." >&2
+      echo "Ajuste uma vez e reinicie só esse simulador (codigo/e2e-mobile/README.md, \"Teclado do simulador iOS\"):" >&2
+      echo "  sh scripts/teclado-ios.sh $SIM && xcrun simctl shutdown $SIM && xcrun simctl boot $SIM" >&2
+      exit 2 ;;
+  esac
+fi
+
 node "$AQUI/scripts/check-black-box.mjs"
 mkdir -p "$SAIDA"
 export MAESTRO_CLI_NO_ANALYTICS=1

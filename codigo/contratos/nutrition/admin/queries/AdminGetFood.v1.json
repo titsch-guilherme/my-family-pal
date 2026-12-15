@@ -13,7 +13,14 @@
       "RF-BKO-API-005"
     ],
     "status": "proposto",
-    "mirrorOf": "QRY-GetFood"
+    "mirrorOf": "QRY-GetFood",
+    "headerParams": {
+      "header": "X-Mfp-Admin-Params",
+      "params": [
+        "reason"
+      ],
+      "encoding": "JSON em base64url, com os mesmos campos e regras de `params`"
+    }
   },
   "x-admin": {
     "roles": [
@@ -256,6 +263,15 @@
           },
           "minItems": 0,
           "maxItems": 20
+        },
+        "defaultMeasureId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida padrão do alimento (um dos `measureId` de `measures`); `null` quando é a de 100 g/mL. O cliente não deve supor que é a primeira da lista."
         },
         "split": {
           "type": "object",

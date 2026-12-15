@@ -406,6 +406,7 @@ public struct MfpScreen<Content: View, Dock: View>: View {
         }
         // Rolar fecha o teclado (o retorno do teclado executa a ação principal; sem isso não há como só fechá-lo).
         .scrollDismissesKeyboard(.immediately)
+        .mfpScrollsToTopOnReselect()
         .safeAreaInset(edge: .bottom, spacing: 0) { dock }
         .background(MfpColor.bgApp)
     }

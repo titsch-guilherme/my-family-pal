@@ -5,7 +5,7 @@
 import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
@@ -67,6 +67,10 @@ export function LibraryPage() {
   const household = useHousehold();
   const member = useMember(household.data);
   const [params, setParams] = useSearchParams();
+  const latestParams = useRef(params);
+  useEffect(() => {
+    latestParams.current = params;
+  }, [params]);
   const navigate = useNavigate();
   const ctx = useContext_();
   const memberId = member?.memberId ?? '';
@@ -111,9 +115,11 @@ export function LibraryPage() {
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
-    const next = new URLSearchParams(params);
+    // From the last address written, not the one of the last render: two changes in a row both count.
+    const next = new URLSearchParams(latestParams.current);
     if (v === null) next.delete(k);
     else next.set(k, v);
+    latestParams.current = next;
     setParams(next, { replace: true });
   };
   const toggle = (e: ExerciseSummary) => {
@@ -384,7 +390,7 @@ export function ExerciseCreatePage() {
             ))}
           </select>
           {errors.log ? (
-            <p className="mfp-field__error" role="alert" style={{ margin: '6px 0 0' }}>
+            <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: '6px 0 0' }}>
               {t.exercises.logTypeRequired}
             </p>
           ) : null}
@@ -393,7 +399,8 @@ export function ExerciseCreatePage() {
           {t.exercises.createHelp}
         </p>
         {editId ? (
-          <button type="button" className="mfp-button mfp-button--text tp-danger" onClick={() => setConfirm(true)}>
+          // Waits for the count of workouts that use it: the confirmation must not say "em nenhum treino" from an old count.
+          <button type="button" className="mfp-button mfp-button--text tp-danger" disabled={inUse.isFetching} onClick={() => setConfirm(true)}>
             <TrashIcon />
             {t.common.delete}
           </button>

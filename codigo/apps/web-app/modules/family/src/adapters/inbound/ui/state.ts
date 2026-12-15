@@ -73,9 +73,41 @@ export function useMyContext(enabled = true) {
   });
 }
 
+/**
+ * Until when the read models may still be behind a command of this visit. A screen opened in that window can be
+ * refused by a read that has not caught up (E2E journey 03 against dev, 2026-12-14: "Você não tem acesso a esta
+ * família" on the list opened right after creating the family, with nothing left to read it again). In the window a
+ * refused read is tried again with the waits of SETTLE_DELAYS_MS, and the screen stays loading; outside it the
+ * error shows at once, as before.
+ */
+const settlingUntil = new WeakMap<QueryClient, number>();
+
+const whileSettling = (client: QueryClient) => {
+  const settling = () => Date.now() < (settlingUntil.get(client) ?? 0);
+  // Outside the window the app's own policy stays (web-runtime: a server error or a dropped connection is tried again).
+  const defaults = client.getDefaultOptions().queries ?? {};
+  return {
+    retry: (failures: number, error: Error): boolean => {
+      if (settling()) return failures < SETTLE_DELAYS_MS.length;
+      const fallback = defaults.retry;
+      if (typeof fallback === 'function') return fallback(failures, error);
+      if (typeof fallback === 'number') return failures < fallback;
+      return fallback ?? false;
+    },
+    retryDelay: (failures: number, error: Error): number => {
+      if (settling()) return SETTLE_DELAYS_MS[Math.min(failures, SETTLE_DELAYS_MS.length) - 1] ?? 1000;
+      const fallback = defaults.retryDelay;
+      if (typeof fallback === 'function') return fallback(failures, error);
+      return typeof fallback === 'number' ? fallback : Math.min(1000 * 2 ** (failures - 1), 30_000);
+    },
+  };
+};
+
 export function useFamilySummary(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
+  const client = useQueryClient();
   return useQuery({
+    ...whileSettling(client),
     queryKey: familyKeys.family(familyId ?? ''),
     queryFn: ({ signal }) => queries.family(familyId as string, { signal }),
     enabled: !!familyId,
@@ -89,6 +121,7 @@ export function useMembers(familyId: string | undefined) {
   const result = useQuery({
     queryKey: familyKeys.members(familyId ?? ''),
     queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
+    ...whileSettling(client),
     enabled: !!familyId,
     staleTime: heldFresh,
   });
@@ -102,7 +135,9 @@ export function useMembers(familyId: string | undefined) {
 /** Pending invites: admins only (ListPendingInvites answers 403 to others). */
 export function usePendingInvites(familyId: string | undefined, isAdmin: boolean) {
   const { queries } = useFamilyUseCases();
+  const client = useQueryClient();
   return useQuery({
+    ...whileSettling(client),
     queryKey: familyKeys.invites(familyId ?? ''),
     queryFn: ({ signal }) => queries.pendingInvites(familyId as string, { signal }),
     enabled: !!familyId && isAdmin,
@@ -128,7 +163,8 @@ export function useMemberProfile(familyId: string | undefined, memberId: string)
     queryKey: familyKeys.profile(familyId ?? '', memberId),
     queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
     enabled: !!familyId,
-    retry: false,
+    // No `retry` here: the profile follows the app's rule for a failed read (twice more, never for a refusal such
+    // as 403 or 404), like the other reads.
     staleTime: heldFresh,
   });
   const { data, dataUpdatedAt } = result;
@@ -155,7 +191,7 @@ const heldFresh = (query: object): number => Math.max((held.get(query) ?? 0) - D
 
 const holdFresh = (client: QueryClient, queryKey: QueryKey): void => {
   const query = client.getQueryCache().find({ queryKey, exact: true });
-  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS[SETTLE_DELAYS_MS.length - 1]!);
+  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS.reduce((sum, ms) => sum + ms, 0));
 };
 
 /**
@@ -202,24 +238,83 @@ export interface Action<A extends unknown[], R> {
 }
 
 /** Runs a command; errors stay in `error` (the screen shows them) and in the outcome. */
-/** When the read model is refetched after a command: now, then while the projection catches up. */
-export const SETTLE_DELAYS_MS: readonly number[] = [800, 3000];
+/** After a command, the waits before each new read while no read has shown the change (DEC-372, as in the app do iOS). */
+export const SETTLE_DELAYS_MS: readonly number[] = [1000, 2000, 4000, 8000];
 
-export interface ActionOptions<A extends unknown[]> {
+type Shown = Map<string, { readonly key: QueryKey; readonly data: unknown; readonly json: string }>;
+
+/** What the module's queries hold, to tell a read that brought the change from one that is still behind. */
+const shownBy = (client: QueryClient): Shown =>
+  new Map(
+    client
+      .getQueriesData({ queryKey: familyKeys.all })
+      .filter(([, data]) => data !== undefined)
+      .map(([key, data]) => [JSON.stringify(key), { key, data, json: JSON.stringify(data) }]),
+  );
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Reads the module again while the projection catches up (review of PR 141 and PR 146: no fixed waits).
+ * - Without an optimistic write: one read now; while no read differs from what was on screen before the command,
+ *   another after each wait. After the read that shows the change comes one more, a wait later: a command changes
+ *   several read models and they do not arrive together (E2E journey 03 against dev, 2026-12-14: the context had the
+ *   new family and the reads stopped). A query in error keeps the reads going. With the projection up to date it is
+ *   two reads.
+ * - The reads stop when no screen of the module is open any more (review of PR 147); a screen opened after that,
+ *   still inside the window, tries its own refused reads again (`whileSettling`).
+ * - With an optimistic write (`written`): the first read comes after the first wait. A read that still brings what
+ *   was there before the command is shown with the write applied again, and the next wait follows; the first read
+ *   that brings something else is the projection, and it stays. After the last wait the read stays whatever it is.
+ */
+const settle = async (client: QueryClient, before: Shown, written: Shown | null): Promise<void> => {
+  const read = () => client.invalidateQueries({ queryKey: familyKeys.all });
+  const queries = () => client.getQueryCache().findAll({ queryKey: familyKeys.all });
+  const failing = () => queries().some((query) => query.state.status === 'error');
+  const watched = () => queries().some((query) => query.getObserversCount() > 0);
+  settlingUntil.set(client, Date.now() + SETTLE_DELAYS_MS.reduce((sum, delay) => sum + delay, 0));
+  if (!written) await read();
+  void (async () => {
+    let seen = false;
+    for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
+      if (index > 0 && !watched()) return;
+      if (!written) {
+        if (seen && !failing()) return;
+        const now = shownBy(client);
+        seen = seen || [...before].some(([key, was]) => now.has(key) && now.get(key)!.json !== was.json);
+      }
+      await wait(delay);
+      await read();
+      if (!written) continue;
+      const got = shownBy(client);
+      const behind = [...written].filter(([key, mine]) => before.get(key)?.json !== mine.json && got.get(key)?.json === before.get(key)?.json);
+      if (behind.length === 0 || index === SETTLE_DELAYS_MS.length - 1) return;
+      for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
+    }
+  })();
+};
+
+export interface ActionOptions<A extends unknown[], R = unknown> {
   /**
    * Writes the result the command already guarantees into the cache, so the screen shows it at once. The cache is then
    * refetched only after the delays (an immediate refetch would bring back the old projection and undo it).
    */
   readonly optimistic?: (client: QueryClient, ...args: A) => void;
+  /**
+   * Like `optimistic`, with what the service answered (the id of what it created): the screens that show the item get
+   * it at once, and the settle reads keep it until the read model has it (RN-APP-DADOS-008, RF-APP-DADOS-006).
+   */
+  readonly saved?: (client: QueryClient, result: R, ...args: A) => void;
 }
 
 export function useAction<A extends unknown[], R>(
   perform: (...args: A) => Promise<R>,
   /** Runs right after success, before the cache is refreshed (e.g. to navigate away from a screen that is about to vanish). */
   onSuccess?: (result: R, client: QueryClient) => void,
-  options?: ActionOptions<A>,
+  options?: ActionOptions<A, R>,
 ): Action<A, R> {
   const optimistic = options?.optimistic;
+  const saved = options?.saved;
   const client = useQueryClient();
   const snackbar = useSnackbar();
   const [busy, setBusy] = useState(false);
@@ -234,12 +329,12 @@ export function useAction<A extends unknown[], R>(
       setBusy(true);
       setError(null);
       try {
+        const before = shownBy(client);
         const result = await perform(...args);
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
-        else await client.invalidateQueries({ queryKey: familyKeys.all });
-        // With an optimistic write, only the last refetch: an early one could still bring the old projection back.
-        for (const delay of optimistic ? SETTLE_DELAYS_MS.slice(-1) : SETTLE_DELAYS_MS) setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.all }), delay);
+        if (saved) saved(client, result, ...args);
+        await settle(client, before, optimistic || saved ? shownBy(client) : null);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -248,7 +343,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, optimistic, client, snackbar],
+    [perform, onSuccess, optimistic, saved, client, snackbar],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
@@ -289,5 +384,18 @@ export const writeMemberName = (client: QueryClient, familyId: string, memberId:
     old ? old.map((m) => (m.memberId === memberId ? { ...m, displayName } : m)) : old,
   );
   holdFresh(client, familyKeys.profile(familyId, memberId));
+  holdFresh(client, familyKeys.members(familyId));
+};
+
+/**
+ * A member the service just confirmed (CMD-AddDependent, or the pending adult of CMD-CreateInvite), added to the cached
+ * member list in the place the read gives new members (the end), so Família shows them on the way back, without the
+ * skeleton or a stale list (RF-APP-DADOS-006 C02, RN-APP-DADOS-008). The settle reads of `useAction` keep it while the
+ * projection still lacks it. A list never read stays unread: the screen reads it when it opens.
+ */
+export const writeNewMember = (client: QueryClient, familyId: string, created: MemberItem): void => {
+  client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
+    old && !old.some((m) => m.memberId === created.memberId) ? [...old, created] : old,
+  );
   holdFresh(client, familyKeys.members(familyId));
 };

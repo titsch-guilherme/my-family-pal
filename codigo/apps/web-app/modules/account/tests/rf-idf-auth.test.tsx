@@ -42,6 +42,8 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e criar conta' }));
     expect(await where()).toBe('/family/create');
     expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+    // "Criar sua família" is told the account was created on this visit, so it waits for a read model that is behind.
+    expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
   });
 
   it('[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir', async () => {
@@ -146,6 +148,29 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
 
   it('[RF-IDF-AUTH-011] C03 com a versão vigente aceita, abrir o app não pede os termos de novo', async () => {
     await renderAccount('/account/start', createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: CURRENT_TERMS_VERSION }));
+    expect(await where()).toBe('/family/create');
+  });
+
+  // cr01 IDF-003: the service says which version is in force; the bundled one is only a fallback.
+  it('[RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço', async () => {
+    const state = createFakeAccountState({
+      userId: 'u-1',
+      displayName: 'Guilherme Silva',
+      family: { familyId: 'f-1', name: 'Família de Guilherme', memberId: 'm-1' },
+      termsAcceptedVersion: CURRENT_TERMS_VERSION,
+      currentTermsVersion: 'terms-0.2+privacy-0.2',
+    });
+    await renderAccount('/account/start', state);
+    fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e criar conta' }));
+    expect(await where()).toBe('/home');
+    expect(state.acceptedTerms).toBe('terms-0.2+privacy-0.2');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 a versão aceita igual à do serviço não pede os termos, mesmo diferente da embarcada', async () => {
+    await renderAccount(
+      '/account/start',
+      createFakeAccountState({ userId: 'u-1', displayName: 'Guilherme Silva', family: null, termsAcceptedVersion: 'terms-0.2+privacy-0.2', currentTermsVersion: 'terms-0.2+privacy-0.2' }),
+    );
     expect(await where()).toBe('/family/create');
   });
 });

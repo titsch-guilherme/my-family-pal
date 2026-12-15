@@ -54,6 +54,7 @@ export const PT_BR = {
     memberHelp: 'Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.',
     addDependent: 'Adicionar dependente',
     metaMemberGuardian: 'Membro · seu responsável',
+    metaAdultPassword: (role: string) => `E-mail e senha · ${role}`,
   },
   create: {
     hello: (name: string) => `Olá, ${name}`,
@@ -280,6 +281,7 @@ export const PT_BR = {
     refreshing: 'Atualizando',
     refreshed: 'Atualizado',
     offlineShowing: (time: string) => `Sem conexão, mostrando dados de ${time}`,
+    refreshFailedShowing: (time: string) => `Não foi possível atualizar, mostrando dados de ${time}`,
     offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
     offlineAction: 'Sem conexão. Tente quando estiver online',
   },
@@ -320,6 +322,9 @@ export const PT_BR = {
     faqMore: 'Não encontrou o que procurava?',
     faqAskAssistant: 'Pergunte ao assistente',
     faqContact: 'Escreva para support@my-family-pal.com',
+  },
+  password: {
+    inviteAccept: 'Entrar com e-mail e aceitar',
   },
 };
 
@@ -378,6 +383,7 @@ export const EN_US: Texts = {
     memberHelp: "You manage the dependents' profiles. Dependents don't need a Google account.",
     addDependent: 'Add dependent',
     metaMemberGuardian: 'Member · your guardian',
+    metaAdultPassword: (role: string) => `E-mail and password · ${role}`,
   },
   create: {
     hello: (name: string) => `Hi, ${name}`,
@@ -604,6 +610,7 @@ export const EN_US: Texts = {
     refreshing: 'Refreshing',
     refreshed: 'Updated',
     offlineShowing: (time: string) => `Offline, showing data from ${time}`,
+    refreshFailedShowing: (time: string) => `Couldn't refresh, showing data from ${time}`,
     offlinePull: (time: string) => `Offline. Data is from ${time}`,
     offlineAction: "Offline. Try again when you're online",
   },
@@ -644,5 +651,8 @@ export const EN_US: Texts = {
     faqMore: "Didn't find what you were looking for?",
     faqAskAssistant: 'Ask the assistant',
     faqContact: 'Email support@my-family-pal.com',
+  },
+  password: {
+    inviteAccept: 'Sign in with e-mail and accept',
   },
 };

@@ -3,7 +3,7 @@
 // environment bus -> rules `mfp.health.*` (its own events) and `mfp.family.*` (the identity service's, which keep the
 // member directory every access check reads) -> SQS (+ DLQ) -> projector -> read table. Same layout as
 // `mfp-<env>-svc-identidade-familia`.
-import { SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { Stack, type StackProps } from 'aws-cdk-lib';
 import type * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
@@ -11,10 +11,9 @@ import type * as events from 'aws-cdk-lib/aws-events';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
-import { pseudonymSecretName } from '../data-stack.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
 import { SERVICE } from './saude-data-stack.ts';
@@ -45,17 +44,17 @@ export class SaudeStack extends Stack {
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
     });
-    // HMAC key of actor_hash/family_hash (secret created by `mfp-<env>-data`, resolved by CloudFormation at deploy).
-    const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+    const pseudonym = pseudonymSecretAccess(this, config, props.key);
 
     // Command side: writes the aggregates and the outbox in one transaction; reads the member directory the projector
     // keeps in the read table (consistent read) for every access check.
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
       READ_TABLE_NAME: props.readTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
     });
     props.writeTable.grantReadWriteData(command);
+    pseudonym.grantRead(command);
     props.readTable.grantReadData(command);
 
     // Query side: reads its projections, and the write table for the state it serves straight from there (the active
@@ -63,9 +62,10 @@ export class SaudeStack extends Stack {
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
-      ...pseudonym,
+      ...pseudonym.variables,
     });
     props.readTable.grantReadData(query);
+    pseudonym.grantRead(query);
     props.writeTable.grantReadData(query);
 
     // Projector: SQS -> read table (reads the state the thin events point to from the write table).
@@ -73,10 +73,12 @@ export class SaudeStack extends Stack {
       'Projector',
       serviceDist(SERVICE, 'query-side', 'projector'),
       'index.handler',
-      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName },
+      // The projector logs `family_hash` too, so it needs the same HMAC key (refuses to start in prod without it).
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym.variables },
       30,
     );
     props.readTable.grantReadWriteData(projector);
+    pseudonym.grantRead(projector);
     props.writeTable.grantReadData(projector);
 
     // One queue, two subscriptions (as in ambiente-local/config/services.json).
@@ -93,19 +95,7 @@ export class SaudeStack extends Stack {
     const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2), the same as the identity service's.
-    serviceAlarms(this, props.alarms, SERVICE, {
-      command,
-      query,
-      projector,
-      enricher,
-      queue,
-      dlq,
-      outboxDlq,
-      rules: { ProjectorRuleAlarm: healthRule, ProjectorFamilyRuleAlarm: familyRule },
-      bus: props.bus,
-      writeTable: props.writeTable,
-      readTable: props.readTable,
-    });
+    serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });

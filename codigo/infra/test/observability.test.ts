@@ -34,6 +34,16 @@ describe('environment config', () => {
     expect(() => validate({ ...configs.prod, observability: { ...configs.prod.observability, dataProtection: false } })).toThrow(/data protection/);
     expect(() => validate({ ...configs.dev, observability: { ...configs.dev.observability, rumSessionSampleRate: 2 } })).toThrow(/between 0 and 1/);
   });
+
+  it('refuses prod without the alarm e-mail, so the critical alarms reach someone (TRV-018)', () => {
+    expect(() => validate({ ...configs.prod, observability: { ...configs.prod.observability, alarmEmail: '' } })).toThrow(/alarm e-mail/);
+  });
+
+  it('keeps one alarm per DLQ in prod only (ADR-0073)', () => {
+    expect(configs.prod.observability.dlqAlarms).toBe(true);
+    expect(configs.dev.observability.dlqAlarms).toBe(false);
+    expect(() => validate({ ...configs.prod, observability: { ...configs.prod.observability, dlqAlarms: false } })).toThrow(/DLQ/);
+  });
 });
 
 describe('observability stack', () => {
@@ -71,11 +81,33 @@ describe('observability stack', () => {
     template.hasResourceProperties('AWS::SSM::Parameter', { Name: '/mfp/dev/observability/rum/web-app/id' });
   });
 
-  it('alarms on the log volume of the account', () => {
+  it('alarms on the log volume of the account with a fixed hourly ceiling, one alarm metric (ADR-0073)', () => {
     observability('dev').template.hasResourceProperties('AWS::CloudWatch::Alarm', {
       AlarmName: 'mfp-dev-medium-logs-incoming-bytes',
-      ComparisonOperator: 'GreaterThanUpperThreshold',
+      ComparisonOperator: 'GreaterThanThreshold',
+      Threshold: 100 * 1024 * 1024,
+      MetricName: 'IncomingBytes',
     });
+  });
+
+  it('alarms on Lambda errors and throttles and EventBridge failures of the whole account, with no dimensions (ADR-0073)', () => {
+    const { template } = observability('dev');
+    for (const [name, metric] of [
+      ['mfp-dev-high-lambda-errors', 'Errors'],
+      ['mfp-dev-high-lambda-throttles', 'Throttles'],
+      ['mfp-dev-high-events-failed', 'FailedInvocations'],
+    ]) {
+      template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: name, MetricName: metric, Dimensions: Match.absent() });
+    }
+    // Any error in prod; dev tolerates the odd failure of an E2E journey or a deploy.
+    template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-high-lambda-errors', Threshold: 2 });
+    observability('prod').template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-prod-high-lambda-errors', Threshold: 0 });
+  });
+
+  it('stays within a small alarm budget: no alarm with metric math or anomaly bands in the environment stacks (ADR-0073)', () => {
+    const alarms = Object.values(observability('prod').template.findResources('AWS::CloudWatch::Alarm'));
+    expect(alarms).toHaveLength(4);
+    for (const a of alarms) expect((a as { Properties: Record<string, unknown> }).Properties.Metrics).toBeUndefined();
   });
 });
 
@@ -87,7 +119,11 @@ describe('monitoring stack', () => {
     const template = Template.fromStack(monitoring);
     template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-critical-api-5xx', Threshold: 5 });
     template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-medium-api-latency-p95' });
-    template.hasResourceProperties('AWS::CloudWatch::Alarm', { AlarmName: 'mfp-dev-high-lambda-identidade-familia-pretoken-errors' });
+    // The Cognito triggers are covered by the account-wide Lambda alarms (ADR-0073): only the two API alarms here.
+    template.resourceCountIs('AWS::CloudWatch::Alarm', 2);
+    // Every CQRS service on the dashboards, not only identity (TRV-018).
+    const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-visao-geral' });
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-mensageria-e-dados' });
   });

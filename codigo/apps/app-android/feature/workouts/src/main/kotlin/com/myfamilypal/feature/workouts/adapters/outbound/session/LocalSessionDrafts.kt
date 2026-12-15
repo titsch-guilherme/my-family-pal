@@ -80,7 +80,7 @@ private data class RestDto(val total: Int, val endsAt: Long, val exercise: Int, 
 }
 
 @Serializable
-private data class SetDto(val reps: Int? = null, val load: Double? = null, val duration: Int? = null, val done: Boolean = false, val record: Boolean = false)
+private data class SetDto(val reps: Int? = null, val load: Double? = null, val duration: Int? = null, val done: Boolean = false, val record: Boolean = false, val at: Long? = null)
 
 @Serializable
 private data class ItemDto(
@@ -101,7 +101,7 @@ private data class ExerciseDto(
             e.item.id, e.item.exerciseId, e.item.name, e.item.logType.key, e.item.equipment, e.item.primaryMuscles, e.item.secondaryMuscles,
             e.item.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, e.item.restSeconds, e.item.supersetGroup, e.item.note,
         ),
-        e.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds, it.done, it.record) },
+        e.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds, it.done, it.record, it.completedAt?.toEpochMilli()) },
         e.origin.name, e.swappedFrom, e.skipped, e.note, e.lastNote,
         e.last?.let { l -> LastDto(l.sessionId, l.date.toString(), l.workoutName, l.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, l.note) },
     )
@@ -111,7 +111,7 @@ private data class ExerciseDto(
             item.id, item.exerciseId, item.name, LogType.of(item.logType), item.equipment, item.primary, item.secondary,
             item.targets.map { SetTarget(it.reps, it.duration, it.load) }, item.rest, item.group, item.note,
         ),
-        sets = sets.map { SessionSet(it.reps, it.load, it.duration, it.done, it.record) },
+        sets = sets.map { SessionSet(it.reps, it.load, it.duration, it.done, it.record, it.at?.let(Instant::ofEpochMilli)) },
         origin = SessionOrigin.valueOf(origin), swappedFrom = swappedFrom, skipped = skipped, note = note, lastNote = lastNote,
         last = last?.let { l -> ExerciseSession(l.sessionId, LocalDate.parse(l.date), l.workoutName, l.sets.map { LoggedSet(it.reps, it.load, it.duration) }, l.note) },
     )

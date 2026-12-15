@@ -249,37 +249,54 @@ public struct WorkoutsUseCases: Sendable {
     public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
 
     /// Salva a sessão (RF-SAU-EXECUCAO-008): exige ao menos uma série feita; sem rede, fica "Não sincronizada" no
-    /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009).
+    /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009). A sessão entra na fila antes do envio e só sai
+    /// do aparelho depois dele (cr01 SAU-002): se o serviço recusar, ela continua aberta para tentar de novo ou descartar.
     public func save(_ s: WorkoutSession, options: SaveOptions = .init()) async throws -> SaveResult {
         guard s.canSave else { throw WorkoutsError(.validation, "no-sets") }
         var done = s
         done.state = .completed
         done.endedAt = done.endedAt ?? now
         done.rest = nil
-        await store.clear(memberId: s.memberId)
-        await alerts.sessionEnded()
+        done.synced = false
+        done.pendingOptions = options
+        await store.enqueueUpload(done)
         do {
             try await gateway.finishSession(done, options: options)
+            await store.removeUpload(id: done.id)
+            await ended(memberId: s.memberId)
             return .saved
         } catch let e as WorkoutsError where e.kind == .network {
-            done.synced = false
-            done.pendingOptions = options
-            await store.enqueueUpload(done)
+            await ended(memberId: s.memberId)
             return .savedOffline
+        } catch {
+            await store.removeUpload(id: done.id)
+            throw error
         }
     }
 
-    /// Reenvia o que ficou sem rede (idempotente por sessão).
+    private func ended(memberId: String) async {
+        await store.clear(memberId: memberId)
+        await alerts.sessionEnded()
+    }
+
+    /// Reenvia o que ficou sem rede (idempotente por sessão). Sai da fila o que foi aceito e o que o serviço recusou
+    /// por regra; falha de rede, do serviço ou concorrência fica para a próxima vez.
     public func syncPending() async {
         for s in await store.pendingUploads() {
-            if (try? await gateway.finishSession(s, options: s.pendingOptions ?? .init())) != nil { await store.removeUpload(id: s.id) }
+            do {
+                try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
+                await store.removeUpload(id: s.id)
+            } catch let e as WorkoutsError where e.kind == .network || (e.kind == .conflict && e.code == "concurrent-update") {
+                continue
+            } catch {
+                await store.removeUpload(id: s.id)
+            }
         }
     }
 
-    /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04).
+    /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04). A sessão do app nunca foi iniciada no
+    /// serviço (ADR-0038), então não há o que descartar lá (cr01 SAU-011).
     public func discard(_ s: WorkoutSession) async {
-        await store.clear(memberId: s.memberId)
-        await alerts.sessionEnded()
-        try? await gateway.discardSession(id: s.id)
+        await ended(memberId: s.memberId)
     }
 }

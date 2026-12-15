@@ -19,3 +19,12 @@ export function useSession(): SessionSnapshot {
   const provider = useSessionProvider();
   return useSyncExternalStore(provider.subscribe, provider.getSnapshot, provider.getSnapshot);
 }
+
+const NO_SESSION: SessionSnapshot = { status: 'unknown', session: null };
+const noSubscribe = () => () => undefined;
+
+/** The session when the tree has one, `null` session otherwise (screens that also render standalone or in tests). */
+export function useOptionalSession(): SessionSnapshot {
+  const provider = useContext(SessionContext);
+  return useSyncExternalStore(provider?.subscribe ?? noSubscribe, provider?.getSnapshot ?? (() => NO_SESSION), provider?.getSnapshot ?? (() => NO_SESSION));
+}

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-008
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao, app-android, app-ios]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # RF-ALI-ALIMENTO-008 — Código de barras não encontrado
@@ -18,8 +18,8 @@ Requisito: [RF-ALI-ALIMENTO-008](../../../../01-requisitos-funcionais/02-aliment
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

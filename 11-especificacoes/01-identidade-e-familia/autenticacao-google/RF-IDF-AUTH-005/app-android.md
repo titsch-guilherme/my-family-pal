@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-005-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: e9b2aea3b441aba3
-atualizado: 2026-12-13
+base: 6571a4ce363b4054
+atualizado: 2026-12-14
 ---
 
 # RF-IDF-AUTH-005 · app-android — Destino após o login
@@ -26,7 +26,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | CriarFamilia, Login |
+| Telas em `3-aprovado` | ✅ | CriarFamilia, Login, LoginComSenha |
 | Componentes do design system em `3-aprovado` | ✅ | 7 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-entrada |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
@@ -54,6 +54,24 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [CriarFamilia](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarFamilia/README.md) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | compact, medium, expanded, large | [CriarFamilia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html) | 3-aprovado |
 | [Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md) | `primeiro`, `comFamilia`, `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` | compact, medium, expanded, large | [Login.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html) | 3-aprovado |
+| [LoginComSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/README.md) | `padrao`, `preenchido`, `senhaVisivel`, `vazio`, `entrando`, `incorretos`, `bloqueio`, `naoConfirmada`, `senhaCriada`, `erroRede`, `devRestrito`, `convite` | compact, medium, expanded, large | [LoginComSenha.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/LoginComSenha/LoginComSenha.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| CriarFamilia | compact | sem navegação | 1 | — | — | o próprio |
+| CriarFamilia | medium | sem navegação | 1 | — | — | o próprio |
+| CriarFamilia | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| CriarFamilia | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| Login | compact | sem navegação | 1 | — | — | o próprio |
+| Login | medium | sem navegação | 1 | — | — | o próprio |
+| Login | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| Login | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| LoginComSenha | compact | sem navegação | 1 | — | — | o próprio |
+| LoginComSenha | medium | sem navegação | 1 | — | — | o próprio |
+| LoginComSenha | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
+| LoginComSenha | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -82,6 +100,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Login | `mfp-button` | `block`, `google`, `lg` | `MfpButton` | ✓ |
 | Login | `mfp-link` | — | `MfpLink` | falta |
 | Login | `mfp-spinner` | — | `MfpSpinner` | ✓ |
+| LoginComSenha | `mfp-banner` | `danger`, `info`, `success`, `warning` | `MfpBanner` | ✓ |
+| LoginComSenha | `mfp-button` | `block`, `google`, `lg`, `outline` | `MfpButton` | ✓ |
+| LoginComSenha | `mfp-field` | `error` | `MfpField` | ✓ |
+| LoginComSenha | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| LoginComSenha | `mfp-link` | — | `MfpLink` | falta |
+| LoginComSenha | `mfp-spinner` | — | `MfpSpinner` | ✓ |
 
 Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -91,6 +115,12 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Login: `.login-hint`: margin 0
 - Login: `.login-lockup` (min-width: 840px): gap 16px
 - Login: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
+- LoginComSenha: `.login-lockup`: gap 12px
+- LoginComSenha: `.login-hint`: margin 0
+- LoginComSenha: `.login-or`: margin 0 · gap 12px
+- LoginComSenha: `.login-or::before, .login-or::after`: height 1px
+- LoginComSenha: `.login-lockup` (min-width: 840px): gap 16px
+- LoginComSenha: `.login-lockup .proto-wordmark` (min-width: 840px): font-size 56px
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
 
@@ -111,6 +141,9 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-229** (2026-12-13): O formulário de e-mail e senha é recurso de teste da build de dev: usa componentes aprovados e textos do catálogo (`intro.test*`), mas **não tem estado no protótipo** da tela `Login` e não entra na comparação de aderência _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
+- **DEC-355** (2026-12-14): **Login por senha do web-app passa pelo token handler (cr01 IDF-012).** O web-app manda e-mail e senha para `POST /api/auth/v1/password`, que chama o Cognito `InitiateAuth` (USER_PASSWORD_AUTH) com o client do web e guarda o refresh token no mesmo cookie HttpOnly do login Google, em todos os ambientes. O navegador n…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -156,9 +189,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` |
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
 | RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `22df786f87335c20` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` |
+| Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -189,3 +223,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/LoginComSenha` (novo) |
+| 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |

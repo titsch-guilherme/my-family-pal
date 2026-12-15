@@ -62,7 +62,7 @@ afterEach(() => {
 });
 
 describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', () => {
-  it('[RF-APP-DADOS-001] C01 and C03 refreshing keeps the list on screen and only shows the subtle indicator', async () => {
+  it('[RF-APP-DADOS-001] C01 refreshing keeps the list on screen and only shows the subtle indicator', async () => {
     setWidth(1300);
     const c = controlledMembers();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
@@ -76,11 +76,108 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
     await waitFor(() => expect(screen.queryByRole('progressbar', { name: 'Atualizando' })).toBeNull());
   });
 
-  it('[RF-APP-DADOS-001] C02 first time: loading state until the data arrives', async () => {
+  it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton of the member list until the data arrives, announced once', async () => {
     const c = controlledMembers();
     c.holdNext();
     await renderFamily('/family', { state: c.state, gateway: c.gateway });
-    expect(await screen.findByRole('progressbar', { name: 'Carregando membros' })).toBeTruthy();
+    const skeleton = await screen.findByRole('status', { name: 'Carregando membros' });
+    // The member list's own rows (circle, two lines, chip), hidden from screen readers: only the label is heard.
+    expect(skeleton.querySelectorAll('.mfp-skeleton__row')).toHaveLength(5);
+    expect([...skeleton.querySelectorAll('.mfp-skeleton__row')].every((row) => row.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(skeleton.querySelectorAll('.mfp-skeleton__shape--circle, .mfp-skeleton__shape--chip')).toHaveLength(10);
+    expect(screen.getAllByRole('status', { name: 'Carregando membros' })).toHaveLength(1);
+    // No generic indicator and no empty list under the skeleton.
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    expect(screen.queryByRole('list', { name: 'Membros da família' })).toBeNull();
+    c.release();
+    expect(await list()).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Carregando membros' })).toBeNull();
+  });
+
+  it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a failed first read leaves the skeleton for the error', async () => {
+    const state = createFakeState(() => NOW);
+    let fail = true;
+    const base = createFakeFamilyGateway(state);
+    await renderFamily('/family', {
+      state,
+      gateway: {
+        listMembers: async (familyId, call) => {
+          await new Promise((r) => setTimeout(r, 400));
+          if (fail) throw Object.assign(new Error('boom'), { status: 500 });
+          return base.listMembers(familyId, call);
+        },
+      },
+    });
+    expect(await screen.findByRole('status', { name: 'Carregando membros' })).toBeTruthy();
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Carregando membros' })).toBeNull();
+    fail = false;
+  });
+
+  it('[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still, without the shine', async () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      const c = controlledMembers();
+      c.holdNext();
+      await renderFamily('/family', { state: c.state, gateway: c.gateway });
+      const skeleton = await screen.findByRole('status', { name: 'Carregando membros' });
+      expect(skeleton.className).toContain('mfp-skeleton--still');
+      expect(skeleton.getAttribute('data-motion')).toBe('still');
+      c.release();
+      expect(await list()).toBeTruthy();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
+  it('[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: without the preference the skeleton shines', async () => {
+    const c = controlledMembers();
+    c.holdNext();
+    await renderFamily('/family', { state: c.state, gateway: c.gateway });
+    const skeleton = await screen.findByRole('status', { name: 'Carregando membros' });
+    expect(skeleton.className).not.toContain('mfp-skeleton--still');
+    expect(skeleton.getAttribute('data-motion')).toBe('shine');
+    c.release();
+    await list();
+  });
+
+  it('[RF-APP-DADOS-001] C04 Carga rápida não pisca: data within 300 ms shows the list without the skeleton', async () => {
+    const seen: string[] = [];
+    const observer = new MutationObserver(() => {
+      if (document.querySelector('.mfp-skeleton')) seen.push('skeleton');
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    await renderFamily('/family');
+    expect(await list()).toBeTruthy();
+    observer.disconnect();
+    expect(seen).toEqual([]);
+  });
+
+  it('[RF-APP-DADOS-001] C05 Navegador: back to a screen seen in the same tab it shows the session data at once and refreshes; a reload reads again', async () => {
+    const c = controlledMembers();
+    const first = await renderFamily('/family', { state: c.state, gateway: c.gateway });
+    await list();
+    cleanup();
+    // Same tab, back to Família after the data went stale: on screen at once from memory, refreshed in the background.
+    first.queryClient.invalidateQueries({ queryKey: ['family'], refetchType: 'none' });
+    c.holdNext();
+    const before = c.calls();
+    await renderFamily('/family', { state: c.state, gateway: c.gateway, runtime: first.runtime });
+    expect(await list()).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Carregando membros' })).toBeNull();
+    await waitFor(() => expect(c.calls()).toBeGreaterThan(before));
+    c.release();
+    cleanup();
+    // A reload starts from nothing kept in the browser: the members are read again, behind the skeleton.
+    c.holdNext();
+    await renderFamily('/family', { state: c.state, gateway: c.gateway });
+    expect(await screen.findByRole('status', { name: 'Carregando membros' })).toBeTruthy();
     c.release();
     expect(await list()).toBeTruthy();
   });
@@ -140,10 +237,45 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     await waitFor(() => expect(profileReads).toBe(before + 1));
   });
 
-  it('[RF-APP-DADOS-002] the phone has no "Atualizar" button (uses the gesture)', async () => {
-    await renderFamily('/family');
+  // cr01 CMP-004: on the phone the gesture is the visible way; screen readers and the keyboard keep the action.
+  it('[RF-APP-DADOS-002] C03 the phone keeps "Atualizar" for screen readers and the keyboard, hidden on screen', async () => {
+    const c = controlledMembers();
+    await renderFamily('/family', { state: c.state, gateway: c.gateway });
     await list();
-    expect(screen.queryByRole('button', { name: 'Atualizar' })).toBeNull();
+    const button = screen.getByRole('button', { name: 'Atualizar' });
+    expect(button.classList.contains('mfp-assistive-only')).toBe(true);
+    const before = c.calls();
+    fireEvent.click(button);
+    await waitFor(() => expect(c.calls()).toBe(before + 1));
+    expect(await screen.findByText('Atualizado')).toBeTruthy();
+  });
+
+  // cr01 CMP-003 (APP-P-10): a refresh that fails is not announced as "Atualizado"; the list stays with the banner.
+  it('[RF-APP-DADOS-002] C03 a refresh that fails keeps the list, says so and is not announced as done', async () => {
+    setWidth(1300);
+    const state = createFakeState(() => NOW);
+    const real = createFakeFamilyGateway(state);
+    let failing = false;
+    await renderFamily('/family', {
+      state,
+      gateway: {
+        listMembers: async (...args) => {
+          if (failing) throw new Error('503');
+          return real.listMembers(...args);
+        },
+      },
+    });
+    await list();
+    failing = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    const notices = await screen.findAllByText(/^Não foi possível atualizar, mostrando dados de \d{2}:\d{2}$/);
+    expect(notices.length).toBeGreaterThan(0);
+    expect(screen.queryByText('Atualizado')).toBeNull();
+    expect(screen.getByRole('list', { name: 'Membros da família' })).toBeTruthy();
+    failing = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
+    expect(await screen.findByText('Atualizado')).toBeTruthy();
+    expect(screen.queryByText(/Não foi possível atualizar/)).toBeNull();
   });
 
   it('[RF-APP-DADOS-002] C05 puxar sem conexão mostra a hora dos dados e mantém a lista', async () => {
@@ -179,6 +311,18 @@ describe('RF-APP-DADOS-003 Sem conexão: a tela continua legível', () => {
     setOnline(true);
     await waitFor(() => expect(screen.queryByText(/mostrando dados de/)).toBeNull());
     await waitFor(() => expect(c.calls()).toBeGreaterThan(before));
+  });
+
+  // cr01 CMP-005: the web keeps nothing between reloads, so opening offline used to load forever.
+  it('[RF-APP-DADOS-003] opening offline says so instead of loading forever, and loads when the connection is back', async () => {
+    setOnline(false);
+    onlineManager.setOnline(false);
+    await renderFamily('/family');
+    expect(await screen.findByText('Sem conexão. Tente quando estiver online')).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Carregando membros' })).toBeNull();
+    setOnline(true);
+    onlineManager.setOnline(true);
+    expect(await list()).toBeTruthy();
   });
 
   it('[RF-APP-DADOS-003] C03 online there is no stale data notice', async () => {

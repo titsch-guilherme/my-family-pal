@@ -21,7 +21,7 @@ atualizado: 2026-12-10
 3. Os dados chegam e a tela se atualiza, sem mudar a rolagem.
 
 **Caminhos alternativos**
-- A1 — no passo 1, não há dados guardados: a tela mostra o carregamento até o passo 3.
+- A1 — no passo 1, não há dados guardados: depois de 300 ms sem dados, a tela mostra o esqueleto com brilho do próprio conteúdo até o passo 3 (`RN-APP-DADOS-007`).
 - A2 — no passo 2, sem conexão: a tela fica com os dados guardados e o aviso "Sem conexão, mostrando dados de {hora}"; ações da família ficam indisponíveis (`RN-APP-DADOS-005`).
 
 **Erros**
@@ -51,3 +51,26 @@ atualizado: 2026-12-10
 
 **Pós-condições**
 - A tela mostra os dados atuais ou diz por que não conseguiu.
+
+### FL-APP-DADOS-03 — Voltar de uma criação
+
+- Ator principal: membro.
+- Requisitos: RF-APP-DADOS-006.
+- Pré-condições: membro com sessão e conexão; uma tela com dados (a origem) aberta.
+- Gatilho: o membro sai da origem para criar, editar ou excluir um item.
+
+**Caminho feliz**
+1. O membro conclui a ação e o serviço confirma.
+2. O app atualiza na hora os dados guardados da origem e das outras telas que mostram o item (`RN-APP-DADOS-008`).
+3. O membro volta: a origem já mostra o item, sem esqueleto e sem estado vazio.
+4. Em segundo plano, a origem busca os dados atuais e se acerta, sem mudar a rolagem.
+
+**Caminhos alternativos**
+- A1 — no passo 1, o membro cancela: volta para a origem como estava, sem busca nova.
+- A2 — no passo 4, a leitura ainda não tem o item: o item salvo continua visível até a leitura alcançar.
+
+**Erros**
+- E1 — no passo 1, o serviço recusa: o membro continua na tela de criar com o erro; a origem não muda.
+
+**Pós-condições**
+- A origem mostra o item criado (ou não mostra o excluído) desde a volta.

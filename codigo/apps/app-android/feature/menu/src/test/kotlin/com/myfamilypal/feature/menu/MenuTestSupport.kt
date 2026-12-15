@@ -142,6 +142,9 @@ class MenuScreens(
     fun tap(label: String, substring: Boolean = false) = compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
     fun click(text: String, substring: Boolean = false) = compose.onAllNodesWithText(text, substring = substring)[0].press()
 
+    /** Clicks without scrolling the page first: a capture keeps the page where the prototype shows it under a sheet. */
+    fun clickInPlace(text: String) = compose.onAllNodesWithText(text)[0].press(scroll = false)
+
     fun clickLast(text: String, substring: Boolean = false) {
         val nodes = compose.onAllNodesWithText(text, substring = substring)
         nodes[nodes.fetchSemanticsNodes().size - 1].press()
@@ -167,8 +170,8 @@ class MenuScreens(
         }.orEmpty()
 
 
-    private fun SemanticsNodeInteraction.press() {
-        runCatching { performScrollTo() }
+    private fun SemanticsNodeInteraction.press(scroll: Boolean = true) {
+        if (scroll) runCatching { performScrollTo() }
         val config = fetchSemanticsNode().config
         if (config.contains(SemanticsProperties.Disabled)) return idle()
         if (config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()

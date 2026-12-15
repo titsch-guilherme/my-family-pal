@@ -42,7 +42,11 @@ export interface FamilyGateway {
   renewInvite(familyId: string, memberId: string): Promise<InviteLink>;
   createAccountLinkInvite(familyId: string, memberId: string): Promise<InviteLink>;
   revokeInvite(familyId: string, inviteId: string): Promise<void>;
-  acceptInvite(token: string): Promise<{ readonly familyId: string; readonly memberId: string }>;
+  /**
+   * RF-IDF-CONVITE-010/-013. `leaveCurrentFamily`: leave the current family and accept in one transaction (cr01 IDF-006);
+   * if the invite can no longer be accepted, nothing changes in the current family.
+   */
+  acceptInvite(token: string, options?: { readonly leaveCurrentFamily?: boolean }): Promise<{ readonly familyId: string; readonly memberId: string }>;
   /** RF-IDF-AUTH-004/-011: creates the account with the accepted terms version (accepting an invite as a new user). */
   registerUserAccount(termsVersion: string): Promise<void>;
   deleteUserAccount(): Promise<void>;

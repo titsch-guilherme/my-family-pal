@@ -10,7 +10,9 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     const h = await makeHarness();
     await h.save(customExercise('X-REMADA', 'Remada com elástico', { primaryMuscles: ['back'], equipment: 'band' }));
     const items = await search(h, { text: 'REMADA' });
-    expect(items.map((i) => i.exerciseId).sort()).toEqual(['X-REMADA', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'seated-cable-row'].sort());
+    // The catalog generated from the free-exercise-db (ADR-0074) has more rows than these; the curated ones are there.
+    expect(items.map((i) => i.exerciseId)).toEqual(expect.arrayContaining(['X-REMADA', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'seated-cable-row']));
+    expect(items.every((i) => /remada/i.test(i.name))).toBe(true);
     expect(items.find((i) => i.exerciseId === 'X-REMADA')?.origin).toBe('family');
     // Sinônimo e acento: "serrote" acha a remada unilateral; "flexao" acha "Flexão de braços".
     expect((await search(h, { text: 'serrote' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);
@@ -20,7 +22,9 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
   it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {
     const h = await makeHarness();
     // O pullover usa um par de halteres (catálogo de exercícios, 2026-12-12); a remada unilateral, um halter só.
-    expect((await search(h, { muscle: 'back', equipment: 'dumbbell_single' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);
+    const single = await search(h, { muscle: 'back', equipment: 'dumbbell_single' });
+    expect(single.map((i) => i.exerciseId)).toContain('one-arm-dumbbell-row');
+    expect(single.map((i) => i.exerciseId)).not.toContain('dumbbell-pullover');
     expect((await search(h, { muscle: 'back', equipment: 'dumbbell_pair' })).map((i) => i.exerciseId)).toContain('dumbbell-pullover');
     // Grupo secundário também conta: costas é secundário do face pull.
     expect((await search(h, { muscle: 'back', equipment: 'cable' })).map((i) => i.exerciseId)).toContain('face-pull');

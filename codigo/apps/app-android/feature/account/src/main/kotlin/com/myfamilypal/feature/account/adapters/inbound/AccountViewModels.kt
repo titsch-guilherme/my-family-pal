@@ -9,6 +9,7 @@ import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.NewAccount
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.account.application.AccountUseCases
@@ -144,6 +145,7 @@ class TermsViewModel @Inject constructor(
         viewModelScope.launch {
             _busy.value = true
             _error.value = false
+            NewAccount.userId = session.session.value?.userId
             val r = useCases.acceptTerms()
             _busy.value = false
             if (r is MfpResult.Success) go(MfpRoute.FamilyCreate, reset = true) else _error.value = true
@@ -228,7 +230,7 @@ class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases
 
     fun reauthenticate() {
         _needsReauth.value = false
-        viewModelScope.launch { session.signIn() }
+        viewModelScope.launch { session.reauthenticate() }
     }
 
     fun dismissReauth() {

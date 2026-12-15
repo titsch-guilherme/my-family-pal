@@ -4,6 +4,9 @@ import SwiftUI
 
 /// Detalhe de um membro: PerfilAdulto, Dependente ou MembroPendente. As ações seguem o papel de quem vê
 /// (RN-IDF-MEMBRO-012); o serviço verifica cada uma de novo.
+/// The confirmations of the member screen that can be opened from outside (`MemberView.opening`).
+enum MemberDialog { case signOut, deleteAccount, promote, remove, cancelInvite }
+
 struct MemberView: View {
     @State var model: MemberModel
     let navigator: any Navigator
@@ -12,8 +15,12 @@ struct MemberView: View {
     var pane = false
     var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
+    /// Dialog the screen starts with. `nil` in the app; the capture tests use it to draw each confirmation as the app
+    /// shows it, built by the same code the buttons call.
+    var opening: MemberDialog? = nil
     @State private var confirm: Confirm?
-    @State private var renaming = false
+    @State private var openingClosed = false
+    @State var renaming = false
 
     var body: some View {
         Group {
@@ -42,7 +49,7 @@ struct MemberView: View {
         }
         .task { await model.load() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
-        .confirmHost($confirm)
+        .confirmHost(presented)
         .nameDialog(model.state.value?.member.status == .pending ? T.pendingFixName : T.adultEditName, isPresented: $renaming,
                     initial: model.state.value?.member.displayName ?? "",
                     help: model.state.value?.member.status == .pending ? T.pendingFixNameHelp(model.state.value?.member.displayName ?? "") : T.adultEditNameHelp) {
@@ -143,19 +150,8 @@ struct MemberView: View {
                                           action: { _ = await model.leave() })
                     }
                 }
-                MfpButton(T.commonSignOut, variant: .text) {
-                    confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
-                }
-                MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
-                    confirm = if let items = c.deleteFamilyItems {
-                        Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm, items: items, destructive: true,
-                                action: { await model.deleteAccount() })
-                    } else {
-                        Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
-                                items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
-                                action: { await model.deleteAccount() })
-                    }
-                }
+                MfpButton(T.commonSignOut, variant: .text) { confirm = dialog(.signOut, c) }
+                MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) { confirm = dialog(.deleteAccount, c) }
             }
             // Personalizar navegação (RF-APP-NAV-010, APP-P-07): preferência do próprio perfil, depois das ações da conta.
             Button { navigator.go(to: .navigationSettings) } label: { MfpListItem(T.navigationCustomize, chevron: true) }
@@ -168,16 +164,9 @@ struct MemberView: View {
                                           action: { _ = await model.changeRole(.member) })
                     }
                 } else {
-                    MfpButton(T.adultPromote, variant: .secondary) {
-                        confirm = Confirm(title: T.adultPromoteTitle(name), confirm: T.adultPromote, body: T.adultPromoteBody(name),
-                                          action: { _ = await model.changeRole(.admin) })
-                    }
+                    MfpButton(T.adultPromote, variant: .secondary) { confirm = dialog(.promote, c) }
                 }
-                MfpButton(T.adultRemove, variant: .danger) {
-                    confirm = Confirm(title: T.adultRemoveTitle(name), confirm: T.adultRemove,
-                                      items: [T.adultRemoveItem1(name), T.adultRemoveItem2(name), T.adultRemoveItem3(name)], destructive: true,
-                                      action: run({ await model.remove() }, thenBack: true))
-                }
+                MfpButton(T.adultRemove, variant: .danger) { confirm = dialog(.remove, c) }
             }
         }
         if !c.own { Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12) }
@@ -344,11 +333,51 @@ struct MemberView: View {
     }
 
     private func cancelInvite(_ invite: PendingInvite, name: String) -> some View {
-        MfpButton(T.pendingCancel, variant: .danger) {
-            confirm = Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
-                              dismiss: T.pendingKeep, destructive: true,
-                              action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+        MfpButton(T.pendingCancel, variant: .danger) { confirm = cancelInviteDialog(invite, name: name) }
+    }
+
+    private func cancelInviteDialog(_ invite: PendingInvite, name: String) -> Confirm {
+        Confirm(title: T.pendingCancelTitle(name), confirm: T.pendingCancel, body: T.pendingCancelBody(name),
+                dismiss: T.pendingKeep, destructive: true,
+                action: run({ await model.revokeInvite(invite, leaveScreen: true) }, thenBack: true))
+    }
+
+    /// The confirmation of an action of this screen: what the button opens, and what `opening` starts with.
+    private func dialog(_ kind: MemberDialog, _ c: MemberModel.Content) -> Confirm? {
+        let name = c.member.displayName
+        switch kind {
+        case .signOut:
+            return Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
+        case .deleteAccount:
+            if let items = c.deleteFamilyItems {
+                return Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm, items: items, destructive: true,
+                               action: { await model.deleteAccount() })
+            }
+            return Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
+                           items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
+                           action: { await model.deleteAccount() })
+        case .promote:
+            return Confirm(title: T.adultPromoteTitle(name), confirm: T.adultPromote, body: T.adultPromoteBody(name),
+                           action: { _ = await model.changeRole(.admin) })
+        case .remove:
+            return Confirm(title: T.adultRemoveTitle(name), confirm: T.adultRemove,
+                           items: [T.adultRemoveItem1(name), T.adultRemoveItem2(name), T.adultRemoveItem3(name)], destructive: true,
+                           action: run({ await model.remove() }, thenBack: true))
+        case .cancelInvite:
+            return c.joinInvite.map { cancelInviteDialog($0, name: name) }
         }
+    }
+
+    /// The open confirmation: the one a button asked for, or the one the screen starts with until it is closed.
+    private var presented: Binding<Confirm?> {
+        Binding(get: {
+            if let confirm { return confirm }
+            guard let opening, !openingClosed, case .ready(let c) = model.state else { return nil }
+            return dialog(opening, c)
+        }, set: {
+            confirm = $0
+            if $0 == nil { openingClosed = true }
+        })
     }
 
     @ViewBuilder private func pendingColumn(_ c: MemberModel.Content, invite: PendingInvite?, expired: Bool, name: String) -> some View {

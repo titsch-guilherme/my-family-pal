@@ -131,6 +131,22 @@ internal object MenuFormat {
         }
     }
 
+    /** "a, b e c" in the language of the device. */
+    fun listText(items: List<String>): String = android.icu.text.ListFormatter.getInstance(locale()).format(items)
+
+    /** What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta
+     * vegetariana para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`. */
+    fun tableRestrictionsText(res: Resources, members: List<Member>, restrictions: List<com.myfamilypal.feature.menu.domain.MemberRestrictions>): String {
+        val parts = members.flatMap { m ->
+            val r = restrictions.firstOrNull { it.memberId == m.memberId } ?: return@flatMap emptyList()
+            listOfNotNull(
+                if (r.excludedAllergens.isNotEmpty()) res.getString(R.string.menu_without_for, listText(r.excludedAllergens.map(::allergenName)), m.displayName) else null,
+                r.diet?.let { res.getString(R.string.menu_diet_for, dietName(it), m.displayName) },
+            )
+        }
+        return if (parts.isNotEmpty()) listText(parts) else res.getString(R.string.menu_no_restrictions_at_table)
+    }
+
     fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
         if (memberId == me) res.getString(R.string.nutrition_you) else members.firstOrNull { it.memberId == memberId }?.displayName ?: memberId
 

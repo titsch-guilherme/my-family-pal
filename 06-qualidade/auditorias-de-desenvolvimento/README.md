@@ -22,6 +22,8 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
 ├── .gitignore                      ignora */_local/
 ├── _ferramentas/
 │   ├── auditar-prototipo.cjs       testa o gabarito antes do código: cada tela × estado × tamanho (Playwright; sobe o próprio servidor)
+│   ├── estrutura-prototipo.cjs     extrai o que cada tela desenha por estado e tamanho (da árvore de trabalho ou de um commit)
+│   ├── consistencia_prototipo.py   compara a estrutura com a base: mudança parcial × escopo do RF e da capacidade
 │   ├── auditoria_dev.py            pronto [--carimbar] | pacote | pre-voo | testes | capturas | registrar-captura | importar-capturas | ligar | specs | auditar | gate [--fechamento] (só biblioteca padrão)
 │   ├── comparar-design.cjs         aderência de cada captura ao protótipo aprovado (Playwright)
 │   ├── capturar-web.cjs            capturas do web-app com Playwright, pelo roteiro; recusa servidor que não é desta worktree
@@ -31,6 +33,7 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
     ├── config.json                 suítes do módulo (comando, pasta, requisitos da máquina, pasta de capturas), aderencia_minima, telas_por_plataforma e adiamentos
     ├── roteiro-de-captura.json     o que capturar: tela, estado, RFs, critérios, rota e passos no web, como chegar nos apps
     ├── auditoria-prototipo.json    GERADO por auditar-prototipo.cjs: achados por tela e textos fora do catálogo
+    ├── consistencia-prototipo.json GERADO por `auditoria_dev.py consistencia`: achados e a tabela por tamanho de cada tela
     ├── prontidao.json              GERADO por `pronto`: o que falta para o código começar
     ├── pacote.json                 GERADO por `pronto --carimbar`: hash de cada input e as mudanças classificadas depois
     ├── aderencia-design.json       GERADO: nota de aderência de cada captura ao protótipo
@@ -112,6 +115,7 @@ O G0 compara o app com o protótipo. Se o protótipo tem defeito, as três plata
 
 ```sh
 node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py consistencia <modulo>      # mudança parcial × escopo do RF e da capacidade
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>              # sai com 1 se falta algo
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> --carimbar   # grava pacote.json
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo>              # durante o código: algum input mudou sem classe?
@@ -138,6 +142,7 @@ python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev
 6. Item novo no roteiro: use o nome da tela de `05-design/telas` e o estado do protótipo (`estado_movel` quando o app usa outro estado, ex.: compartilhamento nativo), e ligue aos RFs e critérios que ele prova.
    Quando uma plataforma precisa de outro estado do protótipo, use `design_por_plataforma` (`{"ios": {"estado": "…-ios"}}`; chaves `web`, `and` ou `android`, `ios`) e só para o que o sistema impõe (folha de compartilhar nativa, teclado, voltar) ou o que o produto decidiu diferente por plataforma; o resto segue o protótipo único. Precedência: `design_por_tamanho` > `design_por_plataforma` > `estado_movel`/`estado`. A entrada pode ter `origem` (ex.: `"maestro"`) para valer só para esse tipo de captura.
    `so_evidencia` (lista de plataformas) no item: ali a captura só prova o fluxo, sem nota de aderência e sem bloquear o gate (ex.: a folha de compartilhar do sistema nos apps, decisão de 2026-12-11).
+   A aderência compara só **capturas de estado** (Roborazzi, swift-snapshot-testing, `capturar-web.cjs`): o que um fluxo de ponta a ponta capturou (origem `maestro` ou `playwright-e2e`) prova a execução e fica fora da comparação (ADR-0066, `DEC-225`). Enquanto um estado ainda não tem captura de estado numa plataforma, a captura do fluxo mock antigo do Maestro continua comparada e o `gate` avisa; ela sai quando a captura de estado entra.
    Capturas do aparelho (Maestro): o comparador lê o aparelho pela resolução da captura (tabela `APARELHOS` do `comparar-design.cjs`: largura lógica e barras do sistema em pt/dp) e compara só a área do app: a captura perde as barras do sistema e o protótipo abre na área do app (largura lógica × altura sem as barras). A moldura do protótipo é a área do app, e as margens das telas de entrada (36/32) contam da área segura, abaixo da barra de status e acima do indicador de início ou dos gestos (decisão do responsável em 2026-12-11). O modo fica em `barras` (`cortadas`) no `aderencia-design.json`. Aparelho fora da tabela: corte em frações, como antes. Crie o fluxo Maestro com o mesmo `id` em `codigo/e2e-mobile/flows/<modulo>/` e, se for estado de tela, o teste de captura nativo com o mesmo nome.
 7. O limiar de aderência só baixa com decisão do responsável registrada na `config.json` (e no histórico do PR); diferença aceita no design se resolve atualizando o protótipo, não o limiar.
 8. **O que não se cobra, só com decisão.** Duas chaves da `config.json` mudam o que a auditoria cobra, e as duas só valem se a `DEC` citada está no [registro de decisões](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md) (sem ela, o gate bloqueia):

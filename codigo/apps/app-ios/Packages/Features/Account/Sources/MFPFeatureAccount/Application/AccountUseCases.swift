@@ -1,13 +1,21 @@
 import Foundation
+import MFPCommon
 
 public struct AccountUseCases: Sendable {
     public let gateway: any AccountGateway
     /// Pausa entre leituras enquanto a projeção alcança a conta nova (os testes trocam).
     let wait: @Sendable (Duration) async -> Void
+    /// Tells the next screen whether the new account still waits for a read (`NewAccount`; the tests replace it).
+    let awaitingRead: @Sendable (Bool) -> Void
     public init(gateway: any AccountGateway) { self.init(gateway: gateway, wait: { try? await Task.sleep(for: $0) }) }
-    init(gateway: any AccountGateway, wait: @escaping @Sendable (Duration) async -> Void) {
+    init(
+        gateway: any AccountGateway,
+        wait: @escaping @Sendable (Duration) async -> Void,
+        awaitingRead: @escaping @Sendable (Bool) -> Void = { NewAccount.awaitingRead = $0 }
+    ) {
         self.gateway = gateway
         self.wait = wait
+        self.awaitingRead = awaitingRead
     }
 
     /// Pausas entre leituras do GetMyContext depois de criar a conta (consistência eventual).
@@ -17,11 +25,13 @@ public struct AccountUseCases: Sendable {
     public func start() async throws -> StartDestination { AccountRules.startDestination(try await gateway.getMyContext()) }
     /// RF-IDF-AUTH-011: cria a conta com a versão aceita. The command answers before GetMyContext sees the account,
     /// and "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read
-    /// model has the account, then go on anyway.
+    /// model has the account, then go on anyway, leaving word that the account exists (`NewAccount`).
     public func acceptTerms() async throws {
-        try await gateway.registerUserAccount(termsVersion: currentTermsVersion)
+        let accepted = AccountRules.termsInForce((try? await gateway.getMyContext()) ?? nil)
+        try await gateway.registerUserAccount(termsVersion: accepted)
+        awaitingRead(true)
         for pause in Self.settleDelays {
-            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? currentTermsVersion) == currentTermsVersion { return }
+            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted { awaitingRead(false); return }
             await wait(pause)
         }
     }

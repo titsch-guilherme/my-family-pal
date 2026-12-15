@@ -322,3 +322,31 @@ export interface BodyAssessmentSummary {
   readonly measureCount: number;
   readonly estimatedBodyFatPercent: number | null;
 }
+
+/**
+ * The goal CMD-CreateGoal just created, as the list will read it: at its start value, nothing done yet, active, with
+ * the initial entry. Shown until the read model has it (RN-APP-DADOS-008, RF-APP-DADOS-006 C01 and C04).
+ */
+export function goalFromCreation(goal: NewGoal, goalId: string, createdAt: string): Goal {
+  return {
+    goalId,
+    memberId: goal.memberId,
+    type: goal.type,
+    measureId: goal.measureId ?? null,
+    performanceName: goal.performanceName ?? null,
+    unit: goal.unit,
+    title: goal.title,
+    initialValue: goal.initialValue,
+    targetValue: goal.targetValue,
+    currentValue: goal.initialValue,
+    direction: goal.targetValue < goal.initialValue ? 'decrease' : 'increase',
+    percentComplete: 0,
+    remaining: Math.abs(goal.targetValue - goal.initialValue),
+    deadline: goal.deadline ?? null,
+    status: 'active',
+    targetReached: false,
+    entryCount: 1,
+    createdAt,
+    statusChangedAt: null,
+  };
+}

@@ -6,7 +6,8 @@ import SwiftUI
 // MARK: - Button
 
 /// Variantes do botão de conteúdo.
-public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, google }
+/// `onBrandSecondary` and `onBrandText`: on a brand card (`mfp-card--brand`), as the Início notice draws them.
+public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, google, onBrandSecondary, onBrandText }
 
 /// Tamanhos: pequeno 40 pt (alvo de 44 pt), médio 48 pt e grande 54 pt.
 public enum MfpButtonSize: Sendable {
@@ -36,6 +37,8 @@ public struct MfpButtonStyle: ButtonStyle {
         case .google: (MfpColor.bgSurface, MfpColor.textPrimary, MfpColor.textPrimary)
         case .text: (.clear, MfpColor.actionSecondaryFg, nil)
         case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, MfpColor.dangerFg)
+        case .onBrandSecondary: (MfpColor.bgSurface, MfpColor.textPrimary, nil)
+        case .onBrandText: (.clear, MfpColor.textOnBrand, nil)
         }
     }
 
@@ -45,12 +48,12 @@ public struct MfpButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
-            .padding(.horizontal, variant == .text ? MfpSpace.s4 : size.paddingX)
+            .padding(.horizontal, variant == .text || variant == .onBrandText ? MfpSpace.s4 : size.paddingX)
             // mfp-button--block vale também para o botão de texto (Sair da conta, Não aceito: centralizados na coluna).
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: size.height)
             .background(c.bg, in: .capsule)
             .overlay {
-                if !enabled && variant != .text {
+                if !enabled && variant != .text && variant != .onBrandText {
                     // `border-style: dashed` de 1,5 no Chrome: traço de 3 (2 × a largura) e vão de 2, período de 5.
                     RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
                 } else if let border = c.border {

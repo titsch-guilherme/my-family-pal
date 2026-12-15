@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-006
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 6ef382ba2c2158e1
-atualizado: 2026-12-13
+base: 9bf95a4562475207
+atualizado: 2026-12-14
 ---
 
 # RF-IA-LIMITES-006 · api-agente — Ações em nome de dependente só pelo responsável
@@ -48,7 +48,7 @@ Nenhuma ferramenta do assistente cita este RF.
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-LIMITES-008` | Ação com membro-alvo dependente só é executada se o usuário do chat for responsável por ele, pela regra do módulo dono do dado: todo adulto no módulo 02 (`RN-ALI-DIARIO-008`), os administradores nos módulos 01 e 03 (`RN-IDF-MEMBRO-004`), até o alinhamento da `DIV-015`. O assistente não tem regra própria: quem decide é o serviço. O dependente com conta vinculada age só sobre si, dentro de `RN-IDF-MEMBRO-007`. |
+| `RN-IA-LIMITES-008` | Ação com membro-alvo dependente só é executada se o usuário do chat for responsável por ele, pela regra do módulo dono do dado: todo adulto ativo da família, nos módulos 01 e 03 (`RN-IDF-MEMBRO-004`) e no 02 (`RN-ALI-DIARIO-008`), desde a `DIV-015`. O assistente não tem regra própria: quem decide é o serviço. O dependente com conta vinculada age só sobre si, dentro de `RN-IDF-MEMBRO-007`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/regras-de-negocio/README.md).
 
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)` | `a0d728eda0e53fe2` |
 | Cenário | `Quem não é responsável` | `416e9e1f8ddc9196` |
 | Cenário | `Responsável` | `1ee94fd7ded8d0c6` |
-| RN | `RN-IA-LIMITES-008` | `081fb7c5065950a5` |
+| RN | `RN-IA-LIMITES-008` | `07bfb9f2e1e6d06c` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | RF `RF-IA-LIMITES-006` (6a8ea7f1→c2252cc3) |
 | 2026-12-13 | base alterada | Cenário `Outro adulto da família (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Quem não é responsável` (416e9e1f→b9c94c2b) |
 | 2026-12-13 | base alterada | Cenário `Outro adulto da família (revisto em 2026-12-13, DIV-015)` (removido); Cenário `Quem não é responsável` (b9c94c2b→416e9e1f) |
+| 2026-12-14 | base alterada | RN `RN-IA-LIMITES-008` (081fb7c5→07bfb9f2) |

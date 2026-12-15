@@ -277,7 +277,8 @@ struct DataStatus: ViewModifier {
             // Screen reader: "Atualizar" without the pull gesture (RF-APP-DADOS-002 C03).
             .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }
             .onChange(of: model.refreshedCount) { _, _ in
-                AccessibilityNotification.Announcement(T.dataRefreshed).post()
+                // "Atualizado" only when it worked; a failure is announced as such (APP-P-10, DEC-415).
+                AccessibilityNotification.Announcement(model.refreshedAnnouncement).post()
             }
     }
 }

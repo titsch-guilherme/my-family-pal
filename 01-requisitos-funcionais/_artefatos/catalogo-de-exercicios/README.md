@@ -6,8 +6,8 @@ modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-12
-aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
+atualizado: 2026-12-14
+aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
 # Catálogo base de exercícios
@@ -27,6 +27,16 @@ Mudança de 2026-12-12 (rodada r09 do módulo 03, aguarda reaprovação): "Pullo
 - Cada exercício tem: `id` estável em inglês; `status` (`active` ou `inactive`, `RN-SAU-EXERCICIO-001`); `name`, `synonyms` e `steps` em **pt-BR e en-US**; `primaryMuscles` (0 a 3) e `secondaryMuscles` (0 a 5); `equipment`; `logType`; `illustration`.
 - Os rótulos das listas fechadas também vêm traduzidos, e os ids seguem `RN-SAU-EXERCICIO-002`.
 - `illustration` é `null` até a ilustração própria ser desenhada em `05-design` (sem fotos ou vídeos de terceiros, `SAU-P-17`).
+
+## Catálogo gerado de um repositório aberto (2026-12-14)
+
+Aprovado na r18 do 03 (`BL-SAU-CARGA-01`, [ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md) item 7). Este arquivo é **gerado** por [`codigo/ferramentas-de-carga/exercicios/gerar.ts`](../../../codigo/ferramentas-de-carga/exercicios/gerar.ts) a partir do [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense, domínio público), fixado num commit (`manifesto.json` ao lado do gerador):
+
+- os 45 exercícios curados ficam com os ids, nomes e passos; o item da fonte que é o mesmo exercício está ligado a eles (`LINKS` no gerador) e não entra de novo;
+- os outros 842 entram com músculos, equipamento e tipo de registro mapeados para as listas fechadas daqui; 12 que não encaixam entram como `inactive` (lista no `relatorio.md` do gerador);
+- nomes e passos em pt-BR vêm de tradução automática no Mac (Translation da Apple, sem serviço externo), marcada `translation: machine` em cada item até a revisão humana (PQ-355); `source` aponta o item da fonte;
+- as imagens do repositório **não** entram (`SAU-P-17`); `illustration` continua `null`;
+- o arquivo fica no git e os apps embutem a cópia (Android em `resources/health`, iOS em `Resources/exercise-catalog.json` do pacote Workouts, web pelo `generate-exercise-catalog.mjs`).
 
 ## Regras do artefato
 

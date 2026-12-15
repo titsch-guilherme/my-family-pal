@@ -405,9 +405,10 @@ public final class MenuMealModel: MenuCommandModel {
         }
     }
 
-    /// Saves and goes back; `changes` carries "Refeição salva." to the week.
+    /// Saves and goes back; `changes` carries "Refeição salva." to the week. Unchanged, it only goes back (as the web).
     public func save() async -> Bool {
-        guard let s = current, !s.invalid, s.changed else { return false }
+        guard let s = current, !s.invalid else { return false }
+        guard s.changed else { return true }
         let servings = s.parsed.compactMapValues { $0 }
         let ok = await run { try await useCases.saveMeal(s.context, menuId: s.menuId, meal: s.meal, recipeId: s.recipeId, servings: servings) }
         if ok { changes.changed(.mealSaved) }
@@ -421,10 +422,10 @@ public final class MenuMealModel: MenuCommandModel {
         return ok
     }
 
-    /// The other days of the week from today on (RF-ALI-CARDAPIO-010).
+    /// The other days of the week (RF-ALI-CARDAPIO-010; prototype Cardapio, `duplicarRefeicao`, as the web and Android).
     public var repeatOptions: [MenuDay] {
         guard let s = current else { return [] }
-        return MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { $0 != s.meal.date && $0 >= s.today }
+        return MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { $0 != s.meal.date }
     }
 
     public func toggleRepeatDay(_ day: MenuDay) {

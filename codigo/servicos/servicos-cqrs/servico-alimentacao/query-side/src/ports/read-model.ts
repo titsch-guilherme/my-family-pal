@@ -12,10 +12,26 @@ export interface FoodReadModel {
   deleteFamilyFood(familyId: string, foodId: string): Promise<void>;
 }
 
-/** Base catalog (ADR-0046): operator-kept reference data, the service's own versioned copy. Read only. */
+/** A page of the base catalog search: active items only, by relevance when there is text and by name when browsing (RN-ALI-ALIMENTO-007, ADR-0075). */
+export interface BaseSearch {
+  /** Normalized text (`normalize`); empty browses the whole catalog (DEC-071). */
+  readonly needle: string;
+  readonly category?: string | undefined;
+  /** Base items the family already copied: they show as the family's copy instead. */
+  readonly exclude: ReadonlySet<string>;
+  readonly offset: number;
+  readonly limit: number;
+}
+
+/**
+ * Base catalog (ADR-0046, ADR-0074): operator-kept reference data, the service's own versioned copy. Read only. The
+ * catalog has thousands of items, so it is never read whole: the search pages through an index and the barcode is a
+ * direct read.
+ */
 export interface BaseCatalogSource {
-  list(): Promise<BaseFoodView[]>;
+  search(q: BaseSearch): Promise<{ items: BaseFoodView[]; total: number }>;
   get(foodId: string): Promise<BaseFoodView | undefined>;
+  byBarcode(barcode: string): Promise<BaseFoodView | undefined>;
 }
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */

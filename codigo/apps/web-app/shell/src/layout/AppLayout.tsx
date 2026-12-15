@@ -6,13 +6,14 @@
 
 import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
-import { DestinationSectionsProvider, type DestinationSectionsValue } from '@mfp/web-navigation/react';
+import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
 import { useDestinationBadges, useNavigationOrder } from '../navigation/navigation-context.tsx';
 import { useKeyboardOpen } from '../navigation/use-keyboard-open.ts';
 import { NavGlyph } from './NavGlyph.tsx';
+import { ModuleSessionEffects } from '../remotes/ModuleSessionEffects.tsx';
 import { t } from '../texts.ts';
 
 /**
@@ -80,21 +81,22 @@ function useDestinationScroll(current: Destination | null, place: string): void 
   now.current = current ? { id: current.id, place } : null;
   const id = current?.id;
 
+  // Registered once (cr01 CMP-011): the handler reads the destination by ref and looks up the content host on each
+  // event, so it keeps working when the host is drawn again (entry screens use their own `#conteudo`).
   useEffect(() => {
-    const main = document.getElementById('conteudo');
-    if (!main) return;
     const onScroll = (event: Event) => {
       const at = now.current;
+      const main = document.getElementById('conteudo');
       const el = event.target instanceof Element ? event.target : null;
-      const path = el && main.contains(el) ? pathUnder(main, el) : null;
+      const path = main && el && main.contains(el) ? pathUnder(main, el) : null;
       if (!at || !el || path === null) return;
       const before = saved.current[at.id];
       const tops = before?.place === at.place ? before.tops : {};
       saved.current = { ...saved.current, [at.id]: { place: at.place, tops: { ...tops, [path]: el.scrollTop } } };
     };
-    main.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    return () => main.removeEventListener('scroll', onScroll, { capture: true });
-  });
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener('scroll', onScroll, { capture: true });
+  }, []);
 
   useLayoutEffect(() => {
     const main = document.getElementById('conteudo');
@@ -125,7 +127,7 @@ export function AppLayout() {
   const navigate = useNavigate();
   const sizeClass = useWindowSizeClass();
   const keyboardOpen = useKeyboardOpen();
-  const { destinations } = useNavigationOrder();
+  const { destinations, shortcuts } = useNavigationOrder();
   const badges = useDestinationBadges();
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -139,6 +141,8 @@ export function AppLayout() {
   const currentInMore = !drawer && isCurrentInMore(destinations.map((d) => d.id), current?.id);
 
   useEffect(() => setMoreOpen(false), [pathname]);
+
+  const mainNavigation = useMemo<MainNavigationValue>(() => ({ launched: destinations.map((d) => d.id), sections: destinations.flatMap((d) => d.sections.map((s) => `${d.id}/${s.id}`)), shortcuts }), [destinations, shortcuts]);
 
   // RN-APP-NAV-008: the member chosen in one section follows the person to the other sections of the destination.
   const chosenMember = new URLSearchParams(location.search).get('member');
@@ -239,6 +243,7 @@ export function AppLayout() {
 
   return (
     <div className="mfp-app mfp-shell">
+      <ModuleSessionEffects />
       {sizeClass === 'compact' ? null : (
         <NavigationRail
           destinations={items}
@@ -253,7 +258,9 @@ export function AppLayout() {
       )}
       <main className="mfp-screen" id="conteudo">
         <DestinationSectionsProvider value={sectionsValue}>
-          <Outlet />
+          <MainNavigationProvider value={mainNavigation}>
+            <Outlet />
+          </MainNavigationProvider>
         </DestinationSectionsProvider>
       </main>
       {showTabBar ? <TabBar destinations={items} label={t.shell.mainNavigation} renderLink={renderLink} /> : null}

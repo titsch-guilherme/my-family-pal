@@ -55,6 +55,15 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
+    @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
+    /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
+    var homeLaunched: HomeLaunched {
+        HomeLaunched(assistant: router.available.contains(.assistant), menu: router.available.contains(.nutrition),
+                     recipes: router.available.contains(.nutrition), workouts: router.available.contains(.health))
+    }
+    @ObservationIgnored private let preferencesBackend: any PreferencesBackend
+    @ObservationIgnored private let connectivity: any ConnectivityMonitor
     /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
     /// Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
@@ -62,9 +71,13 @@ final class AppDependencies {
     /// `available`: destinos que a variante mostra (Dev e Prod: só os que têm serviço implementado). `offline` abre sem
     /// conexão, como no modo avião (RF-APP-DADOS-003/-004; só a variante Mock, porque o simulador não corta a rede pelo
     /// Maestro). `modules` recebe o cliente HTTP, a sessão e o ambiente de dados já montados.
+    /// `preferences` gives where the member's preferences live (ADR-0070): the service in Dev and Prod, memory in Mock.
     init(config: AppConfig, session inner: any SessionProvider, available: [MFPNavigation.Tab], launchLink: URL? = nil, offline: Bool = false,
+         preferences: (_ client: APIClient) -> any PreferencesBackend,
          modules: (_ client: APIClient, _ session: any SessionProvider, _ data: FamilyDataEnvironment) -> FeatureModules) {
-        let router = AppRouter(available: available)
+        // The order kept only on the device before ADR-0070 is left behind: the member's order now comes from the service.
+        UserDefaults.standard.removeObject(forKey: AppRouter.legacyOrderKey)
+        let router = AppRouter(preferences: MemberPreferencesStore(storage: UserDefaultsPendingStorage()), available: available)
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
         let session = AppSession(inner: inner) {
@@ -83,6 +96,13 @@ final class AppDependencies {
         self.apiClient = apiClient
 
         let connectivity: any ConnectivityMonitor = offline ? FixedConnectivity(online: false) : SystemConnectivity()
+        self.connectivity = connectivity
+        preferencesBackend = preferences(apiClient)
+        // The connection is back: what waited is sent and the service is read again (ADR-0042).
+        connectivity.onReconnect { [weak router] in
+            guard let store = router?.preferences else { return }
+            Task { await store.retry(); await store.refresh() }
+        }
         let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache))
         account = built.account
         family = built.family
@@ -99,7 +119,22 @@ final class AppDependencies {
     func launch() async {
         guard !router.launched else { return }
         router.go(to: await AppLaunch.route(session))
+        if router.entry == nil { await connectPreferences() }
         if let launchLink { handle(url: launchLink) }
+    }
+
+    /// Entering the main area with a session: the member's preferences (navigation order, Home) come from the service and
+    /// changes go there (ADR-0070). Another member on the device starts from their own (DEC-034).
+    func connectPreferences() async {
+        guard let current = await session.currentSession() else { return }
+        // The Família badge is read with the session, not when Família first opens (RF-APP-NAV-006, cr01 CMP-007).
+        Task { await family.refreshBadge() }
+        let member = current.userId
+        // The greeting while GetMyContext loads (prototype "carregando").
+        homeModel.sessionName = current.name
+        let store = router.preferences
+        guard store.member != member else { return }
+        await store.configure(preferencesBackend, member: member).value
     }
 
     func handle(url: URL) {

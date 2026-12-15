@@ -18,9 +18,9 @@ onFlowComplete:
 #   RF-IDF-SOBRE-004 · C01 Lista de bibliotecas; C02 Fontes e ícones empacotados; C03 Texto completo da licença
 #   RF-IDF-SOBRE-005 · C01 Seção de dados acima das bibliotecas; C02 Open Food Facts; C03 USDA FoodData Central
 #   RF-IDF-SOBRE-006 · C01 Perguntas agrupadas por assunto; C02 Abrir uma resposta
-# O app de dev não tem os módulos de alimentação e do assistente: os grupos "Alimentação" e "Assistente" das
-# perguntas e o botão "Pergunte ao assistente" não aparecem (RF-IDF-SOBRE-006 C03), e o caso C05 fica sem cobertura
-# aqui. A política em inglês (RF-IDF-SOBRE-003 C03) pede o aparelho em en-US e fica no web.
+# O app de dev não tem o assistente: o grupo "Assistente" das perguntas e o botão "Pergunte ao assistente" não
+# aparecem (RF-IDF-SOBRE-006 C03), e o caso C05 fica sem cobertura aqui. O grupo "Alimentação" aparece, porque o app de
+# dev mostra o módulo no Android (DEC-342) e no iOS (DEC-343). A política em inglês (RF-IDF-SOBRE-003 C03) pede o aparelho em en-US e fica no web.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -134,7 +134,8 @@ onFlowComplete:
 - assertVisible: "(?i)Família e convites"
 - assertVisible: "(?i)Saúde e treinos"
 - assertVisible: "(?i)Conta e privacidade"
-- assertNotVisible: "(?i)Alimentação"
+- assertVisible: "(?i)Alimentação"
+- assertNotVisible: "(?i)Assistente"
 - assertNotVisible: "Na tela Família, toque em Adicionar membro.*"
 - tapOn: "Como convido alguém para a família\\?"
 - extendedWaitUntil:
@@ -185,10 +186,13 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-04-licencas
 
 # Bibliotecas: nome, versão e licença; as fontes e os ícones empacotados estão na lista, em ordem alfabética.
+# centerElement: a rolagem parava com "DM Sans" na borda de baixo e a linha da versão e da licença ficava cortada
+# (Android contra dev, 2026-12-14).
 - scrollUntilVisible:
     element: "DM Sans"
     direction: DOWN
     timeout: 60000
+    centerElement: true
 - assertVisible:
     text: "[0-9.]+.·.OFL-1.1"
     below: "DM Sans"

@@ -10,6 +10,8 @@ public struct MenuRootView: View {
     let sectionNav: AnyView?
     let onLink: ((MenuLink) -> Void)?
     let onDepthChange: (Bool) -> Void
+    /// Toque no destino atual (RF-APP-NAV-003 C03): numa tela interna, volta à raiz da seção.
+    @Environment(\.mfpReselections) private var reselections
     @State private var week: MenuWeekModel
     @State private var models = MenuScreenModels()
     @State private var snackbar = MfpSnackbarCenter()
@@ -25,6 +27,7 @@ public struct MenuRootView: View {
     public var body: some View {
         screen
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
     }
 
@@ -40,7 +43,7 @@ public struct MenuRootView: View {
         case .meal:
             if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
         case .today:
-            if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }) }
+            if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
         }
     }
 }
