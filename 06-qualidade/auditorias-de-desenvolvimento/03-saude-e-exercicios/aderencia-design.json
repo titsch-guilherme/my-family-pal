@@ -2,7 +2,7 @@
   "modulo": "03-saude-e-exercicios",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-15T14:51:55",
+  "atualizado": "2026-12-15T15:19:49",
   "comparacoes": [
     {
       "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -519,7 +519,7 @@
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-criar-compact-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-criar-compact-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-criar-compact-escuro-nativo.png",
       "ssim": 0.94,
       "layout": 1,
@@ -530,8 +530,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:13:36"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:18:54"
     },
     {
       "arquivo": "and-biblioteca-exercicios-criar-compact-nativo.png",
@@ -542,7 +542,7 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-criar-compact-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-criar-compact-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-criar-compact-nativo.png",
       "ssim": 0.9185,
       "layout": 1,
@@ -553,8 +553,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:13:37"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:18:55"
     },
     {
       "arquivo": "and-biblioteca-exercicios-detalhe-compact-escuro-nativo.png",
@@ -611,19 +611,19 @@
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-filtro-compact-escuro-nativo.png",
-      "ssim": 0.9336,
+      "ssim": 0.9709,
       "layout": 1,
-      "cor": 0.9906,
-      "conteudo": 0.5556,
-      "aderencia": 0.9649,
+      "cor": 0.9865,
+      "conteudo": 0.8539,
+      "aderencia": 0.9827,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:13:41"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:18:57"
     },
     {
       "arquivo": "and-biblioteca-exercicios-filtro-compact-nativo.png",
@@ -634,19 +634,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-filtro-compact-nativo.png",
-      "ssim": 0.9196,
-      "layout": 0.9994,
-      "cor": 0.9918,
-      "conteudo": 0.5023,
-      "aderencia": 0.958,
+      "ssim": 0.9722,
+      "layout": 1,
+      "cor": 0.9951,
+      "conteudo": 0.8226,
+      "aderencia": 0.9851,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:13:42"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:18:58"
     },
     {
       "arquivo": "and-biblioteca-exercicios-historico-compact-escuro-nativo.png",
@@ -705,26 +705,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-compact-escuro-nativo.png",
-      "ssim": 0.5296,
-      "layout": 0.9172,
-      "cor": 0.9468,
-      "conteudo": 0.9043,
-      "aderencia": 0.7293,
-      "deslocamento": 16,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1617,
-          "x": 0.062,
-          "y": 0.692,
-          "w": 0.882,
-          "h": 0.199
-        }
-      ],
+      "ssim": 0.9752,
+      "layout": 1,
+      "cor": 0.9876,
+      "conteudo": 0.8427,
+      "aderencia": 0.9851,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:02"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:18:59"
     },
     {
       "arquivo": "and-biblioteca-exercicios-lista-compact-nativo.png",
@@ -737,26 +728,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-compact-nativo.png",
-      "ssim": 0.5361,
-      "layout": 0.8966,
-      "cor": 0.9825,
-      "conteudo": 0.8529,
-      "aderencia": 0.7335,
-      "deslocamento": 16,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1681,
-          "x": 0.062,
-          "y": 0.673,
-          "w": 0.923,
-          "h": 0.209
-        }
-      ],
+      "ssim": 0.976,
+      "layout": 0.9999,
+      "cor": 0.995,
+      "conteudo": 0.793,
+      "aderencia": 0.987,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:04"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:00"
     },
     {
       "arquivo": "and-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
@@ -769,34 +751,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
-      "ssim": 0.5448,
-      "layout": 0.8875,
-      "cor": 0.9794,
-      "conteudo": 0.6056,
-      "aderencia": 0.7345,
-      "deslocamento": -32,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0944,
-          "x": 0.172,
-          "y": 0.781,
-          "w": 0.734,
-          "h": 0.177
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0224,
-          "x": 0.313,
-          "y": 0.083,
-          "w": 0.594,
-          "h": 0.052
-        }
-      ],
+      "ssim": 0.9758,
+      "layout": 1,
+      "cor": 0.9914,
+      "conteudo": 0.4872,
+      "aderencia": 0.9862,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:05"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:01"
     },
     {
       "arquivo": "and-biblioteca-exercicios-lista-expanded-nativo.png",
@@ -809,26 +774,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-expanded-nativo.png",
-      "ssim": 0.572,
-      "layout": 0.8741,
-      "cor": 0.9889,
-      "conteudo": 0.5245,
-      "aderencia": 0.746,
-      "deslocamento": -32,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0902,
-          "x": 0.18,
-          "y": 0.802,
-          "w": 0.719,
-          "h": 0.167
-        }
-      ],
+      "ssim": 0.9702,
+      "layout": 1,
+      "cor": 0.9971,
+      "conteudo": 0.4122,
+      "aderencia": 0.9845,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:06"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:03"
     },
     {
       "arquivo": "and-biblioteca-exercicios-lista-medium-escuro-nativo.png",
@@ -841,26 +797,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-medium-escuro-nativo.png",
-      "ssim": 0.5265,
-      "layout": 0.9237,
-      "cor": 0.962,
-      "conteudo": 0.7397,
-      "aderencia": 0.7327,
-      "deslocamento": 24,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1084,
-          "x": 0.154,
-          "y": 0.732,
-          "w": 0.807,
-          "h": 0.162
-        }
-      ],
+      "ssim": 0.9671,
+      "layout": 0.9961,
+      "cor": 0.9888,
+      "conteudo": 0.6759,
+      "aderencia": 0.9801,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:07"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:04"
     },
     {
       "arquivo": "and-biblioteca-exercicios-lista-medium-nativo.png",
@@ -873,26 +820,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-lista-medium-nativo.png",
-      "ssim": 0.5207,
-      "layout": 0.9114,
-      "cor": 0.9895,
-      "conteudo": 0.6326,
-      "aderencia": 0.7317,
-      "deslocamento": 24,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1086,
-          "x": 0.142,
-          "y": 0.732,
-          "w": 0.831,
-          "h": 0.162
-        }
-      ],
+      "ssim": 0.9637,
+      "layout": 1,
+      "cor": 0.9969,
+      "conteudo": 0.5614,
+      "aderencia": 0.9812,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:09"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:05"
     },
     {
       "arquivo": "and-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
@@ -905,26 +843,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-dark-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
-      "ssim": 0.5461,
-      "layout": 0.96,
-      "cor": 0.9895,
-      "conteudo": 0.7784,
-      "aderencia": 0.759,
+      "ssim": 0.9785,
+      "layout": 1,
+      "cor": 0.9887,
+      "conteudo": 0.7574,
+      "aderencia": 0.987,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.07,
-          "x": 0.062,
-          "y": 0.626,
-          "w": 0.903,
-          "h": 0.104
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:10"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:06"
     },
     {
       "arquivo": "and-biblioteca-exercicios-trocar-compact-nativo.png",
@@ -937,26 +866,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-light-and.png",
       "diff_img": "diff-and-biblioteca-exercicios-trocar-compact-nativo.png",
-      "ssim": 0.5156,
-      "layout": 0.949,
-      "cor": 0.9955,
-      "conteudo": 0.7175,
-      "aderencia": 0.7416,
+      "ssim": 0.9754,
+      "layout": 0.9998,
+      "cor": 0.9961,
+      "conteudo": 0.6966,
+      "aderencia": 0.9869,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.07,
-          "x": 0.062,
-          "y": 0.626,
-          "w": 0.923,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:11"
+      "status": "ok",
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:08"
     },
     {
       "arquivo": "and-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
@@ -1024,8 +944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:12"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:09"
     },
     {
       "arquivo": "and-execucao-treino-adicionar-na-hora-compact-nativo.png",
@@ -1047,8 +967,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:13"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:10"
     },
     {
       "arquivo": "and-execucao-treino-dependente-compact-escuro-nativo.png",
@@ -1070,8 +990,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:15"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:11"
     },
     {
       "arquivo": "and-execucao-treino-dependente-compact-nativo.png",
@@ -1093,8 +1013,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:16"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:12"
     },
     {
       "arquivo": "and-execucao-treino-descanso-compact-escuro-nativo.png",
@@ -1116,8 +1036,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:17"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:14"
     },
     {
       "arquivo": "and-execucao-treino-descanso-compact-nativo.png",
@@ -1139,8 +1059,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:18"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:15"
     },
     {
       "arquivo": "and-execucao-treino-descanso-fim-compact-escuro-nativo.png",
@@ -1162,8 +1082,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:19"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:16"
     },
     {
       "arquivo": "and-execucao-treino-descanso-fim-compact-nativo.png",
@@ -1185,8 +1105,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:21"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:17"
     },
     {
       "arquivo": "and-execucao-treino-historico-compact-escuro-nativo.png",
@@ -1208,8 +1128,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:22"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:18"
     },
     {
       "arquivo": "and-execucao-treino-historico-compact-nativo.png",
@@ -1231,8 +1151,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:23"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:20"
     },
     {
       "arquivo": "and-execucao-treino-livre-compact-escuro-nativo.png",
@@ -1254,8 +1174,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:24"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:21"
     },
     {
       "arquivo": "and-execucao-treino-livre-compact-nativo.png",
@@ -1277,8 +1197,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:25"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:22"
     },
     {
       "arquivo": "and-execucao-treino-menu-compact-escuro-nativo.png",
@@ -1300,8 +1220,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:27"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:23"
     },
     {
       "arquivo": "and-execucao-treino-menu-compact-nativo.png",
@@ -1323,8 +1243,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:28"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:24"
     },
     {
       "arquivo": "and-execucao-treino-permissao-compact-escuro-nativo.png",
@@ -1346,8 +1266,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:29"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:26"
     },
     {
       "arquivo": "and-execucao-treino-permissao-compact-nativo.png",
@@ -1369,8 +1289,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:30"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:27"
     },
     {
       "arquivo": "and-execucao-treino-peso-corporal-compact-escuro-nativo.png",
@@ -1392,8 +1312,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:32"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:28"
     },
     {
       "arquivo": "and-execucao-treino-peso-corporal-compact-nativo.png",
@@ -1415,8 +1335,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:33"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:29"
     },
     {
       "arquivo": "and-execucao-treino-retomar-compact-escuro-nativo.png",
@@ -1438,8 +1358,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:34"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:30"
     },
     {
       "arquivo": "and-execucao-treino-retomar-compact-nativo.png",
@@ -1461,8 +1381,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:35"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:32"
     },
     {
       "arquivo": "and-execucao-treino-serie-compact-escuro-nativo.png",
@@ -1484,8 +1404,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:36"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:33"
     },
     {
       "arquivo": "and-execucao-treino-serie-compact-nativo.png",
@@ -1507,8 +1427,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:38"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:34"
     },
     {
       "arquivo": "and-execucao-treino-serie-expanded-escuro-nativo.png",
@@ -1530,8 +1450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:39"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:35"
     },
     {
       "arquivo": "and-execucao-treino-serie-expanded-nativo.png",
@@ -1553,8 +1473,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:40"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:37"
     },
     {
       "arquivo": "and-execucao-treino-serie-medium-escuro-nativo.png",
@@ -1576,8 +1496,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:41"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:38"
     },
     {
       "arquivo": "and-execucao-treino-serie-medium-nativo.png",
@@ -1599,8 +1519,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:43"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:39"
     },
     {
       "arquivo": "and-execucao-treino-superset-compact-escuro-nativo.png",
@@ -1622,8 +1542,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:44"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:40"
     },
     {
       "arquivo": "and-execucao-treino-superset-compact-nativo.png",
@@ -1645,8 +1565,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:45"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:41"
     },
     {
       "arquivo": "and-execucao-treino-trocar-busca-compact-escuro-nativo.png",
@@ -1668,8 +1588,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:46"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:43"
     },
     {
       "arquivo": "and-execucao-treino-trocar-busca-compact-nativo.png",
@@ -1691,8 +1611,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:47"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:44"
     },
     {
       "arquivo": "and-execucao-treino-trocar-na-hora-compact-escuro-nativo.png",
@@ -1714,8 +1634,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:49"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:45"
     },
     {
       "arquivo": "and-execucao-treino-trocar-na-hora-compact-nativo.png",
@@ -1737,8 +1657,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:50"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:46"
     },
     {
       "arquivo": "and-objetivos-acoes-compact-escuro-nativo.png",
@@ -4417,19 +4337,19 @@
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-compact-dark.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-compact-dark-and.png",
       "diff_img": "diff-and-treinos-plano-trocar-compact-escuro-nativo.png",
-      "ssim": 0.9683,
+      "ssim": 0.9685,
       "layout": 1,
-      "cor": 0.9928,
-      "conteudo": 0.6835,
-      "aderencia": 0.9827,
+      "cor": 0.9929,
+      "conteudo": 0.6833,
+      "aderencia": 0.9828,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:16:55"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:47"
     },
     {
       "arquivo": "and-treinos-plano-trocar-compact-nativo.png",
@@ -4440,19 +4360,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-compact-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-compact-light-and.png",
       "diff_img": "diff-and-treinos-plano-trocar-compact-nativo.png",
-      "ssim": 0.9598,
+      "ssim": 0.9602,
       "layout": 0.9921,
       "cor": 0.9969,
-      "conteudo": 0.6311,
-      "aderencia": 0.9769,
+      "conteudo": 0.6315,
+      "aderencia": 0.9771,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:16:56"
+      "sha": "5e55f391c",
+      "comparado_em": "2026-12-15T15:19:49"
     },
     {
       "arquivo": "and-treinos-plano-vazio-compact-escuro-nativo.png",
@@ -6671,19 +6591,19 @@
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-compact-escuro-nativo.png",
-      "ssim": 0.9707,
-      "layout": 1,
-      "cor": 0.995,
-      "conteudo": 0.5311,
-      "aderencia": 0.9844,
+      "ssim": 0.9275,
+      "layout": 0.9999,
+      "cor": 0.9895,
+      "conteudo": 0.8523,
+      "aderencia": 0.9616,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:18:55"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:52"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-compact-nativo.png",
@@ -6694,19 +6614,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-compact-nativo.png",
-      "ssim": 0.957,
-      "layout": 1,
-      "cor": 0.9905,
-      "conteudo": 0.4883,
-      "aderencia": 0.9766,
+      "ssim": 0.9281,
+      "layout": 0.9999,
+      "cor": 0.9937,
+      "conteudo": 0.82,
+      "aderencia": 0.9627,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:18:56"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:53"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-escuro-nativo.png",
@@ -6717,19 +6637,19 @@
       "tamanho": "expanded",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-expanded-escuro-nativo.png",
-      "ssim": 0.9751,
+      "ssim": 0.9435,
       "layout": 1,
-      "cor": 0.9963,
-      "conteudo": 0.3613,
-      "aderencia": 0.9868,
+      "cor": 0.9941,
+      "conteudo": 0.493,
+      "aderencia": 0.9706,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:18:57"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:55"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-nativo.png",
@@ -6740,19 +6660,19 @@
       "tamanho": "expanded",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-expanded-nativo.png",
-      "ssim": 0.9619,
+      "ssim": 0.931,
       "layout": 1,
-      "cor": 0.9952,
-      "conteudo": 0.3053,
-      "aderencia": 0.98,
+      "cor": 0.9963,
+      "conteudo": 0.4358,
+      "aderencia": 0.9648,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:18:58"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:56"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-escuro-nativo.png",
@@ -6763,19 +6683,19 @@
       "tamanho": "large",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-large-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-large-escuro-nativo.png",
-      "ssim": 0.9801,
+      "ssim": 0.9203,
       "layout": 1,
-      "cor": 0.9965,
-      "conteudo": 0.2547,
-      "aderencia": 0.9893,
+      "cor": 0.9935,
+      "conteudo": 0.3825,
+      "aderencia": 0.9589,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:19:00"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:57"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-nativo.png",
@@ -6786,19 +6706,19 @@
       "tamanho": "large",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-large-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-large-nativo.png",
-      "ssim": 0.9695,
+      "ssim": 0.9061,
       "layout": 1,
-      "cor": 0.9956,
-      "conteudo": 0.216,
-      "aderencia": 0.9839,
+      "cor": 0.9971,
+      "conteudo": 0.34,
+      "aderencia": 0.9525,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:19:01"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:12:58"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-escuro-nativo.png",
@@ -6809,19 +6729,19 @@
       "tamanho": "medium",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-dark.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-medium-escuro-nativo.png",
-      "ssim": 0.969,
+      "ssim": 0.9262,
       "layout": 1,
-      "cor": 0.9945,
-      "conteudo": 0.4717,
-      "aderencia": 0.9834,
+      "cor": 0.9939,
+      "conteudo": 0.7005,
+      "aderencia": 0.9619,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:19:02"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:00"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-nativo.png",
@@ -6832,19 +6752,19 @@
       "tamanho": "medium",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-medium-nativo.png",
-      "ssim": 0.9526,
+      "ssim": 0.9091,
       "layout": 1,
-      "cor": 0.9943,
-      "conteudo": 0.3877,
-      "aderencia": 0.9752,
+      "cor": 0.9958,
+      "conteudo": 0.6211,
+      "aderencia": 0.9537,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:19:03"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:01"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-compact-escuro-nativo.png",
@@ -7041,26 +6961,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
-      "ssim": 0.7932,
-      "layout": 0.9236,
-      "cor": 0.9635,
-      "conteudo": 0.873,
-      "aderencia": 0.8664,
+      "ssim": 0.944,
+      "layout": 1,
+      "cor": 0.9924,
+      "conteudo": 0.832,
+      "aderencia": 0.9705,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1616,
-          "x": 0.062,
-          "y": 0.692,
-          "w": 0.882,
-          "h": 0.209
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:51"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:02"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-compact-nativo.png",
@@ -7073,26 +6984,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-compact-nativo.png",
-      "ssim": 0.8016,
-      "layout": 0.9005,
-      "cor": 0.9929,
-      "conteudo": 0.8294,
-      "aderencia": 0.8695,
+      "ssim": 0.9439,
+      "layout": 0.9996,
+      "cor": 0.9933,
+      "conteudo": 0.7897,
+      "aderencia": 0.9705,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1718,
-          "x": 0.062,
-          "y": 0.673,
-          "w": 0.923,
-          "h": 0.227
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:52"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:03"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
@@ -7105,26 +7007,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
-      "ssim": 0.8641,
-      "layout": 0.9492,
-      "cor": 0.9846,
-      "conteudo": 0.5109,
-      "aderencia": 0.9138,
+      "ssim": 0.9307,
+      "layout": 0.9972,
+      "cor": 0.9949,
+      "conteudo": 0.48,
+      "aderencia": 0.9635,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0766,
-          "x": 0.172,
-          "y": 0.781,
-          "w": 0.734,
-          "h": 0.167
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:53"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:05"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-nativo.png",
@@ -7137,26 +7030,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-expanded-nativo.png",
-      "ssim": 0.8681,
-      "layout": 0.9381,
-      "cor": 0.9972,
-      "conteudo": 0.452,
-      "aderencia": 0.9149,
+      "ssim": 0.9369,
+      "layout": 0.999,
+      "cor": 0.997,
+      "conteudo": 0.4146,
+      "aderencia": 0.9676,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0775,
-          "x": 0.18,
-          "y": 0.771,
-          "w": 0.719,
-          "h": 0.177
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:55"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:06"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
@@ -7169,26 +7053,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
-      "ssim": 0.8308,
-      "layout": 0.9146,
-      "cor": 0.9775,
-      "conteudo": 0.4245,
-      "aderencia": 0.8852,
+      "ssim": 0.9383,
+      "layout": 1,
+      "cor": 0.9949,
+      "conteudo": 0.3614,
+      "aderencia": 0.9681,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1254,
-          "x": 0.35,
-          "y": 0.667,
-          "w": 0.522,
-          "h": 0.284
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:56"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:07"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-nativo.png",
@@ -7201,26 +7076,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-large-nativo.png",
-      "ssim": 0.8449,
-      "layout": 0.9021,
-      "cor": 0.9975,
-      "conteudo": 0.3803,
-      "aderencia": 0.8926,
+      "ssim": 0.9366,
+      "layout": 0.9975,
+      "cor": 0.9974,
+      "conteudo": 0.3163,
+      "aderencia": 0.967,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1147,
-          "x": 0.356,
-          "y": 0.658,
-          "w": 0.511,
-          "h": 0.293
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:57"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:08"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
@@ -7233,26 +7099,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
-      "ssim": 0.823,
-      "layout": 0.9368,
-      "cor": 0.9707,
-      "conteudo": 0.7159,
-      "aderencia": 0.8867,
+      "ssim": 0.9279,
+      "layout": 1,
+      "cor": 0.9905,
+      "conteudo": 0.6623,
+      "aderencia": 0.962,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1338,
-          "x": 0.154,
-          "y": 0.732,
-          "w": 0.807,
-          "h": 0.219
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:48:58"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:10"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-nativo.png",
@@ -7265,26 +7122,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-medium-nativo.png",
-      "ssim": 0.8227,
-      "layout": 0.9177,
-      "cor": 0.9964,
-      "conteudo": 0.6274,
-      "aderencia": 0.886,
+      "ssim": 0.9194,
+      "layout": 0.9995,
+      "cor": 0.9965,
+      "conteudo": 0.5805,
+      "aderencia": 0.9588,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1309,
-          "x": 0.142,
-          "y": 0.732,
-          "w": 0.831,
-          "h": 0.219
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:00"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:11"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
@@ -7297,26 +7145,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
-      "ssim": 0.5992,
-      "layout": 0.9047,
-      "cor": 0.939,
-      "conteudo": 0.91,
-      "aderencia": 0.7588,
+      "ssim": 0.9646,
+      "layout": 1,
+      "cor": 0.995,
+      "conteudo": 0.7447,
+      "aderencia": 0.9813,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.2074,
-          "x": 0.041,
-          "y": 0.626,
-          "w": 0.923,
-          "h": 0.284
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:01"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:12"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-nativo.png",
@@ -7329,34 +7168,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-compact-nativo.png",
-      "ssim": 0.5985,
-      "layout": 0.8461,
-      "cor": 0.9282,
-      "conteudo": 0.8815,
-      "aderencia": 0.7388,
+      "ssim": 0.9526,
+      "layout": 0.9995,
+      "cor": 0.9963,
+      "conteudo": 0.6901,
+      "aderencia": 0.9754,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.225,
-          "x": 0.062,
-          "y": 0.616,
-          "w": 0.923,
-          "h": 0.284
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.045,
-          "x": 0.062,
-          "y": 0.938,
-          "w": 0.923,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:02"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:13"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
@@ -7369,26 +7191,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
-      "ssim": 0.737,
-      "layout": 0.8829,
-      "cor": 0.9787,
-      "conteudo": 0.574,
-      "aderencia": 0.8292,
+      "ssim": 0.9665,
+      "layout": 1,
+      "cor": 0.9955,
+      "conteudo": 0.4723,
+      "aderencia": 0.9824,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1161,
-          "x": 0.172,
-          "y": 0.625,
-          "w": 0.734,
-          "h": 0.271
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:03"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:14"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-nativo.png",
@@ -7401,26 +7214,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-expanded-nativo.png",
-      "ssim": 0.7156,
-      "layout": 0.8576,
-      "cor": 0.972,
-      "conteudo": 0.5135,
-      "aderencia": 0.8095,
+      "ssim": 0.9529,
+      "layout": 1,
+      "cor": 0.9983,
+      "conteudo": 0.4109,
+      "aderencia": 0.9761,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1132,
-          "x": 0.18,
-          "y": 0.625,
-          "w": 0.719,
-          "h": 0.271
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:05"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:16"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
@@ -7433,26 +7237,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
-      "ssim": 0.7625,
-      "layout": 0.8883,
-      "cor": 0.9811,
-      "conteudo": 0.3838,
-      "aderencia": 0.844,
+      "ssim": 0.9714,
+      "layout": 1,
+      "cor": 0.9958,
+      "conteudo": 0.3227,
+      "aderencia": 0.9849,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0724,
-          "x": 0.35,
-          "y": 0.533,
-          "w": 0.522,
-          "h": 0.231
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:06"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:17"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-nativo.png",
@@ -7465,26 +7260,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-large-nativo.png",
-      "ssim": 0.744,
-      "layout": 0.8578,
-      "cor": 0.9747,
-      "conteudo": 0.3424,
-      "aderencia": 0.8243,
+      "ssim": 0.9598,
+      "layout": 1,
+      "cor": 0.9983,
+      "conteudo": 0.28,
+      "aderencia": 0.9796,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0705,
-          "x": 0.356,
-          "y": 0.533,
-          "w": 0.511,
-          "h": 0.231
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:07"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:18"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
@@ -7497,26 +7283,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
-      "ssim": 0.7133,
-      "layout": 0.8798,
-      "cor": 0.9766,
-      "conteudo": 0.7633,
-      "aderencia": 0.8159,
+      "ssim": 0.9611,
+      "layout": 1,
+      "cor": 0.9943,
+      "conteudo": 0.6233,
+      "aderencia": 0.9794,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1731,
-          "x": 0.154,
-          "y": 0.58,
-          "w": 0.807,
-          "h": 0.314
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:08"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:19"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-nativo.png",
@@ -7529,34 +7306,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-medium-nativo.png",
-      "ssim": 0.6666,
-      "layout": 0.8306,
-      "cor": 0.9682,
-      "conteudo": 0.6662,
-      "aderencia": 0.7761,
+      "ssim": 0.9445,
+      "layout": 1,
+      "cor": 0.998,
+      "conteudo": 0.5331,
+      "aderencia": 0.9719,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1653,
-          "x": 0.142,
-          "y": 0.646,
-          "w": 0.831,
-          "h": 0.238
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0348,
-          "x": 0.605,
-          "y": 0.893,
-          "w": 0.392,
-          "h": 0.105
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:10"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:21"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
@@ -7762,8 +7522,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:11"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:22"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-compact-nativo.png",
@@ -7785,8 +7545,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:12"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:23"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-expanded-escuro-nativo.png",
@@ -7808,8 +7568,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:13"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:24"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-expanded-nativo.png",
@@ -7831,8 +7591,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:15"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:26"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-large-escuro-nativo.png",
@@ -7854,8 +7614,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:16"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:27"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-large-nativo.png",
@@ -7877,8 +7637,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:17"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:28"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-medium-escuro-nativo.png",
@@ -7900,8 +7660,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:18"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:30"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-medium-nativo.png",
@@ -7923,8 +7683,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:20"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:31"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-compact-escuro-nativo.png",
@@ -7946,8 +7706,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:21"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:32"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-compact-nativo.png",
@@ -7969,8 +7729,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:22"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:33"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-expanded-escuro-nativo.png",
@@ -7992,8 +7752,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:23"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:34"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-expanded-nativo.png",
@@ -8015,8 +7775,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:25"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:36"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-large-escuro-nativo.png",
@@ -8038,8 +7798,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:26"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:37"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-large-nativo.png",
@@ -8061,8 +7821,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:27"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:38"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-medium-escuro-nativo.png",
@@ -8084,8 +7844,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:28"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:39"
     },
     {
       "arquivo": "ios-execucao-treino-dependente-medium-nativo.png",
@@ -8107,8 +7867,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:30"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:41"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-compact-escuro-nativo.png",
@@ -8130,8 +7890,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:31"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:42"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-compact-nativo.png",
@@ -8153,8 +7913,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:32"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:43"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-expanded-escuro-nativo.png",
@@ -8176,8 +7936,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:33"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:44"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-expanded-nativo.png",
@@ -8199,8 +7959,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:35"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:46"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-compact-escuro-nativo.png",
@@ -8222,8 +7982,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:36"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:47"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-compact-nativo.png",
@@ -8245,8 +8005,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:37"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:48"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-expanded-escuro-nativo.png",
@@ -8268,8 +8028,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:38"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:49"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-expanded-nativo.png",
@@ -8291,8 +8051,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:40"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:51"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-large-escuro-nativo.png",
@@ -8314,8 +8074,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:41"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:52"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-large-nativo.png",
@@ -8337,8 +8097,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:42"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:53"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-medium-escuro-nativo.png",
@@ -8360,8 +8120,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:43"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:54"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-fim-medium-nativo.png",
@@ -8383,8 +8143,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:45"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:56"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-large-escuro-nativo.png",
@@ -8406,8 +8166,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:46"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:57"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-large-nativo.png",
@@ -8429,8 +8189,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:47"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:58"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-medium-escuro-nativo.png",
@@ -8452,8 +8212,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:48"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:13:59"
     },
     {
       "arquivo": "ios-execucao-treino-descanso-medium-nativo.png",
@@ -8475,8 +8235,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:50"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:01"
     },
     {
       "arquivo": "ios-execucao-treino-historico-compact-escuro-nativo.png",
@@ -8498,8 +8258,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:51"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:02"
     },
     {
       "arquivo": "ios-execucao-treino-historico-compact-nativo.png",
@@ -8521,8 +8281,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:52"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:03"
     },
     {
       "arquivo": "ios-execucao-treino-historico-expanded-escuro-nativo.png",
@@ -8544,8 +8304,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:53"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:04"
     },
     {
       "arquivo": "ios-execucao-treino-historico-expanded-nativo.png",
@@ -8567,8 +8327,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:54"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:06"
     },
     {
       "arquivo": "ios-execucao-treino-historico-large-escuro-nativo.png",
@@ -8590,8 +8350,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:56"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:07"
     },
     {
       "arquivo": "ios-execucao-treino-historico-large-nativo.png",
@@ -8613,8 +8373,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:57"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:08"
     },
     {
       "arquivo": "ios-execucao-treino-historico-medium-escuro-nativo.png",
@@ -8636,8 +8396,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:58"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:09"
     },
     {
       "arquivo": "ios-execucao-treino-historico-medium-nativo.png",
@@ -8659,8 +8419,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:49:59"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:11"
     },
     {
       "arquivo": "ios-execucao-treino-livre-compact-escuro-nativo.png",
@@ -8682,8 +8442,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:01"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:12"
     },
     {
       "arquivo": "ios-execucao-treino-livre-compact-nativo.png",
@@ -8705,8 +8465,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:02"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:13"
     },
     {
       "arquivo": "ios-execucao-treino-livre-expanded-escuro-nativo.png",
@@ -8728,8 +8488,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:03"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:14"
     },
     {
       "arquivo": "ios-execucao-treino-livre-expanded-nativo.png",
@@ -8751,8 +8511,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:04"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:15"
     },
     {
       "arquivo": "ios-execucao-treino-livre-large-escuro-nativo.png",
@@ -8774,8 +8534,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:06"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:17"
     },
     {
       "arquivo": "ios-execucao-treino-livre-large-nativo.png",
@@ -8797,8 +8557,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:07"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:18"
     },
     {
       "arquivo": "ios-execucao-treino-livre-medium-escuro-nativo.png",
@@ -8820,8 +8580,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:08"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:19"
     },
     {
       "arquivo": "ios-execucao-treino-livre-medium-nativo.png",
@@ -8843,8 +8603,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:09"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:20"
     },
     {
       "arquivo": "ios-execucao-treino-menu-compact-escuro-nativo.png",
@@ -8866,8 +8626,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:10"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:22"
     },
     {
       "arquivo": "ios-execucao-treino-menu-compact-nativo.png",
@@ -8889,8 +8649,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:12"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:23"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-escuro-nativo.png",
@@ -8912,8 +8672,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:13"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:24"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-nativo.png",
@@ -8935,8 +8695,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:14"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:25"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-escuro-nativo.png",
@@ -8958,8 +8718,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:15"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:27"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-nativo.png",
@@ -8981,8 +8741,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:17"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:28"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-escuro-nativo.png",
@@ -9004,8 +8764,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:18"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:29"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-nativo.png",
@@ -9027,8 +8787,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:19"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:30"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-compact-escuro-nativo.png",
@@ -9050,8 +8810,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:20"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:32"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-compact-nativo.png",
@@ -9073,8 +8833,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:22"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:33"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-expanded-escuro-nativo.png",
@@ -9096,8 +8856,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:23"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:34"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-expanded-nativo.png",
@@ -9119,8 +8879,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:24"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:35"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-large-escuro-nativo.png",
@@ -9142,8 +8902,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:25"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:36"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-large-nativo.png",
@@ -9165,8 +8925,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:27"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:38"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-medium-escuro-nativo.png",
@@ -9188,8 +8948,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:28"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:39"
     },
     {
       "arquivo": "ios-execucao-treino-permissao-medium-nativo.png",
@@ -9211,8 +8971,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:29"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:40"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-compact-escuro-nativo.png",
@@ -9234,8 +8994,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:30"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:41"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-compact-nativo.png",
@@ -9257,8 +9017,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:32"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:43"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-expanded-escuro-nativo.png",
@@ -9280,8 +9040,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:33"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:44"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-expanded-nativo.png",
@@ -9303,8 +9063,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:34"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:45"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-large-escuro-nativo.png",
@@ -9326,8 +9086,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:35"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:46"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-large-nativo.png",
@@ -9349,8 +9109,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:37"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:48"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-medium-escuro-nativo.png",
@@ -9372,8 +9132,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:38"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:49"
     },
     {
       "arquivo": "ios-execucao-treino-peso-corporal-medium-nativo.png",
@@ -9395,8 +9155,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:39"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:50"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-compact-escuro-nativo.png",
@@ -9418,8 +9178,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:40"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:51"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-compact-nativo.png",
@@ -9441,8 +9201,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:41"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:53"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-expanded-escuro-nativo.png",
@@ -9464,8 +9224,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:43"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:54"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-expanded-nativo.png",
@@ -9487,8 +9247,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:44"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:55"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-large-escuro-nativo.png",
@@ -9510,8 +9270,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:45"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:56"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-large-nativo.png",
@@ -9533,8 +9293,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:47"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:58"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-medium-escuro-nativo.png",
@@ -9556,8 +9316,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:48"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:14:59"
     },
     {
       "arquivo": "ios-execucao-treino-retomar-medium-nativo.png",
@@ -9579,8 +9339,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:49"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:00"
     },
     {
       "arquivo": "ios-execucao-treino-serie-compact-escuro-nativo.png",
@@ -9602,8 +9362,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:50"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:01"
     },
     {
       "arquivo": "ios-execucao-treino-serie-compact-nativo.png",
@@ -9625,8 +9385,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:51"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:03"
     },
     {
       "arquivo": "ios-execucao-treino-serie-expanded-escuro-nativo.png",
@@ -9648,8 +9408,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:53"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:04"
     },
     {
       "arquivo": "ios-execucao-treino-serie-expanded-nativo.png",
@@ -9671,8 +9431,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:54"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:05"
     },
     {
       "arquivo": "ios-execucao-treino-serie-large-escuro-nativo.png",
@@ -9694,8 +9454,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:55"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:06"
     },
     {
       "arquivo": "ios-execucao-treino-serie-large-nativo.png",
@@ -9717,8 +9477,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:56"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:08"
     },
     {
       "arquivo": "ios-execucao-treino-serie-medium-escuro-nativo.png",
@@ -9740,8 +9500,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:58"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:09"
     },
     {
       "arquivo": "ios-execucao-treino-serie-medium-nativo.png",
@@ -9763,8 +9523,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:50:59"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:10"
     },
     {
       "arquivo": "ios-execucao-treino-superset-compact-escuro-nativo.png",
@@ -9786,8 +9546,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:00"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:11"
     },
     {
       "arquivo": "ios-execucao-treino-superset-compact-nativo.png",
@@ -9809,8 +9569,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:01"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:12"
     },
     {
       "arquivo": "ios-execucao-treino-superset-expanded-escuro-nativo.png",
@@ -9832,8 +9592,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:03"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:14"
     },
     {
       "arquivo": "ios-execucao-treino-superset-expanded-nativo.png",
@@ -9855,8 +9615,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:04"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:15"
     },
     {
       "arquivo": "ios-execucao-treino-superset-large-escuro-nativo.png",
@@ -9878,8 +9638,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:05"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:16"
     },
     {
       "arquivo": "ios-execucao-treino-superset-large-nativo.png",
@@ -9901,8 +9661,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:06"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:18"
     },
     {
       "arquivo": "ios-execucao-treino-superset-medium-escuro-nativo.png",
@@ -9924,8 +9684,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:08"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:19"
     },
     {
       "arquivo": "ios-execucao-treino-superset-medium-nativo.png",
@@ -9947,8 +9707,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:09"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:20"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-compact-escuro-nativo.png",
@@ -9970,8 +9730,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:10"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:21"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-compact-nativo.png",
@@ -9993,8 +9753,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:11"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:22"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-expanded-escuro-nativo.png",
@@ -10016,8 +9776,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:13"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:24"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-expanded-nativo.png",
@@ -10039,8 +9799,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:14"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:25"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-large-escuro-nativo.png",
@@ -10062,8 +9822,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:15"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:26"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-large-nativo.png",
@@ -10085,8 +9845,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:16"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:27"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-medium-escuro-nativo.png",
@@ -10108,8 +9868,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:18"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:29"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-busca-medium-nativo.png",
@@ -10131,8 +9891,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:19"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:30"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-compact-escuro-nativo.png",
@@ -10154,8 +9914,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:20"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:31"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-compact-nativo.png",
@@ -10177,8 +9937,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:21"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:32"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-expanded-escuro-nativo.png",
@@ -10200,8 +9960,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:23"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:34"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-expanded-nativo.png",
@@ -10223,8 +9983,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:24"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:35"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-large-escuro-nativo.png",
@@ -10246,8 +10006,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:25"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:36"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-large-nativo.png",
@@ -10269,8 +10029,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:26"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:37"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-medium-escuro-nativo.png",
@@ -10292,8 +10052,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:28"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:39"
     },
     {
       "arquivo": "ios-execucao-treino-trocar-na-hora-medium-nativo.png",
@@ -10315,8 +10075,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:29"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:40"
     },
     {
       "arquivo": "ios-objetivos-acoes-compact-escuro-nativo.png",
@@ -19922,19 +19682,19 @@
       "tamanho": "compact",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-compact-dark.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-compact-dark-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-compact-escuro-nativo.png",
-      "ssim": 0.9589,
+      "ssim": 0.9609,
       "layout": 0.9975,
-      "cor": 0.9954,
-      "conteudo": 0.6843,
-      "aderencia": 0.9778,
+      "cor": 0.9965,
+      "conteudo": 0.6849,
+      "aderencia": 0.979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:36"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:41"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-compact-nativo.png",
@@ -19945,19 +19705,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-compact-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-compact-light-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-compact-nativo.png",
-      "ssim": 0.9484,
-      "layout": 0.9888,
-      "cor": 0.9953,
-      "conteudo": 0.635,
-      "aderencia": 0.9699,
+      "ssim": 0.9502,
+      "layout": 0.9889,
+      "cor": 0.9954,
+      "conteudo": 0.6344,
+      "aderencia": 0.9709,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:38"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:42"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-expanded-escuro-nativo.png",
@@ -19968,19 +19728,19 @@
       "tamanho": "expanded",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-expanded-dark.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-expanded-dark-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-expanded-escuro-nativo.png",
-      "ssim": 0.9563,
+      "ssim": 0.956,
       "layout": 0.9956,
-      "cor": 0.9971,
-      "conteudo": 0.4289,
-      "aderencia": 0.9763,
+      "cor": 0.9978,
+      "conteudo": 0.4298,
+      "aderencia": 0.9762,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:39"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:44"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-expanded-nativo.png",
@@ -19991,19 +19751,19 @@
       "tamanho": "expanded",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-expanded-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-expanded-light-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-expanded-nativo.png",
-      "ssim": 0.9426,
+      "ssim": 0.9417,
       "layout": 0.9829,
       "cor": 0.9927,
-      "conteudo": 0.4195,
-      "aderencia": 0.9647,
+      "conteudo": 0.4197,
+      "aderencia": 0.9643,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:40"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:45"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-large-escuro-nativo.png",
@@ -20014,19 +19774,19 @@
       "tamanho": "large",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-large-dark.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-large-dark-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-large-escuro-nativo.png",
-      "ssim": 0.9528,
+      "ssim": 0.9526,
       "layout": 0.9959,
-      "cor": 0.9978,
-      "conteudo": 0.3356,
+      "cor": 0.9983,
+      "conteudo": 0.3357,
       "aderencia": 0.9747,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:41"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:46"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-large-nativo.png",
@@ -20037,19 +19797,19 @@
       "tamanho": "large",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-large-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-large-light-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-large-nativo.png",
-      "ssim": 0.9461,
+      "ssim": 0.9457,
       "layout": 0.9869,
       "cor": 0.9899,
-      "conteudo": 0.3442,
-      "aderencia": 0.9671,
+      "conteudo": 0.3446,
+      "aderencia": 0.9669,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:43"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:47"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-medium-escuro-nativo.png",
@@ -20060,19 +19820,19 @@
       "tamanho": "medium",
       "tema": "escuro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-medium-dark.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-medium-dark-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-medium-escuro-nativo.png",
-      "ssim": 0.9505,
+      "ssim": 0.9495,
       "layout": 0.9931,
-      "cor": 0.9963,
-      "conteudo": 0.5726,
-      "aderencia": 0.9724,
+      "cor": 0.997,
+      "conteudo": 0.5739,
+      "aderencia": 0.9721,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:44"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:49"
     },
     {
       "arquivo": "ios-treinos-plano-trocar-medium-nativo.png",
@@ -20083,19 +19843,19 @@
       "tamanho": "medium",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-medium-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-medium-light-ios.png",
       "diff_img": "diff-ios-treinos-plano-trocar-medium-nativo.png",
-      "ssim": 0.9346,
+      "ssim": 0.9331,
       "layout": 0.9809,
       "cor": 0.9927,
-      "conteudo": 0.5534,
-      "aderencia": 0.9602,
+      "conteudo": 0.5531,
+      "aderencia": 0.9594,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:30:45"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:15:50"
     },
     {
       "arquivo": "ios-treinos-plano-vazio-compact-escuro-nativo.png",
@@ -20796,19 +20556,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light.png",
+      "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-filtro-compact.png",
-      "ssim": 0.9982,
+      "ssim": 0.9973,
       "layout": 1,
-      "cor": 0.9935,
-      "conteudo": 0.4793,
-      "aderencia": 0.9978,
+      "cor": 0.9965,
+      "conteudo": 0.795,
+      "aderencia": 0.9979,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:31:23"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:14"
     },
     {
       "arquivo": "web-biblioteca-exercicios-historico-compact.png",
@@ -20844,26 +20604,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-lista-compact.png",
-      "ssim": 0.7835,
-      "layout": 0.9033,
-      "cor": 0.9962,
-      "conteudo": 0.8226,
-      "aderencia": 0.862,
+      "ssim": 0.9987,
+      "layout": 1,
+      "cor": 0.9964,
+      "conteudo": 0.7619,
+      "aderencia": 0.9986,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1682,
-          "x": 0.062,
-          "y": 0.673,
-          "w": 0.923,
-          "h": 0.227
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:30"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:16"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-expanded.png",
@@ -20876,26 +20627,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-lista-expanded.png",
-      "ssim": 0.8707,
-      "layout": 0.9463,
-      "cor": 0.9968,
-      "conteudo": 0.4369,
-      "aderencia": 0.9186,
+      "ssim": 0.9875,
+      "layout": 1,
+      "cor": 0.9965,
+      "conteudo": 0.3909,
+      "aderencia": 0.9931,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0575,
-          "x": 0.18,
-          "y": 0.802,
-          "w": 0.719,
-          "h": 0.115
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:31"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:17"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-large.png",
@@ -20908,26 +20650,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-large-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-lista-large.png",
-      "ssim": 0.8399,
-      "layout": 0.9047,
-      "cor": 0.9976,
-      "conteudo": 0.3698,
-      "aderencia": 0.8908,
+      "ssim": 0.9898,
+      "layout": 1,
+      "cor": 0.9969,
+      "conteudo": 0.3002,
+      "aderencia": 0.9943,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1093,
-          "x": 0.356,
-          "y": 0.684,
-          "w": 0.511,
-          "h": 0.24
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:33"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:18"
     },
     {
       "arquivo": "web-biblioteca-exercicios-lista-medium.png",
@@ -20940,26 +20673,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-lista-medium.png",
-      "ssim": 0.8293,
-      "layout": 0.9234,
-      "cor": 0.997,
-      "conteudo": 0.604,
-      "aderencia": 0.8911,
+      "ssim": 0.9872,
+      "layout": 1,
+      "cor": 0.9966,
+      "conteudo": 0.5397,
+      "aderencia": 0.9929,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.118,
-          "x": 0.142,
-          "y": 0.732,
-          "w": 0.831,
-          "h": 0.19
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:34"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:19"
     },
     {
       "arquivo": "web-biblioteca-exercicios-trocar-compact.png",
@@ -20972,26 +20696,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-light-web.png",
       "diff_img": "diff-web-biblioteca-exercicios-trocar-compact.png",
-      "ssim": 0.7023,
-      "layout": 0.887,
-      "cor": 0.9967,
-      "conteudo": 0.858,
-      "aderencia": 0.8166,
+      "ssim": 0.9983,
+      "layout": 1,
+      "cor": 0.9965,
+      "conteudo": 0.6708,
+      "aderencia": 0.9984,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.2261,
-          "x": 0.062,
-          "y": 0.616,
-          "w": 0.923,
-          "h": 0.284
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:35"
+      "status": "ok",
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:21"
     },
     {
       "arquivo": "web-biblioteca-exercicios-vazio-compact.png",
@@ -21036,8 +20751,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:36"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:22"
     },
     {
       "arquivo": "web-execucao-treino-dependente-compact.png",
@@ -21059,8 +20774,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:37"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:23"
     },
     {
       "arquivo": "web-execucao-treino-descanso-compact.png",
@@ -21082,8 +20797,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:39"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:24"
     },
     {
       "arquivo": "web-execucao-treino-descanso-fim-compact.png",
@@ -21105,8 +20820,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:40"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:25"
     },
     {
       "arquivo": "web-execucao-treino-historico-compact.png",
@@ -21128,8 +20843,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:41"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:26"
     },
     {
       "arquivo": "web-execucao-treino-livre-compact.png",
@@ -21151,8 +20866,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:42"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:28"
     },
     {
       "arquivo": "web-execucao-treino-menu-compact.png",
@@ -21174,8 +20889,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:43"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:29"
     },
     {
       "arquivo": "web-execucao-treino-permissao-compact.png",
@@ -21197,8 +20912,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:44"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:30"
     },
     {
       "arquivo": "web-execucao-treino-peso-corporal-compact.png",
@@ -21220,8 +20935,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:46"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:31"
     },
     {
       "arquivo": "web-execucao-treino-retomar-compact.png",
@@ -21243,8 +20958,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:47"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:32"
     },
     {
       "arquivo": "web-execucao-treino-serie-compact.png",
@@ -21266,8 +20981,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:48"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:34"
     },
     {
       "arquivo": "web-execucao-treino-serie-expanded.png",
@@ -21289,8 +21004,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:49"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:35"
     },
     {
       "arquivo": "web-execucao-treino-serie-large.png",
@@ -21312,8 +21027,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:51"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:36"
     },
     {
       "arquivo": "web-execucao-treino-serie-medium.png",
@@ -21335,8 +21050,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:52"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:37"
     },
     {
       "arquivo": "web-execucao-treino-superset-compact.png",
@@ -21358,8 +21073,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:53"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:38"
     },
     {
       "arquivo": "web-execucao-treino-trocar-busca-compact.png",
@@ -21381,8 +21096,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:54"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:40"
     },
     {
       "arquivo": "web-execucao-treino-trocar-na-hora-compact.png",
@@ -21404,8 +21119,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "29518f748",
-      "comparado_em": "2026-12-15T14:51:55"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:41"
     },
     {
       "arquivo": "web-objetivos-acoes-compact.png",
@@ -22819,19 +22534,19 @@
       "tamanho": "compact",
       "tema": "claro",
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
-      "prototipo_img": "proto-TreinosPlano-trocar-compact-light.png",
+      "prototipo_img": "proto-TreinosPlano-trocar-compact-light-web.png",
       "diff_img": "diff-web-treinos-plano-trocar-compact.png",
-      "ssim": 0.9343,
+      "ssim": 0.9336,
       "layout": 1,
-      "cor": 0.9983,
-      "conteudo": 0.6318,
-      "aderencia": 0.9668,
+      "cor": 0.9989,
+      "conteudo": 0.6342,
+      "aderencia": 0.9666,
       "deslocamento": -4,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "5a06018a",
-      "comparado_em": "2026-12-13T16:33:06"
+      "sha": "9c7376f01",
+      "comparado_em": "2026-12-15T15:07:42"
     },
     {
       "arquivo": "web-treinos-plano-vazio-compact.png",
