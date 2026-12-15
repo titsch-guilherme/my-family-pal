@@ -1,7 +1,7 @@
 // Unit tests of the E2E support code. They touch no network: the journeys themselves only run against dev.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { check } from '../scripts/check-black-box.mjs';
+import { check, parseArgs } from '../scripts/check-black-box.mjs';
 import { loadEnv, parseDotenv } from '../support/env.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
 
@@ -58,4 +58,16 @@ test('the black-box check flags mocks, interception and fixed credentials, and a
   assert.equal(rules("await page.goto('http://localhost:4000')").length, 1);
   assert.deepEqual(rules("await page.getByRole('button', { name: 'Entrar com e-mail' }).click()"), []);
   assert.deepEqual(rules("const wrong = 'senha-errada-de-proposito-1!' // black-box-ok: wrong on purpose"), []);
+});
+
+test('the black-box check takes --base as the mobile one does: the ref is not read as a folder', () => {
+  const defaults = parseArgs([]);
+  assert.equal(defaults.base, undefined);
+  assert.deepEqual(defaults.folders.map((f) => f.split('/').pop()), ['journeys', 'support']);
+  assert.deepEqual(parseArgs(['--base', 'origin/main']), { base: 'origin/main', folders: defaults.folders });
+  const mixed = parseArgs(['journeys', '--base', 'abc123', 'support']);
+  assert.equal(mixed.base, 'abc123');
+  assert.equal(mixed.folders.length, 2);
+  assert.ok(mixed.folders.every((f) => !f.endsWith('abc123')));
+  assert.throws(() => parseArgs(['--base']), /git ref/);
 });
