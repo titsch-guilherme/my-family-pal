@@ -18,6 +18,16 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await waitFor(() => expect(list.getByText('Remada curvada com barra')).toBeTruthy());
     expect(list.getByText('Remada unilateral com halter')).toBeTruthy();
     expect(list.queryByText('Agachamento livre')).toBeNull();
+    // By relevance: the names that start with the word come before the ones that only have it in the middle.
+    const names = list.getAllByText(/remada/i).map((x) => x.textContent ?? '');
+    expect(names[0]).toMatch(/^Remada/);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação', async () => {
+    await renderWorkouts('/workouts/exercises');
+    await search('agachameto');
+    const list = await results();
+    await waitFor(() => expect(list.getAllByRole('listitem').slice(0, 3).some((x) => x.textContent?.includes('Agachamento livre'))).toBe(true));
   });
 
   it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {

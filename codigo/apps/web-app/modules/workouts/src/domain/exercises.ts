@@ -3,6 +3,7 @@
 // estimated 1RM (RN-SAU-EXERCICIO-006) and the personal records (RN-SAU-EXERCICIO-007). Pure (R2): the locale comes
 // in as an argument.
 
+import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { EXERCISE_CATALOG } from './exercises-catalog.generated.ts';
 import { estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from './workouts.ts';
 
@@ -110,7 +111,7 @@ export interface LibraryQuery {
   /** Any of these, as primary or secondary muscle. */
   readonly muscles?: ReadonlyArray<Muscle>;
   readonly equipment?: ReadonlyArray<Equipment>;
-  /** Swap: the exercise being replaced; same primary muscle first, then same equipment (RN-SAU-TREINO-014). */
+  /** Swap: the exercise being replaced; listed in the order of RN-SAU-TREINO-014. */
   readonly similarTo?: ExerciseSummary | null;
 }
 
@@ -138,36 +139,24 @@ export function matchesFilters(exercise: SearchableExercise, query: LibraryQuery
 /** Primary muscles two exercises have in common (the swap order of RN-SAU-TREINO-014). */
 export const sharedPrimaryMuscles = (exercise: ExerciseSummary, source: ExerciseSummary): number => exercise.primaryMuscles.filter((m) => source.primaryMuscles.includes(m)).length;
 
-/** Swap key (RN-SAU-TREINO-014, literal): more primary muscles in common first, then the same equipment; then the name. */
-const swapKey = (exercise: ExerciseSummary, source: ExerciseSummary): number[] => [-sharedPrimaryMuscles(exercise, source), exercise.equipment === source.equipment ? 0 : 1];
-
 /**
- * Swap suggestions for `source` (RN-SAU-TREINO-014): without the exercise itself and those the workout already has
- * (`exclude`), more primary muscles in common first, then the same equipment, then the name. Used by the plan's swap,
- * the library's swap mode and the session's swap-today sheet.
+ * Swap suggestions for `source` in the order of RN-SAU-TREINO-014 (`rankSwaps`, shared with the service), without the
+ * exercise itself and those the workout already has (`exclude`). Used by the plan's swap, the library's swap mode and
+ * the session's swap-today sheet.
  */
-export function swapSuggestions<T extends ExerciseSummary>(candidates: ReadonlyArray<T>, source: ExerciseSummary, exclude: ReadonlyArray<string>, locale: Locale): T[] {
-  const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  return candidates
-    .filter((e) => e.exerciseId !== source.exerciseId && !exclude.includes(e.exerciseId))
-    .map((e) => ({ e, k: swapKey(e, source) }))
-    .sort((a, b) => a.k[0]! - b.k[0]! || a.k[1]! - b.k[1]! || collator.compare(a.e.name, b.e.name))
-    .map((x) => x.e);
-}
+export const swapSuggestions = <T extends ExerciseSummary>(candidates: ReadonlyArray<T>, source: ExerciseSummary, exclude: ReadonlyArray<string>, locale: Locale): T[] =>
+  rankSwaps(candidates.filter((e) => !exclude.includes(e.exerciseId)), source, locale);
 
 /**
  * Search of the library (RN-SAU-EXERCICIO-004): name and synonyms without accents or case; muscle (primary or
  * secondary) and equipment filters; exact match first, then the ones the member used (most recent first), then
- * alphabetical. In a swap, more primary muscles in common, then the same equipment, then alphabetical.
+ * alphabetical. In a swap, the order of RN-SAU-TREINO-014.
  */
 export function searchLibrary<T extends SearchableExercise>(all: ReadonlyArray<T>, query: LibraryQuery, locale: Locale): T[] {
-  const source = query.similarTo ?? null;
+  if (query.similarTo) return rankSwaps(all.filter((e) => matchesFilters(e, query)), query.similarTo, locale);
   const key = (e: T): Array<number | string> => {
     const used = e.lastUsedAt ? -Date.parse(e.lastUsedAt) : Number.POSITIVE_INFINITY;
-    const swap = source ? swapKey(e, source) : [];
-    // A swap ranks by primary muscles in common, then equipment (RN-SAU-TREINO-014), then by name; the plain search puts
-    // the member's recent ones first.
-    return source ? [...swap, isExact(e, query.text) ? 0 : 1] : [isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
+    return [isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
   };
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
   return all

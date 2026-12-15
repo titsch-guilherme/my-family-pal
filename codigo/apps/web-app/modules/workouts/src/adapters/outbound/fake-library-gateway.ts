@@ -364,14 +364,13 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       const list = searchLibrary(
         all(search.memberId, search.locale ?? state.locale),
         {
-          ...(search.text ? { text: search.text } : {}),
           ...(search.muscle ? { muscles: [search.muscle] } : {}),
           ...(search.equipment ? { equipment: [search.equipment] } : {}),
           ...(source ? { similarTo: source } : {}),
         },
         search.locale ?? state.locale,
       );
-      // Typed text: the same relevance order as the real app (ADR-0076); filters and the swap keep the domain order.
+      // Typed text: the same relevance search as the real app (ADR-0076), over what the filters left.
       const ranked = search.text?.trim()
         ? searchExercises(list.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), search.text, { used: new Set(list.filter((e) => e.lastUsedAt).map((e) => e.exerciseId)), locale: search.locale ?? state.locale })
         : list;

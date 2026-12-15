@@ -48,6 +48,19 @@ class ExerciseRelevanceTest {
     }
 
     @Test
+    fun `(RF-SAU-TREINO-014) trocas de referencia da RN`() {
+        val text = repoFile("01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json").readText()
+        val cases = Json.parseToJsonElement(repoFile("codigo/contratos/health/exercise-swap.reference.json").readText()).jsonObject.getValue("cases").jsonArray.map { it.jsonObject }
+        assertTrue(cases.isNotEmpty())
+        cases.forEach { c ->
+            val all = ExerciseCatalogSource.parse(text, c.getValue("locale").jsonPrimitive.content).exercises
+            val source = all.first { it.id == c.getValue("source").jsonPrimitive.content }
+            val expected = c.getValue("expected").jsonArray.map { it.jsonPrimitive.content }
+            assertEquals(expected, ExerciseSearch.swapSuggestions(all, source, emptySet()).take(expected.size).map { it.id }, source.name)
+        }
+    }
+
+    @Test
     fun `(RF-SAU-EXERCICIO-001) ADR-0076 termos sem acento e com plural simples`() {
         assertEquals(listOf("remada"), ExerciseRelevance.terms("Remadas"))
         assertEquals(listOf("elastico"), ExerciseRelevance.terms("Elásticos"))

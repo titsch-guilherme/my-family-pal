@@ -136,17 +136,21 @@ object ExerciseSearch {
     }
 
     /**
-     * Swap suggestions (RN-SAU-TREINO-014): exercises with the same primary muscle first (more shared first), then
-     * the ones with the same equipment; never the exercise itself nor the ones already in the workout.
+     * Swap suggestions (RN-SAU-TREINO-014): more primary muscles in common; fewer primary muscles that [current] does
+     * not have; curated before imported; same equipment; more secondary muscles in common; name. Never the exercise
+     * itself nor the ones already in the workout. Same order as `codigo/contratos/health/exercise-swap.ts` and iOS,
+     * checked against `exercise-swap.reference.json`.
      */
-    fun swapSuggestions(all: List<Exercise>, current: Exercise, exclude: Set<String>, locale: Locale = Locale.forLanguageTag("pt-BR")): List<Exercise> {
-        val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
+    fun swapSuggestions(all: List<Exercise>, current: Exercise, exclude: Set<String>): List<Exercise> {
         return all.filter { it.active && it.id != current.id && it.id !in exclude }
             .filter { e -> e.primaryMuscles.any { it in current.primaryMuscles } || e.equipment == current.equipment }
             .sortedWith(
                 compareByDescending<Exercise> { e -> e.primaryMuscles.count { it in current.primaryMuscles } }
+                    .thenBy { e -> e.primaryMuscles.count { it !in current.primaryMuscles } }
+                    .thenBy { e -> if (e.curated) 0 else 1 }
                     .thenBy { e -> if (e.equipment == current.equipment) 0 else 1 }
-                    .thenComparator { a, b -> collator.compare(a.name, b.name) },
+                    .thenByDescending { e -> e.secondaryMuscles.count { it in current.secondaryMuscles } }
+                    .thenBy { e -> ExerciseRelevance.normalize(e.name) },
             )
     }
 

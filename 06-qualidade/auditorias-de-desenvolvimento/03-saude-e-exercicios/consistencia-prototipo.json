@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "29518f748",
-  "base": "049dad377c0f5438994dc593d5552cc73f267bb0",
-  "gerado_em": "2026-12-15T09:52:51",
+  "sha": "1bad6ca2d",
+  "base": "7264bfb2dd0ecd4dc758b88b0b3e1752d71e5773",
+  "gerado_em": "2026-12-15T10:01:26",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "a3175798825c2cc3",
+      "hash": "e627814193d96b1d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,7 +70,26 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {}
+      "mudou": {
+        "filtro": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "lista": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "trocar": [
+          "expanded",
+          "medium",
+          "large",
+          "compact"
+        ]
+      }
     },
     "ExecucaoTreino": {
       "hash": "12a6afe07df097ce",
@@ -119,8 +138,8 @@
         ],
         "trocarBusca": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ]
       }
@@ -228,7 +247,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "adde21f1b45ea2d1",
+      "hash": "2818493142451816",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -259,10 +278,36 @@
           "estados_diferentes": 5
         }
       },
-      "mudou": {}
+      "mudou": {
+        "trocar": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ]
+      }
     }
   },
   "escopo": {
+    "BibliotecaExercicios": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-002",
+        "RF-SAU-EXERCICIO-003",
+        "RF-SAU-EXERCICIO-004",
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-014"
+      ],
+      "capacidades": [
+        "exercicios",
+        "treinos"
+      ],
+      "telas_sem_mudanca": [
+        "ResumoTreino"
+      ]
+    },
     "ExecucaoTreino": {
       "rfs": [
         "RF-SAU-EXERCICIO-005",
@@ -280,13 +325,63 @@
         "execucao-de-treino"
       ],
       "telas_sem_mudanca": [
-        "BibliotecaExercicios",
-        "ResumoTreino",
-        "TreinosPlano"
+        "ResumoTreino"
+      ]
+    },
+    "TreinosPlano": {
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-008",
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-015",
+        "RF-SAU-TREINO-016",
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "capacidades": [
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "ResumoTreino"
       ]
     }
   },
   "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-badge` \"Da família\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-list-item` \"Remada invertida na mesa Costas · peso corporal\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
     {
       "checagem": "parcial",
       "tela": "ExecucaoTreino",
@@ -305,9 +400,9 @@
   "resumo": {
     "telas": 7,
     "celulas": 344,
-    "telas_mudadas": 1,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 1,
+    "conferir": 3,
     "aceitos": 0
   }
 }
