@@ -15,6 +15,12 @@ const params = (o: Record<string, unknown>): Record<string, string> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)]));
 
 const LIBRARY_TTL_MS = 60_000;
+/**
+ * After a family exercise changes, the read model may still lack the change, and `useCommand` reads again after 1, 2, 4
+ * and 8 s until it shows. For this long the list is kept less than the shortest of those waits, so each read downloads.
+ */
+const LIBRARY_SETTLE_MS = 20_000;
+const LIBRARY_SETTLING_TTL_MS = 900;
 
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway {
   // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
@@ -34,6 +40,18 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     return items;
   };
   const library = new Map<string, { at: number; items: ExerciseSummary[] }>();
+  let changedAt = -Infinity;
+  const libraryChanged = () => {
+    library.clear();
+    changedAt = Date.now();
+  };
+  const fromLibrary = (key: string): ExerciseSummary[] | undefined => {
+    const hit = library.get(key);
+    if (!hit) return undefined;
+    // What was read while the change settled may lack it, so it does not get the whole minute later either.
+    const ttl = hit.at - changedAt < LIBRARY_SETTLE_MS ? LIBRARY_SETTLING_TTL_MS : LIBRARY_TTL_MS;
+    return Date.now() - hit.at < ttl ? hit.items : undefined;
+  };
 
   return {
     // ADR-0076: the app downloads the whole library (every page; it was cut at 100) and ranks the text itself, with the
@@ -41,8 +59,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     searchExercises: async ({ text, ...rest }, call) => {
       const locale = rest.locale ?? uiLocale();
       const key = JSON.stringify({ ...rest, locale });
-      const cached = library.get(key);
-      const list = cached && Date.now() - cached.at < LIBRARY_TTL_MS ? cached.items : undefined;
+      const list = fromLibrary(key);
       const items = list ?? (await pages<ExerciseSummary>('SearchExercises', { ...rest, locale }, call));
       if (!list) library.set(key, { at: Date.now(), items });
       if (!text?.trim()) return items;
@@ -50,13 +67,19 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       return searchExercises(items.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { used, locale });
     },
     getExercise: (exerciseId, call) => get<Exercise>('GetExercise', { exerciseId, locale: uiLocale() }, call),
-    createCustomExercise: async (exercise) => ({ exerciseId: (await send('CreateCustomExercise', { ...exercise })).aggregateId ?? '' }),
+    createCustomExercise: async (exercise) => {
+      const { aggregateId } = await send('CreateCustomExercise', { ...exercise });
+      libraryChanged();
+      return { exerciseId: aggregateId ?? '' };
+    },
     updateCustomExercise: async (exerciseId, exercise) => {
       const { duplicatedFrom: _d, ...rest } = exercise;
       await send('UpdateCustomExercise', { exerciseId, ...rest });
+      libraryChanged();
     },
     deleteCustomExercise: async (exerciseId) => {
       await send('DeleteCustomExercise', { exerciseId });
+      libraryChanged();
     },
     // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1).
     countWorkoutsUsing: async (exerciseId, call) => {

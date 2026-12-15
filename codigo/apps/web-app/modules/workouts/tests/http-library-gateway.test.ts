@@ -2,7 +2,7 @@
 // `result.workoutIds` / `result.planId` (it used to answer `createdIds`, so the copy looked empty), and the commands that
 // create an aggregate answer its id in `aggregateId`.
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../src/adapters/outbound/http-library-gateway.ts';
 import { deviceTimeZone } from '../src/adapters/outbound/local-date.ts';
@@ -119,5 +119,46 @@ describe('ADR-0076 biblioteca inteira no app e busca por relevância', () => {
     expect(found.map((e) => e.name)).toEqual(['Supino reto com barra', 'Arremesso de Peito Supino']);
     expect(pagesSeen).toHaveLength(2);
     expect(calls.filter((c) => c.path.includes('SearchExercises')).every((c) => !JSON.stringify(c).includes('supno'))).toBe(true);
+  });
+
+  it('[ADR-0076] criar, editar ou excluir um exercício da família baixa a lista de novo, também enquanto a leitura se atualiza', async () => {
+    vi.useFakeTimers();
+    try {
+      let names = ['Remada baixa'];
+      let downloads = 0;
+      const http: HttpClient = {
+        async request<T>(request: HttpRequest) {
+          const name = request.path.split('?')[0]!.split('/').pop()!;
+          if (name === 'SearchExercises') downloads++;
+          const data = name === 'SearchExercises' ? { items: names.map((n, i) => item(i, n)), nextToken: null } : ((context as Record<string, unknown>)[name] ?? { aggregateId: 'e-9' });
+          return { status: 200, headers: new Headers(), data: data as T, correlationId: 'c' };
+        },
+      };
+      const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
+      const list = async () => (await gateway.searchExercises({ memberId: 'm-1', locale: 'pt-BR' })).map((e) => e.name);
+      const own = { name: 'Subida no caixote', primaryMuscles: [], secondaryMuscles: [], equipment: 'none', logType: 'reps' } as unknown as Parameters<typeof gateway.createCustomExercise>[0];
+      await list();
+      await gateway.createCustomExercise(own);
+      // The first read after the command is still behind; the one a second later has the exercise.
+      expect(await list()).toEqual(['Remada baixa']);
+      names = ['Remada baixa', 'Subida no caixote'];
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(await list()).toEqual(names);
+      // Settled: kept a minute again.
+      await vi.advanceTimersByTimeAsync(20_000);
+      await list();
+      const settled = downloads;
+      await vi.advanceTimersByTimeAsync(30_000);
+      await list();
+      expect(downloads).toBe(settled);
+      await gateway.updateCustomExercise('e-9', own);
+      await list();
+      expect(downloads).toBe(settled + 1);
+      names = ['Remada baixa'];
+      await gateway.deleteCustomExercise('e-9');
+      expect(await list()).toEqual(names);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
