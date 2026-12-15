@@ -105,12 +105,13 @@ public struct MfpContainedSheet<Content: View>: View {
                 .contentShape(.rect)
                 .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
             HeightCap(fraction: maxHeightFraction) { VStack(alignment: .leading, spacing: 0) {
-                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
+                Capsule().fill(MfpColor.borderControl).frame(width: 36, height: 4).frame(maxWidth: .infinity)  // --mfp-border-control
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
                 if let title, let closeLabel {
                     // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
                     HStack(spacing: MfpSpace.s2) {
-                        Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
+                        // MfpParagraph: um título de duas linhas quebra onde o protótipo quebra.
+                        MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityAddTraits(.isHeader)
                         MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: onDismiss)
