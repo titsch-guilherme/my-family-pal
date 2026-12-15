@@ -23,6 +23,8 @@ export interface BaseExercise {
   readonly synonyms: Readonly<Record<Locale, ReadonlyArray<string>>>;
   readonly steps: Readonly<Record<Locale, ReadonlyArray<string>>>;
   readonly illustration: string | null;
+  /** Where an imported exercise came from (free-exercise-db); the curated ones have none (ADR-0076). */
+  readonly source?: string;
 }
 
 export type MeasureGroup = 'body_weight' | 'body_composition' | 'circumference' | 'skinfold';

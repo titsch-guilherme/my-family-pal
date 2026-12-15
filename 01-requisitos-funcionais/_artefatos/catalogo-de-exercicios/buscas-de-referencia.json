@@ -1,0 +1,89 @@
+{
+  "$comment": "ADR-0076: buscas de referência da biblioteca de exercícios. Cada implementação do algoritmo (TypeScript em @mfp/contracts/health/exercise-search.ts, Kotlin no app-android, Swift no app-ios) roda estas buscas sobre catalogo-de-exercicios.json (exercícios ativos; curado = sem campo source) e exige o exercício esperado entre os primeiros `top`.",
+  "cases": [
+    {
+      "locale": "pt-BR",
+      "text": "supino",
+      "expected": "barbell-bench-press",
+      "top": 1
+    },
+    {
+      "locale": "pt-BR",
+      "text": "remada",
+      "expected": "barbell-bent-over-row",
+      "top": 3
+    },
+    {
+      "locale": "pt-BR",
+      "text": "agachamento",
+      "expected": "back-squat",
+      "top": 3
+    },
+    {
+      "locale": "pt-BR",
+      "text": "agachameto",
+      "expected": "back-squat",
+      "top": 3
+    },
+    {
+      "locale": "pt-BR",
+      "text": "supno inclinado",
+      "expected": "incline-dumbbell-press",
+      "top": 1
+    },
+    {
+      "locale": "pt-BR",
+      "text": "barra",
+      "expected": "pull-up",
+      "top": 1
+    },
+    {
+      "locale": "pt-BR",
+      "text": "prancha",
+      "expected": "plank",
+      "top": 1
+    },
+    {
+      "locale": "pt-BR",
+      "text": "levantamento terra",
+      "expected": "deadlift",
+      "top": 1
+    },
+    {
+      "locale": "en-US",
+      "text": "squat",
+      "expected": "back-squat",
+      "top": 3
+    },
+    {
+      "locale": "en-US",
+      "text": "bench pres",
+      "expected": "barbell-bench-press",
+      "top": 3
+    },
+    {
+      "locale": "en-US",
+      "text": "deadlift",
+      "expected": "deadlift",
+      "top": 1
+    },
+    {
+      "locale": "en-US",
+      "text": "row",
+      "expected": "barbell-bent-over-row",
+      "top": 3
+    },
+    {
+      "locale": "en-US",
+      "text": "pull up",
+      "expected": "pull-up",
+      "top": 1
+    },
+    {
+      "locale": "en-US",
+      "text": "plank",
+      "expected": "plank",
+      "top": 1
+    }
+  ]
+}

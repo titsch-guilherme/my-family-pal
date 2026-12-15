@@ -44,11 +44,14 @@ export interface ExerciseSummary {
   readonly origin: ExerciseOrigin;
   readonly name: string;
   readonly primaryMuscles: ReadonlyArray<Muscle>;
-  /** Not in QRY-SearchExercises v1 items (the list meta uses primary + equipment). */
+  /** In QRY-SearchExercises v1 items since ADR-0076 (optional): the muscle filter looks at it too. */
   readonly secondaryMuscles?: ReadonlyArray<Muscle>;
   readonly equipment: Equipment;
   readonly logType: LogType;
   readonly lastUsedAt?: string | null;
+  /** Synonyms in the app's language and the curated flag (ADR-0076): the text search ranks with them. */
+  readonly synonyms?: ReadonlyArray<string>;
+  readonly curated?: boolean;
 }
 
 export interface Exercise extends ExerciseSummary {

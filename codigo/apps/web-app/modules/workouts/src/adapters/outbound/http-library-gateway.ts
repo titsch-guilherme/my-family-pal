@@ -2,6 +2,7 @@
 // QRY-GetExercise, QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout,
 // QRY-GetWorkoutPlan and the commands of exercises, workouts and plans. New ids come back in `aggregateId`.
 
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { uiLocale } from '@mfp/web-navigation';
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
@@ -12,6 +13,8 @@ import type { HttpHousehold } from './http-household.ts';
 
 const params = (o: Record<string, unknown>): Record<string, string> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)]));
+
+const LIBRARY_TTL_MS = 60_000;
 
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway {
   // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
@@ -30,10 +33,22 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     } while (nextToken);
     return items;
   };
+  const library = new Map<string, { at: number; items: ExerciseSummary[] }>();
 
   return {
-    searchExercises: (search, call) =>
-      get<{ items: ExerciseSummary[] }>('SearchExercises', { ...search, locale: search.locale ?? uiLocale(), limit: 100 }, call).then((r) => r.items),
+    // ADR-0076: the app downloads the whole library (every page; it was cut at 100) and ranks the text itself, with the
+    // algorithm the service and the native apps share. The list is kept a minute, so typing does not download it again.
+    searchExercises: async ({ text, ...rest }, call) => {
+      const locale = rest.locale ?? uiLocale();
+      const key = JSON.stringify({ ...rest, locale });
+      const cached = library.get(key);
+      const list = cached && Date.now() - cached.at < LIBRARY_TTL_MS ? cached.items : undefined;
+      const items = list ?? (await pages<ExerciseSummary>('SearchExercises', { ...rest, locale }, call));
+      if (!list) library.set(key, { at: Date.now(), items });
+      if (!text?.trim()) return items;
+      const used = new Set(items.filter((e) => e.lastUsedAt).map((e) => e.exerciseId));
+      return searchExercises(items.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { used, locale });
+    },
     getExercise: (exerciseId, call) => get<Exercise>('GetExercise', { exerciseId, locale: uiLocale() }, call),
     createCustomExercise: async (exercise) => ({ exerciseId: (await send('CreateCustomExercise', { ...exercise })).aggregateId ?? '' }),
     updateCustomExercise: async (exerciseId, exercise) => {

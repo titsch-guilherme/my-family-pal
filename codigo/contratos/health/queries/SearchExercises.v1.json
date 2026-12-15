@@ -185,6 +185,45 @@
                   "null"
                 ],
                 "format": "date-time"
+              },
+              "secondaryMuscles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "chest",
+                    "back",
+                    "shoulders",
+                    "biceps",
+                    "triceps",
+                    "forearms",
+                    "abs",
+                    "lower_back",
+                    "glutes",
+                    "quadriceps",
+                    "hamstrings",
+                    "calves",
+                    "full_body",
+                    "cardio"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 6,
+                "description": "Músculos secundários (opcional; ADR-0076, para o filtro no app)."
+              },
+              "synonyms": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "maxItems": 20,
+                "description": "Sinônimos no idioma pedido (opcional; ADR-0076, para a busca no app)."
+              },
+              "curated": {
+                "type": "boolean",
+                "description": "Um dos exercícios curados do catálogo (os 45 originais); a busca os põe um pouco acima (ADR-0076)."
               }
             },
             "required": [

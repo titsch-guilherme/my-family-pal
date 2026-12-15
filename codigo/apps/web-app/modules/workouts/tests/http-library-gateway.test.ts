@@ -92,3 +92,32 @@ describe('HTTP library gateway follows the health contract', () => {
     expectTimeZoneOnHealthCalls(calls, deviceTimeZone());
   });
 });
+
+describe('ADR-0076 biblioteca inteira no app e busca por relevância', () => {
+  const item = (n: number, name: string, extra: Record<string, unknown> = {}) => ({ exerciseId: `e-${n}`, origin: 'base', name, primaryMuscles: ['chest'], equipment: 'barbell', logType: 'weight_reps', ...extra });
+
+  it('[ADR-0076] baixa todas as páginas (antes parava em 100), busca no app e não baixa de novo a cada letra', async () => {
+    const first = Array.from({ length: 100 }, (_, n) => item(n, `Exercício ${String(n).padStart(3, '0')}`));
+    const pagesSeen: unknown[] = [];
+    const calls: HttpRequest[] = [];
+    const http: HttpClient = {
+      async request<T>(request: HttpRequest) {
+        calls.push(request);
+        const name = request.path.split('/').pop()!;
+        if (name !== 'SearchExercises') return { status: 200, headers: new Headers(), data: (context as Record<string, unknown>)[name] as T, correlationId: 'c' };
+        const token = new URLSearchParams(request.path.split('?')[1] ?? '').get('nextToken') ?? (request as { query?: Record<string, string> }).query?.nextToken;
+        pagesSeen.push(token ?? null);
+        const data = pagesSeen.length === 1
+          ? { items: first, nextToken: 'p2' }
+          : { items: [item(100, 'Supino reto com barra', { synonyms: ['supino'], curated: true }), item(101, 'Arremesso de Peito Supino')], nextToken: null };
+        return { status: 200, headers: new Headers(), data: data as T, correlationId: 'c' };
+      },
+    };
+    const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
+    expect(await gateway.searchExercises({ memberId: 'm-1', locale: 'pt-BR' })).toHaveLength(102);
+    const found = await gateway.searchExercises({ memberId: 'm-1', locale: 'pt-BR', text: 'supno' });
+    expect(found.map((e) => e.name)).toEqual(['Supino reto com barra', 'Arremesso de Peito Supino']);
+    expect(pagesSeen).toHaveLength(2);
+    expect(calls.filter((c) => c.path.includes('SearchExercises')).every((c) => !JSON.stringify(c).includes('supno'))).toBe(true);
+  });
+});
