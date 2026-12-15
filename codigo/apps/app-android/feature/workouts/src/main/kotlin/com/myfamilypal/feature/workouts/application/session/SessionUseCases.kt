@@ -24,6 +24,7 @@ import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -164,6 +165,9 @@ class SessionUseCases(
 
     /** Exercises to swap in or add (the library of the family) and the names of muscles and equipment. */
     suspend fun catalog(): ExerciseCatalog? = (exercises.catalog() as? MfpResult.Success)?.value
+
+    /** When the member last used each exercise: the search puts them a little above (ADR-0076). Empty when it cannot be read. */
+    suspend fun lastUsed(memberId: String): Map<String, Instant> = (exercises.lastUsed(memberId) as? MfpResult.Success)?.value.orEmpty()
 
     /**
      * Saves the session (RN-SAU-EXECUCAO-008, RN-SAU-TREINO-006): it is kept with the workout, the date, the duration and

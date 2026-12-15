@@ -55,9 +55,9 @@ public struct WorkoutsUseCases: Sendable {
     // MARK: Biblioteca (RF-SAU-EXERCICIO-001 a -006)
 
     public func search(_ query: String, filter: ExerciseRules.Filter, language: AppLanguage, memberId: String) async throws -> [Exercise] {
-        async let all = gateway.exercises()
-        async let recent = gateway.recentExerciseIds(memberId: memberId)
-        return ExerciseRules.search(try await all, query: query, filter: filter, language: language, recent: try await recent)
+        // Nesta ordem: a lista do membro já traz a biblioteca inteira, e o gateway a reaproveita em vez de baixar duas vezes.
+        let recent = try await gateway.recentExerciseIds(memberId: memberId)
+        return ExerciseRules.search(try await gateway.exercises(), query: query, filter: filter, language: language, recent: recent)
     }
 
     public func exercise(_ id: String) async throws -> Exercise {

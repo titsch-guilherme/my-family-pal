@@ -44,10 +44,15 @@ public enum BaseExerciseCatalog {
     public static let all: [Exercise] = {
         guard let url = Bundle.module.url(forResource: "exercise-catalog", withExtension: "json"),
               let data = try? Data(contentsOf: url),
-              let file = try? JSONDecoder().decode(CatalogFile.self, from: data) else {
+              let exercises = try? parse(data) else {
             assertionFailure("exercise-catalog.json missing or invalid")
             return []
         }
+        return exercises
+    }()
+
+    static func parse(_ data: Data) throws -> [Exercise] {
+        let file = try JSONDecoder().decode(CatalogFile.self, from: data)
         return file.exercises.compactMap { e in
             guard let equipment = Equipment(rawValue: e.equipment), let logType = LogType(rawValue: e.logType) else { return nil }
             return Exercise(id: e.id, names: .init(pt: e.name["pt-BR"] ?? "", en: e.name["en-US"] ?? ""),
@@ -55,13 +60,16 @@ public enum BaseExerciseCatalog {
                             primary: e.primaryMuscles.compactMap(MuscleGroup.init(rawValue:)),
                             secondary: e.secondaryMuscles.compactMap(MuscleGroup.init(rawValue:)),
                             equipment: equipment, logType: logType, origin: .base, active: e.status == "active",
-                            steps: .init(pt: e.steps["pt-BR"] ?? [], en: e.steps["en-US"] ?? []))
+                            steps: .init(pt: e.steps["pt-BR"] ?? [], en: e.steps["en-US"] ?? []),
+                            curated: e.source == nil)
         }
-    }()
+    }
 
     private struct CatalogFile: Decodable {
         struct Item: Decodable {
             let id: String, status: String, equipment: String, logType: String
+            /// Where an imported exercise comes from; the curated ones have none.
+            let source: String?
             let name: [String: String]
             let synonyms: [String: [String]], steps: [String: [String]]
             let primaryMuscles: [String], secondaryMuscles: [String]

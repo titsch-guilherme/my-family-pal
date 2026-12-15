@@ -95,13 +95,16 @@ public struct Exercise: Sendable, Equatable, Identifiable, Hashable, Codable {
     public var steps: Localized<[String]>
     /// Quem criou (personalizado): dependente com conta só edita os que criou (RN-SAU-EXERCICIO-003).
     public var createdBy: String?
+    /// Um dos exercícios curados do catálogo (sem `source` em ART-EXERCICIOS): acima dos importados na busca (ADR-0076).
+    /// Opcional porque as sessões guardadas no aparelho antes deste campo não o têm.
+    public var curated: Bool?
 
     public init(id: String, names: Localized<String>, synonyms: Localized<[String]> = .init([]), primary: [MuscleGroup],
                 secondary: [MuscleGroup] = [], equipment: Equipment, logType: LogType, origin: ExerciseOrigin, active: Bool = true,
-                steps: Localized<[String]> = .init([]), createdBy: String? = nil) {
+                steps: Localized<[String]> = .init([]), createdBy: String? = nil, curated: Bool? = nil) {
         self.id = id; self.names = names; self.synonyms = synonyms; self.primary = primary; self.secondary = secondary
         self.equipment = equipment; self.logType = logType; self.origin = origin; self.active = active; self.steps = steps
-        self.createdBy = createdBy
+        self.createdBy = createdBy; self.curated = curated
     }
 
     public func hash(into h: inout Hasher) { h.combine(id) }
@@ -128,29 +131,25 @@ public enum ExerciseRules {
         public var isEmpty: Bool { regions.isEmpty && equipment.isEmpty }
     }
 
-    /// Busca por nome e sinônimos no idioma do app; base Inativo some (RN-SAU-EXERCICIO-001). Ordem: correspondência
-    /// exata, depois os já usados pelo membro (mais recentes primeiro), depois alfabética.
+    /// Busca por nome e sinônimos no idioma do app, por relevância (`ExerciseRelevance`, ADR-0076); base Inativo some
+    /// (RN-SAU-EXERCICIO-001). Sem texto: os já usados pelo membro (mais recentes primeiro), depois alfabética. Os filtros
+    /// valem sobre o catálogo inteiro.
     public static func search(_ all: [Exercise], query: String, filter: Filter = .init(), language: AppLanguage,
                               recent: [String] = []) -> [Exercise] {
-        let q = fold(query)
         let groups = filter.regions.reduce(into: Set<MuscleGroup>()) { $0.formUnion($1.groups) }
         let equip = Set(filter.equipment.map(\.filterFamily))
         let found = all.filter { e in
             guard e.active || e.origin == .family else { return false }
-            if !q.isEmpty {
-                let terms = [e.name(language)] + e.synonyms(language)
-                guard terms.contains(where: { fold($0).contains(q) }) else { return false }
-            }
             if !groups.isEmpty, groups.isDisjoint(with: e.primary + e.secondary) { return false }
             if !equip.isEmpty, !equip.contains(e.equipment.filterFamily) { return false }
             return true
         }
-        func rank(_ e: Exercise) -> (Int, Int, String) {
-            let exact = !q.isEmpty && ([e.name(language)] + e.synonyms(language)).contains { fold($0) == q }
-            let used = recent.firstIndex(of: e.id) ?? Int.max
-            return (exact ? 0 : 1, used, fold(e.name(language)))
+        if !ExerciseRelevance.terms(query).isEmpty {
+            return ExerciseRelevance.rank(found, text: query, used: Set(recent), language: language)
         }
-        return found.sorted { rank($0) < rank($1) }
+        let position = Dictionary(recent.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
+        return found.map { (exercise: $0, used: position[$0.id] ?? Int.max, name: fold($0.name(language))) }
+            .sorted { ($0.used, $0.name) < ($1.used, $1.name) }.map(\.exercise)
     }
 
     /// Sugestões de troca (RN-SAU-TREINO-014, ordem literal, decisão 2 da r11): mais músculos principais em comum, depois

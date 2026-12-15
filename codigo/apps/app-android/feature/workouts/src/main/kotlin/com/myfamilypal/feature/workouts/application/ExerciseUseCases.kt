@@ -20,7 +20,7 @@ import java.time.Instant
 
 /** What the library screen needs to search: catalog, the member's usage and who is looking. */
 data class LibraryData(val catalog: ExerciseCatalog, val lastUsed: Map<String, Instant>, val viewer: HealthViewer, val memberId: String) {
-    fun search(query: ExerciseQuery): List<Exercise> = ExerciseSearch.search(catalog.exercises, query, lastUsed)
+    fun search(query: ExerciseQuery): List<Exercise> = ExerciseSearch.search(catalog.exercises, query, lastUsed, catalog.locale)
 }
 
 /** Exercise detail (RF-SAU-EXERCICIO-002): the exercise, the member's last session with it and its estimated 1RM. */

@@ -394,7 +394,7 @@ public final class LibraryModel {
             let all = (try? await useCases.swapSuggestions(for: current, excluding: Set(inWorkout), language: flow.language)) ?? []
             // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
             results = Array(all.filter { e in
-                (regions.isEmpty || e.primary.contains { regions.contains($0.region) })
+                (regions.isEmpty || e.primary.contains { regions.contains($0.region) } || e.secondary.contains { g in regions.contains { $0.groups.contains(g) } })
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
             }.prefix(Self.swapShown))
             return

@@ -50,6 +50,8 @@ data class SessionScreenUi(
     val reps: String = "",
     val overlay: SessionOverlay? = null,
     val catalog: ExerciseCatalog? = null,
+    /** Read when the picker opens, for the order of its search. */
+    val lastUsed: Map<String, Instant>? = null,
 ) {
     val session: WorkoutSession get() = context.session
 }
@@ -280,7 +282,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     fun skipExercise() = ui?.let { u -> apply { sessions.skip(it, u.session.current) } }
 
-    fun openPicker(swap: Boolean) = edit { it.copy(overlay = SessionOverlay.Picker(swap)) }
+    fun openPicker(swap: Boolean) {
+        val u = ui ?: return
+        edit { it.copy(overlay = SessionOverlay.Picker(swap)) }
+        if (u.lastUsed == null) viewModelScope.launch {
+            val used = sessions.lastUsed(u.session.memberId)
+            edit { it.copy(lastUsed = used) }
+        }
+    }
     fun searchOther() = edit { u -> (u.overlay as? SessionOverlay.Picker)?.let { u.copy(overlay = it.copy(searching = true)) } ?: u }
     fun search(query: String) = edit { u -> (u.overlay as? SessionOverlay.Picker)?.let { u.copy(overlay = it.copy(query = query)) } ?: u }
 
