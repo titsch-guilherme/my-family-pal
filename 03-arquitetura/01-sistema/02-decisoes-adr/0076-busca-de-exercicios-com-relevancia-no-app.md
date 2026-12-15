@@ -46,7 +46,7 @@ Escolha do responsável em 2026-12-15: **o app baixa o catálogo e busca nele** 
    - reforços: nome ou sinônimo **igual** à busca em 1º; **usados pelo membro** ×1,5; os **45 exercícios originais** (curados) ×3 (calibrado nas buscas de referência: com ×1,2, "squat" trazia "Squat Jerk" antes de "Barbell back squat");
    - desempate pelo nome no idioma do app.
    O web pode usar o MiniSearch se os testes de referência passarem igual; senão, usa a mesma especificação.
-3. **Testes de referência compartilhados:** um arquivo `_artefatos/catalogo-de-exercicios/buscas-de-referencia.json` (busca, idioma e o exercício esperado entre os N primeiros) é lido pelos testes dos três apps e do serviço. Uma plataforma que diverge falha no próprio CI.
+3. **Testes de referência compartilhados:** um arquivo `codigo/contratos/health/exercise-search.reference.json` (fica no código, não nos artefatos do requisito, para não invalidar a aprovação do catálogo) (busca, idioma e o exercício esperado entre os N primeiros) é lido pelos testes dos três apps e do serviço. Uma plataforma que diverge falha no próprio CI.
 4. **Filtros no app**, sobre o catálogo inteiro: grupo muscular (primário ou secundário, com os grupos dos chips) e equipamento, combináveis.
 5. **O serviço (`QRY-SearchExercises`) e o assistente** passam a usar a mesma especificação em TypeScript (`@mfp/contracts/health/exercise-search.ts`), para o assistente achar o que o app acha. Os itens da resposta ganham, de forma aditiva e opcional, `secondaryMuscles`, `synonyms` e `curated`, que o app precisa para filtrar e buscar.
 6. **Requisito:** `RN-SAU-EXERCICIO-004` passa a dizer ordem por relevância e tolerância a erro, com aprovação na revisão do módulo 03.

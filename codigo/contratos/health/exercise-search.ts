@@ -1,6 +1,6 @@
 // Relevance search of the exercise library (ADR-0076, RN-SAU-EXERCICIO-004). The same algorithm is implemented in
-// Kotlin (app-android) and Swift (app-ios); `01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/
-// buscas-de-referencia.json` is checked by the tests of every implementation, so they keep the same order.
+// Kotlin (app-android) and Swift (app-ios); `exercise-search.reference.json` (next to this file) is checked by the
+// tests of every implementation, so they keep the same order.
 // Pure and dependency free: the web app and servico-saude (and the assistant through it) import it from here.
 
 export interface SearchableExercise {

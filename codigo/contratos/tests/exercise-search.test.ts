@@ -7,7 +7,7 @@ import { exerciseScore, searchExercises, searchTerm, searchTerms, withinOneEdit,
 const DIR = '../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/';
 type Raw = { id: string; status: string; source?: string; name: Record<string, string>; synonyms: Record<string, string[]> };
 const catalog = (JSON.parse(readFileSync(new URL(DIR + 'catalogo-de-exercicios.json', import.meta.url), 'utf8')) as { exercises: Raw[] }).exercises.filter((e) => e.status === 'active');
-const reference = JSON.parse(readFileSync(new URL(DIR + 'buscas-de-referencia.json', import.meta.url), 'utf8')) as { cases: { locale: string; text: string; expected: string; top: number }[] };
+const reference = JSON.parse(readFileSync(new URL('../health/exercise-search.reference.json', import.meta.url), 'utf8')) as { cases: { locale: string; text: string; expected: string; top: number }[] };
 const library = (locale: string): SearchableExercise[] => catalog.map((e) => ({ exerciseId: e.id, name: e.name[locale]!, synonyms: e.synonyms[locale] ?? [], curated: e.source === undefined }));
 
 describe('ADR-0076 busca de exercícios por relevância (RN-SAU-EXERCICIO-004)', () => {
