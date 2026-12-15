@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PEOPLE, customExercise, makeHarness, session, sessionExercise, sets, type Harness } from './helpers.ts';
 
-interface Item { exerciseId: string; name: string; origin: string; primaryMuscles: string[]; equipment: string; logType: string; lastUsedAt: string | null }
+interface Item { exerciseId: string; name: string; synonyms: string[]; origin: string; primaryMuscles: string[]; equipment: string; logType: string; lastUsedAt: string | null }
 const search = (h: Harness, params: Record<string, string | number>, headers: Record<string, string> = {}) =>
   h.ok<{ items: Item[] }>(PEOPLE.guilherme, 'SearchExercises', params, headers).then((r) => r.items);
 
@@ -12,7 +12,8 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     const items = await search(h, { text: 'REMADA' });
     // The catalog generated from the free-exercise-db (ADR-0074) has more rows than these; the curated ones are there.
     expect(items.map((i) => i.exerciseId)).toEqual(expect.arrayContaining(['X-REMADA', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'seated-cable-row']));
-    expect(items.every((i) => /remada/i.test(i.name))).toBe(true);
+    // Nome ou sinônimo contém o texto (ex.: "remada alta sumô" é sinônimo da puxada alta sumô), como nos apps.
+    expect(items.every((i) => [i.name, ...i.synonyms].some((text) => /remada/i.test(text)))).toBe(true);
     expect(items.find((i) => i.exerciseId === 'X-REMADA')?.origin).toBe('family');
     // Sinônimo e acento: "serrote" acha a remada unilateral; "flexao" acha "Flexão de braços".
     expect((await search(h, { text: 'serrote' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);

@@ -21,7 +21,20 @@ node codigo/ferramentas-de-carga/alimentos/gerar.ts --fontes <pasta dos zips> --
 ## Exercícios
 
 ```bash
+# catálogo inteiro, a partir da fonte
 node codigo/ferramentas-de-carga/exercicios/gerar.ts --fonte <exercises.json do commit fixado> --versao AAAA-MM-DD
+# só a revisão, sobre o catálogo já gerado (não precisa da fonte)
+node codigo/ferramentas-de-carga/exercicios/gerar.ts --so-revisao --versao AAAA-MM-DD
 ```
+
+Para corrigir um texto ou uma classificação, mude o arquivo da revisão e rode com `--so-revisao`; o catálogo não se edita à mão:
+
+| Arquivo em `exercicios/` | Chave | O que corrige |
+|---|---|---|
+| `revisao-nomes.pt-BR.json` | id do exercício | Nome e sinônimos de busca |
+| `revisao-passos.pt-BR.json` | texto do passo em inglês (`passos`) ou id (`excecoes`, quando um passo repetido na fonte está errado num exercício) | Passos |
+| `revisao-classificacao.json` | id do exercício | Músculos, equipamento e tipo de registro, com o valor anterior (`de`), o novo (`para`) e o motivo |
+
+O exercício sai `translation: reviewed` quando o nome e todos os passos estão na revisão. O gerador para com erro se a revisão citar um id ou passo que não existe, ou se o valor `de` não for mais o do mapeamento. Para desfazer uma correção de classificação, troque o `para` (ou gere de novo com `--fonte`).
 
 O gerador traduz só o que ainda não está em `traducoes.pt-BR.json` (precisa de macOS 26 ou mais novo com o pacote de idioma pt-BR instalado). Depois, copie o catálogo para o Android (`feature/workouts/src/main/resources/health/exercise-catalog.json`) e o iOS (`Packages/Features/Workouts/Sources/MFPFeatureWorkouts/Resources/exercise-catalog.json`) e rode `node scripts/generate-exercise-catalog.mjs` no módulo `workouts` do web-app.
