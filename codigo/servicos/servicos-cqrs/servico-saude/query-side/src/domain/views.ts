@@ -20,6 +20,8 @@ export interface LibraryExercise {
   readonly steps: ReadonlyArray<string>;
   readonly illustration: string | null;
   readonly createdBy: string | null;
+  /** One of the curated exercises of the catalog (ADR-0076). */
+  readonly curated: boolean;
 }
 
 export const fromBase = (id: string, locale: Locale): LibraryExercise | undefined => {
@@ -38,6 +40,7 @@ export const fromBase = (id: string, locale: Locale): LibraryExercise | undefine
     steps: base.steps[locale],
     illustration: base.illustration,
     createdBy: null,
+    curated: base.source === undefined,
   };
 };
 
@@ -54,6 +57,7 @@ export const fromCustom = (c: CustomExercise): LibraryExercise => ({
   steps: [],
   illustration: null,
   createdBy: c.createdBy,
+  curated: false,
 });
 
 /** The whole library: active base exercises and the family's own (RN-SAU-EXERCICIO-001, -003). */
@@ -84,15 +88,16 @@ export interface SearchInput {
 }
 
 /**
- * Search (RN-SAU-EXERCICIO-004, RN-SAU-TREINO-014): name and synonyms; muscle as primary or secondary; equipment.
- * Order: exact match, then used by the member (most recent first), then alphabetical. `similarTo` (swap) lists first
- * the exercises with the same primary muscle, then the same equipment.
+ * Search (RN-SAU-EXERCICIO-004, RN-SAU-TREINO-014, ADR-0076): name and synonyms by relevance (`rankByText`: the shared
+ * algorithm of `@mfp/contracts/health/exercise-search`, the same the apps run, given by the application layer); muscle as primary or secondary; equipment. Without
+ * text: used by the member (most recent first), then alphabetical. `similarTo` (swap) lists first the exercises with
+ * the same primary muscle, then the same equipment.
  */
-export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput): LibraryExercise[] => {
-  const text = input.text ? normalize(input.text) : '';
-  const matches = all.filter(
+export type RankByText = (items: ReadonlyArray<LibraryExercise>, text: string, used: ReadonlySet<string>, locale: Locale) => LibraryExercise[];
+
+export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, locale: Locale, rankByText: RankByText): LibraryExercise[] => {
+  const filtered = all.filter(
     (e) =>
-      (!text || [e.name, ...e.synonyms].some((n) => normalize(n).includes(text))) &&
       (!input.muscle || e.primaryMuscles.includes(input.muscle) || e.secondaryMuscles.includes(input.muscle)) &&
       (!input.equipment || e.equipment === input.equipment) &&
       e.exerciseId !== input.similarTo?.exerciseId,
@@ -103,19 +108,20 @@ export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput):
     const samePrimary = e.primaryMuscles.some((m) => s.primaryMuscles.includes(m));
     return samePrimary ? (e.equipment === s.equipment ? 0 : 1) : e.equipment === s.equipment ? 2 : 3;
   };
-  const exact = (e: LibraryExercise) => (text && [e.name, ...e.synonyms].some((n) => normalize(n) === text) ? 0 : 1);
-  return [...matches].sort((a, b) => {
-    const bySimilarity = similarity(a) - similarity(b);
-    if (bySimilarity !== 0) return bySimilarity;
-    const byExact = exact(a) - exact(b);
-    if (byExact !== 0) return byExact;
+  const byUse = (a: LibraryExercise, b: LibraryExercise): number => {
     const ua = input.lastUsed.get(a.exerciseId);
     const ub = input.lastUsed.get(b.exerciseId);
     if (ua && ub && ua !== ub) return ua < ub ? 1 : -1;
     if (ua && !ub) return -1;
     if (!ua && ub) return 1;
-    return a.name.localeCompare(b.name, 'pt-BR');
-  });
+    return a.name.localeCompare(b.name, locale);
+  };
+  const text = input.text?.trim() ?? '';
+  const ranked = text
+    ? rankByText(filtered, text, new Set(input.lastUsed.keys()), locale)
+    : [...filtered].sort(byUse);
+  // Relevance (or use) order inside each similarity band: a stable sort keeps it.
+  return input.similarTo ? ranked.sort((a, b) => similarity(a) - similarity(b)) : ranked;
 };
 
 /**

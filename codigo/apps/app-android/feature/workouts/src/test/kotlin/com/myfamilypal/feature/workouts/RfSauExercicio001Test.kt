@@ -13,6 +13,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseQuery
+import com.myfamilypal.feature.workouts.domain.ExerciseRelevance
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.Workouts
@@ -42,7 +43,7 @@ class RfSauExercicio001Test {
         vm.setQuery("remada")
         val rows = ui(vm).rows
         assertTrue(rows.isNotEmpty())
-        assertTrue(rows.all { ExerciseSearch.matchesText(it, "remada") }, "every row has \"remada\" in the name or a synonym")
+        assertTrue(rows.all { (listOf(it.name) + it.synonyms).any { n -> "remada" in ExerciseRelevance.normalize(n) } }, "every row has \"remada\" in the name or a synonym")
         assertTrue(rows.any { it.origin == ExerciseOrigin.Base } && rows.any { it.origin == ExerciseOrigin.Family }, "base and family exercises")
         assertTrue(FakeHealthStore.INVERTED_ROW in rows.map { it.id })
     }

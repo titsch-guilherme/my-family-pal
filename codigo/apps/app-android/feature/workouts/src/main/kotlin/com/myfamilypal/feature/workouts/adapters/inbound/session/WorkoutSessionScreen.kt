@@ -103,6 +103,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.shortDate
 import com.myfamilypal.feature.workouts.adapters.inbound.Overline
 import com.myfamilypal.feature.workouts.adapters.inbound.SearchField
 import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
+import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.core.designsystem.components.MfpDividedList
@@ -554,10 +555,8 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
             val list = if (o.searching) {
                 SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
-                val q = o.query.trim().lowercase()
-                // By name, as the library's search (trocarBusca: Supino inclinado com halteres, then Supino reto com barra).
-                val collator = java.text.Collator.getInstance(appLocale())
-                all.filter { x -> x.active && x.id !in inWorkout && (q.isEmpty() || x.name.lowercase().contains(q)) }.sortedWith(compareBy(collator) { it.name }).take(12)
+                // The same search as the library (ADR-0076).
+                catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty().filterNot { it.id in inWorkout }.take(12)
             } else {
                 if (current != null && v != null) Overline(stringResource(R.string.exercises_same_muscles, joinedList(current.primaryMuscles.map { lower(v.muscle(it)) })))
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)

@@ -1,7 +1,6 @@
 package com.myfamilypal.feature.workouts.domain
 
 import java.text.Collator
-import java.text.Normalizer
 import java.time.Instant
 import java.util.Locale
 
@@ -71,7 +70,12 @@ data class Exercise(
     val active: Boolean = true,
     val createdBy: String? = null,
     val duplicatedFrom: String? = null,
+    /** One of the curated exercises of the catalog (no `source` in ART-EXERCICIOS): above the imported ones in the search (ADR-0076). */
+    val curated: Boolean = false,
 ) {
+    /** The words the search compares, made once per exercise. */
+    val terms: ExerciseTerms by lazy(LazyThreadSafetyMode.PUBLICATION) { ExerciseTerms(name, synonyms) }
+
     /** Pair of dumbbells: the load is per dumbbell (SAU-P-19). */
     val perDumbbell: Boolean get() = equipment == Equipment.DUMBBELL_PAIR
 }
@@ -87,7 +91,8 @@ data class ExerciseVocabulary(
     fun logType(type: LogType) = logTypes[type] ?: type.key
 }
 
-data class ExerciseCatalog(val vocabulary: ExerciseVocabulary, val exercises: List<Exercise>)
+/** [locale] is the language the names are in (ties of the search are by name). */
+data class ExerciseCatalog(val vocabulary: ExerciseVocabulary, val exercises: List<Exercise>, val locale: Locale = Locale.forLanguageTag("pt-BR"))
 
 /** Fields of a family exercise (RF-SAU-EXERCICIO-003/-004). */
 data class ExerciseDraft(
@@ -108,31 +113,23 @@ data class ExerciseQuery(
 
 /** RN-SAU-EXERCICIO-004: search, filters and order. Pure. */
 object ExerciseSearch {
-    private val marks = Regex("\\p{Mn}+")
-
-    fun normalize(text: String): String = marks.replace(Normalizer.normalize(text.trim(), Normalizer.Form.NFD), "").lowercase(Locale.ROOT)
-
-    fun matchesText(exercise: Exercise, text: String): Boolean {
-        val q = normalize(text)
-        if (q.isEmpty()) return true
-        return (listOf(exercise.name) + exercise.synonyms).any { normalize(it).contains(q) }
-    }
-
     fun matches(exercise: Exercise, query: ExerciseQuery): Boolean {
         if (!exercise.active) return false
-        if (!matchesText(exercise, query.text)) return false
         if (query.muscles.isNotEmpty() && (exercise.primaryMuscles + exercise.secondaryMuscles).none { it in query.muscles }) return false
         if (query.equipment.isNotEmpty() && exercise.equipment !in query.equipment) return false
         return true
     }
 
-    /** Exact match first, then the ones the member used (most recent first), then alphabetical in the app language. */
+    /**
+     * With a text, by relevance ([ExerciseRelevance], ADR-0076). Without one, the exercises the member used (most recent
+     * first), then alphabetical in the app language. The filters cut the whole catalog.
+     */
     fun search(all: List<Exercise>, query: ExerciseQuery, lastUsed: Map<String, Instant>, locale: Locale = Locale.forLanguageTag("pt-BR")): List<Exercise> {
-        val q = normalize(query.text)
+        val found = all.filter { matches(it, query) }
+        if (ExerciseRelevance.terms(query.text).isNotEmpty()) return ExerciseRelevance.rank(found, query.text, lastUsed.keys, locale)
         val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
-        return all.filter { matches(it, query) }.sortedWith(
-            compareBy<Exercise> { e -> if (q.isNotEmpty() && (listOf(e.name) + e.synonyms).any { normalize(it) == q }) 0 else 1 }
-                .thenBy { e -> if (lastUsed.containsKey(e.id)) 0 else 1 }
+        return found.sortedWith(
+            compareBy<Exercise> { e -> if (lastUsed.containsKey(e.id)) 0 else 1 }
                 .thenByDescending { e -> lastUsed[e.id] ?: Instant.MIN }
                 .thenComparator { a, b -> collator.compare(a.name, b.name) },
         )

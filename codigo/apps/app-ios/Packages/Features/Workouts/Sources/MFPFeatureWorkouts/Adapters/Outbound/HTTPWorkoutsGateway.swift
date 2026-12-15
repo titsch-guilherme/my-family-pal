@@ -11,6 +11,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let encoder = JSONEncoder()
     private var context: Viewer?
     private var exerciseCache: [String: Exercise] = [:]
+    private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
+    private var libraryCache: [String: LibraryDownload] = [:]
+    static let libraryTTL: TimeInterval = 60
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -108,9 +111,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let base = BaseExerciseCatalog.all.first { $0.id == d.exerciseId }
         let family = d.origin == "family"
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
-                        primary: d.primaryMuscles.compactMap(Self.muscle), secondary: base?.secondary ?? [],
+                        primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]))
+                        steps: base?.steps ?? .init([]), curated: base?.curated)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -154,26 +157,46 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
-        let v = try await viewer()
-        var out: [Exercise] = []
-        var next: String?
-        repeat {
-            var params = ["familyId": v.familyId, "locale": locale, "limit": "100"]
-            if let next { params["nextToken"] = next }
-            let page: SearchExercisesResponse = try await query(HealthWorkoutsContracts.searchExercisesPath, params)
-            out += page.items.map(exercise)
-            next = page.nextToken
-        } while next != nil
+        let out = try await library(memberId: nil).map(exercise)
         for e in out { exerciseCache[e.id] = e }
         return out
     }
 
+    /// Todos os usados pelo membro, os mais recentes primeiro (a biblioteca vem em ordem alfabética: todas as páginas).
     public func recentExerciseIds(memberId: String) async throws -> [String] {
+        try await library(memberId: memberId).compactMap { d in Self.date(d.lastUsedAt).map { (id: d.exerciseId, at: $0) } }
+            .sorted { $0.at > $1.at }.map(\.id)
+    }
+
+    /// A biblioteca inteira, com `nextToken` até o fim, guardada por um minuto (ADR-0076): digitar na busca não baixa de
+    /// novo. A lista pedida com um membro traz os mesmos exercícios e serve também a quem não precisa do último uso.
+    private func library(memberId: String?) async throws -> [ExerciseListItemDTO] {
+        let fresh = libraryCache.filter { Date.now.timeIntervalSince($0.value.at) < Self.libraryTTL }
+        libraryCache = fresh
+        let key = memberId ?? ""
+        if let hit = fresh[key] ?? (memberId == nil ? fresh.values.first : nil) { return try await hit.task.value }
+        let task = Task { try await self.downloadLibrary(memberId: memberId) }
+        let entry = LibraryDownload(id: UUID(), at: .now, task: task)
+        libraryCache[key] = entry
+        do { return try await task.value } catch {
+            if libraryCache[key]?.id == entry.id { libraryCache[key] = nil }
+            throw error
+        }
+    }
+
+    private func downloadLibrary(memberId: String?) async throws -> [ExerciseListItemDTO] {
         let fid = try await familyId()
-        let page: SearchExercisesResponse = try await query(HealthWorkoutsContracts.searchExercisesPath,
-                                                            ["familyId": fid, "memberId": memberId, "locale": locale, "limit": "100"])
-        return page.items.filter { $0.lastUsedAt != nil }
-            .sorted { (Self.date($0.lastUsedAt) ?? .distantPast) > (Self.date($1.lastUsedAt) ?? .distantPast) }.map(\.exerciseId)
+        var out: [ExerciseListItemDTO] = []
+        var next: String?
+        repeat {
+            var params = ["familyId": fid, "locale": locale, "limit": "100"]
+            if let memberId { params["memberId"] = memberId }
+            if let next { params["nextToken"] = next }
+            let page: SearchExercisesResponse = try await query(HealthWorkoutsContracts.searchExercisesPath, params)
+            out += page.items
+            next = page.nextToken
+        } while next != nil
+        return out
     }
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
@@ -186,6 +209,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy)
         exerciseCache[id] = created
+        libraryCache = [:]
         return created
     }
 
@@ -194,11 +218,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
             secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+        libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        libraryCache = [:]
     }
 
     public func workoutsUsing(exerciseId: String) async throws -> Int {
@@ -343,6 +369,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
         let fid = try await familyId()
         // A chave de idempotência é a própria sessão: retomada e envio sem rede não duplicam (RN-SAU-EXECUCAO-010).
+        defer { libraryCache = [:] }
         return try Self.finishResult(try await command(HealthWorkoutsContracts.finishWorkoutSessionPath, Self.finishRequest(s, familyId: fid, options: options), idempotencyKey: s.id))
     }
 

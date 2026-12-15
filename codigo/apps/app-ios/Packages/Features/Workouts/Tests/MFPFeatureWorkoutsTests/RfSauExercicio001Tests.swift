@@ -9,10 +9,11 @@ import Testing
         let found = try await w.uc.search("remada", filter: .init(), language: .ptBR, memberId: World.g)
         #expect(!found.isEmpty)
         #expect(found.allSatisfy { e in ([e.name(.ptBR)] + e.synonyms(.ptBR)).contains { ExerciseRules.fold($0).contains("remada") } })
-        // Sem acento e sem diferenciar maiúsculas; os já usados pelo membro vêm primeiro, os mais recentes antes.
+        // Sem acento e sem diferenciar maiúsculas; os já usados pelo membro ficam acima (ADR-0076), com empate pelo nome:
+        // Remada baixa, Remada curvada, Remada unilateral.
         let folded = try await w.uc.search("REMÁDA", filter: .init(), language: .ptBR, memberId: World.g)
         #expect(folded.map(\.id) == found.map(\.id))
-        #expect(Array(found.prefix(3)).map(\.id) == ["one-arm-dumbbell-row", "seated-cable-row", "barbell-bent-over-row"])
+        #expect(Array(found.prefix(3)).map(\.id) == ["seated-cable-row", "barbell-bent-over-row", "one-arm-dumbbell-row"])
         #expect(found.contains { $0.id == "fam-inverted-row" && $0.isFamily })
     }
 

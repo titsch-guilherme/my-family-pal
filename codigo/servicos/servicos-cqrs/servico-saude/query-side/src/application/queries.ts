@@ -1,4 +1,5 @@
 import type { Actor } from '@mfp/service-kit';
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
@@ -152,7 +153,7 @@ export const createQueryHandlers = (deps: QueryDeps) => {
         ...(q.equipment ? { equipment: q.equipment } : {}),
         ...(similarTo ? { similarTo } : {}),
         lastUsed,
-      });
+      }, lang, (items, text, used, locale) => searchExercises(items, text, { used, locale }));
       const result = page(found, q.familyId, q.limit, q.nextToken);
       return {
         items: result.items.map((e) => ({
@@ -160,8 +161,11 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           origin: e.origin,
           name: e.name,
           primaryMuscles: e.primaryMuscles,
+          secondaryMuscles: e.secondaryMuscles,
           equipment: e.equipment,
           logType: e.logType,
+          synonyms: e.synonyms,
+          curated: e.curated,
           lastUsedAt: lastUsed.get(e.exerciseId) ?? null,
         })),
         nextToken: result.nextToken,

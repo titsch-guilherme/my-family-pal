@@ -26,3 +26,15 @@ Vamos avaliar o orama e o minisearch
 ## Prompt 6 (02:05 UTC)
 
 Vamos com a solução G + D
+
+## Prompt 7 (11:05 UTC, project chat)
+
+Aplicar o minisearch na tela de exercícios também
+
+## Prompt 8 (11:19 UTC)
+
+Qual o tamanho do catálogo ?
+
+## Prompt 9 (11:28 UTC)
+
+Neste caso eu prefiro baixar o catálogo no cliente, o catálogo não é tão grande

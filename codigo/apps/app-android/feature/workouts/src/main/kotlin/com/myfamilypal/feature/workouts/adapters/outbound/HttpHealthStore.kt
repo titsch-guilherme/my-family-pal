@@ -163,6 +163,7 @@ class HttpHealthStore(
             steps = steps ?: local?.steps.orEmpty(),
             active = status != "inactive",
             createdBy = createdBy,
+            curated = local?.curated ?: false,
         )
     }
 
@@ -181,7 +182,7 @@ class HttpHealthStore(
             }
             val familyIds = found.filter { it.origin == "family" }.map { it.exerciseId }.toSet()
             family.keys.retainAll(familyIds)
-            MfpResult.Success(ExerciseCatalog(base.vocabulary, base.exercises + family.values))
+            MfpResult.Success(base.copy(exercises = base.exercises + family.values))
         }
 
         override suspend fun get(exerciseId: String): MfpResult<Exercise> = known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->

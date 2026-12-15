@@ -53,8 +53,9 @@ object ExerciseCatalogSource {
                 synonyms = o["synonyms"].localizedList(),
                 steps = o["steps"].takeUnless { it == JsonNull }.localizedList(),
                 active = o["status"]?.jsonPrimitive?.content != "inactive",
+                curated = "source" !in o,
             )
         }
-        return ExerciseCatalog(vocabulary, exercises)
+        return ExerciseCatalog(vocabulary, exercises, Locale.forLanguageTag(tag))
     }
 }

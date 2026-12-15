@@ -35,6 +35,8 @@ public struct ExerciseListItemDTO: Codable, Equatable, Sendable {
     public let equipment: String
     public let logType: String
     public let lastUsedAt: String?
+    /// Opcional (ADR-0076): a resposta de um serviço anterior não traz.
+    public let secondaryMuscles: [String]?
 }
 
 public struct SearchExercisesResponse: Codable, Equatable, Sendable {
