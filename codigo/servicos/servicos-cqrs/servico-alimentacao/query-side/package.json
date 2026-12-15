@@ -18,7 +18,8 @@
     "@fastify/aws-lambda": "6.4.2",
     "@mfp/contracts": "workspace:*",
     "@mfp/service-kit": "workspace:*",
-    "fastify": "5.12.8"
+    "fastify": "5.12.8",
+    "minisearch": "7.2.0"
   },
   "devDependencies": {
     "@types/aws-lambda": "8.10.164",

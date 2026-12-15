@@ -12,7 +12,7 @@ export interface FoodReadModel {
   deleteFamilyFood(familyId: string, foodId: string): Promise<void>;
 }
 
-/** A page of the base catalog search: active items only, sorted by name (RN-ALI-ALIMENTO-007). */
+/** A page of the base catalog search: active items only, by relevance when there is text and by name when browsing (RN-ALI-ALIMENTO-007, ADR-0075). */
 export interface BaseSearch {
   /** Normalized text (`normalize`); empty browses the whole catalog (DEC-071). */
   readonly needle: string;

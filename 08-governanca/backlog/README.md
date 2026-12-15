@@ -495,6 +495,9 @@ Os quatro itens já cadastrados acima entram no round sem mudar de texto: `BL-AP
 | BL-APP-MARCA-01 | **Novo logo do app** sem o "F", só com a `mfp-brand-art` (ícone dos apps, favicon, landing) | `05-design` (marca), ADR de marca se mudar o ícone das lojas | 9 |
 | BL-APP-MARCA-02 | **Logo para tema claro e escuro:** Android (ícone adaptativo e temático) e iOS (o iOS 18 em diante tem variantes clara, escura e tingida do ícone; no iOS 26 pelo Icon Composer), e o logo dentro do app por tema | `05-design` (marca) | 9 |
 | BL-INI-LAYOUT-01 | **Novo layout do Início** com a `mfp-brand-art` como referência, mais fluido e dinâmico | `07-inicio` | 9 |
+| BL-ALI-BUSCA-00 | **Relevância e pt-BR na busca de alimentos** (ADR-0075, aprovado em 2026-12-15, G + D): MiniSearch embarcado no lugar do FTS5, com nome-cabeça, plural, erro de digitação e categoria rebaixada; nomes pt-BR no catálogo base, buscáveis | `02-alimentacao` (`catalogo-de-alimentos`, `RN-ALI-ALIMENTO-007`) | fora de lote (pedido de 2026-12-15) |
+| BL-ALI-BUSCA-01 | **Lista curada de alimentos comuns** (ADR-0075, opção C): o item típico de cada alimento ganha reforço forte na busca (resolve "rice", "milk") | `02-alimentacao` (`catalogo-de-alimentos`) | a priorizar |
+| BL-ALI-BUSCA-02 | **Busca aprende com o uso** (ADR-0075, opção F): alimentos mais lançados pela família primeiro; depois popularidade agregada, respeitando `RNF-PRIV-004` | `02-alimentacao` (`catalogo-de-alimentos`) | a priorizar |
 
 ### Lotes, em ordem
 

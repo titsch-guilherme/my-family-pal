@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067; o "Sobre o app" (2026-12-13), ADR-0068. O ADR-0069 é do backoffice, o ADR-0070 do Início (branch ainda não mesclada) e o login por e-mail e senha (2026-12-14) usou ADR-0071; os controles de plataforma do assistente (2026-12-14), ADR-0072; os alarmes agregados por conta (2026-12-14), ADR-0073. **Próximo número livre: ADR-0074.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). ADR-0066 é da frente de E2E caixa preta (login de teste, branch ainda não mesclada); a garantia de nenhum mock na AWS (2026-12-13) usou ADR-0067; o "Sobre o app" (2026-12-13), ADR-0068. O ADR-0069 é do backoffice, o ADR-0070 do Início (branch ainda não mesclada) e o login por e-mail e senha (2026-12-14) usou ADR-0071; os controles de plataforma do assistente (2026-12-14), ADR-0072; os alarmes agregados por conta (2026-12-14), ADR-0073; as cargas de dados (2026-12-14), ADR-0074; a relevância na busca de alimentos (2026-12-15), ADR-0075. **Próximo número livre: ADR-0076.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -203,6 +203,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR | Título | Status |
 |---|---|---|
 | [ADR-0074](0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md) | Cargas de dados como artefato versionado aplicado no deploy: gerador determinístico com manifesto, artefato pequeno no git e grande no S3, aplicação idempotente que não sobrescreve correção do backoffice, busca por índice FTS no S3; alimentos (pergunta 2 do ADR-0046), exercícios do free-exercise-db e receitas | proposto |
+| [ADR-0075](0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) | Relevância na busca do catálogo base de alimentos: MiniSearch embarcado na Lambda no lugar do FTS5 (avaliado contra Orama), com regras de nome-cabeça, palavra inteira, plural, erro de digitação e categoria, e nomes pt-BR no catálogo (G + D); lista curada e uso da família no backlog | aprovado |
 
 ## Relações importantes entre ADRs
 
@@ -237,6 +238,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0075**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0076**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

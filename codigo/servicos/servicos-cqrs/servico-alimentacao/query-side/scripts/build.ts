@@ -1,9 +1,9 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/query-api/index.mjs e dist/projector/index.mjs. Zip e publicação ficam no IaC/CI.
-import { readFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
-import { buildIndex, readArtifact } from '../src/adapters/outbound/sqlite/base-index.ts';
-import { INDEX_FILE } from '../src/adapters/outbound/sqlite/packaged-index.ts';
+import { buildIndex, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
+import { INDEX_FILE } from '../src/adapters/outbound/search/packaged-index.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 const banner = [
@@ -38,8 +38,9 @@ for (const [name, entry] of Object.entries(functions)) {
 }
 
 // The name index of the base food catalog goes next to the query API bundle (ADR-0074 item 5), built from the same
-// load artifact the deploy applies to DynamoDB.
+// load artifact the deploy applies to DynamoDB (MiniSearch, ADR-0075).
 const artifact = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/alimentos-base.jsonl.gz', import.meta.url);
 const indexPath = `dist/query-api/${INDEX_FILE}`;
-rmSync(indexPath, { force: true });
-console.log(`base catalog index: ${buildIndex(indexPath, readArtifact(readFileSync(artifact)))} item(s) -> ${indexPath}`);
+const { json, count } = buildIndex(readArtifact(readFileSync(artifact)));
+writeFileSync(indexPath, json);
+console.log(`base catalog index: ${count} item(s) -> ${indexPath}`);
