@@ -12,8 +12,7 @@
 .mfp-sx-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px var(--mfp-space-4) 0; }
 .mfp-sx-art { display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--mfp-radius-lg); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
 .mfp-sx-art svg { width: 40px; height: 40px; }
-.mfp-sx-art--sm { width: 44px; height: 44px; border-radius: var(--mfp-radius-md); }
-.mfp-sx-art--sm svg { width: 24px; height: 24px; }
+.mfp-sx-art--sm { width: 44px; height: 44px; }
 .mfp-sx-name { margin: 0; font: 600 24px/1.15 var(--mfp-font-display); }
 .mfp-sx-meta { margin: 4px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .mfp-sx-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px var(--mfp-space-4) 4px; }
@@ -78,3 +77,5 @@ body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6);
 
 /* A search with many results scrolls inside the sheet: without this the list is cut and the rest cannot be reached. */
 .mfp-sheet > .mfp-list--divided { overflow-y: auto; }
+/* 2px of the row padding for the line: the app font is a fraction wider than the prototype and would break one word. */
+.mfp-sheet > .mfp-list--divided .mfp-list-item__meta { margin-right: -2px; }

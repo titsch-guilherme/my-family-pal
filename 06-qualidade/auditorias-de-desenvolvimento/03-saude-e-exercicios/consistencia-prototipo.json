@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "2a62ac387",
+  "sha": "67e378b14",
   "base": "049dad377c0f5438994dc593d5552cc73f267bb0",
-  "gerado_em": "2026-12-15T09:17:25",
+  "gerado_em": "2026-12-15T09:28:52",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "ExecucaoTreino": {
-      "hash": "3e14056503943c85",
+      "hash": "12a6afe07df097ce",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -105,11 +105,23 @@
         }
       },
       "mudou": {
-        "trocarBusca": [
+        "trocarNaHora": [
           "compact",
           "medium",
           "expanded",
           "large"
+        ],
+        "adicionarNaHora": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "trocarBusca": [
+          "large",
+          "expanded",
+          "compact",
+          "medium"
         ]
       }
     },
@@ -274,14 +286,28 @@
       ]
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "ExecucaoTreino",
+      "detalhe": "`mfp-list-item` \"Supino inclinado com halteres Peito · ombros, tríceps · halteres em pa…\": saiu em ExecucaoTreino: trocarNaHora@compact, trocarNaHora@expanded, trocarNaHora@large, trocarNaHora@medium; continua como era em ExecucaoTreino: trocarBusca@compact, trocarBusca@expanded, trocarBusca@large, trocarBusca@medium",
+      "onde": [
+        "ExecucaoTreino:trocarBusca@compact",
+        "ExecucaoTreino:trocarBusca@expanded",
+        "ExecucaoTreino:trocarBusca@large",
+        "ExecucaoTreino:trocarBusca@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 344,
     "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }
