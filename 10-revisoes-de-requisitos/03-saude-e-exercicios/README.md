@@ -16,24 +16,29 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-15T09:33:53. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-15T10:21:17. Não edite à mão._
 
 ## Prontidão atual (2026-12-15)
 
-**38 de 47 RFs prontos para desenvolvimento (80.9%)**; 1 artefatos bloqueando.
+**19 de 47 RFs prontos para desenvolvimento (40.4%)**; 6 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 47 | 47 | 0 |
+| Requisito | 47 | 45 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 10 | 10 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 6 | 0 |
+| Tela | 7 | 4 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela TreinosPlano — alterada depois da aprovação (15 RF)
 - Tela ExecucaoTreino — alterada depois da aprovação (9 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
+- RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca — alterado depois da aprovação (1 RF)
+- RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente — alterado depois da aprovação (1 RF)
+- Casos de teste de RF-SAU-EXERCICIO-001 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -49,6 +54,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-15-r22](revisoes/2026-12-15-r22/) | 2026-12-15 | — | — | — | — | — |
 | [2026-12-15-r21](revisoes/2026-12-15-r21/) | 2026-12-15 | — | — | — | — | — |
 | [2026-12-15-r20](revisoes/2026-12-15-r20/) | 2026-12-15 | 2026-12-15 | Guilherme | 1 | 0 | 1 |
 | [2026-12-14-r19](revisoes/2026-12-14-r19/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
