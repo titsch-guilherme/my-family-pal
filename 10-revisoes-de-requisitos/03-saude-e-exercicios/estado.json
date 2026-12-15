@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-14T18:22:31",
+  "atualizado": "2026-12-15T09:01:36",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2377,14 +2377,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "53b28a32575fdd27"
+        },
+        {
+          "rodada": "2026-12-15-r20",
+          "data": "2026-12-15",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "15ddee1c84bca266"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r19",
-      "data": "2026-12-14",
+      "rodada": "2026-12-15-r20",
+      "data": "2026-12-15",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "53b28a32575fdd27"
+      "hash": "15ddee1c84bca266"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -4297,6 +4305,20 @@
       "propagado": {
         "em": "2026-12-14T18:22:31",
         "confirmado_por": "Guilherme, thread do projeto, \"Aprovado o r19\", 2026-12-14 23:22 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-15-r20",
+      "gerada_em": "2026-12-15T09:01:24",
+      "itens": 173,
+      "registrada_em": "2026-12-15T09:01:36",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2026-12-15T09:01:36",
+        "confirmado_por": "Guilherme, cartão de decisão na thread do projeto (\"Aprovar\"), 2026-12-15 14:00 UTC"
       }
     }
   ],

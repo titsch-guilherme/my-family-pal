@@ -13,7 +13,10 @@ import Testing
         let ids = list.map(\.id)
         for id in ["goblet-squat", "walking-lunge", "fam-box-step-up"] { #expect(ids.contains(id)) }
         // Ordem da RN: mais músculos principais em comum, depois o mesmo equipamento, depois o nome.
-        #expect(Array(ids.prefix(4)) == ["goblet-squat", "back-squat", "walking-lunge", "fam-box-step-up"], "\(ids)")
+        // O catálogo gerado (ADR-0074) tem outros com os mesmos músculos (ex.: terra sumô) entre estes.
+        let known = ["goblet-squat", "back-squat", "walking-lunge", "fam-box-step-up"]
+        #expect(ids.filter(known.contains) == known, "\(ids)")
+        #expect(ids.first == "goblet-squat")
         let counts = list.prefix { !Set($0.primary).isDisjoint(with: [.quadriceps, .glutes]) }
             .map { Set($0.primary).intersection([.quadriceps, .glutes]).count }
         #expect(counts == counts.sorted(by: >))

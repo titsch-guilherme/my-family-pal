@@ -3,7 +3,7 @@ id: GOV-PERGUNTAS-EM-ABERTO
 status: rascunho
 deriva_de: [00-visao/roadmap/README.md, 01-requisitos-funcionais, 01-requisitos-funcionais/00-compartilhado, 02-requisitos-nao-funcionais, 03-arquitetura, 05-design, 07-devops, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md]
 afeta: [08-governanca/backlog, todas as pastas 00 a 07]
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 ---
 
 # Registro consolidado de perguntas em aberto
@@ -516,7 +516,7 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ-348 <a id="pq-348"></a> | **[respondida — Aceita a sugestão (INI-P-11). Decidido em 2026-12-14 pelo responsável, revisão r07 do módulo 07.]** De 0h até 4h, a próxima refeição considera o lanche da noite de ontem ou o de hoje? | INI-P-11; `RN-INI-RESUMO-003` | O de ontem; sem ele, o café da manhã de hoje | VIS-JOR-01 | Baixa |
 
 | PQ-349 <a id="pq-349"></a> | As **detecções de segurança do assistente** (`SIN-IA-17`: recusas do serviço em série, bloqueios do executor em série, corte por limite em série) podem **suspender a pessoa sozinhas**, ou só alertam e um operador decide? Com que prazo de suspensão automática? | ADR-0072 §4; `RNF-AGENTE-SEG-018`; `RF-BKO-USOIA-007` | Só alertar nesta fase; reavaliar depois de 30 dias de uso em `prod` com a taxa de falso positivo de cada detecção | VIS-FASE-0 | Baixa |
-| PQ-355 <a id="pq-355"></a> | **[respondida em 2026-12-14 — tradução automática marcada (`translation: machine`), revisão humana depois; aprovada com o ART-EXERCICIOS na r18 do 03]** Os nomes, sinônimos e passos em pt-BR dos cerca de 820 exercícios novos do free-exercise-db entram com **tradução automática marcada** no item (proposta, revisão humana depois) ou só depois de uma revisão humana? Os 45 atuais seguem com o texto curado | ADR-0074; `BL-SAU-CARGA-01` | carga de exercícios em `prod` | Média |
+| PQ-355 <a id="pq-355"></a> | **[respondida em 2026-12-14 — tradução automática marcada (`translation: machine`), revisão humana depois; aprovada com o ART-EXERCICIOS na r18 do 03. Em 2026-12-15 o Claude revisou os 842 a pedido do responsável (`translation: reviewed`); a conferência do responsável é o PR dessa revisão]** Os nomes, sinônimos e passos em pt-BR dos cerca de 820 exercícios novos do free-exercise-db entram com **tradução automática marcada** no item (proposta, revisão humana depois) ou só depois de uma revisão humana? Os 45 atuais seguem com o texto curado | ADR-0074; `BL-SAU-CARGA-01` | carga de exercícios em `prod` | Média |
 
 ## Observações sobre este registro
 

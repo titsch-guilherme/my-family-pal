@@ -7,16 +7,23 @@
 //     comes in as `inactive` and goes to the report;
 //   - pt-BR comes from machine translation (Apple's on-device Translation, `traduzir.swift`), cached in
 //     traducoes.pt-BR.json so the output is deterministic, and marked `translation: machine` (PQ-355);
+//   - the review (revisao.ts and the revisao-*.json files) goes on top: pt-BR names, synonyms and steps, marked
+//     `translation: reviewed`, and corrections of muscles, equipment and log type;
 //   - no images (SAU-P-17): `illustration` stays null.
 // It also writes manifesto.json and relatorio.md next to it. Run on the Mac of whoever prepares the load:
 //
 //   node codigo/ferramentas-de-carga/exercicios/gerar.ts --fonte <exercises.json of the pinned commit> --versao 2026-12-14
+//
+// To apply only a change in the review files, without the source, over the catalog already generated:
+//
+//   node codigo/ferramentas-de-carga/exercicios/gerar.ts --so-revisao --versao 2026-12-15
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { applyReview, checkReview, readReview, type Classification, type GeneratedExercise, type Review } from './revisao.ts';
 
 export const SOURCE = {
   repo: 'https://github.com/yuhonas/free-exercise-db',
@@ -147,7 +154,7 @@ export function mapExercise(e: FreeExercise): Mapped {
   const secondary = muscles(e.secondaryMuscles).filter((m) => !primary.includes(m)).slice(0, 5);
   const finalPrimary = e.category === 'cardio' ? ['cardio'] : primary;
   const steps = e.instructions.map((s) => s.trim()).filter((s) => s !== '');
-  const reason = finalPrimary.length === 0 ? 'sem músculo principal na lista' : steps.length === 0 ? 'sem passos' : undefined;
+  const reason = finalPrimary.length === 0 ? NO_MUSCLE : steps.length === 0 ? NO_STEPS : undefined;
   return {
     id: slug(e.id),
     status: reason ? 'inactive' : 'active',
@@ -161,17 +168,53 @@ export function mapExercise(e: FreeExercise): Mapped {
   };
 }
 
-if (import.meta.main) {
-  const { values } = parseArgs({ options: { fonte: { type: 'string' }, versao: { type: 'string' } } });
-  if (!values.fonte || !values.versao) throw new Error('usage: --fonte <exercises.json> --versao AAAA-MM-DD');
-  const raw = readFileSync(values.fonte);
+interface Catalog {
+  readonly version: string;
+  readonly exercises: ReadonlyArray<Record<string, unknown> & { readonly id: string }>;
+}
+
+const NO_STEPS = 'sem passos';
+const NO_MUSCLE = 'sem músculo principal na lista';
+
+const label = (value: unknown) => (Array.isArray(value) ? value.join(', ') || 'nenhum' : String(value));
+
+function report(version: string, curated: number, generated: ReadonlyArray<GeneratedExercise>, review: Review): string {
+  const inactive = generated.filter((e) => e.status === 'inactive');
+  const reviewed = generated.filter((e) => e.translation === 'reviewed').length;
+  const linked = Object.values(LINKS).filter((x) => !!x).length;
+  const changes = Object.entries(review.classification).flatMap(([id, { motivo, de, para }]) =>
+    (Object.keys(para) as Array<keyof Classification>).map((field) => `| ${id} | ${field} | ${label(de[field])} | ${label(para[field])} | ${motivo} |`),
+  );
+  return [
+    `# Relatório do catálogo de exercícios ${version}`,
+    '',
+    `Gerado por \`codigo/ferramentas-de-carga/exercicios/gerar.ts\` do free-exercise-db no commit \`${SOURCE.commit}\` (ADR-0074 item 7). ${curated} curados (${linked} ligados a um item da fonte), ${generated.length} gerados, ${inactive.length} inativos.`,
+    '',
+    `- **Tradução:** pt-BR revisado em ${reviewed} de ${generated.length} (\`translation: reviewed\`, textos em \`revisao-nomes.pt-BR.json\` e \`revisao-passos.pt-BR.json\`). A revisão foi feita pelo Claude a pedido do responsável (PQ-355). O que não está na revisão fica com a tradução automática do aparelho (Translation da Apple, cache em \`traducoes.pt-BR.json\`), marcada \`translation: machine\`.`,
+    '- **Imagens:** não entram (`SAU-P-17`).',
+    '- **Mapeamento:** `MUSCLE`, `EQUIPMENT` e a regra do tipo de registro em `gerar.ts` (`mapExercise`), com as correções de `revisao-classificacao.json` (tabela abaixo).',
+    '',
+    '## Inativos',
+    '',
+    '| Exercício | Motivo |',
+    '|---|---|',
+    ...inactive.map((e) => `| ${e.id} | ${e.primaryMuscles.length === 0 ? NO_MUSCLE : NO_STEPS} |`),
+    '',
+    `## Classificação corrigida (${Object.keys(review.classification).length} exercícios)`,
+    '',
+    '| Exercício | Campo | Mapeamento | Revisão | Motivo |',
+    '|---|---|---|---|---|',
+    ...changes,
+    '',
+  ].join('\n');
+}
+
+/** The source mapped and machine-translated, before the review. */
+function fromSource(file: string, here: string, curated: Catalog['exercises']): GeneratedExercise[] {
+  const raw = readFileSync(file);
   const hash = createHash('sha256').update(raw).digest('hex');
-  if (hash !== SOURCE.sha256) throw new Error(`${values.fonte}: SHA-256 ${hash} is not the pinned ${SOURCE.sha256}`);
+  if (hash !== SOURCE.sha256) throw new Error(`${file}: SHA-256 ${hash} is not the pinned ${SOURCE.sha256}`);
   const source = JSON.parse(raw.toString('utf8')) as FreeExercise[];
-  const here = import.meta.dirname;
-  const artifactPath = join(here, '../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json');
-  const artifact = JSON.parse(readFileSync(artifactPath, 'utf8')) as { version: string; exercises: Array<Record<string, unknown> & { id: string }> };
-  const curated = artifact.exercises.filter((x) => x['translation'] === undefined && x['source'] === undefined);
   const curatedIds = new Set(curated.map((x) => x.id));
   const linked = new Set(Object.values(LINKS).filter((x): x is string => !!x));
   for (const id of curatedIds) if (!(id in LINKS)) throw new Error(`curated exercise ${id} has no entry in LINKS`);
@@ -210,7 +253,7 @@ if (import.meta.main) {
     if (v === undefined) throw new Error(`no translation for: ${t}`);
     return v;
   };
-  const generated = mapped.map((m) => ({
+  return mapped.map((m) => ({
     id: m.id,
     status: m.status,
     name: { 'pt-BR': pt(m.nameEn), 'en-US': m.nameEn },
@@ -224,31 +267,30 @@ if (import.meta.main) {
     translation: 'machine',
     source: `free-exercise-db:${sourceIdOf.get(m.id)}`,
   }));
+}
+
+if (import.meta.main) {
+  const { values } = parseArgs({ options: { fonte: { type: 'string' }, 'so-revisao': { type: 'boolean' }, versao: { type: 'string' } } });
+  if (!values.versao || !values.fonte === !values['so-revisao']) throw new Error('usage: (--fonte <exercises.json> | --so-revisao) --versao AAAA-MM-DD');
+  const here = import.meta.dirname;
+  const artifactPath = join(here, '../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json');
+  const artifact = JSON.parse(readFileSync(artifactPath, 'utf8')) as Catalog;
+  const curated = artifact.exercises.filter((x) => x['translation'] === undefined && x['source'] === undefined);
+  const review = readReview(here);
+  const base = values.fonte
+    ? fromSource(values.fonte, here, curated)
+    : (artifact.exercises.filter((x) => !curated.includes(x)) as unknown as GeneratedExercise[]);
+  checkReview(base, review);
+  const generated = base.map((e) => applyReview(e, review));
   const next = { ...artifact, version: values.versao, exercises: [...curated, ...generated] };
   writeFileSync(artifactPath, `${JSON.stringify(next, null, 2)}\n`);
-  const inactive = mapped.filter((m) => m.status === 'inactive');
+  const linked = Object.values(LINKS).filter((x) => !!x).length;
+  const inactive = generated.filter((e) => e.status === 'inactive').length;
+  const reviewed = generated.filter((e) => e.translation === 'reviewed').length;
   writeFileSync(
     join(here, 'manifesto.json'),
-    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked.size, gerados: generated.length, inativos: inactive.length, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
+    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked, gerados: generated.length, revisados: reviewed, inativos: inactive, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
   );
-  writeFileSync(
-    join(here, 'relatorio.md'),
-    [
-      `# Relatório do catálogo de exercícios ${values.versao}`,
-      '',
-      `Gerado por \`codigo/ferramentas-de-carga/exercicios/gerar.ts\` do free-exercise-db no commit \`${SOURCE.commit}\` (ADR-0074 item 7). ${curated.length} curados (${linked.size} ligados a um item da fonte), ${generated.length} gerados, ${inactive.length} inativos.`,
-      '',
-      '- **Tradução:** pt-BR por tradução automática no aparelho (Translation da Apple), marcada `translation: machine` até a revisão humana (PQ-355). Cache em `traducoes.pt-BR.json`.',
-      '- **Imagens:** não entram (`SAU-P-17`).',
-      '- **Mapeamento:** `MUSCLE`, `EQUIPMENT` e a regra do tipo de registro em `gerar.ts` (`mapExercise`).',
-      '',
-      '## Inativos',
-      '',
-      '| Exercício | Motivo |',
-      '|---|---|',
-      ...inactive.map((m) => `| ${m.id} | ${m.inactiveReason} |`),
-      '',
-    ].join('\n'),
-  );
-  console.log(`ART-EXERCICIOS ${values.versao}: ${curated.length} curated, ${generated.length} generated (${inactive.length} inactive), ${missing.length} new translations`);
+  writeFileSync(join(here, 'relatorio.md'), report(values.versao, curated.length, generated, review));
+  console.log(`ART-EXERCICIOS ${values.versao}: ${curated.length} curated, ${generated.length} generated (${reviewed} reviewed, ${inactive} inactive)`);
 }

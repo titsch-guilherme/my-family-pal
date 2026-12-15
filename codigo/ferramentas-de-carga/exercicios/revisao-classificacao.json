@@ -1,0 +1,2242 @@
+{
+  "ab-roller": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "alternate-hammer-curl": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "dumbbell_single"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "alternate-incline-dumbbell-curl": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "dumbbell_single"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "alternating-deltoid-raise": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "dumbbell_single"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "aqua-jogging": {
+    "motivo": "feito por tempo",
+    "de": {
+      "logType": "distance_duration"
+    },
+    "para": {
+      "logType": "duration"
+    }
+  },
+  "axle-deadlift": {
+    "motivo": "variação do levantamento terra; usa barra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "back",
+        "quadriceps"
+      ],
+      "equipment": "other"
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ],
+      "equipment": "barbell"
+    }
+  },
+  "back-flyes-with-bands": {
+    "motivo": "tríceps não participa",
+    "de": {
+      "secondaryMuscles": [
+        "back",
+        "triceps"
+      ]
+    },
+    "para": {
+      "secondaryMuscles": [
+        "back"
+      ]
+    }
+  },
+  "ball-leg-curl": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "band-assisted-pull-up": {
+    "motivo": "usa elástico, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "band",
+      "logType": "reps"
+    }
+  },
+  "band-hip-adductions": {
+    "motivo": "o movimento descrito é de abdução",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes"
+      ]
+    }
+  },
+  "barbell-ab-rollout": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "barbell-ab-rollout-on-knees": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "barbell-rollout-from-bench": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "barbell-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": []
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "barbell-shrug-behind-the-back": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "forearms"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "battling-ropes": {
+    "motivo": "feito por tempo",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "duration"
+    }
+  },
+  "behind-head-chest-stretch": {
+    "motivo": "não usa equipamento",
+    "de": {
+      "equipment": "other"
+    },
+    "para": {
+      "equipment": "bodyweight"
+    }
+  },
+  "bench-press-powerlifting": {
+    "motivo": "supino completo: peito é o principal",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "forearms",
+        "back",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ]
+    }
+  },
+  "bench-press-with-chains": {
+    "motivo": "supino completo: peito é o principal",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "back",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ]
+    }
+  },
+  "bent-arm-barbell-pullover": {
+    "motivo": "pullover trabalha costas e peito",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ]
+    }
+  },
+  "bent-press": {
+    "motivo": "desenvolvimento com inclinação lateral",
+    "de": {
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "lower_back",
+        "quadriceps",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders",
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "triceps"
+      ]
+    }
+  },
+  "bicycling": {
+    "motivo": "percorre distância",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "distance_duration"
+    }
+  },
+  "board-press": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "forearms",
+        "back",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "bodyweight-flyes": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "bodyweight-mid-row": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "box-jump-multiple-response": {
+    "motivo": "salto, igual aos outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "box-skip": {
+    "motivo": "salto, igual aos outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "cable-shrugs": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": []
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "calf-machine-shoulder-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": []
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "calf-raise-on-a-dumbbell": {
+    "motivo": "o halter é só apoio dos pés",
+    "de": {
+      "equipment": "dumbbell_pair",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "dumbbell_single",
+      "logType": "reps"
+    }
+  },
+  "car-drivers": {
+    "motivo": "usa anilha",
+    "de": {
+      "equipment": "barbell"
+    },
+    "para": {
+      "equipment": "other"
+    }
+  },
+  "clean-and-jerk": {
+    "motivo": "movimento de corpo inteiro",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "glutes",
+        "hamstrings",
+        "lower_back",
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "full_body"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "quadriceps",
+        "glutes",
+        "hamstrings",
+        "back"
+      ]
+    }
+  },
+  "clean-and-press": {
+    "motivo": "movimento de corpo inteiro",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "full_body"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "quadriceps",
+        "glutes",
+        "hamstrings",
+        "back"
+      ]
+    }
+  },
+  "clean-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "close-grip-dumbbell-press": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "concentration-curls": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "crossover-reverse-lunge": {
+    "motivo": "é um afundo, em repetições",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "logType": "duration"
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "abs"
+      ],
+      "logType": "reps"
+    }
+  },
+  "deadlift-with-bands": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "back",
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "deadlift-with-chains": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "back",
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "deficit-deadlift": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "back",
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "dips-chest-version": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "donkey-calf-raises": {
+    "motivo": "usa máquina",
+    "de": {
+      "equipment": "other"
+    },
+    "para": {
+      "equipment": "machine"
+    }
+  },
+  "dumbbell-floor-press": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "dumbbell-lying-pronation": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "dumbbell-lying-supination": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "dumbbell-seated-box-jump": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "dumbbell-side-bend": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "dynamic-back-stretch": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "dynamic-chest-stretch": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "exercise-ball-crunch": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "exercise-ball-pull-in": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "external-rotation": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "floor-press": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "floor-press-with-chains": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "frog-hops": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "front-box-jump": {
+    "motivo": "salto, igual aos outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "front-leg-raises": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "front-raise-and-pullover": {
+    "motivo": "elevação frontal é o movimento principal; peito é secundário",
+    "de": {
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "shoulders",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "chest",
+        "triceps"
+      ]
+    }
+  },
+  "gironda-sternum-chins": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "glute-ham-raise": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "groin-and-back-stretch": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "groiners": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "hip-circles-prone": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "hurdle-hops": {
+    "motivo": "salto, igual aos outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "inchworm": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "incline-bench-pull": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "barbell"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "inverted-row": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "inverted-row-with-straps": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "iron-crosses-stretch": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "kettlebell-sumo-high-pull": {
+    "motivo": "puxada alta, como a remada alta",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "quadriceps",
+        "glutes",
+        "hamstrings",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ]
+    }
+  },
+  "kettlebell-thruster": {
+    "motivo": "agachamento com desenvolvimento",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "quadriceps",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps",
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "triceps"
+      ]
+    }
+  },
+  "kettlebell-turkish-get-up-lunge-style": {
+    "motivo": "movimento de corpo inteiro",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "hamstrings",
+        "quadriceps",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "full_body"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "abs",
+        "quadriceps",
+        "glutes",
+        "hamstrings"
+      ]
+    }
+  },
+  "kettlebell-turkish-get-up-squat-style": {
+    "motivo": "movimento de corpo inteiro",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "calves",
+        "hamstrings",
+        "quadriceps",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "full_body"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "abs",
+        "quadriceps",
+        "glutes",
+        "hamstrings"
+      ]
+    }
+  },
+  "kipping-muscle-up": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "knee-hip-raise-on-parallel-bars": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "knee-tuck-jump": {
+    "motivo": "salto, igual aos outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "leverage-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "forearms"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "london-bridges": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "lower-back-curl": {
+    "motivo": "extensão da lombar em repetições",
+    "de": {
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [],
+      "logType": "duration"
+    },
+    "para": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "glutes"
+      ],
+      "logType": "reps"
+    }
+  },
+  "lunge-pass-through": {
+    "motivo": "é um afundo",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes",
+        "quadriceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ]
+    }
+  },
+  "lying-hamstring": {
+    "motivo": "não usa equipamento",
+    "de": {
+      "equipment": "other"
+    },
+    "para": {
+      "equipment": "bodyweight"
+    }
+  },
+  "mixed-grip-chin": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "mountain-climbers": {
+    "motivo": "o abdômen é principal",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "hamstrings",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "abs",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "chest",
+        "hamstrings"
+      ]
+    }
+  },
+  "muscle-up": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "one-arm-chin-up": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "one-arm-floor-press": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "one-arm-kettlebell-clean-and-jerk": {
+    "motivo": "movimento de corpo inteiro",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": []
+    },
+    "para": {
+      "primaryMuscles": [
+        "full_body"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "quadriceps",
+        "glutes",
+        "hamstrings",
+        "back"
+      ]
+    }
+  },
+  "overhead-lat": {
+    "motivo": "não usa equipamento",
+    "de": {
+      "equipment": "other"
+    },
+    "para": {
+      "equipment": "bodyweight"
+    }
+  },
+  "parallel-bar-dip": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "physioball-hip-bridge": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "pin-presses": {
+    "motivo": "supino com amplitude curta: peito e tríceps",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "forearms",
+        "back",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    }
+  },
+  "platform-hamstring-slides": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "plie-dumbbell-squat": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "plyo-kettlebell-pushups": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "power-jerk": {
+    "motivo": "o jerk termina acima da cabeça: ombros e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "calves",
+        "glutes",
+        "hamstrings",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "triceps"
+      ]
+    }
+  },
+  "prone-manual-hamstring": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "push-ups-with-feet-on-an-exercise-ball": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "rack-pull-with-bands": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "quadriceps",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "rack-pulls": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "glutes",
+        "hamstrings",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "rear-leg-raises": {
+    "motivo": "elevação da perna para trás trabalha glúteos, em repetições",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "logType": "duration"
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "logType": "reps"
+    }
+  },
+  "reverse-band-bench-press": {
+    "motivo": "supino completo: peito é o principal",
+    "de": {
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "forearms",
+        "back",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ]
+    }
+  },
+  "reverse-band-deadlift": {
+    "motivo": "variação do levantamento terra",
+    "de": {
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves",
+        "hamstrings"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "forearms",
+        "quadriceps"
+      ]
+    }
+  },
+  "reverse-band-sumo-deadlift": {
+    "motivo": "terra sumô: glúteos, posteriores e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves",
+        "forearms",
+        "lower_back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "lower_back",
+        "forearms"
+      ]
+    }
+  },
+  "ring-dips": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "rocky-pull-ups-pulldowns": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "rope-climb": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "scissor-kick": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "seated-band-hamstring-curl": {
+    "motivo": "usa elástico, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "band",
+      "logType": "reps"
+    }
+  },
+  "seated-triceps-press": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "see-saw-press-alternating-side-press": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "dumbbell_single"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "shoulder-raise": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "side-leg-raises": {
+    "motivo": "elevação lateral da perna é abdução, em repetições",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "logType": "duration"
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "logType": "reps"
+    }
+  },
+  "side-to-side-chins": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "bodyweight",
+      "logType": "reps"
+    }
+  },
+  "single-leg-high-box-squat": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "sit-squats": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "skating": {
+    "motivo": "percorre distância",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "distance_duration"
+    }
+  },
+  "smith-incline-shoulder-raise": {
+    "motivo": "usa máquina",
+    "de": {
+      "equipment": "barbell"
+    },
+    "para": {
+      "equipment": "machine"
+    }
+  },
+  "smith-machine-behind-the-back-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "smith-machine-upright-row": {
+    "motivo": "remada alta, igual às outras do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "biceps",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "biceps"
+      ]
+    }
+  },
+  "snatch-shrug": {
+    "motivo": "encolhimento, igual ao curado `dumbbell-shrug`",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "forearms",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "forearms"
+      ]
+    }
+  },
+  "split-jerk": {
+    "motivo": "o jerk termina acima da cabeça: ombros e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "shoulders",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "triceps"
+      ]
+    }
+  },
+  "split-squats": {
+    "motivo": "agachamento, em repetições",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes",
+        "quadriceps"
+      ],
+      "logType": "duration"
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "logType": "reps"
+    }
+  },
+  "squat-jerk": {
+    "motivo": "o jerk termina acima da cabeça: ombros e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "shoulders",
+        "triceps"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "triceps"
+      ]
+    }
+  },
+  "standing-alternating-dumbbell-press": {
+    "motivo": "usa dois halteres",
+    "de": {
+      "equipment": "dumbbell_single"
+    },
+    "para": {
+      "equipment": "dumbbell_pair"
+    }
+  },
+  "standing-biceps-stretch": {
+    "motivo": "não usa equipamento",
+    "de": {
+      "equipment": "other"
+    },
+    "para": {
+      "equipment": "bodyweight"
+    }
+  },
+  "standing-concentration-curl": {
+    "motivo": "usa um halter",
+    "de": {
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "equipment": "dumbbell_single"
+    }
+  },
+  "standing-dumbbell-upright-row": {
+    "motivo": "remada alta, igual às outras do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "biceps",
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "biceps"
+      ]
+    }
+  },
+  "standing-olympic-plate-hand-squeeze": {
+    "motivo": "repetições com carga",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "weight_reps"
+    }
+  },
+  "straight-arm-dumbbell-pullover": {
+    "motivo": "pullover trabalha costas e peito, com um halter",
+    "de": {
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "shoulders",
+        "triceps"
+      ],
+      "equipment": "dumbbell_pair"
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "equipment": "dumbbell_single"
+    }
+  },
+  "sumo-deadlift": {
+    "motivo": "terra sumô: glúteos, posteriores e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "quadriceps",
+        "forearms",
+        "glutes",
+        "lower_back",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "lower_back",
+        "forearms"
+      ]
+    }
+  },
+  "sumo-deadlift-with-bands": {
+    "motivo": "terra sumô: glúteos, posteriores e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "quadriceps",
+        "forearms",
+        "glutes",
+        "lower_back",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "lower_back",
+        "forearms"
+      ]
+    }
+  },
+  "sumo-deadlift-with-chains": {
+    "motivo": "terra sumô: glúteos, posteriores e quadríceps",
+    "de": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "quadriceps",
+        "forearms",
+        "lower_back",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "lower_back",
+        "forearms"
+      ]
+    }
+  },
+  "suspended-fallout": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "suspended-push-up": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "suspended-reverse-crunch": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "suspended-row": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "suspended-split-squat": {
+    "motivo": "peso do corpo, sem carga em kg",
+    "de": {
+      "logType": "weight_reps"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "toe-touchers": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "torso-rotation": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  },
+  "trap-bar-deadlift": {
+    "motivo": "terra com barra hexagonal",
+    "de": {
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "equipment": "other"
+    },
+    "para": {
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "lower_back",
+        "forearms"
+      ],
+      "equipment": "barbell"
+    }
+  },
+  "two-arm-kettlebell-clean": {
+    "motivo": "o clean parte do quadril, como os outros do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "lower_back",
+        "back"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "lower_back",
+        "back",
+        "shoulders"
+      ]
+    }
+  },
+  "upright-cable-row": {
+    "motivo": "remada alta, igual às outras do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "biceps"
+      ]
+    }
+  },
+  "upright-row-with-bands": {
+    "motivo": "remada alta, igual às outras do catálogo",
+    "de": {
+      "primaryMuscles": [
+        "back"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "back",
+        "biceps"
+      ]
+    }
+  },
+  "vertical-swing": {
+    "motivo": "balanço com um halter, com carga",
+    "de": {
+      "equipment": "dumbbell_pair",
+      "logType": "reps"
+    },
+    "para": {
+      "equipment": "dumbbell_single",
+      "logType": "weight_reps"
+    }
+  },
+  "weighted-sissy-squat": {
+    "motivo": "usa anilha",
+    "de": {
+      "equipment": "barbell"
+    },
+    "para": {
+      "equipment": "other"
+    }
+  },
+  "weighted-sit-ups-with-bands": {
+    "motivo": "usa elástico, sem carga em kg",
+    "de": {
+      "equipment": "other",
+      "logType": "weight_reps"
+    },
+    "para": {
+      "equipment": "band",
+      "logType": "reps"
+    }
+  },
+  "wide-grip-decline-barbell-pullover": {
+    "motivo": "pullover trabalha costas e peito",
+    "de": {
+      "primaryMuscles": [
+        "chest"
+      ]
+    },
+    "para": {
+      "primaryMuscles": [
+        "back",
+        "chest"
+      ]
+    }
+  },
+  "windmills": {
+    "motivo": "feito em repetições, não por tempo",
+    "de": {
+      "logType": "duration"
+    },
+    "para": {
+      "logType": "reps"
+    }
+  }
+}
