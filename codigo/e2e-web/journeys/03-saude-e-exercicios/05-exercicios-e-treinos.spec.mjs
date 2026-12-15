@@ -74,7 +74,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await equipment.getByRole('button', { name: 'Halteres' }).click();
     await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'true');
     await expect(groups.getByRole('button', { name: 'Costas' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(results(page).getByText('Pullover com halter')).toBeVisible();
+    await expect(results(page).getByText('Pullover com halter', { exact: true })).toBeVisible();
     await expect(results(page).getByText('Remada curvada com barra')).toHaveCount(0);
     await equipment.getByRole('button', { name: 'Halteres' }).click();
     await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'false');
