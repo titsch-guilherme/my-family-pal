@@ -443,25 +443,33 @@ public struct SessionView: View {
                        placeholder: T.exercisesSearchPlaceholder)
     }
 
+    /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
+    /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
-        if !list.isEmpty {
-            VStack(spacing: 0) {
-                ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
-                    Button { pick(x) } label: {
-                        MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
-                            LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
-                                            lineWidth: 40 / 12)
-                        } trailing: {
-                            if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
-                        }
-                        .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
-                        .contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                }
+        if list.count > 6 {
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+        } else if !list.isEmpty {
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
             }
-            .mfpDividedList()
+        }
+    }
+
+    private func exerciseRows(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+        ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
+            Button { pick(x) } label: {
+                MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
+                    // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
+                    LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                                    lineWidth: 40 / 12)
+                } trailing: {
+                    if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
+                }
+                .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
         }
     }
 
