@@ -160,10 +160,10 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
     ChipRow(stringResource(R.string.exercises_filter_muscle_label)) {
-        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }) }
+        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }, leading = null) }
     }
     ChipRow(stringResource(R.string.exercises_filter_equipment_label)) {
-        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }) }
+        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }, leading = null) }
     }
     val rows = s.rows
     if (rows.isEmpty()) {
@@ -216,6 +216,12 @@ private fun equipmentChipLabel(chip: EquipmentChip, v: ExerciseVocabulary): Stri
     EquipmentChip.Dumbbells -> stringResource(R.string.exercises_filter_dumbbells)
     else -> v.equipment(chip.equipment.first())
 }
+
+/*
+ * The design system has two `MfpChip`: the one of module 03 (40 dp in the layout, as `.mfp-chip`; Compose widens its
+ * touch area) and the one of module 02 (48 dp in the layout). With the same arguments Kotlin picks the second, so the
+ * chips here pass `leading = null`, which only the first has.
+ */
 
 /** bl-chips: one line of chips that scrolls sideways in `compact`, wrapping from `medium` (r11), 8 apart. */
 @Composable
@@ -631,7 +637,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             // bl-chips: one scrolling line in `compact`, wrapping from `medium` (r11).
             ChipRow(stringResource(R.string.exercises_primary_muscle)) {
                 val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + f.primaries).distinct()
-                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }) }
+                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }, leading = null) }
                 if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
             }
         }
