@@ -53,6 +53,35 @@ Um arquivo no git, ao lado do gerador (`codigo/ferramentas-de-carga/alimentos/co
 ### D. C + nomes e sinônimos em pt-BR e en-US
 Coluna `aliases` no índice: nome em pt-BR ("Ovo inteiro cru", "Azeite de oliva") e sinônimos em inglês ("olive oil" → "Oil, olive"). Cumpre o que o ADR-0074 já previa. A busca procura em nome, marca e aliases. Custo maior: tradução de 8 mil nomes (automática marcada + revisão, mesma pergunta do PQ-355 dos exercícios). Pode começar só pelos itens da lista curada (C).
 
+### G. Motor de busca embarcado na Lambda (Orama ou MiniSearch)
+Pedido do responsável em 2026-12-15 ("algo mais elaborado como o Elasticsearch"). Um motor de busca em JavaScript, carregado na memória da Lambda, com o índice gerado no build (como o SQLite de hoje). Traz o que o Elasticsearch daria para este caso (pontuação BM25, peso por campo, prefixo, **tolerância a erro de digitação**, reforço por documento) sem servidor nem custo fixo. Avaliados com o artefato real (8.157 itens), Node 22, MiniSearch 7.2.0 e Orama 3.1.18, os dois com o mesmo documento (`name`, `head` = dois primeiros trechos do nome, com peso 3):
+
+| | MiniSearch | Orama |
+|---|---|---|
+| Índice serializado | 1,1 MB (0,2 MB gzip) | 5,7 MB (1,1 MB gzip) |
+| Montar o índice / carregar o serializado | 74 ms / 24 ms | 217 ms / 76 ms |
+| Tempo por busca | 0,23 ms | 0,51 ms |
+| Erro de digitação ("buter", "chiken brest") | acha Butter e Chicken breast | acha |
+| Plural ("banana" → "Bananas, raw") | com `processTerm` simples | com o stemmer inglês embutido |
+| Ruído de prefixo e de tolerância | baixo (prefixo e erro valem menos que a palavra inteira, por peso configurável) | alto: "egg" → Eggnog, Eggplant; "butter" → Butterfish, Butterbur; "bread" → Breadfruit; "olive oil" → "Owl, horned" |
+| Reforço por item (categoria, alimento comum) | `boostDocument` nativo | só reordenando depois da busca |
+| Outros recursos | — | facetas, busca vetorial/híbrida, stemmers de vários idiomas (inclui português) |
+
+Melhores 5 resultados do MiniSearch ajustado (peso 3 no nome-cabeça, plural, erro de digitação só em palavras com mais de 4 letras, categoria `prepared-meals` com peso 0,35, doces e snacks 0,7):
+
+| Busca | MiniSearch ajustado |
+|---|---|
+| egg | Egg, whole, dried · Egg, white, dried · Egg, yolk, dried · Egg, whole, raw, fresh |
+| milk | Milk, whole, 3.25% milkfat (3×) · Milk, lowfat, 1% · Milk, buttermilk |
+| chicken | Chicken, ground, raw · Chicken, roasting, giblets, raw · … |
+| banana | Bananas, raw · Bananas, overripe, raw · Pepper, banana, raw · … |
+| peanut butter | Peanut butter, creamy (2×) · Peanut butter, smooth, reduced fat · … |
+| chiken brest | Chicken, breast, boneless, skinless, raw · … |
+| butter, olive oil | bons **sem** o bônus de "forma básica" (Butter, salted; Oil, olive); com ele, "butter" sobe Peanut butter — por isso o bônus forte vem só da lista curada (C) |
+| rice | Flour, rice · Rice, white, puffed · … (ainda ruim sem a lista curada) |
+
+**Leitura:** o MiniSearch ganhou em qualidade, tamanho e tempo; o Orama traz recursos que não usamos hoje e mais ruído de prefixo nesta base. Nenhum dos dois resolve sozinho "rice" (falta saber qual é o arroz comum): a lista curada (C) continua necessária. Para o catálogo grande (Branded Foods, Open Food Facts, centenas de milhares de itens), o índice em memória cresce na mesma proporção (estimativa: dezenas de MB) e precisa ser medido antes contra a memória da Lambda; se não couber, aí sim se reavalia E.
+
 ### E. Serviço gerenciado de busca (OpenSearch, Algolia, Typesense Cloud)
 Relevância pronta, tolerância a erro de digitação. **Descartada:** custo fixo (ADR-0005, ADR-0074) e dado saindo da AWS (Algolia). Fica como reavaliação se o catálogo crescer com Branded Foods e Open Food Facts e a heurística não aguentar.
 
@@ -61,7 +90,7 @@ Os alimentos que a família mais lança aparecem primeiro; depois, popularidade 
 
 ## Decisão (proposta)
 
-1. **Implementar B agora**, no `servico-alimentacao` (query-side) e no gerador do índice, sem mudar o contrato da API: a resposta continua paginada, só muda a ordem.
+1. **Implementar G com MiniSearch agora** (atualizado em 2026-12-15 depois da avaliação), aplicando nele as regras de B (peso do nome-cabeça, palavra inteira antes de prefixo e de erro de digitação, plural, categoria rebaixada). O índice MiniSearch substitui o SQLite/FTS5 no bundle de consulta do `servico-alimentacao`, gerado no build como hoje, sem mudar o contrato da API: a resposta continua paginada, só muda a ordem e passa a tolerar erro de digitação.
 2. **Fazer C em seguida**, com a lista curada revisada pelo responsável numa rodada.
 3. **D e F vão ao backlog** (`BL-ALI-BUSCA-01` nomes pt-BR, `BL-ALI-BUSCA-02` uso da família), a priorizar pelo responsável.
 4. **A mesma pontuação vale para os alimentos da família** dentro do bloco deles (a família continua primeiro, `RN-ALI-ALIMENTO-007`).
@@ -80,10 +109,10 @@ Os alimentos que a família mais lança aparecem primeiro; depois, popularidade 
 
 ## Perguntas ao responsável
 
-1. Aprova B agora e C em seguida? (recomendação: sim)
+1. Aprova G com MiniSearch (com as regras de B) agora e C em seguida? (recomendação: sim; o Orama fica como alternativa se precisarmos de busca vetorial ou facetas)
 2. Nomes em pt-BR (D) entram já neste round ou ficam no backlog? (recomendação: backlog, depois de C, começando pelos itens comuns)
 3. Papinhas, fast food e restaurante devem só **descer** na lista (proposta) ou ficar **escondidos** até a pessoa escolher a categoria?
 
 ## Status
 
-Proposto em 2026-12-15. Nada implementado até a aprovação.
+Proposto em 2026-12-15; opção G acrescentada no mesmo dia, a pedido do responsável. Nada implementado até a aprovação.
