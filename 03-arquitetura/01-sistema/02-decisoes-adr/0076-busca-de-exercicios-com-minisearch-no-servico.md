@@ -1,12 +1,13 @@
 ---
 id: ADR-0076
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-15-001-melhorar-busca-de-alimentos.md, ADR-0075, ADR-0074, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios (RF-SAU-EXERCICIO-001, RN-SAU-EXERCICIO-004), RF-SAU-TREINO-014]
 afeta: [servico-saude (query-side), codigo/contratos/health (QRY-SearchExercises), web-app, app-android, app-ios, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 atualizado: 2026-12-15
+aprovado_em: 2026-12-15   # responsável na thread: "prefiro baixar o catálogo no cliente, o catálogo não é tão grande" (11:28 UTC)
 ---
 
-# ADR-0076 — Busca de exercícios com MiniSearch, no serviço
+# ADR-0076 — Busca de exercícios com relevância, no app (catálogo baixado)
 
 Leva para a biblioteca de exercícios a busca do [ADR-0075](0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) (MiniSearch com relevância), pedida pelo responsável em 2026-12-15 ("Aplicar o minisearch na tela de exercícios também"), e corrige junto o bug da biblioteca (limite de 100 itens e filtros feitos no app).
 
@@ -33,34 +34,40 @@ Leva para a biblioteca de exercícios a busca do [ADR-0075](0075-relevancia-na-b
 
 Índice dos 887 itens montado em cerca de 2 ms. O caso "squat" mostra o mesmo limite dos alimentos: sem saber qual é o exercício comum, a forma do nome decide.
 
-## Decisão (proposta)
+## Decisão
 
-1. **A busca é do serviço, com MiniSearch**, as mesmas regras do ADR-0075 (palavra no começo do nome com mais peso, palavra inteira antes de prefixo e de erro de digitação, erro só em palavras com 5+ letras, plural simples, sem acento) e mais: **sinônimos** com peso próprio, **os 45 exercícios originais** (curados, com sinônimos) um pouco acima, e **os já usados pelo membro** com reforço (substitui a ordem em camadas do `RN-SAU-EXERCICIO-004`; a correspondência exata continua em 1º). O índice da base é montado uma vez por Lambda e idioma; os personalizados da família entram num índice pequeno por chamada. O `similarTo` (trocar exercício) mantém a ordem atual por músculo e equipamento.
-2. **Filtros no serviço, combináveis e por grupo:** `QRY-SearchExercises` v1 ganha, de forma aditiva, `muscles` (lista) e `equipments` (lista), para o chip "Costas" mandar `back,lower_back`. `muscle` e `equipment` continuam aceitos. O assistente (`search_exercises`) ganha os mesmos filtros.
-3. **Os três apps param de filtrar no cliente** na tela da biblioteca e na de adicionar/trocar: mandam texto e filtros ao serviço e paginam com `nextToken` (rolagem infinita). Android e iOS deixam de baixar o catálogo inteiro para a busca; o cache por id para mostrar detalhes continua.
-4. **Requisito:** `RN-SAU-EXERCICIO-004` passa a dizer ordem por relevância, tolerância a erro e filtros por grupo, com aprovação na revisão do módulo 03.
-5. **Ordem de entrega:** serviço e contrato primeiro, depois web (`DEC-055`), depois Android e iOS, cada um com seus testes.
+Escolha do responsável em 2026-12-15: **o app baixa o catálogo e busca nele** ("o catálogo não é tão grande": 887 exercícios, 350 KB comprimidos). A proposta inicial (busca no serviço) ficou como alternativa descartada.
+
+1. **Catálogo inteiro no app.** Os três apps baixam a biblioteca (base + personalizados da família) **com todas as páginas** (`nextToken` até o fim) e guardam em cache, com a atualização do `RF-APP-DADOS`. Isso corrige o bug do web, que pedia só 100 itens e filtrava sobre eles. Android e iOS já fazem assim.
+2. **Um algoritmo de relevância, três implementações iguais.** Kotlin e Swift não têm MiniSearch, então a regra vira uma especificação curta, implementada em TypeScript (web), Kotlin e Swift, com as mesmas regras do ADR-0075, por campo:
+   - termos sem acento e em minúsculas, plural simples removido;
+   - por palavra buscada, a melhor correspondência no exercício: **inteira** (1), **começo de palavra** (0,3), **erro de digitação** de 1 letra em palavras com 5+ letras (0,2); todas as palavras precisam casar;
+   - peso do campo: primeira palavra do nome 3, resto do nome 1, sinônimo 2;
+   - reforços: nome ou sinônimo **igual** à busca em 1º; **usados pelo membro** ×1,5; os **45 exercícios originais** (curados) ×1,2;
+   - desempate pelo nome no idioma do app.
+   O web pode usar o MiniSearch se os testes de referência passarem igual; senão, usa a mesma especificação.
+3. **Testes de referência compartilhados:** um arquivo `_artefatos/catalogo-de-exercicios/buscas-de-referencia.json` (busca, idioma e o exercício esperado entre os N primeiros) é lido pelos testes dos três apps e do serviço. Uma plataforma que diverge falha no próprio CI.
+4. **Filtros no app**, sobre o catálogo inteiro: grupo muscular (primário ou secundário, com os grupos dos chips) e equipamento, combináveis.
+5. **O serviço (`QRY-SearchExercises`) e o assistente** passam a usar a mesma especificação em TypeScript, para o assistente achar o que o app acha. O contrato não muda.
+6. **Requisito:** `RN-SAU-EXERCICIO-004` passa a dizer ordem por relevância e tolerância a erro, com aprovação na revisão do módulo 03.
+7. **Ordem de entrega:** especificação e buscas de referência, serviço, web (`DEC-055`), depois Android e iOS.
 
 ## Alternativas consideradas
 
-- **MiniSearch dentro de cada app** (busca local): funciona sem rede, mas são três implementações (Kotlin e Swift não usam a biblioteca JS), e a busca do app e a do assistente divergem. Descartada.
-- **Só corrigir o bug** (paginar e mandar filtros) sem mudar a busca: resolve a lista incompleta, mas não a ordem nem o erro de digitação que o responsável pediu.
+- **Busca no serviço com MiniSearch** (proposta inicial): uma implementação só, mas a busca depende de rede e cada tecla vira uma chamada. Descartada pelo responsável: o catálogo é pequeno.
+- **Só corrigir o bug** (baixar tudo e manter a busca por substring): não melhora a ordem nem o erro de digitação.
 
 ## Testes
 
-- Serviço: buscas de referência contra o catálogo real (supino, remada, agachamento, "supno inclinado", "agachameto", deadlift, curl), filtros por lista de músculos e equipamentos, paginação com `nextToken` sem repetir item, usados pelo membro acima.
-- Contrato: schema de `muscles`/`equipments` e compatibilidade de `muscle`/`equipment`.
-- Apps: teste de que a tela manda os filtros e pede a próxima página (web Vitest, Android JUnit, iOS swift test); Maestro/Playwright E2E da biblioteca com mais de 100 itens.
+- Buscas de referência compartilhadas (supino, remada, agachamento, "supno inclinado", "agachameto", squat, deadlift, curl, bench press), rodadas no serviço (Vitest), no web (Vitest), no Android (JUnit) e no iOS (swift test).
+- Web: o gateway baixa todas as páginas (teste com mais de 100 itens); filtros combinados sobre o catálogo inteiro.
+- E2E (Playwright/Maestro): a biblioteca em dev mostra exercícios além dos 100 primeiros e acha "agachameto".
 
 ## Consequências
 
-- **Positivas:** busca igual nos três apps e no assistente; lista e filtros completos; erro de digitação tolerado; nenhum custo novo.
-- **Negativas:** a busca da biblioteca passa a depender de rede (hoje o Android e o iOS buscam no catálogo baixado); mais trabalho nos apps do que só corrigir o bug; pesos heurísticos a ajustar.
-
-## Pergunta ao responsável
-
-1. Aprova a busca no serviço com MiniSearch, os filtros por lista e os três apps sem filtro no cliente, na ordem serviço → web → Android/iOS? (recomendação: sim)
+- **Positivas:** busca instantânea e sem rede depois do download; lista e filtros completos; erro de digitação tolerado; mesma ordem nos três apps e no assistente, garantida pelas buscas de referência; nenhum custo novo.
+- **Negativas:** três implementações do mesmo algoritmo para manter; o download inicial (~350 KB) cresce com o catálogo; se a biblioteca passar de alguns milhares de itens, reavaliar a busca no serviço.
 
 ## Status
 
-Proposto em 2026-12-15. Nada implementado até a aprovação.
+Proposto em 2026-12-15 com a busca no serviço; aprovado no mesmo dia com a busca no app (catálogo baixado), por escolha do responsável.
