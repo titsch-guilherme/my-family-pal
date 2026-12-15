@@ -1,9 +1,10 @@
 ---
 id: ADR-0075
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-15-001-melhorar-busca-de-alimentos.md, ADR-0074, ADR-0046, ADR-0005, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos (RF-ALI-ALIMENTO-001, RN-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-017)]
 afeta: [servico-alimentacao (query-side), codigo/ferramentas-de-carga/alimentos, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 atualizado: 2026-12-15
+aprovado_em: 2026-12-15   # responsável na thread "Melhorar a busca de alimentos" ("Vamos com a solução G + D", 02:05 UTC)
 ---
 
 # ADR-0075 — Relevância na busca do catálogo base de alimentos
@@ -88,13 +89,16 @@ Relevância pronta, tolerância a erro de digitação. **Descartada:** custo fix
 ### F. Aprender com o uso (mais escolhidos pela família e por todos)
 Os alimentos que a família mais lança aparecem primeiro; depois, popularidade agregada. Bom complemento, mas depende de dados de uso que ainda não existem em volume e de cuidado com privacidade (`RNF-PRIV-004`). Fica no backlog.
 
-## Decisão (proposta)
+## Decisão
 
-1. **Implementar G com MiniSearch agora** (atualizado em 2026-12-15 depois da avaliação), aplicando nele as regras de B (peso do nome-cabeça, palavra inteira antes de prefixo e de erro de digitação, plural, categoria rebaixada). O índice MiniSearch substitui o SQLite/FTS5 no bundle de consulta do `servico-alimentacao`, gerado no build como hoje, sem mudar o contrato da API: a resposta continua paginada, só muda a ordem e passa a tolerar erro de digitação.
-2. **Fazer C em seguida**, com a lista curada revisada pelo responsável numa rodada.
-3. **D e F vão ao backlog** (`BL-ALI-BUSCA-01` nomes pt-BR, `BL-ALI-BUSCA-02` uso da família), a priorizar pelo responsável.
-4. **A mesma pontuação vale para os alimentos da família** dentro do bloco deles (a família continua primeiro, `RN-ALI-ALIMENTO-007`).
-5. **Requisito:** acrescentar ao `RN-ALI-ALIMENTO-007` a ordem por relevância ("o nome que começa com a busca e o alimento básico vêm antes de pratos prontos e papinhas"), com aprovação na revisão do módulo 02.
+Escolha do responsável em 2026-12-15: **G + D**.
+
+1. **G, MiniSearch embarcado.** O índice MiniSearch substitui o SQLite/FTS5 no bundle de consulta do `servico-alimentacao`, gerado no build como hoje, com as regras de B (peso do nome-cabeça, palavra inteira antes de prefixo e de erro de digitação, plural, erro de digitação só em palavras com mais de 4 letras, `prepared-meals`, doces e snacks rebaixados). O contrato da API não muda: a resposta continua paginada, só muda a ordem e passa a tolerar erro de digitação.
+2. **D, nomes em pt-BR.** Cada item do catálogo base ganha o nome em pt-BR, gerado pelo gerador da carga e gravado no artefato (nova versão, ADR-0074). O índice procura nos nomes en-US e pt-BR, de modo que "ovo" ache "Egg" e "azeite" ache "Oil, olive", com o mesmo peso de nome-cabeça. A forma de gerar a tradução é decidida à parte (cartão na thread, 2026-12-15) e registrada aqui.
+3. **Papinhas, fast food e restaurante descem na lista, não somem** (proposta mantida; o responsável pode mudar).
+4. **C (lista curada) e F (uso da família) vão ao backlog** (`BL-ALI-BUSCA-01`, `BL-ALI-BUSCA-02`; o trabalho de G + D é o `BL-ALI-BUSCA-00`). Sem C, buscas como "rice" continuam com o item comum fora dos primeiros; reavaliar depois de D em uso.
+5. **A mesma pontuação vale para os alimentos da família** dentro do bloco deles (a família continua primeiro, `RN-ALI-ALIMENTO-007`).
+6. **Requisito:** acrescentar ao `RN-ALI-ALIMENTO-007` a ordem por relevância e a tolerância a erro de digitação, e ao catálogo o nome pt-BR, com aprovação na revisão do módulo 02.
 
 ## Testes
 
@@ -107,12 +111,6 @@ Os alimentos que a família mais lança aparecem primeiro; depois, popularidade 
 - **Positivas:** o item que a pessoa procura aparece no topo na maioria das buscas; nenhum custo novo; a ordem fica testada e não regride sem o teste falhar.
 - **Negativas:** pesos heurísticos precisam de ajuste quando o catálogo crescer (Branded, Open Food Facts); a lista curada (C) é manutenção manual; o artefato ganha campos (`sourceGroup`, `common`) e uma versão nova.
 
-## Perguntas ao responsável
-
-1. Aprova G com MiniSearch (com as regras de B) agora e C em seguida? (recomendação: sim; o Orama fica como alternativa se precisarmos de busca vetorial ou facetas)
-2. Nomes em pt-BR (D) entram já neste round ou ficam no backlog? (recomendação: backlog, depois de C, começando pelos itens comuns)
-3. Papinhas, fast food e restaurante devem só **descer** na lista (proposta) ou ficar **escondidos** até a pessoa escolher a categoria?
-
 ## Status
 
-Proposto em 2026-12-15; opção G acrescentada no mesmo dia, a pedido do responsável. Nada implementado até a aprovação.
+Proposto em 2026-12-15; opção G acrescentada no mesmo dia, a pedido do responsável. Aprovado em 2026-12-15 com G + D.

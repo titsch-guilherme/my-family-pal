@@ -14,3 +14,15 @@ Não saia fazendo levante uma ADR
 ## Prompt 3 (01:41 UTC)
 
 E proposta de soluções
+
+## Prompt 4 (01:50 UTC)
+
+Algo mais elaborado como o elastic search ?
+
+## Prompt 5 (01:52 UTC)
+
+Vamos avaliar o orama e o minisearch
+
+## Prompt 6 (02:05 UTC)
+
+Vamos com a solução G + D
