@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.AddFoodMeasureBody
 import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
@@ -141,11 +142,11 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
             allergens = input.allergens.ifEmpty { null },
             notForDiets = input.notForDiets.ifEmpty { null },
         )
-        return api.command<CreateFoodBody, FoodIdResult>(N.createFood, body).map { it.foodId }
+        return api.command<CreateFoodBody, CommandResult<FoodIdResult>>(N.createFood, body).map { it.result.foodId }
     }
 
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
-        api.command<AddFoodToFamilyCatalogBody, FoodIdResult>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto())).map { it.foodId }
+        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto())).map { it.result.foodId }
 
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges) =
         api.command<UpdateFoodBody, CommandAck>(N.updateFood, UpdateFoodBody(familyId, foodId, changes.name, changes.category, changes.values?.dto(), changes.nutrients)).map { }
@@ -168,7 +169,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> {
         val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() })
-        return api.command<LogFoodBody, EntryIdsResult>(N.logFood, body).map { LogResult(it.entryIds, it.warnings) }
+        return api.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
     override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) =
@@ -178,10 +179,10 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         api.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
     override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal) =
-        api.command<LogPlannedMealBody, EntryIdsResult>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire)).map { LogResult(it.entryIds) }
+        api.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire)).map { LogResult(it.result.entryIds) }
 
     override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal) =
-        api.command<CopyDiaryMealBody, EntryIdsResult>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.entryIds) }
+        api.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
 
     override suspend fun searchRecipes(familyId: String, text: String) =
         api.query<RecipePageDto>(N.searchRecipes, mapOf("familyId" to familyId, "text" to text)).map { page -> page.items.map { it.toDomain() } }
