@@ -4,6 +4,7 @@
 // Guilherme. A prototype state (`?state=`) seeds its variant. Synthetic data only.
 
 import type { CopyResult, LibraryGateway, PlanInput, WorkoutInput } from '../../domain/library-gateway.ts';
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
 import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
@@ -370,7 +371,11 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
         },
         search.locale ?? state.locale,
       );
-      return list
+      // Typed text: the same relevance order as the real app (ADR-0076); filters and the swap keep the domain order.
+      const ranked = search.text?.trim()
+        ? searchExercises(list.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), search.text, { used: new Set(list.filter((e) => e.lastUsedAt).map((e) => e.exerciseId)), locale: search.locale ?? state.locale })
+        : list;
+      return ranked
         .filter((e) => e.exerciseId !== search.similarTo)
         .map((e): ExerciseSummary => ({ exerciseId: e.exerciseId, origin: e.origin, name: e.name, primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment, logType: e.logType, lastUsedAt: e.lastUsedAt }));
     },

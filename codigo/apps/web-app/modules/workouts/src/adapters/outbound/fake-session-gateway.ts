@@ -4,6 +4,7 @@
 // "Hoje" is Tuesday 8 Dec 2026, 19:42. Names, muscles and equipment come from the base catalog (ART-EXERCICIOS).
 // Synthetic data only.
 
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import type { Call } from '../../domain/household-gateway.ts';
 import { catalogExercises } from '../../domain/exercises.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
@@ -438,10 +439,10 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       const q = text.trim().toLocaleLowerCase('pt-BR');
       // Exercises already in the member's session are not offered again, nor the exercise itself.
       const inSession = new Set((state.sessions.get(memberId)?.exercises ?? []).map((e) => e.exerciseId));
-      const all = [...CATALOG.values()]
-        .filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId && !inSession.has(e.exerciseId))
-        .filter((e) => !q || e.name.toLocaleLowerCase('pt-BR').includes(q) || e.synonyms.some((x) => x.toLocaleLowerCase('pt-BR').includes(q)))
-        .map((e) => exerciseMeta(e.exerciseId));
+      const offered = [...CATALOG.values()].filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId && !inSession.has(e.exerciseId));
+      // Typed text: the same relevance order as the real app (ADR-0076).
+      if (q) return searchExercises(offered.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { locale: 'pt-BR' }).map((e) => ({ exercise: exerciseMeta(e.exerciseId), ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
+      const all = offered.map((e) => exerciseMeta(e.exerciseId));
       // A swap (RN-SAU-TREINO-014): more primary muscles in common, then the same equipment, then the name; without a
       // search it lists only exercises sharing a primary muscle. Adding: by name.
       const list = base && !q ? all.filter((e) => sharedPrimaries(e, base) > 0) : all;
