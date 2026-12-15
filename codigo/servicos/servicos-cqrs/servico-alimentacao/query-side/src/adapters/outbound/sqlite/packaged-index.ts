@@ -22,3 +22,12 @@ export function openPackagedIndex(dir = fileURLToPath(new URL('.', import.meta.u
   }
   return new SqliteBaseIndex(local);
 }
+
+/**
+ * The packaged index opened on the first search, not when the container is built: the projector Lambda shares the
+ * composition root but never searches, and its bundle has no `catalogo-base.sqlite` (it failed at init without this).
+ */
+export function lazyIndex(open: () => SqliteBaseIndex = openPackagedIndex): { search: SqliteBaseIndex['search'] } {
+  let index: SqliteBaseIndex | undefined;
+  return { search: (q) => (index ??= open()).search(q) };
+}
