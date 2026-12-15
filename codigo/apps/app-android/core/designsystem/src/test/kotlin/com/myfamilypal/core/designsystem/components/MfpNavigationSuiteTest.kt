@@ -1,6 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -157,5 +158,30 @@ class MfpNavigationSuiteTest {
         showTabBar = true
         compose.waitForIdle()
         compose.onNodeWithText("diálogo aberto").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `a tela com Scaffold e BoxWithConstraints fica no mesmo lugar quando o teclado esconde a barra`() {
+        var showTabBar by mutableStateOf(true)
+        compose.setContent {
+            MfpTheme {
+                MfpNavigationSuite(destinations = destinations(), selected = "Alimentação", onSelect = {}, showTabBar = showTabBar) {
+                    androidx.compose.material3.Scaffold { padding ->
+                        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(padding)) {
+                            androidx.compose.foundation.layout.Column { BasicText("busca") }
+                        }
+                    }
+                }
+            }
+        }
+        repeat(3) {
+            showTabBar = false
+            compose.waitForIdle()
+            compose.onNodeWithText("busca").assertExists()
+            showTabBar = true
+            compose.waitForIdle()
+            compose.onNodeWithText("busca").assertExists()
+        }
     }
 }

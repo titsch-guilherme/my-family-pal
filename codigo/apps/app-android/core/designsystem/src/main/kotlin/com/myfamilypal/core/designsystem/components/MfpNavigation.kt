@@ -159,28 +159,28 @@ fun MfpNavigationSuite(
     }
     // The TabBar shows only at the main destinations (detail screens take the whole height); the rail stays.
     val layoutType = if (!visible || (adaptive == NavigationSuiteType.NavigationBar && !showTabBar)) NavigationSuiteType.None else adaptive
-    if (layoutType == NavigationSuiteType.NavigationBar) {
-        // Compact: the approved TabBar (52 dp items, 56 x 30 pill, 12 sp labels) instead of Material's 80 dp bar.
-        NavigationSuiteScaffoldLayout(
-            navigationSuite = { MfpTabBar(destinations, selected, onSelect) },
-            layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
-        )
-        return
-    }
-    if (layoutType == NavigationSuiteType.NavigationDrawer && drawerSections.isNotEmpty()) {
-        // Large: the drawer with the section rows of the current destination (mfp-nav-rail__section).
-        NavigationSuiteScaffoldLayout(
-            navigationSuite = { MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, colorsByModule) },
-            layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
-        )
-        return
-    }
-    if (layoutType == NavigationSuiteType.NavigationRail) {
+    // Large without section rows keeps Material's drawer below. Every other form goes through ONE layout call, so
+    // the screen never moves to another parent when only the navigation changes: moving it (movable content) while
+    // the keyboard opened on a root screen with a search field hid the TabBar crashed with "LayoutNode should be
+    // attached to an owner" (the screens measure through Scaffold and BoxWithConstraints, subcompositions).
+    val suite: (@Composable () -> Unit)? = when {
+        layoutType == NavigationSuiteType.NavigationBar -> {
+            // Compact: the approved TabBar (52 dp items, 56 x 30 pill, 12 sp labels) instead of Material's 80 dp bar.
+            { MfpTabBar(destinations, selected, onSelect) }
+        }
+        layoutType == NavigationSuiteType.NavigationDrawer && drawerSections.isNotEmpty() -> {
+            // Large: the drawer with the section rows of the current destination (mfp-nav-rail__section).
+            { MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, colorsByModule) }
+        }
         // Medium and expanded: the approved rail (mfp-nav-rail) instead of Material's.
+        layoutType == NavigationSuiteType.NavigationRail -> { { MfpNavRail(destinations, selected, onSelect) } }
+        // No navigation (entry flows, detail screens and the open keyboard on the phone).
+        layoutType == NavigationSuiteType.None -> { {} }
+        else -> null
+    }
+    if (suite != null) {
         NavigationSuiteScaffoldLayout(
-            navigationSuite = { MfpNavRail(destinations, selected, onSelect) },
+            navigationSuite = suite,
             layoutType = layoutType,
             content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
         )
