@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "35a67d03",
-  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
-  "gerado_em": "2026-12-14T07:26:03",
+  "sha": "388fceeab",
+  "base": "809ccf14b4aa359f0bcd10d85c9ab022d4d0c4b5",
+  "gerado_em": "2026-12-15T08:24:54",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "ExecucaoTreino": {
-      "hash": "6df43eeb93b34b03",
+      "hash": "1f142f51b6839cd0",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,7 +104,14 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "trocarBusca": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ]
+      }
     },
     "Objetivos": {
       "hash": "9cd97a54d2c48186",
@@ -243,13 +250,36 @@
       "mudou": {}
     }
   },
-  "escopo": {},
+  "escopo": {
+    "ExecucaoTreino": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-005",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-009",
+        "RF-SAU-EXECUCAO-010"
+      ],
+      "capacidades": [
+        "exercicios",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "BibliotecaExercicios",
+        "ResumoTreino",
+        "TreinosPlano"
+      ]
+    }
+  },
   "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 344,
-    "telas_mudadas": 0,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,
     "aceitos": 0
