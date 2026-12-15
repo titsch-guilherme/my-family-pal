@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-15-r20",
+  "gerado_em": "2026-12-15T09:01:24",
+  "exportado_em": "2026-12-15T14:00:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão de decisão da thread do projeto em 2026-12-15 14:00 UTC (\"Aprovar o novo catálogo de exercícios (versão 2026-12-15) do PR 245?\" → \"Aprovar\").",
+  "itens": {
+    "ART:catalogo-de-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "15ddee1c84bca266",
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios"
+    }
+  }
+}

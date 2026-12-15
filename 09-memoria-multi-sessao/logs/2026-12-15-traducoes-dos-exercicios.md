@@ -10,5 +10,5 @@ status: ativo
 - Achado: o schema limitava o passo a 200 caracteres e o catálogo gerado em 2026-12-14 já não passava nele. O limite dos passos virou 1.500.
 - Limites: quem revisou foi o Claude, não um profissional de educação física. A lista fechada de músculos não tem adutores, trapézio nem pescoço.
 - Sinônimos que ficaram de fora porque mudariam buscas já testadas: "abdominal remador" (a tolerância a erro de digitação do ADR-0076 o traria em "remada"), "serrote" no kettlebell e "caixote" (a busca por "caixote" é o exemplo de exercício da família nos testes).
-- Aprovação: o ART-EXERCICIOS mudou, então a aprovação da r18 deixou de valer para o arquivo e o `especificacao.py verificar` acusa os 5 RFs que dependem dele até o responsável aprovar de novo.
+- Aprovação: o ART-EXERCICIOS mudou e a aprovação da r19 deixou de valer. Guilherme aprovou a versão 2026-12-15 em 2026-12-15 14:00 UTC, no cartão de decisão da thread; registrada na rodada `2026-12-15-r20` do módulo 03, só para esse artefato.
 - Um treino salvo com um exercício que trocou de tipo de registro (por exemplo, de duração para repetições) mostra os campos do tipo novo; ao editar esse treino, a pessoa informa o alvo de novo.
