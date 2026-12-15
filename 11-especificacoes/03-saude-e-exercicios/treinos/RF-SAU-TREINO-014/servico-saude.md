@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-014-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 63fde3e64d847d19
-atualizado: 2026-12-12
+base: 9935208705fabcd4
+atualizado: 2026-12-15
 ---
 
 # RF-SAU-TREINO-014 · servico-saude — Trocar um exercício do treino por outro equivalente
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, primeiro os que têm o mesmo grupo muscular primário, depois os com o mesmo equipamento. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
+| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, sem o próprio exercício e sem os que o treino (ou a sessão) já tem, nesta ordem: (1) mais músculos primários em comum; (2) menos músculos primários que o exercício de origem não tem; (3) os exercícios curados do catálogo antes dos importados e dos personalizados da família; (4) mesmo equipamento; (5) mais músculos secundários em comum; (6) nome, no idioma do app. Exemplo: para "Supino reto com barra", as três primeiras são "Flexão de braços", "Supino inclinado com halteres" e "Crucifixo com halteres". **Com texto digitado,** os apps usam a ordem da busca (`RN-SAU-EXERCICIO-004`); no assistente, quando o pedido traz um exercício parecido e um texto, a semelhança (mesmo músculo primário, depois mesmo equipamento) vem antes da relevância. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -81,11 +81,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-014` | `d9449b29799ae486` |
-| Cenário | `Sugestões de troca` | `f407ff10062a75df` |
+| Cenário | `Sugestões de troca` | `07478a0f831c1053` |
 | Cenário | `Troca mantém as séries` | `710f66370e16950f` |
-| RN | `RN-SAU-TREINO-014` | `d67291d06d833453` |
+| RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `87ffae8656c5fd30` |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Sugestões de troca` (f407ff10→07478a0f); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-TREINO-014` (d67291d0→b12206f8) |

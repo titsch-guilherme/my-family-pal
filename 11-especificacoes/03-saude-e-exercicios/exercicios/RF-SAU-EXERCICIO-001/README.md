@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-001
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 ---
 
 # RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca
@@ -17,10 +17,10 @@ Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

@@ -165,10 +165,10 @@ public enum ExerciseRules {
             let shared = primary.intersection(e.primary).count
             let sameEquipment = e.equipment == current.equipment
             guard shared > 0 || sameEquipment else { return nil }
-            let key = [-shared, e.primary.count - shared, e.curated ? 0 : 1, sameEquipment ? 0 : 1, -secondary.intersection(e.secondary).count]
+            let key = [-shared, e.primary.count - shared, e.curated == true ? 0 : 1, sameEquipment ? 0 : 1, -secondary.intersection(e.secondary).count]
             return (e, key, fold(e.name(language)))
         }
-        return keyed.sorted { $0.key == $1.key ? $0.name < $1.name : $0.key.lexicographicallyPrecedes($1.key) }.map(\.exercise)
+        return keyed.sorted { $0.key == $1.key ? $0.name < $1.name : $0.key.lexicographicallyPrecedes($1.key) }.map { $0.exercise }
     }
 
     public enum DraftError: Error, Equatable, Sendable { case nameRequired, nameTooLong, logTypeRequired, tooManyMuscles }

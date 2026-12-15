@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-006
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 ---
 
 # RF-SAU-EXERCICIO-006 — Recordes pessoais por exercício

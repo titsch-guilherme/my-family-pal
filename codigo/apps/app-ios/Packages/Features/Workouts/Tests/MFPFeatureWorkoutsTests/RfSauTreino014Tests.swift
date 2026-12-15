@@ -41,7 +41,7 @@ import Testing
         // is checked as a rule; the reference swaps are in ExerciseRelevanceTests.
         func key(_ e: Exercise, _ source: Exercise) -> [Int] {
             let shared = e.primary.filter { source.primary.contains($0) }.count
-            return [-shared, e.primary.count - shared, e.curated ? 0 : 1, e.equipment == source.equipment ? 0 : 1,
+            return [-shared, e.primary.count - shared, e.curated == true ? 0 : 1, e.equipment == source.equipment ? 0 : 1,
                     -e.secondary.filter { source.secondary.contains($0) }.count]
         }
         for sourceId in ["barbell-bent-over-row", "dumbbell-pullover"] {
