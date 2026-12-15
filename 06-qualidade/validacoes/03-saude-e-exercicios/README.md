@@ -3,14 +3,14 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-14
+atualizado: 2026-12-15
 ---
 
 # Validações — 03-saude-e-exercicios
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 47 de 47 RFs; a revalidar: 0.
+Registros: 47 de 47 RFs; a revalidar: 2.
 
 ### `execucao-de-treino`
 
@@ -31,8 +31,8 @@ Registros: 47 de 47 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
-| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (1 artefato(s)) | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado | 8/8 | E3 2026-12-15 `27fb4de` Local macOS: Vitest (contratos, serviço, web-app), Gradle JVM (Android) e swift test (iOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local: passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
@@ -80,6 +80,6 @@ Registros: 47 de 47 RFs; a revalidar: 0.
 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-011.md](treinos/RF-SAU-TREINO-011.md) |
 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-012.md](treinos/RF-SAU-TREINO-012.md) |
 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-013.md](treinos/RF-SAU-TREINO-013.md) |
-| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado ⚠ revalidar (1 artefato(s)) | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-016.md](treinos/RF-SAU-TREINO-016.md) |
