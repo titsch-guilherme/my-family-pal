@@ -31,3 +31,20 @@ export async function settle(): Promise<void> {
   await new Promise((r) => setTimeout(r, 0));
   await new Promise((r) => setTimeout(r, 0));
 }
+
+/** A service that takes its time: logging a set waits for `release` (the screen must not). */
+export function held(): { readonly edit: (fake: FakeWorkouts) => void; readonly release: () => void } {
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  return {
+    edit: (fake) => {
+      const session = fake.session as { -readonly [K in keyof typeof fake.session]: (typeof fake.session)[K] };
+      const logSet = session.logSet.bind(session);
+      session.logSet = async (...args) => {
+        await gate;
+        return logSet(...args);
+      };
+    },
+    release: () => release(),
+  };
+}

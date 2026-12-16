@@ -93,6 +93,26 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
   });
 });
 
+describe('RF-SAU-EXECUCAO-008 Falha do serviço', () => {
+  it('[RF-SAU-EXECUCAO-008] C04 Descartar, com falha do serviço', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { discardSession: unknown }).discardSession = async () => Promise.reject(new Error('down'))) });
+    await heading('Treino concluído');
+    await click('Descartar treino');
+    fireDiscard(await screen.findByRole('alertdialog', { name: 'Descartar este treino?' }));
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(fake.state.session.sessions.has(GUILHERME)).toBe(true);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C01 Salvar, com falha do serviço', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { finishSession: unknown }).finishSession = async () => Promise.reject(new Error('down'))) });
+    await heading('Treino concluído');
+    await click('Salvar treino');
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Salvar treino' }) as HTMLButtonElement).disabled).toBe(false);
+    expect(fake.state.session.sessions.has(GUILHERME)).toBe(true);
+  });
+});
+
 function fireDiscard(dialog: HTMLElement) {
   within(dialog).getByRole('button', { name: 'Descartar' }).click();
 }

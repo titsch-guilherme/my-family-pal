@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (177)
+## Decisões de implementação perenes (178)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -193,6 +193,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-526 | Alimentação: quatro regras. | `RN-APP-NAV-008`, `RF-ALI-DIARIO-002`, `RF-ALI-CARDAPIO-008`, `RN-ALI-CARDAPIO-009`, `RN-ALI-DIARIO-001`, `-007` (a… |
 | DEC-531 | Android: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no web do PR 228. (1) Objetivos: o `HealthUseCases` vira um só no app (`@Singleton`) e guarda o… | `codigo/apps/app-android` (`:core:designsystem`, `:feature:family`, `:feature:goals`, `:feature:workouts`) |
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
+| DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 
 ## Decisões de implementação temporárias abertas (34)
 

@@ -4,7 +4,7 @@
 
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
-import { afterLog, logSet, type ActiveSession, type FinishOptions, type SessionSet } from '../domain/session.ts';
+import { afterLog, logSet, withWorkoutSupersets, type ActiveSession, type FinishOptions, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
@@ -45,22 +45,35 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     startSession: (memberId: string, workoutId: string | null) => session.startSession(memberId, workoutId, newSessionId()),
 
     /** RF-SAU-EXECUCAO-002, -004: logs the values shown, moves on (superset: no rest until the last) and starts the rest. */
-    async logSet(s: ActiveSession, exercise: number, set: number, values: SessionSet): Promise<ActiveSession> {
+    logged(s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession {
       const logged = logSet(s, exercise, set, values, iso());
       const after = afterLog(logged, exercise);
-      const next: ActiveSession = {
+      return {
         ...logged,
         current: after.exercise,
         rest: after.restSeconds > 0 ? { endsAt: household.now() + after.restSeconds * 1000, totalSeconds: after.restSeconds } : null,
         lastActivityAt: iso(),
       };
-      return session.saveDraft(await session.logSet(next, exercise, set));
     },
 
     /** RF-SAU-EXECUCAO-002 C07: corrects a set already done; volume and records follow from the session. */
-    async correctSet(s: ActiveSession, exercise: number, set: number, values: SessionSet): Promise<ActiveSession> {
-      const next = { ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() };
-      return session.saveDraft(await session.logSet(next, exercise, set));
+    corrected: (s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession => ({ ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() }),
+
+    /** Sends a set logged or corrected, which the screen already shows, and the draft that follows it. */
+    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => session.saveDraft(await session.logSet(s, exercise, set)),
+
+    /**
+     * The supersets of the workout now, over the session (DEC-524): made or undone in the workout while the session is
+     * open, they show in the session. Null when nothing changes or the workout cannot be read.
+     */
+    async workoutSupersets(s: ActiveSession, call?: Call): Promise<((x: ActiveSession) => ActiveSession) | null> {
+      if (!s.workoutId) return null;
+      try {
+        const { exercises } = await library.getWorkout(s.workoutId, call);
+        return withWorkoutSupersets(s, exercises) === s ? null : (x) => withWorkoutSupersets(x, exercises);
+      } catch {
+        return null;
+      }
     },
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */

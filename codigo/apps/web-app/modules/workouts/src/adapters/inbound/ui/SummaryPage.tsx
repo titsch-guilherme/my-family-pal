@@ -98,7 +98,13 @@ function Summary({ household, member, session, setSession }: { readonly househol
     }
   };
   const discard = async () => {
-    await uc.discard(session);
+    try {
+      await uc.discard(session);
+    } catch {
+      setDiscarding(false);
+      snackbar({ text: t.common.loadError, tone: 'error' });
+      return;
+    }
     setSession(null);
     ended();
     navigate(plan);
