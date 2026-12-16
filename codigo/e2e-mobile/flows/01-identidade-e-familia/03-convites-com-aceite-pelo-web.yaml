@@ -88,7 +88,8 @@ onFlowComplete:
     visible: "Copy|Copiar"
     timeout: 20000
 - assertVisible: "Convite para a família de Ana.·.vale por 7 dias"
-- takeScreenshot: ${PLAT}-e2e-03-folha-do-sistema
+# Captura `compartilhar-convite` do roteiro: só evidência (DEC-006). A folha do iOS não mostra o link.
+- takeScreenshot: ${PLAT}-compartilhar-convite-compact
 - tapOn: "Fechar"
 - extendedWaitUntil:
     visible: "Pendente"
