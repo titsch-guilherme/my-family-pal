@@ -14,7 +14,7 @@ import { GUILHERME, NOW, THEO } from './fake-household.ts';
 
 type Meta = Omit<SessionExercise, 'sets' | 'restSeconds'>;
 
-const CATALOG = new Map(catalogExercises('pt-BR').map((e) => [e.exerciseId, e]));
+const CATALOG = new Map(catalogExercises('pt-BR').filter((e) => e.curated).map((e) => [e.exerciseId, e]));
 
 /** An exercise of the base catalog with what the member's history adds (last note, 1RM, previous best marks). */
 const meta = (exerciseId: string, extra: Partial<Meta> = {}): Meta => {

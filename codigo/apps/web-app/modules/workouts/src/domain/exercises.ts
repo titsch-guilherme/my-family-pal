@@ -60,6 +60,7 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     steps: e.steps[locale],
     illustration: e.illustration,
     status: e.status === 'inactive' ? 'inactive' : 'active',
+    curated: e.source === undefined,
   }));
 }
 

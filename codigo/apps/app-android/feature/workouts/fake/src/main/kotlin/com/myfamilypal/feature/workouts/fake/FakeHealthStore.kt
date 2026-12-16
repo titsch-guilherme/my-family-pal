@@ -38,9 +38,10 @@ import java.time.ZoneOffset
 /**
  * In-memory health data of the family, seeded like the approved prototypes of module 03 (Guilherme's "Empurrar, puxar
  * e pernas" plan, Theo's "Corpo todo", the Pullover history), with the prototypes' clock (8 December 2026). Used by the `mock`
- * variant (ADR-0051) and by the tests; one instance backs the three ports below.
+ * variant (ADR-0051) and by the tests; one instance backs the three ports below. The exercises are the curated ones the
+ * prototypes were drawn with; the whole catalog, with the imported ones (ADR-0074), belongs to the real path.
  */
-class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(), val clock: Clock = prototypeClock()) {
+class FakeHealthStore(val catalog: ExerciseCatalog = curatedCatalog(), val clock: Clock = prototypeClock()) {
     var viewerId = GUILHERME
     val members = mutableListOf(
         HealthMember(GUILHERME, "Guilherme", tone = 1, dependent = false),
@@ -262,6 +263,9 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
         /** The prototypes' day: 8 December 2026, 9 a.m. in São Paulo. */
         fun prototypeClock(): Clock = Clock.fixed(Instant.parse("2026-12-08T12:00:00Z"), ZoneOffset.ofHours(-3))
+
+        /** The base catalog with only its curated exercises (no `source` in ART-EXERCICIOS). */
+        fun curatedCatalog(): ExerciseCatalog = ExerciseCatalogSource.load().let { all -> all.copy(exercises = all.exercises.filter { it.curated }) }
 
         fun prototype(clock: Clock = prototypeClock()) = FakeHealthStore(clock = clock).seed()
     }

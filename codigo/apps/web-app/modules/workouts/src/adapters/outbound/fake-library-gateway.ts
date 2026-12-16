@@ -293,7 +293,8 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
   const id = (prefix: string) => `${prefix}-${state.seq++}`;
   const all = (memberId?: string, locale: Locale = state.locale) => {
     const used = memberId ? state.lastUsed.get(memberId) : undefined;
-    return [...catalogExercises(locale), ...state.family].map((e) => ({ ...e, lastUsedAt: used?.get(e.exerciseId) ?? null }));
+    // Only the curated exercises, the ones the prototypes were drawn with; the imported ones (ADR-0074) belong to the real path.
+    return [...catalogExercises(locale).filter((e) => e.curated), ...state.family].map((e) => ({ ...e, lastUsedAt: used?.get(e.exerciseId) ?? null }));
   };
   const past = (memberId: string) => state.sessions.filter((s) => s.memberId === memberId && Date.parse(s.performedAt) <= now());
   const history = (memberId: string, exerciseId: string): ExerciseHistoryItem[] => {

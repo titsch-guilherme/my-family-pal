@@ -217,9 +217,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     static func base(_ id: String) -> Exercise { BaseExerciseCatalog.all.first { $0.id == id }! }
 
-    /// Catálogo do serviço: o catálogo base (ART-EXERCICIOS, r09) e o personalizado da família "Remada invertida".
+    /// Os exercícios curados do catálogo base (ART-EXERCICIOS), com que os protótipos foram desenhados, e o personalizado
+    /// da família "Remada invertida". O catálogo inteiro, com os importados (ADR-0074), é do caminho real.
     static let exercises: [Exercise] = {
-        var all = BaseExerciseCatalog.all
+        var all = BaseExerciseCatalog.all.filter { $0.curated == true }
         all.append(Exercise(id: "fam-inverted-row", names: .init("Remada invertida na mesa"), primary: [.back], secondary: [],
                             equipment: .bodyweight, logType: .reps, origin: .family, createdBy: guilherme))
         return all
