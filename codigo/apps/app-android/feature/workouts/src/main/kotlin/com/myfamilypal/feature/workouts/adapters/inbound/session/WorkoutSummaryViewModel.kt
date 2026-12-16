@@ -53,6 +53,8 @@ sealed interface SummaryEffect {
     data object Back : SummaryEffect
     /** "Treino salvo. Próximo: …", then back to the plan. */
     data class Saved(val outcome: SavedOutcome) : SummaryEffect
+    /** The service refused the session: it stays on the device and the person can try again. */
+    data object NotSaved : SummaryEffect
 }
 
 /**
@@ -69,10 +71,19 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
 
     fun load(route: MfpRoute.WorkoutSummary) {
         if (_state.value is SummaryLoad.Ready) return
+        this.route = route
         viewModelScope.launch {
             val s = sessions.session(route.sessionId) ?: run { _state.value = SummaryLoad.Missing; return@launch }
             show(s)
         }
+    }
+
+    private var route: MfpRoute.WorkoutSummary? = null
+
+    /** "Continuar" on the error. */
+    fun retry() {
+        _state.value = SummaryLoad.Loading
+        route?.let(::load)
     }
 
     /** Shows a session directly (tests and captures). */
@@ -86,8 +97,17 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         // Sets still to do: "Concluir com 18 de 24 séries?" before the summary (RN-SAU-EXECUCAO-008).
         val ask = dialog ?: if (summary.canSave && !summary.complete) SummaryDialog.Incomplete else null
         _state.value = SummaryLoad.Ready(
-            SummaryUi(ctx, summary, LocalDate.ofInstant(s.startedAt, sessions.clock.zone), sessions.planPosition(s.memberId), sessions.catalog(), note = s.note.orEmpty(), dialog = ask),
+            SummaryUi(ctx, summary, LocalDate.ofInstant(s.startedAt, sessions.clock.zone), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = ask),
         )
+        // The day of the plan and the catalog arrive with the summary already on screen (RN-APP-DADOS-007).
+        viewModelScope.launch {
+            val plan = sessions.planPosition(s.memberId)
+            edit { it.copy(plan = plan) }
+        }
+        viewModelScope.launch {
+            val catalog = sessions.catalog()
+            edit { it.copy(catalog = catalog) }
+        }
     }
 
     private fun edit(change: (SummaryUi) -> SummaryUi) = _state.update { s -> if (s is SummaryLoad.Ready) SummaryLoad.Ready(change(s.ui)) else s }
@@ -126,7 +146,10 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
                     edit { it.copy(busy = false, saved = r.value) }
                     _effects.send(SummaryEffect.Saved(r.value))
                 }
-                is MfpResult.Failure -> edit { it.copy(busy = false) }
+                is MfpResult.Failure -> {
+                    edit { it.copy(busy = false) }
+                    _effects.send(SummaryEffect.NotSaved)
+                }
             }
         }
     }

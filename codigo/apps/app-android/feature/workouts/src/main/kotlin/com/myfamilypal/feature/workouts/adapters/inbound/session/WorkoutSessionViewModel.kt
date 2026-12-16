@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.Instant
 import javax.inject.Inject
 
@@ -86,17 +88,25 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     val effects = _effects.receiveAsFlow()
     private var ticker: Job? = null
     private var countdownFor: Instant? = null
+    private var finishedFor: Instant? = null
     private var started = false
+    private var route: MfpRoute.WorkoutSession? = null
+
+    /** One change at a time, each over the session the previous one left. */
+    private val changes = Mutex()
+    private var reading: Job? = null
 
     val ui: SessionScreenUi? get() = (_state.value as? SessionLoad.Ready)?.ui
 
     fun load(route: MfpRoute.WorkoutSession) {
         if (started) return
         started = true
+        this.route = route
         viewModelScope.launch {
-            val memberId = route.memberId ?: sessions.viewerId() ?: run { _state.value = SessionLoad.Missing; return@launch }
-            var session = sessions.open(memberId)
+            val memberId = route.memberId ?: sessions.viewerId()
+            var session = if (memberId != null) sessions.open(memberId) else sessions.openOwn()
             if (session == null) {
+                if (memberId == null) { _state.value = SessionLoad.Missing; return@launch }
                 session = when (val r = sessions.start(memberId, if (route.free) null else route.workoutId)) {
                     is MfpResult.Success -> when (val v = r.value) {
                         is StartResult.Started -> v.session
@@ -109,6 +119,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
+    /** "Continuar" on the error: tries again what the screen was opened for. */
+    fun retry() {
+        val r = route ?: return
+        started = false
+        _state.value = SessionLoad.Loading
+        load(r)
+    }
+
     /** Opens an existing session directly (tests and captures). */
     fun open(session: WorkoutSession, overlay: SessionOverlay? = null) {
         started = true
@@ -118,8 +136,38 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private suspend fun show(session: WorkoutSession, overlay: SessionOverlay?) {
         val ctx = (sessions.context(session) as? MfpResult.Success)?.value ?: run { _state.value = SessionLoad.Missing; return }
         val (load, reps) = fieldsOf(session)
-        _state.value = SessionLoad.Ready(SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay, sessions.catalog()))
+        _state.value = SessionLoad.Ready(SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay))
         syncTicker()
+        // What comes from the network arrives with the session already on screen (RN-APP-DADOS-007).
+        viewModelScope.launch {
+            val catalog = sessions.catalog()
+            edit { it.copy(catalog = catalog) }
+        }
+        readHistories()
+        followWorkout()
+    }
+
+    /** Reads, one after the other, the histories still missing; each one brings its suggested values and records. */
+    private fun readHistories() {
+        if (reading?.isActive == true) return
+        reading = viewModelScope.launch {
+            while (true) {
+                val s = ui?.session ?: return@launch
+                val id = sessions.withoutHistory(s).firstOrNull() ?: return@launch
+                // No network: stops here, and the next change of the person tries again.
+                if (!sessions.readHistory(s, id)) return@launch
+                change { sessions.withHistory(it, id) }
+            }
+        }
+    }
+
+    /** A superset made or undone in the workout shows in the session (DEC-524). */
+    private fun followWorkout() {
+        val s = ui?.session ?: return
+        viewModelScope.launch {
+            val workout = sessions.workoutExercises(s) ?: return@launch
+            change { sessions.withSupersets(it, workout) }
+        }
     }
 
     private fun fieldsOf(s: WorkoutSession): Pair<String, String> {
@@ -132,12 +180,36 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     /** Applies a session change and refreshes the screen (the fields follow the new current set). */
     private fun apply(overlay: SessionOverlay? = null, keepFields: Boolean = false, change: suspend (WorkoutSession) -> WorkoutSession) {
-        val u = ui ?: return
+        if (ui == null) return
         viewModelScope.launch {
-            val next = change(u.session)
-            val (load, reps) = if (keepFields) u.load to u.reps else fieldsOf(next)
-            edit { it.copy(context = it.context.copy(session = next), now = sessions.clock.instant(), load = load, reps = reps, overlay = overlay) }
+            changes.withLock {
+                val next = change(ui?.session ?: return@withLock)
+                val fields = fieldsOf(next)
+                edit {
+                    it.copy(
+                        context = it.context.copy(session = next), now = sessions.clock.instant(), overlay = overlay,
+                        load = if (keepFields) it.load else fields.first, reps = if (keepFields) it.reps else fields.second,
+                    )
+                }
+            }
             syncTicker()
+            // An exercise swapped in or added, or a history that could not be read before.
+            ui?.session?.let { if (sessions.withoutHistory(it).isNotEmpty()) readHistories() }
+        }
+    }
+
+    /** A change that did not come from the person: what is open stays open, and what was typed stays typed. */
+    private suspend fun change(change: suspend (WorkoutSession) -> WorkoutSession) = changes.withLock {
+        val before = ui ?: return@withLock
+        val next = change(before.session)
+        val old = fieldsOf(before.session)
+        val fields = fieldsOf(next)
+        edit {
+            it.copy(
+                context = it.context.copy(session = next),
+                load = if (it.load != old.first) it.load else fields.first,
+                reps = if (it.reps != old.second) it.reps else fields.second,
+            )
         }
     }
 
@@ -147,10 +219,13 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val id = ui?.session?.id ?: return
         if (!visible) return
         viewModelScope.launch {
-            val fresh = sessions.session(id) ?: return@launch
-            val ticked = sessions.tick(fresh)
-            edit { it.copy(context = it.context.copy(session = ticked), now = sessions.clock.instant()) }
+            changes.withLock {
+                val fresh = sessions.session(id) ?: return@withLock
+                val ticked = sessions.tick(fresh)
+                edit { it.copy(context = it.context.copy(session = ticked), now = sessions.clock.instant()) }
+            }
             syncTicker()
+            followWorkout()
         }
     }
 
@@ -240,7 +315,13 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             countdownFor = rest.endsAt
             sessions.alerts.countdown()
         }
-        if (rest != null && rest.remainingSeconds(now) == 0) apply(keepFields = true) { sessions.tick(it) } else edit { it.copy(now = now) }
+        if (rest != null && rest.remainingSeconds(now) == 0) {
+            if (finishedFor != rest.endsAt) {
+                finishedFor = rest.endsAt
+                sessions.alerts.restFinished()
+            }
+            apply(overlay = u.overlay, keepFields = true) { sessions.tick(it) }
+        } else edit { it.copy(now = now) }
     }
 
     /** The 1 s ticker of the rest; tests and captures drive [tick] themselves. */

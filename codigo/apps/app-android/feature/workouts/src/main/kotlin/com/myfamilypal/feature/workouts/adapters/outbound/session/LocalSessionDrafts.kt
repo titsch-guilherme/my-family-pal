@@ -39,6 +39,8 @@ class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
 
     override suspend fun byId(sessionId: String) = mutex.withLock { all()[sessionId] }
 
+    override suspend fun own() = mutex.withLock { all().values.firstOrNull { it.memberId == it.loggedBy } }
+
     override suspend fun put(session: WorkoutSession) = mutex.withLock {
         val map = all()
         map[session.id] = session

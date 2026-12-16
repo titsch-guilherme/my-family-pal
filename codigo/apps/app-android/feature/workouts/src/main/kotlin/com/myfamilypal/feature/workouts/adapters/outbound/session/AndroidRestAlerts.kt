@@ -15,6 +15,10 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -67,6 +71,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     override fun markPermissionAsked() = prefs.edit().putBoolean(KEY_ASKED, true).apply()
 
     override fun restStarted(session: WorkoutSession, rest: RestState) {
+        NotificationManagerCompat.from(context).cancel(REST_ID)
         ongoing.value = of(session, rest)
         WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<SessionForegroundWorker>().build())
     }
@@ -75,17 +80,29 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         ongoing.value = ongoing.value?.copy(restEndsAt = null)
     }
 
-    override fun appVisible(visible: Boolean) { inApp.value = visible }
+    override fun appVisible(visible: Boolean) {
+        inApp.value = visible
+        // Back in the app, the panel "Descanso acabou" says what the notification said.
+        if (visible) NotificationManagerCompat.from(context).cancel(REST_ID)
+    }
 
     override fun countdown() {
         if (!inApp.value) return
         play(context)
     }
 
+    override fun restFinished() {
+        // Out of the app the notification of the rest vibrates (its channel).
+        if (inApp.value) vibrate(context)
+    }
+
     override fun sessionEnded() {
         ongoing.value = null
         WorkManager.getInstance(context).cancelUniqueWork(WORK)
-        NotificationManagerCompat.from(context).cancel(ONGOING_ID)
+        with(NotificationManagerCompat.from(context)) {
+            cancel(ONGOING_ID)
+            cancel(REST_ID)
+        }
     }
 
     companion object {
@@ -140,6 +157,22 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
                     start()
                 }
             }.onFailure { am.abandonAudioFocusRequest(focus) }
+        }
+
+        /** The end of the rest with the app open, as the channel of the rest notification vibrates out of it. */
+        fun vibrate(context: Context) {
+            val vibrator = if (Build.VERSION.SDK_INT >= 31) {
+                context.getSystemService(VibratorManager::class.java)?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
+            }
+            if (vibrator?.hasVibrator() != true) return
+            val effect = VibrationEffect.createWaveform(longArrayOf(0, 250, 150, 250), -1)
+            if (Build.VERSION.SDK_INT >= 33) {
+                vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION))
+            } else {
+                @Suppress("DEPRECATION") vibrator.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
+            }
         }
 
         private fun action(context: Context, action: String, memberId: String, code: Int): PendingIntent =
@@ -208,26 +241,34 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
     override suspend fun doWork(): Result {
         val ctx = applicationContext
         AndroidRestAlerts.channels(ctx)
-        val first = AndroidRestAlerts.ongoing.value ?: return Result.success()
+        val nm = NotificationManagerCompat.from(ctx)
+        // The process died and the worker came back without a session: what it had posted goes away too.
+        val first = AndroidRestAlerts.ongoing.value ?: return Result.success().also { nm.cancel(AndroidRestAlerts.ONGOING_ID) }
         if (AndroidRestAlerts.canRunInForeground(ctx)) {
             runCatching {
                 setForeground(ForegroundInfo(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, first, Instant.now()), if (Build.VERSION.SDK_INT >= 30) ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH else 0))
             }
         }
         var alertedFor: Instant? = null
-        val nm = NotificationManagerCompat.from(ctx)
-        while (true) {
-            val o = AndroidRestAlerts.ongoing.value ?: break
-            val now = Instant.now()
-            if (AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now))
-            val end = o.restEndsAt
-            if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
-                alertedFor = end
-                if (!AndroidRestAlerts.inApp.value && AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.REST_ID, AndroidRestAlerts.restDoneNotification(ctx, o))
+        try {
+            while (true) {
+                val o = AndroidRestAlerts.ongoing.value ?: break
+                val now = Instant.now()
+                if (AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.ONGOING_ID, AndroidRestAlerts.ongoingNotification(ctx, o, now))
+                val end = o.restEndsAt
+                if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
+                    alertedFor = end
+                    if (!AndroidRestAlerts.inApp.value && AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.REST_ID, AndroidRestAlerts.restDoneNotification(ctx, o))
+                }
+                delay(1000)
             }
-            delay(1000)
+        } finally {
+            // Also when the worker is cancelled between reading the session and posting: nothing stays behind.
+            if (AndroidRestAlerts.ongoing.value == null) {
+                nm.cancel(AndroidRestAlerts.ONGOING_ID)
+                nm.cancel(AndroidRestAlerts.REST_ID)
+            }
         }
-        nm.cancel(AndroidRestAlerts.ONGOING_ID)
         return Result.success()
     }
 }
