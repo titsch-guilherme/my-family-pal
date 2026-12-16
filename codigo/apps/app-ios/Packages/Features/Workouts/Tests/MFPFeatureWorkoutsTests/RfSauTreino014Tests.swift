@@ -40,8 +40,13 @@ import Testing
     func literalOrder() async throws {
         let w = await World()
         let pull = Set(await w.workout("w-pull1").items.map(\.exercise.id))
-        // The catalog generated from the free-exercise-db (ADR-0074) has many more candidates, so the literal order of
-        // the RN is checked as a rule: more primary muscles in common first, then the same equipment.
+        // The fake lists the curated exercises, as the prototypes do: the first three are known by name.
+        let row = try await w.uc.swapSuggestions(for: ex("barbell-bent-over-row"), excluding: pull, language: .ptBR)
+        #expect(Array(row.prefix(3)).map(\.id) == ["deadlift", "seated-cable-row", "fam-inverted-row"], "\(row.map(\.id))")
+        let pullover = try await w.uc.swapSuggestions(for: ex("dumbbell-pullover"), excluding: pull, language: .ptBR)
+        #expect(Array(pullover.prefix(3)).map { $0.name(.ptBR) } == ["Crucifixo com halteres", "Supino inclinado com halteres", "Crucifixo no cabo"],
+                "\(pullover.map { $0.name(.ptBR) })")
+        // And the whole list follows the RN: more primary muscles in common first, then the same equipment.
         func key(_ e: Exercise, _ source: Exercise) -> [Int] {
             [-e.primary.filter { source.primary.contains($0) }.count, e.equipment == source.equipment ? 0 : 1]
         }
