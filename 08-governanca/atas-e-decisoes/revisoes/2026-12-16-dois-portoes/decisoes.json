@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "portoes",
+  "rodada": "2026-12-16-dois-portoes",
+  "gerado_em": "2026-12-16T19:06:42Z",
+  "exportado_em": "2026-12-16T21:56:15.884Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "ADR:ADR-0077": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "acba6a0476ec",
+      "tipo": "adr",
+      "id": "ADR-0077",
+      "titulo": "Dois portões: desenvolvimento (PR) e qualidade (requisito)"
+    },
+    "PERGUNTA:P1": {
+      "decisao": "rejeitado",
+      "feedback": "Um cenario nao coberto deve mudar o teste case planejado para nao cobrir mais com E2E e definir qual camada cobre no lugar, nenhum test case fica com 0 de cobertura",
+      "hash": "efc859c05820",
+      "tipo": "pergunta",
+      "id": "P1",
+      "titulo": "Um cenário \"não coberto, com motivo\" bloqueia o portão de qualidade?"
+    },
+    "PERGUNTA:P2": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e960f3472c54",
+      "tipo": "pergunta",
+      "id": "P2",
+      "titulo": "Quem dá exceção e onde ela fica?"
+    },
+    "PERGUNTA:P3": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ecbb229c8f11",
+      "tipo": "pergunta",
+      "id": "P3",
+      "titulo": "O portão de qualidade é por RF ou por capacidade?"
+    },
+    "PERGUNTA:P4": {
+      "decisao": "rejeitado",
+      "feedback": "uma vez que encosta no codigo é responsavel por ele, quando planejamento do defeito for feito, deve ser feito de forma a atender o RF",
+      "hash": "45b77cd19d7d",
+      "tipo": "pergunta",
+      "id": "P4",
+      "titulo": "Um PR que só corrige defeito em código já entregue precisa do portão de requisitos (`pronto`, regra 20 do `AGENTS.md`)?"
+    },
+    "PERGUNTA:P5": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "daa3fb8b1bf4",
+      "tipo": "pergunta",
+      "id": "P5",
+      "titulo": "O E2E do PR precisa passar ou só ser executado e reportado?"
+    },
+    "DECISAO:DEC-034": {
+      "decisao": "aprovado",
+      "feedback": "seguir recomendaçao",
+      "hash": "8af6631deeff",
+      "tipo": "decisao",
+      "id": "DEC-034",
+      "titulo": "Módulo 00: preferências do membro sem conexão ficam para depois"
+    },
+    "DECISAO:DEC-042": {
+      "decisao": "aprovado",
+      "feedback": "confirmado seguir recomen daçao",
+      "hash": "28b02871bef4",
+      "tipo": "decisao",
+      "id": "DEC-042",
+      "titulo": "Módulo 00: telas aceitas com diferença do protótipo e dois requisitos sem estado visual"
+    },
+    "DECISAO:DEC-071": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7268c04ef830",
+      "tipo": "decisao",
+      "id": "DEC-071",
+      "titulo": "Módulo 02: como o catálogo de alimentos foi implementado"
+    },
+    "DECISAO:DEC-116": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eded1b1f3869",
+      "tipo": "decisao",
+      "id": "DEC-116",
+      "titulo": "Módulo 02: carga inicial de alimentos adiada"
+    }
+  }
+}
