@@ -107,6 +107,7 @@ ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_ARQUIVADAS_MD = "08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md"
 CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
 TELAS_DIR = "05-design/telas"
@@ -521,6 +522,19 @@ def decisoes_registradas() -> set[str]:
         return set()
 
 
+def falta_da_decisao(dec: str) -> str:
+    """Por que `dec` não sustenta uma entrada da config.json. A arquivada deixou de valer (`decisoes.py arquivar`)."""
+    try:
+        with open(os.path.join(R, DECISOES_ARQUIVADAS_MD), encoding="utf-8") as f:
+            for linha in f:
+                cels = [c.strip() for c in re.split(r"(?<!\\)\|", linha)[1:-1]]
+                if len(cels) == 9 and cels[0] == dec:
+                    return f"{dec} foi arquivada em {cels[7]} ({cels[8]}) e não vale mais: peça decisão nova ao responsável ou tire a entrada"
+    except FileNotFoundError:
+        pass
+    return f"{dec} não está em {DECISOES_MD}"
+
+
 def regras_de_cobranca(mod: str) -> dict:
     """`telas_por_plataforma` e `adiamentos` da config.json. Só valem com a decisão no registro (`DEC-NNN`)."""
     cfg, decs, erros = config(mod), decisoes_registradas(), []
@@ -534,7 +548,7 @@ def regras_de_cobranca(mod: str) -> dict:
             erros.append(f"config.json `{chave}` ({nome}): falta {', '.join(falta)}")
             return False
         if e["decisao"] not in decs:
-            erros.append(f"config.json `{chave}` ({nome}): {e['decisao']} não está em {DECISOES_MD}")
+            erros.append(f"config.json `{chave}` ({nome}): {falta_da_decisao(e['decisao'])}")
             return False
         return True
 

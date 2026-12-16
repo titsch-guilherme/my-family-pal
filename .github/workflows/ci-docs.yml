@@ -53,6 +53,7 @@ jobs:
         run: |
           python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
           python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_consistencia_prototipo.py
+          python3 -I 08-governanca/atas-e-decisoes/test_decisoes.py
 
   resultado:
     name: resultado
