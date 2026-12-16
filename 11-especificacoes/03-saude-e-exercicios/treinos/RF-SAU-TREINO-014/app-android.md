@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação); Componentes aprovados: SetRow (alterado depois da aprovação) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: TreinosPlano (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |

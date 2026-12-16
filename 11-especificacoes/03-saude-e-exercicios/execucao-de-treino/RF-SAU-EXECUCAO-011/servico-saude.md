@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-011-servico-saude
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-011
 componente: servico-saude
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2; ADRs aprovados: ADR-0039 (alterado depois da aprovação); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: SAU-P-27 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-27 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 

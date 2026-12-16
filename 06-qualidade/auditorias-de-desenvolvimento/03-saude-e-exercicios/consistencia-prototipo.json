@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "262f37d2e",
-  "base": "86cdad6e94c24ce7cebf3009eaebb3a06eda8511",
-  "gerado_em": "2026-12-16T14:46:34",
+  "sha": "c19be4f46",
+  "base": "a76300880036664cc921ffcccc6b429c379c6427",
+  "gerado_em": "2026-12-16T17:03:53",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -79,15 +79,15 @@
         ],
         "filtro": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "trocar": [
-          "medium",
-          "compact",
           "large",
-          "expanded"
+          "expanded",
+          "compact",
+          "medium"
         ]
       }
     },
@@ -125,16 +125,16 @@
       },
       "mudou": {
         "serie": [
-          "medium",
           "compact",
-          "expanded",
-          "large"
+          "medium",
+          "large",
+          "expanded"
         ],
         "permissao": [
-          "medium",
-          "compact",
+          "large",
           "expanded",
-          "large"
+          "medium",
+          "compact"
         ],
         "descanso": [
           "compact",
@@ -144,9 +144,9 @@
         ],
         "descansoFim": [
           "compact",
-          "expanded",
           "medium",
-          "large"
+          "large",
+          "expanded"
         ],
         "pesoCorporal": [
           "compact",
@@ -155,8 +155,8 @@
           "large"
         ],
         "superset": [
-          "compact",
           "medium",
+          "compact",
           "large",
           "expanded"
         ],
@@ -169,14 +169,14 @@
         "historico": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "dependente": [
-          "expanded",
-          "large",
+          "compact",
           "medium",
-          "compact"
+          "expanded",
+          "large"
         ],
         "retomar": [
           "compact",
@@ -185,34 +185,34 @@
           "large"
         ],
         "segundoPlano": [
+          "medium",
           "compact",
-          "large",
           "expanded",
-          "medium"
+          "large"
         ],
         "livre": [
           "compact",
+          "large",
           "medium",
-          "expanded",
-          "large"
+          "expanded"
         ],
         "trocarNaHora": [
-          "medium",
           "compact",
-          "expanded",
-          "large"
+          "medium",
+          "large",
+          "expanded"
         ],
         "adicionarNaHora": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "trocarBusca": [
-          "medium",
           "compact",
-          "large",
-          "expanded"
+          "medium",
+          "expanded",
+          "large"
         ]
       }
     },
@@ -324,15 +324,15 @@
           "large"
         ],
         "incompleto": [
-          "expanded",
           "compact",
+          "large",
           "medium",
-          "large"
+          "expanded"
         ],
         "descartar": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "salvo": [
@@ -343,8 +343,8 @@
         ],
         "semRede": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "semRecorde": [
@@ -393,10 +393,10 @@
       },
       "mudou": {
         "trocar": [
-          "compact",
           "medium",
-          "large",
-          "expanded"
+          "compact",
+          "expanded",
+          "large"
         ]
       }
     }
