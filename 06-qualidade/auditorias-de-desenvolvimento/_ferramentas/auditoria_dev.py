@@ -1338,6 +1338,43 @@ def mudou_desde(sha: str, pastas) -> bool:
     return bool(git("status", "--porcelain", "--untracked-files=normal", "--", *pastas).strip())
 
 
+INDICE_VALIDACOES = re.compile(r"06-qualidade/validacoes/[^/]+/README\.md")
+MATRIZ_RASTREABILIDADE = "06-qualidade/rastreabilidade/README.md"
+
+
+def sem_coluna_teste(linha: str) -> str:
+    """Linha da matriz sem a última coluna (`Teste`), a única que `validacao.py indice --matriz` escreve."""
+    return linha.rstrip().removesuffix("|").rpartition("|")[0]
+
+
+def rfs_citados(diff: str) -> set[str]:
+    """RFs citados nas linhas acrescentadas do diff (`git diff -U0`).
+
+    Linha regenerada por `validacao.py indice [--matriz]` não conta: ela muda também para RF em que o PR não mexeu
+    (a marca "revalidar" já pendente). São o índice de validações do módulo, gerado por inteiro, e a linha da matriz em
+    que só mudou a coluna `Teste`. O registro de validação do RF conta, pelo conteúdo e pelo caminho.
+    """
+    citados, arquivo, corpo = set(), "", False
+    antes, depois = [], []
+    for l in diff.splitlines():
+        if l.startswith("diff --git "):
+            arquivo, corpo = "", False
+        elif l.startswith("@@"):
+            corpo = True
+        elif not corpo:
+            if l.startswith("+++ "):
+                arquivo = l[4:].removeprefix("b/").strip()
+        elif arquivo == MATRIZ_RASTREABILIDADE and l[:1] in "+-":
+            (depois if l[0] == "+" else antes).append(l[1:])
+        elif l.startswith("+") and not INDICE_VALIDACOES.fullmatch(arquivo):
+            citados |= set(RF_ID.findall(l))
+    iguais = {sem_coluna_teste(l) for l in antes if l.startswith("| RF-")}
+    for l in depois:
+        if not (l.startswith("| RF-") and sem_coluna_teste(l) in iguais):
+            citados |= set(RF_ID.findall(l))
+    return citados
+
+
 def cmd_gate(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
@@ -1356,9 +1393,7 @@ def cmd_gate(a) -> None:
     elif a.rfs:
         tocados = [x.strip() for x in a.rfs.split(",") if x.strip()]
     else:
-        diff = git("diff", "-U0", base)
-        citados = set(RF_ID.findall("\n".join(l for l in diff.splitlines() if l.startswith("+"))))
-        citados |= set(RF_ID.findall(" ".join(alterados)))
+        citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
         tocados = sorted(x for x in citados if x in rfs_mod)
         if not tocados and afetados:
             tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
