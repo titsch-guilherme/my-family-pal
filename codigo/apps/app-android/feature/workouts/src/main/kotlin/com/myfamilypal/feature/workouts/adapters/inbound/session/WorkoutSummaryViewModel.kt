@@ -80,7 +80,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
 
     private var route: MfpRoute.WorkoutSummary? = null
 
-    /** "Continuar" on the error. */
+    /** "Tentar de novo" on the error. */
     fun retry() {
         _state.value = SummaryLoad.Loading
         route?.let(::load)

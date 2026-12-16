@@ -11,6 +11,7 @@ public actor InMemorySessionStore: SessionStore {
     var uploads: [WorkoutSession] = []
     public init(_ initial: [WorkoutSession] = []) { for s in initial { sessions[s.memberId] = s } }
     public func load(memberId: String) async -> WorkoutSession? { sessions[memberId] }
+    public func open() async -> [WorkoutSession] { Array(sessions.values) }
     public func save(_ s: WorkoutSession) async { sessions[s.memberId] = s }
     public func clear(memberId: String) async { sessions[memberId] = nil }
     public func pendingUploads() async -> [WorkoutSession] { uploads }

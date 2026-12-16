@@ -181,7 +181,7 @@ internal fun SessionBox(content: @Composable BoxScope.() -> Unit) {
 
 /**
  * ExecucaoTreino and ResumoTreino before there is a session to show: the skeleton after 300 ms, or the error with
- * "Continuar" to try again and the way back, never an empty screen (RN-APP-DADOS-007).
+ * "Tentar de novo" and the way back, never an empty screen (RN-APP-DADOS-007).
  */
 @Composable
 internal fun SessionLoadState(failed: Boolean, onRetry: () -> Unit, onBack: () -> Unit) {
@@ -191,7 +191,7 @@ internal fun SessionLoadState(failed: Boolean, onRetry: () -> Unit, onBack: () -
             MfpEmptyState(
                 stringResource(R.string.workouts_error),
                 tone = MfpTone.Danger,
-                actions = { MfpButton(stringResource(R.string.common_continue), onRetry, modifier = Modifier.fillMaxWidth()) },
+                actions = { MfpButton(stringResource(R.string.common_retry), onRetry, modifier = Modifier.fillMaxWidth()) },
             )
         } else {
             MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading), Modifier.padding(top = 16.dp)) }

@@ -1,5 +1,6 @@
 import Foundation
 #if os(iOS)
+import AudioToolbox
 import AVFoundation
 #endif
 
@@ -8,6 +9,13 @@ import AVFoundation
     #if os(iOS)
     private static var player: AVAudioPlayer?
     #endif
+
+    /// Fim do descanso com o app aberto (RN-SAU-EXECUCAO-005); fora dele, o aviso local vibra.
+    static func vibrate() {
+        #if os(iOS)
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+        #endif
+    }
 
     static func play(bundle: Bundle = .main) {
         #if os(iOS)

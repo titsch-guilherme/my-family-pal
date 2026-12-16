@@ -11,6 +11,7 @@ public struct SessionView: View {
     let onHistory: (String) -> Void
     let onDiscarded: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.scenePhase) private var scenePhase
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
                 onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
@@ -32,6 +33,7 @@ public struct SessionView: View {
             #endif
             await model.loadMembers()
         }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.becameActive() } } }
     }
 
     private func member(_ id: String) -> HealthMember? { model.members.first { $0.id == id } }
@@ -291,7 +293,10 @@ public struct SessionView: View {
                              plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
                              accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
-                    .onChange(of: remaining) { _, v in if v == 3 { RestSound.play() } }
+                    .onChange(of: remaining) { old, v in
+                        if v == 3 { RestSound.play() }
+                        if RestCues.finished(from: old, to: v) { RestSound.vibrate() }
+                    }
             }
             HStack(spacing: 10) {
                 if regular { Spacer(minLength: 0) }
@@ -495,7 +500,7 @@ public struct SessionView: View {
             MfpDialog(T.sessionResumeTitle, actions: [
                 MfpDialogAction(T.commonDiscard) {
                     model.resumeHandled = true
-                    Task { await model.useCases.discard(s); model.flow.session = nil; onDiscarded() }
+                    Task { await model.discard(); onDiscarded() }
                 },
                 MfpDialogAction(T.sessionFinishWithLogged, variant: .primary) { model.resumeHandled = true; model.finish() },
             ], onDismiss: { model.resumeHandled = true }) {

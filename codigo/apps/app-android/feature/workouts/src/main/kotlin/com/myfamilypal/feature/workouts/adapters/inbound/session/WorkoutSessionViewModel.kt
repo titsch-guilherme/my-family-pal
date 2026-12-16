@@ -119,7 +119,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
-    /** "Continuar" on the error: tries again what the screen was opened for. */
+    /** "Tentar de novo" on the error: tries again what the screen was opened for. */
     fun retry() {
         val r = route ?: return
         started = false

@@ -86,6 +86,8 @@ public struct SessionFinish: Sendable, Equatable {
 /// ponto; sessões salvas sem rede esperam aqui para envio.
 public protocol SessionStore: Sendable {
     func load(memberId: String) async -> WorkoutSession?
+    /// Todas as sessões em andamento neste aparelho.
+    func open() async -> [WorkoutSession]
     func save(_ s: WorkoutSession) async
     func clear(memberId: String) async
     func pendingUploads() async -> [WorkoutSession]

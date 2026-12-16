@@ -183,7 +183,7 @@ class SessionWithoutNetworkTest {
         compose.setContent { MfpTheme { WorkoutSessionScreen(h.vm) } }
         compose.onNodeWithText("Não foi possível carregar. Tente de novo em instantes.").assertIsDisplayed()
         w.members.offline = false
-        compose.onNodeWithText("Continuar").performClick()
+        compose.onNodeWithText("Tentar de novo").performClick()
         compose.waitForIdle()
         assertEquals(PULL1, assertNotNull(h.vm.ui).session.workoutId)
     }

@@ -60,12 +60,14 @@ public struct SummaryView: View {
         if model.savedOffline || !s.synced && s.pendingOptions != nil {
             MfpBanner(T.summaryOffline(T.sessionNotSynced), tone: .warning, glyph: HealthGlyph.wifiOff)
         }
+        if model.actionError != nil { MfpBanner(T.workoutsError, tone: .danger) }
         let canSave = s.canSave
         VStack(alignment: .leading, spacing: 6) {
             // Quebra como o navegador ("Nenhuma série / registrada"); o Text evitaria a palavra sozinha na última linha.
             MfpParagraph(canSave ? T.summaryTitle : T.summaryEmptyTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
                 .accessibilityAddTraits(.isHeader)
-            Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14)
+            // Sem rede depois de reabrir o app, o nome não é conhecido: nada de saudação em branco.
+            if !canSave || !model.members.isEmpty { Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14) }
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: sum.durationMinutes))

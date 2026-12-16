@@ -40,6 +40,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     var offline = false
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
+    private var heldHistory: [CheckedContinuation<Void, Never>]?
     var nextId = 1
 
     public init(viewer: String = FakeWorkoutsGateway.guilherme, seed: Seed = .prototype) {
@@ -123,7 +124,16 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return workoutsById.values.filter { $0.items.contains { $0.exercise.id == exerciseId } }.count
     }
 
+    /// Segura o histórico, como uma rede lenta, até `releaseHistory`.
+    public func holdHistory() { heldHistory = [] }
+    public func releaseHistory() {
+        let waiting = heldHistory ?? []
+        heldHistory = nil
+        waiting.forEach { $0.resume() }
+    }
+
     public func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry] {
+        if heldHistory != nil { await withCheckedContinuation { heldHistory?.append($0) } }
         try check()
         return histories[memberId]?[exerciseId] ?? []
     }

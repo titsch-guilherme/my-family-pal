@@ -56,7 +56,11 @@ public enum LibraryPurpose: Equatable, Sendable {
 public final class WorkoutsFlow {
     public var memberId: String?
     public var stack: [WorkoutsScreen] = []
-    public var session: WorkoutSession?
+    public var session: WorkoutSession? { didSet { if session?.id != oldValue?.id { closing = false } } }
+    /// A sessão está sendo salva ou descartada: nada mais a muda.
+    private(set) var closing = false
+    /// Gravações no aparelho, uma de cada vez e na ordem em que aconteceram.
+    @ObservationIgnored private var writing: Task<Void, Never>?
     /// Treino de onde a sessão veio (para "Atualizar o treino com essas mudanças").
     public var sessionWorkout: Workout?
     public var flash: WorkoutsFlash?
@@ -73,6 +77,18 @@ public final class WorkoutsFlow {
     public func push(_ s: WorkoutsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
     public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
+
+    func write(_ job: @escaping @Sendable () async -> Void) {
+        let previous = writing
+        writing = Task { await previous?.value; await job() }
+    }
+
+    /// Salva ou descarta depois das gravações que já estavam a caminho; se falhar, a sessão continua aberta.
+    func close<R: Sendable>(_ job: () async throws -> R) async throws -> R {
+        closing = true
+        await writing?.value
+        do { return try await job() } catch { closing = false; throw error }
+    }
 }
 
 // MARK: - TreinosPlano
@@ -108,6 +124,8 @@ public final class TrainingModel {
     }
 
     public private(set) var state: Load<TrainingOverview> = .loading
+    /// Sem rede para ler o plano, a sessão em andamento da pessoa ainda pode continuar.
+    public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
     public private(set) var busy = false
@@ -128,8 +146,17 @@ public final class TrainingModel {
             flow.memberId = d.member.id
             state = .ready(d)
         } catch {
-            if state.value == nil { state = .failed(asWorkoutsError(error)) }
+            if state.value == nil {
+                offlineSession = await useCases.ownOngoing()
+                state = .failed(asWorkoutsError(error))
+            }
         }
+    }
+
+    /// "Tentar de novo" no erro.
+    public func retry() async {
+        state = .loading
+        await refresh()
     }
 
     public func select(member: String) async {
@@ -332,7 +359,7 @@ public final class TrainingModel {
     /// "Continuar a sessão".
     public func resume() async {
         guard case .conflict(let s, _)? = sheet else {
-            if let s = data?.ongoing { flow.session = s; flow.push(.session) }
+            if let s = data?.ongoing ?? offlineSession { flow.session = s; flow.push(.session) }
             return
         }
         sheet = nil
@@ -343,7 +370,7 @@ public final class TrainingModel {
     /// "Descartar e começar outra".
     public func discardAndStart() async {
         guard case .conflict(let s, let pending)? = sheet, let d = data else { return }
-        await useCases.discard(s)
+        _ = try? await flow.close { await useCases.discard(s) }
         _ = await begin(pending, member: d.member, viewer: d.viewer, replacing: true)
     }
 }
@@ -527,19 +554,59 @@ public final class SessionModel {
 
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
 
-    public func loadMembers() async { members = (try? await useCases.gateway.members()) ?? [] }
+    private var reading = false
+
+    /// O que vem da rede chega com a sessão já na tela: a família, o histórico e os supersets do treino.
+    public func loadMembers() async {
+        async let histories: Void = readHistories()
+        async let supersets: Void = followWorkout()
+        members = (try? await useCases.gateway.members()) ?? members
+        _ = await (histories, supersets)
+    }
+
+    /// Lê, um depois do outro, os históricos que faltam; sem rede, para e tenta de novo na próxima mudança.
+    private func readHistories() async {
+        guard !reading else { return }
+        reading = true
+        defer { reading = false }
+        while let s = session, let id = SessionRules.withoutHistory(s).first {
+            guard let history = await useCases.history(for: s, exerciseId: id) else { return }
+            mutate(activity: false) { if $0.id == s.id { SessionRules.withHistory(&$0, exerciseId: id, history) } }
+            if closed { return }
+        }
+    }
+
+    /// Superset feito ou desfeito no treino com a sessão aberta (DEC-524).
+    public func followWorkout() async {
+        guard let s = session, let items = await useCases.workoutItems(of: s) else { return }
+        mutate(activity: false) { if $0.id == s.id { SessionRules.followSupersets(&$0, of: items) } }
+    }
+
+    private var closed: Bool { flow.closing || flow.session == nil }
+
+    /// De volta ao app: o aviso do descanso que já acabou sai e a Live Activity fica como a sessão está.
+    public func becameActive() async {
+        guard let s = session, !closed else { return }
+        let uc = useCases, lang = flow.language
+        flow.write { await uc.persist(s, language: lang) }
+        await followWorkout()
+    }
 
     public var session: WorkoutSession? { flow.session }
     public var now: Date { useCases.now }
 
     /// Mudança na sessão: guarda no aparelho e atualiza a Live Activity.
-    private func mutate(_ change: (inout WorkoutSession) -> Void) {
-        guard var s = flow.session else { return }
+    /// `activity`: foi a pessoa quem mudou (conta para a sessão esquecida).
+    private func mutate(activity: Bool = true, _ change: (inout WorkoutSession) -> Void) {
+        guard !flow.closing, let before = flow.session else { return }
+        var s = before
         change(&s)
-        s.lastActivityAt = now
+        if activity { s.lastActivityAt = now } else if s == before { return }
         flow.session = s
-        let uc = useCases, lang = flow.language
-        Task { await uc.persist(s, language: lang) }
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        // Exercício trocado ou adicionado agora, ou histórico que antes não deu para ler.
+        if activity, !reading, !SessionRules.withoutHistory(s).isEmpty { Task { await readHistories() } }
     }
 
     /// Primeira série da primeira sessão guiada: pede a permissão de notificação (nunca antes).
@@ -625,16 +692,12 @@ public final class SessionModel {
     public func swap(to exercise: Exercise) async {
         sheet = nil
         swapSearching = false
-        guard let member = session?.memberId else { return }
-        let history = await useCases.historyForSwap(memberId: member, exerciseId: exercise.id)
-        mutate { SessionRules.swap(&$0, to: exercise, history: history) }
+        mutate { SessionRules.swap(&$0, to: exercise, history: nil) }
     }
 
     public func add(_ exercise: Exercise) async {
-        guard let member = session?.memberId else { return }
-        let history = await useCases.historyForSwap(memberId: member, exerciseId: exercise.id)
         let id = useCases.ids.uuid()
-        mutate { SessionRules.addExercise(&$0, exercise, id: id, history: history) }
+        mutate { SessionRules.addExercise(&$0, exercise, id: id, history: nil) }
     }
 
     /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
@@ -643,6 +706,13 @@ public final class SessionModel {
         let t = now
         mutate { $0.endedAt = t; $0.rest = nil }
         flow.push(.summary)
+    }
+
+    /// "Descartar" no "Você deixou um treino aberto".
+    public func discard() async {
+        guard let s = session else { return }
+        _ = try? await flow.close { await useCases.discard(s) }
+        flow.session = nil
     }
 
     /// O "Você deixou um treino aberto" já foi respondido (ou fechado) nesta abertura.
@@ -713,13 +783,14 @@ public final class SummaryModel {
 
     public func save() async -> Bool {
         guard var s = flow.session, !busy else { return false }
-        busy = true
+        busy = true; actionError = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
                                   newWorkoutName: s.isFree && updateWorkout ? Self.workoutName(newWorkoutName, fallback: s.workoutName) : nil)
         do {
-            let result = try await useCases.save(s, options: options)
+            let closing = s
+            let result = try await flow.close { try await useCases.save(closing, options: options) }
             savedOffline = result == .savedOffline
             if savedOffline {
                 // Sem rede (RF-SAU-EXECUCAO-009): o resumo fica na tela com o aviso e "Pronto"; a sessão vai quando voltar a conexão.
@@ -728,11 +799,12 @@ public final class SummaryModel {
                 flow.session = s
                 return false
             }
-            let overview = try? await useCases.overview(memberId: s.memberId)
+            // Salvo: a tela fecha já; o próximo treino do aviso vem depois, se a rede deixar.
             flow.session = nil
             flow.sessionWorkout = nil
-            flow.flash = .saved(nextDay: overview?.next.map { $0.position + 1 }, nextName: overview?.next?.workout?.name)
             flow.reset()
+            let overview = try? await useCases.overview(memberId: s.memberId)
+            flow.flash = .saved(nextDay: overview?.next.map { $0.position + 1 }, nextName: overview?.next?.workout?.name)
             return true
         } catch { actionError = asWorkoutsError(error); return false }
     }
@@ -748,7 +820,7 @@ public final class SummaryModel {
     public func discard() async {
         guard let s = flow.session else { return }
         dialog = nil
-        await useCases.discard(s)
+        _ = try? await flow.close { await useCases.discard(s) }
         flow.session = nil
         flow.sessionWorkout = nil
         flow.reset()
