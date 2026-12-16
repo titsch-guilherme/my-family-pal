@@ -3,8 +3,10 @@
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
 """
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 import auditoria_dev as ad  # noqa: E402
@@ -85,6 +87,34 @@ class EvidenciaScreenshotTest(unittest.TestCase):
         caps = [{"plataforma": "and", "tipo": "imagem", "rfs": [RF_A, RF_B], "criterios": [f"{RF_B}:C01"]}]
         ev = ad.evidencia_casos(self.rf(), [], caps, set(), [])
         self.assertIn(("C01", "screenshot"), {(f["caso"], f["camada"]) for f in ev["faltas"]})
+
+
+class FaltaDaDecisaoTest(unittest.TestCase):
+    """An entry of config.json stands only on a decision still in force; an archived one no longer is."""
+
+    ARQUIVADAS = ("| DEC-901 | 2026-12-12 | Adia o `a\\|b` | config | Thread | vigente | temporária até módulo 00 fechado "
+                  "| 2026-12-14 | módulo 00 fechado (informado) |\n")
+
+    def falta(self, dec):
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz):
+            arq = Path(raiz) / ad.DECISOES_ARQUIVADAS_MD
+            arq.parent.mkdir(parents=True)
+            arq.write_text(self.ARQUIVADAS, encoding="utf-8")
+            return ad.falta_da_decisao(dec)
+
+    def test_archived_decision_says_when_and_why_it_stopped_counting(self):
+        texto = self.falta("DEC-901")
+        self.assertIn("arquivada em 2026-12-14 (módulo 00 fechado (informado))", texto)
+
+    def test_unknown_decision_points_to_the_register(self):
+        self.assertEqual(self.falta("DEC-902"), f"DEC-902 não está em {ad.DECISOES_MD}")
+
+    def test_archived_decision_still_blocks(self):
+        cfg = {"adiamentos": [{"rf": RF_A, "verificacoes": ["criterios"], "decisao": "DEC-901", "gatilho": "x"}]}
+        with mock.patch.object(ad, "config", return_value=cfg), mock.patch.object(ad, "decisoes_registradas", return_value=set()):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {})
+        self.assertEqual(len(regras["erros"]), 1)
 
 
 if __name__ == "__main__":
