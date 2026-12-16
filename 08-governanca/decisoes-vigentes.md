@@ -196,7 +196,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 
-## Decisões de implementação temporárias abertas (34)
+## Decisões de implementação temporárias abertas (35)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -236,6 +236,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
 | DEC-527 | ADR-0078 aprovado | O ADR-0042 continua |
 | DEC-528 | primeira rodada de feedbacks fechada | Decisões do documento consolidado de feedbacks valem como entrada das rodadas |
+| DEC-561 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR da etapa A do módulo 03. |
 
 ## ADRs aprovados e propostos (72)
 
