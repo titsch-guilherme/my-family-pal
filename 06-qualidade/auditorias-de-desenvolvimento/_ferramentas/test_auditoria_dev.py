@@ -150,7 +150,7 @@ class RfsCitadosTest(unittest.TestCase):
                 self.assertEqual(ad.rfs_citados(self.diff(arquivo, f"+text {RF_B}")), {RF_B})
 
     def test_file_after_the_index_still_counts_and_removed_lines_do_not(self):
-        d = self.diff(self.INDICE, f"+| {RF_A} |") + "\n" + self.diff("codigo/a.ts", f"+// {RF_B}", "-// RF-IDF-AUTH-002")
+        d = self.diff(self.INDICE, f"+| {RF_A} |") + "\n" + self.diff("codigo/a.ts", f"+// {RF_B}", "-// RF-IDF-EXEMPLO-001")
         self.assertEqual(ad.rfs_citados(d), {RF_B})
 
 
