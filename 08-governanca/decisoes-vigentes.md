@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (175)
+## Decisões de implementação perenes (180)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -62,6 +62,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-059 | As regras já decididas nas DIV-012 (perfil de saúde opcional com sexo e idade), DIV-014 (quarta seção "Diário" em Alimentação) e DIV-015 (qualquer adulto gerencia os dependentes)… | `01-requisitos-funcionais/00-compartilhado`, `01-identidade-e-familia`, `03-saude-e-treinos`; DIV-012, DIV-014, DIV-015 |
 | DEC-060 | No módulo 02, quando a frase entre aspas de um cenário e a tela aprovada dizem o mesmo com palavras diferentes, vale a redação da tela (que é a do catálogo de textos); o cenário é… | `01-requisitos-funcionais/02-alimentacao`; DIV-081 |
 | DEC-061 | Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como… | Módulo 02; PR 63 |
+| DEC-071 | Implementação do catálogo de alimentos (módulo 02). | `codigo/contratos/nutrition/queries/SearchFoods.v1.json`; `codigo/servicos/servicos-cqrs/servico-alimentacao`;… |
 | DEC-080 | A variante dev dos apps vai aos testadores pelo Firebase App Distribution (grupo `dev-testers`); o Android assina o release na CI com uma chave de upload por ambiente guardada nos… | `app-android`, `app-ios`, `.github/workflows/android-release.yml` |
 | DEC-081 | Dois contextos de qualidade para o assistente | `auditoria_dev.py`; `06-qualidade/avaliacao-do-assistente`; config do módulo 04 |
 | DEC-082 | As telas do assistente mostram conversas gravadas. | `05-design/telas/1-rascunho/assistente-ia`; roteiro de captura do módulo 04; `auditoria_dev.py` |
@@ -185,14 +186,18 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-470 | Depois de um comando, a tela relê até a leitura trazer o efeito do próprio comando; e conta recém-criada que a leitura ainda não tem não devolve a pessoa aos termos. | `feature/family/.../FamilyViewModels.kt`, `core/common/.../NewAccount.kt`, `feature/account/.../AccountUseCases.kt`… |
 | DEC-471 | iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos. | `FamilyModels.swift`, `AccountModels.swift`, `MFPCommon/NewAccount.swift` (iOS); `core/common/.../NewAccount.kt`,… |
 | DEC-472 | Para um PR entrar, vale o portão por PR: só os RFs que ele toca. | Todo PR que toca RF; `06-qualidade/auditorias-de-desenvolvimento`; `AGENTS.md`, seção 7 |
+| DEC-475 | Decisões arquivadas que a auditoria ainda usava. | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/config.json`;… |
+| DEC-476 | Dois portões, com as respostas do responsável (ADR-0077). | ADR-0077; `06-qualidade/estrategia-de-testes`; `AGENTS.md`, seção 7 |
+| DEC-478 | No portão por PR, módulo sem RF tocado não bloqueia: só gera aviso. | `auditoria_dev.py gate`; DEC-472; ADR-0077 |
 | DEC-485 | Android: a Saúde lê os registros de cada membro numa consulta só. Abrir Saúde ou Medidas no Android fazia, por membro visível, `ListGoals`, `ListBodyAssessments` e um… | `codigo/apps/app-android/feature/goals/src/main/kotlin/com/myfamilypal/feature/goals/adapters/outbound/HttpHealthGateway… |
 | DEC-500 | As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta. Pedido do responsável na thread: "vamos… | ADR-0072; `02-requisitos-nao-funcionais/02-por-componente/api-agente`;… |
 | DEC-510 | Reduzir agora os alarmes do CloudWatch, enquanto o custo ainda é pequeno. O aviso de free tier (9,14 de 10 alarmes em um dia e meio) levou à leitura das contas: 87 alarmes e 226… | ADR-0073; `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md` §2; `codigo/infra` |
 | DEC-521 | Receitas da planilha do responsável entram só com ingredientes e quantidades. | `08-governanca/backlog/README.md` (`BL-ALI-CARGA-02`); ADR-0074 item 8 |
 | DEC-531 | Android: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no web do PR 228. (1) Objetivos: o `HealthUseCases` vira um só no app (`@Singleton`) e guarda o… | `codigo/apps/app-android` (`:core:designsystem`, `:feature:family`, `:feature:goals`, `:feature:workouts`) |
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
+| DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 
-## Decisões de implementação temporárias abertas (30)
+## Decisões de implementação temporárias abertas (32)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -206,6 +211,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-027 | módulo 03 fechado | Módulo 03 não adia nada por dependência do módulo 01: RF-SAU-EXECUCAO-010, -OBJETIVO-007, -PROGRESSO-006 e -TREINO-008 usam as regras de… |
 | DEC-030 | módulo 03 fechado | Módulo 03 é implementado por capacidade, nesta ordem: exercícios → treinos (plano) → execução → objetivos → progresso; um PR por capacidade… |
 | DEC-041 | módulo 03 fechado | Rodada r09 do módulo 03 aprovada inteira (sete telas, catálogo de textos e catálogo de exercícios) e a propagação autorizada |
+| DEC-042 | módulo 00 passar no portão de qualidade | (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para… |
 | DEC-051 | módulo 03 fechado | Rodada r11 do módulo 03 aprovada (7 telas, catálogo de textos, NavigationRail, Sheet) e a propagação autorizada |
 | DEC-070 | módulo 02 fechado | (DEC-062 a DEC-066 estão em uso pela frente do módulo 04, ainda não mesclada; DEC-067 a DEC-069 ficam livres para ela.) Pré-voo do módulo… |
 | DEC-067 | módulo 03 fechado | (DEC-062 a DEC-066 estão em outras branches.) Fechamento visual do módulo 03. (1) Exceção de aderência para 6 capturas iOS de Goals abaixo… |
@@ -227,6 +233,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
+| DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 
 ## ADRs aprovados e propostos (73)
