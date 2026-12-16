@@ -1,0 +1,22 @@
+[debug] [2026-12-16T18:51:50.652Z] ----------------------------------------------------------------------
+[debug] [2026-12-16T18:51:50.657Z] Command:       /opt/homebrew/Cellar/node/26.14.0_2/bin/node /opt/homebrew/bin/firebase apps:sdkconfig ANDROID 1:969619362715:android:da80dc44901db89e75473e --project my-family-pal-dev -o app-android/app/src/dev/google-services.json
+[debug] [2026-12-16T18:51:50.657Z] CLI Version:   15.38.1
+[debug] [2026-12-16T18:51:50.657Z] Platform:      darwin
+[debug] [2026-12-16T18:51:50.657Z] Node Version:  v26.14.0
+[debug] [2026-12-16T18:51:50.657Z] Detected Agent: claude-code_2-1-347_agent
+[debug] [2026-12-16T18:51:50.657Z] Time:          Wed Dec 16 2026 13:51:50 GMT-0500 (Eastern Standard Time)
+[debug] [2026-12-16T18:51:50.657Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-16T18:51:50.664Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-12-16T18:51:50.679Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-16T18:51:50.679Z] > authorizing via signed-in user (guilherme.ti@outlook.com)
+[debug] [2026-12-16T18:51:50.680Z] Checked if tokens are valid: false, expires at: 1797298289312
+[debug] [2026-12-16T18:51:50.680Z] Checked if tokens are valid: false, expires at: 1797298289312
+[debug] [2026-12-16T18:51:50.680Z] > refreshing access token with scopes: []
+[debug] [2026-12-16T18:51:50.680Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-16T18:51:50.681Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-16T18:51:50.883Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-16T18:51:50.883Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-16T18:51:50.897Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:969619362715:android:da80dc44901db89e75473e/config [none]
+[debug] [2026-12-16T18:51:51.200Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-12-16T18:51:51.200Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
