@@ -58,7 +58,7 @@ e2e-mobile/
 - Tags: o módulo e as plataformas (`and`, `ios`) do item; use `--include-tags` para filtrar.
 - Textos em pt-BR: o emulador e o simulador precisam estar em português (Brasil).
 - Dados sempre sintéticos: o seed dos adaptadores simulados (família de Guilherme, Marina, Pedro pendente, Ana expirada, Lia dependente). A persona sai do argumento de lançamento `mfp.persona` (`admin`, padrão, ou `nova`: conta sem termos aceitos e sem família), lido só na wiring da variante `mock` (Android: extra do intent; iOS: argumento de lançamento do target `MyFamilyPalMock`). Produção não lê esses argumentos.
-- Link de convite: no Android, `openLink` com o App Link `https://dev.my-family-pal.com/invite/<token>` (no emulador o domínio não é verificado; o comando da auditoria habilita o link para o app com `pm set-app-links-user-selection`). No iOS, o simulador abre o link universal no Safari (o domínio não é verificado), então o app Dev recebe o mesmo link pelo argumento de lançamento `mfp.link` (subfluxo `abrir-convite.yaml`).
+- Link de convite: no Android, `openLink` com o App Link `https://dev.my-family-pal.com/invite/<token>` (no emulador o domínio não é verificado; o link é de um app por vez: os comandos antigos da auditoria o dão ao app mock com `pm set-app-links-user-selection`. Antes das jornadas, `rodar.sh` confere com `scripts/link-do-convite.sh` que ele abre só no app dev e, se não abrir, para e mostra o comando para devolvê-lo; a checagem não muda o aparelho). No iOS, o simulador abre o link universal no Safari (o domínio não é verificado), então o app Dev recebe o mesmo link pelo argumento de lançamento `mfp.link` (subfluxo `abrir-convite.yaml`).
 
 ## Instalar
 

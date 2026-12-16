@@ -40,6 +40,11 @@ if [ "$PLAT" = ios ]; then
   esac
 fi
 
+# Android: o link de convite tem de abrir no app dev. Módulo sem jornada de convite não precisa dele.
+if [ "$PLAT" = and ] && grep -rqs 'openLink' "$AQUI/flows/$MODULO"; then
+  sh "$AQUI/scripts/link-do-convite.sh" "$APARELHO"
+fi
+
 node "$AQUI/scripts/check-black-box.mjs"
 mkdir -p "$SAIDA"
 export MAESTRO_CLI_NO_ANALYTICS=1
