@@ -9,9 +9,10 @@
 //                      idioma primário; C04 Mesmo ambiente
 //   RF-IDF-SOBRE-004 · C01 Lista de bibliotecas; C02 Fontes e ícones empacotados; C03 Texto completo da licença
 //   RF-IDF-SOBRE-005 · C01 Seção de dados acima das bibliotecas; C02 Open Food Facts; C03 USDA FoodData Central
-//   RF-IDF-SOBRE-006 · C01 Perguntas agrupadas por assunto; C02 Abrir uma resposta; C05 Não encontrou a resposta
-// The dev environment has the food module switched off, so the "Alimentação" group of the FAQ is not there
-// (RF-IDF-SOBRE-006 C03): the journey checks the other four groups and that this one is absent.
+//   RF-IDF-SOBRE-006 · C01 Perguntas agrupadas por assunto; C02 Abrir uma resposta
+// The dev web-app hides the assistant module (PR 174), so the "Assistente" group of the FAQ and the button "Pergunte ao
+// assistente" are not there (RN-IDF-SOBRE-007, RF-IDF-SOBRE-006 C03): the journey checks the other four groups and that
+// this one is absent, and the case C05 stays uncovered here.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Bia Teste';
@@ -88,8 +89,8 @@ test('[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][R
     await aboutItems(page).filter({ hasText: 'Perguntas frequentes' }).click();
     await expect(page.getByRole('heading', { name: 'Perguntas frequentes', level: 1 })).toBeVisible();
     const groups = await page.getByRole('main').getByRole('heading', { level: 2 }).allTextContents();
-    expect(groups).toEqual(['Família e convites', 'Saúde e treinos', 'Assistente', 'Conta e privacidade']);
-    await expect(page.getByRole('heading', { name: 'Alimentação', level: 2 })).toHaveCount(0);
+    expect(groups).toEqual(['Família e convites', 'Alimentação', 'Saúde e treinos', 'Conta e privacidade']);
+    await expect(page.getByRole('heading', { name: 'Assistente', level: 2 })).toHaveCount(0);
 
     const questions = page.locator('details');
     expect(await questions.count()).toBeGreaterThanOrEqual(8);
@@ -107,13 +108,10 @@ test('[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][R
     await expect(second).toHaveAttribute('open', '');
   });
 
-  await test.step('fim das perguntas: contato por e-mail e "Pergunte ao assistente", que abre o Assistente', async () => {
+  await test.step('fim das perguntas: contato por e-mail, sem "Pergunte ao assistente" (módulo escondido em dev)', async () => {
     await expect(page.getByText('Não encontrou o que procurava?')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Escreva para support@my-family-pal.com' })).toHaveAttribute('href', 'mailto:support@my-family-pal.com');
-    await page.getByRole('link', { name: 'Pergunte ao assistente' }).click();
-    await expect(page).toHaveURL(/\/app\/assistant/);
-    await page.goBack();
-    await expect(page.getByRole('heading', { name: 'Perguntas frequentes', level: 1 })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Pergunte ao assistente' })).toHaveCount(0);
     await page.goBack();
     await expect(page.getByRole('heading', { name: 'Sobre o app', level: 1 })).toBeVisible();
   });
