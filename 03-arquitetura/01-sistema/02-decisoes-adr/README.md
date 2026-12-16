@@ -205,7 +205,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0074](0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md) | Cargas de dados como artefato versionado aplicado no deploy: gerador determinístico com manifesto, artefato pequeno no git e grande no S3, aplicação idempotente que não sobrescreve correção do backoffice, busca por índice FTS no S3; alimentos (pergunta 2 do ADR-0046), exercícios do free-exercise-db e receitas | proposto |
 | [ADR-0075](0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) | Relevância na busca do catálogo base de alimentos: MiniSearch embarcado na Lambda no lugar do FTS5 (avaliado contra Orama), com regras de nome-cabeça, palavra inteira, plural, erro de digitação e categoria, e nomes pt-BR no catálogo (G + D); lista curada e uso da família no backlog | aprovado |
 | [ADR-0076](0076-busca-de-exercicios-com-relevancia-no-app.md) | Busca de exercícios com relevância no app: catálogo inteiro baixado (corrige o limite de 100 do web), um algoritmo (regras do ADR-0075, sinônimos, erro de digitação, usados pelo membro) em TypeScript, Kotlin e Swift, com buscas de referência compartilhadas; o serviço e o assistente usam a mesma regra | aprovado |
-| [ADR-0077](0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) | Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito | proposto | 2026-12-16 |
+| [ADR-0077](0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) | Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito | proposto |
 
 ## Relações importantes entre ADRs
 

@@ -140,7 +140,8 @@ def arquivar(cumpridos: set[str], sem_gh: bool, dry_run: bool) -> int:
     citadas = citadas_nas_configs()
     for i, c in decs:
         motivo = motivo_arquivo(c, cumpridos, cache, sem_gh)
-        if motivo and c[0] in citadas:
+        # A substituída (ou sem efeito) sai mesmo citada: no registro, o gate continuaria aceitando a entrada por ela.
+        if motivo and c[0] in citadas and motivo != c[5]:
             print(f'aviso: {c[0]} fica no registro ({motivo}): a config.json de {", ".join(citadas[c[0]])} ainda depende dela; '
                   'tire a entrada ou peça decisão nova antes de arquivar', file=sys.stderr)
         elif motivo:

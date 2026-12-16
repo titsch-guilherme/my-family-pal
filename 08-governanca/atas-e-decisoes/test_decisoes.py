@@ -20,11 +20,14 @@ LINHA = '| {} | 2026-12-12 | Texto | config | Thread | vigente | temporária at�
 class ArquivarTest(unittest.TestCase):
     """A decision a config.json still stands on stays in the register, even when its trigger was reported."""
 
-    def arquiva(self, config):
+    def arquiva(self, config, trocas=()):
         with tempfile.TemporaryDirectory() as pasta:
             raiz = Path(pasta)
             registro, arquivo = raiz / 'registro.md', raiz / 'arquivo.md'
-            registro.write_text('\n'.join(LINHA.format(d) for d in ('DEC-901', 'DEC-902')) + '\n')
+            texto = '\n'.join(LINHA.format(d) for d in ('DEC-901', 'DEC-902')) + '\n'
+            for de, para in trocas:
+                texto = texto.replace(de, para)
+            registro.write_text(texto)
             cfg = raiz / '06-qualidade/auditorias-de-desenvolvimento/00-x/config.json'
             cfg.parent.mkdir(parents=True)
             cfg.write_text(json.dumps(config))
@@ -43,6 +46,12 @@ class ArquivarTest(unittest.TestCase):
         self.assertIn('DEC-902', arquivo)
         self.assertNotIn('DEC-901', arquivo)
         self.assertIn('a config.json de 00-x ainda depende dela', saida)
+
+    def test_a_replaced_decision_leaves_even_when_cited(self):
+        registro, arquivo, _ = self.arquiva({'adiamentos': [{'rf': 'RF-X', 'decisao': 'DEC-901'}]},
+                                            [('| vigente |', '| substituída por DEC-903 |')])
+        self.assertNotIn('DEC-901', registro)
+        self.assertIn('DEC-901', arquivo)
 
     def test_a_mention_in_free_text_does_not_hold_the_decision(self):
         registro, _, _ = self.arquiva({'sem_captura': [{'motivo': 'Provado por teste (DEC-901)'}]})
