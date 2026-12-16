@@ -7,7 +7,12 @@ public actor HTTPFamilyGateway: FamilyGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
 
-    public init(client: APIClient) { self.client = client }
+    private let wait: @Sendable (Duration) async throws -> Void
+
+    public init(client: APIClient, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+        self.client = client
+        self.wait = wait
+    }
 
     // MARK: Transporte
 
@@ -121,7 +126,18 @@ public actor HTTPFamilyGateway: FamilyGateway {
         }
     }
 
+    /// The link can be opened before the invite is projected, and the service answers "unavailable" for both: it reads
+    /// again for up to 2 s, the p95 target for a command to show up in the queries (RNF-CQRS-CONS-001).
     public func getInvitePreview(_ token: String) async throws -> InvitePreview {
+        var preview = try await readInvitePreview(token)
+        for delay in [Duration.milliseconds(500), .milliseconds(1500)] where preview == .unavailable {
+            try await wait(delay)
+            preview = try await readInvitePreview(token)
+        }
+        return preview
+    }
+
+    private func readInvitePreview(_ token: String) async throws -> InvitePreview {
         let d: InvitePreviewDTO = try await query(FamilyContracts.getInvitePreviewPath, ["inviteToken": token])
         guard d.state == "valid", let familyName = d.familyName, let inviter = d.inviterFirstName, let invited = d.invitedName else { return .unavailable }
         return .valid(type: Self.type(d.type), familyName: familyName, inviterFirstName: inviter, invitedName: invited)
