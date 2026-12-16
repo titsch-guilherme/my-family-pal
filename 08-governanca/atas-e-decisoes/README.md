@@ -3,7 +3,7 @@ id: GOV-ATAS
 status: rascunho
 deriva_de: [AGENTS.md, 09-memoria-multi-sessao, 98-prompt/2026-12-07-003-apps-arch.md]
 afeta: [08-governanca]
-atualizado: 2026-12-11
+atualizado: 2026-12-16
 ---
 
 # Atas e decisões
@@ -18,6 +18,8 @@ Uma ata por iteração de trabalho, no formato `AAAA-MM-DD-iteracao-NN.md` (ou `
 4. **Próximos passos**.
 
 Decisões tomadas **durante a implementação** (qual protótipo vale, como medir, onde trabalhar) ficam no [registro de decisões de implementação](decisoes-de-implementacao.md) (`DEC-NNN`), escrito pela thread que recebe a decisão, no mesmo turno.
+
+O **log de cada code review** fica em [`revisoes-de-pr/`](revisoes-de-pr/README.md), um arquivo por PR, escrito pela skill `/revisar-pr` na branch do próprio PR.
 
 ## Índice
 
