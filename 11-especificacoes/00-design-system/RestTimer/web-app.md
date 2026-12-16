@@ -38,6 +38,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - `.mfp-rest-timer__next`: margin 2px 0 0 · font 400 13px/1.3 "DM Sans"
 - `.mfp-rest-timer__track`: height 4px · border-radius 999px
 - `.mfp-rest-timer__fill`: height 100% · width calc(.5 * 100%)
+- `.mfp-rest-timer__actions`: gap 8px
+- `.mfp-rest-timer__action`: gap 6px · min-height 48px · padding 0 16px · border 0 · border-radius 999px · font 700 14px/1.2 "DM Sans"
 
 ## 3. Quem depende
 

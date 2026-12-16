@@ -778,11 +778,14 @@
       "estado": "superset",
       "rfs": [
         "RF-SAU-EXECUCAO-004",
-        "RF-SAU-TREINO-013"
+        "RF-SAU-TREINO-013",
+        "RF-SAU-EXECUCAO-005"
       ],
       "criterios": [
         "RF-SAU-EXECUCAO-004:C06",
-        "RF-SAU-TREINO-013:C03"
+        "RF-SAU-TREINO-013:C03",
+        "RF-SAU-EXECUCAO-005:C06",
+        "RF-SAU-EXECUCAO-005:C07"
       ],
       "descricao": "Superset: sem descanso até o segundo",
       "plataformas": [
@@ -1012,6 +1015,150 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
     },
     {
+      "id": "execucao-treino-nao-iniciado",
+      "tela": "ExecucaoTreino",
+      "estado": "naoIniciado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C05"
+      ],
+      "descricao": "Ver o treino antes de iniciar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=naoIniciado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"naoIniciado\" do protótipo: Ver o treino antes de iniciar"
+    },
+    {
+      "id": "execucao-treino-pausado",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "descricao": "Treino em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=pausado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"pausado\" do protótipo: Treino em pausa"
+    },
+    {
+      "id": "execucao-treino-descanso-pausado",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "descricao": "Só o descanso em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=descansoPausado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoPausado\" do protótipo: Só o descanso em pausa"
+    },
+    {
+      "id": "execucao-treino-descanso-ajustado",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "descricao": "Guardar o novo descanso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=descansoAjustado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoAjustado\" do protótipo: Guardar o novo descanso"
+    },
+    {
+      "id": "execucao-treino-sugestao-carga",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "descricao": "Sugestão de aumentar a carga",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=sugestaoCarga",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"sugestaoCarga\" do protótipo: Sugestão de aumentar a carga"
+    },
+    {
+      "id": "execucao-treino-ultimo",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=ultimo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"ultimo\" do protótipo: Último exercício, com \"Concluir treino\" no rodapé"
+    },
+    {
       "id": "resumo-treino-resumo",
       "tela": "ResumoTreino",
       "estado": "resumo",
@@ -1190,6 +1337,54 @@
         ]
       },
       "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)"
+    },
+    {
+      "id": "resumo-treino-por-fazer",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "descricao": "Última página com séries por fazer",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=porFazer",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"porFazer\" do protótipo: Última página com séries por fazer"
+    },
+    {
+      "id": "resumo-treino-corrigir",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "descricao": "Corrigir uma série no resumo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=corrigir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"corrigir\" do protótipo: Corrigir uma série no resumo"
     },
     {
       "id": "objetivos-lista",

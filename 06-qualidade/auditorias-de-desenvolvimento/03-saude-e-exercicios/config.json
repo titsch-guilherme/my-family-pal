@@ -558,6 +558,118 @@
         "C02"
       ],
       "motivo": "Validação ou confirmação sem estado próprio no protótipo aprovado. Provada em teste mockado; um estado próprio entra se a rodada pedir."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "criterios": [
+        "C09"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "criterios": [
+        "C10"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "criterios": [
+        "C11"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "criterios": [
+        "C11"
+      ],
+      "motivo": "Som, movimento, idioma ou aviso do sistema: não muda o desenho do estado ou não aparece numa captura da tela. Provado em teste mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "criterios": [
+        "C12"
+      ],
+      "motivo": "Som, movimento, idioma ou aviso do sistema: não muda o desenho do estado ou não aparece numa captura da tela. Provado em teste mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-008",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Gesto, foco ou navegação entre estados que já existem no protótipo: não tem desenho próprio. Provado em teste mockado e no E2E."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Som, movimento, idioma ou aviso do sistema: não muda o desenho do estado ou não aparece numa captura da tela. Provado em teste mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     }
   ]
 }

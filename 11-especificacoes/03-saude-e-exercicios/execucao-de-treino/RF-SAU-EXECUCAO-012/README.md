@@ -1,0 +1,35 @@
+---
+id: ESP-RF-SAU-EXECUCAO-012
+status: gerado
+rf: RF-SAU-EXECUCAO-012
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-16
+---
+
+# RF-SAU-EXECUCAO-012 — Indicação de aumentar, manter ou diminuir a carga
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Requisito: [RF-SAU-EXECUCAO-012](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-012--indicação-de-aumentar-manter-ou-diminuir-a-carga) · capacidade `execucao-de-treino` · revisão: — em — · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-012.md`
+
+## Specs por componente
+
+| Componente | Spec | Status | Prontidão |
+|---|---|---|---|
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+
+## Contratos (costura entre componentes)
+
+`QRY-GetExerciseHistory` ([GetExerciseHistory.v1.json](../../../../codigo/contratos/health/queries/GetExerciseHistory.v1.json))
+
+## Ordem e paralelismo
+
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+
+## Design
+
+Sem tela.

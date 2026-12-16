@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-001-servico-saude
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 009d7440aecc8c32
-atualizado: 2026-12-14
+base: c1e4dfc9d7732b0c
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXECUCAO-001 · servico-saude — Iniciar sessão guiada
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Mockado 6, Screenshot 3, E2E 6); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -50,8 +50,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até "Concluir treino". |
-| `RN-SAU-EXECUCAO-002` | **Início:** a partir do próximo dia do plano (`RN-SAU-TREINO-010`), de qualquer treino do membro, ou como **treino livre** (sem treino de origem). Ao iniciar, a sessão guarda uma **cópia** dos exercícios, séries, alvos, descansos e supersets do treino; mudanças no treino depois disso não afetam a sessão. |
+| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até a pessoa chegar ao resumo para salvar, **sem contar o tempo em pausa** (`RN-SAU-EXECUCAO-014`). Salva ou descartada, a sessão sai da navegação: "voltar" não a reabre (`RN-APP-NAV-011`; FB-EXE-18). |
+| `RN-SAU-EXECUCAO-002` | **Início:** a partir do próximo dia do plano (`RN-SAU-TREINO-010`), de qualquer treino do membro, ou como **treino livre** (sem treino de origem). Abrir um treino ou tocar num exercício dele **não inicia** a sessão: mostra a execução parada, com "Iniciar treino", que começa no primeiro exercício (DEC-528, FB-EXE-01). Com uma sessão do mesmo treino em andamento, o toque leva a ela, no exercício tocado. Ao iniciar, a sessão guarda uma **cópia** dos exercícios, séries, alvos, descansos e supersets do treino; mudanças no treino depois disso não afetam a sessão, **exceto o superset**, que passa a valer na hora (DEC-525). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -68,6 +68,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Iniciar outro treino | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-001.test.ts` |
 | C03 Treino livre | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-001.test.ts` |
 | C04 Já há uma sessão em andamento | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-001.test.ts` |
+| C05 Abrir o treino sem iniciar | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-001.test.ts` |
+| C06 Tocar num exercício com o treino em andamento | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-001] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-001 codigo/` achar todos.
 
@@ -84,12 +86,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-001` | `77e6a6468d52e6e7` |
+| Cenário | `Abrir o treino sem iniciar` | `0dd009e9a98ad5f2` |
 | Cenário | `Iniciar o próximo dia do plano` | `fe356836f3a6def7` |
 | Cenário | `Iniciar outro treino` | `5262cf2b15071a1c` |
 | Cenário | `Já há uma sessão em andamento` | `f0d730ba9a42f488` |
+| Cenário | `Tocar num exercício com o treino em andamento` | `462ff619f7545542` |
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
-| RN | `RN-SAU-EXECUCAO-001` | `91910af996fba49c` |
-| RN | `RN-SAU-EXECUCAO-002` | `722e5adc16052d39` |
+| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
+| RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `eaa0a11bff43c46e` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `969fd7a4115ca225` |
@@ -110,3 +114,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (805dd7df→eaa0a11b) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (94003f96→969fd7a4) |
+| 2026-12-16 | base alterada | Cenário `Abrir o treino sem iniciar` (novo); Cenário `Tocar num exercício com o treino em andamento` (novo); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-002` (722e5adc→39d44eee) |

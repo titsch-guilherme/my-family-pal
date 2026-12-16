@@ -276,7 +276,7 @@ Cenário: Pular exercício
 Cenário: Deslizar entre exercícios
   Quando o usuário desliza para a esquerda no quarto exercício
   Então vai para o quinto, e deslizar para a direita volta ao quarto
-  E os botões "Anterior" e "Próximo" e a barra de progresso fazem o mesmo, sem gesto
+  E os botões "Exercício anterior" e "Próximo exercício" e a barra de progresso fazem o mesmo, sem gesto
 
 Cenário: Exercício com registro e não concluído
   Dado que o usuário fez 1 de 3 séries e foi para outro exercício
