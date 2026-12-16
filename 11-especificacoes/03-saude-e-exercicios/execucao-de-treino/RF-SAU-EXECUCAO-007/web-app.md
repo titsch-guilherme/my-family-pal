@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 8ef80f04c3f6e9e5
+base: fc7f5d2c68b874de
 atualizado: 2026-12-16
 ---
 
@@ -335,7 +335,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -356,3 +356,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Corrigir uma série no resumo` (novo); Cenário `Ir ao resumo e voltar` (novo); Cenário `Resumo` (fb21282b→9b56a52b); Cenário `Séries não feitas` (7afc2a6b→75be57b1); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→56570792) |
 | 2026-12-16 | base alterada | Componente `Chip` (novo); Componente `EmptyState` (novo); Componente `ListItem` (novo); Componente `RestTimer` (novo); Componente `SetRow` (novo); Componente `StepProgress` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (novo); Tela `saude-e-exercicios/ResumoTreino` (56570792→2da0fd57) |
+| 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |

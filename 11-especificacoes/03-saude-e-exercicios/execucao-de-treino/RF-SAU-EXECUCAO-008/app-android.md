@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: a276bec072c09cbd
+base: b8b627178fa1b910
 atualizado: 2026-12-16
 ---
 
@@ -229,7 +229,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -250,3 +250,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Voltar depois de salvar` (novo); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→56570792) |
 | 2026-12-16 | base alterada | Componente `StepProgress` (novo); Tela `saude-e-exercicios/ResumoTreino` (56570792→2da0fd57) |
+| 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |

@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 052492228215d546
+base: 90574f6471d81467
 atualizado: 2026-12-16
 ---
 
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-10-r03 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 4, Mockado 12, Screenshot 7, E2E 6); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-10-r03 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 4, Mockado 12, Screenshot 7, E2E 6); ADRs aprovados: ADR-0039 (alterado depois da aprovação); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20 |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: SAU-P-29 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra, "Pausar" para a contagem (`RN-SAU-EXECUCAO-014`). Depois de um ajuste, o próprio contador oferece "Usar {tempo} sempre": ao aceitar, as próximas séries da sessão usam o novo descanso e ele conta como mudança para atualizar o treino (`RN-SAU-EXECUCAO-006`; DEC-528, FB-EXE-15); em superset a oferta não aparece, porque o tempo é a soma do grupo. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, **sempre vibra** nos apps mobile, com o app aberto ou fechado; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
-| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música; a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
 | `RN-SAU-EXECUCAO-014` | **Pausa:** a pessoa pausa e retoma o treino a qualquer momento, pelo relógio no topo. Pausar o treino para os dois relógios (treino e descanso); pausar só o descanso, no contador, não para o do treino. Em pausa não há som, vibração nem aviso de fim; a Live Activity e a notificação fixa mostram "Em pausa". Registrar uma série retoma o treino. O tempo em pausa não entra na duração. Uma pausa de 6 horas segue a regra da sessão esquecida (`RN-SAU-EXECUCAO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
@@ -102,7 +102,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` |
 | Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` |
-| RN | `RN-SAU-EXECUCAO-013` | `25dc71eff2e96bd6` |
+| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 <!-- gerado:fim -->
 
@@ -119,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Guardar o novo descanso` (novo); Cenário `Pausar o descanso` (novo); Cenário `Som com o aparelho no silencioso` (novo); Cenário `Som desligado` (novo); RN `RN-SAU-EXECUCAO-005` (21943306→c201ba7b); RN `RN-SAU-EXECUCAO-013` (aa6ac98b→25dc71ef); RN `RN-SAU-EXECUCAO-014` (novo) |
+| 2026-12-16 | base alterada | RN `RN-SAU-EXECUCAO-013` (25dc71ef→0ed508fb) |

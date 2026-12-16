@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,29 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-15T10:21:17. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-16T14:48:48. Não edite à mão._
 
-## Prontidão atual (2026-12-15)
+## Prontidão atual (2026-12-16)
 
-**19 de 47 RFs prontos para desenvolvimento (40.4%)**; 6 artefatos bloqueando.
+**16 de 49 RFs prontos para desenvolvimento (32.7%)**; 31 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 47 | 45 | 0 |
-| Pergunta em aberto | 25 | 6 | 0 |
-| ADR | 10 | 10 | 0 |
-| Componente | 25 | 25 | 0 |
-| Tela | 7 | 4 | 0 |
-| Fluxo | 2 | 2 | 0 |
+| Requisito | 49 | 38 | 0 |
+| Pergunta em aberto | 29 | 6 | 0 |
+| ADR | 10 | 9 | 0 |
+| Componente | 25 | 22 | 0 |
+| Tela | 7 | 3 | 0 |
+| Fluxo | 2 | 1 | 0 |
 
 Principais bloqueios:
 
+- Componente SetRow — alterado depois da aprovação (26 RF)
+- Componente StepProgress — alterado depois da aprovação (15 RF)
 - Tela TreinosPlano — alterada depois da aprovação (15 RF)
-- Tela ExecucaoTreino — alterada depois da aprovação (9 RF)
+- Componente RestTimer — alterado depois da aprovação (12 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (12 RF)
+- Fluxo 02-fazer-treino-guiado — alterado depois da aprovação (12 RF)
 - Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
-- RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca — alterado depois da aprovação (1 RF)
-- RF-SAU-TREINO-014 — Trocar um exercício do treino por outro equivalente — alterado depois da aprovação (1 RF)
-- Casos de teste de RF-SAU-EXERCICIO-001 — alterados depois da aprovação (1 RF)
+- Tela ResumoTreino — alterada depois da aprovação (5 RF)
+- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (2 RF)
+- Aprovação dos casos de teste da capacidade execucao-de-treino — não aprovados (2 RF)
 
 ## Auditorias
 
@@ -54,6 +58,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-16-r23](revisoes/2026-12-16-r23/) | 2026-12-16 | — | — | — | — | — |
 | [2026-12-15-r22](revisoes/2026-12-15-r22/) | 2026-12-15 | — | — | — | — | — |
 | [2026-12-15-r21](revisoes/2026-12-15-r21/) | 2026-12-15 | — | — | — | — | — |
 | [2026-12-15-r20](revisoes/2026-12-15-r20/) | 2026-12-15 | 2026-12-15 | Guilherme | 1 | 0 | 1 |

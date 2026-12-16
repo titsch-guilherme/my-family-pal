@@ -104,7 +104,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Perguntas em aberto
 
-Estão em aberto `SAU-P-26` a `SAU-P-28`, da rodada da etapa B (2026-12-16). As anteriores estão decididas: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
+Estão em aberto `SAU-P-26` a `SAU-P-29`, da rodada da etapa B (2026-12-16). As anteriores estão decididas: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
 
 | # | Pergunta | Decisão | Afeta |
 |---|---|---|---|
@@ -136,3 +136,4 @@ Estão em aberto `SAU-P-26` a `SAU-P-28`, da rodada da etapa B (2026-12-16). As 
 | SAU-P-26 | Com que conta o app indica aumentar, manter ou diminuir a carga? | **Em aberto (1ª rodada de feedbacks, FB-EXE-11). Recomendação:** aumentar um passo quando nas 3 últimas sessões todas as séries chegaram ao alvo com a mesma carga; diminuir um passo quando nas 2 últimas metade ou mais ficou abaixo; nos outros casos, manter. Ex.: 14 kg × 12 em todas as séries de 3 treinos sugere 15 kg. Menos de 3 sessões, sem alvo ou dependente: sem indicação | `RF-SAU-EXECUCAO-012`, `RN-SAU-EXECUCAO-015` |
 | SAU-P-27 | O tempo em pausa conta na duração do treino, e registrar uma série retoma sozinho? | **Em aberto (FB-EXE-02). Recomendação:** não conta, e registrar uma série retoma o treino, para ninguém terminar com o relógio parado | `RF-SAU-EXECUCAO-011`, `RN-SAU-EXECUCAO-014` |
 | SAU-P-28 | Ao registrar a última série do treino, o app vai sozinho para o resumo? | **Em aberto (DEC-560). Recomendação:** sim, porque é o passo que faltava para o treino ser salvo; deslizar para a direita volta ao exercício | `RF-SAU-EXECUCAO-007`, `RN-SAU-EXECUCAO-008` |
+| SAU-P-29 | No iPhone em modo silencioso e com o app em segundo plano, o que avisa o fim do descanso? O iOS cala o som das notificações nesse modo | **Em aberto (FB-PLT-03, DEC-525). Recomendação:** ficar com a vibração e a Live Activity nesse caso; com o app aberto, e sempre no Android, o som toca. Alternativa: manter o áudio do app ativo durante o treino, o que gasta mais bateria, pode ser recusado na revisão da App Store e muda o que a ADR-0039 proíbe | `RN-SAU-EXECUCAO-013`, `RF-SAU-EXECUCAO-004`, ADR-0039 |
