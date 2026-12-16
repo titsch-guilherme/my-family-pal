@@ -2,20 +2,17 @@ appId: ${APP_ID}
 name: salvar o diálogo de nome e conferir que ele fechou
 ---
 # AJUDA: texto de ajuda do diálogo, que só existe com ele aberto.
-# O toque em "Salvar" é do Android. No iOS, a tecla de retorno salva igual ao botão: desde o Xcode 27.3 o teclado some
-# enquanto o Maestro digita e volta no toque seguinte, o diálogo sobe com ele e o toque, mirado na posição anterior, cai
-# fora do botão (README, "Teclado do simulador iOS").
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn: "Salvar"
+# iOS: desde o Xcode 27.3 o teclado some enquanto o Maestro digita e volta no toque seguinte, e o diálogo sobe com ele
+# (README, "Teclado do simulador iOS"). O toque no rótulo do campo, que fica dentro do diálogo nas duas posições, traz o
+# teclado de volta antes do toque no botão.
 - runFlow:
     when:
       platform: iOS
     commands:
-      - pressKey: Enter
-# Não exercita o botão "Salvar" no iOS: esta jornada não serve de prova dele nessa plataforma.
+      - tapOn:
+          text: "Nome"
+          index: 0
+- tapOn: "Salvar"
 # O nome novo já está no campo do diálogo: só vale como salvo com o diálogo fechado. Quem chama
 # confere em seguida o nome novo na tela.
 - extendedWaitUntil:
