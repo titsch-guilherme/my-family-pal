@@ -14,10 +14,10 @@ name: entrar no web-app pelo Safari com a conta de teste
     optional: true
 - tapOn: "E-mail"
 - inputText: ${EMAIL}
-- tapOn: "Seguinte"
+# Direto no campo, sem a barra do teclado ("Seguinte", "OK"), que muda de lugar quando o teclado some e volta.
+- tapOn: "Senha"
 - inputText: ${SENHA}
-- tapOn: "OK"
-- tapOn: "Entrar com e-mail"
+- pressKey: Enter
 # O Safari oferece guardar a senha: a conta de teste não guarda.
 - extendedWaitUntil:
     visible: "Agora Não"
