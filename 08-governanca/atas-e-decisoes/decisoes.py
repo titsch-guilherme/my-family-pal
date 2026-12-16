@@ -31,6 +31,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 REGISTRO = RAIZ / '08-governanca/atas-e-decisoes/decisoes-de-implementacao.md'
 ARQUIVO = RAIZ / '08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md'
 INDICE = RAIZ / '08-governanca/decisoes-vigentes.md'
+CONFIGS = '06-qualidade/auditorias-de-desenvolvimento/*/config.json'
 ADRS = RAIZ / '03-arquitetura/01-sistema/02-decisoes-adr'
 
 VIDA = re.compile(r'^(perene|temporária até (?P<gatilho>.+))$')
@@ -111,14 +112,39 @@ def motivo_arquivo(c: list[str], cumpridos: set[str], cache: dict[str, bool], se
     return None
 
 
+def citadas_nas_configs(raiz: Path = RAIZ) -> dict[str, list[str]]:
+    """DEC que sustenta uma entrada da config.json da auditoria (campo `decisao`) -> módulos que a citam."""
+    citadas: dict[str, list[str]] = {}
+
+    def percorre(no: object, modulo: str) -> None:
+        if isinstance(no, dict):
+            dec = no.get('decisao')
+            if isinstance(dec, str) and modulo not in citadas.setdefault(dec, []):
+                citadas[dec].append(modulo)
+            for v in no.values():
+                percorre(v, modulo)
+        elif isinstance(no, list):
+            for v in no:
+                percorre(v, modulo)
+
+    for f in sorted(raiz.glob(CONFIGS)):
+        percorre(json.loads(f.read_text()), f.parent.name)
+    return citadas
+
+
 def arquivar(cumpridos: set[str], sem_gh: bool, dry_run: bool) -> int:
     linhas, decs = ler_registro()
     hoje = dt.date.today().isoformat()
     cache: dict[str, bool] = {}
     sair: dict[int, str] = {}
+    citadas = citadas_nas_configs()
     for i, c in decs:
         motivo = motivo_arquivo(c, cumpridos, cache, sem_gh)
-        if motivo:
+        # A substituída (ou sem efeito) sai mesmo citada: no registro, o gate continuaria aceitando a entrada por ela.
+        if motivo and c[0] in citadas and motivo != c[5]:
+            print(f'aviso: {c[0]} fica no registro ({motivo}): a config.json de {", ".join(citadas[c[0]])} ainda depende dela; '
+                  'tire a entrada ou peça decisão nova antes de arquivar', file=sys.stderr)
+        elif motivo:
             sair[i] = '| ' + ' | '.join(c + [hoje, motivo]) + ' |'
     gatilhos = {c[6].split(' até ', 1)[-1] for _, c in decs}
     for g in sorted(cumpridos - gatilhos):

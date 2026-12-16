@@ -40,6 +40,24 @@ class RfSauExecucao009Test {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-009) C01 Sessão de quem saiu da conta não abre para a conta seguinte`() = runTest {
+        val w = SessionWorld()
+        val cache = object : com.myfamilypal.core.storage.LocalCache {
+            val map = mutableMapOf<String, String>()
+            override suspend fun get(key: String) = map[key]
+            override suspend fun put(key: String, json: String) { map[key] = json }
+            override suspend fun clear() = map.clear()
+            override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
+        }
+        val sessions = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-1" }
+        sessions.start(GUILHERME, PULL1).ok()
+        assertNotNull(sessions.openOwn())
+        // Signing out erases the cache (SessionDataCleanup) while the process goes on; the next account has no network.
+        cache.clearExcept(emptySet())
+        assertEquals(null, sessions.openOwn())
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-009) C02 Sem rede`() = runTest {
         val w = SessionWorld()
         w.archive.online = false

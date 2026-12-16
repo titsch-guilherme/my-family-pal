@@ -21,16 +21,15 @@ import java.time.LocalDate
 
 /**
  * The sessions in progress on this device (RN-SAU-EXECUCAO-010, ADR-0038): kept in the app's private cache (erased at
- * logout) after every change, so the session reopens at the same point, with the rest that was left.
+ * logout) after every change, so the session reopens at the same point, with the rest that was left. Nothing is kept in
+ * memory: a copy here would survive the logout, and [own] would show it to the next account on the device (ADR-0038).
  */
 class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
     private val mutex = Mutex()
-    private var loaded: MutableMap<String, WorkoutSession>? = null
 
-    private suspend fun all(): MutableMap<String, WorkoutSession> = loaded ?: run {
-        val text = cache.get(KEY)
-        val list = text?.let { runCatching { json.decodeFromString<List<DraftDto>>(it) }.getOrNull() }.orEmpty()
-        list.map { it.toDomain() }.associateBy { it.id }.toMutableMap().also { loaded = it }
+    private suspend fun all(): MutableMap<String, WorkoutSession> {
+        val list = cache.get(KEY)?.let { runCatching { json.decodeFromString<List<DraftDto>>(it) }.getOrNull() }.orEmpty()
+        return list.map { it.toDomain() }.associateBy { it.id }.toMutableMap()
     }
 
     private suspend fun persist(map: Map<String, WorkoutSession>) = cache.put(KEY, json.encodeToString(map.values.map(::DraftDto)))

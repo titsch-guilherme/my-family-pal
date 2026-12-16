@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dois portões: PR e requisito — revisão</title><meta name="claude:search" content="Página de revisão com dez decisões sobre os portões de qualidade de um projeto de software: uma proposta, cinco perguntas e quatro decisões arquivadas. Cada item tem aprovar, rejeitar, pendente e comentário, com exportação em JSON."><style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1f2a27;--muted:#5d6b66;--line:#e2ded4;--brand:#2f5d50;--brand-soft:#e3eee9;
+--rose:#c97b7b;--rose-soft:#f8e9e7;--ok:#2e7d4f;--ok-soft:#e1f2e7;--warn:#a26a00;--warn-soft:#fbf0d9;--fail:#b3261e;--fail-soft:#fbe4e2;
+--na:#8a948f;--na-soft:#eef0ef;--radius:12px;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--surface:#1d2522;--ink:#e7ece9;--muted:#9fb0a9;--line:#2f3a36;--brand:#8cc3b0;
+--brand-soft:#23352f;--rose:#e3a3a3;--rose-soft:#3a2828;--ok:#7fd3a0;--ok-soft:#1f3328;--warn:#f0c06a;--warn-soft:#3a3020;--fail:#ff9c94;
+--fail-soft:#3d2422;--na:#8a948f;--na-soft:#252c29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--brand)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--na-soft);padding:.05em .35em;border-radius:5px}
+pre.code{background:var(--na-soft);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}pre.code code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700}header.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px}
+h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--na-soft);overflow:hidden;display:flex}.bar>span{display:block;height:100%}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--surface);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--na-soft);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ok{background:var(--ok-soft);color:var(--ok)}.aviso{background:var(--warn-soft);color:var(--warn)}.falha{background:var(--fail-soft);color:var(--fail)}
+.na{background:var(--na-soft);color:var(--na)}.brand{background:var(--brand-soft);color:var(--brand)}.rose{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+td.c{text-align:center;width:34px;padding:4px}td.c span{display:inline-block;width:18px;height:18px;border-radius:5px}
+td.c .ok{background:var(--ok)}td.c .aviso{background:var(--warn)}td.c .falha{background:var(--fail)}td.c .na{background:var(--line)}
+details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.rf>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.rf>div{padding:0 14px 12px}
+.legend span{margin-right:10px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--rose);background:var(--rose-soft);border-radius:0 8px 8px 0}
+
+details.resolvidos{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+details.resolvidos summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.resolvidos td{vertical-align:top}
+details.resolvidos tr:target{outline:2px solid var(--brand)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;font-size:13.5px}
+nav.side h1{font-size:15px;margin:0 0 4px}nav.side .grp{margin-top:14px;font-weight:700;color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.05em}
+nav.side a{display:flex;justify-content:space-between;gap:6px;text-decoration:none;color:var(--ink);padding:3px 6px;border-radius:6px}
+nav.side a:hover{background:var(--na-soft)}nav.side a .d{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;background:var(--line)}
+nav.side a .d.aprovado{background:var(--ok)}nav.side a .d.rejeitado{background:var(--fail)}
+.content{padding:0 24px 80px;min-width:0}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type=text]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.toolbar select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){button.primary{color:#0e1513}}
+.prog{flex:1;min-width:200px}
+section.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;scroll-margin-top:80px}
+section.item.dec-aprovado{border-left:6px solid var(--ok)}section.item.dec-rejeitado{border-left:6px solid var(--fail)}
+section.item>header{padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+section.item>header h3{margin:0;font-size:16px}
+.ibody{padding:4px 16px 8px}
+.ibody details{margin:8px 0}.ibody details>summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.doc{border:1px solid var(--line);border-radius:8px;padding:4px 14px;margin-top:6px;max-height:640px;overflow:auto}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rel a{text-decoration:none}
+.decide{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 16px;background:var(--na-soft);border-radius:0 0 var(--radius) var(--radius)}
+.decide .opts{display:flex;gap:6px;flex-wrap:wrap}.decide label.opt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.decide label.opt input{accent-color:var(--brand)}
+.decide label.opt.sel-aprovado{border-color:var(--ok);color:var(--ok)}.decide label.opt.sel-rejeitado{border-color:var(--fail);color:var(--fail)}
+.decide textarea{width:100%;min-height:62px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.prev{font-size:12.5px;color:var(--muted)}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-top:6px}
+.frame iframe{width:100%;height:1000px;border:0;display:block}.frame.comp iframe{height:640px}
+.frame.proto{background:var(--bg,#f6f6f6);overflow:hidden}.frame.proto iframe{transform-origin:0 0;width:390px;height:1104px}
+.states{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.states button{padding:2px 10px;font-size:12.5px}.states button.on{background:var(--brand-soft);border-color:var(--brand)}
+.hide{display:none!important}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:static;height:auto}}
+
+.doc{max-height:none;overflow:visible}.doc table{display:block;overflow-x:auto}@media(max-width:700px){#fdec,.toolbar label,#blimpar{display:none}}</style><style>a[data-repo-href]{text-decoration:underline dotted;cursor:help}</style></head><body><div style="background:#fbf0d9;color:#6b4a00;padding:6px 14px;font:13px system-ui,sans-serif;border-bottom:1px solid #e2ded4">Versão autônoma: tudo está embutido neste arquivo, que abre sem servidor e sem internet. Links para documentos do repositório mostram o caminho ao passar o mouse.</div><div class="layout"><nav class="side"><h1>Dois portões</h1><div class="small muted">10 decisões</div><div class="grp">Proposta</div><a href="#ADR-0077"><span>ADR-0077</span><span class="d"></span></a><div class="grp">Perguntas da proposta</div><a href="#P1"><span>P1</span><span class="d"></span></a><a href="#P2"><span>P2</span><span class="d"></span></a><a href="#P3"><span>P3</span><span class="d"></span></a><a href="#P4"><span>P4</span><span class="d"></span></a><a href="#P5"><span>P5</span><span class="d"></span></a><div class="grp">Decisões arquivadas que ainda são usadas</div><a href="#DEC-034"><span>DEC-034</span><span class="d"></span></a><a href="#DEC-042"><span>DEC-042</span><span class="d"></span></a><a href="#DEC-071"><span>DEC-071</span><span class="d"></span></a><a href="#DEC-116"><span>DEC-116</span><span class="d"></span></a></nav><div class="content"><div class="toolbar"><input type="text" id="revisor" class="hide"><select id="ftipo" class="hide"><option value=""></option></select><select id="fdec"><option value="">Todas as decisões</option><option value="pendente">Pendentes</option><option value="aprovado">Aprovados</option><option value="rejeitado">Rejeitados</option></select><input type="text" id="fq" class="hide"><div class="prog"><div class="small" id="progtxt"></div><div class="bar"><span id="pa" style="background:var(--ok)"></span><span id="pr" style="background:var(--fail)"></span></div><div class="small muted" id="salvo"></div></div><button class="primary" id="bexp">Exportar decisões</button><button id="bcopy">Copiar JSON</button><label class="small"><input type="file" id="bimp" accept="application/json" class="hide"><span class="pill na" style="cursor:pointer" onclick="this.previousElementSibling.click()">Importar</span></label><button id="blimpar">Limpar</button></div><h2>O que decidir</h2><p>São 10 itens: a proposta de separar os portões, cinco perguntas dela e quatro decisões arquivadas. Nada muda na ferramenta antes da sua aprovação. No fim, toque em <strong>Copiar JSON</strong> e cole na conversa, ou responda lá com suas palavras.</p><label class="small"><strong>Comentário geral</strong></label><textarea id="comentario" style="width:100%;min-height:60px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></textarea><h2>Proposta</h2><section class="item" id="ADR-0077" data-key="ADR:ADR-0077" data-hash="acba6a0476ec" data-tipo="adr" data-id="ADR-0077" data-titulo="Dois portões: desenvolvimento (PR) e qualidade (requisito)" data-alterado="0"><header><h3>ADR-0077: Dois portões: desenvolvimento (PR) e qualidade (requisito)</h3></header><div class="ibody"><p><strong>Aprovar</strong> = a separação vale, e a ferramenta muda num PR próprio. As cinco perguntas estão logo abaixo, cada uma com a sua decisão.</p><div class="doc"><h2>ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito</h2>
+<p>Proposta, sem efeito até a aprovação do responsável. Nada do que está aqui mudou o comportamento do <code>gate</code>.</p>
+<h3>Contexto</h3>
+<ul><li>Pedido do responsável em 2026-12-16: "precisamos separar os gates, o gate de desenvolvimento para o PR e outro de qualidade para finalizar o dev do requisito".</li><li>No mesmo dia ele decidiu que um PR entra quando o portão dos requisitos que ele toca passa, e que o que sobrar é exceção pontual dele, registrada em DEC. A dívida do módulo inteiro fica fora do PR (<code>DEC-472</code>).</li><li>Hoje o mesmo comando, <code>auditoria_dev.py gate</code>, tem dois modos (ADR-0044):</li><li><code>--base origin/main</code>, usado no PR: limita a cobrança aos RFs que o diff toca;</li><li><code>--fechamento</code>: cobra o módulo inteiro.</li><li>O modo do PR ainda mistura duas coisas. Quando o diff cita um RF, ele cobra <strong>tudo</strong> daquele RF nos componentes afetados: casos de teste que nunca existiram, capturas de telas que o PR não mudou e cenários E2E a cobrir. Uma correção de poucas linhas herda a dívida inteira do requisito.</li><li>O retrato de 2026-12-16 no modo <code>--fechamento</code> mostra o tamanho dessa dívida na <code>main</code>: 360 bloqueios no módulo 00, 735 no 01 e 1.432 no 03.</li></ul>
+<h3>Decisão proposta</h3>
+<p>Dois portões, com perguntas diferentes:</p>
+<div class='tw'><table><thead><tr><th></th><th>Portão de desenvolvimento</th><th>Portão de qualidade</th></tr></thead><tbody><tr><td>Pergunta</td><td>Esta mudança está certa e não piorou nada?</td><td>Este requisito está pronto e provado?</td></tr><tr><td>Olha para</td><td>O que o PR mudou</td><td>O RF inteiro, em todas as camadas e plataformas</td></tr><tr><td>Quando</td><td>Antes de o PR entrar</td><td>Quando o RF é dado por concluído; pode levar vários PRs</td></tr><tr><td>Resultado</td><td>O PR pode ser mergeado</td><td>O RF passa a <code>implementado</code> e o registro a <code>verificado em dev</code></td></tr><tr><td>Dívida antiga</td><td>Aparece como aviso</td><td>Bloqueia</td></tr><tr><td>Comando</td><td><code>gate &lt;modulo&gt; --base origin/main</code></td><td><code>gate &lt;modulo&gt; --fechamento</code>, para o módulo ou para RFs escolhidos</td></tr></tbody></table></div>
+<h4>O que cada portão cobra</h4>
+<div class='tw'><table><thead><tr><th>Assunto</th><th>Portão de desenvolvimento (PR)</th><th>Portão de qualidade (RF)</th></tr></thead><tbody><tr><td>Suítes</td><td>As dos componentes que o PR muda rodaram no código atual e passaram</td><td>Todas as suítes dos componentes do RF</td></tr><tr><td>Testes do RF</td><td>O comportamento que o PR cria ou muda tem teste que cita o RF. Correção de defeito traz um teste que falhava antes</td><td>Cada caso da tabela de casos de teste tem teste passando na camada declarada, em cada plataforma</td></tr><tr><td>Registro de validação</td><td>Nenhum registro fica quebrado ou a revalidar <strong>por causa deste PR</strong></td><td>Registro sem erro, base fechada e execução em dev registrada</td></tr><tr><td>Spec</td><td>O RF que o PR implementa tem spec do componente</td><td>Specs <code>implementada</code> em todos os componentes</td></tr><tr><td>Capturas e aderência</td><td>Só das telas que o PR altera: captura nova, aderência de 95% ou exceção, sem divergência localizada</td><td>Todas as telas e estados do RF, com capturas atuais</td></tr><tr><td>E2E</td><td>As jornadas existentes que passam pelo que mudou foram executadas, e o resultado está no PR</td><td>Cada cenário coberto, ou não coberto com motivo aceito</td></tr><tr><td>Repositório</td><td>Caixa preta (<code>ADR-0066</code>), <code>verificar_merge.py</code> e CI verdes</td><td>Não repete</td></tr><tr><td>Decisões citadas</td><td>As entradas da <code>config.json</code> que o PR cria ou muda citam decisão vigente</td><td>Todas as entradas do módulo citam decisão vigente</td></tr></tbody></table></div>
+<p>No web, o E2E roda contra o app publicado em dev. Se o PR muda o próprio web-app ou um serviço, a jornada só prova a mudança depois do deploy. Nesse caso o PR diz "aguardando deploy", como já prevê a estratégia de testes, e o resultado é registrado depois.</p>
+<h4>Para onde vai cada bloqueio de hoje</h4>
+<p>Contagem no modo <code>--fechamento</code>, na <code>main</code> de 2026-12-16. A coluna "Desenvolvimento" diz quando o bloqueio também vale para um PR.</p>
+<div class='tw'><table><thead><tr><th>Bloqueio do <code>gate</code></th><th>00</th><th>01</th><th>03</th><th>Desenvolvimento (PR)</th><th>Qualidade (RF)</th></tr></thead><tbody><tr><td>Suíte sem resultado, vazia, velha ou com falha</td><td>2</td><td>2</td><td>2</td><td>Sim, nos componentes que o PR muda</td><td>Sim</td></tr><tr><td>Teste que cita o RF falhando</td><td>0</td><td>0</td><td>0</td><td>Sim</td><td>Sim</td></tr><tr><td>Entrada do pacote mudou sem classe</td><td>0</td><td>0</td><td>0</td><td>Sim, se foi o PR que mudou</td><td>Sim</td></tr><tr><td>Decisão citada que não está vigente</td><td>3</td><td>0</td><td>0</td><td>Só nas entradas que o PR cria ou muda</td><td>Sim</td></tr><tr><td>Registro de validação ausente ou com erro</td><td>0</td><td>9</td><td>0</td><td>Só se foi o PR que quebrou, ou se ele implementa o RF</td><td>Sim</td></tr><tr><td>RF a revalidar</td><td>14</td><td>25</td><td>2</td><td>Só se a mudança da base veio do PR</td><td>Sim</td></tr><tr><td>Nenhum teste do componente cita o RF</td><td>3</td><td>25</td><td>0</td><td>Sim, para o RF que o PR implementa ou corrige</td><td>Sim</td></tr><tr><td>Cenário sem teste ligado</td><td>9</td><td>18</td><td>0</td><td>Só o cenário que o PR cria ou muda</td><td>Sim</td></tr><tr><td>Caso sem teste unitário ou mockado</td><td>82</td><td>139</td><td>470</td><td>Só o caso que o PR cria ou muda</td><td>Sim</td></tr><tr><td>Caso sem teste de screenshot</td><td>84</td><td>73</td><td>200</td><td>Só nas telas que o PR altera</td><td>Sim</td></tr><tr><td>Caso sem teste E2E</td><td>22</td><td>54</td><td>362</td><td>Não. Cobra executar as jornadas que já existem</td><td>Sim</td></tr><tr><td>Captura que falta, velha ou sem comparação</td><td>57</td><td>211</td><td>341</td><td>Só nas telas que o PR altera</td><td>Sim</td></tr><tr><td>Aderência abaixo de 95%, divergência localizada ou exceção perdida</td><td>0</td><td>0</td><td>0</td><td>Só nas telas que o PR altera</td><td>Sim</td></tr><tr><td>Resumo por RF do fechamento (specs, registro, status)</td><td>84</td><td>179</td><td>55</td><td>Não</td><td>Sim</td></tr><tr><td><strong>Total</strong></td><td><strong>360</strong></td><td><strong>735</strong></td><td><strong>1.432</strong></td><td></td><td></td></tr></tbody></table></div>
+<p>Zero em aderência não quer dizer que todas as telas estão aderentes: a captura velha é barrada antes de a nota ser olhada.</p>
+<h3>Consequências</h3>
+<ul><li>Um PR pequeno deixa de herdar a dívida do requisito que ele cita. Em troca, "o PR entrou" deixa de sugerir que o requisito está pronto.</li><li>A dívida continua visível: o portão do PR passa a imprimir, como aviso, quantos bloqueios de qualidade o RF ainda tem.</li><li>A ferramenta precisa aprender a separar o que o PR causou do que já existia. Hoje ela mede a idade da captura pela pasta inteira do app, então qualquer mudança no app envelhece todas as capturas. A implementação terá de ligar arquivos a telas, e enquanto isso não existir a lista de telas alteradas é declarada no PR e conferida na revisão.</li><li>Se aprovada, a mudança da ferramenta, do README da auditoria, da estratégia de testes (§4), dos templates de PR e do <code>AGENTS.md</code> vai num PR próprio. Até lá vale o <code>gate</code> atual com a <code>DEC-472</code>.</li></ul>
+<h3>Alternativas</h3>
+<ul><li><strong>Manter um portão com dois modos, como hoje.</strong> Não resolve: o modo do PR continua cobrando a dívida do RF citado.</li><li><strong>Comparar o total de bloqueios do PR com o da <code>main</code> e só exigir que não suba.</strong> É simples, mas aceita trocar um bloqueio por outro e obriga a rodar tudo duas vezes.</li><li><strong>Cobrar a qualidade só por módulo.</strong> Adia a prova para o fim e deixa requisitos prontos presos aos que não estão.</li></ul></div></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-ADR-0077" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-ADR-0077" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-ADR-0077" value="pendente"> Pendente</label></div><textarea id="f-ADR-0077" placeholder="Comentário"></textarea></div></section><h2>Perguntas da proposta</h2><section class="item" id="P1" data-key="PERGUNTA:P1" data-hash="efc859c05820" data-tipo="pergunta" data-id="P1" data-titulo="Um cenário &quot;não coberto, com motivo&quot; bloqueia o portão de qualidade?" data-alterado="0"><header><h3>P1: Um cenário &quot;não coberto, com motivo&quot; bloqueia o portão de qualidade?</h3></header><div class="ibody"><p><strong>Recomendação:</strong> não bloqueia se o motivo é da lista fechada da matriz E2E; "a cobrir" bloqueia. Os motivos aparecem no relatório.</p><p class="small muted">Aprovar = seguir a recomendação. Para outra resposta, rejeite e escreva qual.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-P1" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-P1" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-P1" value="pendente"> Pendente</label></div><textarea id="f-P1" placeholder="Comentário"></textarea></div></section><section class="item" id="P2" data-key="PERGUNTA:P2" data-hash="e960f3472c54" data-tipo="pergunta" data-id="P2" data-titulo="Quem dá exceção e onde ela fica?" data-alterado="0"><header><h3>P2: Quem dá exceção e onde ela fica?</h3></header><div class="ibody"><p><strong>Recomendação:</strong> só o responsável, numa mensagem ou cartão dele. Fica numa DEC que diz o RF, o bloqueio e até quando vale, e é citada no PR.</p><p class="small muted">Aprovar = seguir a recomendação. Para outra resposta, rejeite e escreva qual.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-P2" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-P2" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-P2" value="pendente"> Pendente</label></div><textarea id="f-P2" placeholder="Comentário"></textarea></div></section><section class="item" id="P3" data-key="PERGUNTA:P3" data-hash="ecbb229c8f11" data-tipo="pergunta" data-id="P3" data-titulo="O portão de qualidade é por RF ou por capacidade?" data-alterado="0"><header><h3>P3: O portão de qualidade é por RF ou por capacidade?</h3></header><div class="ibody"><p><strong>Recomendação:</strong> por RF, com o relatório somando por capacidade e por módulo.</p><p class="small muted">Aprovar = seguir a recomendação. Para outra resposta, rejeite e escreva qual.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-P3" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-P3" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-P3" value="pendente"> Pendente</label></div><textarea id="f-P3" placeholder="Comentário"></textarea></div></section><section class="item" id="P4" data-key="PERGUNTA:P4" data-hash="45b77cd19d7d" data-tipo="pergunta" data-id="P4" data-titulo="Um PR que só corrige defeito em código já entregue precisa do portão de requisitos (`pronto`, regra 20 do `AGENTS.md`)?" data-alterado="0"><header><h3>P4: Um PR que só corrige defeito em código já entregue precisa do portão de requisitos (`pronto`, regra 20 do `AGENTS.md`)?</h3></header><div class="ibody"><p><strong>Recomendação:</strong> não, se a correção não muda o comportamento descrito no RF. Se muda o RF, a regra ou a tela, precisa.</p><p class="small muted">Aprovar = seguir a recomendação. Para outra resposta, rejeite e escreva qual.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-P4" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-P4" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-P4" value="pendente"> Pendente</label></div><textarea id="f-P4" placeholder="Comentário"></textarea></div></section><section class="item" id="P5" data-key="PERGUNTA:P5" data-hash="daa3fb8b1bf4" data-tipo="pergunta" data-id="P5" data-titulo="O E2E do PR precisa passar ou só ser executado e reportado?" data-alterado="0"><header><h3>P5: O E2E do PR precisa passar ou só ser executado e reportado?</h3></header><div class="ibody"><p><strong>Recomendação:</strong> precisa passar, salvo falha que já existia na <code>main</code>, reportada com evidência.</p><p class="small muted">Aprovar = seguir a recomendação. Para outra resposta, rejeite e escreva qual.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-P5" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-P5" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-P5" value="pendente"> Pendente</label></div><textarea id="f-P5" placeholder="Comentário"></textarea></div></section><h2>Decisões arquivadas que ainda são usadas</h2><p>A auditoria só aceita decisão que está valendo. Estas quatro foram arquivadas em 14/12, mas a configuração dos módulos 00 e 02 ainda depende delas. Não devolvi nenhuma: a escolha é sua.</p><section class="item" id="DEC-034" data-key="DECISAO:DEC-034" data-hash="8af6631deeff" data-tipo="decisao" data-id="DEC-034" data-titulo="Módulo 00: preferências do membro sem conexão ficam para depois" data-alterado="0"><header><h3>DEC-034: Módulo 00: preferências do membro sem conexão ficam para depois</h3></header><div class="ibody"><table><tr><th style="width:130px">O que ela diz</th><td>O RF-APP-DADOS-005 foi adiado até existir o endpoint de preferências do membro.</td></tr><tr><th>Por que foi arquivada</th><td>O módulo 00 foi informado como fechado em 14/12, e a decisão dizia valer até lá.</td></tr><tr><th>Efeito medido se voltar</th><td>O módulo 00 vai de 360 para 339 bloqueios no fechamento.</td></tr><tr><th>Recomendação</th><td><strong>Continuar arquivada. O endpoint já existe no serviço (ADR-0070), então o motivo do adiamento acabou. O requisito volta a ser cobrado, e hoje nenhum teste dos apps cita o RF.</strong></td></tr></table><p class="small muted">Aprovar = seguir a recomendação. Rejeitar = o contrário.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-DEC-034" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-DEC-034" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-DEC-034" value="pendente"> Pendente</label></div><textarea id="f-DEC-034" placeholder="Comentário"></textarea></div></section><section class="item" id="DEC-042" data-key="DECISAO:DEC-042" data-hash="28b02871bef4" data-tipo="decisao" data-id="DEC-042" data-titulo="Módulo 00: telas aceitas com diferença do protótipo e dois requisitos sem estado visual" data-alterado="0"><header><h3>DEC-042: Módulo 00: telas aceitas com diferença do protótipo e dois requisitos sem estado visual</h3></header><div class="ibody"><table><tr><th style="width:130px">O que ela diz</th><td>Aceita capturas abaixo de 95% listadas por você em dezembro e diz que RF-APP-NAV-003 e RF-APP-NAV-009 são provados só por testes.</td></tr><tr><th>Por que foi arquivada</th><td>Mesmo motivo da DEC-034. Mas o módulo está com 0 de 16 requisitos completos no portão de fechamento, então ainda não fechou.</td></tr><tr><th>Efeito medido se voltar</th><td>O módulo 00 vai de 360 para 354 bloqueios no fechamento.</td></tr><tr><th>Recomendação</th><td><strong>Voltar a valer até o módulo 00 passar no portão de qualidade.</strong></td></tr></table><p class="small muted">Aprovar = seguir a recomendação. Rejeitar = o contrário.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-DEC-042" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-DEC-042" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-DEC-042" value="pendente"> Pendente</label></div><textarea id="f-DEC-042" placeholder="Comentário"></textarea></div></section><section class="item" id="DEC-071" data-key="DECISAO:DEC-071" data-hash="7268c04ef830" data-tipo="decisao" data-id="DEC-071" data-titulo="Módulo 02: como o catálogo de alimentos foi implementado" data-alterado="0"><header><h3>DEC-071: Módulo 02: como o catálogo de alimentos foi implementado</h3></header><div class="ibody"><table><tr><th style="width:130px">O que ela diz</th><td>Regras do catálogo de alimentos (lista sem busca, conta das calorias, formulário único) e o que fica sem prova visual ou adiado.</td></tr><tr><th>Por que foi arquivada</th><td>Valia até o PR 67 entrar, e ele entrou. Mas a configuração da auditoria do módulo 02 continua apoiada nela.</td></tr><tr><th>Efeito medido se voltar</th><td>O módulo 02 vai de 1.846 para 1.831 bloqueios no fechamento.</td></tr><tr><th>Recomendação</th><td><strong>Voltar a valer como permanente, pelas regras do catálogo e pelas 21 diferenças visuais aceitas. Os 8 adiamentos dela saem da configuração: esperavam o diário alimentar, que já está nos três apps. Quem tira é a thread do módulo 02, depois de conferir.</strong></td></tr></table><p class="small muted">Aprovar = seguir a recomendação. Rejeitar = o contrário.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-DEC-071" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-DEC-071" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-DEC-071" value="pendente"> Pendente</label></div><textarea id="f-DEC-071" placeholder="Comentário"></textarea></div></section><section class="item" id="DEC-116" data-key="DECISAO:DEC-116" data-hash="eded1b1f3869" data-tipo="decisao" data-id="DEC-116" data-titulo="Módulo 02: carga inicial de alimentos adiada" data-alterado="0"><header><h3>DEC-116: Módulo 02: carga inicial de alimentos adiada</h3></header><div class="ibody"><table><tr><th style="width:130px">O que ela diz</th><td>Adiou o RF-ALI-ALIMENTO-017 até a carga de alimentos existir.</td></tr><tr><th>Por que foi arquivada</th><td>A carga foi informada como feita na main em 14/12, então o motivo do adiamento acabou.</td></tr><tr><th>Efeito medido se voltar</th><td>O módulo 02 vai de 1.846 para 1.834 bloqueios no fechamento.</td></tr><tr><th>Recomendação</th><td><strong>Continuar arquivada: o requisito volta a ser cobrado e a entrada sai da configuração do módulo 02, na thread dele.</strong></td></tr></table><p class="small muted">Aprovar = seguir a recomendação. Rejeitar = o contrário.</p></div><div class="decide"><div class="opts"><label class="opt"><input type="radio" name="d-DEC-116" value="aprovado"> Aprovar</label><label class="opt"><input type="radio" name="d-DEC-116" value="rejeitado"> Rejeitar</label><label class="opt"><input type="radio" name="d-DEC-116" value="pendente"> Pendente</label></div><textarea id="f-DEC-116" placeholder="Comentário"></textarea></div></section></div></div><script type="application/json" id="mfp-roteiro">"<script>window.__MFP_Q=%(q)s;window.__resources=window.__resources||{};\ndocument.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';\nif(h.charAt(0)==='#'||/^(mailto:|tel:|javascript:)/i.test(h))return;e.preventDefault();},true);\ndocument.addEventListener('DOMContentLoaded',function(){if(window.mfpLandingSize){window.mfpLandingSize.go=function(z){try{parent.postMessage({mfpSize:z},'*')}catch(_){}};}});\n<\/script>"</script><script>
+(function(){
+var cache={};
+function bytes(id){var b=atob(document.getElementById('mfp-'+id).textContent.trim());var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function texto(id){return new TextDecoder('utf-8').decode(bytes(id));}
+function blobUrl(id){if(cache[id])return cache[id];var el=document.getElementById('mfp-'+id);return cache[id]=URL.createObjectURL(new Blob([bytes(id)],{type:el.dataset.mime}));}
+var ROTEIRO=JSON.parse(document.getElementById('mfp-roteiro').textContent);
+// "</script" e "<!--" dentro de JS embutido fechariam o <script> ou o deixariam aberto (estado "escaped" do parser)
+function montar(id,q){var t=texto(id).replace(/\/\*MFP:(a\d+)\*\//g,function(_,a){return texto(a).replace(/<\/(script|style)/gi,'<\\/$1').replace(/<!--/g,'<\\!--');});
+  var r=ROTEIRO.split('%(q)s').join(JSON.stringify(q));var i=t.indexOf('<!--MFP_HEAD-->');return t.slice(0,i)+r+t.slice(i+15);}
+function parse(v){var m=/^mfp:proto:(a\d+)(\?[^#]*)?/.exec(v||'');return m?{id:m[1],q:m[2]||''}:null;}
+var d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'src');
+Object.defineProperty(HTMLIFrameElement.prototype,'src',{configurable:true,enumerable:true,
+  get:function(){return this.dataset.mfpProto||d.get.call(this);},
+  set:function(v){var p=parse(v);if(!p){d.set.call(this,v);return;}this.dataset.mfpProto=v;this.srcdoc=montar(p.id,p.q);}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-mfp-href]');if(!a)return;e.preventDefault();
+  var p=parse(a.dataset.mfpHref);var q=(p.q?p.q+'&':'?')+'inframe=1';
+  window.open(URL.createObjectURL(new Blob([montar(p.id,q)],{type:'text/html'})),'_blank');},true);
+window.addEventListener('message',function(e){var m=e.data||{};if(!m.mfpSize)return;
+  document.querySelectorAll('iframe').forEach(function(fr){if(fr.contentWindow!==e.source)return;var box=fr.closest('.ibody')||document;
+    var b=box.querySelector('button[data-size="'+m.mfpSize+'"]');if(b)b.click();});});
+function resolver(el){['src','poster'].forEach(function(at){var v=el.getAttribute('data-mfp-'+at);if(v){el.removeAttribute('data-mfp-'+at);el.setAttribute(at,blobUrl(v));}});
+  var ds=el.getAttribute('data-mfp-dsrc');if(ds){el.removeAttribute('data-mfp-dsrc');el.dataset.src=blobUrl(ds);}}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);resolver(x.target);}});},{rootMargin:'1200px'}):null;
+function iniciar(){document.querySelectorAll('[data-mfp-src],[data-mfp-poster]').forEach(function(el){io?io.observe(el):resolver(el);});
+  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-mfp-dsrc]');if(f)resolver(f);},true);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+</script><script type="application/json" id="meta">{"modulo": "portoes", "rodada": "2026-12-16-dois-portoes", "gerado_em": "2026-12-16T19:06:42Z", "revisor": "Guilherme"}</script><script>
+const META = JSON.parse(document.getElementById('meta').textContent);
+const KEY = 'mfp-revisao:' + META.modulo + ':' + META.rodada;
+const itens = [...document.querySelectorAll('section.item')];
+let st = {revisor: META.revisor || '', comentario_geral: '', itens: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = s; } catch (e) {}
+let semStorage = false;
+function salvar(){
+  st.salvo_em = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { semStorage = true; }
+  atualizar();
+}
+function aplicar(sec){
+  const k = sec.dataset.key, d = st.itens[k] || {};
+  const v = d.decisao || 'pendente';
+  sec.querySelectorAll('input[type=radio]').forEach(r => { r.checked = (r.value === v); r.closest('label').className = 'opt' + (r.checked && v !== 'pendente' ? ' sel-' + v : ''); });
+  sec.querySelector('textarea').value = d.feedback || '';
+  sec.classList.remove('dec-aprovado', 'dec-rejeitado');
+  if (v !== 'pendente') sec.classList.add('dec-' + v);
+  const dot = document.querySelector('nav.side a[href="#' + CSS.escape(sec.id) + '"] .d');
+  if (dot) dot.className = 'd ' + (v !== 'pendente' ? v : '');
+}
+itens.forEach(sec => {
+  sec.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].decisao = r.value; aplicar(sec); salvar();
+  }));
+  sec.querySelector('textarea').addEventListener('input', e => {
+    const k = sec.dataset.key; st.itens[k] = st.itens[k] || {}; st.itens[k].feedback = e.target.value; salvar();
+  });
+  aplicar(sec);
+});
+const rev = document.getElementById('revisor'); rev.value = st.revisor || ''; rev.addEventListener('input', e => { st.revisor = e.target.value; salvar(); });
+const cg = document.getElementById('comentario'); cg.value = st.comentario_geral || ''; cg.addEventListener('input', e => { st.comentario_geral = e.target.value; salvar(); });
+function atualizar(){
+  let a = 0, r = 0; itens.forEach(s => { const d = (st.itens[s.dataset.key] || {}).decisao; if (d === 'aprovado') a++; else if (d === 'rejeitado') r++; });
+  const t = itens.length;
+  document.getElementById('progtxt').textContent = `${a} aprovados · ${r} rejeitados · ${t - a - r} pendentes de ${t}`;
+  document.getElementById('pa').style.width = (100 * a / t) + '%'; document.getElementById('pr').style.width = (100 * r / t) + '%';
+  document.getElementById('salvo').textContent = semStorage ? 'este navegador não guarda as decisões: exporte antes de fechar' :
+    (st.salvo_em ? 'salvo no navegador ' + new Date(st.salvo_em).toLocaleTimeString() : '');
+}
+atualizar();
+function filtrar(){
+  const tipo = document.getElementById('ftipo').value, dec = document.getElementById('fdec').value, q = document.getElementById('fq').value.toLowerCase();
+  itens.forEach(s => {
+    const d = (st.itens[s.dataset.key] || {}).decisao || 'pendente';
+    const ok = (!tipo || s.dataset.tipo === tipo) && (!dec || d === dec || (dec === 'alterado' && s.dataset.alterado === '1')) && (!q || s.textContent.toLowerCase().includes(q));
+    s.classList.toggle('hide', !ok);
+  });
+}
+['ftipo','fdec'].forEach(id => document.getElementById(id).addEventListener('change', filtrar));
+document.getElementById('fq').addEventListener('input', filtrar);
+function exportar(){
+  const out = {formato: 'mfp-revisao/1', modulo: META.modulo, rodada: META.rodada, gerado_em: META.gerado_em, exportado_em: new Date().toISOString(),
+    revisor: st.revisor || '', comentario_geral: st.comentario_geral || '', itens: {}};
+  itens.forEach(s => { const d = st.itens[s.dataset.key]; if (d && ((d.decisao && d.decisao !== 'pendente') || (d.feedback || '').trim()))
+    out.itens[s.dataset.key] = {decisao: d.decisao || 'pendente', feedback: (d.feedback || '').trim(), hash: s.dataset.hash, tipo: s.dataset.tipo, id: s.dataset.id, titulo: s.dataset.titulo}; });
+  return out;
+}
+// Publicada como artefato (celular), o arquivo sai pelo `downloads` do visualizador; fora dele, pelo link.
+let salvarArquivo = null;
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { salvarArquivo = d; }, () => {});
+document.getElementById('bexp').addEventListener('click', async () => {
+  const json = JSON.stringify(exportar(), null, 2);
+  if (salvarArquivo) {
+    try { await salvarArquivo.save({filename: 'decisoes.json', data: json}); return; }
+    catch (e) { alert('O arquivo não foi salvo. Use "Copiar JSON" e cole a resposta.'); return; }
+  }
+  const blob = new Blob([json], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisoes.json'; a.click();
+});
+document.getElementById('bcopy').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(exportar(), null, 2)); alert('JSON das decisões copiado.');
+});
+document.getElementById('bimp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text());
+  st.revisor = j.revisor || st.revisor; st.comentario_geral = j.comentario_geral || st.comentario_geral;
+  Object.entries(j.itens || {}).forEach(([k, v]) => st.itens[k] = {decisao: v.decisao, feedback: v.feedback}); itens.forEach(aplicar); salvar();
+  rev.value = st.revisor; cg.value = st.comentario_geral;
+});
+document.getElementById('blimpar').addEventListener('click', () => { if (confirm('Apagar todas as decisões desta rodada salvas no navegador?')) { st = {revisor: st.revisor, comentario_geral: '', itens: {}}; itens.forEach(aplicar); salvar(); cg.value=''; }});
+
+const comSize = (url, fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return url;
+  return url + (url.indexOf('?') < 0 ? '?' : '&') + 'size=' + (box.dataset.size || 'compact'); };
+const ajustar = (fr) => { const box = fr.parentElement; if (!box.classList.contains('proto')) return;
+  const w = +(box.dataset.w || 390), h = +(box.dataset.h || 844) + 260, sc = Math.min(1, box.clientWidth / w);
+  fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + sc + ')'; box.style.height = (h * sc) + 'px'; };
+document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'); fr.src = comSize(b.dataset.src, fr); fr.dataset.cur = b.dataset.src;
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('[data-size]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+  const fr = b.closest('.ibody').querySelector('iframe'), box = fr.parentElement;
+  box.dataset.size = b.dataset.size; box.dataset.w = b.dataset.w; box.dataset.h = b.dataset.h;
+  fr.src = comSize(fr.dataset.cur || fr.dataset.base, fr); ajustar(fr);
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+}); });
+function abrirAlvo(){ const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+  if (el){ const d = el.closest('details'); if (d && !d.open){ d.open = true; el.scrollIntoView(); } } }
+window.addEventListener('hashchange', abrirAlvo); abrirAlvo();
+window.addEventListener('resize', () => document.querySelectorAll('.frame.proto iframe').forEach(ajustar));
+document.querySelectorAll('details.lazy').forEach(d => d.addEventListener('toggle', () => {
+  const fr = d.querySelector('iframe'); if (d.open && fr && !fr.src) { fr.src = fr.dataset.src; ajustar(fr); }
+}));
+// details que já vêm abertos: o "toggle" do parser pode disparar antes deste script
+document.querySelectorAll('details.lazy[open]').forEach(d => d.dispatchEvent(new Event('toggle')));
+
+document.getElementById('bcopy').addEventListener('click',e=>{const b=e.currentTarget;b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar JSON'},2000)});
+</script></body></html>
