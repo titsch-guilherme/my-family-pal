@@ -11,4 +11,5 @@ export type {
 export { createFetchHttpClient, buildUrl, type FetchHttpClientOptions } from './fetch-http-client.ts';
 export { HttpError, isHttpError, isProblemDetails, type HttpErrorKind, type HttpErrorInit } from './http-error.ts';
 export { command, query, type CommandCall, type QueryCall } from './cqrs.ts';
+export { readUntilProjected } from './read-until-projected.ts';
 export { createCorrelationId, createTraceparent, newIdempotencyKey, defaultRequestIds, TRACEPARENT_PATTERN } from './ids.ts';
