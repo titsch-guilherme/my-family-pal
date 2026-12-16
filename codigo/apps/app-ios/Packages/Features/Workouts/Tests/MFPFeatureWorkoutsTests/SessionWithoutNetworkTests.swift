@@ -39,7 +39,7 @@ import Testing
         _ = await starting.value
     }
 
-    @Test("[RF-SAU-EXECUCAO-005] C01 Trocar só hoje, sem esperar o histórico")
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora, sem esperar o histórico")
     func swapsBeforeHistory() async throws {
         let w = await World()
         let (model, flow, i) = try await opened(w)
@@ -94,7 +94,7 @@ import Testing
         #expect(flow.session?.rest == nil)
     }
 
-    @Test("[RF-SAU-EXECUCAO-003] C01 Valores sugeridos chegam com o histórico, sem apagar o que foi feito")
+    @Test("[RF-SAU-EXECUCAO-002] C01 Valores sugeridos: chegam com o histórico, sem apagar o que foi feito")
     func historyFillsSession() async throws {
         let w = await World()
         let expected = try await w.start("w-pull1")
