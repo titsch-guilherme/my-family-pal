@@ -118,26 +118,53 @@ class FaltaDaDecisaoTest(unittest.TestCase):
 
 
 class EstadoDoModuloTest(unittest.TestCase):
-    """O que é do módulo inteiro só bloqueia o PR que toca algum RF dele (DEC-478)."""
+    """Sem RF tocado, só bloqueia o que o próprio PR muda no módulo; a dívida de antes vira aviso (DEC-478)."""
 
-    def estado(self, tocados, mudou_config=False):
-        return ad.estado_do_modulo("04-x", ["config.json: erro"], ["TEXTO:a.b"], tocados, mudou_config)
+    def estado(self, tocados=(), mudou_config=False, do_pr=()):
+        return ad.estado_do_modulo("04-x", ["config.json: erro"], ["TELA:A", "TEXTO:a.b"], list(tocados), mudou_config, set(do_pr))
 
-    def test_without_touched_rf_the_module_debt_is_only_a_warning(self):
-        bloqueios, avisos = self.estado([])
+    def test_debt_older_than_the_pr_is_only_a_warning(self):
+        bloqueios, avisos = self.estado()
         self.assertEqual(bloqueios, [])
-        self.assertEqual(len(avisos), 2)
-        self.assertIn("TEXTO:a.b", avisos[1])
+        self.assertEqual(len(avisos), 3)
 
-    def test_with_a_touched_rf_it_still_blocks(self):
-        bloqueios, avisos = self.estado(["RF-X-Y-001"])
-        self.assertEqual(len(bloqueios), 2)
+    def test_a_stamped_item_changed_by_the_pr_blocks_and_the_others_warn(self):
+        bloqueios, avisos = self.estado(do_pr=["TEXTO:a.b"])
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("TEXTO:a.b", bloqueios[0])
+        self.assertEqual(len(avisos), 2)
+
+    def test_with_a_touched_rf_everything_blocks(self):
+        bloqueios, avisos = self.estado(tocados=["RF-X-Y-001"])
+        self.assertEqual(len(bloqueios), 3)
         self.assertEqual(avisos, [])
 
-    def test_a_config_changed_by_the_pr_still_blocks_without_touched_rf(self):
-        bloqueios, avisos = self.estado([], mudou_config=True)
-        self.assertEqual(bloqueios, ["config.json: erro"])
-        self.assertEqual(len(avisos), 1)
+    def test_a_config_changed_by_the_pr_blocks(self):
+        self.assertEqual(self.estado(mudou_config=True)[0], ["config.json: erro"])
+
+
+class ItensMudadosPeloPrTest(unittest.TestCase):
+    ITENS = ["DADOS", "ROTEIRO", "TELA:Chat", "TELA:Saiu", "TEXTO:a.b", "TEXTO:a.c", "TEXTO:a.novo"]
+
+    def mudados(self, alterados, textos_base=None):
+        textos = {"a.b": {"pt-BR": "Novo"}, "a.c": {"pt-BR": "Igual"}, "a.novo": {"pt-BR": "X"}}
+        base = textos if textos_base is None else textos_base
+        return ad.itens_mudados_pelo_pr("04-x", self.ITENS, set(alterados), {"Chat": "telas/Chat/p.html"}, "dados/04.json", base, textos)
+
+    def test_nothing_of_the_package_in_the_diff(self):
+        self.assertEqual(self.mudados(["outro.md", ad.CATALOGO_JSON]), set())
+
+    def test_only_the_texts_that_differ_from_the_base_count(self):
+        base = {"a.b": {"pt-BR": "Velho"}, "a.c": {"pt-BR": "Igual"}}
+        self.assertEqual(self.mudados([ad.CATALOGO_JSON], base), {"TEXTO:a.b", "TEXTO:a.novo"})
+
+    def test_files_of_screens_route_and_sample_data_count(self):
+        self.assertEqual(self.mudados(["telas/Chat/p.html", "telas/Saiu/p.html", "dados/04.json", f"{ad.pasta_mod('04-x')}/roteiro-de-captura.json"]),
+                         {"TELA:Chat", "TELA:Saiu", "DADOS", "ROTEIRO"})
+
+    def test_changing_the_stamp_or_the_config_counts_for_every_item(self):
+        for f in ("pacote.json", "config.json"):
+            self.assertEqual(self.mudados([f"{ad.pasta_mod('04-x')}/{f}"]), set(self.ITENS))
 
 
 class RfsCitadosTest(unittest.TestCase):
