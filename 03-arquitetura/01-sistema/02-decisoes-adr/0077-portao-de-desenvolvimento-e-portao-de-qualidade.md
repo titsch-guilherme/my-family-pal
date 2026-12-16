@@ -8,7 +8,7 @@ atualizado: 2026-12-16
 
 # ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito
 
-Proposta, sem efeito até a aprovação do responsável. Nada do que está aqui mudou o comportamento do `gate`.
+O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu (seção "Respostas do responsável"). O status continua `proposto` até a propagação confirmada. Nada do que está aqui mudou o comportamento do `gate`.
 
 ## Contexto
 
@@ -40,9 +40,10 @@ Dois portões, com perguntas diferentes:
 | Suítes | As dos componentes que o PR muda rodaram no código atual e passaram | Todas as suítes dos componentes do RF |
 | Testes do RF | O comportamento que o PR cria ou muda tem teste que cita o RF. Correção de defeito traz um teste que falhava antes | Cada caso da tabela de casos de teste tem teste passando na camada declarada, em cada plataforma |
 | Registro de validação | Nenhum registro fica quebrado ou a revalidar **por causa deste PR** | Registro sem erro, base fechada e execução em dev registrada |
+| Requisito | O portão de requisitos vale também para o PR que corrige defeito: a correção é planejada para atender o RF | RF aprovado |
 | Spec | O RF que o PR implementa tem spec do componente | Specs `implementada` em todos os componentes |
 | Capturas e aderência | Só das telas que o PR altera: captura nova, aderência de 95% ou exceção, sem divergência localizada | Todas as telas e estados do RF, com capturas atuais |
-| E2E | As jornadas existentes que passam pelo que mudou foram executadas, e o resultado está no PR | Cada cenário coberto, ou não coberto com motivo aceito |
+| E2E | As jornadas existentes que passam pelo que mudou foram executadas e passaram, salvo falha que já existia na `main`, reportada com evidência | Cada caso planejado para E2E coberto. O que o E2E não cobre sai do E2E na tabela de casos de teste e passa para a camada que o cobre; nenhum caso fica sem cobertura |
 | Repositório | Caixa preta (`ADR-0066`), `verificar_merge.py` e CI verdes | Não repete |
 | Decisões citadas | As entradas da `config.json` que o PR cria ou muda citam decisão vigente | Todas as entradas do módulo citam decisão vigente |
 
@@ -85,10 +86,19 @@ Zero em aderência não quer dizer que todas as telas estão aderentes: a captur
 - **Comparar o total de bloqueios do PR com o da `main` e só exigir que não suba.** É simples, mas aceita trocar um bloqueio por outro e obriga a rodar tudo duas vezes.
 - **Cobrar a qualidade só por módulo.** Adia a prova para o fim e deixa requisitos prontos presos aos que não estão.
 
-## Perguntas em aberto
+## Respostas do responsável
 
-1. **Um cenário "não coberto, com motivo" bloqueia o portão de qualidade?** Recomendação: não bloqueia se o motivo é da lista fechada da matriz E2E; "a cobrir" bloqueia. Os motivos aparecem no relatório.
-2. **Quem dá exceção e onde ela fica?** Recomendação: só o responsável, numa mensagem ou cartão dele. Fica numa DEC que diz o RF, o bloqueio e até quando vale, e é citada no PR.
-3. **O portão de qualidade é por RF ou por capacidade?** Recomendação: por RF, com o relatório somando por capacidade e por módulo.
-4. **Um PR que só corrige defeito em código já entregue precisa do portão de requisitos (`pronto`, regra 20 do `AGENTS.md`)?** Recomendação: não, se a correção não muda o comportamento descrito no RF. Se muda o RF, a regra ou a tela, precisa.
-5. **O E2E do PR precisa passar ou só ser executado e reportado?** Recomendação: precisa passar, salvo falha que já existia na `main`, reportada com evidência.
+Rodada de 2026-12-16. As frases entre aspas são dele.
+
+1. **Cenário que o E2E não cobre:** "Um cenario nao coberto deve mudar o teste case planejado para nao cobrir mais com E2E e definir qual camada cobre no lugar, nenhum test case fica com 0 de cobertura". A proposta de aceitar "não coberto, com motivo" foi recusada. A lista fechada de motivos da matriz E2E (`ADR-0066`, decisão 7) deixa de bastar: o caso muda de camada na tabela de casos de teste, e o portão de qualidade cobra o teste nessa camada.
+2. **Exceção:** só o responsável dá, numa mensagem ou cartão dele. Fica numa DEC que diz o RF, o bloqueio e até quando vale, e é citada no PR.
+3. **Unidade do portão de qualidade:** por RF, com o relatório somando por capacidade e por módulo.
+4. **PR que corrige defeito em código já entregue:** "uma vez que encosta no codigo é responsavel por ele, quando planejamento do defeito for feito, deve ser feito de forma a atender o RF". A proposta de dispensar o portão de requisitos (`pronto`, regra 20 do `AGENTS.md`) foi recusada.
+5. **E2E do PR:** precisa passar, salvo falha que já existia na `main`, reportada com evidência.
+
+## A esclarecer com o responsável
+
+1. "0 de cobertura" é contado por caso de teste ou por caso em cada plataforma? Exemplo: um caso coberto por E2E no Android e sem teste nenhum no iOS.
+2. O que fazer com o caso que não existe numa plataforma, como trocar de destino a partir de uma tela interna no celular?
+3. Na correção de defeito, o portão de requisitos cobra só os RFs tocados ou o módulo inteiro? O comando `pronto` de hoje só sabe cobrar o módulo inteiro.
+4. "Responsável por ele" inclui a dívida antiga do RF tocado? Se sim, muda a linha "Dívida antiga", que no PR aparece só como aviso.
