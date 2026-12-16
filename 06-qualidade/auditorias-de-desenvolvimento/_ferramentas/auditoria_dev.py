@@ -191,6 +191,8 @@ def cmd_testes(a) -> None:
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
+            if os.path.exists(arq):   # suíte que para antes de escrever o XML (pré-voo do rodar.sh) não herda o resultado anterior
+                os.remove(arq)
             if s.get("resultados"):   # resultados antigos não entram na execução nova
                 for velho in glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True):
                     os.remove(velho)

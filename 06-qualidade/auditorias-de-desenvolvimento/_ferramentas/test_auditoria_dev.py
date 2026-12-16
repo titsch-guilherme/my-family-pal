@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
@@ -202,6 +203,21 @@ class RfsCitadosTest(unittest.TestCase):
     def test_file_after_the_index_still_counts_and_removed_lines_do_not(self):
         d = self.diff(self.INDICE, f"+| {RF_A} |") + "\n" + self.diff("codigo/a.ts", f"+// {RF_B}", "-// RF-IDF-EXEMPLO-001")
         self.assertEqual(ad.rfs_citados(d), {RF_B})
+
+
+class TestesExecutarTest(unittest.TestCase):
+    def test_a_suite_that_stops_before_writing_its_result_does_not_keep_the_previous_one(self):
+        """`rodar.sh` exits before Maestro runs (no test key, simulator keyboard): an old green file must not pass the gate."""
+        xml = '<testsuites><testsuite><testcase name="ok"/></testsuite></testsuites>'
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), \
+                mock.patch.object(ad, "rr", SimpleNamespace(resolver_modulo=lambda m: m), create=True), \
+                mock.patch.object(ad, "sha_atual", return_value="abc"), mock.patch("builtins.print"):
+            resultado = Path(pasta, ad.pasta_mod("01-x"), ad.LOCAL, "testes", "app-ios__maestro.xml")
+            for comando, existe in ((f"echo '{xml}' > \"{{saida}}\"", True), ("exit 2", False)):
+                suite = {"componente": "app-ios", "nome": "maestro", "pasta": ".", "comando": comando}
+                with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
+                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None))
+                self.assertEqual(resultado.exists(), existe)
 
 
 if __name__ == "__main__":
