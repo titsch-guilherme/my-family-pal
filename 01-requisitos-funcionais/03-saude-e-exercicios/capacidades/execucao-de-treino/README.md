@@ -33,6 +33,8 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | pedido (2026-12-09; referência "End & Save Workout", lixeira) | aprovado |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; (decidido em 2026-12-09, SAU-P-24) | aprovado |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | derivado (contexto familiar); `RN-SAU-TREINO-002` | aprovado |
+| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | 1ª rodada de feedbacks (FB-EXE-02); DEC-528 | proposto |
+| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | proposto |
 
 ## Documentos
 
