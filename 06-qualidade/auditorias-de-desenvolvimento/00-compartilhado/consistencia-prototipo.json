@@ -1,11 +1,11 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "753234b5",
-  "base": "d500d25110967d9fdcd8cefcde2620f35842138e",
-  "gerado_em": "2026-12-14T07:46:10",
+  "sha": "8fd3d6bb3",
+  "base": "f21ecb0b26ba1e91e0f7c6cb608c19857da7574b",
+  "gerado_em": "2026-12-16T17:28:11",
   "telas": {
     "DadosEConexao": {
-      "hash": "9feec32fef256741",
+      "hash": "47d790d61f4d2635",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -36,7 +36,26 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "atualizando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "puxando": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "atualizado": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ]
+      }
     },
     "NavegacaoPrincipal": {
       "hash": "86cbe1e19befbb25",
@@ -71,15 +90,65 @@
         }
       },
       "mudou": {}
+    },
+    "TecladoEFolhas": {
+      "hash": "ba1e30eb159d1f73",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
     }
   },
-  "escopo": {},
+  "escopo": {
+    "DadosEConexao": {
+      "rfs": [
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-006"
+      ],
+      "capacidades": [
+        "dados-e-conexao"
+      ],
+      "telas_sem_mudanca": [
+        "NavegacaoPrincipal"
+      ]
+    }
+  },
   "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 2,
-    "celulas": 96,
-    "telas_mudadas": 0,
+    "telas": 3,
+    "celulas": 124,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 0,
     "aceitos": 0

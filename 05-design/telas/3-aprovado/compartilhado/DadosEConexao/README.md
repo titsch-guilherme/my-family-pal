@@ -5,7 +5,7 @@ modulo: compartilhado
 componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar, Skeleton]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 aprovado_em: 2026-12-14
 ---
 
@@ -47,3 +47,7 @@ RF-APP-DADOS-005 (preferências e trabalho em andamento sem conexão) não tem e
 ## Atualização de 2026-12-12
 
 Família leva o selo "1" na navegação, porque o convite da Ana expirou (RF-APP-NAV-006, DEC-036), como no app. Aguarda reaprovação.
+
+## Atualização de 2026-12-16 (auditoria do protótipo)
+
+- `atualizando`, `puxando` e `atualizado` passam a ter no protótipo o texto que o leitor de tela ouve ("Atualizando", "Atualizado"), que antes só estava descrito na tabela acima. O desenho não muda. Vai para reaprovação na próxima rodada.

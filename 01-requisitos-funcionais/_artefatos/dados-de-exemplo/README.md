@@ -2,11 +2,11 @@
 id: ART-DADOS-EXEMPLO
 status: aprovado
 titulo: Dados de exemplo canônicos
-modulos: [01-identidade-e-familia]
+modulos: [00-compartilhado, 01-identidade-e-familia]
 requisitos: []
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md]
 afeta: [05-design/telas, codigo/apps, codigo/e2e-mobile, codigo/ambiente-local]
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 aprovado_em: 2026-12-11   # revisão holística (01-identidade-e-familia)
 ---
 
@@ -55,6 +55,7 @@ Além do arquivo principal, cada módulo com telas tem um arquivo `<modulo>.json
 
 | Arquivo | Contrato | O que traz |
 |---|---|---|
+| [`00-compartilhado.json`](00-compartilhado.json) | `family` | Respostas de exemplo das telas compartilhadas (dados e conexão, navegação) e os nomes citados nos cenários do módulo 00. Incluído em 2026-12-16; aguarda reaprovação |
 | [`04-assistente-ia.json`](04-assistente-ia.json) | `agent` | Início do assistente por papel (5 casos), lista de conversas (2), ações do assistente (3) e **49 conversas gravadas** de `QRY-GetConversation`, uma por estado da tela. São a fonte dos protótipos do módulo (`05-design/_ferramentas/gerar_prototipos_assistente.py`) e das capturas das três plataformas. O campo `rascunhos` guarda textos digitados que a tela mostra sem enviar |
 
 As pessoas são as mesmas do arquivo principal (Guilherme, Marina, Lia, Pedro, Ana).

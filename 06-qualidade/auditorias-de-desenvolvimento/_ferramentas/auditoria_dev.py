@@ -1564,6 +1564,15 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
+def roteiro_cobrado(rid: str, tela: str, plat: str, regras: dict, adiadas) -> bool:
+    """O RF precisa de um item do roteiro nesta tela e plataforma? Não, se a tela é só de outra plataforma, se está
+    adiada, ou se o RF foi decidido como sem evidência visual (`sem_visual`: gesto, foco, ordem de leitura)."""
+    regra = regras["telas"].get(tela)
+    if regra and plat not in regra["plataformas"]:
+        return False
+    return tela not in adiadas and rid not in regras["sem_visual"]
+
+
 def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
     """Checagens de leitura do pré-voo: devolve os grupos de achados e as regras de cobrança."""
     rot = roteiro(mod).get("capturas", [])
@@ -1589,8 +1598,7 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
         # 1. O roteiro pede captura de cada tela do RF em cada plataforma de interface do RF?
         for t in telas:
             for p in plats:
-                regra = regras["telas"].get(t)
-                if (regra and p not in regra["plataformas"]) or t in adiadas:
+                if not roteiro_cobrado(rid, t, p, regras, adiadas):
                     continue
                 itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
                          and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]

@@ -47,6 +47,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-14 | `ba6782b0` | Local (Vitest) | passou | branch `claude/lote2-carga-alimentos` (PR da carga de alimentos, primeiro PR do lote 2) |
 | E2 | 2026-12-15 | `9480a821` | Local (Vitest) | passou | PR 241: índice trocado por MiniSearch (ADR-0075); `query-side/tests/rf-ali-alimento-017.test.ts` e `busca-relevancia.test.ts`, 121 testes do query-side passaram |
+| E3 | 2026-12-14 | `157f42c0` | dev | passou | Carga aplicada no deploy (C03): versão `2026-12-14.1`, 8.157 itens gravados, 0 conflitos, às 22:33 UTC; lido no registro `META#load` da tabela de escrita (FB-CAR-01) |
+| E4 | 2026-12-15 | `135f4976` | prod | passou | Carga aplicada no deploy (C03): versão `2026-12-14.1`, 8.157 itens gravados, 0 conflitos, às 00:28 UTC; log da função de carga, [deploy-prod 49428211995](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49428211995) |
+| E5 | 2026-12-15 | `7264bfb2` | prod | passou | Deploy com a mesma versão (C04): `already-applied`, nada regravado, às 20:23 UTC; log da função de carga, [deploy-prod 49637119378](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49637119378) |
 
 ## 3. RNF verificados junto
 

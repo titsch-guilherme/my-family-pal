@@ -1,0 +1,14 @@
+---
+status: ativo
+---
+# 2026-12-16: Módulo 00, feedbacks da primeira rodada
+
+- Pedido: [prompt](../../98-prompt/2026-12-16-002-modulo-00-primeira-rodada.md). Nenhum código de app foi escrito.
+- **Rodada r13** do 00 gerada e aguardando o responsável: capacidade nova `teclado-e-folhas` (`RF-APP-TELA-001` e `-002`, `RNF-USAB-013`, tela `TecladoEFolhas`), tabela de esqueleto por tela, componentes Sheet, ActionDock e Skeleton, ADR-0078, ADR-0079 e ADR-0080 propostos, perguntas `APP-P-11` a `APP-P-16`.
+- **`pronto 00`**: de 20 bloqueios para os que dependem da aprovação da r13, mais a geração das specs, que vem depois dela. Nenhuma `DEC-57x` foi usada ainda: as respostas da r13 é que viram decisão.
+- **Efeito nos outros módulos:** Sheet, ActionDock e Skeleton são usados por todos. Enquanto a r13 não for aprovada, esta branch não pode entrar na `main`, porque deixaria os RFs dos outros módulos como não prontos.
+- **`FB-CAR-01`**: carga de alimentos confirmada em `dev` (14/12) e `prod` (15/12), 8.157 itens, sem conflito; registrado na validação do `RF-ALI-ALIMENTO-017`. A leitura da tabela de produção é negada pelo KMS para o papel de leitura; a prova veio do log da função de carga.
+- **`FB-DAD-02`**: a implementação da ADR-0078 depende da medição do atraso (`PQ-343`).
+- **Não confirmado:** a causa exata de a folha do Android não fechar ao arrastar. O primeiro passo da implementação é reproduzir com um teste de gesto.
+- Ferramentas: `auditoria_dev.py` não cobra roteiro de RF sem evidência visual; `revisao_requisitos.py` abre a página de comparação das propostas dentro da pergunta e do ADR.
+- **Próximo passo:** registrar o `decisoes.json` da r13, propagar com o ok do responsável, gerar e carimbar as specs, e começar pelo web.

@@ -20,6 +20,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Revisão de PR (2026-12-16, `DEC-600`):** cada PR é revisado numa thread nova com a skill `/revisar-pr`, e o log entra no próprio PR, em `08-governanca/atas-e-decisoes/revisoes-de-pr/`. Log: `logs/2026-12-16-skill-de-revisao-de-pr.md`.
 
+- **Módulo 00, primeira rodada de feedbacks (2026-12-16):** rodada r13 aguardando decisão (teclado e folhas, esqueleto por tela, tema escuro, logo sem o F, ADR-0078 a ADR-0080). Sem código até a aprovação e o `pronto`. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
+
 ## Decisões vigentes do responsável
 
 | Tema | Decisão | Desde |

@@ -5,7 +5,7 @@ modulo: compartilhado
 componentes: [TabBar, NavigationRail, TopBar, IconButton, ListItem, Avatar, Badge, SegmentedControl, Sheet, Button, ActionDock, Snackbar, Checkbox]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 aprovado_em: 2026-12-11
 ---
 
@@ -19,7 +19,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 |---|---|
 | Estados (`?state=`) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `personalizarAtalhos`, `atalhosLimite`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` |
 | Tamanhos de tela | `compact` (TabBar), `medium` e `expanded` (NavigationRail), `large` (gaveta com todos os destinos, sem "Mais") |
-| Requisitos | RF-APP-NAV-001 a RF-APP-NAV-010; RF-INI-ATALHO-002, RF-INI-ATALHO-003 (Atalhos no Início, `DEC-310`) |
+| Requisitos | RF-APP-NAV-001 a RF-APP-NAV-010; RF-APP-DADOS-005 (estado `salvo`); RF-INI-ATALHO-002, RF-INI-ATALHO-003 (Atalhos no Início, `DEC-310`) |
 | Componentes do design system | [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
 
 ## Estado por requisito
@@ -34,7 +34,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 | `comMais`, `maisAberto` | Sete destinos (Calendário e Tarefas só como exemplo): barra com quatro + "Mais", "Mais" atual com o Calendário aberto por ele; a folha lista os outros e "Personalizar navegação"; a gaveta (`large`) lista os sete | RF-APP-NAV-010 |
 | `personalizar`, `personalizarAlterada` | Ordem com Início fixo em primeiro, mover para cima e para baixo (acessível) e arrastar; "Salvar" e "Restaurar padrão" só com a ordem mudada | RF-APP-NAV-010 |
 | `personalizarAtalhos`, `atalhosLimite` | Seção "Atalhos no Início" ("Até 4 atalhos") depois da ordem dos destinos: uma caixa de seleção por seção (Cardápio, Diário, Receitas, Alimentos; Treinos, Objetivos, Medidas) e por destino (Assistente, Família); Receitas e Medidas marcados; com quatro marcados, as outras opções ficam indisponíveis. A ordem no Início é a ordem em que foram marcados | RF-INI-ATALHO-002 |
-| `restaurar`, `salvo` | Confirmação de restaurar ("…e os atalhos do Início voltam ao padrão") e Snackbar "Ordem da navegação salva" | RF-APP-NAV-010, RF-INI-ATALHO-003 |
+| `restaurar`, `salvo` | Confirmação de restaurar ("…e os atalhos do Início voltam ao padrão") e Snackbar "Ordem da navegação salva", igual com e sem conexão (a ordem é enviada quando a conexão volta) | RF-APP-NAV-010, RF-APP-DADOS-005, RF-INI-ATALHO-003 |
 | `perfilPreferencias` | "Seu perfil" (PerfilAdulto, `proprioUltimoAdmin`) com a entrada "Personalizar navegação" depois das ações da conta (APP-P-07) | RF-APP-NAV-010 |
 | `dependente` | A Lia vê os mesmos cinco destinos; em Família, só os nomes dos membros e nenhuma ação (RF-IDF-MEMBRO-005), com o mesmo conteúdo do estado `familia` do InicioDependente: texto de apoio, papel de cada adulto, sem convites pendentes e o Badge só na linha dela | RF-APP-NAV-008 |
 
@@ -67,3 +67,7 @@ A navegação não mudou. Aguarda reaprovação.
 - "Salvar" e "Restaurar padrão" ficam ativos também quando só os atalhos mudaram.
 
 A tela fica em `3-aprovado` porque os três apps já comparam a navegação com este caminho; a mudança vai para reaprovação na rodada r03 do `07-inicio`.
+
+## Atualização de 2026-12-16 (RF-APP-DADOS-005)
+
+A tela passa a citar RF-APP-DADOS-005, que não tinha tela: a ordem salva sem conexão é o estado `salvo` (antes só o README de DadosEConexao dizia isso). O protótipo não muda. Vai para reaprovação na próxima rodada.

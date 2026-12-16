@@ -3,7 +3,7 @@ id: REV-APP
 status: ativo
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/00-compartilhado, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Revisões — 00-compartilhado (`00-compartilhado`)
@@ -16,28 +16,38 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T18:40:08. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-16T17:30:53. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-16)
 
-**15 de 16 RFs prontos para desenvolvimento (93.8%)**; 1 artefatos bloqueando.
+**0 de 18 RFs prontos para desenvolvimento (0.0%)**; 14 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 16 | 16 | 0 |
-| Pergunta em aberto | 10 | 3 | 0 |
-| ADR | 6 | 6 | 0 |
-| Componente | 16 | 16 | 0 |
-| Tela | 2 | 2 | 0 |
+| Requisito | 18 | 16 | 0 |
+| Pergunta em aberto | 16 | 3 | 0 |
+| ADR | 9 | 6 | 0 |
+| Componente | 19 | 16 | 0 |
+| Tela | 3 | 0 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (1 RF)
+- Componente ActionDock — alterado depois da aprovação (18 RF)
+- Componente Sheet — alterado depois da aprovação (13 RF)
+- Tela NavegacaoPrincipal — alterada depois da aprovação (11 RF)
+- Componente Skeleton — alterado depois da aprovação (5 RF)
+- Tela DadosEConexao — alterada depois da aprovação (5 RF)
+- Aprovação dos RFs da capacidade teclado-e-folhas — não aprovados (2 RF)
+- Aprovação dos casos de teste da capacidade teclado-e-folhas — não aprovados (2 RF)
+- Tela TecladoEFolhas — em revisão (2 RF)
+- APP-P-11 — Com o teclado aberto no treino, o que acontece com o painel de descanso? — a confirmar (1 RF)
+- APP-P-12 — Fechar uma folha com algo digitado e não salvo deve perguntar antes? — a confirmar (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-16 | 0 / 18 | 0.0% | 14 | [2026-12-16-auditoria.html](auditorias/2026-12-16-auditoria.html) |
 | 2026-12-14 | 14 / 15 | 93.3% | 1 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-10 | 0 / 15 | 0.0% | 4 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
@@ -45,6 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-16-r13](revisoes/2026-12-16-r13/) | 2026-12-16 | — | — | — | — | — |
 | [2026-12-14-r12](revisoes/2026-12-14-r12/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |
 | [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |

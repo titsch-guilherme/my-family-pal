@@ -3,7 +3,7 @@ id: DS-COMP-SHEET
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/adaptatividade, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, web-admin-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-16
 aprovado_em: 2026-12-08
 ---
 
@@ -35,7 +35,7 @@ Folha inferior                         Dialog
 
 1. **Véu:** `mfp-scrim` (48 % no claro, 64 % no escuro). Cobre a janela inteira, TopBar e navegação incluídas (como o `ModalBottomSheet` do Android e a `.sheet` do iOS); só a folha ou o Dialog ficam acima dele. Tocar no véu fecha a folha; **não** fecha Dialog de ação destrutiva.
 2. **Contêiner:** `bg-surface-raised`, `shadow-overlay`; folha com cantos superiores `radius-2xl`, Dialog com `radius-2xl` em volta.
-3. **Alça** (`mfp-sheet__handle`): só na folha inferior arrastável; decorativa.
+3. **Alça** (`mfp-sheet__handle`): só na folha inferior arrastável; decorativa. No Android é a alça padrão do Material 3 (`BottomSheetDefaults.DragHandle()`), com a área de toque dela, não um desenho próprio.
 4. **Cabeçalho:** título `h3` + [IconButton](../IconButton/README.md) fechar.
 5. **Corpo** e **ações**: na folha, ações empilhadas; no Dialog, alinhadas à direita, confirmatória por último.
 
@@ -58,6 +58,16 @@ Folha inferior                         Dialog
 | Desativado | Não se aplica. A ação confirmatória pode ficar desativada até o formulário ser válido | — |
 | Carregando | A ação confirmatória mostra spinner (`aria-busy`); a folha não fecha até a resposta | — |
 | Erro | Erro de campo no [Field](../Field/README.md); erro de envio num [Banner](../Banner/README.md) `--danger` dentro da folha. Não feche a folha em caso de erro | `role="alert"` |
+
+## Arrastar e teclado
+
+Regras: `RN-APP-TELA-004` a `-007` (RF-APP-TELA-002), atualizadas em 2026-12-16 (`FB-PLT-01`, `FB-PLT-02`); aguardam reaprovação.
+
+- **Arrastar:** a folha inferior acompanha o dedo a partir da alça, do cabeçalho e do conteúdo no topo; o gesto, os limites e a animação são os do sistema. Conteúdo mais alto que a folha rola por dentro e passa o gesto para a folha quando chega ao topo.
+- **Não fecha** só enquanto a ação está sendo enviada. O estado da folha é um só enquanto ela está aberta: recriá-lo a cada redesenho interrompe o gesto.
+- **Teclado:** a folha inteira sobe; campo e ações ficam acima do teclado, e as ações não rolam com o conteúdo.
+- **Uma folha só:** nenhuma tela desenha a própria folha; todas usam este componente.
+- **Teste obrigatório por plataforma:** arrastar para fechar, soltar antes do ponto, conteúdo rolado e campo com teclado.
 
 ## Tokens usados
 
@@ -82,7 +92,7 @@ Folha inferior                         Dialog
 
 | Variante | Jetpack Compose (Material 3) | SwiftUI (iOS 26) | React (web) |
 |---|---|---|---|
-| Folha inferior | `ModalBottomSheet(containerColor = MfpColors.bgSurfaceRaised, scrimColor = MfpColors.scrim, dragHandle = { BottomSheetDefaults.DragHandle() })` | `.sheet(isPresented:) { ... }.presentationDetents([.medium, .large]).presentationDragIndicator(.visible)`; o iOS 26 aplica Liquid Glass nas alturas parciais | `<Sheet>` sobre `Modal`/`Dialog` do React Aria (foco preso, `Esc`) → `.mfp-sheet` |
+| Folha inferior | `ModalBottomSheet(containerColor = MfpColors.bgSurfaceRaised, scrimColor = MfpColors.scrim, dragHandle = { BottomSheetDefaults.DragHandle() })`, com `sheetGesturesEnabled` ligado, conteúdo em `verticalScroll` e recuo do teclado (`imePadding`) aplicado uma vez, na folha | `.sheet(isPresented:) { ... }.presentationDetents([.medium, .large]).presentationDragIndicator(.visible)`; o iOS 26 aplica Liquid Glass nas alturas parciais | `<Sheet>` sobre `Modal`/`Dialog` do React Aria (foco preso, `Esc`) → `.mfp-sheet`; arrastar por eventos de ponteiro em tela de toque; altura e posição pela `visualViewport` |
 | Folha lateral / painel | Painel extra do `SupportingPaneScaffold` ou `Dialog` com largura `size-dialog-max` | No iPad (largura regular) o `.sheet` vira folha de formulário; use `.presentationSizing(.form)` | `.mfp-sheet--side` |
 | Dialog | `AlertDialog(containerColor = MfpColors.bgSurfaceRaised, confirmButton = { ... }, dismissButton = { ... })` | `.alert(...)` ou `.confirmationDialog(...)` com `Button("Remover", role: .destructive)` | `<AlertDialog>` (React Aria `role="alertdialog"`) → `.mfp-dialog` |
 | Share nativo (não é Sheet) | `Intent.createChooser(Intent(ACTION_SEND))` | `ShareLink(item:)` / `UIActivityViewController` | `navigator.share()` com fallback de copiar link |

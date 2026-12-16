@@ -1,0 +1,175 @@
+{
+ "$comment": "Synthetic data only. The example family of the DadosEConexao and NavegacaoPrincipal prototypes, in the shape of the family contract.",
+ "contrato": "family",
+ "data_de_referencia": "2026-12-12",
+ "familia": "familia-guilherme",
+ "destinos_de_exemplo": [
+  "Calendário",
+  "Tarefas"
+ ],
+ "respostas": {
+  "GetFamily": [
+   {
+    "caso": "padrao",
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "familyId": "familia-guilherme",
+     "name": "Família de Guilherme",
+     "adminMemberIds": [
+      "m-guilherme"
+     ],
+     "activeMemberCount": 3
+    }
+   }
+  ],
+  "ListFamilyMembers": [
+   {
+    "caso": "guardado",
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "memberId": "m-guilherme",
+       "displayName": "Guilherme",
+       "kind": "adult",
+       "role": "admin",
+       "status": "active",
+       "hasLinkedAccount": true
+      },
+      {
+       "memberId": "m-marina1",
+       "displayName": "Marina",
+       "kind": "adult",
+       "role": "member",
+       "status": "active",
+       "hasLinkedAccount": true
+      },
+      {
+       "memberId": "m-pedro",
+       "displayName": "Pedro",
+       "kind": "adult",
+       "role": "member",
+       "status": "pending",
+       "hasLinkedAccount": false
+      },
+      {
+       "memberId": "m-ana",
+       "displayName": "Ana",
+       "kind": "adult",
+       "role": "member",
+       "status": "pending",
+       "hasLinkedAccount": false
+      },
+      {
+       "memberId": "m-lia",
+       "displayName": "Lia",
+       "kind": "dependent",
+       "role": null,
+       "status": "active",
+       "hasLinkedAccount": false,
+       "isGuardianOf": true
+      }
+     ],
+     "nextToken": null
+    }
+   },
+   {
+    "caso": "voltouDaCriacao",
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "memberId": "m-guilherme",
+       "displayName": "Guilherme",
+       "kind": "adult",
+       "role": "admin",
+       "status": "active",
+       "hasLinkedAccount": true
+      },
+      {
+       "memberId": "m-bia",
+       "displayName": "Bia",
+       "kind": "adult",
+       "role": "member",
+       "status": "pending",
+       "hasLinkedAccount": false
+      },
+      {
+       "memberId": "m-marina1",
+       "displayName": "Marina",
+       "kind": "adult",
+       "role": "member",
+       "status": "active",
+       "hasLinkedAccount": true
+      },
+      {
+       "memberId": "m-pedro",
+       "displayName": "Pedro",
+       "kind": "adult",
+       "role": "member",
+       "status": "pending",
+       "hasLinkedAccount": false
+      },
+      {
+       "memberId": "m-ana",
+       "displayName": "Ana",
+       "kind": "adult",
+       "role": "member",
+       "status": "pending",
+       "hasLinkedAccount": false
+      },
+      {
+       "memberId": "m-lia",
+       "displayName": "Lia",
+       "kind": "dependent",
+       "role": null,
+       "status": "active",
+       "hasLinkedAccount": false,
+       "isGuardianOf": true
+      }
+     ],
+     "nextToken": null
+    }
+   }
+  ],
+  "GetMemberProfile": [
+   {
+    "caso": "perfilPreferencias",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "m-guilherme"
+    },
+    "result": {
+     "memberId": "m-guilherme",
+     "displayName": "Guilherme",
+     "kind": "adult",
+     "role": "admin",
+     "status": "active",
+     "hasLinkedAccount": true,
+     "email": "guilherme@example.test"
+    }
+   },
+   {
+    "caso": "telaInterna",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "m-marina1"
+    },
+    "result": {
+     "memberId": "m-marina1",
+     "displayName": "Marina",
+     "kind": "adult",
+     "role": "member",
+     "status": "active",
+     "hasLinkedAccount": true
+    }
+   }
+  ]
+ }
+}

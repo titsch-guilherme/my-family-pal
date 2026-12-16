@@ -1,0 +1,87 @@
+{
+  "modulo": "00-compartilhado",
+  "sha": "8fd3d6bb3",
+  "data": "2026-12-16T17:30:54",
+  "pronto": false,
+  "bloqueios": 4,
+  "secoes": [
+    {
+      "chave": "requisitos",
+      "titulo": "Requisitos aprovados e sem mudança depois",
+      "bloqueios": [
+        "18 RF(s) não prontos: RF-APP-DADOS-001, RF-APP-DADOS-002, RF-APP-DADOS-003, RF-APP-DADOS-004, RF-APP-DADOS-005, RF-APP-DADOS-006, RF-APP-NAV-001, RF-APP-NAV-002…",
+        "8 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): MOD-APP, CAP-APP-DADOS, ART-DADOS-EXEMPLO, compartilhado/DadosEConexao, compartilhado/NavegacaoPrincipal, ActionDock, Sheet, Skeleton"
+      ],
+      "avisos": [],
+      "resumo": "0 de 18 RFs prontos"
+    },
+    {
+      "chave": "prototipo",
+      "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
+      "bloqueios": [
+        "NavegacaoPrincipal [estado] desenha o mesmo que `padrao`: o protótipo não trata esse estado? (1×, ex.: selo@compact)"
+      ],
+      "avisos": [],
+      "resumo": "124 renderizações em 3 telas"
+    },
+    {
+      "chave": "consistencia",
+      "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "124 células em 3 telas"
+    },
+    {
+      "chave": "textos",
+      "titulo": "Catálogo de textos completo",
+      "bloqueios": [],
+      "avisos": [
+        "RF-APP-DADOS-004: \"Aprovar cardápio\" não aparece em nenhum protótipo do módulo (telas do RF: DadosEConexao)",
+        "RF-APP-DADOS-006: \"Correr 5 km\" não aparece em nenhum protótipo do módulo (telas do RF: DadosEConexao)",
+        "RF-APP-DADOS-006: \"Novo objetivo\" não aparece em nenhum protótipo do módulo (telas do RF: DadosEConexao)",
+        "RF-APP-NAV-006: \"Família, 1 convite falhou\" não aparece em nenhum protótipo do módulo (telas do RF: NavegacaoPrincipal)"
+      ],
+      "resumo": ""
+    },
+    {
+      "chave": "matriz",
+      "titulo": "Matriz cenário → estado → item do roteiro",
+      "bloqueios": [],
+      "avisos": [
+        "RF-APP-DADOS-005: cita regras ou requisitos de SAU (telas: NavegacaoPrincipal); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-APP-NAV-008: cita regras ou requisitos de IDF (telas: NavegacaoPrincipal); se a tela só fecha com esse módulo, registre um adiamento"
+      ],
+      "resumo": "86 de 86 cenários ligados a um estado"
+    },
+    {
+      "chave": "dados",
+      "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "3 de 0 consultas com resposta de exemplo"
+    },
+    {
+      "chave": "specs",
+      "titulo": "Specs geradas e verificadas",
+      "bloqueios": [
+        "`especificacao.py verificar` acusa erro: artilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/app-ios.md: spec faltando (rode `gerar 00-compartilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/web-app.md: spec faltando (rode `gerar 00-compartilhado`) 12 erro(s), 85 aviso(s)."
+      ],
+      "avisos": [],
+      "resumo": ""
+    },
+    {
+      "chave": "config",
+      "titulo": "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": ""
+    },
+    {
+      "chave": "divergencias",
+      "titulo": "Nenhuma divergência aberta",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": ""
+    }
+  ]
+}

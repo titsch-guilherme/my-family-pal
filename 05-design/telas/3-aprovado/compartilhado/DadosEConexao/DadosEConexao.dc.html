@@ -66,8 +66,9 @@
       </div>
 
       <main class="{{bodyClass}}"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
+        <sc-if value="{{announcement}}"><p class="mfp-visually-hidden" role="status">{{announcement}}</p></sc-if>
         <sc-if value="{{isPulling}}">
-          <div class="data-pull" role="status" aria-label="Atualizando"><span class="data-pull__puck"><span class="mfp-spinner" aria-hidden="true"></span></span></div>
+          <div class="data-pull" aria-hidden="true"><span class="data-pull__puck"><span class="mfp-spinner" aria-hidden="true"></span></span></div>
         </sc-if>
         <sc-if value="{{showOfflineBanner}}">
           <section class="mfp-banner mfp-banner--warning" role="status">
@@ -215,6 +216,8 @@ class Component extends DCLogic {
       showRefreshButton: wide,
       showProgress: state === 'atualizando' || state === 'voltouDaCriacao' || (isPulling && wide),
       progressLabel: isFirstLoad ? 'Carregando membros' : 'Atualizando',
+      // RF-APP-DADOS-002 C03: o que o leitor de tela ouve durante e depois da atualização
+      announcement: state === 'atualizado' ? 'Atualizado' : (state === 'atualizando' || isPulling ? 'Atualizando' : ''),
       isPulling: isPulling && !wide,
       isFirstLoad,
       hasList: !isFirstLoad,

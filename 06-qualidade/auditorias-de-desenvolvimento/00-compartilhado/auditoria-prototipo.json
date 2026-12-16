@@ -1,0 +1,123 @@
+{
+  "modulo": "00-compartilhado",
+  "sha": "8fd3d6bb3",
+  "gerado_em": "2026-12-16T22:30:36",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "DadosEConexao": {
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "47d790d61f4d2635",
+      "estados": [
+        "guardado",
+        "atualizando",
+        "primeiraVez",
+        "voltouDaCriacao",
+        "puxando",
+        "meioDaLista",
+        "atualizado",
+        "semConexao",
+        "puxarSemConexao",
+        "acaoIndisponivel"
+      ],
+      "renderizacoes": 40,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 30,
+        "dado": 5,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "NavegacaoPrincipal": {
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "86cbe1e19befbb25",
+      "estados": [
+        "padrao",
+        "selo",
+        "secoes",
+        "secoesAlimentacao",
+        "telaInterna",
+        "comMais",
+        "maisAberto",
+        "personalizar",
+        "personalizarAlterada",
+        "personalizarAtalhos",
+        "atalhosLimite",
+        "restaurar",
+        "salvo",
+        "perfilPreferencias",
+        "dependente"
+      ],
+      "renderizacoes": 60,
+      "achados": [
+        {
+          "checagem": "estado",
+          "detalhe": "desenha o mesmo que `padrao`: o protótipo não trata esse estado?",
+          "ocorrencias": 1,
+          "onde": [
+            "selo@compact"
+          ]
+        }
+      ],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 93,
+        "dado": 8,
+        "fora": 0
+      },
+      "bloqueios": 1
+    },
+    "TecladoEFolhas": {
+      "prototipo": "05-design/telas/2-em-revisao/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
+      "etapa": "2-em-revisao",
+      "hash": "ba1e30eb159d1f73",
+      "estados": [
+        "formulario",
+        "formularioTeclado",
+        "treinoTeclado",
+        "folha",
+        "folhaArrastando",
+        "folhaTeclado"
+      ],
+      "renderizacoes": 24,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 40,
+        "dado": 4,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 3,
+    "estados": 31,
+    "renderizacoes": 124,
+    "bloqueios": 1,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 1
+    },
+    "textos": {
+      "catalogo": 163,
+      "dado": 17,
+      "fora": 0
+    }
+  }
+}

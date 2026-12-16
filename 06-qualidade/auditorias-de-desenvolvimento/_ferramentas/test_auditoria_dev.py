@@ -117,5 +117,25 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertEqual(len(regras["erros"]), 1)
 
 
+class CaptureScriptChargeTest(unittest.TestCase):
+    """`pronto` asks for a capture item per RF, screen and platform, unless a decision waives it."""
+
+    RULES = {"telas": {"Wide": {"plataformas": ["web"]}}, "sem_visual": {"RF-APP-NAV-003": "DEC-042"}}
+
+    def charged(self, rid, screen="Nav", platform="and", deferred=()):
+        return ad.roteiro_cobrado(rid, screen, platform, self.RULES, deferred)
+
+    def test_a_requirement_with_a_screen_is_charged(self):
+        self.assertTrue(self.charged("RF-APP-NAV-001"))
+
+    def test_a_requirement_decided_as_not_visual_is_not_charged(self):
+        self.assertFalse(self.charged("RF-APP-NAV-003"))
+
+    def test_deferred_screen_and_other_platform_are_not_charged(self):
+        self.assertFalse(self.charged("RF-APP-NAV-001", deferred=("Nav",)))
+        self.assertFalse(self.charged("RF-APP-NAV-001", screen="Wide"))
+        self.assertTrue(self.charged("RF-APP-NAV-001", screen="Wide", platform="web"))
+
+
 if __name__ == "__main__":
     unittest.main()

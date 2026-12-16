@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teclado e folhas</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+/* Teclado do sistema: só o espaço que ele ocupa, sem letras (o desenho é do sistema) */
+.kb { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px 6px; align-content: start; flex: none; height: 291px; padding: 12px 6px 0; background: var(--mfp-bg-subtle); border-top: 1px solid var(--mfp-border-default); }
+.kb span { height: 42px; border-radius: 6px; background: var(--mfp-bg-surface); }
+.kb .kb-space { grid-column: 3 / 9; }
+.kb--num { grid-template-columns: repeat(3, 1fr); }
+.kb--num span { height: 46px; }
+.kf-field { border-color: var(--mfp-border-focus); outline: 2px solid var(--mfp-border-focus); outline-offset: 1px; display: flex; align-items: center; }
+.kf-scrim { position: absolute; inset: 0; z-index: 29; background: var(--mfp-scrim); }
+.kf-scrim--drag { opacity: .45; }
+.kf-sheet-wrap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-direction: column; }
+.kf-sheet-wrap .mfp-sheet { position: relative; width: 100%; }
+.kf-drag { transform: translateY(132px); }
+.kf-rest { grid-template-columns: 1fr auto; padding: 8px 16px; border-radius: 0; box-shadow: none; }
+.kf-rest .mfp-rest-timer__center { display: flex; align-items: baseline; gap: 12px; text-align: start; }
+.kf-rest .mfp-rest-timer__time { font-size: 24px; }
+.kf-rest .mfp-rest-timer__adjust { min-height: 44px; }
+.kf-options { list-style: none; margin: 0; padding: 0; }
+.kf-set { font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin: 0; }
+@container proto (min-width: 840px) {
+  .kf-sheet-wrap { left: auto; top: 0; width: 400px; }
+  .kf-sheet-wrap .mfp-sheet { flex: 1; min-height: 0; max-height: none; border-radius: var(--mfp-radius-2xl) 0 0 0; }
+  .kf-sheet-wrap .mfp-sheet__handle { display: none; }
+  .kf-sheet-wrap .kb { position: absolute; right: 0; bottom: 0; width: var(--proto-w); }
+  .kf-sheet-wrap .mfp-sheet:has(+ .kb) { margin-bottom: 291px; }
+  .kf-drag { transform: none; }
+  .kf-scrim--drag { opacity: 1; }
+}
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar">
+        <button type="button" class="mfp-icon-button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+      </header>
+      <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
+        <sc-if value="{{isForm}}">
+          <sc-if value="{{showIntro}}"><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p></sc-if>
+          <div class="mfp-field"><span class="mfp-field__label">Nome</span><div class="{{nameCls}}">{{nameValue}}</div><p class="mfp-field__help">Obrigatório. Até 60 caracteres.</p></div>
+        </sc-if>
+        <sc-if value="{{isWorkout}}">
+          <div class="mfp-set-table" role="table" aria-label="Séries de Pullover com halter"><div class="mfp-set-table__head" role="row"><span role="columnheader">Série</span><span role="columnheader">kg</span><span role="columnheader">Repetições</span><span role="columnheader"><span class="mfp-visually-hidden">Feita</span></span></div>
+            <div class="mfp-set-row mfp-set-row--done" role="row"><span class="mfp-set-row__index" role="cell">1</span><span class="mfp-set-row__value" role="cell">14</span><span class="mfp-set-row__value" role="cell">14</span><span role="cell"><span class="mfp-set-row__check" role="img" aria-label="Feita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span></div>
+            <div class="mfp-set-row mfp-set-row--done" role="row"><span class="mfp-set-row__index" role="cell">2</span><span class="mfp-set-row__value" role="cell">14</span><span class="mfp-set-row__value" role="cell">12</span><span role="cell"><span class="mfp-set-row__check" role="img" aria-label="Feita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span></div>
+            <div class="mfp-set-row mfp-set-row--current" role="row"><span class="mfp-set-row__index" role="cell">3</span><span class="mfp-set-row__value" role="cell"><span class="mfp-set-row__input kf-field">14</span></span><span class="mfp-set-row__value" role="cell"><span class="mfp-set-row__input" style="display:flex;align-items:center">12</span></span><span role="cell"><span class="mfp-set-row__check" role="img" aria-label="Registrar série 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{isList}}">
+          <ul class="mfp-list" aria-label="Membros da família"><sc-for list="{{members}}" as="m"><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__leading"><span class="{{m.avatar}}" aria-hidden="true">{{m.init}}</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">{{m.name}}</span><span class="mfp-list-item__meta">{{m.meta}}</span></span></a></li></sc-for></ul>
+        </sc-if>
+      </div></main>
+      <sc-if value="{{isWorkout}}"><section class="mfp-rest-timer kf-rest" role="timer" aria-live="off" aria-label="Descanso: faltam 58 segundos" style="--mfp-rest-value:.97"><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">00:58</p></div><button type="button" class="mfp-rest-timer__adjust" aria-label="Pular descanso">Pular</button></section></sc-if>
+      <sc-if value="{{showDock}}"><div class="mfp-action-dock" role="group" aria-label="Ação principal"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg">{{primary}}</button></div></sc-if>
+      <sc-if value="{{kbBelowScreen}}"><sc-if value="{{kbText}}"><div class="kb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="kb-space"></span></div></sc-if><sc-if value="{{kbNum}}"><div class="kb kb--num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></sc-if></sc-if>
+    </div>
+   </div>
+    <sc-if value="{{isSheet}}">
+      <div class="{{scrimCls}}"></div>
+      <div class="{{wrapCls}}">
+        <sc-if value="{{isRename}}"><section class="mfp-sheet" role="dialog" aria-modal="true" aria-label="Renomear a família"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title">Renomear a família</h2><button type="button" class="mfp-icon-button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div class="mfp-field"><span class="mfp-field__label">Nome da família</span><div class="mfp-field__input kf-field">Família de Guilherme</div></div><div class="mfp-sheet__actions"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg">Salvar</button></div></section></sc-if>
+        <sc-if value="{{isOptions}}"><section class="mfp-sheet" role="dialog" aria-modal="true" aria-label="Pedro"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title">Pedro</h2><button type="button" class="mfp-icon-button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><ul class="kf-options"><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Compartilhar de novo</span></span></a></li><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar nome</span></span></a></li><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Cancelar convite</span></span></a></li></ul></section></sc-if>
+        <sc-if value="{{kbInSheet}}"><sc-if value="{{kbText}}"><div class="kb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="kb-space"></span></div></sc-if><sc-if value="{{kbNum}}"><div class="kb kb--num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></sc-if></sc-if>
+      </div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const state = st.state || q.get('state') || 'formulario';
+    const defs = [
+      ['formulario', 'Formulário sem teclado: ação principal no rodapé'],
+      ['formularioTeclado', 'Teclado aberto: a ação sobe e o campo fica visível'],
+      ['treinoTeclado', 'Treino: campo da série, descanso em uma linha e ação acima do teclado'],
+      ['folha', 'Folha aberta'],
+      ['folhaArrastando', 'Folha sendo arrastada para fechar'],
+      ['folhaTeclado', 'Folha com campo: sobe inteira com o teclado']
+    ];
+    const tabs = [
+      { id: 'home', label: 'Início', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === (state === 'treinoTeclado' ? 'health' : 'family') ? 'page' : 'false',
+      // O convite da Ana expirou: Família leva o selo "1" (RF-APP-NAV-006, DEC-036), como no app
+      badge: t.id === 'family' && true ? '1' : '', badgeText: t.id === 'family' && true ? '1 convite falhou' : '' }));
+    const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
+    const members = [
+      { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador' },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro' },
+      { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando' },
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você' }
+    ];
+    const isForm = state === 'formulario' || state === 'formularioTeclado';
+    const isWorkout = state === 'treinoTeclado';
+    const isSheet = state.startsWith('folha');
+    const touch = size !== 'large'; // no computador não há teclado na tela
+    const typing = state === 'formularioTeclado';
+    return {
+      theme, themes, size, sizes, state, tabs, members,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: isWorkout ? 'APP-P-11' : '',
+      title: isForm ? 'Adicionar membro' : (isWorkout ? 'Pullover com halter' : 'Família'),
+      isForm, isWorkout, isSheet, isList: isSheet,
+      showIntro: !typing,
+      nameCls: 'mfp-field__input' + (typing ? ' kf-field' : ''), nameValue: typing ? 'Bia' : '',
+      showDock: isForm || isWorkout,
+      primary: isForm ? 'Adicionar membro' : 'Registrar série',
+      kbBelowScreen: touch && (typing || isWorkout),
+      kbText: typing || state === 'folhaTeclado', kbNum: isWorkout,
+      kbInSheet: touch && state === 'folhaTeclado',
+      isRename: state === 'folhaTeclado', isOptions: state === 'folha' || state === 'folhaArrastando',
+      scrimCls: 'kf-scrim' + (state === 'folhaArrastando' ? ' kf-scrim--drag' : ''),
+      wrapCls: 'kf-sheet-wrap' + (state === 'folhaArrastando' ? ' kf-drag' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

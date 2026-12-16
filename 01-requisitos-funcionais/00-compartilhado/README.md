@@ -3,7 +3,7 @@ id: MOD-APP
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md, 05-design/design-system/adaptatividade.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-16
 aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 ---
 
@@ -11,7 +11,7 @@ aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 
 ## Visão do módulo
 
-Requisitos **realmente genéricos**: valem para todos os módulos com tela no app (Android, iOS e `web-app`) e todo módulo precisa conhecê-los ao desenhar e implementar as próprias telas. A navegação principal é o primeiro: toda tela de todo módulo decide se mostra a barra, em que destino está e o que o "voltar" faz. O segundo é dados e conexão: toda tela com dados abre com o que está guardado, deixa puxar para atualizar e diz quando está sem conexão.
+Requisitos **realmente genéricos**: valem para todos os módulos com tela no app (Android, iOS e `web-app`) e todo módulo precisa conhecê-los ao desenhar e implementar as próprias telas. A navegação principal é o primeiro: toda tela de todo módulo decide se mostra a barra, em que destino está e o que o "voltar" faz. O segundo é dados e conexão: toda tela com dados abre com o que está guardado, deixa puxar para atualizar e diz quando está sem conexão. O terceiro é teclado e folhas: toda tela com campo mantém o campo e a ação principal à vista com o teclado aberto, e toda folha fecha ao ser arrastada.
 
 **Critério para entrar aqui:** o requisito afeta todos os módulos e não tem um dono de negócio. Uma tela ou área com conteúdo próprio, mesmo que reúna dados de vários módulos, é um módulo próprio, não entra aqui (ex.: o Início é o módulo [`07-inicio`](../07-inicio/README.md)).
 
@@ -21,7 +21,8 @@ Antes desta pasta, a navegação estava só no design (TabBar, NavigationRail, a
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Dados e conexão: abrir com o que está guardado, puxar para atualizar, sem conexão (ADR-0042) |
+| Dados e conexão: abrir com o que está guardado, puxar para atualizar, sem conexão (ADR-0042) | |
+| Teclado e folhas: campo e ação principal à vista, folha que fecha ao arrastar | O que cada formulário ou folha contém (vive no módulo dono) |
 | Navegação principal: destinos, ordem configurável com "Mais", forma adaptativa (barra, rail, gaveta), destino ativo, selo, onde a navegação aparece, seções dentro de um destino, endereços no `web-app` e "voltar" | Cabeçalho e menu da landing page (`RF-LND-INICIO-001`, módulo 06) |
 | | Navegação do backoffice (`web-admin-app`, módulo 05), que tem público e densidade próprios |
 | | Conteúdo de cada destino (vive no módulo dono: Início no 07, Família no 01, Alimentação no 02, Saúde no 03, Assistente no 04) |
@@ -41,7 +42,8 @@ Candidatos a capacidades futuras desta pasta, se passarem no critério acima: co
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
 | [navegacao-principal](capacidades/navegacao-principal/README.md) | Os cinco destinos do app, a barra/rail/gaveta conforme a largura da janela, destino ativo, selo, seções internas, endereços e "voltar" | `RF-APP-NAV-001` a `-010` |
-| [dados-e-conexao](capacidades/dados-e-conexao/README.md) | Como toda tela com dados abre, atualiza e se comporta sem conexão: offline first para exibir, online first para agir, puxar para atualizar (ADR-0042) | `RF-APP-DADOS-001` a `-005` |
+| [dados-e-conexao](capacidades/dados-e-conexao/README.md) | Como toda tela com dados abre, atualiza e se comporta sem conexão: offline first para exibir, online first para agir, puxar para atualizar (ADR-0042) | `RF-APP-DADOS-001` a `-006` |
+| [teclado-e-folhas](capacidades/teclado-e-folhas/README.md) | Campo e ação principal visíveis com o teclado aberto; folha que fecha ao arrastar e sobe com o teclado | `RF-APP-TELA-001` e `-002` |
 
 ## Estados e termos do módulo
 
@@ -55,9 +57,10 @@ Candidatos a capacidades futuras desta pasta, se passarem no critério acima: co
 ## Dependências
 
 - [ADR-0028](../../03-arquitetura/01-sistema/02-decisoes-adr/0028-layout-adaptativo-por-classes-de-janela.md) (classes de largura e forma da navegação, aprovado).
-- [ADR-0042](../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md) (offline first para exibir, online first para agir, puxar para atualizar; proposto).
-- Design: [TabBar](../../05-design/design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../05-design/design-system/componentes/2-em-revisao/SegmentedControl/README.md), [`adaptatividade.md` §3.1](../../05-design/design-system/adaptatividade.md#31-navegação-barra--rail--gaveta).
-- RNF: `RNF-USAB-001`, `RNF-USAB-004`, `RNF-USAB-005`, `RNF-USAB-006`, `RNF-USAB-007`, `RNF-USAB-009`, `RNF-COMPAT-004` ([usabilidade e acessibilidade](../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md), [compatibilidade](../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md)).
+- [ADR-0042](../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md) (offline first para exibir, online first para agir, puxar para atualizar; aprovado).
+- Propostos nesta rodada: [ADR-0078](../../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md) (ler a própria escrita pela versão do agregado), [ADR-0079](../../03-arquitetura/01-sistema/02-decisoes-adr/0079-paleta-do-tema-escuro-mais-clara.md) (tema escuro mais claro) e [ADR-0080](../../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) (logo sem a letra e por tema).
+- Design: [TabBar](../../05-design/design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md), [SegmentedControl](../../05-design/design-system/componentes/3-aprovado/SegmentedControl/README.md), [`adaptatividade.md` §3.1](../../05-design/design-system/adaptatividade.md#31-navegação-barra--rail--gaveta).
+- RNF: `RNF-USAB-001`, `RNF-USAB-004`, `RNF-USAB-005`, `RNF-USAB-006`, `RNF-USAB-007`, `RNF-USAB-009`, `RNF-USAB-013`, `RNF-COMPAT-004` ([usabilidade e acessibilidade](../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md), [compatibilidade](../../02-requisitos-nao-funcionais/01-sistema/compatibilidade/README.md)).
 - Código: contrato de rotas e itens de navegação do `web-app` em `codigo/pacotes/web-navigation` (`routes.ts`, `nav-item.ts`); módulo técnico `navigation` de [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
 - Módulos que usam: todos os de negócio com tela no app (01, 02, 03, 04, 07).
 
@@ -79,3 +82,9 @@ A navegação não guarda nem mostra dados pessoais. O selo de um destino diz s�
 | APP-P-08 | Rail e gaveta também usam "Mais"? | **Decidido em 2026-12-10 (r02): aceita a sugestão.** O rail mostra os mesmos itens da barra (até 4 destinos + "Mais"); a gaveta (`large`/`xlarge`) tem espaço e lista todos os destinos na ordem do membro, sem "Mais" | `RF-APP-NAV-010`, `RN-APP-NAV-002`; PQ-264 |
 | APP-P-09 | No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque? | **Decidido em 2026-12-10 (r03): aceita a sugestão.** Botão "Atualizar" (ícone) na TopBar de toda tela com dados, a partir de `expanded`; no celular e no tablet, puxar para atualizar; o atalho de teclado do navegador (F5) recarrega a página como hoje | `RF-APP-DADOS-002`; PQ-268 |
 | APP-P-10 | Quando a tela avisa que o dado pode estar desatualizado, com conexão? | **Decidido em 2026-12-10 (r03): aceita a sugestão.** Só quando a última atualização falhou ou está sem conexão ("Sem conexão, mostrando dados de {hora}"); com conexão e atualização em andamento, um indicador discreto de progresso no topo, sem texto | `RF-APP-DADOS-003`; PQ-269 |
+| APP-P-11 | Com o teclado aberto no treino, o que acontece com o painel de descanso? | Vira uma linha com o tempo e "Pular", logo acima de "Registrar série"; a contagem continua e o painel volta ao normal quando o teclado fecha. Alternativa: esconder o descanso enquanto o teclado está aberto | `RF-APP-TELA-001`, `RN-APP-TELA-003` |
+| APP-P-12 | Fechar uma folha com algo digitado e não salvo deve perguntar antes? | Sim, só quando algo mudou; folha sem mudança fecha direto. Alternativa: fechar sempre e perder o que foi digitado | `RF-APP-TELA-002`, `RN-APP-TELA-006` |
+| APP-P-13 | Qual tom para o tema escuro? | Opção A, fundo `#1E1E18`: fica visivelmente mais claro que hoje e mantém todo o contraste mínimo. Opção B, fundo `#282820`, é a mais clara. [Comparar lado a lado](../../05-design/design-system/propostas/2026-12-16-tema-escuro/index.html) | ADR-0079 |
+| APP-P-14 | Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil? | Depois da paleta, num lote próprio: o `RNF-USAB-003` já pede a opção manual, mas a paleta resolve a queixa sozinha | `RNF-USAB-003`, `RN-APP-DADOS-006`, ADR-0079 |
+| APP-P-15 | Qual desenho para o logo sem o F? | Opção A, quatro blocos: é a própria arte da marca em recorte quadrado. Opção B, disco e dois blocos, fica mais perto do ícone de hoje, mas lembra o desenho comum de "pessoa". [Comparar lado a lado](../../05-design/marca/propostas/2026-12-16-sem-f/index.html) | ADR-0080 |
+| APP-P-16 | O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim? | Sim, aceitar e registrar a decisão na auditoria: o requisito está desenhado, e mudar o protótipo derrubaria exceções visuais já aprovadas | `RF-APP-NAV-006` |
