@@ -1375,6 +1375,22 @@ def rfs_citados(diff: str) -> set[str]:
     return citados
 
 
+def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], tocados: list[str],
+                     mudou_config: bool) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos que são do módulo inteiro, não de um RF: erro da `config.json` e pacote mudado sem classe.
+
+    Com algum RF tocado (e no fechamento, que toca todos), bloqueiam. Sem RF tocado, são dívida de antes do PR e viram
+    aviso (DEC-478). O erro da `config.json` continua bloqueando quando o próprio PR muda o arquivo.
+    """
+    pacote = [f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in sem_classe]
+    if tocados:
+        return [*config_erros, *pacote], []
+    sem_rf = "módulo sem RF tocado, não bloqueia: "
+    if mudou_config:
+        return list(config_erros), [sem_rf + x for x in pacote]
+    return [], [sem_rf + x for x in (*config_erros, *pacote)]
+
+
 def cmd_gate(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
@@ -1397,13 +1413,11 @@ def cmd_gate(a) -> None:
         tocados = sorted(x for x in citados if x in rfs_mod)
         if not tocados and afetados:
             tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
-    bloqueios, avisos = [], []
-    bloqueios += d.get("config_erros", [])
     pac = mudancas_do_pacote(mod, esp.contexto(mod))
+    bloqueios, avisos = estado_do_modulo(mod, d.get("config_erros", []), pac["sem_classe"] if pac else [], tocados,
+                                         f"{pasta_mod(mod)}/config.json" in alterados)
     if pac is None:
         avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
-    else:
-        bloqueios += [f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in pac["sem_classe"]]
     head = sha_atual()
 
     # Suítes dos componentes afetados: existem, passam e são do código atual
