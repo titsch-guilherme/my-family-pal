@@ -28,6 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 2, Mockado 3, Screenshot 1, E2E 2; Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: SAU-P-27 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 

@@ -56,10 +56,8 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 |---|---|---|---|---|---|---|
 | ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
-
-- ExecucaoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 08111e9e47ff29c4
+base: f6f0b43ac0e252f4
 atualizado: 2026-12-16
 ---
 
@@ -103,6 +103,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
+| BibliotecaExercicios | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
@@ -142,7 +143,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - BibliotecaExercicios: `.bl-chips`: gap 8px · min-width 0 · max-width 100% · padding-bottom 2px
 - BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
 - BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
-- BibliotecaExercicios: `.bl-check`: width 22px · height 22px
+- BibliotecaExercicios: `.bl-check`: min-width 44px · min-height 44px
+- BibliotecaExercicios: `.bl-radio .mfp-checkbox__box`: border-radius 999px
 - BibliotecaExercicios: `.bl-hero`: height 180px · border-radius 20px
 - BibliotecaExercicios: `.bl-hero svg`: width 96px · height 96px
 - BibliotecaExercicios: `.bl-steps`: margin 0 · padding-left 20px · gap 6px · font 400 15px/1.5 "DM Sans"
@@ -264,7 +266,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `05b121d426816855` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -305,3 +307,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Sugestões de troca` (f407ff10→07478a0f); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-TREINO-014` (d67291d0→b12206f8); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
 | 2026-12-16 | base alterada | Componente `SetRow` (9b27b89f→7ca14cad) |
+| 2026-12-16 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |

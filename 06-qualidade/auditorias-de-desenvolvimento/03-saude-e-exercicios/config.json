@@ -670,6 +670,13 @@
         "C05"
       ],
       "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-001",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     }
   ]
 }

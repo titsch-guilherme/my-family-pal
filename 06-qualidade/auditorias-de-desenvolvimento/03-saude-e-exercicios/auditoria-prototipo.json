@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "be973d694",
-  "gerado_em": "2026-12-16T19:39:24",
+  "sha": "262f37d2e",
+  "gerado_em": "2026-12-16T19:43:43",
   "tamanhos": [
     "compact",
     "medium",
@@ -38,7 +38,7 @@
     "BibliotecaExercicios": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "etapa": "3-aprovado",
-      "hash": "a3175798825c2cc3",
+      "hash": "9fbf6c7cf50dcf6e",
       "estados": [
         "lista",
         "filtro",
@@ -49,42 +49,15 @@
         "historico"
       ],
       "renderizacoes": 28,
-      "achados": [
-        {
-          "checagem": "nativo",
-          "detalhe": "input[type=checkbox] em div.mfp-list-item > span.mfp-list-item__trailing > input.bl-check",
-          "ocorrencias": 8,
-          "onde": [
-            "lista@large",
-            "lista@medium",
-            "filtro@medium",
-            "lista@compact",
-            "filtro@compact",
-            "lista@expanded",
-            "filtro@expanded",
-            "filtro@large"
-          ]
-        },
-        {
-          "checagem": "nativo",
-          "detalhe": "input[type=radio] em div.mfp-list-item > span.mfp-list-item__trailing > input.bl-check",
-          "ocorrencias": 4,
-          "onde": [
-            "trocar@large",
-            "trocar@expanded",
-            "trocar@medium",
-            "trocar@compact"
-          ]
-        }
-      ],
+      "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 109,
+        "catalogo": 179,
         "dado": 10,
         "fora": 0
       },
-      "bloqueios": 2
+      "bloqueios": 0
     },
     "ExecucaoTreino": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
@@ -105,14 +78,20 @@
         "livre",
         "trocarNaHora",
         "adicionarNaHora",
-        "trocarBusca"
+        "trocarBusca",
+        "naoIniciado",
+        "pausado",
+        "descansoPausado",
+        "descansoAjustado",
+        "sugestaoCarga",
+        "ultimo"
       ],
-      "renderizacoes": 60,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 188,
+        "catalogo": 210,
         "dado": 1,
         "fora": 0
       },
@@ -193,14 +172,16 @@
         "salvo",
         "semRede",
         "semRecorde",
-        "livre"
+        "livre",
+        "porFazer",
+        "corrigir"
       ],
-      "renderizacoes": 28,
+      "renderizacoes": 36,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 113,
+        "catalogo": 116,
         "dado": 0,
         "fora": 0
       },
@@ -209,7 +190,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "adde21f1b45ea2d1",
+      "hash": "2818493142451816",
       "estados": [
         "visaoGeral",
         "dia",
@@ -244,19 +225,19 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 86,
-    "renderizacoes": 344,
-    "bloqueios": 2,
+    "estados": 94,
+    "renderizacoes": 376,
+    "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
-      "nativo": 2,
+      "nativo": 0,
       "tamanho": 0,
       "vazamento": 0,
       "classe": 0,
       "estado": 0
     },
     "textos": {
-      "catalogo": 1010,
+      "catalogo": 1105,
       "dado": 50,
       "fora": 0
     }
