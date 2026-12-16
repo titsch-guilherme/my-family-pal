@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-002-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 85931df65b4e812d
-atualizado: 2026-12-13
+base: f2b6e94b5b2a23f9
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-002 · app-ios — Ver treino
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: TreinosPlano (alterada depois da aprovação); Componentes aprovados: SetRow (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -216,7 +216,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Detalhe` | `f65dd5ef880d8ec8` |
 | RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fa09d1d5384b293e` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -230,7 +230,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -251,3 +251,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |

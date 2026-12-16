@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: cdd667e4199caa13
+base: 5183eac59229c666
 atualizado: 2026-12-16
 ---
 
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 1; Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: R1 ExecucaoTreino |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 1; Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
+| Telas em `3-aprovado` | ✅ | ExecucaoTreino |
+| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -49,7 +49,133 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
+| ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
+
+- ExecucaoTreino: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| RestTimer | [RestTimer/app-ios.md](../../../00-design-system/RestTimer/app-ios.md) | 3-aprovado |
+| SetRow | [SetRow/app-ios.md](../../../00-design-system/SetRow/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| StepProgress | [StepProgress/app-ios.md](../../../00-design-system/StepProgress/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| ExecucaoTreino | `mfp-badge` | — | `MfpBadge` | ✓ |
+| ExecucaoTreino | `mfp-button` | `block`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| ExecucaoTreino | `mfp-chip` | — | `MfpChip` | ✓ |
+| ExecucaoTreino | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| ExecucaoTreino | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| ExecucaoTreino | `mfp-field` | `leading` | `MfpField` | ✓ |
+| ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
+| ExecucaoTreino | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| ExecucaoTreino | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `MfpRestTimer` | ✓ |
+| ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | ✓ |
+| ExecucaoTreino | `mfp-set-table` | `reps` | `MfpSetTable` | falta |
+| ExecucaoTreino | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| ExecucaoTreino | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
+- ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
+- ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
+- ExecucaoTreino: `.ex-art svg`: width 40px · height 40px
+- ExecucaoTreino: `.ex-name`: margin 0 · font 600 24px/1.15 "Fraunces", Georgia, "Times New Roman", serif
+- ExecucaoTreino: `.ex-meta`: margin 4px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-chips`: gap 8px · padding 12px 16px 4px
+- ExecucaoTreino: `.ex-note`: margin 4px 16px 8px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-ss`: margin 8px 16px 4px · padding 10px 12px · border-radius 0 12px 12px 0 · font 500 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-for`: gap 8px · padding 8px 16px · font 700 13px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-dock`: gap 10px · padding 12px 16px 16px
+- ExecucaoTreino: `.ex-chart`: gap 10px · height 120px · padding 8px 0
+- ExecucaoTreino: `.ex-chart span`: border-radius 6px 6px 0 0
+- ExecucaoTreino: `.ex-chart-x`: gap 10px · font 400 11px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-dock .mfp-button` (min-width: 600px): min-width 280px
+- ExecucaoTreino: `.ex-wrap` (min-width: 840px): gap 24px
+- ExecucaoTreino: `.ex-side` (min-width: 840px): margin-top 16px
+- ExecucaoTreino: `.ex-side`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- ExecucaoTreino: `.ex-side ol`: margin 8px 0 0 · padding 0 · gap 2px
+- ExecucaoTreino: `.ex-side li`: gap 8px · padding 8px 10px · border-radius 12px · font 500 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os`: gap 14px · padding 48px 16px 24px
+- ExecucaoTreino: `.ex-os__clock`: margin 0 0 8px · font 600 56px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__tag`: margin 4px 0 0 · font 700 11px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__card`: padding 14px · border-radius 22px
+- ExecucaoTreino: `.ex-os__card--android`: border-radius 16px
+- ExecucaoTreino: `.ex-os__row`: gap 10px
+- ExecucaoTreino: `.ex-os__app`: width 28px · height 28px · border-radius 8px
+- ExecucaoTreino: `.ex-os__app svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-os__title`: min-width 0 · margin 0 · font 700 15px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__sub`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-os__time`: margin 0 · font 600 30px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__bar`: height 6px · margin 12px 0 · border-radius 99px
+- ExecucaoTreino: `.ex-os__bar span`: width 70% · height 100%
+- ExecucaoTreino: `.ex-os__actions`: gap 8px
+- ExecucaoTreino: `.ex-os__actions a`: padding 9px 10px · border-radius 99px · font 700 14px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-os__card--android .ex-os__actions a`: border-radius 8px · padding-inline 0
+- ExecucaoTreino: `.ex-os__note`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `execucao-treino-sugestao-carga` | ExecucaoTreino `sugestaoCarga` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-024** (2026-12-12): Módulo 03, segundo plano: ExecucaoTreino e o fluxo `02-fazer-treino-guiado` ganham o estado `segundoPlano` (Live Activity no iOS, notificação fixa no Android, aviso só com a aba aberta no web), conforme o RF-SAU-EXECUCAO-004 e a ADR-0039. Muda o protótipo, não o RF (DEC-003); reaprovação na mini rodada r07 do módulo…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-026** (2026-12-12): Módulo 03, plataformas: as 7 telas valem em Android, iOS e web; o estado `segundoPlano` da ExecucaoTreino só em Android e iOS (ADR-0039). Registrado em `telas_por_plataforma` na configuração da auditoria do 03 (D3)
+- **DEC-039** (2026-12-12): O estado `segundoPlano` da ExecucaoTreino (Live Activity no iOS, notificação fixa no Android) é só evidência (`so_evidencia`): prova o fluxo, sem nota de aderência e sem bloquear o gate
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
+- **DEC-089** (2026-12-13): **Modo treino: o painel é do app, não do modelo** (ADR-0065, proposto). O painel `WorkoutCoach` lê e grava a mesma sessão da tela `ExecucaoTreino`, no aparelho, e funciona sem conexão; tocar em "Registrar série" não chama o modelo nem conta no teto de uso. Só fala e texto passam pelo modelo, que devolve uma ação de…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-560** (2026-12-16): (Faixa DEC-560 a DEC-569 do módulo 03 na primeira rodada de feedbacks.) **O resumo do treino passa a ser a última página da execução**, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela. Motivo: o treino que ficou aberto em 2026-12-15 sem nenhum pedido…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -98,6 +224,19 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Manter` | `13b1306fbbc67cbb` |
 | RN | `RN-SAU-EXECUCAO-015` | `6dadf5a7a15fcc60` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
+| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +250,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-16 | criada | gerada a partir do RF aprovado |
+| 2026-12-16 | base alterada | Componente `Banner` (novo); Componente `Button` (novo); Componente `Chip` (novo); Componente `EmptyState` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `RestTimer` (novo); Componente `SetRow` (novo); Componente `Sheet` (novo); Componente `StepProgress` (novo); Componente `TopBar` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (novo) |

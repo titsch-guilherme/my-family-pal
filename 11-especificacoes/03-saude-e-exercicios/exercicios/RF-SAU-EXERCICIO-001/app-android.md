@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-001-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: e1c4b6883ea70630
-atualizado: 2026-12-16
+base: 6e6af66546797462
+atualizado: 2026-12-15
 ---
 
 # RF-SAU-EXERCICIO-001 · app-android — Buscar e filtrar exercícios da biblioteca
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r07 (2026-12-12) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-11-r07 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 6, Screenshot 4, E2E 5); Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -156,7 +156,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXERCICIO-001` | **Origem do exercício:** **base** (catálogo do produto, definido nos requisitos em [`_artefatos/catalogo-de-exercicios`](../../../../_artefatos/catalogo-de-exercicios/README.md), igual para todas as famílias, com nome e passos traduzidos em en-US e pt-BR, ilustração estática própria, estados Ativo e Inativo) ou **personalizado** (da família, num só idioma, sem ilustração nesta fase). A busca e as sugestões trazem os dois; exercício base Inativo some da busca, mas continua nos treinos e no histórico que já o usam. |
-| `RN-SAU-EXERCICIO-004` | **Busca:** por nome e sinônimos, sem diferenciar acentos e maiúsculas, no idioma do app; filtros por grupo muscular (primário ou secundário) e equipamento, combináveis. Ordem: correspondência exata, depois os já usados pelo membro (mais recentes primeiro), depois alfabética. |
+| `RN-SAU-EXERCICIO-004` | **Busca:** por nome e sinônimos, sem diferenciar acentos e maiúsculas, no idioma do app; filtros por grupo muscular (primário ou secundário) e equipamento, combináveis, sobre a biblioteca inteira. **Com texto, a ordem é por relevância:** todas as palavras digitadas precisam aparecer no exercício, e cada uma vale mais quando casa com a palavra inteira, depois com o começo da palavra, depois com um erro de digitação (uma letra a mais, a menos ou trocada, só em palavras com 5 letras ou mais); o plural simples não conta como diferença. A primeira palavra do nome pesa mais, depois os sinônimos, depois o resto do nome. Nome ou sinônimo igual ao texto digitado fica no topo; os já usados pelo membro (×1,5) e os exercícios curados do catálogo (×3) sobem; empate pelo nome, no idioma do app. **Sem texto:** os já usados pelo membro (mais recentes primeiro), depois alfabética. A ordem é a mesma nos três apps e no assistente. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -175,6 +175,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Busca no idioma do app | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` |
 | C04 Nada encontrado | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` |
 | C05 Escolher vários para o treino | cobre | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` |
+| C06 Buscar com erro de digitação | cobre | Mockado | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-001] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-001 codigo/` achar todos.
 
@@ -192,14 +193,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXERCICIO-001` | `e64e4755ee6ed462` |
 | Cenário | `Busca no idioma do app` | `9fda2640ce032131` |
-| Cenário | `Buscar por nome` | `a02672809c2f1415` |
+| Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` |
+| Cenário | `Buscar por nome` | `b2a612276a94b2aa` |
 | Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` |
 | Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` |
 | Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
-| RN | `RN-SAU-EXERCICIO-004` | `af91975c6aa93d68` |
+| RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `2d2bab5f3b7bbd04` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `05b121d426816855` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -230,4 +232,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Tela `saude-e-exercicios/BibliotecaExercicios` (226358cf→2d2bab5f) |
 | 2026-12-12 | status a fazer → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e) |
+| 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Buscar com erro de digitação` (novo); Cenário `Buscar por nome` (a0267280→b2a61227); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-EXERCICIO-004` (af91975c→02ea0427); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4) |

@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: f14cb00497fa8aef
+base: bc7e303f38bde655
 atualizado: 2026-12-16
 ---
 
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 3, Mockado 8, Screenshot 4, E2E 8); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-13-r16 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 3, Mockado 8, Screenshot 4, E2E 8); Telas aprovadas: ExecucaoTreino (alterada depois da aprovação); Componentes aprovados: StepProgress (alterado depois da aprovação), SetRow (alterado depois da aprovação), RestTimer (alterado depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` |
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
-| Cenário | `Deslizar entre exercícios` | `b82aaf32f6ca4bf4` |
+| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
 | Cenário | `Ir para outro exercício` | `502eb6abeab6167e` |
 | Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` |
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Deslizar entre exercícios` (novo); Cenário `Exercício com registro e não concluído` (novo); Cenário `Mudar o superset na sessão` (novo); Cenário `Pular exercício` (8e6bf54a→a52fe29a); Cenário `Ver o detalhe do exercício` (novo); RF `RF-SAU-EXECUCAO-005` (bba4fbf0→915f8b12); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
+| 2026-12-16 | base alterada | Cenário `Deslizar entre exercícios` (b82aaf32→75ae0813) |

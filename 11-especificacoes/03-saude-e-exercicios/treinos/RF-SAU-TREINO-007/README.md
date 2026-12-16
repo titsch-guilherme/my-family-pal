@@ -34,4 +34,4 @@ Requisito: [RF-SAU-TREINO-007](../../../../01-requisitos-funcionais/03-saude-e-e
 
 ## Design
 
-[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, TopBar
+[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, StepProgress, TopBar

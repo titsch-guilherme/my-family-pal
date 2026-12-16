@@ -34,4 +34,4 @@ Requisito: [RF-SAU-EXECUCAO-008](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Design
 
-[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, TopBar
+[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · fluxos: [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, StepProgress, TopBar

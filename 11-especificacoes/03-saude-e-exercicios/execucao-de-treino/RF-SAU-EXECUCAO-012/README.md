@@ -32,4 +32,4 @@ Requisito: [RF-SAU-EXECUCAO-012](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Design
 
-Sem tela.
+[ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) · componentes do design system: Banner, Button, Chip, EmptyState, IconButton, ListItem, NavigationRail, RestTimer, SetRow, Sheet, StepProgress, TopBar

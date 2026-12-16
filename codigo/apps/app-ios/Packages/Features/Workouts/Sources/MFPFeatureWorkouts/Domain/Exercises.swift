@@ -152,21 +152,23 @@ public enum ExerciseRules {
             .sorted { ($0.used, $0.name) < ($1.used, $1.name) }.map(\.exercise)
     }
 
-    /// Sugestões de troca (RN-SAU-TREINO-014, ordem literal, decisão 2 da r11): mais músculos principais em comum, depois
-    /// o mesmo equipamento, depois o nome; em seguida os de mesmo equipamento sem músculo principal em comum, pelo nome.
-    /// Saem o próprio exercício e os que o treino (ou a sessão) já tem.
+    /// Sugestões de troca (RN-SAU-TREINO-014): mais músculos principais em comum; menos principais que o exercício de
+    /// origem não tem; curados antes dos importados; mesmo equipamento; mais auxiliares em comum; nome. Depois deles, os
+    /// de mesmo equipamento sem principal em comum. Saem o próprio exercício e os que o treino (ou a sessão) já tem. A
+    /// mesma ordem de `codigo/contratos/health/exercise-swap.ts` e do app Android, conferida com
+    /// `exercise-swap.reference.json`.
     public static func swapSuggestions(for current: Exercise, in all: [Exercise], excluding: Set<String> = [],
                                        language: AppLanguage) -> [Exercise] {
         let candidates = all.filter { $0.id != current.id && !excluding.contains($0.id) && ($0.active || $0.isFamily) }
-        let primary = Set(current.primary)
-        func shared(_ e: Exercise) -> Int { primary.intersection(e.primary).count }
-        func rank(_ e: Exercise) -> (Int, Int, String) {
-            (-shared(e), e.equipment == current.equipment ? 0 : 1, fold(e.name(language)))
+        let primary = Set(current.primary), secondary = Set(current.secondary)
+        let keyed = candidates.compactMap { e -> (exercise: Exercise, key: [Int], name: String)? in
+            let shared = primary.intersection(e.primary).count
+            let sameEquipment = e.equipment == current.equipment
+            guard shared > 0 || sameEquipment else { return nil }
+            let key = [-shared, e.primary.count - shared, e.curated == true ? 0 : 1, sameEquipment ? 0 : 1, -secondary.intersection(e.secondary).count]
+            return (e, key, fold(e.name(language)))
         }
-        let sameMuscle = candidates.filter { shared($0) > 0 }.sorted { rank($0) < rank($1) }
-        let sameEquipment = candidates.filter { shared($0) == 0 && $0.equipment == current.equipment }
-            .sorted { fold($0.name(language)) < fold($1.name(language)) }
-        return sameMuscle + sameEquipment
+        return keyed.sorted { $0.key == $1.key ? $0.name < $1.name : $0.key.lexicographicallyPrecedes($1.key) }.map { $0.exercise }
     }
 
     public enum DraftError: Error, Equatable, Sendable { case nameRequired, nameTooLong, logTypeRequired, tooManyMuscles }
