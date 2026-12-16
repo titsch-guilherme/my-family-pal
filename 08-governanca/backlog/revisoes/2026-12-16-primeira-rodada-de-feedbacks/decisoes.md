@@ -17,4 +17,4 @@ Guilherme respondeu às 9 decisões em 2026-12-16 18:48 UTC e aceitou a opção 
 6. Deslizar na execução (EXE-14): sim, entre exercícios (DEC-525).
 7. Alimentação (ALI-02, 03, 07 e 08): sim, o conjunto todo (DEC-526).
 8. Precisão da carga (EXE-10): sim, duas casas (DEC-525).
-9. Offline: manter o ADR-0042 e escrever a ADR-0077 (DEC-527).
+9. Offline: manter o ADR-0042 e escrever a ADR-0077 (DEC-527). O número passou a ser ADR-0078, porque a ADR-0077 já é de outro assunto (PR 249); a página desta rodada ainda mostra o número antigo.
