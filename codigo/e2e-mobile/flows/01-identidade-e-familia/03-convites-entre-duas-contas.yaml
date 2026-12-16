@@ -128,7 +128,10 @@ onFlowComplete:
     env:
       ATUAL: "Rui"
       NOVO: "Rui Lima"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/salvar-dialogo.yaml
+    env:
+      AJUDA: "O convite passa a mostrar.*"
 - extendedWaitUntil:
     visible: "“Você aparecerá como Rui Lima”"
     timeout: 20000

@@ -1,0 +1,17 @@
+# Sonda do pré-voo do iOS (rodar.sh): o teclado de software continua na tela logo depois de digitar? Confere sem
+# esperar: ele volta sozinho alguns instantes depois, e uma espera daria um falso "sim" (aconteceu em 2026-12-16).
+appId: ${APP_ID}
+name: sonda do teclado do simulador
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000
+- tapOn: "E-mail"
+- inputText: "sonda"
+- takeScreenshot: sonda-teclado
+- extendedWaitUntil:
+    visible: "space|espaço|Espaço"
+    timeout: 1
