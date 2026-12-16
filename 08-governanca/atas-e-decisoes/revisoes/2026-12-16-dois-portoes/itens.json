@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "rodada": "2026-12-16-dois-portoes",
+  "gerado_em": "2026-12-16T19:06:42Z",
+  "itens": [
+    {
+      "chave": "ADR:ADR-0077",
+      "id": "ADR-0077",
+      "titulo": "Dois portões: desenvolvimento (PR) e qualidade (requisito)",
+      "hash": "acba6a0476ec"
+    },
+    {
+      "chave": "PERGUNTA:P1",
+      "id": "P1",
+      "titulo": "Um cenário \"não coberto, com motivo\" bloqueia o portão de qualidade?",
+      "hash": "efc859c05820"
+    },
+    {
+      "chave": "PERGUNTA:P2",
+      "id": "P2",
+      "titulo": "Quem dá exceção e onde ela fica?",
+      "hash": "e960f3472c54"
+    },
+    {
+      "chave": "PERGUNTA:P3",
+      "id": "P3",
+      "titulo": "O portão de qualidade é por RF ou por capacidade?",
+      "hash": "ecbb229c8f11"
+    },
+    {
+      "chave": "PERGUNTA:P4",
+      "id": "P4",
+      "titulo": "Um PR que só corrige defeito em código já entregue precisa do portão de requisitos (`pronto`, regra 20 do `AGENTS.md`)?",
+      "hash": "45b77cd19d7d"
+    },
+    {
+      "chave": "PERGUNTA:P5",
+      "id": "P5",
+      "titulo": "O E2E do PR precisa passar ou só ser executado e reportado?",
+      "hash": "daa3fb8b1bf4"
+    },
+    {
+      "chave": "DECISAO:DEC-034",
+      "id": "DEC-034",
+      "titulo": "Módulo 00: preferências do membro sem conexão ficam para depois",
+      "hash": "8af6631deeff"
+    },
+    {
+      "chave": "DECISAO:DEC-042",
+      "id": "DEC-042",
+      "titulo": "Módulo 00: telas aceitas com diferença do protótipo e dois requisitos sem estado visual",
+      "hash": "28b02871bef4"
+    },
+    {
+      "chave": "DECISAO:DEC-071",
+      "id": "DEC-071",
+      "titulo": "Módulo 02: como o catálogo de alimentos foi implementado",
+      "hash": "7268c04ef830"
+    },
+    {
+      "chave": "DECISAO:DEC-116",
+      "id": "DEC-116",
+      "titulo": "Módulo 02: carga inicial de alimentos adiada",
+      "hash": "eded1b1f3869"
+    }
+  ]
+}
