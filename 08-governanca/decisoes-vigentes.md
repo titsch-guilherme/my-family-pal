@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-14
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (174)
+## Decisões de implementação perenes (177)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -188,10 +188,13 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-500 | As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta. Pedido do responsável na thread: "vamos… | ADR-0072; `02-requisitos-nao-funcionais/02-por-componente/api-agente`;… |
 | DEC-510 | Reduzir agora os alarmes do CloudWatch, enquanto o custo ainda é pequeno. O aviso de free tier (9,14 de 10 alarmes em um dia e meio) levou à leitura das contas: 87 alarmes e 226… | ADR-0073; `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md` §2; `codigo/infra` |
 | DEC-521 | Receitas da planilha do responsável entram só com ingredientes e quantidades. | `08-governanca/backlog/README.md` (`BL-ALI-CARGA-02`); ADR-0074 item 8 |
+| DEC-523 | Auditorias como portão. | Todos os módulos; `pronto` e `gate` da `auditoria_dev.py` |
+| DEC-525 | Execução de treino: cinco regras. | `RN-SAU-EXECUCAO-003`, `-004`, `-006`, `-013`, `RF-SAU-EXECUCAO-005`, ADR-0039, contrato de saúde (a mudar na rodada do… |
+| DEC-526 | Alimentação: quatro regras. | `RN-APP-NAV-008`, `RF-ALI-DIARIO-002`, `RF-ALI-CARDAPIO-008`, `RN-ALI-CARDAPIO-009`, `RN-ALI-DIARIO-001`, `-007` (a… |
 | DEC-531 | Android: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no web do PR 228. (1) Objetivos: o `HealthUseCases` vira um só no app (`@Singleton`) e guarda o… | `codigo/apps/app-android` (`:core:designsystem`, `:feature:family`, `:feature:goals`, `:feature:workouts`) |
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 
-## Decisões de implementação temporárias abertas (30)
+## Decisões de implementação temporárias abertas (34)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -227,8 +230,12 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
+| DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
+| DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
+| DEC-527 | ADR-0077 aprovado | O ADR-0042 continua |
+| DEC-528 | primeira rodada de feedbacks fechada | Decisões do documento consolidado de feedbacks valem como entrada das rodadas |
 
-## ADRs aprovados e propostos (70)
+## ADRs aprovados e propostos (72)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -304,3 +311,5 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0072 — Controles de plataforma do assistente: origem nos serviços, suspensão, detecções e confirmação que só endurece](../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) | aprovado |
 | [ADR-0073 — Alarmes agregados por conta no lugar de alarmes por recurso](../03-arquitetura/01-sistema/02-decisoes-adr/0073-alarmes-agregados-por-conta.md) | aprovado |
 | [ADR-0074 — Cargas de dados como artefato versionado aplicado no deploy](../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md) | aprovado |
+| [ADR-0075 — Relevância na busca do catálogo base de alimentos](../03-arquitetura/01-sistema/02-decisoes-adr/0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) | aprovado |
+| [ADR-0076 — Busca de exercícios com relevância, no app (catálogo baixado)](../03-arquitetura/01-sistema/02-decisoes-adr/0076-busca-de-exercicios-com-relevancia-no-app.md) | aprovado |
