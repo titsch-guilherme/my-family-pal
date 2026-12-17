@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-009-app-ios
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-009
 componente: app-ios
@@ -25,14 +25,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: ExecucaoTreino (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino, ResumoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 5 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-24 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 

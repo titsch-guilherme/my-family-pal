@@ -47,15 +47,15 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/app-android.md) | a atualizar | bloqueada |  |
-| 2 | RF-SAU-EXERCICIO-002 | Ver exercício | [spec](../exercicios/RF-SAU-EXERCICIO-002/app-android.md) | a atualizar | bloqueada |  |
-| 3 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | [spec](../exercicios/RF-SAU-EXERCICIO-003/app-android.md) | a atualizar | bloqueada |  |
-| 4 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | [spec](../exercicios/RF-SAU-EXERCICIO-004/app-android.md) | a atualizar | bloqueada |  |
-| 5 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | [spec](../exercicios/RF-SAU-EXERCICIO-005/app-android.md) | a atualizar | bloqueada |  |
-| 6 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | [spec](../exercicios/RF-SAU-EXERCICIO-006/app-android.md) | a atualizar | bloqueada |  |
+| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/app-android.md) | a atualizar | pronta |  |
+| 2 | RF-SAU-EXERCICIO-002 | Ver exercício | [spec](../exercicios/RF-SAU-EXERCICIO-002/app-android.md) | a atualizar | pronta |  |
+| 3 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | [spec](../exercicios/RF-SAU-EXERCICIO-003/app-android.md) | a atualizar | pronta |  |
+| 4 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | [spec](../exercicios/RF-SAU-EXERCICIO-004/app-android.md) | a atualizar | pronta |  |
+| 5 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | [spec](../exercicios/RF-SAU-EXERCICIO-005/app-android.md) | a atualizar | pronta |  |
+| 6 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | [spec](../exercicios/RF-SAU-EXERCICIO-006/app-android.md) | a atualizar | pronta |  |
 | 7 | RF-SAU-TREINO-001 | Listar os treinos do membro | [spec](../treinos/RF-SAU-TREINO-001/app-android.md) | a atualizar | pronta |  |
 | 8 | RF-SAU-TREINO-002 | Ver treino | [spec](../treinos/RF-SAU-TREINO-002/app-android.md) | a atualizar | pronta |  |
-| 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/app-android.md) | a atualizar | bloqueada |  |
+| 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/app-android.md) | a atualizar | pronta |  |
 | 10 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/app-android.md) | a atualizar | pronta |  |
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/app-android.md) | a atualizar | pronta |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/app-android.md) | a atualizar | pronta |  |
@@ -65,31 +65,33 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 16 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/app-android.md) | a atualizar | pronta |  |
 | 17 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/app-android.md) | a atualizar | pronta |  |
 | 18 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/app-android.md) | a atualizar | pronta |  |
-| 19 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/app-android.md) | a atualizar | bloqueada |  |
+| 19 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/app-android.md) | a atualizar | pronta |  |
 | 20 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/app-android.md) | a atualizar | pronta |  |
 | 21 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/app-android.md) | a atualizar | pronta |  |
-| 22 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/app-android.md) | a atualizar | bloqueada |  |
-| 23 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/app-android.md) | a atualizar | bloqueada |  |
-| 24 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/app-android.md) | a atualizar | bloqueada |  |
-| 25 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/app-android.md) | a atualizar | bloqueada |  |
-| 26 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/app-android.md) | a atualizar | bloqueada |  |
-| 27 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/app-android.md) | a atualizar | bloqueada |  |
-| 28 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/app-android.md) | a atualizar | bloqueada |  |
+| 22 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/app-android.md) | a atualizar | pronta |  |
+| 23 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/app-android.md) | a atualizar | pronta |  |
+| 24 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/app-android.md) | a atualizar | pronta |  |
+| 25 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/app-android.md) | a atualizar | pronta |  |
+| 26 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/app-android.md) | a atualizar | pronta |  |
+| 27 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/app-android.md) | a atualizar | pronta |  |
+| 28 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/app-android.md) | a atualizar | pronta |  |
 | 29 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/app-android.md) | a atualizar | pronta |  |
-| 30 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/app-android.md) | a atualizar | bloqueada |  |
-| 31 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | a atualizar | bloqueada |  |
-| 32 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/app-android.md) | implementada | pronta |  |
-| 33 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/app-android.md) | implementada | pronta |  |
-| 34 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/app-android.md) | implementada | pronta |  |
-| 35 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/app-android.md) | implementada | pronta |  |
-| 36 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/app-android.md) | implementada | pronta |  |
-| 37 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/app-android.md) | implementada | pronta |  |
-| 38 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/app-android.md) | implementada | pronta |  |
-| 39 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/app-android.md) | implementada | pronta |  |
-| 40 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/app-android.md) | implementada | pronta |  |
-| 41 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/app-android.md) | implementada | pronta |  |
-| 42 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/app-android.md) | implementada | pronta |  |
-| 43 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/app-android.md) | implementada | pronta |  |
-| 44 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-android.md) | implementada | pronta |  |
-| 45 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/app-android.md) | implementada | pronta |  |
-| 46 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/app-android.md) | implementada | pronta |  |
+| 30 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/app-android.md) | a atualizar | pronta |  |
+| 31 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | a atualizar | pronta |  |
+| 32 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/app-android.md) | a fazer | pronta |  |
+| 33 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/app-android.md) | a fazer | pronta |  |
+| 34 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/app-android.md) | implementada | pronta |  |
+| 35 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/app-android.md) | implementada | pronta |  |
+| 36 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/app-android.md) | implementada | pronta |  |
+| 37 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/app-android.md) | implementada | pronta |  |
+| 38 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/app-android.md) | implementada | pronta |  |
+| 39 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/app-android.md) | implementada | pronta |  |
+| 40 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/app-android.md) | implementada | pronta |  |
+| 41 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/app-android.md) | implementada | pronta |  |
+| 42 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/app-android.md) | implementada | pronta |  |
+| 43 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/app-android.md) | implementada | pronta |  |
+| 44 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/app-android.md) | implementada | pronta |  |
+| 45 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/app-android.md) | implementada | pronta |  |
+| 46 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-android.md) | implementada | pronta |  |
+| 47 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/app-android.md) | implementada | pronta |  |
+| 48 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/app-android.md) | implementada | pronta |  |
