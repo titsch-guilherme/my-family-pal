@@ -365,7 +365,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "compact",
           "large"
@@ -378,7 +378,7 @@
             }
           },
           {
-            "ir": "family"
+            "ir": "family?persona=semfalha"
           },
           {
             "pausa": 600
@@ -797,12 +797,17 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "recipes/receita-frango-ao-curry-com-arroz",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Mais ações"
+          }
         ]
       },
-      "como_chegar": "Família → opções do Pedro"
+      "como_chegar": "Web: Receitas → Frango ao curry → Mais ações; Android e iOS: Família → opções do Pedro"
     },
     {
       "id": "tela-folha-arrastando",

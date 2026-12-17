@@ -1307,8 +1307,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 71462)",
-      "sha": "2a778b203",
-      "capturado_em": "2026-12-16T22:04:31",
+      "sha": "d6b705305",
+      "capturado_em": "2026-12-16T22:06:58",
       "origem": "playwright"
     },
     {
@@ -1329,8 +1329,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 71462)",
-      "sha": "2a778b203",
-      "capturado_em": "2026-12-16T22:04:36",
+      "sha": "d6b705305",
+      "capturado_em": "2026-12-16T22:07:02",
       "origem": "playwright"
     },
     {
@@ -1819,8 +1819,8 @@
       "descricao": "Folha de opções aberta",
       "roteiro": "tela-folha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 71462)",
-      "sha": "2a778b203",
-      "capturado_em": "2026-12-16T22:05:11",
+      "sha": "d6b705305",
+      "capturado_em": "2026-12-16T22:07:05",
       "origem": "playwright"
     },
     {
@@ -1843,5 +1843,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-16T22:05:18"
+  "atualizado": "2026-12-16T22:07:05"
 }
