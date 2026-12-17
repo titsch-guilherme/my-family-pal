@@ -1,0 +1,96 @@
+{
+  "formato": "mfp-revisao/1",
+  "rodada": "2026-12-17-decisoes-da-ausencia",
+  "gerado_em": "2026-12-17T12:40:50Z",
+  "itens": [
+    {
+      "chave": "DEC:DEC-483",
+      "id": "DEC-483",
+      "tipo": "decisao",
+      "titulo": "Lista de convites: só o mais recente de cada pessoa",
+      "hash": "b988a0b13ea9fafb",
+      "opcoes": {
+        "A": "Manter como está",
+        "B": "Marcar o vencido como substituído"
+      }
+    },
+    {
+      "chave": "PERGUNTA:PQ-371",
+      "id": "PQ-371",
+      "tipo": "pergunta",
+      "titulo": "Escrever no contrato que a lista traz um convite por pessoa",
+      "hash": "31ae47960b0543c1",
+      "opcoes": {
+        "A": "Mudar o texto",
+        "B": "Deixar como está"
+      }
+    },
+    {
+      "chave": "PERGUNTA:PQ-372",
+      "id": "PQ-372",
+      "tipo": "pergunta",
+      "titulo": "Convite vencido: o serviço segue a tabela, ou a tabela muda?",
+      "hash": "690e342e685a09a2",
+      "opcoes": {
+        "A": "Ajustar o serviço",
+        "B": "Ajustar a tabela"
+      }
+    },
+    {
+      "chave": "CT:RF-IDF-SOBRE-006",
+      "id": "RF-IDF-SOBRE-006-C05",
+      "tipo": "ct",
+      "titulo": "\"Pergunte ao assistente\" no web: provar sem E2E por enquanto",
+      "hash": "bd48814cde9fc457",
+      "opcoes": {
+        "A": "Aceitar a troca",
+        "B": "Manter no E2E"
+      }
+    },
+    {
+      "chave": "PERGUNTA:PORTAO-EXCECAO",
+      "id": "PORTAO-EXCECAO",
+      "tipo": "pergunta",
+      "titulo": "Dívida antiga num PR: quando cabe exceção?",
+      "hash": "f15a9c145d40d828",
+      "opcoes": {
+        "A": "A exceção vale só para o PR que você liberar",
+        "B": "A thread pode registrar a exceção sozinha quando não depende dela"
+      }
+    },
+    {
+      "chave": "PERGUNTA:IOS-JORNADA-03",
+      "id": "IOS-JORNADA-03",
+      "tipo": "pergunta",
+      "titulo": "Jornada de convites no iPhone falha às vezes no login",
+      "hash": "ffe9ef4a5844791f",
+      "opcoes": {
+        "A": "Seguir com o contorno e testar o Xcode 27.2 quando você estiver no Mac",
+        "B": "Só seguir com o contorno",
+        "C": "Tirar do E2E do iPhone o que depende desse login"
+      }
+    },
+    {
+      "chave": "DEC:PR-267-RODADAS",
+      "id": "PR-267-RODADAS",
+      "tipo": "decisao",
+      "titulo": "PR 267 entrou sem três rodadas seguidas no iPhone",
+      "hash": "9296a974506b9e46",
+      "opcoes": {
+        "A": "Aceitar como foi feito",
+        "B": "Exigir as três rodadas seguidas daqui para a frente"
+      }
+    },
+    {
+      "chave": "PERGUNTA:PQ-345",
+      "id": "PQ-345",
+      "tipo": "pergunta",
+      "titulo": "Saúde no celular: duas partes que ficaram abertas",
+      "hash": "c8624ac2a24f236c",
+      "opcoes": {
+        "A": "Encerrar as duas",
+        "B": "Fazer também a nova tentativa automática"
+      }
+    }
+  ]
+}
