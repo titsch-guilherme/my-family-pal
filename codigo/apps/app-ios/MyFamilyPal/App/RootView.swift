@@ -52,6 +52,8 @@ struct RootView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardOpen = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardOpen = false }
         #endif
+        .environment(\.mfpSheetTexts, MfpSheetTexts(discardTitle: AppText.sheetDiscardTitle, keepEditing: AppText.sheetKeepEditing,
+                                                    discard: AppText.sheetDiscard))
     }
 
     @ViewBuilder private func entryView(_ route: MFPNavigation.Route) -> some View {

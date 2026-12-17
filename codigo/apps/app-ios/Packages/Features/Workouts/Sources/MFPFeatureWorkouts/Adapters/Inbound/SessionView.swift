@@ -12,6 +12,8 @@ public struct SessionView: View {
     let onDiscarded: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.mfpFooterPanel) private var fixedPanel
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
                 onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
@@ -25,7 +27,7 @@ public struct SessionView: View {
             }
         }
         .background(MfpColor.bgApp)
-        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+        .mfpSheet(item: model.sheet) { sheet($0) }
         .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
         .task {
             #if canImport(ActivityKit) && os(iOS)
@@ -281,7 +283,11 @@ public struct SessionView: View {
 
     // MARK: Descanso e dock
 
+    /// The rest shrinks while a value is typed, so the set and "Registrar série" stay in view (RN-APP-TELA-003).
+    private var restPanel: MfpFooterPanel { fixedPanel ?? .with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale) }
+
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
+        let panel = restPanel
         let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
@@ -292,7 +298,12 @@ public struct SessionView: View {
                              progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
                              minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
                              plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
-                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
+                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining),
+                             oneLine: panel != .full,
+                             skip: .init(text: T.sessionSkipRestShort, label: T.sessionSkipRest) { model.skipRest() })
+                    // Out of sight the panel still counts and plays the sound.
+                    .frame(height: panel == .hidden ? 0 : nil).opacity(panel == .hidden ? 0 : 1)
+                    .allowsHitTesting(panel != .hidden).accessibilityHidden(panel == .hidden)
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
                         if v == 3 { RestSound.play() }
@@ -306,7 +317,7 @@ public struct SessionView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
-                    if resting {
+                    if resting, panel == .full {
                         MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
                     } else if s.current == nil {
                         MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
@@ -334,17 +345,16 @@ public struct SessionView: View {
 
     // MARK: Folhas e diálogos
 
-    @ViewBuilder private var sheets: some View {
+    @ViewBuilder private func sheet(_ kind: SessionModel.Sheet) -> some View {
         if let s = model.session, let e = s.current {
-            switch model.sheet {
-            case .menu?: menu(e)
-            case .history?: history(e)
-            case .swap(let list)?: swap(e, list)
-            case .add?: addSheet(e)
-            case .permission?: permission(e, s)
-            case nil: EmptyView()
+            switch kind {
+            case .menu: menu(e)
+            case .history: history(e)
+            case .swap(let list): swap(e, list)
+            case .add: addSheet(e)
+            case .permission: permission(e, s)
             }
-        } else if case .permission? = model.sheet, let s = model.session, let e = s.exercises.last {
+        } else if case .permission = kind, let s = model.session, let e = s.exercises.last {
             permission(e, s)
         }
     }

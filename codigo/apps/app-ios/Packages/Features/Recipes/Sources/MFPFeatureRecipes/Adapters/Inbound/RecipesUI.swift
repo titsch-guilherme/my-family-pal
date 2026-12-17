@@ -85,7 +85,7 @@ struct RecipesPage<Content: View, Dock: View>: View {
                 .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .environment(\.recipesViewportWidth, viewport)
             .overlay(alignment: .bottomTrailing) {
@@ -258,20 +258,19 @@ struct PickerSheet: View {
     let value: String
     let options: [(id: String, name: String)]
     let pick: (String) -> Void
+    /// Opened from a field of another sheet: closing it goes back there.
+    var nested = false
     let close: () -> Void
     var body: some View {
-        MfpContainedSheet(label, closeLabel: T.commonClose, onDismiss: close) {
-            ScrollView {
-                VStack(spacing: 4) {
-                    ForEach(options, id: \.id) { o in
-                        Button { pick(o.id); close() } label: { MfpListItem(o.name, selected: o.id == value) }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(o.id == value ? .isSelected : [])
-                    }
+        MfpContainedSheet(label, closeLabel: T.commonClose, nested: nested, onDismiss: close) {
+            VStack(spacing: 4) {
+                ForEach(options, id: \.id) { o in
+                    Button { pick(o.id); close() } label: { MfpListItem(o.name, selected: o.id == value) }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(o.id == value ? .isSelected : [])
                 }
-                .padding(.horizontal, MfpSpace.s4)
             }
-            .frame(maxHeight: 420)
+            .padding(.horizontal, MfpSpace.s4)
         }
     }
 }

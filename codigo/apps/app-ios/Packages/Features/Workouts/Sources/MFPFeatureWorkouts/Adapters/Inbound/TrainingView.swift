@@ -71,7 +71,7 @@ public struct TrainingView: View {
             }
             .background(MfpColor.bgApp)
             // A folha cobre a tela inteira, TabBar e rail incluídos, como no protótipo.
-            .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+            .mfpSheet(item: openSheet) { sheet($0) }
             // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
             // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
@@ -131,7 +131,7 @@ public struct TrainingView: View {
             }
         }
         .background(MfpColor.bgApp)
-        .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+        .mfpSheet(item: openSheet) { sheet($0) }
     }
 
     private var deleteBinding: Binding<Bool> {
@@ -591,20 +591,20 @@ public struct TrainingView: View {
     // MARK: Folhas, diálogos e avisos
 
     /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
-    private var isSheet: Bool {
+    private var openSheet: TrainingModel.Sheet? {
         switch model.sheet {
-        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?: true
-        default: false
+        case .actions?, .sets?, .swap?, .workoutActions?, .copyFrom?: model.sheet
+        default: nil
         }
     }
 
-    @ViewBuilder private var sheets: some View {
-        switch model.sheet {
-        case .actions(let id)?: if let item = model.item(id) { actionsSheet(item) }
-        case .sets(let id)?: if let item = model.item(id) { SetsSheet(item: item, model: model) }
-        case .swap(let id, let list)?: if let item = model.item(id) { swapSheet(item, list) }
-        case .workoutActions?: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
-        case .copyFrom(let sources)?: copyFromSheet(sources)
+    @ViewBuilder private func sheet(_ kind: TrainingModel.Sheet) -> some View {
+        switch kind {
+        case .actions(let id): if let item = model.item(id) { actionsSheet(item) }
+        case .sets(let id): if let item = model.item(id) { SetsSheet(item: item, model: model) }
+        case .swap(let id, let list): if let item = model.item(id) { swapSheet(item, list) }
+        case .workoutActions: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
+        case .copyFrom(let sources): copyFromSheet(sources)
         default: EmptyView()
         }
     }
@@ -785,12 +785,22 @@ struct SetsSheet: View {
 
     init(item: WorkoutItem, model: TrainingModel) {
         self.item = item; self.model = model
-        _loads = State(initialValue: item.sets.map { $0.loadKg.map(Fmt.number) ?? "" })
-        _reps = State(initialValue: item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" })
+        _loads = State(initialValue: Self.loads(of: item))
+        _reps = State(initialValue: Self.reps(of: item))
         _rest = State(initialValue: Fmt.clock(item.restSeconds))
     }
 
     private var hasLoad: Bool { item.exercise.logType.hasLoad }
+
+    /// What was typed and not saved yet (the cells of the table are not `MfpField`).
+    private var changed: Bool {
+        loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds)
+    }
+
+    private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.number) ?? "" } }
+    private static func reps(of item: WorkoutItem) -> [String] {
+        item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" }
+    }
 
     private var sets: [SetTarget] {
         loads.indices.map { i in
@@ -811,7 +821,8 @@ struct SetsSheet: View {
     }
 
     var body: some View {
-        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, unsaved: changed,
+                          onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 40, alignment: .leading)
@@ -865,14 +876,16 @@ struct SetsSheet: View {
                         .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
                         if let estimate { Text(estimate).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary) }
                     }
-                    MfpButton(T.commonDone) {
-                        let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
-                        Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
-                    }
                 }
                 // Coluna de 12 de vão com 20 nas laterais, 16 abaixo da tabela (o gap da .mfp-sheet).
                 .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s4)
             }
+        } actions: {
+            MfpButton(T.commonDone) {
+                let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
+                Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
+            }
+            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
     }
 

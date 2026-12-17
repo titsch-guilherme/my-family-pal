@@ -14890,6 +14890,7 @@
       "en-US": "Skip",
       "pt-BR": "Pular",
       "destinos": [
+        "ios:workouts",
         "web:workouts"
       ]
     },
@@ -19003,6 +19004,7 @@
       "en-US": "Discard what you typed?",
       "pt-BR": "Descartar o que você digitou?",
       "destinos": [
+        "ios:app",
         "web:shell"
       ]
     },
@@ -19010,6 +19012,7 @@
       "en-US": "Keep editing",
       "pt-BR": "Continuar editando",
       "destinos": [
+        "ios:app",
         "web:shell"
       ]
     },
@@ -19017,6 +19020,7 @@
       "en-US": "Discard",
       "pt-BR": "Descartar",
       "destinos": [
+        "ios:app",
         "web:shell"
       ]
     }

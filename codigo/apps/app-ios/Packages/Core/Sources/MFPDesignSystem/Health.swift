@@ -84,51 +84,6 @@ public struct MfpMiniAvatar: View {
 
 // MARK: - Sheet contained e busca
 
-/// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
-/// pt de largura (`--mfp-size-sheet-max`). `closeLabel`: botão Fechar (IconButton de 44 com o X) à direita do título,
-/// como no `mfp-sheet__header` aprovado. O véu cobre a tela toda, TopBar inclusive (r11, decisão 5).
-public struct MfpContainedSheet<Content: View>: View {
-    let title: String?
-    let closeLabel: String?
-    let onDismiss: () -> Void
-    let content: Content
-    public init(_ title: String?, closeLabel: String? = nil, onDismiss: @escaping () -> Void,
-                @ViewBuilder content: () -> Content) {
-        self.title = title; self.closeLabel = closeLabel; self.onDismiss = onDismiss; self.content = content()
-    }
-    public var body: some View {
-        ZStack(alignment: .bottom) {
-            MfpColor.scrim
-                .contentShape(.rect)
-                .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
-                    .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
-                if let title, let closeLabel {
-                    // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
-                    HStack(spacing: MfpSpace.s2) {
-                        Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityAddTraits(.isHeader)
-                        MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: onDismiss)
-                    }
-                    .padding(.horizontal, MfpSpace.s5).padding(.top, 20).padding(.bottom, MfpSpace.s2)  // alça a 12, cabeçalho a 36, gap 16
-                } else if let title {
-                    Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
-                        .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                content
-            }
-            .padding(.bottom, MfpSpace.s6)
-            .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
-            .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
-            .accessibilityAddTraits(.isModal)
-        }
-        .transition(.move(edge: .bottom))
-    }
-}
-
 /// Item de ação de uma folha: ícone de 24, título 16/500, meta 14 (56 pt; 64 com meta).
 public struct MfpSheetRow: View {
     let glyph: String
@@ -307,11 +262,37 @@ public struct MfpRestTimer: View {
     let minus: Adjust?
     let plus: Adjust?
     let accessibilityText: String
-    public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String) {
+    /// One line with the time and this button, while the keyboard is open (RN-APP-TELA-003). The count goes on.
+    let oneLine: Bool
+    let skip: Adjust?
+    public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String,
+                oneLine: Bool = false, skip: Adjust? = nil) {
+        self.oneLine = oneLine; self.skip = skip
         self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
         self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
     }
-    public var body: some View {
+    public var body: some View { if oneLine { line } else { panel } }
+
+    /// `kf-rest` of the TecladoEFolhas prototype: 8/16 pt of padding, label and 24 pt time on one baseline, the pill with 44.
+    private var line: some View {
+        HStack(spacing: MfpSpace.s3) {
+            HStack(alignment: .firstTextBaseline, spacing: MfpSpace.s3) {
+                Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
+                Text(time).font(MfpFont.serif(24, .title2)).monospacedDigit()
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !done, let skip { adjust(skip, height: 44) }
+        }
+        .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+        .frame(minHeight: 60)
+        .background(done ? MfpColor.successBg : MfpColor.bgBrand)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private var panel: some View {
         VStack(spacing: MfpSpace.s3) {
             HStack(spacing: MfpSpace.s3) {
                 if !done, let minus { adjust(minus) } else { Color.clear.frame(width: 64, height: 1) }
@@ -341,10 +322,10 @@ public struct MfpRestTimer: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityText)
     }
-    private func adjust(_ a: Adjust) -> some View {
+    private func adjust(_ a: Adjust, height: CGFloat = 48) -> some View {
         Button(action: a.action) {
             Text(a.text).font(MfpFont.sans(15, .subheadline, .bold))
-                .padding(.horizontal, 12).frame(minWidth: 64, minHeight: 48)
+                .padding(.horizontal, 12).frame(minWidth: 64, minHeight: height)
                 .overlay(RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(lineWidth: 1.5))
                 .contentShape(.capsule)
         }

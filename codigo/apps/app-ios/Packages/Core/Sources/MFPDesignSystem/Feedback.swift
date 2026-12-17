@@ -218,6 +218,7 @@ public struct MfpField: View {
     let onSubmit: (() -> Void)?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
+    @Environment(\.mfpSheetControl) private var sheet
 
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
@@ -265,7 +266,9 @@ public struct MfpField: View {
                     .textContentType(kind == .email ? .emailAddress : kind == .name ? .name : kind == .password ? .oneTimeCode : nil)
                     .autocorrectionDisabled(kind == .email || kind == .password)
                     #endif
-                    .onChange(of: text) { _, next in
+                    .onChange(of: text) { previous, next in
+                        // Only what the person types counts as unsaved in a sheet, not a value the screen fills in.
+                        if focused { sheet?.typed(label, from: previous, to: next) }
                         if let maxLength, next.count > maxLength { text = String(next.prefix(maxLength)) }
                     }
                     // Envio pelo teclado: the return key runs the screen's main action (`.next` in long forms).
@@ -292,6 +295,7 @@ public struct MfpField: View {
             if let error { MfpFieldMessage(error, error: true) }
             else if let help { MfpFieldMessage(help) }
         }
+        .mfpKeptInView(focused)
     }
 
     #if canImport(UIKit)
@@ -304,34 +308,6 @@ public struct MfpField: View {
         }
     }
     #endif
-}
-
-// MARK: - Sheet
-
-extension View {
-    /// Folha inferior do design system: `bg-surface-raised`, alça visível, alturas média e grande; no iPad vira folha
-    /// de formulário. Diálogos de confirmação usam `.alert`/`.confirmationDialog` do sistema com `role: .destructive`.
-    public func mfpSheet<Content: View>(isPresented: Binding<Bool>, title: String? = nil, closeLabel: String = "Fechar",
-                                        @ViewBuilder content: @escaping () -> Content) -> some View {
-        sheet(isPresented: isPresented) {
-            NavigationStack {
-                ScrollView { VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }.padding(MfpSpace.s6) }
-                    .navigationTitle(title ?? "")
-                    #if canImport(UIKit)
-                    .navigationBarTitleDisplayMode(.inline)
-                    #endif
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(closeLabel, systemImage: "xmark") { isPresented.wrappedValue = false }.labelStyle(.iconOnly)
-                        }
-                    }
-            }
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-            .presentationSizing(.form)
-            .presentationBackground(MfpColor.bgSurfaceRaised)
-        }
-    }
 }
 
 // MARK: - Dialog

@@ -186,7 +186,7 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                         // Phone: the column fills the height (space-between); wider: centered on both axes.
                         .frame(maxWidth: .infinity, minHeight: pane.size.height, alignment: regular ? .center : .top)
                     }
-                    .scrollDismissesKeyboard(.immediately)
+                    .mfpScrollsWithKeyboard()
                     .scrollBounceBehavior(.basedOnSize)
                 }
             }

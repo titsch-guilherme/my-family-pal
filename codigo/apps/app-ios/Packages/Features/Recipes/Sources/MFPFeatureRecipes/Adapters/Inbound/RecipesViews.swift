@@ -187,8 +187,8 @@ struct RecipeDetailView: View {
             }
         }
         // The sheets cover the whole window, rail and TopBar included, as in the prototype (`acoes`).
-        .mfpDialog(isPresented: $model.sheet) { if let c { actions(c) } }
-        .mfpDialog(item: $model.ingredient) { i in
+        .mfpSheet(isPresented: model.sheet) { if let c { actions(c) } }
+        .mfpSheet(item: model.ingredient) { i in
             if let c {
                 MfpContainedSheet(i.name, closeLabel: T.commonClose, onDismiss: { model.ingredient = nil }) {
                     Note(ingredientPerServingText(i, servings: c.recipe.servings)).padding(.horizontal, MfpSpace.s5).padding(.bottom, MfpSpace.s4)

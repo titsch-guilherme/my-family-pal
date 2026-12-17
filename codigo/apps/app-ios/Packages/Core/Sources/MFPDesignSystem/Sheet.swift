@@ -1,0 +1,315 @@
+import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
+
+// The only sheet of the app (05-design/design-system/componentes/3-aprovado/Sheet, RF-APP-TELA-002): the system's own,
+// with its handle, its drag, its limits and its animation (RN-APP-TELA-005). A screen presents it with `mfpSheet` and
+// draws the inside with `MfpContainedSheet`.
+
+/// Texts of the question asked before a sheet drops what the person typed (`sheet.*` in the catalog, set by the app).
+public struct MfpSheetTexts: Sendable {
+    public let discardTitle: String, keepEditing: String, discard: String
+    public init(discardTitle: String, keepEditing: String, discard: String) {
+        self.discardTitle = discardTitle; self.keepEditing = keepEditing; self.discard = discard
+    }
+}
+
+/// Decides if an open sheet may close (RN-APP-TELA-006). One per open sheet, for as long as it is open.
+@MainActor @Observable public final class MfpSheetControl {
+    /// An action of the sheet is being sent: nothing closes it until the answer.
+    public fileprivate(set) var busy = false
+    /// The question about what was typed is on screen.
+    public var asking = false
+    /// Set by a sheet whose fields are not `MfpField`.
+    fileprivate var unsaved: Bool?
+    /// A step inside the sheet (a list of options, the calendar): closing it goes back, and loses nothing.
+    fileprivate var nested = false
+    @ObservationIgnored fileprivate var onDismiss: () -> Void = {}
+    private var fields: [String: (first: String, now: String)] = [:]
+
+    public init() {}
+
+    /// A field changed by the person. Going back to the first value is not a change.
+    public func typed(_ field: String, from previous: String, to next: String) {
+        fields[field] = (fields[field]?.first ?? previous, next)
+    }
+
+    public var dirty: Bool { unsaved ?? fields.values.contains { $0.first != $0.now } }
+    /// The system must not close the sheet by itself: `attempt` answers the gesture.
+    public var locked: Bool { busy || nested || dirty }
+
+    /// The person wants to close it: the close button, the drag, a tap outside or the escape gesture.
+    public func attempt() {
+        if busy { return }
+        if nested || !dirty { onDismiss() } else { asking = true }
+    }
+
+    public func discard() { asking = false; onDismiss() }
+
+    /// What the content on screen says about closing (`MfpContainedSheet` calls it; public for the tests of the screens).
+    public func show(busy: Bool, unsaved: Bool?, nested: Bool, onDismiss: @escaping () -> Void) {
+        self.busy = busy; self.unsaved = unsaved; self.nested = nested; self.onDismiss = onDismiss
+    }
+
+    fileprivate func reset() { fields = [:]; asking = false; busy = false; unsaved = nil; nested = false }
+}
+
+public extension EnvironmentValues {
+    /// The sheet this view is in, if any.
+    @Entry var mfpSheetControl: MfpSheetControl? = nil
+    @Entry var mfpSheetTexts = MfpSheetTexts(discardTitle: "Discard what you typed?", keepEditing: "Keep editing", discard: "Discard")
+}
+
+extension EnvironmentValues {
+    /// The content is inside the system's sheet, which draws the scrim, the shape and the handle.
+    @Entry var mfpSystemSheet = false
+    /// Height the content needs, reported to the presenter for its detent.
+    @Entry var mfpSheetHeight: Binding<CGFloat>? = nil
+}
+
+extension View {
+    /// Presents the content (an `MfpContainedSheet`) in a sheet while `item` is not nil. The sheet stays the same one when
+    /// `item` changes from one value to another, so a menu that leads to a form does not close and open again.
+    public func mfpSheet<Item, Sheet: View>(item: Item?, @ViewBuilder content: @escaping (Item) -> Sheet) -> some View {
+        modifier(MfpSheetPresenter(item: item, sheet: content))
+    }
+
+    /// Same, driven by a Boolean.
+    public func mfpSheet<Sheet: View>(isPresented: Bool, @ViewBuilder content: @escaping () -> Sheet) -> some View {
+        mfpSheet(item: isPresented ? true : nil) { _ in content() }
+    }
+}
+
+private struct MfpSheetPresenter<Item, Sheet: View>: ViewModifier {
+    let item: Item?
+    let sheet: (Item) -> Sheet
+    /// The content stays drawn while the sheet slides out.
+    @State private var last = Last()
+    @State private var shown = false
+    @State private var control = MfpSheetControl()
+    @State private var height: CGFloat = 0
+    @State private var hostId = UUID()
+    @Environment(\.mfpDialogHost) private var host
+    @Environment(\.mfpSheetTexts) private var texts
+
+    /// Not observed: the sheet is drawn again anyway when the item changes.
+    private final class Last { var item: Item? }
+    private func keep() { if let item { last.item = item } }
+
+    func body(content: Content) -> some View {
+        let _ = keep()
+        #if os(iOS)
+        if let host {
+            content.onChange(of: item != nil, initial: true) { _, present in
+                if present, let item { host.show(AnyView(inside(item)), by: hostId) } else { host.hide(by: hostId) }
+            }
+        } else {
+            presented(content)
+        }
+        #else
+        content.overlay { if let item { inside(item) } }
+        #endif
+    }
+
+    /// Built in its own body, so the sheet follows the model it reads.
+    private func inside(_ item: Item) -> some View {
+        MfpSheetInside { sheet(item) }.environment(\.mfpSheetControl, control).environment(\.mfpSheetTexts, texts)
+    }
+
+    #if os(iOS)
+    private func presented(_ content: Content) -> some View {
+        content
+            .sheet(isPresented: Binding(get: { shown }, set: { open in
+                // Closed by the person with nothing to lose: the screen hears it from the content on screen.
+                if !open, shown { shown = false; control.attempt() }
+            })) {
+                if let item = item ?? last.item {
+                    inside(item)
+                        .environment(\.mfpSystemSheet, true)
+                        .environment(\.mfpSheetHeight, $height)
+                        .background { DismissAttempts { control.attempt() } }
+                        .interactiveDismissDisabled(control.locked)
+                        // Never taller than the system allows: past that the content scrolls inside.
+                        .presentationDetents([.height(max(height, 120))])
+                        .presentationDragIndicator(.visible)
+                        .presentationSizing(.form.fitted(horizontal: false, vertical: true))
+                        .presentationBackground(MfpColor.bgSurfaceRaised)
+                }
+            }
+            .onChange(of: item != nil, initial: true) { _, present in
+                if present { control.reset() }
+                shown = present
+            }
+    }
+    #endif
+}
+
+private struct MfpSheetInside<Sheet: View>: View {
+    @ViewBuilder let sheet: () -> Sheet
+    @Environment(\.mfpSheetControl) private var control
+    @Environment(\.mfpSheetTexts) private var texts
+
+    var body: some View {
+        sheet()
+            .accessibilityAction(.escape) { control?.attempt() }
+            .mfpDialog(isPresented: Binding(get: { control?.asking ?? false }, set: { control?.asking = $0 })) {
+                MfpDialog(texts.discardTitle, danger: true, actions: [
+                    MfpDialogAction(texts.keepEditing) { control?.asking = false },
+                    MfpDialogAction(texts.discard, variant: .danger) { control?.discard() },
+                ])
+            }
+    }
+}
+
+/// The inside of a sheet: the title with the close button, the content, which scrolls when it does not fit, and the
+/// actions, which stay in view above the keyboard (RN-APP-TELA-007).
+///
+/// Outside the system's sheet (the capture tests) it draws the whole sheet as the prototype does (`mfp-sheet--contained`):
+/// the scrim over the window, the 36 × 4 handle, 28 pt corners on top and up to 640 pt wide (`--mfp-size-sheet-max`).
+/// - `busy`: an action is being sent; the sheet stays open until the answer.
+/// - `unsaved`: for fields that are not `MfpField`, which the sheet follows by itself.
+/// - `nested`: a step inside another sheet; closing it goes back.
+public struct MfpContainedSheet<Content: View, Actions: View>: View {
+    let title: String?
+    let closeLabel: String?
+    let busy: Bool
+    let unsaved: Bool?
+    let nested: Bool
+    let onDismiss: () -> Void
+    let content: Content
+    let actions: Actions
+    @Environment(\.mfpSheetControl) private var control
+    @Environment(\.mfpSystemSheet) private var system
+    @Environment(\.mfpSheetHeight) private var reported
+    @State private var headerHeight: CGFloat = 0
+    @State private var contentHeight: CGFloat = 0
+    @State private var actionsHeight: CGFloat = 0
+
+    public init(_ title: String?, closeLabel: String? = nil, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+                onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content, @ViewBuilder actions: () -> Actions) {
+        self.title = title; self.closeLabel = closeLabel; self.busy = busy; self.unsaved = unsaved; self.nested = nested
+        self.onDismiss = onDismiss; self.content = content(); self.actions = actions()
+    }
+
+    private struct Closing: Equatable { let busy: Bool; let unsaved: Bool?; let nested: Bool }
+
+    private func close() { if let control { control.attempt() } else if !busy { onDismiss() } }
+
+    public var body: some View {
+        Group { if system { inSystemSheet } else { drawn } }
+            .onChange(of: Closing(busy: busy, unsaved: unsaved, nested: nested), initial: true) { _, c in
+                control?.show(busy: c.busy, unsaved: c.unsaved, nested: c.nested, onDismiss: onDismiss)
+            }
+    }
+
+    private var inSystemSheet: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) { content }
+                    .padding(.bottom, Actions.self == EmptyView.self ? MfpSpace.s6 : 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .mfpScrollsWithKeyboard()
+            if Actions.self != EmptyView.self {
+                actions.padding(.bottom, MfpSpace.s6)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { actionsHeight = $0 }
+            }
+        }
+        .onChange(of: headerHeight + contentHeight + actionsHeight, initial: true) { _, h in reported?.wrappedValue = h }
+    }
+
+    private var drawn: some View {
+        ZStack(alignment: .bottom) {
+            MfpColor.scrim
+                .contentShape(.rect)
+                .ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
+                    .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
+                header
+                ViewThatFits(in: .vertical) {
+                    VStack(alignment: .leading, spacing: 0) { content }
+                    ScrollView { VStack(alignment: .leading, spacing: 0) { content } }
+                }
+                actions
+            }
+            .padding(.bottom, MfpSpace.s6)
+            .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
+            .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+            .accessibilityAddTraits(.isModal)
+        }
+    }
+
+    @ViewBuilder private var header: some View {
+        if let title, let closeLabel {
+            // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
+            HStack(spacing: MfpSpace.s2) {
+                Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
+                MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: close).disabled(busy)
+            }
+            // The system's handle sits over the top of the sheet; the drawn one takes 16 pt above the header.
+            .padding(.horizontal, MfpSpace.s5).padding(.top, system ? MfpSpace.s6 : 20).padding(.bottom, MfpSpace.s2)
+        } else if let title {
+            Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
+                .padding(.horizontal, MfpSpace.s6).padding(.top, system ? MfpSpace.s6 : MfpSpace.s4).padding(.bottom, MfpSpace.s2)
+                .accessibilityAddTraits(.isHeader)
+        } else if system {
+            Color.clear.frame(height: MfpSpace.s4)
+        }
+    }
+}
+
+extension MfpContainedSheet where Actions == EmptyView {
+    public init(_ title: String?, closeLabel: String? = nil, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+                onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+        self.init(title, closeLabel: closeLabel, busy: busy, unsaved: unsaved, nested: nested, onDismiss: onDismiss, content: content) { EmptyView() }
+    }
+}
+
+#if os(iOS)
+/// Tells when the person tries to close a sheet that `interactiveDismissDisabled` holds: SwiftUI has no callback for it,
+/// UIKit does. It stands in front of SwiftUI's own delegate and passes everything else on.
+private struct DismissAttempts: UIViewControllerRepresentable {
+    let onAttempt: () -> Void
+
+    func makeUIViewController(context: Context) -> Probe { Probe() }
+    func updateUIViewController(_ probe: Probe, context: Context) { probe.onAttempt = onAttempt; probe.attach() }
+
+    final class Probe: UIViewController, UIAdaptivePresentationControllerDelegate {
+        var onAttempt: () -> Void = {}
+        private weak var original: (any UIAdaptivePresentationControllerDelegate)?
+
+        override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); attach() }
+        override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); attach() }
+
+        func attach() {
+            guard viewIfLoaded?.window != nil || parent != nil else { return }
+            var top: UIViewController = self
+            while let p = top.parent { top = p }
+            guard top !== self, top.presentingViewController != nil, let presentation = top.presentationController,
+                  presentation.delegate !== self else { return }
+            original = presentation.delegate
+            presentation.delegate = self
+        }
+
+        func presentationControllerDidAttemptToDismiss(_ controller: UIPresentationController) {
+            original?.presentationControllerDidAttemptToDismiss?(controller)
+            onAttempt()
+        }
+
+        override func responds(to selector: Selector!) -> Bool {
+            super.responds(to: selector) || (original?.responds(to: selector) ?? false)
+        }
+
+        override func forwardingTarget(for selector: Selector!) -> Any? {
+            original?.responds(to: selector) == true ? original : super.forwardingTarget(for: selector)
+        }
+    }
+}
+#endif
