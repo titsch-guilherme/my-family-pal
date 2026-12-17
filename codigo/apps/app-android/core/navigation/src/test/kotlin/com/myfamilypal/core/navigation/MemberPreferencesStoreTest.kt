@@ -92,4 +92,57 @@ class MemberPreferencesStoreTest {
         store.configure(null)
         assertEquals(false, storage.data.containsKey("u-1"))
     }
+
+    @Test fun `(RF-APP-DADOS-005) C01 Preferência sem conexão - the order and the dismissed notice apply at once and go when the connection returns`() = runTest {
+        val backend = Backend(online = false)
+        val store = MemberPreferencesStore { at }
+        store.configure(backend, member = "u-1")
+        store.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("assistant", "health")))
+        store.update(dismissNotice = "first-steps")
+        assertEquals(listOf("assistant", "health"), store.state.value.preferences.navigationOrder?.value)
+        assertEquals(listOf("first-steps"), store.state.value.preferences.dismissedNotices.map { it.key })
+        assertEquals(true, store.state.value.pending)
+        assertEquals(emptyList<PreferencesUpdate>(), backend.saved)
+        backend.online = true
+        store.retry()
+        val sent = backend.saved.single()
+        assertEquals(listOf("assistant", "health"), sent.navigationOrder?.value)
+        assertEquals(listOf("first-steps"), sent.notices.map { it.key })
+        assertEquals(false, store.state.value.pending)
+    }
+
+    /** The service as two devices see it: it keeps the latest change of each field (ADR-0070). */
+    private class SharedService(var online: Boolean = true) : PreferencesBackend {
+        var kept = MemberPreferences()
+        override suspend fun load() = if (online) kept else error("offline")
+        override suspend fun save(update: PreferencesUpdate) { if (online) kept = kept.apply(update) else error("offline") }
+    }
+
+    @Test fun `(RF-APP-DADOS-005) C02 Conflito de preferência entre aparelhos - the latest change wins, not the last to arrive`() = runTest {
+        val service = SharedService(online = false)
+        val phone = MemberPreferencesStore { at }
+        phone.configure(service, member = "u-1")
+        phone.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("family")))
+        // Ten minutes later, on the computer, which has a connection.
+        service.kept = MemberPreferences(navigationOrder = Timed(listOf("health"), at.plusSeconds(600).toString()))
+        service.online = true
+        phone.retry()
+        phone.refresh()
+        assertEquals(listOf("health"), service.kept.navigationOrder?.value)
+        assertEquals(listOf("health"), phone.state.value.preferences.navigationOrder?.value)
+        assertEquals(false, phone.state.value.pending)
+    }
+
+    @Test fun `(RF-APP-DADOS-005) C02 Conflito de preferência entre aparelhos - the change made offline wins when it is the latest`() = runTest {
+        val service = SharedService().apply { kept = MemberPreferences(navigationOrder = Timed(listOf("health"), at.minusSeconds(600).toString())) }
+        val phone = MemberPreferencesStore { at }
+        phone.configure(service, member = "u-1")
+        service.online = false
+        phone.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("family")))
+        service.online = true
+        phone.retry()
+        phone.refresh()
+        assertEquals(listOf("family"), service.kept.navigationOrder?.value)
+        assertEquals(listOf("family"), phone.state.value.preferences.navigationOrder?.value)
+    }
 }

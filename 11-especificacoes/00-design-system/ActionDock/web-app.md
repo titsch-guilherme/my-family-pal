@@ -45,7 +45,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 - Todas as variantes, estados (padrão, foco, desabilitado, erro quando houver) e temas claro e escuro do README; alvo de toque e contraste (RNF-USAB-001, RNF-USAB-003).
 - Teste de componente ou preview com captura no PR (unidade e componente (Vitest + Testing Library) em `tests/`).
-- `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`).
+- `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`).
 
 ## 5. Base desta spec
 

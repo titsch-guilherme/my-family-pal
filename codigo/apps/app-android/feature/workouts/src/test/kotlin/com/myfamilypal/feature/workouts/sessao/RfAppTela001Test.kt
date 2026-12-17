@@ -1,0 +1,101 @@
+package com.myfamilypal.feature.workouts.sessao
+
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.testing.SimulatedKeyboard
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+/** RF-APP-TELA-001 in the workout: the set being edited while the rest counts (RN-APP-TELA-003). */
+@RunWith(RobolectricTestRunner::class)
+class RfAppTela001Test {
+    @get:Rule val compose = createComposeRule()
+    private val pullover = 3
+    private val world = SessionWorld()
+    private val harness = SessionVmHarness(world)
+
+    private fun resting() {
+        harness.open(runBlocking { world.sessions.log(world.sessions.goTo(world.start(PULL1), pullover), pullover, 0) })
+        compose.setContent {
+            MfpTheme {
+                MfpNavigationSuite(destinations = emptyList(), selected = null, onSelect = {}, showTabBar = false) { WorkoutSessionScreen(harness.vm) }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun keyboard(heightPx: Int) {
+        compose.runOnIdle { SimulatedKeyboard.show(heightPx) }
+        compose.waitForIdle()
+    }
+
+    private fun load() = compose.onNodeWithContentDescription("Carga da série 2", substring = true)
+    private fun SemanticsNodeInteraction.box() = fetchSemanticsNode().let { assertEquals(it.size.height.toFloat(), it.boundsInWindow.height, "inteiro"); it.boundsInWindow }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-xhdpi")
+    fun `(RF-APP-TELA-001) C03 Serie do treino durante o descanso`() {
+        resting()
+        compose.onNodeWithText("Pular descanso").assertIsDisplayed()
+        load().performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+
+        val top = compose.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().size.height - SimulatedKeyboard.HEIGHT
+        val field = load().box()
+        val rest = compose.onNodeWithText("DESCANSO").box()
+        val log = compose.onNodeWithText("Registrar série").box()
+        assertTrue(field.bottom <= rest.top && rest.bottom <= log.top && log.bottom <= top, "serie $field, descanso $rest, acao $log, teclado $top")
+        compose.onNodeWithContentDescription("Pular descanso").assertIsDisplayed()
+        compose.onAllNodes(hasText("+15 s")).fetchSemanticsNodes().let { assertTrue(it.isEmpty(), "uma linha, sem os ajustes") }
+
+        compose.onNodeWithText("01:00").assertIsDisplayed()
+        world.clock.advance(2)
+        compose.runOnIdle { harness.vm.tick() }
+        compose.onNodeWithText("00:58").assertIsDisplayed()
+
+        keyboard(0)
+        compose.onNodeWithText("Pular descanso").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-xhdpi")
+    fun `(RF-APP-TELA-001) C03 Registrar no primeiro toque durante o descanso`() {
+        resting()
+        load().performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        compose.onNodeWithText("Registrar série").performClick()
+        compose.waitForIdle()
+        val s = assertNotNull(runBlocking { world.drafts.byId("session-1") })
+        assertEquals(2, s.exercises[pullover].doneSets)
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w360dp-h640dp-xhdpi", fontScale = 2f)
+    fun `(RF-APP-TELA-001) C05 Sem espaco o descanso some antes do campo e da acao`() {
+        resting()
+        load().performScrollTo().performClick()
+        keyboard(SimulatedKeyboard.HEIGHT)
+        compose.onNodeWithText("DESCANSO").assertDoesNotExist()
+        load().box()
+        compose.onNodeWithText("Registrar série").box()
+    }
+}

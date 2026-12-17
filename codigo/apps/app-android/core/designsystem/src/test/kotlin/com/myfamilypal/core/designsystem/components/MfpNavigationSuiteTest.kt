@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
@@ -23,13 +24,17 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * Shape, current destination and badge of the main navigation (00-compartilhado, navegacao-principal), rendered on the JVM.
@@ -63,6 +68,7 @@ class MfpNavigationSuiteTest {
     private fun assertForm(tabBar: Boolean, rail: Boolean) {
         assertEquals(tabBar, compose.onAllNodesWithTagCount(MfpNavTags.TAB_BAR) > 0, "barra")
         assertEquals(rail, compose.onAllNodesWithTagCount(MfpNavTags.RAIL) > 0, "rail")
+        assertEquals(!tabBar && !rail, compose.onAllNodesWithTagCount(MfpNavTags.DRAWER) > 0, "gaveta")
         labels.forEach { compose.onNodeWithText(it).assertExists() }
     }
 
@@ -88,6 +94,16 @@ class MfpNavigationSuiteTest {
     fun `RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos`() {
         show()
         assertForm(tabBar = false, rail = false)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1280dp-h800dp-land")
+    fun `RF-APP-NAV-004 the drawer carries the logo, the current destination and the badge read aloud`() {
+        show(selected = "Família", badge = 1 to "1 convite falhou")
+        compose.onNodeWithText("My Family Pal").assertIsDisplayed()
+        compose.onNodeWithText("Família").assertIsSelected()
+        compose.onNodeWithText("Início").assertIsNotSelected()
+        compose.onNodeWithContentDescription("1 convite falhou").assertExists()
     }
 
     @Test
@@ -118,9 +134,33 @@ class MfpNavigationSuiteTest {
 
     @Test
     @Config(qualifiers = "pt-rBR-w390dp-h844dp-port", fontScale = 2.0f)
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun `RF-APP-NAV-004 C04 fonte grande mostra todos os rótulos`() {
         show()
-        labels.forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        assertLabelsWhole()
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w700dp-h900dp-port", fontScale = 2.0f)
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `RF-APP-NAV-004 C04 fonte grande no rail`() {
+        show()
+        assertLabelsWhole()
+    }
+
+    /** Every label whole, in one line, the same size for all and never under 12 dp. */
+    private fun assertLabelsWhole() {
+        val sizes = labels.map { label ->
+            val results = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(label, useUnmergedTree = true).assertIsDisplayed()
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+            val text = results.single()
+            assertEquals(1, text.lineCount, label)
+            assertEquals(label.length, text.getLineEnd(0, visibleEnd = true), "$label cortado")
+            with(text.layoutInput.density) { text.layoutInput.style.fontSize.toPx() }
+        }
+        assertEquals(1, sizes.distinct().size, "tamanhos: $sizes")
+        assertTrue(sizes.first() >= 12 * compose.density.density - 0.1f, "menor que 12 dp: ${sizes.first()}")
     }
 
     @Test
