@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ApplicationProvider
@@ -21,6 +23,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.app.MainActivity
 import com.myfamilypal.app.di.MockLaunch
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -135,6 +138,12 @@ class NavigationScreenshotTest(private val case: Case) {
             see("Adicionar membro")
         }
 
+        private fun App.addMember() {
+            family()
+            tap("Adicionar membro")
+            waitUntil(WAIT) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        }
+
         private fun App.ownProfile() {
             family()
             tap("Guilherme (você)")
@@ -186,6 +195,15 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Família")
                 see("Marina")
                 check(onAllNodesWithText("Adicionar membro").fetchSemanticsNodes().isEmpty()) { "a dependent does not add members" }
+            },
+            // TecladoEFolhas: the form with the keyboard; the workout and sheet states are in the capture test of workouts.
+            Case(listOf("RF-APP-TELA-001"), "tela-formulario") { addMember() },
+            Case(listOf("RF-APP-TELA-001"), "tela-formulario-teclado") {
+                addMember()
+                onAllNodes(hasSetTextAction()).onFirst().performClick()
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Pedro")
+                waitForIdle()
+                runOnUiThread { SimulatedKeyboard.show() }
             },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()

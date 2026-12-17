@@ -565,7 +565,14 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
     val valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trim().length <= 60
     val optional = stringResource(R.string.nutrition_optional)
     val macroError = stringResource(R.string.add_food_macro_limit)
-    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_quick_calories), closeLabel = stringResource(R.string.common_close)) {
+    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_quick_calories), closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
+        MfpButton(stringResource(R.string.nutrition_log), {
+            tried = true
+            if (valid) {
+                onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
+            }
+        }, Modifier.fillMaxWidth(), busy = busy)
+    }) {
         Note(stringResource(R.string.add_food_quick_hint))
         MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
         MfpField(
@@ -580,12 +587,6 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
         MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null)
         MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null)
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        MfpButton(stringResource(R.string.nutrition_log), {
-            tried = true
-            if (valid) {
-                onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
-            }
-        }, Modifier.fillMaxWidth(), busy = busy)
     }
 }
 

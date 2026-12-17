@@ -1,0 +1,100 @@
+package com.myfamilypal.core.designsystem.components
+
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import kotlinx.coroutines.flow.collectLatest
+
+// Keyboard and sheets (RF-APP-TELA-001, RF-APP-TELA-002). The app frame (MfpNavigationSuite) ends at the keyboard, so
+// every screen keeps its ActionDock on top of it; here are the pieces the fields and the footers use.
+
+/**
+ * RN-APP-TELA-001: while [focused], keeps the whole block (label, field, and help or error) in view when the keyboard
+ * opens, changes height or the focus arrives. The text field alone asks only for its own line.
+ */
+@Composable
+fun Modifier.mfpKeepInView(focused: Boolean): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    val ime = WindowInsets.ime
+    val density = LocalDensity.current
+    if (focused) LaunchedEffect(requester, ime, density) {
+        snapshotFlow { ime.getBottom(density) }.collectLatest {
+            // The frame resizes first; then the block is scrolled into what is left of the screen.
+            withFrameNanos { }
+            requester.bringIntoView()
+        }
+    }
+    return bringIntoViewRequester(requester)
+}
+
+/** RN-APP-TELA-003: how a panel over the main action (the rest of the workout) shows with the keyboard open. */
+enum class MfpFooterPanel { Full, OneLine, Hidden }
+
+/**
+ * Full without the keyboard, one line with it, and hidden when what is left of the screen, at the current font size, is
+ * not enough for the field being edited, the panel and the action.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun mfpFooterPanel(): MfpFooterPanel {
+    if (!WindowInsets.isImeVisible) return MfpFooterPanel.Full
+    val density = LocalDensity.current
+    val left = LocalConfiguration.current.screenHeightDp - WindowInsets.ime.getBottom(density) / density.density
+    return if (left / density.fontScale >= MIN_HEIGHT_FOR_PANEL) MfpFooterPanel.OneLine else MfpFooterPanel.Hidden
+}
+
+/** Top bar (64), the set being edited with its header (130), the one-line panel (60) and the action (84). */
+private const val MIN_HEIGHT_FOR_PANEL = 338f
+
+/**
+ * What was typed in a sheet and not saved (RN-APP-TELA-006): a text field whose value is no longer the one it had when
+ * the person entered it. A field that went back to its first value does not count.
+ */
+class MfpTypedFields internal constructor() {
+    private val changed = mutableStateMapOf<Any, Boolean>()
+    val any: Boolean get() = changed.values.any { it }
+
+    internal fun report(field: Any, differs: Boolean) {
+        changed[field] = differs
+    }
+}
+
+internal val LocalMfpTypedFields = compositionLocalOf<MfpTypedFields?> { null }
+
+/** For a text field drawn outside [MfpField]: tells the sheet around it that something was typed. Not for searches. */
+@Composable
+fun MfpTrackTyped(value: String, focused: Boolean) {
+    val fields = LocalMfpTypedFields.current ?: return
+    val entry = remember { TypedEntry() }
+    if (focused && entry.initial == null) entry.initial = value
+    val initial = entry.initial
+    LaunchedEffect(fields, value, initial) { if (initial != null) fields.report(entry, value != initial) }
+}
+
+private class TypedEntry {
+    var initial: String? = null
+}
+
+/** Texts of the question asked before discarding what was typed in a sheet (RN-APP-TELA-006). */
+data class MfpSheetTexts(
+    val discardTitle: String = "Descartar o que você digitou?",
+    val keepEditing: String = "Continuar editando",
+    val discard: String = "Descartar",
+)
+
+/** The app passes the texts in the language of the interface once, above every screen. */
+val LocalMfpSheetTexts = staticCompositionLocalOf { MfpSheetTexts() }

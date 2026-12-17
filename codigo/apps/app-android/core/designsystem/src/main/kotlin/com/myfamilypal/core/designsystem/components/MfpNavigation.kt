@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -146,7 +147,14 @@ fun MfpNavigationSuite(
     // The branches below place the content in different slots. Movable content keeps the screen (and what it
     // remembers, like an open dialog) when the form changes: the keyboard opening hides the TabBar.
     val latestContent by rememberUpdatedState(content)
-    val screen = remember { movableContentOf { latestContent() } }
+    // RN-APP-TELA-002: the screen ends at the keyboard, so its ActionDock goes up with it. Not while the TabBar shows
+    // (the keyboard is closing behind it); as `showTabBar` goes away with the keyboard, the modifier changes, not the tree.
+    val barBelow = rememberUpdatedState(visible && showTabBar && mfpCompactWindow())
+    val screen = remember {
+        movableContentOf {
+            Box(Modifier.fillMaxSize().then(if (barBelow.value) Modifier else Modifier.imePadding()), propagateMinConstraints = true) { latestContent() }
+        }
+    }
     // Item colors are read in composition here: the `navigationSuiteItems` builder is not composable.
     val colorsByModule = listOf<MfpModule?>(null, *MfpModule.entries.toTypedArray()).associateWith { itemColors(it) }
     // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).

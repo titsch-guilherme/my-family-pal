@@ -43,4 +43,8 @@
 
     <string name="navigation_home_shortcuts_title">Atalhos no Início</string>
     <string name="navigation_home_shortcuts_limit">Até 4 atalhos</string>
+
+    <string name="sheet_discard_title">Descartar o que você digitou?</string>
+    <string name="sheet_keep_editing">Continuar editando</string>
+    <string name="sheet_discard">Descartar</string>
 </resources>

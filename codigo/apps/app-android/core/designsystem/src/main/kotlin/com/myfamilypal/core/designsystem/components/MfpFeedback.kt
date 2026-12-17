@@ -65,7 +65,18 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -342,12 +353,14 @@ fun MfpField(
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
-    Column(modifier.fillMaxWidth()) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    if (!readOnly && kind != MfpFieldKind.Search) MfpTrackTyped(value, focused)
+    Column(modifier.fillMaxWidth().mfpKeepInView(focused)) {
         if (!hideLabel) Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
             if (optionalLabel != null) Text(optionalLabel, style = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
-        val interaction = remember { MutableInteractionSource() }
         val fieldColors = OutlinedTextFieldDefaults.colors(
             unfocusedContainerColor = if (dimmed) c.bgSubtle else c.bgSurface,
             focusedContainerColor = c.bgSurface,
@@ -529,8 +542,14 @@ fun MfpDialog(
 
 /**
  * Folha inferior modal (opções de um item, formulário curto): `bg-surface-raised`, cantos de 28 dp, alça e véu do
- * design system; título com fechar quando `onClose` é dado. Não feche em caso de erro: mostre um Banner dentro dela.
+ * design system; título com fechar quando `title` é dado. Não feche em caso de erro: mostre um Banner dentro dela.
  * `dimBehind = false` deixa o véu para a tela, que escurece só o conteúdo (`mfp-scrim--contained`, a barra do topo fica clara).
+ *
+ * Arrastar é o gesto da folha do Material 3 (RN-APP-TELA-004 e -005): pela alça, pelo cabeçalho e pelo conteúdo no topo.
+ * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007).
+ * `busy` segura a folha enquanto a ação é enviada. Com algo digitado, fechar pergunta antes de descartar
+ * (RN-APP-TELA-006): a folha descobre sozinha pelos campos; `unsaved` dá a resposta da tela quando ela sabe melhor.
+ * `inset` é a margem lateral do conteúdo (0 para uma tabela de ponta a ponta); o cabeçalho e as ações ficam em 20 dp.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -539,28 +558,78 @@ fun MfpSheet(
     title: String? = null,
     closeLabel: String = "Fechar",
     dimBehind: Boolean = true,
+    busy: Boolean = false,
+    unsaved: Boolean? = null,
+    inset: Dp = 20.dp,
+    actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
+    val texts = LocalMfpSheetTexts.current
+    val typed = remember { MfpTypedFields() }
+    var asking by remember { mutableStateOf(false) }
+    val held by rememberUpdatedState(busy)
+    val dirty by rememberUpdatedState(unsaved ?: typed.any)
+    val dismiss by rememberUpdatedState(onDismiss)
+    val finger = remember { FingerDown() }
+    // On the parts of the sheet, not on its `modifier`: that one covers the top of the window, over the scrim.
+    val watch = Modifier.pointerInput(finger) {
+        awaitPointerEventScope {
+            while (true) finger.down = awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed }
+        }
+    }
+    /** True when the sheet may close; false when it stays (an action is being sent, or the person answers first). */
+    fun mayClose(): Boolean {
+        if (held) return false
+        // While the finger is down the sheet only follows it; the question waits for the release.
+        if (dirty) { if (!finger.down) asking = true; return false }
+        return true
+    }
+    fun close() { if (mayClose()) dismiss() }
+    // Remembered: the sheet state is keyed by this callback, and a new one would start the sheet over.
+    val confirm = remember { { value: SheetValue -> value != SheetValue.Hidden || mayClose() } }
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        onDismissRequest = ::close,
+        sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            confirmValueChange = confirm,
+        ),
         containerColor = c.bgSurfaceRaised,
         scrimColor = if (dimBehind) c.scrim else Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
-        dragHandle = { Box(Modifier.padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
+        dragHandle = { Box(Modifier.then(watch).padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            if (title != null) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                    MfpIconButton(MfpGlyphs.Close, closeLabel, onDismiss)
+        CompositionLocalProvider(LocalMfpTypedFields provides typed) {
+            Column(Modifier.fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (title != null) {
+                    Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
+                        MfpIconButton(MfpGlyphs.Close, closeLabel, ::close, enabled = !busy)
+                    }
                 }
+                Column(
+                    Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = inset),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    content = content,
+                )
+                if (actions != null) Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
             }
-            content()
         }
+        if (asking) MfpDialog(
+            title = texts.discardTitle,
+            confirm = texts.discard,
+            onConfirm = { asking = false; dismiss() },
+            dismiss = texts.keepEditing,
+            onDismiss = { asking = false },
+            danger = true,
+        )
     }
+}
+
+private class FingerDown {
+    var down = false
 }
 
 // ---------------------------------------------------------------------------------------------- Snackbar

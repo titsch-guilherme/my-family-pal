@@ -1,5 +1,7 @@
 package com.myfamilypal.app.ui
 
+import com.myfamilypal.core.designsystem.components.LocalMfpSheetTexts
+import com.myfamilypal.core.designsystem.components.MfpSheetTexts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
@@ -163,6 +165,7 @@ fun MfpApp(
     ) {
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
+            LocalMfpSheetTexts provides MfpSheetTexts(stringResource(R.string.sheet_discard_title), stringResource(R.string.sheet_keep_editing), stringResource(R.string.sheet_discard)),
             LocalDestinationSections provides sections,
             LocalDestinationReselections provides nav.reselectionsOf(current),
             LocalNavigationOrderStore provides navigationOrderStore,
