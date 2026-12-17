@@ -8754,9 +8754,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:37:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 15891)",
+      "sha": "dfd38f7b5",
+      "capturado_em": "2026-12-17T08:53:17",
       "origem": "playwright"
     },
     {
@@ -8804,9 +8804,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:37:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 15891)",
+      "sha": "dfd38f7b5",
+      "capturado_em": "2026-12-17T08:53:19",
       "origem": "playwright"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T08:25:30"
+  "atualizado": "2026-12-17T08:53:19"
 }

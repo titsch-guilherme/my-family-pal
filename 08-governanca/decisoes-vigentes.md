@@ -210,7 +210,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-612 | Exceção de portão vale só para o PR que o responsável liberar. | ADR-0077; DEC-476, DEC-481 |
 | DEC-614 | O PR 267 fica como entrou, sem três rodadas seguidas no iPhone. | `revisoes-de-pr/pr-267.md` |
 
-## Decisões de implementação temporárias abertas (44)
+## Decisões de implementação temporárias abertas (45)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
