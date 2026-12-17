@@ -382,6 +382,21 @@ class CapturaVelhaTest(unittest.TestCase):
         self.assertEqual(self.outras(["RF-T", "RF-DESCONHECIDO"]), [])
         self.assertEqual(self.outras([]), [])
 
+    def test_the_gate_charges_the_capture_with_the_folders_left_out(self):
+        item = {"id": "tela", "rfs": ["RF-T"], "plataformas": ["web"], "web": {"rota": ""}}
+        d = {**self.d, "aderencia": {"comparacoes": [], "limiar": 0.95}, "roteiro": [item],
+             "capturas": [{"roteiro": "tela", "plataforma": "web", "sha": "x", "arquivo": "tela.png", "tipo": "imagem"}]}
+        rf = {"id": "RF-T", "componentes": [], "plataformas_ui": ["web"], "testes": {}, "sem_linha": [], "cenarios": [],
+              "checks": [{"chave": k, "status": ad.OK, "detalhe": ""} for k in ("registro", "base")]}
+        antes = ad.mudou_desde
+        try:
+            for mudou, velha in (("family", False), ("workouts", True)):
+                ad.mudou_desde = lambda sha, pastas, fora=(), m=mudou: self.WEB + m not in fora
+                bloqueios = ad.cobrar_rf(rf, d, ["web-app"], {"web"}, com_e2e=False)[0]
+                self.assertEqual(any("é de antes da última mudança" in b for b in bloqueios), velha, mudou)
+        finally:
+            ad.mudou_desde = antes
+
     def test_a_change_in_a_folder_left_out_does_not_count(self):
         antes = ad.R
         with tempfile.TemporaryDirectory() as tmp:
