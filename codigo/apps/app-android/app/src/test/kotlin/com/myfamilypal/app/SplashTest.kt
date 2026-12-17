@@ -22,4 +22,24 @@ class SplashTest {
         assertFalse(manifest.contains("SplashActivity"))
         assertFalse(File(main, "res/layout").listFiles().orEmpty().any { it.name.contains("splash") })
     }
+
+    @Test
+    fun `(ADR-0080) the launcher icon has the four blocks on cream, inside the safe area, and a one colour layer`() {
+        val icon = File(main, "res/mipmap-anydpi-v26/ic_launcher.xml").readText()
+        assertTrue(icon.contains("<monochrome android:drawable=\"@drawable/ic_launcher_monochrome\""))
+        assertTrue(File(main, "res/values/colors.xml").readText().contains("\"ic_launcher_background\">#F8F5EE<"))
+        fun colors(name: String) = Regex("fillColor=\"([^\"]+)\"").findAll(File(main, "res/drawable/$name.xml").readText()).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("#4A5539", "#C58680", "#437158", "#8D6D52"), colors("ic_launcher_foreground"))
+        assertEquals(List(4) { "#FF000000" }, colors("ic_launcher_monochrome"))
+        // The symbol fills 36 of its 48 units; its farthest corner must stay within 33 dp of the centre of the icon.
+        val scale = Regex("scaleX=\"([0-9.]+)\"").find(File(main, "res/drawable/ic_launcher_foreground.xml").readText())!!.groupValues[1].toDouble()
+        assertTrue(scale * ((18 - 4.5) * Math.sqrt(2.0) + 4.5) <= 33)
+    }
+
+    @Test
+    fun `(ADR-0080) the dark splash keeps the same icon, on a cream disc`() {
+        val splash = File(main, "res/values-night/themes.xml").readText()
+        assertTrue(splash.contains("windowSplashScreenIconBackgroundColor\">@color/ic_launcher_background"))
+        assertTrue(splash.contains("windowSplashScreenAnimatedIcon\">@drawable/ic_launcher_foreground"))
+    }
 }

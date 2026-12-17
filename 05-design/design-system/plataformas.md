@@ -195,7 +195,7 @@ Desenho: símbolo "quatro blocos" (ADR-0080; ver [`../marca/README.md`](../marca
 | iOS 26 | Aparências padrão ([`icone-app.svg`](../marca/logotipo/icone-app.svg)), escura ([`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg)) e tingida ([`icone-app-tingido.svg`](../marca/logotipo/icone-app-tingido.svg)), com os blocos em camadas sobre o fundo. |
 | Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (os blocos ficam dentro da zona segura de 80% do *maskable*). |
 
-No código, o ícone do Android ainda é o placeholder (bola `rose-600` sem letra, `ic_launcher_foreground.xml`); trocar quando o ícone entrar numa entrega de código.
+No código: Android em `ic_launcher_foreground.xml` e `ic_launcher_monochrome.xml`; iOS em `Resources/Assets.xcassets/AppIcon.appiconset`, com os três PNGs exportados dos SVGs acima.
 
 ### 5.3 Fontes empacotadas
 
