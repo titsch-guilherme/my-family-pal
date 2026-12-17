@@ -91,6 +91,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
-
-- 2026-12-17: no Android e no iOS os títulos dos testes trazem C01 e C02 trocados em relação à história (o teste "com sessão" é o C02 e o "entrar com Google" é o C01). Os dois comportamentos passam; o acerto dos títulos fica para o PR de ajustes dos testes.
+- 2026-12-17: no web, no Android e no iOS os títulos dos testes trazem C01 e C02 trocados em relação à história (o teste "com sessão" é o C02 e o "entrar com Google" é o C01). Os dois comportamentos passam; o acerto dos títulos fica para o PR de ajustes dos testes.

@@ -94,4 +94,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- 2026-12-17 (revisão do PR 261): no web, no Android e no iOS os testes que citam C01, C02 e C03 seguem outra numeração (C01 primeiro acesso, C02 conta sem família, C03 conta com família). O comportamento do C01 e do C03 da história está provado, com o número trocado. **O C02 da história, "Login iniciado pelo aceite de convite", não é provado pelo teste ligado na tabela 1:** quem o exercita é o teste "entrar com Google" do RF-IDF-CONVITE-010, no módulo de família, que no iOS não confere a ida ao Início. O acerto fica para o PR de ajustes dos testes.

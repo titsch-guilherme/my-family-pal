@@ -91,6 +91,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
-
 - 2026-12-17: no Android e no iOS o C02 é provado pelo teste "C01 sai da família atual e aceita", que confere a outra família e faz a troca, mas não cita o C02; o acerto do título fica para o PR de ajustes dos testes.
