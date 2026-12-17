@@ -38,6 +38,9 @@ interface SessionArchive {
      * it ended: true when the person went on with it after that, and then this copy is dropped instead of sent.
      */
     suspend fun flush(superseded: suspend (sessionId: String, finishedAt: Instant) -> Boolean = { _, _ -> false }): Set<String>
+
+    /** Takes a discarded session out of what is waiting: the app may have closed while it was being saved. */
+    suspend fun drop(sessionId: String)
 }
 
 /** The session to show of those on the device: the person's own first, then the last one touched of a known member. */
