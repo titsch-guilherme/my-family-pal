@@ -107,6 +107,7 @@ ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-
 OK, AVISO, FALHA, NA = "ok", "aviso", "falha", "na"
 ADIADO = "adiado"                    # verificação adiada por decisão do responsável (`adiamentos` na config.json)
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DECISOES_ARQUIVADAS_MD = "08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md"
 CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
 TELAS_DIR = "05-design/telas"
@@ -190,6 +191,8 @@ def cmd_testes(a) -> None:
                 print(f"– {s['componente']}/{s['nome']}: pulado (falta {' ou '.join(req)} nesta máquina)")
                 continue
             arq = os.path.join(destino, f"{s['componente']}__{s['nome']}.xml")
+            if os.path.exists(arq):   # suíte que para antes de escrever o XML (pré-voo do rodar.sh) não herda o resultado anterior
+                os.remove(arq)
             if s.get("resultados"):   # resultados antigos não entram na execução nova
                 for velho in glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True):
                     os.remove(velho)
@@ -521,6 +524,19 @@ def decisoes_registradas() -> set[str]:
         return set()
 
 
+def falta_da_decisao(dec: str) -> str:
+    """Por que `dec` não sustenta uma entrada da config.json. A arquivada deixou de valer (`decisoes.py arquivar`)."""
+    try:
+        with open(os.path.join(R, DECISOES_ARQUIVADAS_MD), encoding="utf-8") as f:
+            for linha in f:
+                cels = [c.strip() for c in re.split(r"(?<!\\)\|", linha)[1:-1]]
+                if len(cels) == 9 and cels[0] == dec:
+                    return f"{dec} foi arquivada em {cels[7]} ({cels[8]}) e não vale mais: peça decisão nova ao responsável ou tire a entrada"
+    except FileNotFoundError:
+        pass
+    return f"{dec} não está em {DECISOES_MD}"
+
+
 def regras_de_cobranca(mod: str) -> dict:
     """`telas_por_plataforma` e `adiamentos` da config.json. Só valem com a decisão no registro (`DEC-NNN`)."""
     cfg, decs, erros = config(mod), decisoes_registradas(), []
@@ -534,7 +550,7 @@ def regras_de_cobranca(mod: str) -> dict:
             erros.append(f"config.json `{chave}` ({nome}): falta {', '.join(falta)}")
             return False
         if e["decisao"] not in decs:
-            erros.append(f"config.json `{chave}` ({nome}): {e['decisao']} não está em {DECISOES_MD}")
+            erros.append(f"config.json `{chave}` ({nome}): {falta_da_decisao(e['decisao'])}")
             return False
         return True
 
@@ -1324,6 +1340,80 @@ def mudou_desde(sha: str, pastas) -> bool:
     return bool(git("status", "--porcelain", "--untracked-files=normal", "--", *pastas).strip())
 
 
+INDICE_VALIDACOES = re.compile(r"06-qualidade/validacoes/[^/]+/README\.md")
+MATRIZ_RASTREABILIDADE = "06-qualidade/rastreabilidade/README.md"
+
+
+def sem_coluna_teste(linha: str) -> str:
+    """Linha da matriz sem a última coluna (`Teste`), a única que `validacao.py indice --matriz` escreve."""
+    return linha.rstrip().removesuffix("|").rpartition("|")[0]
+
+
+def rfs_citados(diff: str) -> set[str]:
+    """RFs citados nas linhas acrescentadas do diff (`git diff -U0`).
+
+    Linha regenerada por `validacao.py indice [--matriz]` não conta: ela muda também para RF em que o PR não mexeu
+    (a marca "revalidar" já pendente). São o índice de validações do módulo, gerado por inteiro, e a linha da matriz em
+    que só mudou a coluna `Teste`. O registro de validação do RF conta, pelo conteúdo e pelo caminho.
+    """
+    citados, arquivo, corpo = set(), "", False
+    antes, depois = [], []
+    for l in diff.splitlines():
+        if l.startswith("diff --git "):
+            arquivo, corpo = "", False
+        elif l.startswith("@@"):
+            corpo = True
+        elif not corpo:
+            if l.startswith("+++ "):
+                arquivo = l[4:].removeprefix("b/").strip()
+        elif arquivo == MATRIZ_RASTREABILIDADE and l[:1] in "+-":
+            (depois if l[0] == "+" else antes).append(l[1:])
+        elif l.startswith("+") and not INDICE_VALIDACOES.fullmatch(arquivo):
+            citados |= set(RF_ID.findall(l))
+    iguais = {sem_coluna_teste(l) for l in antes if l.startswith("| RF-")}
+    for l in depois:
+        if not (l.startswith("| RF-") and sem_coluna_teste(l) in iguais):
+            citados |= set(RF_ID.findall(l))
+    return citados
+
+
+def itens_mudados_pelo_pr(mod: str, itens: list[str], alterados: set[str], prototipos: dict[str, str], dados: str,
+                          textos_base: dict, textos: dict) -> set[str]:
+    """Dos itens do pacote que mudaram depois do carimbo, os que o próprio PR muda em relação à base.
+
+    Texto: a entrada do catálogo é outra na base (o arquivo mudar não basta, ele é um só para todos os módulos). Tela,
+    roteiro e dados de exemplo: o arquivo está no diff. Se o PR muda a `config.json` ou o `pacote.json` do módulo, que
+    definem quais são os itens e o carimbo, todos contam.
+    """
+    pasta = pasta_mod(mod)
+    if {f"{pasta}/config.json", f"{pasta}/pacote.json"} & alterados:
+        return set(itens)
+
+    def mudou(item: str) -> bool:
+        tipo, _, nome = item.partition(":")
+        if tipo == "TEXTO":
+            return textos_base.get(nome) != textos.get(nome)
+        if tipo == "TELA":
+            # Tela que saiu do módulo não tem mais protótipo no inventário: vale o nome dela no caminho do arquivo.
+            return prototipos[nome] in alterados if prototipos.get(nome) else any(nome in f for f in alterados)
+        return (dados if tipo == "DADOS" else f"{pasta}/roteiro-de-captura.json") in alterados
+    return {i for i in itens if mudou(i)}
+
+
+def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], tocados: list[str],
+                     mudou_config: bool, do_pr: set[str]) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos que são do módulo inteiro, não de um RF: erro da `config.json` e pacote mudado sem classe.
+
+    Com algum RF tocado (e no fechamento, que toca todos), bloqueiam. Sem RF tocado, só bloqueia o que o próprio PR muda
+    (a `config.json` e os itens do pacote em `do_pr`); a dívida de antes do PR vira aviso (DEC-478).
+    """
+    pacote = {k: f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in sem_classe}
+    bloqueios = list(config_erros) if tocados or mudou_config else []
+    bloqueios += [t for k, t in pacote.items() if tocados or k in do_pr]
+    return bloqueios, ["sem RF tocado e anterior ao PR, não bloqueia: " + t
+                       for t in (*config_erros, *pacote.values()) if t not in bloqueios]
+
+
 def cmd_gate(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
@@ -1342,19 +1432,23 @@ def cmd_gate(a) -> None:
     elif a.rfs:
         tocados = [x.strip() for x in a.rfs.split(",") if x.strip()]
     else:
-        diff = git("diff", "-U0", base)
-        citados = set(RF_ID.findall("\n".join(l for l in diff.splitlines() if l.startswith("+"))))
-        citados |= set(RF_ID.findall(" ".join(alterados)))
+        citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
         tocados = sorted(x for x in citados if x in rfs_mod)
         if not tocados and afetados:
             tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
-    bloqueios, avisos = [], []
-    bloqueios += d.get("config_erros", [])
-    pac = mudancas_do_pacote(mod, esp.contexto(mod))
+    ctx = esp.contexto(mod)
+    pac = mudancas_do_pacote(mod, ctx)
+    sem_classe = pac["sem_classe"] if pac else []
+    do_pr = set()
+    if sem_classe and not tocados:
+        cat_base = json.loads(git("show", f"{base}:{CATALOGO_JSON}") or "{}").get("textos") or {}
+        do_pr = itens_mudados_pelo_pr(mod, sem_classe, alterados, {n: t["prototipo"] for n, t in _telas_do_modulo(ctx).items()},
+                                      cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json",
+                                      cat_base, ler_json(CATALOGO_JSON, {}).get("textos") or {})
+    bloqueios, avisos = estado_do_modulo(mod, d.get("config_erros", []), sem_classe, tocados,
+                                         f"{pasta_mod(mod)}/config.json" in alterados, do_pr)
     if pac is None:
         avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
-    else:
-        bloqueios += [f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in pac["sem_classe"]]
     head = sha_atual()
 
     # Suítes dos componentes afetados: existem, passam e são do código atual

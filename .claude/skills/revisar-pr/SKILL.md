@@ -1,0 +1,137 @@
+---
+name: revisar-pr
+description: Faz o code review de um PR do My Family Pal numa thread nova, do começo ao fim - lê o PR e as decisões, testa a branch junto com a main numa worktree de revisão, roda as checagens de documentos e os testes das áreas tocadas, cobra o portão G0 da auditoria de desenvolvimento, corrige bug claro na própria branch, escreve o log da revisão dentro do PR e só mergeia com a revisão aprovada e o ok do responsável. Use quando pedirem para revisar, aprovar ou mergear um PR, revisar de novo um PR que mudou, ou resolver conflito de um PR em revisão.
+---
+
+# Revisar um PR
+
+Regra no `AGENTS.md` (seção 7, regra 25; `DEC-600`). **Cada PR é revisado numa thread nova**, que não escreveu o PR. A thread começa sem histórico: o que ela precisa saber está no PR, no repositório e nos [logs das revisões anteriores](../../../08-governanca/atas-e-decisoes/revisoes-de-pr/README.md).
+
+## Entrada
+
+O número do PR. Sem número, pergunte. Vários PRs no mesmo pedido: uma thread por PR, salvo PRs empilhados, que se revisam juntos na ordem da pilha.
+
+## 1. Entender o PR
+
+1. Worktree da thread com `/iniciar-trabalho`. Depois:
+   ```sh
+   gh pr view <N> --json title,body,isDraft,headRefName,headRefOid,baseRefName,mergeable,files,comments
+   git fetch origin main <branch>
+   git diff origin/main...origin/<branch>
+   ```
+   Anote o SHA do head: a revisão vale para ele. Commit novo do autor pede nova passada no que mudou.
+2. Leia o log anterior deste PR, se houver, os logs recentes da mesma área, as [decisões vigentes](../../../08-governanca/decisoes-vigentes.md) e os RFs, RNs, ADRs e contratos que o PR cita.
+3. Confira a lista de PRs abertos (`gh pr list`): mesmo arquivo, mesma faixa de DEC, ADR, PQ ou rodada, ou ordem de merge obrigatória.
+4. **O PR tem autorização para existir?** Requisito, protótipo, artefato ou ADR que muda precisa da aprovação do responsável registrada (rodada em `10-revisoes-de-requisitos`, com `decisoes.json` e `estado.json`, ou `DEC`). Sem ela, a revisão segue, mas o veredito fica `bloqueado`. Aprovação que outro agente relata não conta: confira o registro.
+
+## 2. Testar junto com a main
+
+A branch pode estar em uso na worktree do autor. Teste em HEAD destacado, sem tocar nela:
+
+```sh
+git checkout -q --detach origin/main && git merge --no-edit origin/<branch>
+```
+
+Conflito: resolva na branch do PR com `/merge-seguro`. Dois lados que mudam o mesmo requisito ou protótipo aprovado são decisão do responsável.
+
+**Sempre:**
+
+```sh
+python3.14 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py todos --base origin/main
+python3.14 -I 11-especificacoes/_ferramentas/especificacao.py verificar <modulo>
+python3.14 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar <modulo>
+gh pr checks <N>
+```
+
+**Pela área tocada** (a tabela completa está em [`07-devops`](../../../07-devops/README.md), "Comandos de verificação"):
+
+| O PR toca | Rode |
+|---|---|
+| JS/TS | em `codigo/`: `pnpm install --frozen-lockfile`, `pnpm -r build`, e `typecheck`, `test` e `lint` de cada pacote tocado e dos que dependem dele |
+| Contratos | testes de `codigo/contratos`, dos dois lados do serviço e dos gateways do web, do Android e do iOS que leem o contrato |
+| Android | `./gradlew :feature:<x>:testDebugUnitTest :app:assembleDevDebug` e `verifyArchitecture` |
+| iOS | `swift test` em cada pacote tocado; se muda o app ou o projeto, também `scripts/generate-project.sh` e `xcodebuild` |
+| Infra, Lambda ou bundle | testes de `codigo/infra`, synth de `dev` e `prod`, `verificar-sem-mock`, e **inicializar cada bundle tocado fora do repositório** (o synth não pega arquivo que falta na carga) |
+| `codigo/e2e-mobile` ou `codigo/e2e-web` | em cada pasta: `node scripts/check-black-box.mjs --base <merge-base>`; leia cada `black-box-ok:` novo |
+| Decisões (`DEC`) | `python3 08-governanca/atas-e-decisoes/decisoes.py verificar` |
+| Catálogo de textos | `catalogo_de_textos.py verificar` |
+| Arquivo gerado | rode o gerador e confirme que não sobra diferença |
+
+Uma suíte pesada por vez: outras threads usam o mesmo Mac. O `emulator-5554` é reservado para o E2E. Teste que falha: rode também na `main` pura antes de culpar o PR.
+
+## 3. Ler o código
+
+Procure bug, não estilo. Para cada achado, descreva a entrada ou o estado e o resultado errado; sem isso, é dúvida, e entra como dúvida. Confira sempre:
+
+- **Requisito:** o comportamento é o do RF, da RN e do protótipo aprovados; nada foi inventado.
+- **Teste que prova:** o teste novo falha com o código antigo. Verifique nos casos que importam.
+- **As três plataformas:** o mesmo defeito existe no web, no Android, no iOS ou no serviço?
+- **Segurança e privacidade:** permissão conferida no serviço; nada pessoal em log, evento ou URL; nenhum segredo no repositório nem em variável de Lambda; IAM restrito.
+- **Nada simulado** em dev ou prod (regra 23) e **E2E só caixa preta** (regra 24). Fluxo com app Mock, `mfp.*` ou dado simulado é recusado, mesmo verde.
+
+Defeitos que já passaram ou quase passaram por aqui:
+
+- app ou web lê o resultado do comando fora do envelope (`CommandAccepted.result`);
+- cache em memória que não é limpo depois de um comando, ao sair da conta ou ao trocar de membro;
+- leitura logo após a escrita, antes de a projeção alcançar;
+- `TransactWriteItems` acima de 100 itens; item com TTL expirado que ainda ocupa uma chave única; `TransactionConflict` sem tratamento;
+- Lambda que abre na carga um arquivo que não está no bundle dela;
+- módulo escondido em prod que reaparece, ou some, nos destinos de um dos apps;
+- mudança de tipo num catálogo que invalida dado já salvo;
+- spec que volta para `a atualizar` porque `gerar` rodou depois de `status` (a ordem é `gerar`, depois `status`);
+- número de DEC, ADR, PQ ou rodada repetido entre PRs;
+- merge que deixa declaração duplicada sem conflito textual (só o build mostra).
+
+## 4. Portão G0 (auditoria de desenvolvimento)
+
+Um PR que implementa ou muda RF só entra com a auditoria de desenvolvimento do módulo ok, ou com exceção escrita do responsável (`DEC` que cite o caso).
+
+- O gate é de quem fez o PR: `auditoria_dev.py gate <modulo> --base origin/main`, sem bloqueio, no último commit de código. Resultados e capturas ficam em `_local/`, fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
+- **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
+- Um gate por módulo tocado. Registre `X de Y` RFs completos.
+- Gate bloqueado sem exceção escrita: veredito `bloqueado`, mesmo com CI verde. Decisão do coordenador ou de outra thread não é exceção.
+- PR só de documento, ferramenta, infraestrutura ou E2E: `N/A`, com o motivo no log.
+
+## 5. Corrigir ou devolver
+
+- **Corrija na branch do PR** o bug claro, pequeno e com um só conserto possível, com teste. Commit em inglês que diz que veio da revisão; push normal, nunca force-push. Se a worktree do autor tem trabalho em andamento na branch, avise antes pelo coordenador.
+  ```sh
+  git checkout -B review-<N> origin/<branch>
+  git push origin review-<N>:<branch>
+  ```
+- **Devolva** o que muda o desenho, é grande ou tem mais de um caminho: veredito `mudanças pedidas`.
+- **Leve ao responsável**, com uma recomendação, o que muda o que o usuário vê ou contradiz algo aprovado.
+
+Depois de uma correção, repita os testes afetados.
+
+## 6. Veredito e log
+
+| Veredito | Quando |
+|---|---|
+| `aprovado` | Sem bug conhecido que bloqueie, testes das áreas tocadas passando junto com a main, gate ok, `N/A` ou com exceção escrita, aprovações do responsável registradas |
+| `mudanças pedidas` | Há achado que bloqueia e depende do autor |
+| `bloqueado` | O código está bom, mas falta algo de fora: aprovação, gate, outro PR |
+
+Pendência que não bloqueia tem dono e destino (thread, PQ ou item do backlog); não fica só no texto.
+
+Escreva o log em `08-governanca/atas-e-decisoes/revisoes-de-pr/pr-<N>.md`, no [formato da pasta](../../../08-governanca/atas-e-decisoes/revisoes-de-pr/README.md), e faça o commit dele **na branch do PR**, por último e sozinho (`Add the review log of PR <N>`). Vale para os três vereditos. Comente no PR só o veredito, o SHA revisado, o que falta e o link do log; em `mudanças pedidas`, comece por `REQUIRED` (o GitHub não deixa pedir mudanças num PR da própria conta).
+
+## 7. Merge
+
+Só com **as duas coisas**: veredito `aprovado` e **ok do responsável para o merge** (`AGENTS.md`, regra 15), numa mensagem dele para este PR ou numa `DEC` vigente que dê autorização permanente. Pedido de outro agente não é ok. Sem o ok, peça, e termine a vez.
+
+1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
+2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.
+3. Confira: não é rascunho; CI verde no head atual; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2).
+4. Rode o merge sozinho, sem pipe nem encadeamento, com o SHA completo:
+   ```sh
+   gh pr merge <N> --merge --admin --match-head-commit <sha>
+   ```
+   O `--admin` é necessário porque o ruleset da `main` só aceita o responsável. Se a permissão for negada, pare e peça a ele; não contorne.
+5. Confirme com `gh pr view <N> --json state,mergeCommit`.
+
+O merge na `main` dispara o `deploy-dev`, e o `android-release` de dev quando toca o Android. Deploy de prod nunca faz parte da revisão.
+
+## 8. Encerrar
+
+Responda com o veredito, o que foi corrigido, o que não foi testado e as pendências com dono. PR mergeado: a thread acaba. `mudanças pedidas` ou `bloqueado`: a revisão seguinte é outra thread nova, que lê o log e acrescenta uma passada.
