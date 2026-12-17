@@ -437,6 +437,36 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     expect(workout.exercises[0]?.sets).toEqual([{ reps: 12 }, { reps: 12 }, { reps: 12 }]);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o exercício pulado continua no treino', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+    await start(h, a);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    const exercises = asInput(h.doc<Session>('SESSION', 'S-1') as Session);
+    exercises[0] = { ...exercises[0]!, restSeconds: 45 };
+    exercises[1] = { ...exercises[1]!, skipped: true };
+    await draft(h, exercises);
+    await finishStored(h, 'S-1', { updateWorkout: true });
+    const after = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+    // Skipping is only for today (DEC-566): the other change, the new rest, goes to the workout.
+    expect(after.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.row, EX.pullUp]);
+    expect(after[0]!.restSeconds).toBe(45);
+    expect(after[1]).toEqual(before[1]);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {
+    const h = await makeHarness();
+    await start(h, null);
+    const completedAt = START.toISOString();
+    await draft(h, [
+      { exerciseId: EX.row, sets: [{ setIndex: 0, reps: 10, loadKg: 40, completedAt }] },
+      { exerciseId: EX.pullUp, sets: [{ setIndex: 0, reps: 8 }], skipped: true },
+    ]);
+    const { createdWorkoutId } = await finishStored(h, 'S-1', { saveAsNewWorkoutName: 'Costas' });
+    expect((h.doc<Workout>('WORKOUT', createdWorkoutId!) as Workout).exercises.map((e) => e.exerciseId)).toEqual([EX.row]);
+  });
+
   it('[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo', async () => {
     const h = await makeHarness();
     const a = await pull1(h);
