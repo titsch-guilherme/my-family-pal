@@ -83,12 +83,12 @@ class EvidenciaScreenshotTest(unittest.TestCase):
 
     def test_scoped_capture_proves_the_screenshot_case(self):
         caps = [{"plataforma": "and", "tipo": "imagem", "rfs": [RF_A, RF_B], "criterios": [f"{RF_A}:C01"]}]
-        ev = ad.evidencia_casos(self.rf(), [], caps, set(), [])
+        ev = ad.evidencia_casos(self.rf(), [], caps, {}, [])
         self.assertNotIn(("C01", "screenshot"), {(f["caso"], f["camada"]) for f in ev["faltas"]})
 
     def test_capture_of_another_rf_does_not_prove_it(self):
         caps = [{"plataforma": "and", "tipo": "imagem", "rfs": [RF_A, RF_B], "criterios": [f"{RF_B}:C01"]}]
-        ev = ad.evidencia_casos(self.rf(), [], caps, set(), [])
+        ev = ad.evidencia_casos(self.rf(), [], caps, {}, [])
         self.assertIn(("C01", "screenshot"), {(f["caso"], f["camada"]) for f in ev["faltas"]})
 
 
@@ -236,6 +236,16 @@ class SuitesDoPrTest(unittest.TestCase):
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/01-b/x.yaml"], afetados=[]), ["01 maestro velha"])
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/b/x.yaml"], afetados=[]), ["01 maestro velha"])
 
+    def test_the_web_journeys_wait_for_the_merge(self):
+        """DEC-663: they open the published app, which does not have the PR yet; only a changed journey owes its run."""
+        s = {"componente": "web-app", "nome": "e2e", "pasta": "codigo/e2e-web"}
+
+        def run(alterado):
+            return ad.suites_do_pr({"03-a": {"suites": [s]}}, ["web-app"], {"03-a"}, {alterado}, lambda m, x: (["web sem resultado"], False), lambda m: True)
+        self.assertEqual(run("codigo/apps/web-app/src/a.ts"), [])
+        self.assertEqual(run("codigo/e2e-web/journeys/03-a/01-x.spec.mjs"), ["web sem resultado"])
+        self.assertEqual(run("codigo/e2e-mobile/flows/03-a/01-x.yaml"), [])
+
     def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
         """DEC-662: the E2E that does not exist yet waits for the quality gate."""
         e = {("02-c", "maestro"): (["02 maestro sem resultado"], False)}
@@ -303,6 +313,112 @@ class AreasDaSuiteTest(unittest.TestCase):
         self.assertEqual(self.suites(["feature/foods/README.md"], m02=(["02 sem resultado"], False), m03=([], False)), [])
 
 
+class ProvaE2ETest(unittest.TestCase):
+    """DEC-663: a `coberto` line of the matrix names the journey; only its run against dev proves the case."""
+
+    MOD, WEB, AND = "03-a", "codigo/e2e-web/journeys/03-a/01-x.spec.mjs", "codigo/e2e-mobile/flows/03-a/01-x.yaml"
+    TITULO = f"[{RF_A}][{RF_B}] 01 the journey"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def falta(self, casos, plat="web", comp="web-app", mudou=(), existe=True):
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz), \
+                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(set(pastas) & set(mudou))):
+            arq = self.WEB if plat == "web" else self.AND
+            if existe:
+                Path(raiz, arq).parent.mkdir(parents=True)
+                Path(raiz, arq).write_text(f"test('{self.TITULO}', async () => {{}});" if plat == "web" else f'appId: x\nname: "{self.TITULO}"\n---\n',
+                                           encoding="utf-8")
+            testes = {"por_rf": {RF_A: {comp: [{"nome": n, "status": s, "sha": "abc"} for n, s in casos]}}}
+            return ad.falta_da_jornada(RF_A, plat, arq, testes, (["app/module"], []))
+
+    def test_a_passing_run_of_the_journey_proves_the_case_on_each_platform(self):
+        self.assertEqual(self.falta([(self.TITULO, "passou")]), "")
+        self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android"), "")
+
+    def test_a_journey_that_never_ran_does_not(self):
+        self.assertIn("sem resultado contra dev", self.falta([]))
+
+    def test_the_run_of_another_platform_or_of_another_test_does_not(self):
+        self.assertIn("sem resultado", self.falta([(self.TITULO, "passou")], comp="app-android"))
+        self.assertIn("sem resultado", self.falta([(f"[{RF_A}] C01 a unit test", "passou")]))
+
+    def test_a_failed_or_skipped_run_does_not(self):
+        for status in ("falhou", "pulou"):
+            self.assertIn("não passou", self.falta([(self.TITULO, status)]))
+
+    def test_a_run_older_than_the_journey_or_the_screen_does_not(self):
+        for mudou in (self.WEB, "app/module"):
+            self.assertIn("rodou antes", self.falta([(self.TITULO, "passou")], mudou=[mudou]))
+
+    def test_a_journey_without_file_is_named(self):
+        self.assertIn("`01-x` não existe", self.falta([], existe=False))
+
+    def test_the_matrix_says_what_each_case_lacks(self):
+        linhas = [{"rf": RF_A, "cenario": "C01", "plataforma": "web", "situacao": "coberto", "jornada": "01-x"},
+                  {"rf": RF_A, "cenario": "C02", "plataforma": "web", "situacao": "a-cobrir"},
+                  {"rf": RF_A, "cenario": "C03", "plataforma": "web", "situacao": "nao-coberto", "motivo": "tempo"}]
+        with mock.patch.object(ad, "ler_json", return_value={"linhas": linhas}), mock.patch.object(ad, "falta_da_jornada", return_value=""):
+            e2e = ad.cobertura_e2e("01-identidade-e-familia", {"por_rf": {}}, {})
+        self.assertEqual((e2e[(RF_A, "C01", "web")], e2e[(RF_A, "C02", "web")]), ("", ad.SEM_JORNADA))
+        self.assertIn("`tempo`", e2e[(RF_A, "C03", "web")])
+
+    def evidencia(self, e2e, crit=(), execs=None):
+        rf = {"id": RF_A, "historia": "Cenário: Ver\n  Dado a\n  Quando b\n  Então c\n", "comps_abrev": ["web"], "casos_aprovados": True,
+              "casos_bloco": "**Casos de teste**\n\n| Caso de teste | Unitário | Mockado | Screenshot | E2E |\n|---|---|---|---|---|\n| C01 Ver |  |  |  | web |\n"}
+        return ad.evidencia_casos(rf, list(crit), [], e2e, [], execs)["faltas"]
+
+    def test_the_case_is_complete_only_with_the_journey_run(self):
+        self.assertEqual(self.evidencia({(RF_A, "C01", "web"): ""}), [])
+        self.assertEqual(self.evidencia({(RF_A, "C01", "web"): "jornada `01-x` não passou"})[0]["motivo"], "jornada `01-x` não passou")
+        self.assertEqual(self.evidencia({})[0]["motivo"], ad.SEM_JORNADA)
+
+    def test_a_validation_record_counts_only_for_a_journey_run_against_dev(self):
+        def linha(**x):
+            return {"criterio": "C01 Ver", "componente": "web", "nivel": "E2E", "teste": f"`{self.WEB}`", "onde": "dev", "execucao": "E1",
+                    "resultado": "passou", **x}
+        self.assertEqual(self.evidencia({}, [linha()]), [])
+        self.assertEqual(self.evidencia({}, [linha(onde="")], {"E1": {"onde": "dev: Playwright"}}), [])
+        self.assertEqual(len(self.evidencia({}, [linha(onde="local")], {"E1": {"onde": "Local macOS: Maestro, variante mock"}})), 1)
+        self.assertEqual(len(self.evidencia({}, [linha(teste="`codigo/apps/web-app/x.test.ts`")])), 1)
+
+
+class SuitesDeJornadaTest(unittest.TestCase):
+    """A module gets its E2E suites from the journeys it has, so writing the first journey needs no configuration."""
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def suites(self, arquivos, declaradas=()):
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz), \
+                mock.patch.object(ad.rr, "ler", lambda p: Path(raiz, p).read_text(encoding="utf-8")):
+            for nome, texto in arquivos.items():
+                Path(raiz, nome).parent.mkdir(parents=True, exist_ok=True)
+                Path(raiz, nome).write_text(texto, encoding="utf-8")
+            return ad.suites_de_jornada("03-a", list(declaradas))
+
+    def test_each_platform_with_a_journey_gets_one(self):
+        fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n---\n- tapOn: ios\n"}
+        web = {"codigo/e2e-web/journeys/03-a/01-x.spec.mjs": ""}
+        self.assertEqual(self.suites({}), [])
+        self.assertEqual([s["componente"] for s in self.suites({**fluxo, **web})], ["web-app", "app-android"])
+
+    def test_a_declared_suite_whose_flows_do_not_exist_is_ignored(self):
+        def suite(pasta):
+            return {"pasta": "codigo/e2e-mobile", "comando": f"maestro --platform android test flows/{pasta} --config config.yaml"}
+        self.assertTrue(ad.sem_fluxos(suite("no-such-module")))
+        self.assertFalse(ad.sem_fluxos(suite("00-compartilhado")))
+        self.assertFalse(ad.sem_fluxos({"pasta": "codigo/apps/app-ios", "comando": "swift test"}))
+
+    def test_the_suite_the_module_already_declares_is_not_repeated(self):
+        fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n  - ios\n---\n"}
+        declarada = {"componente": "app-android", "nome": "maestro", "comando": "sh scripts/rodar.sh and 03-a saida"}
+        self.assertEqual([s["componente"] for s in self.suites(fluxo, [declarada])], ["app-ios"])
+
+
 class CobrarRfTest(unittest.TestCase):
     """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
 
@@ -330,7 +446,7 @@ class CobrarRfTest(unittest.TestCase):
                   {"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "unitário"}]
         bloqueios, avisos = self.cobrar(casos_faltas=faltas)
         self.assertEqual(len(bloqueios), 1)
-        self.assertIn("1 caso(s) E2E sem jornada", avisos[0])
+        self.assertIn("falta o E2E contra dev de C01 (Web: sem jornada)", avisos[0])
         self.assertEqual(len(self.cobrar(com_e2e=True, casos_faltas=faltas)[0]), 2)
 
     def test_the_revalidation_is_charged_only_in_the_changed_component(self):
@@ -344,6 +460,16 @@ class CobrarRfTest(unittest.TestCase):
 
     def test_a_failing_test_blocks_in_any_component(self):
         testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-ios": [{"nome": "u", "status": "falhou"}]}
+        self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
+
+    def test_a_failing_web_journey_warns_in_the_code_gate_and_blocks_in_the_quality_gate(self):
+        """DEC-663: the journey opened the published app, so the PR that fixes the screen still sees it fail."""
+        testes = {"web-app": [{"nome": "t", "status": "passou"}, {"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
+        bloqueios, avisos = self.cobrar(testes=testes)
+        self.assertEqual(bloqueios, [])
+        self.assertIn("07 x", avisos[0])
+        self.assertEqual(len(self.cobrar(com_e2e=True, testes=testes)[0]), 1)
+        testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-android": [{"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
