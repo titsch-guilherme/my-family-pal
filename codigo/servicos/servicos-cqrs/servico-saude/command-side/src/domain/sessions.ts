@@ -461,25 +461,28 @@ const skippedTargets = (exercise: SessionExercise, original: WorkoutExercise, to
  */
 const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] => {
   const kept = workout ? keptBySkipped(session, workout) : new Map<SessionExercise, WorkoutExercise | null>();
-  return normalizeSupersets(
-    session.exercises.flatMap((e): WorkoutExercise[] => {
-      const original = e.skipped ? (kept.get(e) ?? undefined) : workout?.exercises.find((w) => w.exerciseId === e.exerciseId);
-      if (e.skipped && !original) return [];
-      // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
-      if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
-      const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : targetsFrom(e, original, todayLoads);
-      if (sets.length === 0) return [];
-      return [
-        {
-          exerciseId: e.exerciseId,
-          sets,
-          restSeconds: e.restSeconds,
-          supersetGroup: e.supersetGroup,
-          ...(e.note ? { note: e.note } : {}),
-        },
-      ];
-    }),
-  );
+  const exercises = session.exercises.flatMap((e): WorkoutExercise[] => {
+    const original = e.skipped ? (kept.get(e) ?? undefined) : workout?.exercises.find((w) => w.exerciseId === e.exerciseId);
+    if (e.skipped && !original) return [];
+    // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
+    if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
+    const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : targetsFrom(e, original, todayLoads);
+    if (sets.length === 0) return [];
+    return [
+      {
+        exerciseId: e.exerciseId,
+        sets,
+        restSeconds: e.restSeconds,
+        supersetGroup: e.supersetGroup,
+        ...(e.note ? { note: e.note } : {}),
+      },
+    ];
+  });
+  // A superset whose other exercises were skipped and do not enter the workout has one exercise left: it is none
+  // (RN-SAU-TREINO-013).
+  const sizes = new Map<number, number>();
+  for (const { supersetGroup: g } of exercises) if (g !== null) sizes.set(g, (sizes.get(g) ?? 0) + 1);
+  return normalizeSupersets(exercises.map((e) => (e.supersetGroup !== null && sizes.get(e.supersetGroup) === 1 ? { ...e, supersetGroup: null } : e)));
 };
 
 /**
