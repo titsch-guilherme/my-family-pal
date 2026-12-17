@@ -1358,6 +1358,8 @@ def cmd_auditar(a) -> None:
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
              "api-agente": "codigo/servicos/api-agente"}
+# Componentes em que vários módulos convivem: mudar um deles não toca o RF de outro módulo (DEC-480).
+APPS_COMPARTILHADOS = {"app-android", "app-ios", "web-app", "landing-page"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 
@@ -1462,6 +1464,17 @@ def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], t
                        for t in (*config_erros, *pacote.values()) if t not in bloqueios]
 
 
+def rfs_pelo_componente(rfs: list[dict], afetados: list[str]) -> tuple[list[str], list[str]]:
+    """RFs tocados e vizinhos quando o PR não cita RF do módulo, pelos componentes que ele muda.
+
+    Só o app compartilhado (`APPS_COMPARTILHADOS`) faz do RF um vizinho, que avisa (DEC-480). Serviço que o RF usa
+    continua contando como tocado, e bloqueia: não é o caso da decisão.
+    """
+    servicos = set(afetados) - APPS_COMPARTILHADOS
+    tocados = sorted(r["id"] for r in rfs if set(r["componentes"]) & servicos)
+    return tocados, [] if tocados else sorted(r["id"] for r in rfs if set(r["componentes"]) & set(afetados))
+
+
 def divida_do_componente(mod: str, cobrados: list[str], falhas: list[str], rfs: list[str],
                          comps: list[str]) -> tuple[list[str], list[str]]:
     """Bloqueios e avisos de um módulo em que o PR não toca RF e só mexe num componente que ele também usa (DEC-480).
@@ -1493,6 +1506,7 @@ def cmd_gate(a) -> None:
         afetados = sorted(set(afetados) | {s["componente"] for s in cfg["suites"]})
     d = coletar(mod)
     rfs_mod = {r["id"]: r for r in d["rfs"]}
+    vizinhos = []
     if a.fechamento:
         tocados = sorted(rfs_mod)
     elif a.rfs:
@@ -1500,8 +1514,9 @@ def cmd_gate(a) -> None:
     else:
         citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
         tocados = sorted(x for x in citados if x in rfs_mod)
-    # Sem RF tocado, os RFs que usam um componente que o PR muda são conferidos, mas só avisam (DEC-480).
-    vizinhos = [] if tocados or a.rfs else sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
+        # Sem RF citado, os RFs que usam um app que o PR muda são conferidos, mas só avisam (DEC-480).
+        if not tocados:
+            tocados, vizinhos = rfs_pelo_componente(d["rfs"], afetados)
     ctx = esp.contexto(mod)
     pac = mudancas_do_pacote(mod, ctx)
     sem_classe = pac["sem_classe"] if pac else []
