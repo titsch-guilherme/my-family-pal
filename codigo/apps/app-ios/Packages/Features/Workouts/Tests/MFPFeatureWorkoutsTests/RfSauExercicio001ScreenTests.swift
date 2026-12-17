@@ -44,4 +44,82 @@ import ViewInspector
         #expect(shown.prefix(3).contains("Agachamento livre"), "\(shown.prefix(3))")
         #expect(!shown.contains("Remada curvada com barra"))
     }
+
+    private func tap(_ view: LibraryView, _ label: String) throws {
+        try view.inspect().find(ViewType.Button.self, where: { button in
+            button.findAll(ViewType.Text.self).contains { (try? $0.string()) == label }
+        }).tap()
+    }
+
+    /// The taps start a task in the view: waits for its effect.
+    private func until(_ done: () async -> Bool) async {
+        for _ in 0..<400 where !(await done()) { try? await Task.sleep(for: .milliseconds(5)) }
+    }
+
+    private func texts(_ view: LibraryView) throws -> [String] {
+        try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento na tela")
+    func filters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        let matches = { (e: Exercise) in
+            !Set(e.primary + e.secondary).isDisjoint(with: MuscleRegion.back.groups) && e.equipment.filterFamily == .dumbbellPair
+        }
+        try tap(view, "Costas")
+        await until { model.regions == [.back] }
+        try tap(view, "Halteres")
+        await until { !model.results.isEmpty && model.results.allSatisfy(matches) }
+        #expect(!model.results.isEmpty && model.results.allSatisfy(matches))
+        let shown = try texts(view)
+        #expect(shown.contains("Pullover com halter"))
+        #expect(!shown.contains("Remada curvada com barra"))
+        // The active chip comes off with a second touch.
+        try tap(view, "Halteres")
+        await until { model.results.contains { !matches($0) } }
+        #expect(model.equipment.isEmpty)
+        #expect(try texts(view).contains("Remada curvada com barra"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C04 Nada encontrado na tela")
+    func nothingFound() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "Pular no trampolim"
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try texts(view).contains("Nenhum exercício com esse nome"))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating)
+        // The form opens with the name that was searched.
+        let names = try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }
+        #expect(names.contains("Pular no trampolim"), "\(names)")
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino na tela")
+    func pickSeveral() async throws {
+        let w = await World()
+        let flow = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: flow)
+        await training.refresh()
+        training.tab = .day(2)
+        let before = await w.workout("w-legs1").items.map(\.exercise.id)
+        let model = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: flow)
+        await model.refresh()
+        let view = LibraryView(model: model, training: training, onBack: {}, onOpen: { _ in }, onDone: {})
+        let chosen = Array(model.results.filter { !before.contains($0.id) }.prefix(3))
+        for e in chosen {
+            try view.inspect().find(ViewType.Button.self, where: { button in
+                (try? button.accessibilityLabel().string()) == T.exercisesSelect(e.name(.ptBR))
+            }).tap()
+        }
+        try tap(view, "Adicionar 3 ao Dia 3")
+        await until { await w.workout("w-legs1").items.count == before.count + 3 }
+        let after = await w.workout("w-legs1").items
+        #expect(after.map(\.exercise.id) == before + chosen.map(\.id))
+        #expect(after.suffix(3).allSatisfy { $0.sets.count == 3 && $0.restSeconds == 90 })
+    }
 }

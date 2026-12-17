@@ -9,7 +9,9 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -20,6 +22,12 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.LibraryUi
 import com.myfamilypal.feature.workouts.adapters.inbound.Load
+import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
+import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.Workouts
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -40,25 +48,44 @@ import java.util.Locale
 class RfSauExercicio001ScreenTest {
     @get:Rule val compose = createComposeRule()
 
+    private val navigated = mutableListOf<MfpRoute>()
+    private var wentBack = false
     private val navigator = object : MfpNavigator {
-        override fun navigate(route: MfpRoute) = Unit
-        override fun back() = Unit
+        override fun navigate(route: MfpRoute) { navigated += route }
+        override fun back() { wentBack = true }
+    }
+
+    private lateinit var world: HealthWorld
+    private lateinit var vm: ExerciseLibraryViewModel
+    private val rows get() = (vm.state.value as Load.Ready<LibraryUi>).value.rows
+
+    private fun open(route: MfpRoute.ExerciseLibrary = MfpRoute.ExerciseLibrary(), locale: String = "pt-BR") {
+        Locale.setDefault(Locale.forLanguageTag(locale))
+        world = HealthWorld()
+        vm = ExerciseLibraryViewModel(world.exercises, world.workouts)
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides navigator) {
+                MfpTheme { Surface(Modifier.fillMaxSize()) { ExerciseLibraryRoute(route, vm) } }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun type(text: String) {
+        compose.onNode(hasSetTextAction()).performTextInput(text)
+        compose.waitForIdle()
+    }
+
+    private fun tap(text: String) {
+        compose.onNodeWithText(text, useUnmergedTree = true).performScrollTo().performClick()
+        compose.waitForIdle()
     }
 
     /** Opens the library, types [text] in the search field and returns the names of the result, in order. */
     private fun search(text: String): List<String> {
-        Locale.setDefault(Locale.forLanguageTag("pt-BR"))
-        val world = HealthWorld()
-        val vm = ExerciseLibraryViewModel(world.exercises, world.workouts)
-        compose.setContent {
-            CompositionLocalProvider(LocalMfpNavigator provides navigator) {
-                MfpTheme { Surface(Modifier.fillMaxSize()) { ExerciseLibraryRoute(MfpRoute.ExerciseLibrary(), vm) } }
-            }
-        }
-        compose.waitForIdle()
-        compose.onNode(hasSetTextAction()).performTextInput(text)
-        compose.waitForIdle()
-        return (vm.state.value as Load.Ready<LibraryUi>).value.rows.map { it.name }
+        open()
+        type(text)
+        return rows.map { it.name }
     }
 
     private fun top(name: String) = compose.onNodeWithText(name, useUnmergedTree = true).assertIsDisplayed().getUnclippedBoundsInRoot().top
@@ -83,5 +110,56 @@ class RfSauExercicio001ScreenTest {
         val tops = names.take(3).map { top(it) }
         assertEquals(tops.sorted(), tops)
         absent("Remada curvada com barra")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C02 Filtrar por grupo muscular e equipamento na tela`() {
+        open()
+        tap("Costas")
+        tap("Halteres")
+        top("Pullover com halter")
+        absent("Remada curvada com barra")
+        assertTrue(rows.isNotEmpty() && rows.all { Muscles.BACK in it.primaryMuscles + it.secondaryMuscles && it.equipment in Equipment.DUMBBELLS })
+        // The active chip comes off with a second touch.
+        tap("Halteres")
+        assertTrue(rows.any { it.equipment !in Equipment.DUMBBELLS })
+    }
+
+    @Test
+    @Config(qualifiers = "en-rUS-w390dp-h2000dp")
+    fun `(RF-SAU-EXERCICIO-001) C03 Busca no idioma do app na tela`() {
+        open(locale = "en-US")
+        type("row")
+        val english = ExerciseCatalogSource.load("en-US").exercises.associate { it.id to it.name }
+        val base = rows.filter { it.origin == ExerciseOrigin.Base }
+        assertTrue("barbell-bent-over-row" in base.map { it.id })
+        base.take(5).forEach { assertEquals(english[it.id], it.name); compose.onNodeWithText(it.name, useUnmergedTree = true).performScrollTo().assertIsDisplayed() }
+        absent("Remada curvada com barra")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C04 Nada encontrado na tela`() {
+        search("Pular no trampolim")
+        top("Nenhum exercício com esse nome")
+        tap("Criar exercício da família")
+        assertEquals(MfpRoute.ExerciseCreate(name = "Pular no trampolim"), navigated.single())
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C05 Escolher varios para o treino na tela`() {
+        open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.PULL1, memberId = FakeHealthStore.GUILHERME))
+        val before = world.workout(FakeHealthStore.PULL1).exercises.map { it.exerciseId }
+        val chosen = rows.filter { it.id !in before }.take(3)
+        chosen.forEach { compose.onNodeWithContentDescription("Escolher ${it.name}").performScrollTo().performClick(); compose.waitForIdle() }
+        compose.onNodeWithText("Adicionar 3 ao Dia 2", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+
+        val after = world.workout(FakeHealthStore.PULL1).exercises
+        assertEquals(before + chosen.map { it.id }, after.map { it.exerciseId })
+        after.takeLast(3).forEach {
+            assertEquals(3, it.sets.size)
+            assertEquals(Workouts.DEFAULT_REST_SECONDS, it.restSeconds)
+        }
+        assertTrue("back to the workout", wentBack)
     }
 }
