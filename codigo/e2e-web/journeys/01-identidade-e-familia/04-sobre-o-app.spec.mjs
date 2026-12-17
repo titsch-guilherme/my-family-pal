@@ -12,7 +12,7 @@
 //   RF-IDF-SOBRE-006 · C01 Perguntas agrupadas por assunto; C02 Abrir uma resposta
 // The dev web-app hides the Assistant until it is released, so its group of the FAQ is not there (RF-IDF-SOBRE-006
 // C03): the journey checks the other four groups and that this one is absent. For the same reason C05 (Não encontrou a
-// resposta) is not covered: the contact is checked, the "Pergunte ao assistente" button does not exist in dev.
+// resposta) is proven by the mocked test until dev has the Assistant (DEC-610): here only the e-mail contact is checked.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Bia Teste';

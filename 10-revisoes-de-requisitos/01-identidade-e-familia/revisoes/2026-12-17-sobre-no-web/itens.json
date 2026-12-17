@@ -1,0 +1,15 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-sobre-no-web",
+  "gerado_em": "2026-12-17T13:11:22Z",
+  "origem": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-decisoes-da-ausencia/revisao-standalone.html (item 4)",
+  "itens": {
+    "CT:RF-IDF-SOBRE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "hash": "0a2fe75dfd30807c",
+      "resolvido": false
+    }
+  }
+}
