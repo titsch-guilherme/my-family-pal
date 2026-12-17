@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-014-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 9935208705fabcd4
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-014 · servico-saude — Trocar um exercício do treino por outro equivalente
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Sugestões de troca` (f407ff10→07478a0f); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-TREINO-014` (d67291d0→b12206f8) |
+| 2026-12-16 | status a atualizar → implementada |  |

@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 5da595930433130d
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-003 · app-android — Ajustar séries durante a sessão
@@ -257,6 +257,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Acrescentar série` (75de4a33→c787bc0e); Cenário `Remover série` (c39138a6→da8c9b0f); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea); Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→069d9444) |
-| 2026-12-16 | base alterada | Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Tela `saude-e-exercicios/ExecucaoTreino` (069d9444→a8eae146) |
-| 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Acrescentar série` (75de4a33→c787bc0e); Cenário `Remover série` (c39138a6→da8c9b0f); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |

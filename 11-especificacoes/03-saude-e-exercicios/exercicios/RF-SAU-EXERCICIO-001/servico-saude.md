@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-001-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-001
@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 923bccf5ea373d98
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXERCICIO-001 · servico-saude — Buscar e filtrar exercícios da biblioteca
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Buscar com erro de digitação` (novo); Cenário `Buscar por nome` (a0267280→b2a61227); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-EXERCICIO-004` (af91975c→02ea0427) |
+| 2026-12-16 | status a atualizar → implementada |  |
