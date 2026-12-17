@@ -2,10 +2,14 @@
 // revision comes from StartWorkoutSession and LogWorkoutSet, and FinishWorkoutSession names the next workout by
 // `nextWorkoutId` (resolved to the plan position and name for the snackbar).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
+import GetExerciseHistory from '@mfp/contracts/health/queries/GetExerciseHistory.v1.json' with { type: 'json' };
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import { describe, expect, it } from 'vitest';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
+import { createSessionUseCases } from '../src/application/session-use-cases.ts';
 import { expectCommandsFollowContract, expectTimeZoneOnHealthCalls, recordingHttp } from './health-contract.ts';
 import type { ActiveSession } from '../src/domain/session.ts';
 
@@ -62,6 +66,29 @@ describe('HTTP session gateway (x-result answers)', () => {
     const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
     const result = await gateway.finishSession(session, { finishedAt: '2026-12-08T13:40:00Z', updateWorkout: false, useTodayLoadsAsTargets: false, recordedBy: 'm-1' } as never);
     expect(result).toEqual({ next: { position: 3, workoutName: 'Pernas 1' }, offline: false });
+  });
+});
+
+describe('[RF-SAU-EXECUCAO-006] C01 Nota do exercício: the note of the last session comes from the service', () => {
+  it('[RF-SAU-EXECUCAO-006] C01 reads it from GetExerciseHistory, which is the only answer that has it', async () => {
+    const history = {
+      items: [
+        { sessionId: 's-9', performedAt: '2026-12-05T12:00:00Z', sets: [{ setIndex: 0, reps: 12, loadKg: 14, completedAt: '2026-12-05T12:10:00Z' }], estimatedOneRepMaxKg: 19.6, volumeKg: 336, note: 'banco no furo 3' },
+        { sessionId: 's-8', performedAt: '2026-12-01T12:00:00Z', sets: [{ setIndex: 0, reps: 12, loadKg: 14, completedAt: '2026-12-01T12:10:00Z' }], estimatedOneRepMaxKg: 19.6, volumeKg: 336 },
+      ],
+      nextToken: null,
+    };
+    // The answer used here is one the service can give.
+    const ajv = new Ajv2020({ strict: false, multipleOfPrecision: 6 });
+    (addFormats as unknown as (a: Ajv2020) => void)(ajv);
+    const valid = ajv.validate(GetExerciseHistory.properties.result, history);
+    expect(valid, JSON.stringify(ajv.errors)).toBe(true);
+    const { http, calls } = fakeHttp({ ...context, GetExerciseHistory: history });
+    const household = createHttpHousehold(http);
+    const uc = createSessionUseCases(createHttpSessionGateway(http, household), null as never, household, null as never);
+    const last = await uc.lastTime({ memberId: 'm-1', displayName: 'Guilherme', kind: 'adult' } as never, session.exercises[0]!);
+    expect(last.note).toBe('banco no furo 3');
+    expect(calls.filter((c) => c.path.endsWith('/GetExerciseHistory'))).toHaveLength(1);
   });
 });
 
