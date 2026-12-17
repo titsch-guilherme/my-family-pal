@@ -68,7 +68,7 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :feature:workouts:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "comando": "./gradlew --console=plain --no-build-cache :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :feature:workouts:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
       "resultados": "**/build/test-results/**/TEST-*.xml",
       "capturas": {
         "pasta": ".",
