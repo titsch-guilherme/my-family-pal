@@ -16,14 +16,14 @@ describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
     expect(screen.getByRole('link', { name: 'Termos de Uso' })).toBeTruthy();
   });
 
-  it('[RF-IDF-CONVITE-010] C01 with a session and no family accepts and enters', async () => {
+  it('[RF-IDF-CONVITE-010] C02 with a session and no family accepts and enters', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}`, { as: 'u-pedro' });
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
-  it('[RF-IDF-CONVITE-010] C02 returns from login with ?accept=1 and accepts without a second click', async () => {
+  it('[RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 and AUTH-005 C02: returns from login with ?accept=1 and accepts without a second click', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}?accept=1`, { as: 'u-pedro' });
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(member(state, 'm-pedro2')?.status).toBe('active');
@@ -80,7 +80,7 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
     expect(screen.getByRole('link', { name: 'Abrir a lista de membros' })).toBeTruthy();
   });
 
-  it('[RF-IDF-CONVITE-013] C01 leaves the current family and accepts after confirmation', async () => {
+  it('[RF-IDF-CONVITE-013] C01/C02 leaves the current family and accepts after confirmation', async () => {
     const state = withOtherFamily();
     state.families.get('f-2')!.members[1]!.role = 'admin';
     await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
@@ -94,7 +94,7 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
   });
 
   // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
-  it('[RF-IDF-CONVITE-013] C01 convite cancelado durante a troca: o único adulto continua na família atual', async () => {
+  it('[RF-IDF-CONVITE-013] C02 convite cancelado durante a troca: o único adulto continua na família atual', async () => {
     const state = withOtherFamily();
     const f2 = state.families.get('f-2')!;
     f2.members = f2.members.filter((m) => m.memberId !== 'm-q');

@@ -33,6 +33,15 @@ name: entrar no web-app pelo Safari com a conta de teste
       - tapOn: "Senha"
       - inputText: ${SENHA}
       - tapOn: "OK"
+# O "OK" tocado com o teclado ainda subindo não o fecha, e o toque no botão cai numa tecla (README). Confere pela
+# barra do teclado, toca em "OK" mais uma única vez e só segue com ele fechado.
+- runFlow:
+    when:
+      visible: "OK"
+    commands:
+      - evalScript: ${console.log('CONTORNO DO TECLADO, o OK não fechou o teclado no Safari, novo toque (1 vez)')}
+      - tapOn: "OK"
+- assertNotVisible: "OK"
 - tapOn:
     text: "Entrar com e-mail"
     enabled: true
