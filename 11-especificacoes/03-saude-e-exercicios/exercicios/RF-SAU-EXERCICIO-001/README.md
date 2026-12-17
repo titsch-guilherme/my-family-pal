@@ -11,7 +11,7 @@ atualizado: 2026-12-16
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-001--buscar-e-filtrar-exercícios-da-biblioteca) · capacidade `exercicios` · revisão: aprovado em 2026-12-11-r07 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md`
+Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-001--buscar-e-filtrar-exercícios-da-biblioteca) · capacidade `exercicios` · revisão: aprovado em 2026-12-15-r22 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md`
 
 ## Specs por componente
 

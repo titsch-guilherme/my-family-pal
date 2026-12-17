@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-004-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-004
 componente: app-android
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r07 (2026-12-12) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 

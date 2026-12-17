@@ -29,8 +29,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `969fd7a4115ca225` | E3 |
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `eaa0a11bff43c46e` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` | E2 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` | E2 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `c76bdd42c5fcd13e` | E5 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` | E5 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -104,6 +104,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E2 |
 | V2 | 2026-12-14 | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` 94003f96→969fd7a4 | C01, C02, C03, C04 | — | E3 |
+| V3 | 2026-12-16 | Tela `saude-e-exercicios/ExecucaoTreino` d6f14731→c76bdd42; Tela `saude-e-exercicios/TreinosPlano` 82701b1a→08eaf45a | C01, C02, C03, C04 | — | E5 |
 
 ## 5. Critérios retirados
 

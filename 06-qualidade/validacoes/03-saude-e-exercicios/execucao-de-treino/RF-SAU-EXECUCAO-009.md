@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `969fd7a4115ca225` | E3 |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` | E2 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` | E2 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `c76bdd42c5fcd13e` | E5 |
 | Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` | E2 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -105,6 +105,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
 | V2 | 2026-12-14 | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` 94003f96→969fd7a4 | C01, C02, C03 | — | E3 |
+| V3 | 2026-12-16 | Tela `saude-e-exercicios/ExecucaoTreino` d6f14731→c76bdd42 | C01, C02, C03 | — | E5 |
 
 ## 5. Critérios retirados
 

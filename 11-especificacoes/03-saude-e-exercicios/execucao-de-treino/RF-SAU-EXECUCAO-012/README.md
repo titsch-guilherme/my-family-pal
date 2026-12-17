@@ -3,7 +3,7 @@ id: ESP-RF-SAU-EXECUCAO-012
 status: gerado
 rf: RF-SAU-EXECUCAO-012
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
-afeta: [app-android, app-ios, web-app]
+afeta: []
 atualizado: 2026-12-16
 ---
 
@@ -17,18 +17,14 @@ Requisito: [RF-SAU-EXECUCAO-012](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetExerciseHistory` ([GetExerciseHistory.v1.json](../../../../codigo/contratos/health/queries/GetExerciseHistory.v1.json))
+—
 
 ## Ordem e paralelismo
 
-1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 
