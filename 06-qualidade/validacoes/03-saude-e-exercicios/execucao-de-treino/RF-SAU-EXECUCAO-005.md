@@ -65,9 +65,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Pular exercício | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Trocar na hora | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C05 Deslizar entre exercícios | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C05 Deslizar entre exercícios | web |  |  |  |  |  |
+| C05 Deslizar entre exercícios | ios |  |  |  |  |  |
+| C05 Deslizar entre exercícios | and |  |  |  |  |  |
 | C06 Exercício com registro e não concluído | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Exercício com registro e não concluído | web |  |  |  |  |  |
+| C06 Exercício com registro e não concluído | ios |  |  |  |  |  |
+| C06 Exercício com registro e não concluído | and |  |  |  |  |  |
 | C07 Mudar o superset na sessão | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C07 Mudar o superset na sessão | web |  |  |  |  |  |
+| C07 Mudar o superset na sessão | ios |  |  |  |  |  |
+| C07 Mudar o superset na sessão | and |  |  |  |  |  |
 | C08 Ver o detalhe do exercício | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C08 Ver o detalhe do exercício | web |  |  |  |  |  |
+| C08 Ver o detalhe do exercício | ios |  |  |  |  |  |
+| C08 Ver o detalhe do exercício | and |  |  |  |  |  |
 
 ## 2. Execuções
 

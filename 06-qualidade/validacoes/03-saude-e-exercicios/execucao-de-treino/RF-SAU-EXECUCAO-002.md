@@ -83,9 +83,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Corrigir série já registrada | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Valores sugeridos | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C11 Carga com duas casas decimais | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E4 | passou |
+| C11 Carga com duas casas decimais | web |  |  |  |  |  |
+| C11 Carga com duas casas decimais | ios |  |  |  |  |  |
+| C11 Carga com duas casas decimais | and |  |  |  |  |  |
 | C08 Registrar ao fechar o teclado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C08 Registrar ao fechar o teclado | web |  |  |  |  |  |
+| C08 Registrar ao fechar o teclado | ios |  |  |  |  |  |
+| C08 Registrar ao fechar o teclado | and |  |  |  |  |  |
 | C09 Fechar o teclado com campo vazio | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C09 Fechar o teclado com campo vazio | web |  |  |  |  |  |
+| C09 Fechar o teclado com campo vazio | ios |  |  |  |  |  |
+| C09 Fechar o teclado com campo vazio | and |  |  |  |  |  |
 | C10 Carga da série anterior | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C10 Carga da série anterior | web |  |  |  |  |  |
+| C10 Carga da série anterior | ios |  |  |  |  |  |
+| C10 Carga da série anterior | and |  |  |  |  |  |
 
 ## 2. Execuções
 

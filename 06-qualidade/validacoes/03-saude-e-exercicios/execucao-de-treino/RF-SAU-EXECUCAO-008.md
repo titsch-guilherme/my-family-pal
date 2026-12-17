@@ -78,6 +78,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Salvar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Salvar | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C06 Voltar depois de salvar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Voltar depois de salvar | web |  |  |  |  |  |
+| C06 Voltar depois de salvar | ios |  |  |  |  |  |
+| C06 Voltar depois de salvar | and |  |  |  |  |  |
 
 ## 2. Execuções
 

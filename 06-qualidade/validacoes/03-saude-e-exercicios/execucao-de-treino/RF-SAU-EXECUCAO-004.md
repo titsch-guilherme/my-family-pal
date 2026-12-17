@@ -92,9 +92,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Descanso automático | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C06 Superset | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C09 Pausar o descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C09 Pausar o descanso | web |  |  |  |  |  |
+| C09 Pausar o descanso | ios |  |  |  |  |  |
+| C09 Pausar o descanso | and |  |  |  |  |  |
 | C10 Guardar o novo descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C10 Guardar o novo descanso | web |  |  |  |  |  |
+| C10 Guardar o novo descanso | ios |  |  |  |  |  |
+| C10 Guardar o novo descanso | and |  |  |  |  |  |
 | C11 Som com o aparelho no silencioso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C11 Som com o aparelho no silencioso | ios |  |  |  |  |  |
+| C11 Som com o aparelho no silencioso | and |  |  |  |  |  |
 | C12 Som desligado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C12 Som desligado | ios |  |  |  |  |  |
+| C12 Som desligado | and |  |  |  |  |  |
 
 ## 2. Execuções
 

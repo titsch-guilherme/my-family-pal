@@ -49,10 +49,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Aumentar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C01 Aumentar | web |  |  |  |  |  |
+| C01 Aumentar | ios |  |  |  |  |  |
+| C01 Aumentar | and |  |  |  |  |  |
 | C02 Diminuir | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C02 Diminuir | web |  |  |  |  |  |
+| C02 Diminuir | ios |  |  |  |  |  |
+| C02 Diminuir | and |  |  |  |  |  |
 | C03 Manter | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C03 Manter | web |  |  |  |  |  |
+| C03 Manter | ios |  |  |  |  |  |
+| C03 Manter | and |  |  |  |  |  |
 | C04 Histórico insuficiente | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C04 Histórico insuficiente | web |  |  |  |  |  |
+| C04 Histórico insuficiente | ios |  |  |  |  |  |
+| C04 Histórico insuficiente | and |  |  |  |  |  |
 | C05 A sugestão não muda a carga | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C05 A sugestão não muda a carga | web |  |  |  |  |  |
+| C05 A sugestão não muda a carga | ios |  |  |  |  |  |
+| C05 A sugestão não muda a carga | and |  |  |  |  |  |
 
 ## 2. Execuções
 
