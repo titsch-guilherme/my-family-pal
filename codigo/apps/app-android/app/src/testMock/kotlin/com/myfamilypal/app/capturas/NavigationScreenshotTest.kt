@@ -236,7 +236,7 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-TELA-002"), "tela-folha") { recipeActions() },
             Case(listOf("RF-APP-TELA-002"), "tela-folha-arrastando") {
                 recipeActions()
-                onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 34f)) } }
+                onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 33f)) } }
             },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()
