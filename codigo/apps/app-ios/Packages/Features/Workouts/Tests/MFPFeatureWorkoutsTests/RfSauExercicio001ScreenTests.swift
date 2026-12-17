@@ -84,6 +84,22 @@ import ViewInspector
         #expect(try texts(view).contains("Remada curvada com barra"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C02 Dois filtros tocados em seguida: a lista é a dos filtros marcados")
+    func quickFilters() async throws {
+        let w = await World()
+        for turns in 0..<200 {
+            let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+            // The second tap comes at a different point of the first load each time: the one that finishes last may be either.
+            let first = Task { await model.toggle(region: .back) }
+            for _ in 0..<(turns % 10) { await Task.yield() }
+            let second = Task { await model.toggle(equipment: .dumbbellPair) }
+            await first.value
+            await second.value
+            #expect(model.regions == [.back] && model.equipment == [.dumbbellPair])
+            #expect(!model.results.isEmpty && model.results.allSatisfy { $0.equipment.filterFamily == .dumbbellPair })
+        }
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C04 Nada encontrado na tela")
     func nothingFound() async throws {
         let w = await World()
