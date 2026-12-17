@@ -66,15 +66,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Ir ao resumo e voltar | ios |  |  |  |  |  |
 | C05 Ir ao resumo e voltar | and |  |  |  |  |  |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E4 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E4 | passou |
 | C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
 | C06 Corrigir uma série no resumo | and |  |  |  |  |  |
 
@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E3 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
+| E4 | 2026-12-17 | `3228952b4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 
 ## 3. RNF verificados junto
 
