@@ -22,7 +22,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-AddDependent`](commands/AddDependent.v1.json) | Cria o perfil de um dependente (membro sem maioridade legal), ativo e sem conta. | add_dependent_member | RF-IDF-MEMBRO-001 |
 | [`CMD-ChangeMemberRole`](commands/ChangeMemberRole.v1.json) | Promove ou retira o papel de administrador de um adulto ativo. | promote_member_to_admin, revoke_admin_role | RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005 |
 | [`CMD-ConvertDependentToAdult`](commands/ConvertDependentToAdult.v1.json) | Converte o perfil de dependente com conta vinculada em adulto (irreversível). | convert_dependent_to_adult | RF-IDF-MEMBRO-007 |
-| [`CMD-CreateAccountLinkInvite`](commands/CreateAccountLinkInvite.v1.json) | Cria o convite de vínculo de conta Google para um dependente sem conta. | create_dependent_link_invite | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
+| [`CMD-CreateAccountLinkInvite`](commands/CreateAccountLinkInvite.v1.json) | Cria o convite de vínculo de conta Google para um dependente sem conta. Publica também EVT-InviteExpired, quando o convite anterior já venceu. | create_dependent_link_invite | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
 | [`CMD-CreateFamily`](commands/CreateFamily.v1.json) | Cria a primeira família do usuário. | não exposto | RF-IDF-FAMILIA-001 |
 | [`CMD-CreateTestAccount`](commands/CreateTestAccount.v1.json) | Cria uma conta de teste E2E com senha (só onde a infraestrutura liga, nunca em prod; chave de teste). | não exposto | RF-IDF-TESTE-001, RF-IDF-TESTE-003 |
 | [`CMD-CreateInvite`](commands/CreateInvite.v1.json) | Cria o convite de adulto e o membro pendente; devolve o link para o compartilhamento nativo. | create_invite | RF-IDF-CONVITE-001, RF-IDF-CONVITE-002, RF-IDF-CONVITE-003, RF-IDF-CONVITE-015 |
@@ -33,7 +33,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-RegisterUserAccount`](commands/RegisterUserAccount.v1.json) | Registra a conta do usuário no primeiro login, depois do aceite dos termos (`termsVersion`; nome, e-mail e foto vêm do token). | não exposto | RF-IDF-AUTH-003, RF-IDF-AUTH-004, RF-IDF-AUTH-011 |
 | [`CMD-RemoveMember`](commands/RemoveMember.v1.json) | Remove um membro da família. | remove_member | RF-IDF-FAMILIA-006, RF-IDF-FAMILIA-007 |
 | [`CMD-RenameFamily`](commands/RenameFamily.v1.json) | Altera o nome da família. | rename_family | RF-IDF-FAMILIA-003 |
-| [`CMD-RenewInvite`](commands/RenewInvite.v1.json) | Gera um novo convite para um pendente com convite expirado. | renew_invite | RF-IDF-CONVITE-008 |
+| [`CMD-RenewInvite`](commands/RenewInvite.v1.json) | Gera um novo convite para um pendente com convite expirado. Publica também EVT-InviteExpired, quando o convite anterior já venceu. | renew_invite | RF-IDF-CONVITE-008 |
 | [`CMD-RevokeInvite`](commands/RevokeInvite.v1.json) | Cancela um convite aberto (join: remove o pendente; link: o dependente volta a sem conta). Só o convite mais recente da pessoa pode ser cancelado; os anteriores são recusados. | cancel_invite | RF-IDF-CONVITE-007 |
 | [`CMD-UnlinkAccountFromMember`](commands/UnlinkAccountFromMember.v1.json) | Desfaz o vínculo da conta Google de um dependente. | unlink_dependent_account | RF-IDF-MEMBRO-006 |
 | [`CMD-UpdateMemberProfile`](commands/UpdateMemberProfile.v1.json) | Altera o nome de exibição de um membro. | update_member_name | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 |
