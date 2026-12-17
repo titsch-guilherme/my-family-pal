@@ -16,6 +16,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentChoice
@@ -118,6 +119,7 @@ class GoalsScreenshotTest(private val v: Variante) {
 
     @Test
     fun captura() {
+        MfpDestinationMember.select(null) // shared by the process: without this the member of the previous capture stays selected
         val state = FakeState.seed(viewerId = v.caso.viewer)
         v.caso.preparar(state)
         val (tela, agir) = v.caso.montar(Mundo(state))

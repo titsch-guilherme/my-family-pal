@@ -8,10 +8,12 @@ import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.session.RestState
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
+import com.myfamilypal.feature.workouts.domain.session.SessionMember
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import com.myfamilypal.feature.workouts.domain.session.toGoOnWith
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
@@ -22,7 +24,7 @@ import java.time.LocalDate
 /**
  * The sessions in progress on this device (RN-SAU-EXECUCAO-010, ADR-0038): kept in the app's private cache (erased at
  * logout) after every change, so the session reopens at the same point, with the rest that was left. Nothing is kept in
- * memory: a copy here would survive the logout, and [own] would show it to the next account on the device (ADR-0038).
+ * memory: a copy here would survive the logout, and [onDevice] would show it to the next account on the device (ADR-0038).
  */
 class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
     private val mutex = Mutex()
@@ -38,7 +40,7 @@ class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
 
     override suspend fun byId(sessionId: String) = mutex.withLock { all()[sessionId] }
 
-    override suspend fun own() = mutex.withLock { all().values.firstOrNull { it.memberId == it.loggedBy } }
+    override suspend fun onDevice() = mutex.withLock { all().values.toGoOnWith() }
 
     override suspend fun put(session: WorkoutSession) = mutex.withLock {
         val map = all()
@@ -62,17 +64,23 @@ private data class DraftDto(
     val id: String, val memberId: String, val loggedBy: String, val workoutId: String?, val workoutName: String,
     val startedAt: Long, val lastActivityAt: Long, val exercises: List<ExerciseDto>, val current: Int,
     val rest: RestDto?, val restDone: RestDto?, val note: String?,
+    val member: MemberDto? = null,
 ) {
     constructor(s: WorkoutSession) : this(
         s.id, s.memberId, s.loggedBy, s.workoutId, s.workoutName, s.startedAt.toEpochMilli(), s.lastActivityAt.toEpochMilli(),
         s.exercises.map(::ExerciseDto), s.current, s.rest?.let(::RestDto), s.restDone?.let(::RestDto), s.note,
+        s.member?.let { MemberDto(it.name, it.tone, it.dependent) },
     )
 
     fun toDomain() = WorkoutSession(
         id, memberId, loggedBy, workoutId, workoutName, Instant.ofEpochMilli(startedAt), Instant.ofEpochMilli(lastActivityAt),
         exercises.map { it.toDomain() }, current, rest?.toDomain(), restDone?.toDomain(), note,
+        member?.let { SessionMember(it.name, it.tone, it.dependent) },
     )
 }
+
+@Serializable
+private data class MemberDto(val name: String, val tone: Int, val dependent: Boolean)
 
 @Serializable
 private data class RestDto(val total: Int, val endsAt: Long, val exercise: Int, val set: Int?) {

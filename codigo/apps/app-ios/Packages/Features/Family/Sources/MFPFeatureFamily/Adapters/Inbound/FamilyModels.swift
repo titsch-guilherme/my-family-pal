@@ -309,7 +309,12 @@ public class FamilyActionModel {
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
     /// one could bring back the old projection and undo it).
-    func act<V>(_ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }, optimistic: (() -> Void)? = nil) async -> V? {
+    /// `confirmed`: what the screen shows once the read has the command's own effect. Without it any change ends the
+    /// reloads, the late effect of an earlier command included.
+    func act<V: Sendable>(
+        _ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }, optimistic: (() -> Void)? = nil,
+        confirmed: (@MainActor @Sendable (V) -> Bool)? = nil
+    ) async -> V? {
         guard !busy, requireOnline() else { return nil }
         busy = true
         actionError = nil
@@ -325,8 +330,8 @@ public class FamilyActionModel {
             settling = Task { [weak self] in
                 for delay in self?.settleDelays ?? [] {
                     // Optimistic: done once no change is waiting for the read model. Otherwise: once a read differs
-                    // from what the screen had before the write.
-                    guard let self, waited ? self.flash.awaitingChanges : self.readChanges == mark else { return }
+                    // from what the screen had before the write, or shows what `confirmed` asks for.
+                    guard let self, waited ? self.flash.awaitingChanges : confirmed.map({ !$0(value) }) ?? (self.readChanges == mark) else { return }
                     await sleep(delay)
                     await self.refresh()
                 }
@@ -557,13 +562,19 @@ public final class MemberModel: FamilyActionModel {
     }
 
     public func renewInvite() async {
-        guard let c = content, let link = await act({ try await useCases.renewInvite(c.data.viewer.familyId, memberId: memberId) }) else { return }
+        guard let c = content, let link = await act({ try await useCases.renewInvite(c.data.viewer.familyId, memberId: memberId) }, confirmed: pending) else { return }
         request(link)
     }
 
     public func inviteAccountLink() async {
-        guard let c = content, let link = await act({ try await useCases.inviteAccountLink(c.data.viewer.familyId, memberId: memberId) }) else { return }
+        guard let c = content, let link = await act({ try await useCases.inviteAccountLink(c.data.viewer.familyId, memberId: memberId) }, confirmed: pending) else { return }
         request(link)
+    }
+
+    /// The new invite is on the screen. "Something changed" is not enough: the late effect of unlinking ended the
+    /// reloads, and the profile kept "Sem conta" (E2E journey 03 against dev, 2026-12-16).
+    private func pending(_ link: InviteLink) -> Bool {
+        content?.data.invites.contains { $0.inviteId == link.inviteId && $0.state == .open } ?? false
     }
 
     /// Cancela o convite; com `leaveScreen`, avisa e devolve `true` para a tela voltar.

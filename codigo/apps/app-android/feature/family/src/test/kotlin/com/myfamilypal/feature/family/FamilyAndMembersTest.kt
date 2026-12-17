@@ -15,12 +15,14 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Message
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.InviteLink
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
 import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberProfile
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
+import com.myfamilypal.feature.family.domain.PendingInvite
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
@@ -557,6 +559,31 @@ class FamilyAndMembersTest {
         assertEquals(opened + 2, reads)
         advanceUntilIdle()
         assertEquals(opened + 1 + com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel.SETTLE_DELAYS_MS.size, reads)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-014) C01 o convite de vínculo aparece mesmo que outra mudança chegue antes dele`() = runTest(main.dispatcher) {
+        // E2E journey 03 against dev (2026-12-16): the late effect of unlinking ended the reads before the invite.
+        val w = World()
+        var old: MfpResult<List<PendingInvite>>? = null
+        var behind = 2
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun listPendingInvites(familyId: String) = old?.takeIf { behind-- > 0 } ?: w.gateway.listPendingInvites(familyId)
+            override suspend fun createAccountLinkInvite(familyId: String, memberId: String): MfpResult<InviteLink> {
+                old = w.gateway.listPendingInvites(familyId)
+                w.gateway.renameFamily(familyId, "Outra mudança")
+                return w.gateway.createAccountLinkInvite(familyId, memberId)
+            }
+        }
+        val vm = MemberViewModel(FamilyUseCases(lagging), w.session, w.data)
+        vm.load("m-lia1")
+        advanceUntilIdle()
+        vm.inviteAccountLink()
+        runCurrent()
+        assertEquals("Outra mudança", content(vm).data.family.name)
+        assertTrue(content(vm).data.invites.none { it.targetMemberId == "m-lia1" })
+        advanceUntilIdle()
+        assertTrue(content(vm).data.invites.any { it.targetMemberId == "m-lia1" })
     }
 
     @Test
