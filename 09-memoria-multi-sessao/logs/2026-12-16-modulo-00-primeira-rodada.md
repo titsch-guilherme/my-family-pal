@@ -32,3 +32,10 @@ status: ativo
 - **Para os outros módulos:** formulário dentro de folha põe o botão em `actions`, ou marca a linha de botões com `data-sheet-actions`; campo de busca usa `type="search"` (não conta como digitado); folha que salva a cada mudança passa `unsaved={false}`.
 - **Esperam o responsável:** os 3 textos da pergunta de descarte (`sheet.*` no catálogo), o tratamento das capturas web da tela `TecladoEFolhas` e o caminho do PR com o portão.
 - **Não provado ainda:** aparelho real com Safari e Chrome; os E2E web (TELA-001 C02 e TELA-002 C01) rodam depois do deploy em `dev`.
+
+## 2026-12-17: tema escuro (ADR-0079, opção B)
+
+- Branch `claude/modulo-00-tema-escuro`, empilhada na do PR 256. Só valores: `tokens.json`, `tokens.css`, `MfpColorTokens.kt` e `Tokens.swift`. Nenhuma tela mudou.
+- **Passos novos nas rampas:** neutro 325, 375, 525, 625, 650, 725, 775 e 850; abeto 750; cereja 850.
+- `shell/tests/color-tokens.test.ts` falha se uma das cópias sair de `tokens.json` ou se um par do escuro perder o contraste mínimo. A `ci-web-app` passou a rodar também quando só os tokens mudam.
+- **Falta:** refazer as capturas escuras dos módulos 01, 02, 03 e 07 (Android e iOS, e web no 01). Os números de contraste nos README dos componentes aprovados continuam os antigos: editar o README derruba a aprovação do componente, então a troca vai junto de uma rodada.
