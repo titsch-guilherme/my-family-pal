@@ -68,7 +68,7 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(await screen.findByText('Conta')).toBeTruthy();
   });
 
-  it('[RF-IDF-FAMILIA-001] C03 nome vazio desabilita "Criar família"', async () => {
+  it('[RF-IDF-FAMILIA-001] nome vazio desabilita "Criar família"', async () => {
     await renderFamily('/family/create', { as: 'u-casey' });
     fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);

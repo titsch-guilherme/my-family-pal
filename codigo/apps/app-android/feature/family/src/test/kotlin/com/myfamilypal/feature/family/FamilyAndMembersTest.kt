@@ -186,7 +186,7 @@ class FamilyAndMembersTest {
     }
 
     @Test
-    fun `(RF-IDF-FAMILIA-001) C03 nome vazio não cria`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-FAMILIA-001) nome vazio não cria`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         val vm = CreateFamilyViewModel(w.useCases, w.session)
         advanceUntilIdle()
