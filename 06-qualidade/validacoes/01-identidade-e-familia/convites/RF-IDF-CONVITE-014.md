@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` | E2 | — |
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` | E4 | — |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` | E2 | — |
-| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` | E9 | and, id-fam, web |
+| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` | E10 | and, id-fam |
 | Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E4 | — |
 | Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` | E2 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
@@ -54,7 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Criar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Criar convite de vínculo | id-fam | unidade (comando, varredura, projeção e consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Criar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Criar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E9 | passou |
 | C01 Criar convite de vínculo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E9 | passou |
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 | E8 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E9 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
+| E10 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest (web) | passou | PR titsch-guilherme/my-family-pal#281; web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84 |
 
 ## 3. RNF verificados junto
 
@@ -99,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-16 | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` e1b297f5→232c2442; Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02, C03 | — | E4 |
 | V4 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01 | — | E7 |
 | V5 | 2026-12-17 | só ios: Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` 7ce05833→7e416898; Componente `NavigationRail` falta em and, ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E9 |
+| V6 | 2026-12-17 | só web: Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` falta em and, id-fam, web; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01 | — | E10 |
 
 ## 5. Critérios retirados
 

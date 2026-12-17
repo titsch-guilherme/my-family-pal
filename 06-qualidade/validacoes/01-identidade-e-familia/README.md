@@ -74,7 +74,7 @@ Registros: 54 de 63 RFs; a revalidar: 46.
 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | automatizado | 8/8 | E8 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-CONVITE-011.md](convites/RF-IDF-CONVITE-011.md) |
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | automatizado ⚠ revalidar (3 artefato(s)) | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-012.md](convites/RF-IDF-CONVITE-012.md) |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | automatizado ⚠ revalidar (1 artefato(s)) | 15/15 | E8 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-CONVITE-013.md](convites/RF-IDF-CONVITE-013.md) |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | automatizado ⚠ revalidar (3 artefato(s)) | 14/14 | E9 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-CONVITE-014.md](convites/RF-IDF-CONVITE-014.md) |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | automatizado ⚠ revalidar (3 artefato(s)) | 14/14 | E10 2026-12-17 `2d8cd11` Local macOS: Vitest (web): passou | [RF-IDF-CONVITE-014.md](convites/RF-IDF-CONVITE-014.md) |
 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | automatizado | 4/4 | E6 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-CONVITE-015.md](convites/RF-IDF-CONVITE-015.md) |
 
 ### `gestao-de-familia`
