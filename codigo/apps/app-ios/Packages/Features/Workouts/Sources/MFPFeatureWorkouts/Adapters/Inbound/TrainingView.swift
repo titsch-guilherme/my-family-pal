@@ -243,6 +243,12 @@ public struct TrainingView: View {
         } else if model.state == .loading {
             // First load: the skeleton of the plan after 300 ms (RN-APP-DADOS-007).
             MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
+        } else {
+            // Sem rede: nunca uma tela vazia, e o treino em andamento da pessoa continua acessível.
+            if let s = model.offlineSession { ongoing(s) }
+            HealthEmptyState(T.workoutsError, glyph: HealthGlyph.wifiOff) {
+                MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } }
+            }
         }
     }
 

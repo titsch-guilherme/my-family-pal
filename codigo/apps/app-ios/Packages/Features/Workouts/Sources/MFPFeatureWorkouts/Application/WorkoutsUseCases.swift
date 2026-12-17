@@ -39,6 +39,13 @@ public struct TrainingOverview: Sendable, Equatable {
     public func day(at position: Int) -> PlanDay? { days.first { $0.position == position } ?? looseDays.first { $0.position == position } }
 }
 
+/// Sessões salvas ou descartadas neste aparelho: uma gravação atrasada não as reabre.
+actor ClosedSessions {
+    private var ids: Set<String> = []
+    func add(_ id: String) { ids.insert(id) }
+    func contains(_ id: String) -> Bool { ids.contains(id) }
+}
+
 /// Casos de uso do módulo Treinos (uma intenção por método).
 public struct WorkoutsUseCases: Sendable {
     public let gateway: any WorkoutsGateway
@@ -46,6 +53,7 @@ public struct WorkoutsUseCases: Sendable {
     public let alerts: any RestAlerts
     public let clock: any MFPClock
     public let ids: any IDGenerator
+    private let closed = ClosedSessions()
     public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator) {
         self.gateway = gateway; self.store = store; self.alerts = alerts; self.clock = clock; self.ids = ids
     }
@@ -219,31 +227,49 @@ public struct WorkoutsUseCases: Sendable {
         return s?.state == .inProgress ? s : nil
     }
 
+    /// A sessão em andamento da própria pessoa, quando a família não pode ser lida (sem rede depois de reabrir o app):
+    /// o que está no aparelho basta para continuar e concluir (RN-SAU-EXECUCAO-010).
+    public func ownOngoing() async -> WorkoutSession? {
+        await store.open().first { $0.state == .inProgress && $0.memberId == $0.recordedBy }
+    }
+
+    /// Sair da conta apaga as sessões em andamento do aparelho (ADR-0038, item 3): sem isto, `ownOngoing` mostraria o
+    /// treino de quem saiu à próxima conta. A fila de envio fica.
+    public func signedOut() async {
+        for s in await store.open() { await ended(s) }
+    }
+
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
+    /// O histórico não é esperado: chega depois, com a sessão já na tela (`history(for:)`).
     public func start(workout: Workout?, member: HealthMember, viewer: Viewer, freeName: String, replacing: Bool = false) async throws -> WorkoutSession {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         if let existing = await ongoing(memberId: member.id) {
             guard replacing else { throw WorkoutsError(.conflict, existing.id) }
+            await closed.add(existing.id)
             await store.clear(memberId: member.id)
         }
-        var history: [String: [ExerciseHistoryEntry]] = [:]
-        for item in workout?.items ?? [] where history[item.exercise.id] == nil {
-            history[item.exercise.id] = (try? await gateway.history(memberId: member.id, exerciseId: item.exercise.id)) ?? []
-        }
         let s = SessionRules.start(id: ids.uuid(), workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
-                                   freeName: freeName, history: history)
+                                   freeName: freeName, history: [:])
         await store.save(s)
         return s
     }
 
     /// Guarda a sessão no aparelho a cada mudança (RN-SAU-EXECUCAO-010) e atualiza a Live Activity.
     public func persist(_ s: WorkoutSession, language: AppLanguage) async {
+        guard await !closed.contains(s.id) else { return }
         await store.save(s)
         await alerts.sessionChanged(s, language: language)
     }
 
-    public func historyForSwap(memberId: String, exerciseId: String) async -> [ExerciseHistoryEntry] {
-        (try? await gateway.history(memberId: memberId, exerciseId: exerciseId)) ?? []
+    /// Histórico de um exercício da sessão; `nil` quando não deu para ler (tenta de novo depois).
+    public func history(for s: WorkoutSession, exerciseId: String) async -> [ExerciseHistoryEntry]? {
+        (try? await gateway.history(memberId: s.memberId, exerciseId: exerciseId))?.filter { $0.sessionId != s.id }
+    }
+
+    /// Os itens do treino da sessão como estão agora; `nil` no treino livre ou sem rede.
+    public func workoutItems(of s: WorkoutSession) async -> [WorkoutItem]? {
+        guard let id = s.workoutId else { return nil }
+        return (try? await gateway.workouts(memberId: s.memberId))?.first { $0.id == id }?.items
     }
 
     public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
@@ -263,10 +289,10 @@ public struct WorkoutsUseCases: Sendable {
         do {
             try await gateway.finishSession(done, options: options)
             await store.removeUpload(id: done.id)
-            await ended(memberId: s.memberId)
+            await ended(s)
             return .saved
         } catch let e as WorkoutsError where e.kind == .network {
-            await ended(memberId: s.memberId)
+            await ended(s)
             return .savedOffline
         } catch {
             await store.removeUpload(id: done.id)
@@ -274,8 +300,9 @@ public struct WorkoutsUseCases: Sendable {
         }
     }
 
-    private func ended(memberId: String) async {
-        await store.clear(memberId: memberId)
+    private func ended(_ s: WorkoutSession) async {
+        await closed.add(s.id)
+        await store.clear(memberId: s.memberId)
         await alerts.sessionEnded()
     }
 
@@ -286,17 +313,21 @@ public struct WorkoutsUseCases: Sendable {
             do {
                 try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
                 await store.removeUpload(id: s.id)
+                // O app fechou entre enviar e receber a resposta: o serviço já tem o treino, então ele fecha aqui também.
+                if await store.load(memberId: s.memberId)?.id == s.id { await ended(s) }
             } catch let e as WorkoutsError where e.kind == .network || (e.kind == .conflict && e.code == "concurrent-update") {
                 continue
             } catch {
                 await store.removeUpload(id: s.id)
             }
         }
+        // Sem treino em andamento, nada fica fora do app (Live Activity ou aviso de uma sessão que já acabou).
+        if await store.open().isEmpty { await alerts.sessionEnded() }
     }
 
     /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04). A sessão do app nunca foi iniciada no
     /// serviço (ADR-0038), então não há o que descartar lá (cr01 SAU-011).
     public func discard(_ s: WorkoutSession) async {
-        await ended(memberId: s.memberId)
+        await ended(s)
     }
 }

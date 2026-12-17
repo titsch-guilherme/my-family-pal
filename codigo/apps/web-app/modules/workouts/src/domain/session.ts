@@ -186,6 +186,26 @@ export function supersetOf(s: ActiveSession, index: number): number[] {
   return out;
 }
 
+/**
+ * The session with the supersets its workout has now (DEC-524): only the grouping follows the workout, matched by
+ * exercise (a swapped one by the exercise it replaced); sets, loads and order stay. When the workout no longer has the
+ * exercises the session was copied from, the copy stays as it is (RN-SAU-EXECUCAO-002). A group left with a single
+ * exercise in a row is no superset. The same object when nothing changes.
+ */
+export function withWorkoutSupersets(s: ActiveSession, workout: ReadonlyArray<{ readonly exerciseId: string; readonly supersetGroup?: number | null }>): ActiveSession {
+  const left = [...workout];
+  const groups: Array<number | null> = [];
+  for (const e of s.exercises) {
+    const i = e.added ? -1 : left.findIndex((w) => w.exerciseId === (e.swappedFrom?.exerciseId ?? e.exerciseId));
+    if (i < 0 && !e.added) return s;
+    groups.push(i < 0 ? null : (left.splice(i, 1)[0]!.supersetGroup ?? null));
+  }
+  if (left.length > 0) return s;
+  const next = groups.map((g, i) => (g !== null && (groups[i - 1] === g || groups[i + 1] === g) ? g : null));
+  if (next.every((g, i) => g === (s.exercises[i]!.supersetGroup ?? null))) return s;
+  return { ...s, exercises: s.exercises.map((e, i) => ({ ...e, supersetGroup: next[i]! })) };
+}
+
 export interface AfterLog {
   /** Exercise that comes next on screen. */
   readonly exercise: number;

@@ -58,7 +58,7 @@ export function SessionPage() {
   const { state, setSession, retry } = useSessionData();
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <LoadError onRetry={retry} />;
-  return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} />;
+  return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} reload={retry} />;
 }
 
 export function Loading() {
@@ -87,12 +87,14 @@ interface ViewProps {
 }
 
 /** Starts the asked workout, or offers to continue the session in progress (RF-SAU-EXECUCAO-001). */
-function SessionStart({ household, member, session, setSession }: ViewProps) {
+function SessionStart({ household, member, session, setSession, reload }: ViewProps & { readonly reload: () => void }) {
   const uc = useSessionUseCases();
   const [params, setParams] = useSearchParams();
   const wanted = params.get('workout');
   const wantedId = wanted === 'free' ? null : wanted;
+  const snackbar = useSnackbar();
   const [starting, setStarting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [wantedName, setWantedName] = useState<string | null>(null);
   const plan = withMember(routes.workouts.root(), household, member);
   const dropWanted = () => {
@@ -102,9 +104,12 @@ function SessionStart({ household, member, session, setSession }: ViewProps) {
   };
   const start = async () => {
     setStarting(true);
+    setFailed(false);
     try {
       setSession(await uc.startSession(member.memberId, wantedId));
       dropWanted();
+    } catch {
+      setFailed(true);
     } finally {
       setStarting(false);
     }
@@ -121,6 +126,9 @@ function SessionStart({ household, member, session, setSession }: ViewProps) {
   useEffect(() => {
     if (conflict && wantedId) void uc.workoutName(wantedId).then(setWantedName);
   }, [conflict, wantedId, uc]);
+  // Reads the session again before starting: when only the answer was lost, the service already has it and would refuse
+  // a second start (409 session-in-progress) every time.
+  if (!session && wanted !== null && failed) return <LoadError onRetry={reload} />;
   if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Loading />;
   const started = formatTime(session.startedAt);
   return (
@@ -138,9 +146,14 @@ function SessionStart({ household, member, session, setSession }: ViewProps) {
               disabled={starting}
               onClick={async () => {
                 setStarting(true);
-                await uc.discard(session);
-                setSession(null);
-                setStarting(false);
+                try {
+                  await uc.discard(session);
+                  setSession(null);
+                } catch {
+                  snackbar({ text: t.common.loadError, tone: 'error' });
+                } finally {
+                  setStarting(false);
+                }
               }}
             >
               {t.workouts.discardAndStart}
@@ -207,6 +220,9 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const serial = useSerial();
   const latest = useRef(session);
   latest.current = session;
+  // What the service has, and how many changes were made: the screen shows each change at once and the service follows.
+  const confirmed = useRef(session);
+  const changes = useRef(0);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
@@ -216,14 +232,44 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const summary = withMember(`${sessionPath()}/summary`, household, member);
   const device = uc.device;
 
-  const run = (change: (s: ActiveSession) => Promise<ActiveSession>) =>
-    serial(async () => {
-      const next = await change(latest.current);
-      latest.current = next;
-      setSession(next);
-      return next;
-    }).catch(() => snackbar({ text: t.common.loadError, tone: 'error' }));
-  const change = (edit: (s: ActiveSession) => ActiveSession) => run((s) => uc.change(edit(s)));
+  const show = (s: ActiveSession) => {
+    latest.current = s;
+    setSession(s);
+  };
+  /**
+   * Shows the change and then sends it, one after the other (RN-SAU-EXECUCAO-003: the person never waits for the
+   * service). Each draft carries the whole session, so a later change that is saved also brings a failed one; when the
+   * last change fails, the screen goes back to what the service has, with the message.
+   */
+  const run = (edit: (s: ActiveSession) => ActiveSession, save: (s: ActiveSession) => Promise<ActiveSession>) => {
+    const n = ++changes.current;
+    const shown = edit(latest.current);
+    show(shown);
+    return serial(async () => {
+      const saved = await save({ ...shown, revision: confirmed.current.revision });
+      confirmed.current = saved;
+      show({ ...latest.current, revision: saved.revision });
+    }).catch(() => {
+      if (n === changes.current) show(confirmed.current);
+      snackbar({ text: t.common.loadError, tone: 'error' });
+    });
+  };
+  const change = (edit: (s: ActiveSession) => ActiveSession) => run(edit, uc.change);
+  /** The summary reads the session from the service: it opens when every change got there. */
+  const openSummary = async (path: string) => {
+    const n = changes.current;
+    await serial(async () => undefined);
+    if (n === changes.current && doneSetCount(latest.current) === doneSetCount(confirmed.current)) navigate(path);
+  };
+  useEffect(() => {
+    const controller = new AbortController();
+    void uc.workoutSupersets(latest.current, { signal: controller.signal }).then((regroup) => {
+      if (regroup && !controller.signal.aborted) void change(regroup);
+    });
+    return () => controller.abort();
+    // Once per session opened: the workout may have changed since the session was copied from it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uc, session.sessionId]);
 
   const index = currentExercise(session);
   const ex = session.exercises[index];
@@ -260,7 +306,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
 
   const doLog = (e: number, s: number, values: SessionSet) => {
     pulsed.current = null;
-    void run((x) => uc.logSet(x, e, s, values));
+    void run((x) => uc.logged(x, e, s, values), (x) => uc.saveSet(x, e, s));
   };
   const submit = (e: number, s: number) => {
     const exercise = latest.current.exercises[e]!;
@@ -285,13 +331,13 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
     const set = exercise.sets[s]!;
     const values = valuesOf(exercise, draftOf(e, s, 'load', set.loadKg === undefined ? '' : formatNumber(set.loadKg)), draftOf(e, s, 'reps', shownValue(exercise, set)));
     setEditing(null);
-    void run((x) => uc.correctSet(x, e, s, values));
+    void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
   };
   const remove = (s: number) => {
     const before = latest.current;
     setOverlay(null);
     void change((x) => removeSet(x, index, s));
-    snackbar({ text: t.session.setRemoved(s + 1), action: { label: t.common.undo, onAction: () => void run(() => uc.change({ ...before, revision: latest.current.revision })) } });
+    snackbar({ text: t.session.setRemoved(s + 1), action: { label: t.common.undo, onAction: () => void change(() => before) } });
   };
   const adjustRest = (delta: number) =>
     change((x) => {
@@ -332,7 +378,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   let main: { label: string; secondary?: boolean; onClick: () => void };
   if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
   else if (resting) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
-  else if (allDone) main = { label: t.session.finish, onClick: () => navigate(summary) };
+  else if (allDone) main = { label: t.session.finish, onClick: () => void openSummary(summary) };
   else if (current >= 0) main = { label: t.session.logSet, onClick: () => submit(index, current) };
   else main = { label: t.session.logSet, onClick: () => goTo(nextExercise(session, index)) };
 
@@ -525,7 +571,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.chart} /></ListItemIcon>} title={t.session.viewHistory} onClick={() => setOverlay({ kind: 'history' })} />
             </li>
             <li>
-              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.check} /></ListItemIcon>} title={t.session.finishNow} meta={t.session.finishNowHelp} onClick={() => navigate(`${summary}${summary.includes('?') ? '&' : '?'}finish=1`)} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.check} /></ListItemIcon>} title={t.session.finishNow} meta={t.session.finishNowHelp} onClick={() => void openSummary(`${summary}${summary.includes('?') ? '&' : '?'}finish=1`)} />
             </li>
           </ul>
         </Sheet>
@@ -599,8 +645,12 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
             <Button
               variant="text"
               onClick={async () => {
-                await uc.discard(session);
-                navigate(plan);
+                try {
+                  await uc.discard(session);
+                  navigate(plan);
+                } catch {
+                  snackbar({ text: t.common.loadError, tone: 'error' });
+                }
               }}
             >
               {t.common.discard}

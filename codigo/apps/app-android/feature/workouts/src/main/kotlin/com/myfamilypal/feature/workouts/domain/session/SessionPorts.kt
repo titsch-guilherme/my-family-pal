@@ -11,6 +11,9 @@ interface SessionDrafts {
 
     suspend fun byId(sessionId: String): WorkoutSession?
 
+    /** The person's own session on this device, when who is looking cannot be read (no network after a restart). */
+    suspend fun own(): WorkoutSession?
+
     suspend fun put(session: WorkoutSession)
 
     suspend fun remove(sessionId: String)
@@ -52,9 +55,12 @@ interface RestAlerts {
      */
     fun countdown()
 
+    /** The rest reached zero with the app open: the device vibrates (RN-SAU-EXECUCAO-005). */
+    fun restFinished()
+
     /** The execution screen is in front (the countdown plays in the app) or not (the notification plays it). */
     fun appVisible(visible: Boolean)
 
-    /** The session was saved or discarded: the persistent notification and its worker end. */
+    /** The session was saved or discarded: its notifications (the persistent one and the end of the rest) and its worker end. */
     fun sessionEnded()
 }
