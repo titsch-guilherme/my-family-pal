@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-IDF-CONVITE-007 Cancelar convite pendente
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/family/events/InviteRevoked.v1.json` | `2effbea83b4b9f4b` | E2 |
 | Contrato | `codigo/contratos/family/commands/RevokeInvite.v1.json` | `cf71eedb6349e068` | E2 |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -35,7 +35,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
-| Componente | `Sheet` | `d93df14393e5f570` | E3 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E4 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 | Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E3 |
 
@@ -45,14 +45,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cancelar convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Cancelar convite | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Cancelar convite | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Cancelar convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Link cancelado aberto depois | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Link cancelado aberto depois | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Link cancelado aberto depois | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Link cancelado aberto depois | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Cancelar convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Cancelar convite | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Cancelar convite | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Cancelar convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Link cancelado aberto depois | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-007.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Link cancelado aberto depois | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Link cancelado aberto depois | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Link cancelado aberto depois | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 | E3 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
+| E4 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, web, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -77,6 +78,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 | V2 | 2026-12-13 | Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 85039378→4c52b2b7 | C01, C02 | — | E3 |
+| V3 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E4 |
 
 ## 5. Critérios retirados
 

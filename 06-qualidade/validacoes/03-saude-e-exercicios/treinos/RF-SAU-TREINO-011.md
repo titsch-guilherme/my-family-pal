@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-011
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-SAU-TREINO-011 Alvo por série (repetições e carga diferentes em cada série)
@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fa09d1d5384b293e` | E2 |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` | E2 |
 | Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -43,7 +43,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
 | Componente | `SetRow` | `9b27b89f868bc0ca` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -55,18 +55,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Séries diferentes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Séries diferentes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Séries diferentes | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Séries iguais | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Séries iguais | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Séries iguais | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Ajuste em lote | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Ajuste em lote | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Ajuste em lote | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Séries diferentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Séries iguais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Ajuste em lote | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Séries diferentes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Séries diferentes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Séries diferentes | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Séries iguais | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Séries iguais | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Séries iguais | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Ajuste em lote | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Ajuste em lote | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Ajuste em lote | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-011.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Séries diferentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Séries iguais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Ajuste em lote | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino011Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E3 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, sau, web, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -89,6 +90,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
+| V2 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 

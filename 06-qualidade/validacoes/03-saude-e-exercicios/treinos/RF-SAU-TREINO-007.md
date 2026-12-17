@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-SAU-TREINO-007 Registrar sessão de treino realizada
@@ -31,7 +31,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` | E2 |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` | E2 |
 | Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
 | Componente | `Card` | `b02205848c0fef54` | E2 |
@@ -40,7 +40,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
 | Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -51,18 +51,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Registrar sessão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Sessão com ajustes | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Registrar sessão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Sessão com ajustes | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E3 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, sau, web, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
+| V2 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 
