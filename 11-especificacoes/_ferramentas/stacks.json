@@ -84,6 +84,27 @@
         "ferramentas": "capturar-web.cjs (página inteira)",
         "arquivo": "web-<id>-<tamanho>.png"
       }
+    },
+    "web-admin-app": {
+      "rotulo": "React (@mfp/ui, backoffice)",
+      "componente": {
+        "prefixo": "",
+        "sufixo": ""
+      },
+      "nomes": {
+        "nav-rail": "NavigationRail",
+        "progress": "ProgressBar",
+        "list-detail": "Screen (layout lista-detalhe)"
+      },
+      "procurar_em": "codigo/pacotes/ui-web/src",
+      "padrao_existe": "export (function|const) {nome}\\b",
+      "variante": "prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`)",
+      "medidas": "px; as classes mfp-* de @mfp/ui já trazem as medidas",
+      "capturas": {
+        "plataforma": "admin",
+        "ferramentas": "capturar-web.cjs",
+        "arquivo": "admin-<id>-<tamanho>[-escuro].png"
+      }
     }
   }
 }
