@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-012
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-SAU-TREINO-012 Reordenar exercícios do treino
@@ -61,7 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Reordenar sem arrastar (acessibilidade) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Superset se move junto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Superset se move junto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Superset se move junto | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Superset se move junto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Superset se move junto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E2 | passou |
@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E3 | 2026-12-17 | `18801ad9a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 
 ## 3. RNF verificados junto
 
