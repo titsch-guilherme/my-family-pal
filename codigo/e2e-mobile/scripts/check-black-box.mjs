@@ -13,52 +13,21 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /**
- * Mock-variant flows that still exist, one file per line: the old per-screen flows and the two Início ones whose
- * scenario has no native screen test on iOS yet. Never add to it: a new flow is a real journey or a native test.
+ * Mock-variant flows that still exist, one file per line: the sign-in screen, the three invite link ones (the dev iOS
+ * app does not get the link, PQ-182) and the workout ones of module 03, which have no black-box journey yet. Never add
+ * to it: a new flow is a real journey or a native test.
  */
 export const LEGACY = [
-  'flows/compartilhado-tablet/nav-tela-larga-horizontal.yaml',
-  'flows/compartilhado-tablet/nav-tela-larga.yaml',
-  'flows/compartilhado/dados-atualizado.yaml',
-  'flows/compartilhado/dados-guardado.yaml',
-  'flows/compartilhado/dados-sem-conexao-ios.yaml',
-  'flows/compartilhado/dados-sem-conexao.yaml',
-  'flows/compartilhado/nav-barra.yaml',
-  'flows/compartilhado/nav-dependente.yaml',
-  'flows/compartilhado/nav-mais-personalizar.yaml',
-  'flows/compartilhado/nav-personalizar.yaml',
-  'flows/compartilhado/nav-secoes.yaml',
-  'flows/compartilhado/nav-selo.yaml',
-  'flows/compartilhado/nav-tela-interna.yaml',
   'flows/identidade-e-familia/aceitar-convite-fluxo.yaml',
   'flows/identidade-e-familia/aceitar-convite.yaml',
-  'flows/identidade-e-familia/adicionar-dependente.yaml',
-  'flows/identidade-e-familia/adicionar-membro.yaml',
-  'flows/identidade-e-familia/compartilhar-convite.yaml',
   'flows/identidade-e-familia/convite-indisponivel.yaml',
-  'flows/identidade-e-familia/criar-familia.yaml',
-  'flows/identidade-e-familia/dependente.yaml',
-  'flows/identidade-e-familia/excluir-conta.yaml',
-  'flows/identidade-e-familia/familia-admin.yaml',
-  'flows/identidade-e-familia/familia-renomear.yaml',
   'flows/identidade-e-familia/login.yaml',
-  'flows/identidade-e-familia/membro-adulto.yaml',
-  'flows/identidade-e-familia/pendente-cancelar.yaml',
-  'flows/identidade-e-familia/pendente-corrigir-nome.yaml',
-  'flows/identidade-e-familia/pendente-expirado.yaml',
-  'flows/identidade-e-familia/pendente-valido.yaml',
-  'flows/identidade-e-familia/perfil-proprio.yaml',
-  'flows/identidade-e-familia/promover-admin.yaml',
-  'flows/identidade-e-familia/remover-membro.yaml',
-  'flows/identidade-e-familia/sair-conta.yaml',
-  'flows/identidade-e-familia/termos.yaml',
   'flows/saude-e-exercicios/01-montar-plano.yaml',
   'flows/saude-e-exercicios/02-fazer-treino-guiado.yaml',
   'flows/saude-e-exercicios/fazer-treino-guiado.yaml',
   'flows/saude-e-exercicios/segundo-plano-ios.yaml',
   'flows/saude-e-exercicios/segundo-plano.yaml',
   'subflows/abrir-convite.yaml',
-  'subflows/abrir-familia.yaml',
   'subflows/abrir-treinos.yaml',
   'subflows/entrar.yaml',
 ];
