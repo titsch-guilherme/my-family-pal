@@ -19,30 +19,33 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-TELA-002` | `8ca19abf7a5601f0` | — |
-| Cenário | `Arrastar para fechar` | `727820a1770bd73c` | — |
-| Cenário | `Desistir de arrastar` | `f8c38f55e657be8e` | — |
-| Cenário | `Folha com conteúdo rolado` | `63fecb2c76f88901` | — |
-| Cenário | `Campo dentro da folha` | `ad0738aebf23e815` | — |
-| Cenário | `Enviando` | `59f66da9c85cb140` | — |
-| Cenário | `Alteração não salva` | `e63ee4f74ccfb900` | — |
-| Cenário | `Fechar sem arrastar` | `1761a293049fafa7` | — |
-| RN | `RN-APP-TELA-004` | `6fca334e0ab01e3c` | — |
-| RN | `RN-APP-TELA-005` | `3454b726c8d26229` | — |
-| RN | `RN-APP-TELA-006` | `7fc1cea9dfc0f7cd` | — |
-| RN | `RN-APP-TELA-007` | `1576c09961fa6275` | — |
-| Tela | `compartilhado/TecladoEFolhas` | `dbe1f52bcb35ef41` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `RestTimer` | `14d6d0372f28a999` | — |
-| Componente | `SetRow` | `9b27b89f868bc0ca` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-APP-TELA-002` | `8ca19abf7a5601f0` | E6 |
+| Cenário | `Arrastar para fechar` | `727820a1770bd73c` | E6 |
+| Cenário | `Desistir de arrastar` | `f8c38f55e657be8e` | E6 |
+| Cenário | `Folha com conteúdo rolado` | `63fecb2c76f88901` | E6 |
+| Cenário | `Campo dentro da folha` | `ad0738aebf23e815` | E6 |
+| Cenário | `Enviando` | `59f66da9c85cb140` | E6 |
+| Cenário | `Alteração não salva` | `e63ee4f74ccfb900` | E6 |
+| Cenário | `Fechar sem arrastar` | `1761a293049fafa7` | E6 |
+| Cenário | `Só uma escolha mudou` | `cc1bd0ffa6f76c77` | E6 |
+| RN | `RN-APP-TELA-004` | `6fca334e0ab01e3c` | E6 |
+| RN | `RN-APP-TELA-005` | `3454b726c8d26229` | E6 |
+| RN | `RN-APP-TELA-006` | `b44c2e2af0ef3569` | E6 |
+| RN | `RN-APP-TELA-007` | `1576c09961fa6275` | E6 |
+| Tela | `compartilhado/TecladoEFolhas` | `f256488a366ea20c` | E6 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E6 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E6 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E6 |
+| Componente | `Button` | `14619664fcc3d575` | E6 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E6 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E6 |
+| Componente | `IconButton` | `9f61e15a74322502` | E6 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E6 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E6 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E6 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E6 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E6 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E6 |
 
 ## 1. Critérios de aceite → testes
 
@@ -50,14 +53,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Arrastar para fechar | ios |  |  |  |  |  |
-| C02 Desistir de arrastar | ios |  |  |  |  |  |
-| C03 Folha com conteúdo rolado | ios |  |  |  |  |  |
-| C04 Campo dentro da folha | ios |  |  |  |  |  |
-| C05 Enviando | ios |  |  |  |  |  |
-| C06 Alteração não salva | ios |  |  |  |  |  |
-| C07 Fechar sem arrastar | ios |  |  |  |  |  |
-| C08 Só uma escolha mudou | ios |  |  |  |  |  |
+| C01 Arrastar para fechar | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C02 Desistir de arrastar | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C03 Folha com conteúdo rolado | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C04 Campo dentro da folha | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C05 Enviando | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C05 Enviando | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Alteração não salva | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C06 Alteração não salva | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C07 Fechar sem arrastar | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C07 Fechar sem arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C08 Só uma escolha mudou | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E6 | passou |
+| C08 Só uma escolha mudou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
@@ -95,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 | E5 | 2026-12-17 | `72b7616f0` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#285; as folhas que enviam no diário, no cardápio e nas medidas ficam abertas até o serviço responder; alimentos 596, cardápio 107 e objetivos 177 testes, nenhuma falha |
+| E6 | 2026-12-17 | `44f1de305` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; testes de interface do teclado, da folha e da navegação, telas hospedadas e swift test dos pacotes |
 
 ## 3. RNF verificados junto
 
@@ -107,6 +115,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-17 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08 | — | E6 |
 
 ## 5. Critérios retirados
 
