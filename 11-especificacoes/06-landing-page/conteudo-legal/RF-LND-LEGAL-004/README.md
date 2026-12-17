@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-LEGAL-004
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-LND-LEGAL-004 — Página pública de exclusão de conta

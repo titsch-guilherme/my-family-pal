@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-011
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-ALI-DIARIO-011 — Diário de outro membro (adulto e dependente)

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-007
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-ALI-MACRO-007 — Visibilidade da meta entre membros

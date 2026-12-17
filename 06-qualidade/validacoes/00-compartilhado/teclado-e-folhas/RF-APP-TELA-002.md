@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folh
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-TELA-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado
@@ -57,13 +57,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Enviando | and, ios |  |  |  |  |  |
 | C06 Alteração não salva | and, ios |  |  |  |  |  |
 | C07 Fechar sem arrastar | and, ios |  |  |  |  |  |
-| C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C04 Campo dentro da folha | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C05 Enviando | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Alteração não salva | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E1 | passou |
-| C07 Fechar sem arrastar | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C04 Campo dentro da folha | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C05 Enviando | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/goals/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Alteração não salva | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Fechar sem arrastar | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
 
 ## 3. RNF verificados junto
 

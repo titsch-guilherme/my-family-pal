@@ -47,6 +47,12 @@
     },
     {
       "componente": "web-app",
+      "nome": "foods",
+      "pasta": "codigo/apps/web-app/modules/foods",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
       "nome": "teclado",
       "pasta": "codigo",
       "requer": [

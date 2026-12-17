@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Sheet-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Sheet
@@ -72,3 +72,4 @@ Falta: teste visual no PR.
 | 2026-12-10 | status a fazer → em implementação |  |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Componente `Sheet` (893ee580→d93df143) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-16 | status a atualizar → implementada |  |
