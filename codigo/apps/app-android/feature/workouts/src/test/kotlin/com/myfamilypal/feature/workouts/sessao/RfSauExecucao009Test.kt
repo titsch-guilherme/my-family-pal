@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.adapters.outbound.session.LocalSessionDrafts
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import kotlinx.coroutines.test.runTest
@@ -51,10 +52,10 @@ class RfSauExecucao009Test {
         }
         val sessions = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-1" }
         sessions.start(GUILHERME, PULL1).ok()
-        assertNotNull(sessions.openOwn())
+        assertNotNull(sessions.openOnDevice())
         // Signing out erases the cache (SessionDataCleanup) while the process goes on; the next account has no network.
         cache.clearExcept(emptySet())
-        assertEquals(null, sessions.openOwn())
+        assertEquals(null, sessions.openOnDevice())
     }
 
     @Test
@@ -69,6 +70,62 @@ class RfSauExecucao009Test {
         assertEquals(1, w.sessions.flush(), "sent when the network comes back")
         assertEquals(0, w.sessions.flush(), "only once")
         assertEquals(1, w.archive.saved.size)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 App fechado antes da resposta, a sessão fecha no aparelho`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        // Queued and accepted by the service; the process died before the device closed the session.
+        w.archive.pending[s.id] = completed(w, s)
+        assertEquals(1, w.sessions.flush())
+        assertEquals(listOf(s.id), w.archive.saved.keys.toList())
+        assertEquals(null, w.sessions.open(GUILHERME))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 Quem continuou o treino não perde as séries para a cópia antiga da fila`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        w.archive.pending[s.id] = completed(w, s)
+        w.clock.advance(60)
+        val more = w.logAll(s, 1)
+        assertEquals(0, w.sessions.flush(), "the old copy does not go")
+        assertEquals(more.doneSets, assertNotNull(w.sessions.open(GUILHERME)).doneSets)
+        assertTrue(w.sessions.save(more).ok().synced)
+        assertEquals(more.doneSets, w.archive.saved.getValue(s.id).exercises.sumOf { it.doneSets })
+    }
+
+    /** As [SessionUseCases.save] hands it to the queue, which keeps whole seconds. */
+    private fun completed(w: SessionWorld, s: com.myfamilypal.feature.workouts.domain.session.WorkoutSession) =
+        assertNotNull(com.myfamilypal.feature.workouts.domain.session.SessionRules.complete(s, java.time.LocalDate.now(w.clock), w.clock.instant()))
+            .let { it.copy(finishedAt = it.finishedAt!!.truncatedTo(java.time.temporal.ChronoUnit.SECONDS)) }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C01 App reaberto sem rede no treino de um dependente`() = runTest {
+        val w = SessionWorld()
+        val cache = object : com.myfamilypal.core.storage.LocalCache {
+            val map = mutableMapOf<String, String>()
+            override suspend fun get(key: String) = map[key]
+            override suspend fun put(key: String, json: String) { map[key] = json }
+            override suspend fun clear() = map.clear()
+            override suspend fun clearExcept(keep: Set<String>) { map.keys.retainAll(keep) }
+        }
+        var id = 0
+        fun process() = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.members, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-${++id}" }
+        process().start(THEO, "w-theo-a").ok()
+        w.members.offline = true
+        val again = process()
+        val open = assertNotNull(again.openOnDevice(), "the dependent's session comes back")
+        val ctx = again.context(open).ok()
+        assertEquals("Theo", ctx.member.name)
+        assertTrue(ctx.guardian, "with the band that says whose it is")
+        assertEquals(GUILHERME, ctx.loggedBy.id)
+        // With the person's own session open too, theirs comes first.
+        w.members.offline = false
+        process().start(GUILHERME, PULL1).ok()
+        w.members.offline = true
+        assertEquals(GUILHERME, process().openOnDevice()?.memberId)
     }
 
     @Test
