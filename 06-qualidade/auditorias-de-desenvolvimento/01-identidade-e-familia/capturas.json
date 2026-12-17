@@ -4615,7 +4615,7 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
       "sha": "5ed0ec13d",
       "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
@@ -4636,7 +4636,7 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
       "sha": "5ed0ec13d",
       "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
@@ -6918,7 +6918,7 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "app com adaptadores simulados",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
       "sha": "5ed0ec13d",
       "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
