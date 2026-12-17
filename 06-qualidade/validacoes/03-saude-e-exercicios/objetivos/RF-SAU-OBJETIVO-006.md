@@ -52,10 +52,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Objetivo sem registros além do inicial | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Objetivo sem registros além do inicial | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Objetivo sem registros além do inicial | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Objetivo sem registros além do inicial | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Objetivo com histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Objetivo com histórico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 Objetivo com histórico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo006Test.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Objetivo com histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Objetivo sem registros além do inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Objetivo com histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo006Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -75,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E8 | 2026-12-17 | `9d19388ca` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E9 | 2026-12-17 | `950a3033b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E10 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 
 ## 3. RNF verificados junto
 
