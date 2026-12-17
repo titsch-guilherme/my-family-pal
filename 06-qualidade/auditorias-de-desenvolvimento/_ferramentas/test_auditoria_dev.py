@@ -140,6 +140,35 @@ class CaptureScriptChargeTest(unittest.TestCase):
         self.assertTrue(self.charged("RF-APP-NAV-001", screen="Wide", platform="web"))
 
 
+class DeferredCasesTest(unittest.TestCase):
+    """A deferral that names cases or components covers only those: the decision is per case, not per requirement."""
+
+    @staticmethod
+    def missing(case, component):
+        return {"caso": case, "camada": "screenshot", "abrev": component[-3:], "componente": component, "titulo": "x"}
+
+    def deferral(self, **scope):
+        return {"rf": RF_A, "verificacoes": ["casos"], "decisao": "DEC-901", "gatilho": "x", **scope}
+
+    def test_only_the_named_case_and_component_are_deferred(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web, android, other = self.missing("C05", "web-app"), self.missing("C05", "app-android"), self.missing("C01", "web-app")
+        left = ad.adiar_casos(check, [web, android, other], [self.deferral(casos=["C05"], componentes=["web-app"])])
+        self.assertEqual(left, [android, other])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_the_check_is_deferred_when_nothing_else_is_missing(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        self.assertEqual(ad.adiar_casos(check, [self.missing("C05", "web-app")], [self.deferral(casos=["C05"])]), [])
+        self.assertEqual(check["status"], ad.ADIADO)
+
+    def test_a_deferral_without_scope_is_left_to_the_whole_requirement(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web = self.missing("C05", "web-app")
+        self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
+        self.assertFalse(ad.adiamento_limitado(self.deferral()))
+
+
 class EstadoDoModuloTest(unittest.TestCase):
     """The package and the config belong to the module: only what the PR changes, or what is of its RFs and screens, blocks."""
 
