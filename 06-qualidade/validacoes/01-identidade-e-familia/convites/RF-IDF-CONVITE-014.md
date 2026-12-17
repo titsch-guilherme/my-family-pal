@@ -17,34 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-IDF-CONVITE-014` | `92be2d952a776cb6` | E2 |
-| Cenário | `Criar convite de vínculo` | `d59575cbdcb33ba8` | E2 |
-| Cenário | `Aceitar convite de vínculo` | `92ef55f542d9b867` | E2 |
-| Cenário | `Conta já participa de família` | `a2bd61edf0411f2e` | E2 |
-| RN | `RN-IDF-CONVITE-001` | `da77a896575af413` | E3 |
-| RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` | E2 |
-| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` | E4 |
-| Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` | E2 |
-| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` | E2 |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E4 |
-| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` | E2 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E3 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-IDF-CONVITE-014` | `92be2d952a776cb6` | E2 | — |
+| Cenário | `Criar convite de vínculo` | `d59575cbdcb33ba8` | E2 | — |
+| Cenário | `Aceitar convite de vínculo` | `92ef55f542d9b867` | E2 | — |
+| Cenário | `Conta já participa de família` | `a2bd61edf0411f2e` | E2 | — |
+| RN | `RN-IDF-CONVITE-001` | `da77a896575af413` | E3 | — |
+| RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` | E2 | — |
+| Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` | E4 | — |
+| Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` | E2 | — |
+| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` | E2 | — |
+| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E4 | — |
+| Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` | E2 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and, ios |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E7 | and, ios |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -54,7 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Criar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Criar convite de vínculo | id-fam | unidade (comando, varredura, projeção e consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Criar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Criar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Aceitar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
@@ -78,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-16 | `98d21922d` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite relido (branch `claude/project-thread-n2oaao`, DEC-473); serviço 166 command-side + 89 query-side, web-app family 155, Android 1756, iOS Family 168 e snapshots 115; nenhum falhou. Jornada 03 do Maestro no emulador Android contra dev com este código: passou (2026-12-16). No iOS o app de dev não recebe o link do convite (PQ-182): sem E2E do aceite no app |
 | E5 | 2026-12-17 | `13f7c07c9` | Local macOS: Vitest (web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite de vínculo vencido (branch `claude/project-thread-n2oaao`); web-app family 156, Android 1779, iOS Family 171 e snapshots 115; nenhuma falha |
 | E6 | 2026-12-17 | `c788aa7dd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR titsch-guilherme/my-family-pal#267, depois da revisão (DEC-483); serviço 166 command-side + 91 query-side, web-app family 156, Android 1779, iOS Family 171 e snapshots 115; nenhuma falha |
+| E7 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 
 ## 3. RNF verificados junto
 
@@ -93,6 +94,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-11 | validação inicial | C01, C02, C03 | — | E2 |
 | V2 | 2026-12-13 | RN `RN-IDF-CONVITE-001` 33d4f34c→da77a896; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-16 | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` e1b297f5→232c2442; Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02, C03 | — | E4 |
+| V4 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01 | — | E7 |
 
 ## 5. Critérios retirados
 

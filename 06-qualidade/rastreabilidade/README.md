@@ -150,7 +150,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | AUT 4/4 ⚠ revalidar (3) ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-012.md)) |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | AUT 15/15 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-013.md)) |
 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | AUT 13/13 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-014.md)) |
-| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | AUT 4/4 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-015.md)) |
+| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-015.md)) |
 
 ### 1.2 Assistente (`RF-IA-*`)
 

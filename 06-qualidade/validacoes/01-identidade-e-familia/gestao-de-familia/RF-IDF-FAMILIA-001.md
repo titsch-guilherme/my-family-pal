@@ -46,11 +46,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Tela de primeira família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Tela de primeira família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Tela de primeira família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Tela de primeira família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Tela de primeira família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Criar a família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Criar a família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Criar a família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Criar a família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Criar a família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Desistir e usar um convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-17 | `ac1bdd6ec` | Local macOS: Vitest (web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR dos títulos e testes de tela (branch `claude/project-thread-n2oaao`); web-app family 156 e account 19; Android 1780; iOS Family 177, Account 30 e snapshots 115; nenhuma falha |
 | E5 | 2026-12-17 | `54d52c62a` | dev: Playwright no Chromium | passou | Jornada 03 no web, 1 de 1 (01:54 UTC, depois do deploy do PR titsch-guilherme/my-family-pal#254). Gravações só no Mac, por mostrarem dados de teste |
 | E6 | 2026-12-17 | `b2dbbaf41` | dev: Maestro no emulador Android | passou | Jornadas do módulo no Android, 4 de 4, descritas no PR titsch-guilherme/my-family-pal#267. Gravações só no Mac, por mostrarem dados de teste |
+| E7 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 
 ## 3. RNF verificados junto
 
