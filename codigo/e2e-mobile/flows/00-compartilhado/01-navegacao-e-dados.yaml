@@ -303,6 +303,9 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Restaurar a ordem padrão\\?"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Sempre em primeiro"
+    direction: UP
 - assertVisible:
     text: "Saúde"
     above: "Família"
