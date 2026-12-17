@@ -77,6 +77,95 @@ import Testing
         #expect(await w.uc.ongoing(memberId: World.g) == nil)
     }
 
+    @Test("[RF-SAU-EXECUCAO-009] C02 Quem continuou o treino não perde as séries para a cópia antiga da fila")
+    func oldCopyIsNotSent() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.store.save(s)
+        // The app was closed while saving: the copy is in the queue and the session is still open.
+        var done = s
+        done.state = .completed
+        done.endedAt = w.clock.now
+        await w.store.enqueueUpload(done)
+        w.clock.advance(60)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        s.lastActivityAt = w.clock.now
+        await w.uc.persist(s, language: .ptBR)
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.isEmpty, "a cópia antiga não vai")
+        #expect(await w.store.pendingUploads().isEmpty)
+        #expect(await w.uc.ongoing(memberId: World.g)?.doneSets == 2)
+        #expect(try await w.uc.save(s) == .saved)
+        #expect(await w.gateway.finished.map(\.doneSets) == [2])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-009] C02 O treino descartado depois de o app fechar ao salvar não é enviado", arguments: [false, true])
+    func discardedIsNotSent(startAnother: Bool) async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.store.save(s)
+        var done = s
+        done.state = .completed
+        done.endedAt = w.clock.now
+        await w.store.enqueueUpload(done)
+        if startAnother { _ = try await w.start("w-legs1", replacing: true) } else { await w.uc.discard(s) }
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.isEmpty)
+        #expect(await w.store.pendingUploads().isEmpty)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-009] C02 Outra conta no aparelho não envia o treino de quem saiu")
+    func queueHasAnOwner() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.gateway.setOffline(true)
+        #expect(try await w.uc.save(s) == .savedOffline)
+        await w.gateway.setOffline(false)
+        for other in ["u-2", nil] {
+            w.account.user = other
+            await w.uc.syncPending()
+            #expect(await w.gateway.finished.isEmpty)
+            #expect(await w.store.pendingUploads().count == 1, "espera por quem salvou")
+        }
+        w.account.user = "u-1"
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.map(\.id) == [s.id])
+        #expect(await w.store.pendingUploads().isEmpty)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-009] C01 App reaberto sem rede no treino de um dependente")
+    func dependentReopenedOffline() async throws {
+        let w = await World()
+        let workout = try #require(try await w.gateway.workouts(memberId: World.t).first)
+        let theo = try await w.start(workout.id, member: World.t)
+        await w.gateway.setOffline(true)
+        let flow = WorkoutsFlow()
+        let training = TrainingModel(useCases: w.uc, flow: flow)
+        await training.refresh()
+        #expect(training.offlineSession?.id == theo.id)
+        #expect(training.offlineSession?.member?.name == "Theo", "diz de quem é")
+        await training.resume()
+        #expect(flow.screen == .session)
+        // Com o treino da própria pessoa também aberto, o dela vem primeiro.
+        await w.gateway.setOffline(false)
+        let own = try await w.start("w-pull1")
+        #expect(await w.uc.ongoingOnDevice()?.id == own.id)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-009] C01 Sessão e fila guardadas por uma versão anterior ainda abrem")
+    func olderBuildFile() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        s.member = nil
+        s.savedBy = nil
+        let json = try #require(String(data: JSONEncoder().encode(s), encoding: .utf8))
+        #expect(!json.contains("\"member\"") && !json.contains("savedBy"), "o formato antigo não tem os campos")
+        #expect(try JSONDecoder().decode(WorkoutSession.self, from: Data(json.utf8)) == s)
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C06 Superset criado no treino com a sessão aberta")
     func supersetFollowsWorkout() async throws {
         let w = await World()

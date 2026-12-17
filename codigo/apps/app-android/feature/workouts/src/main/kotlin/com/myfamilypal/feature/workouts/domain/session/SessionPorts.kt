@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.workouts.domain.session
 
 import com.myfamilypal.core.common.MfpResult
+import java.time.Instant
 
 /**
  * The session in progress, kept on the device where it started (RN-SAU-EXECUCAO-010, ADR-0038): saved at every set
@@ -11,8 +12,11 @@ interface SessionDrafts {
 
     suspend fun byId(sessionId: String): WorkoutSession?
 
-    /** The person's own session on this device, when who is looking cannot be read (no network after a restart). */
-    suspend fun own(): WorkoutSession?
+    /**
+     * The session to go on with when who is looking cannot be read (no network after a restart): the person's own, or
+     * else the last one they touched for a member whose name was kept with it. Signing out erases them all.
+     */
+    suspend fun onDevice(): WorkoutSession?
 
     suspend fun put(session: WorkoutSession)
 
@@ -29,9 +33,19 @@ data class SaveReceipt(val synced: Boolean)
 interface SessionArchive {
     suspend fun save(session: CompletedSession): MfpResult<SaveReceipt>
 
-    /** Sends what was kept offline; returns how many went. */
-    suspend fun flush(): Int
+    /**
+     * Sends what was kept on the device; returns the sessions that went. [superseded] receives each one with the instant
+     * it ended: true when the person went on with it after that, and then this copy is dropped instead of sent.
+     */
+    suspend fun flush(superseded: suspend (sessionId: String, finishedAt: Instant) -> Boolean = { _, _ -> false }): Set<String>
+
+    /** Takes a discarded session out of what is waiting: the app may have closed while it was being saved. */
+    suspend fun drop(sessionId: String)
 }
+
+/** The session to show of those on the device: the person's own first, then the last one touched of a known member. */
+fun Collection<WorkoutSession>.toGoOnWith(): WorkoutSession? =
+    firstOrNull { it.memberId == it.loggedBy } ?: filter { it.member != null }.maxByOrNull { it.lastActivityAt }
 
 /** Everything the device does around the rest, out of the screen (RN-SAU-EXECUCAO-004/-005/-013, ADR-0039). */
 interface RestAlerts {

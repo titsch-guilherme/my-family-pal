@@ -66,6 +66,12 @@ data class RestState(
 }
 
 /**
+ * The member of the session, kept with it on the device: without network after a restart the family is not known, and the
+ * session of a dependent still has to say whose it is (RN-SAU-EXECUCAO-010, RN-SAU-EXECUCAO-011).
+ */
+data class SessionMember(val name: String, val tone: Int, val dependent: Boolean)
+
+/**
  * A workout session in progress (RN-SAU-EXECUCAO-001): of the member [memberId], logged by [loggedBy] (the guardian for
  * a dependent, RN-SAU-EXECUCAO-011), from the workout [workoutId] (null for a free workout).
  */
@@ -82,6 +88,8 @@ data class WorkoutSession(
     val rest: RestState? = null,
     val restDone: RestState? = null,
     val note: String? = null,
+    /** Who the session is of, as the family had them when it started; null in a draft of an older build. */
+    val member: SessionMember? = null,
 ) {
     val free: Boolean get() = workoutId == null
     val doneSets: Int get() = exercises.sumOf { it.doneSets }
@@ -151,10 +159,12 @@ object SessionRules {
         exercises: List<WorkoutExercise>,
         history: Map<String, List<ExerciseSession>>,
         now: Instant,
+        member: SessionMember? = null,
     ): WorkoutSession = WorkoutSession(
         id = id, memberId = memberId, loggedBy = loggedBy, workoutId = workoutId, workoutName = workoutName,
         startedAt = now, lastActivityAt = now,
         exercises = exercises.map { snapshot(it, history[it.exerciseId].orEmpty()) },
+        member = member,
     )
 
     fun snapshot(item: WorkoutExercise, history: List<ExerciseSession>, origin: SessionOrigin = SessionOrigin.Planned, swappedFrom: String? = null): SessionExercise {

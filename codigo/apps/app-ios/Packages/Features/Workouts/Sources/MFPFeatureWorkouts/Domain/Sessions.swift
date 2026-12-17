@@ -59,6 +59,13 @@ public struct RestState: Sendable, Equatable, Codable {
 public enum SessionState: String, Sendable, Equatable, Codable { case inProgress, completed, discarded }
 
 public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
+    /// Whose session it is, kept with it on the device: without network after a restart the family is not known, and the
+    /// session of a dependent still has to say whose it is (RN-SAU-EXECUCAO-010, RN-SAU-EXECUCAO-011).
+    public struct Member: Sendable, Equatable, Codable {
+        public let name: String
+        public init(name: String) { self.name = name }
+    }
+
     public let id: String
     public var memberId: String
     /// Quem registrou (responsável conduzindo o dependente, RN-SAU-EXECUCAO-011).
@@ -77,6 +84,10 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var synced: Bool
     /// Opções escolhidas ao salvar sem rede, reenviadas com a sessão.
     public var pendingOptions: SaveOptions?
+    /// `nil` in a session started by an older build.
+    public var member: Member?
+    /// The signed-in user who saved it: only they send it (DEC-445); `nil` in what an older build left in the queue.
+    public var savedBy: String?
     public init(id: String, memberId: String, recordedBy: String, workoutId: String?, workoutName: String, startedAt: Date,
                 exercises: [SessionExercise], currentIndex: Int = 0) {
         self.id = id; self.memberId = memberId; self.recordedBy = recordedBy; self.workoutId = workoutId; self.workoutName = workoutName

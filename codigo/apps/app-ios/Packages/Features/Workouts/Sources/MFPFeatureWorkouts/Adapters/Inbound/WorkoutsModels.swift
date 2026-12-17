@@ -124,7 +124,7 @@ public final class TrainingModel {
     }
 
     public private(set) var state: Load<TrainingOverview> = .loading
-    /// Sem rede para ler o plano, a sessão em andamento da pessoa ainda pode continuar.
+    /// Sem rede para ler o plano, a sessão em andamento neste aparelho ainda pode continuar.
     public private(set) var offlineSession: WorkoutSession?
     public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
     public var sheet: Sheet?
@@ -147,7 +147,7 @@ public final class TrainingModel {
             state = .ready(d)
         } catch {
             if state.value == nil {
-                offlineSession = await useCases.ownOngoing()
+                offlineSession = await useCases.ongoingOnDevice()
                 state = .failed(asWorkoutsError(error))
             }
         }

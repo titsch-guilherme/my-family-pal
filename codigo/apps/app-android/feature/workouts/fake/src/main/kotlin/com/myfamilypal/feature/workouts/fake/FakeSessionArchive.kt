@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.domain.session.SaveReceipt
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.Workout
+import java.time.Instant
 import java.time.ZoneOffset
 
 /**
@@ -28,13 +29,15 @@ class FakeSessionArchive(private val store: FakeHealthStore) : SessionArchive {
         return MfpResult.Success(SaveReceipt(synced = true))
     }
 
-    override suspend fun flush(): Int {
-        if (!online) return 0
-        val out = pending.values.toList()
+    override suspend fun flush(superseded: suspend (String, Instant) -> Boolean): Set<String> {
+        if (!online) return emptySet()
+        val out = pending.values.filterNot { s -> s.finishedAt?.let { superseded(s.id, it) } ?: false }
         pending.clear()
         out.forEach(::send)
-        return out.size
+        return out.map { it.id }.toSet()
     }
+
+    override suspend fun drop(sessionId: String) { pending.remove(sessionId) }
 
     private fun send(session: CompletedSession) {
         if (saved.containsKey(session.id)) return

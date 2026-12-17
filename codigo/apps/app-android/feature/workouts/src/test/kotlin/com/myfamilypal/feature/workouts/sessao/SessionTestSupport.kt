@@ -20,6 +20,7 @@ import com.myfamilypal.feature.workouts.domain.session.SaveReceipt
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import com.myfamilypal.feature.workouts.domain.session.toGoOnWith
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -139,7 +140,7 @@ class InMemorySessionDrafts : SessionDrafts {
     val sessions = linkedMapOf<String, WorkoutSession>()
     override suspend fun get(memberId: String) = sessions.values.firstOrNull { it.memberId == memberId }
     override suspend fun byId(sessionId: String) = sessions[sessionId]
-    override suspend fun own() = sessions.values.firstOrNull { it.memberId == it.loggedBy }
+    override suspend fun onDevice() = sessions.values.toGoOnWith()
     override suspend fun put(session: WorkoutSession) { sessions[session.id] = session }
     override suspend fun remove(sessionId: String) { sessions.remove(sessionId) }
 }
