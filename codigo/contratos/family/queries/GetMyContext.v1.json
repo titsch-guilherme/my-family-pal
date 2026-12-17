@@ -12,7 +12,8 @@
       "RF-IDF-AUTH-003",
       "RF-IDF-AUTH-005",
       "RF-IDF-AUTH-009",
-      "RF-IA-CONVERSA-003"
+      "RF-IA-CONVERSA-003",
+      "RF-IDF-FAMILIA-006"
     ]
   },
   "x-assistant": {
@@ -106,6 +107,13 @@
               "type": "null"
             }
           ]
+        },
+        "removedFromFamilyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "Nome que a família tinha quando outra pessoa removeu o usuário dela (RF-IDF-FAMILIA-006 C01), para o aviso \"Você não faz mais parte da família {nome}\". Só vem para quem foi removido e está sem família; some quando a pessoa cria ou entra em outra. Quem saiu por conta própria não o recebe."
         },
         "guardianOf": {
           "type": "array",
