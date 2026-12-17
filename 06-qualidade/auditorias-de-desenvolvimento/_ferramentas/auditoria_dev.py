@@ -96,6 +96,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 PASTA = "06-qualidade/auditorias-de-desenvolvimento"
 ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
@@ -1414,6 +1415,24 @@ def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], t
                        for t in (*config_erros, *pacote.values()) if t not in bloqueios]
 
 
+def divida_do_componente(mod: str, cobrados: list[str], falhas: list[str], rfs: list[str],
+                         comps: list[str]) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos de um módulo em que o PR não toca RF e só mexe num componente que ele também usa (DEC-480).
+
+    Teste falhando bloqueia: pode ser efeito do PR. O resto já faltava antes dele e vira um aviso com a contagem por
+    RF; a lista inteira fica em `divida`, no `gate.json`.
+    """
+    divida = [b for b in cobrados if b not in falhas]
+    avisos = [f"nenhum RF de {mod} é citado no diff, que muda {', '.join(comps)}: se a mudança é deste módulo, "
+              f"cite o RF ou rode com `--rfs`"]
+    if divida:
+        por_rf = Counter(m.group(0) for b in divida if (m := RF_ID.match(b)))
+        maiores = ", ".join(f"{rid} {n}" for rid, n in por_rf.most_common(3))
+        avisos.append(f"{len(divida)} pendência(s) nos {len(rfs)} RF(s) que usam o componente, não bloqueiam (DEC-480)"
+                      + (f"; as maiores: {maiores}" if maiores else ""))
+    return [b for b in cobrados if b in falhas], avisos
+
+
 def cmd_gate(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
@@ -1434,8 +1453,8 @@ def cmd_gate(a) -> None:
     else:
         citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
         tocados = sorted(x for x in citados if x in rfs_mod)
-        if not tocados and afetados:
-            tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
+    # Sem RF tocado, os RFs que usam um componente que o PR muda são conferidos, mas só avisam (DEC-480).
+    vizinhos = [] if tocados or a.rfs else sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
     ctx = esp.contexto(mod)
     pac = mudancas_do_pacote(mod, ctx)
     sem_classe = pac["sem_classe"] if pac else []
@@ -1451,6 +1470,8 @@ def cmd_gate(a) -> None:
         avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
     head = sha_atual()
 
+    do_modulo, bloqueios, falhas = bloqueios, [], []
+
     # Suítes dos componentes afetados: existem, passam e são do código atual
     for s in cfg["suites"]:
         if s["componente"] not in afetados:
@@ -1463,7 +1484,8 @@ def cmd_gate(a) -> None:
         meta = ler_json(os.path.relpath(arq + ".meta.json", R), {})
         tot = resumo_junit([arq])
         if tot["falhou"]:
-            bloqueios.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
+            falhas.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
+            bloqueios.append(falhas[-1])
         if not tot["total"]:
             bloqueios.append(f"suíte {rot}: resultado vazio (saída {meta.get('codigo_saida')})")
         if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
@@ -1475,7 +1497,7 @@ def cmd_gate(a) -> None:
         plats_afetadas = set(RAIZ_PLAT)
     caps = d["capturas"]
     cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
-    for rid in tocados:
+    for rid in tocados or vizinhos:
         r = rfs_mod.get(rid)
         if not r:
             avisos.append(f"{rid}: não é do módulo {mod}")
@@ -1488,7 +1510,8 @@ def cmd_gate(a) -> None:
         for c, ts in r["testes"].items():
             for t in ts:
                 if t["status"] == "falhou":
-                    bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+                    falhas.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+                    bloqueios.append(falhas[-1])
         # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
         exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
         crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
@@ -1555,11 +1578,18 @@ def cmd_gate(a) -> None:
             if r["veredito"] == "adiado":
                 avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
     bloqueios = list(dict.fromkeys(bloqueios))
+    divida = []
+    if vizinhos:
+        cobrados = bloqueios
+        bloqueios, do_componente = divida_do_componente(mod, cobrados, falhas, vizinhos, afetados)
+        divida = [b for b in cobrados if b not in bloqueios]
+        avisos = do_componente + [w for w in avisos if not RF_ID.match(w)]
+    bloqueios = do_modulo + bloqueios
     rs = d["resumo"]
     res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "fechamento": bool(a.fechamento),
            "completos": rs["completos"], "adiados": rs.get("adiados", 0), "total": rs["total"], "componentes_afetados": afetados,
            "plataformas_afetadas": sorted(plats_afetadas), "rfs_tocados": tocados,
-           "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
+           "rfs_vizinhos": vizinhos, "divida": divida, "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
     gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
     print(f"Portão G0 (auditoria de desenvolvimento{', fechamento do módulo' if a.fechamento else ''}) — {mod} @ {head} contra {a.base}")
     print(f"  módulo: {rs['completos']} de {rs['total']} RFs completos"
