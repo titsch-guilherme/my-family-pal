@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-008
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-16
 ---
 
@@ -58,7 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Salvar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Salvar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao008Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Salvar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Atualizar o treino com as mudanças | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Atualizar o treino com as mudanças | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E5 | passou |
 | C02 Atualizar o treino com as mudanças | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao008Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Atualizar o treino com as mudanças | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Atualizar as cargas alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E1 | passou |
@@ -77,6 +77,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Sem séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao008Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C01 Salvar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Salvar | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Voltar depois de salvar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Voltar depois de salvar | web |  |  |  |  |  |
+| C06 Voltar depois de salvar | ios |  |  |  |  |  |
+| C06 Voltar depois de salvar | and |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -87,6 +91,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E3 | 2026-12-16 | `b334702e` | Local macOS: Vitest (web-app), Gradle JVM (Android) e swift test (iOS) | passou | branch `claude/project-thread-rpm9r1` (primeira rodada de feedbacks, etapa A do módulo 03, DEC-524); ainda sem PR. Suítes: web-app 154, Android 446 JVM, iOS 151; todas passaram |
+| E4 | 2026-12-17 | `4102529b2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#263 |
+| E5 | 2026-12-17 | `29e205198` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#263 |
 
 ## 3. RNF verificados junto
 

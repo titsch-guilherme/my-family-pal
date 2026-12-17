@@ -14,6 +14,9 @@ describe('RF-SAU-TREINO-014', () => {
     const sheet = within(await screen.findByRole('dialog', { name: 'Trocar Remada curvada com barra' }));
     expect(await sheet.findByText(/^Mesmos músculos · costas/i)).toBeTruthy();
     const options = await waitFor(() => { const b = sheet.getAllByRole('button').filter((x) => /Costas/.test(x.textContent ?? '')); expect(b.length).toBeGreaterThan(0); return b; });
+    // RN-SAU-TREINO-014, without the exercises Puxar 1 already has: the curated one, then the ones for the back only.
+    expect(options[0]!.textContent).toContain('Remada baixa no cabo');
+    for (const x of options) expect(x.textContent).toMatch(/Costas ·/);
     expect(options.length).toBeLessThanOrEqual(3);
     expect(sheet.getByRole('link', { name: 'Buscar outro exercício' }).getAttribute('href')).toContain('swap=w-pull-1');
   });

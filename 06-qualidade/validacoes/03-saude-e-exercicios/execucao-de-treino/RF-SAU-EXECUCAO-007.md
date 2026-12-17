@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-007
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-13
 ---
 
@@ -68,6 +68,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Recordes em destaque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Séries não feitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C05 Ir ao resumo e voltar | web |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | ios |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | and |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Corrigir uma série no resumo | web |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | and |  |  |  |  |  |
 
 ## 2. Execuções
 

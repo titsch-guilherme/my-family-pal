@@ -135,8 +135,8 @@ public struct LibraryView: View {
         let glyph = switch e.equipment {
         // O cabo usa o ícone de máquina, como o protótipo (r11) e a web.
         case .machine, .cable: HealthGlyph.machine
-        // "Outro" usa a pessoa, como o protótipo (r11: "Subida no caixote com mochila").
-        case .bodyweight, .other: HealthGlyph.person
+        // "Outro" e o elástico usam a pessoa, como o protótipo (r11: "Subida no caixote com mochila").
+        case .bodyweight, .band, .other: HealthGlyph.person
         case .barbell: HealthGlyph.barbell
         default: HealthGlyph.dumbbell
         }
@@ -146,14 +146,15 @@ public struct LibraryView: View {
             .background(bg, in: .rect(cornerRadius: radius))
     }
 
-    static func meta(_ e: Exercise) -> String {
+    /// `secondaryLimit`: quantos auxiliares aparecem (as folhas da sessão mostram até dois).
+    static func meta(_ e: Exercise, secondaryLimit: Int = .max) -> String {
         // Como no protótipo (r09): principais ", " · auxiliares ", " · equipamento ("Costas, peito · tríceps · halteres em par").
         let lower = { (g: MuscleGroup) in MuscleNames.name(g).lowercased(with: Fmt.locale) }
         var parts: [String] = []
         if let first = e.primary.first {
             parts.append(([MuscleNames.name(first)] + e.primary.dropFirst().map(lower)).joined(separator: ", "))
         }
-        if !e.secondary.isEmpty { parts.append(e.secondary.map(lower).joined(separator: ", ")) }
+        if !e.secondary.isEmpty { parts.append(e.secondary.prefix(secondaryLimit).map(lower).joined(separator: ", ")) }
         return (parts + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
     }
 
