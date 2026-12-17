@@ -54,17 +54,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Criar superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Criar superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Criar superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Criar superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Desfazer superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Desfazer superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Desfazer superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Desfazer superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Descanso do superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Descanso do superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Descanso do superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Descanso do superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-013.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Criar superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Desfazer superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Descanso do superset | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Criar superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C02 Desfazer superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Descanso do superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E7 | passou |
 
 ## 2. Execuções
 
@@ -78,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E5 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E6 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E7 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 
 ## 3. RNF verificados junto
 

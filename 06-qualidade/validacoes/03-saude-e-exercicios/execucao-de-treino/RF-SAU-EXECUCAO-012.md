@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-012
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga
@@ -19,28 +19,28 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-012` | `8727fdab5409fc1a` | — |
-| Cenário | `Aumentar` | `5a3a5bee6eaf1a7d` | — |
-| Cenário | `Diminuir` | `8e72ad3c3e986be0` | — |
-| Cenário | `Manter` | `13b1306fbbc67cbb` | — |
-| Cenário | `Histórico insuficiente` | `73abb9408956f914` | — |
-| Cenário | `A sugestão não muda a carga` | `8b393e4b30b26f53` | — |
-| RN | `RN-SAU-EXECUCAO-015` | `6dadf5a7a15fcc60` | — |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `RestTimer` | `863e1849bde4e57a` | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | — |
-| Componente | `Sheet` | `d93df14393e5f570` | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | — |
+| RF | `RF-SAU-EXECUCAO-012` | `8727fdab5409fc1a` | E4 |
+| Cenário | `Aumentar` | `5a3a5bee6eaf1a7d` | E4 |
+| Cenário | `Diminuir` | `8e72ad3c3e986be0` | E4 |
+| Cenário | `Manter` | `13b1306fbbc67cbb` | E4 |
+| Cenário | `Histórico insuficiente` | `73abb9408956f914` | E4 |
+| Cenário | `A sugestão não muda a carga` | `8b393e4b30b26f53` | E4 |
+| RN | `RN-SAU-EXECUCAO-015` | `6dadf5a7a15fcc60` | E4 |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` | E4 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | E4 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E4 |
+| Componente | `Button` | `14619664fcc3d575` | E4 |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E4 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E4 |
+| Componente | `IconButton` | `9f61e15a74322502` | E4 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E4 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E4 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E4 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E4 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E4 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E4 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E4 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E4 |
 
 ## 1. Critérios de aceite → testes
 
@@ -65,13 +65,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Manter | ios |  |  |  |  |  |
 | C04 Histórico insuficiente | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Histórico insuficiente | ios |  |  |  |  |  |
-| C01 Aumentar | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Aumentar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Diminuir | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Manter | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Histórico insuficiente | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Histórico insuficiente | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C05 A sugestão não muda a carga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Aumentar | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Aumentar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Diminuir | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Manter | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Histórico insuficiente | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Histórico insuficiente | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 A sugestão não muda a carga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E2 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E3 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E4 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 
 ## 3. RNF verificados junto
 
@@ -94,6 +95,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-17 | validação inicial | C01, C02, C03, C04, C05 | — | E4 |
 
 ## 5. Critérios retirados
 
