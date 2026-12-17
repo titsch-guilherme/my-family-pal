@@ -85,8 +85,19 @@ body,
 .mfp-brand-art .e { fill: var(--mfp-bg-subtle); }
 .mfp-brand-art .d { fill: var(--mfp-color-rose-300); }
 .mfp-brand-lockup { display: inline-flex; align-items: center; gap: var(--mfp-space-3); font: 600 22px/1 var(--mfp-font-display); color: var(--mfp-text-primary); }
-.mfp-brand-lockup__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-brand); flex: none; }
-.mfp-brand-lockup__symbol svg { width: 62%; height: 62%; }
+.mfp-brand-lockup__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; }
+.mfp-brand-lockup__symbol svg { width: 100%; height: 100%; }
+/* Brand symbol (ADR-0080): colors of the brand art on light, the lighter steps of the same ramps on dark. */
+.mfp-brand-symbol .a { fill: var(--mfp-color-salvia-700); }
+.mfp-brand-symbol .b { fill: var(--mfp-color-rose-400); }
+.mfp-brand-symbol .c { fill: var(--mfp-color-abeto-500); }
+.mfp-brand-symbol .n { fill: var(--mfp-color-nogueira-500); }
+@supports (color: light-dark(red, red)) {
+  .mfp-brand-symbol .a { fill: light-dark(var(--mfp-color-salvia-700), var(--mfp-color-salvia-400)); }
+  .mfp-brand-symbol .b { fill: light-dark(var(--mfp-color-rose-400), var(--mfp-color-rose-300)); }
+  .mfp-brand-symbol .c { fill: light-dark(var(--mfp-color-abeto-500), var(--mfp-color-abeto-300)); }
+  .mfp-brand-symbol .n { fill: light-dark(var(--mfp-color-nogueira-500), var(--mfp-color-nogueira-300)); }
+}
 .mfp-brand-wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 /* Pending-content note of the entry screens (Termos: texts to be defined) */
 .mfp-entry-note { margin: 0; padding: 14px var(--mfp-space-4); border: 1.5px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }

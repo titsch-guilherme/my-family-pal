@@ -187,13 +187,13 @@ Depois da splash vem a tela de introdução com "Continuar com Google" (ver [`..
 | iOS 26 | Ícone em camadas feito no Icon Composer, com aparências padrão, escura, clara e tingida. |
 | Web | `favicon.svg` (com `prefers-color-scheme`), `apple-touch-icon` 180 px, ícones 192/512 *maskable* no manifest. |
 
-Desenho: símbolo "F na bola rosé" (ver [`../marca/README.md`](../marca/README.md#logotipo); arquivos em [`../marca/logotipo/`](../marca/logotipo/)).
+Desenho: símbolo "quatro blocos" (ADR-0080; ver [`../marca/README.md`](../marca/README.md#logotipo); arquivos em [`../marca/logotipo/`](../marca/logotipo/)).
 
 | Plataforma | Como montar |
 |---|---|
-| Android | *Background*: cor `salvia-700` (`#4A5539`, já é `ic_launcher_background`). *Foreground*: disco `rose-300` com cerca de 50 dp de diâmetro, centrado (dentro da área segura de 66 dp), com o F `salvia-800`. *Monochrome*: o símbolo em uma cor (anel + F, [`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Splash: o mesmo *foreground*. |
-| iOS 26 | Icon Composer com três camadas: fundo `salvia-700`, disco rosé, F. Escuro: fundo `#1F241A`. Tingido: anel + F, gerado a partir da versão em uma cor. |
-| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (o símbolo ocupa 62%, dentro da zona segura de 80% do *maskable*). |
+| Android | *Background*: cor `neutro-50` (`#F8F5EE`, em `ic_launcher_background`). *Foreground*: os quatro blocos nas cores claras, centrados e dentro da área segura de 66 dp. *Monochrome*: o símbolo em uma cor ([`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Splash: o mesmo *foreground*. |
+| iOS 26 | Aparências padrão ([`icone-app.svg`](../marca/logotipo/icone-app.svg)), escura ([`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg)) e tingida ([`icone-app-tingido.svg`](../marca/logotipo/icone-app-tingido.svg)), com os blocos em camadas sobre o fundo. |
+| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (os blocos ficam dentro da zona segura de 80% do *maskable*). |
 
 No código, o ícone do Android ainda é o placeholder (bola `rose-600` sem letra, `ic_launcher_foreground.xml`); trocar quando o ícone entrar numa entrega de código.
 
