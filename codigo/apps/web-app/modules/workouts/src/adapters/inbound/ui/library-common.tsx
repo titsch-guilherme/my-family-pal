@@ -66,7 +66,7 @@ export const keys = {
 
 export function useHousehold() {
   const uc = useLibraryUseCases();
-  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 60_000 });
+  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 5_000 });
 }
 
 /** After a command, the waits before each new read while no read has shown a change (DEC-372, as in the app do iOS). */
