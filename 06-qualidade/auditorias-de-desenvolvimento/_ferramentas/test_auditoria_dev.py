@@ -2,6 +2,8 @@
 
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
 """
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -238,6 +240,50 @@ class TestesExecutarTest(unittest.TestCase):
                 with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
                     ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None))
                 self.assertEqual(resultado.exists(), existe)
+
+
+class PastaImagensTest(unittest.TestCase):
+    """Audit images live outside the repository, one folder per worktree (DEC-602)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name).resolve()
+        self.clone = self.base / "my-family-pal"
+        self.tree = self.clone / ".claude" / "worktrees" / "thread-a"
+        self.git("init", "-q", str(self.clone), cwd=self.base)
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty", "-m", "x")
+        self.git("worktree", "add", "-q", str(self.tree))
+        env = {k: v for k, v in os.environ.items() if k != "MFP_AUDIT_IMAGES"}
+        for p in (mock.patch.object(ad, "R", str(self.tree)), mock.patch.dict(os.environ, env, clear=True)):
+            p.start()
+            self.addCleanup(p.stop)
+        self.local = self.tree / ad.pasta_mod("01-x") / ad.LOCAL
+        self.destino = self.base / ad.PASTA_IMAGENS / "thread-a" / "01-x" / "midia"
+
+    def git(self, *args, cwd=None):
+        subprocess.run(["git", *args], cwd=cwd or self.clone, check=True, capture_output=True)
+
+    def test_a_worktree_writes_beside_the_main_clone_and_the_report_reads_through_the_link(self):
+        self.assertEqual(Path(ad.caminho_midia("01-x", "a.png")), self.destino / "a.png")
+        (self.destino / "a.png").write_bytes(b"1")
+        self.assertEqual((self.local / "midia" / "a.png").read_bytes(), b"1")
+
+    def test_old_local_images_are_moved_and_the_newer_one_wins(self):
+        (self.local / "midia").mkdir(parents=True)
+        self.destino.mkdir(parents=True)
+        for pasta, nome, texto, quando in ((self.local / "midia", "only.png", b"old", 1), (self.local / "midia", "late.png", b"new", 9),
+                                           (self.local / "midia", "early.png", b"old", 1), (self.destino, "late.png", b"old", 5),
+                                           (self.destino, "early.png", b"new", 5)):
+            (pasta / nome).write_bytes(texto)
+            os.utime(pasta / nome, (quando, quando))
+        ad.pasta_imagens("01-x", "midia")
+        self.assertTrue((self.local / "midia").is_symlink())
+        self.assertEqual({p.name: p.read_bytes() for p in self.destino.iterdir()}, {"only.png": b"old", "late.png": b"new", "early.png": b"new"})
+
+    def test_the_environment_variable_wins(self):
+        with mock.patch.dict(os.environ, {"MFP_AUDIT_IMAGES": str(self.base / "other")}):
+            self.assertEqual(Path(ad.pasta_imagens("01-x", "design")), self.base / "other" / "thread-a" / "01-x" / "design")
 
 
 if __name__ == "__main__":

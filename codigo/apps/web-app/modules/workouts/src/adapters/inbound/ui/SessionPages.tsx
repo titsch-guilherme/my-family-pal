@@ -248,8 +248,10 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
     return serial(async () => {
       const saved = await save({ ...shown, revision: confirmed.current.revision });
       confirmed.current = saved;
+      if (uc.hasEnded(shown)) return;
       show({ ...latest.current, revision: saved.revision });
     }).catch(() => {
+      if (uc.hasEnded(shown)) return;
       if (n === changes.current) show(confirmed.current);
       snackbar({ text: t.common.loadError, tone: 'error' });
     });

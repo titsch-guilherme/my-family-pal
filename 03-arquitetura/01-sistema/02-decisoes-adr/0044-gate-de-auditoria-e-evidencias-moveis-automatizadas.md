@@ -58,6 +58,8 @@ Pedido do responsável (2026-12-10): o relatório mostra o protótipo do design 
 - **Critério**: a captura passa com nota ≥ `aderencia_minima` (na `config.json` do módulo; **95%**, decisão do responsável em 2026-12-10) **e** nenhuma divergência localizada. Nova verificação por RF ("Design") e nova aba "Design × implementação" no relatório (protótipo, implementação e diferenças lado a lado, filtro "abaixo do limiar"). O `gate` bloqueia captura de RF tocado sem comparação, abaixo do limiar ou com divergência localizada.
 - Baixar o limiar exige decisão do responsável; divergência aceita resolve-se atualizando o protótipo (revisão de design), não o limiar.
 
+> **Evolução (2026-12-16, `DEC-602`):** imagens e vídeos saíram de `_local/` e ficam em `~/projects/my-family-pal-screenshots/<worktree>/<modulo>/`; `_local/midia` e `_local/design` são links para lá. Detalhes em [`06-qualidade/auditorias-de-desenvolvimento`](../../../06-qualidade/auditorias-de-desenvolvimento/README.md).
+
 ## Consequências
 
 - Antes de abrir um PR, o desenvolvedor (ou o agente) roda as suítes do módulo, os testes de captura e os fluxos Maestro, e o `gate`. O PR traz um link em vez de vários anexos.

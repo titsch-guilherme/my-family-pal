@@ -40,7 +40,7 @@ import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
 import com.myfamilypal.core.designsystem.components.MfpEnergySummary
 import com.myfamilypal.core.designsystem.components.MfpFab
@@ -274,7 +274,7 @@ private fun DayContent(
         ) {
             // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
             members.forEachIndexed { i, m ->
-                MfpChip(
+                MfpFilterChip(
                     text = if (m.memberId == day.context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
                     selected = m.memberId == day.memberId,
                     onClick = { actions.go(null, m.memberId) },
