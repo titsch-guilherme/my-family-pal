@@ -96,6 +96,18 @@ class RfSauExecucao009Test {
         assertEquals(more.doneSets, w.archive.saved.getValue(s.id).exercises.sumOf { it.doneSets })
     }
 
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 O treino descartado depois de o app fechar ao salvar não é enviado`() = runTest {
+        for (startAnother in listOf(false, true)) {
+            val w = SessionWorld()
+            val s = w.logAll(w.start(PULL1), 0)
+            w.archive.pending[s.id] = completed(w, s)
+            if (startAnother) w.sessions.discardAndStart(GUILHERME, PULL1).ok() else w.sessions.discard(s.id).ok()
+            assertEquals(0, w.sessions.flush())
+            assertTrue(w.archive.saved.isEmpty())
+        }
+    }
+
     /** As [SessionUseCases.save] hands it to the queue, which keeps whole seconds. */
     private fun completed(w: SessionWorld, s: com.myfamilypal.feature.workouts.domain.session.WorkoutSession) =
         assertNotNull(com.myfamilypal.feature.workouts.domain.session.SessionRules.complete(s, java.time.LocalDate.now(w.clock), w.clock.instant()))

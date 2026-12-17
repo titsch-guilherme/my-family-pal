@@ -100,6 +100,22 @@ import Testing
         #expect(await w.gateway.finished.map(\.doneSets) == [2])
     }
 
+    @Test("[RF-SAU-EXECUCAO-009] C02 O treino descartado depois de o app fechar ao salvar não é enviado", arguments: [false, true])
+    func discardedIsNotSent(startAnother: Bool) async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        await w.store.save(s)
+        var done = s
+        done.state = .completed
+        done.endedAt = w.clock.now
+        await w.store.enqueueUpload(done)
+        if startAnother { _ = try await w.start("w-legs1", replacing: true) } else { await w.uc.discard(s) }
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.isEmpty)
+        #expect(await w.store.pendingUploads().isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-009] C02 Outra conta no aparelho não envia o treino de quem saiu")
     func queueHasAnOwner() async throws {
         let w = await World()
