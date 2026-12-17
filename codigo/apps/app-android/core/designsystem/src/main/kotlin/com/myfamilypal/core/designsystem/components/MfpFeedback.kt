@@ -1,6 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.layout
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
@@ -556,13 +557,22 @@ fun MfpDialog(
                 }
                 content?.invoke()
                 // mfp-dialog__actions: flex-wrap, end-aligned, 8 apart; a confirm label that does not fit goes to its own line.
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Android rounds each label up, so a row that fits in the prototype to the pixel can miss by a fraction: the
+                // row may start 2 dp earlier, over the transparent padding of the dismiss button.
+                FlowRow(Modifier.startOverhang(2.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MfpButton(dismiss, onDismiss, style = MfpButtonStyle.Text, enabled = !busy)
                     MfpButton(confirm, onConfirm, style = if (danger) MfpButtonStyle.Danger else MfpButtonStyle.Primary, busy = busy, enabled = confirmEnabled)
                 }
             }
         }
     }
+}
+
+/** Measures the content [extra] wider than the parent allows and lets the surplus out at the start edge. */
+private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints ->
+    val more = extra.roundToPx()
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + more))
+    layout(placeable.width - more, placeable.height) { placeable.placeRelative(-more, 0) }
 }
 
 /**
