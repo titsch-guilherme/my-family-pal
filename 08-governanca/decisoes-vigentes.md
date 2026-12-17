@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (180)
+## Decisões de implementação perenes (182)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -190,6 +190,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-475 | Decisões arquivadas que a auditoria ainda usava. | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/config.json`;… |
 | DEC-476 | Dois portões, com as respostas do responsável (ADR-0077). | ADR-0077; `06-qualidade/estrategia-de-testes`; `AGENTS.md`, seção 7 |
 | DEC-478 | No portão por PR, módulo sem RF tocado não bloqueia: só gera aviso. | `auditoria_dev.py gate`; DEC-472; ADR-0077 |
+| DEC-480 | No portão por PR, usar o mesmo componente não torna tocado o RF de outro módulo. | `auditoria_dev.py gate`; DEC-472; DEC-478; ADR-0044; ADR-0077 |
 | DEC-485 | Android: a Saúde lê os registros de cada membro numa consulta só. Abrir Saúde ou Medidas no Android fazia, por membro visível, `ListGoals`, `ListBodyAssessments` e um… | `codigo/apps/app-android/feature/goals/src/main/kotlin/com/myfamilypal/feature/goals/adapters/outbound/HttpHealthGateway… |
 | DEC-500 | As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta. Pedido do responsável na thread: "vamos… | ADR-0072; `02-requisitos-nao-funcionais/02-por-componente/api-agente`;… |
 | DEC-510 | Reduzir agora os alarmes do CloudWatch, enquanto o custo ainda é pequeno. O aviso de free tier (9,14 de 10 alarmes em um dia e meio) levou à leitura das contas: 87 alarmes e 226… | ADR-0073; `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md` §2; `codigo/infra` |
@@ -198,7 +199,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 
-## Decisões de implementação temporárias abertas (33)
+## Decisões de implementação temporárias abertas (34)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -236,6 +237,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
 | DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
+| DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 
 ## ADRs aprovados e propostos (73)
