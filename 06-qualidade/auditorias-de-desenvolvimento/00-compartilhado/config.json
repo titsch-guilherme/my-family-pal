@@ -71,7 +71,7 @@
       "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest :feature:goals:testDebugUnitTest :feature:workouts:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
       "resultados": "**/build/test-results/**/TEST-*.xml",
       "capturas": {
-        "pasta": "app/build/outputs/roborazzi",
+        "pasta": ".",
         "plataforma": "and",
         "origem": "roborazzi"
       }
