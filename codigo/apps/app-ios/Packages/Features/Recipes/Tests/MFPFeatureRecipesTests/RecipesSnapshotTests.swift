@@ -48,6 +48,14 @@ import UIKit
         try await detalhe("receitas-acoes", m)
     }
 
+    /// The same sheet, as the example of the module 00 (its capture suite runs only this one from here).
+    @Test("[RF-APP-TELA-002] tela-folha")
+    func telaFolha() async throws {
+        let m = await RecipesWorld().detail()
+        m.sheet = true
+        try await detalhe("tela-folha", m)
+    }
+
     @Test("[RF-ALI-RECEITA-003] receitas-criar")
     func receitasCriar() async throws { try await formulario("receitas-criar", await RecipesWorld().form()) }
 

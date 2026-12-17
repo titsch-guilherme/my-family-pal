@@ -17,7 +17,8 @@ struct RootView: View {
     @Bindable var router: AppRouter
     @State private var badges = DestinationBadges.shared
     @State private var keyboardOpen = false
-    @State private var notices = MfpSnackbarCenter()
+    /// What the app itself confirms ("Ordem da navegação salva").
+    @State var notices = MfpSnackbarCenter()
 
     var body: some View {
         Group {
