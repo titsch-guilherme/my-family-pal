@@ -3,13 +3,15 @@ id: GOV-README
 status: aprovado
 deriva_de: [AGENTS.md, 00-visao/roadmap/README.md]
 afeta: [todas as pastas]
-atualizado: 2026-12-07
+atualizado: 2026-12-17
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
 # 08-governanca
 
 Como o projeto é **conduzido**: o que está pendente, o que pode dar errado, o que foi decidido e o que ainda precisa ser pesquisado. É um **registro**: não define comportamento do produto (hierarquia em `AGENTS.md`, seção 2). Quando uma decisão daqui altera requisito, arquitetura ou visão, a mudança é feita no nível correto e esta pasta apenas a referencia.
+
+**Comece por [`ways-of-working.md`](ways-of-working.md):** quem faz o quê, o caminho do pedido ao `prod`, os portões, o uso do Mac e o que espera o ok do responsável. O que já foi decidido e continua valendo está em [`decisoes-vigentes.md`](decisoes-vigentes.md).
 
 ## Subpastas
 
