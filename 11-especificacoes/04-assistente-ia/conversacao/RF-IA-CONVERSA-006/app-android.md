@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: e828a59bd120d557
-atualizado: 2026-12-13
+base: f99c2b258c0a0e54
+atualizado: 2026-12-17
 ---
 
 # RF-IA-CONVERSA-006 · app-android — Sugestões iniciais conforme permissões
@@ -154,13 +154,15 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
-- **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
-- **DEC-106** (2026-12-13): **Catálogo de alimentos no Android (módulo 02).** (1) Os nomes de referência (categorias, alérgenos, dietas, nutrientes, medidas, restrições) e os alimentos de exemplo do fake saem dos mesmos arquivos do web por um gerador (`codigo/apps/app-android/scripts/generate-nutrition-data.ts`, rodado com `node` em `codigo/`)… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
-- **DEC-109** (2026-12-13): **Cardápio no Android (módulo 02).** (1) `:feature:menu` deixa de ser exemplo: domínio com as regras do web (`mondayOf`, posição da semana, semana passada só leitura, avisos do serviço, porções de 0,5 a 3 em passos de 0,25, conflitos de restrição), porta `MenuGateway` com adaptador HTTP (contratos `GetWeeklyMenu`, `… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-578** (2026-12-17): **Dois casos do web ficam adiados até a tela existir:** rascunho do Assistente ao trocar de destino (RF-APP-NAV-003 C02), até a conversa existir no web; destino atual dentro de "Mais" (RF-APP-NAV-010 C05), até o sexto destino
+- **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
+- **DEC-610** (2026-12-17): (Faixa DEC-610 a DEC-629 para a thread do E2E.) **"Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev.** O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo teste mockado, que toca no botão e confere que o Assistente abre, e pelo screenshot. O web-app de dev esconde o Assistente, en…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -219,11 +221,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
-| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Componente | `ViewCard` | `afaced133da0ed21` |
@@ -246,3 +248,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (2fe5177e→4fb9a3bb) |
 | 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18); Tela `assistente-ia/Assistente` (4fb9a3bb→0bc9a1af) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |

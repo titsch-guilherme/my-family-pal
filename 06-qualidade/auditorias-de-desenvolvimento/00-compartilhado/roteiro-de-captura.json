@@ -8,9 +8,19 @@
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
-        "RF-APP-NAV-004"
+        "RF-APP-NAV-004",
+        "RF-APP-NAV-005",
+        "RF-APP-NAV-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-APP-NAV-001:C01",
+        "RF-APP-NAV-001:C02",
+        "RF-APP-NAV-001:C03",
+        "RF-APP-NAV-002:C01",
+        "RF-APP-NAV-004:C01",
+        "RF-APP-NAV-005:C02",
+        "RF-APP-NAV-006:C02"
+      ],
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "plataformas": [
         "web",
@@ -18,12 +28,12 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
       },
-      "como_chegar": "Aba Família, logado como administrador, em celular"
+      "como_chegar": "Aba Família, logado como administrador, em celular, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-rail",
@@ -34,7 +44,12 @@
         "RF-APP-NAV-002",
         "RF-APP-NAV-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-APP-NAV-001:C02",
+        "RF-APP-NAV-002:C02",
+        "RF-APP-NAV-002:C04",
+        "RF-APP-NAV-004:C01"
+      ],
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "plataformas": [
         "web",
@@ -42,12 +57,12 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "medium"
         ]
       },
-      "como_chegar": "Aba Família em tablet ou foldable aberto"
+      "como_chegar": "Aba Família em tablet ou foldable aberto, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-gaveta",
@@ -58,7 +73,11 @@
         "RF-APP-NAV-002",
         "RF-APP-NAV-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-APP-NAV-001:C02",
+        "RF-APP-NAV-002:C03",
+        "RF-APP-NAV-004:C01"
+      ],
       "descricao": "Gaveta em tela larga",
       "plataformas": [
         "web",
@@ -66,13 +85,13 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "expanded",
           "large"
         ]
       },
-      "como_chegar": "Família em tablet na horizontal ou desktop"
+      "como_chegar": "Família em tablet na horizontal ou desktop, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-tela-interna",
@@ -81,7 +100,9 @@
       "rfs": [
         "RF-APP-NAV-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "C03"
+      ],
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "plataformas": [
         "web",
@@ -89,7 +110,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina1",
+        "rota": "family/members/m-marina1?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -103,7 +124,10 @@
       "rfs": [
         "RF-APP-NAV-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "C02",
+        "C04"
+      ],
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "plataformas": [
         "web",
@@ -111,7 +135,7 @@
         "ios"
       ],
       "web": {
-        "rota": "settings/navigation",
+        "rota": "settings/navigation?persona=semfalha",
         "tamanhos": [
           "compact",
           "expanded"
@@ -126,7 +150,9 @@
       "rfs": [
         "RF-APP-NAV-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "C04"
+      ],
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "plataformas": [
         "web",
@@ -148,7 +174,9 @@
       "rfs": [
         "RF-APP-DADOS-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01"
+      ],
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "plataformas": [
         "web",
@@ -172,7 +200,10 @@
         "RF-APP-DADOS-003",
         "RF-APP-DADOS-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-APP-DADOS-003:C01",
+        "RF-APP-DADOS-004:C01"
+      ],
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "plataformas": [
         "web",
@@ -237,7 +268,9 @@
       "rfs": [
         "RF-APP-NAV-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01"
+      ],
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "plataformas": [
         "web",
@@ -245,7 +278,7 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts",
+        "rota": "workouts?state=visaoGeral&persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -289,7 +322,9 @@
       "rfs": [
         "RF-APP-DADOS-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01"
+      ],
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "plataformas": [
         "web",
@@ -311,6 +346,583 @@
         ]
       },
       "como_chegar": "Família → puxar a lista para baixo no topo"
+    },
+    {
+      "id": "dados-primeira-vez",
+      "tela": "DadosEConexao",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family?persona=semfalha",
+        "tamanhos": [
+          "compact",
+          "large"
+        ],
+        "movimento_reduzido": true,
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "ir": "family?persona=semfalha"
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Aparelho sem nada guardado e resposta atrasada em mais de 300 ms (adaptador simulado), com \"reduzir movimento\" ligado"
+    },
+    {
+      "id": "dados-atualizando",
+      "tela": "DadosEConexao",
+      "estado": "atualizando",
+      "rfs": [
+        "RF-APP-DADOS-003"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Saúde"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": {
+              "texto": "Família",
+              "exato": false
+            }
+          },
+          {
+            "esperar": "Marina"
+          }
+        ]
+      },
+      "como_chegar": "Família com dados guardados e resposta atrasada (adaptador simulado)"
+    },
+    {
+      "id": "dados-puxando",
+      "tela": "DadosEConexao",
+      "estado": "puxando",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Puxar para atualizar: o indicador no topo da lista",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Família → puxar a lista para baixo no topo, com a resposta atrasada (adaptador simulado)"
+    },
+    {
+      "id": "dados-botao-atualizar",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Janela larga: o botão \"Atualizar\" na TopBar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "expanded"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          }
+        ]
+      },
+      "como_chegar": "Família numa janela expanded ou maior"
+    },
+    {
+      "id": "dados-puxar-sem-conexao",
+      "tela": "DadosEConexao",
+      "estado": "puxarSemConexao",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "descricao": "Puxar sem conexão: Snackbar com a hora dos dados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "puxar": "Marina"
+          }
+        ]
+      },
+      "como_chegar": "Família sem rede → puxar a lista (no web, a ação \"Atualizar\")"
+    },
+    {
+      "id": "dados-acao-indisponivel",
+      "tela": "DadosEConexao",
+      "estado": "acaoIndisponivel",
+      "rfs": [
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "tocar": "Adicionar membro"
+          }
+        ]
+      },
+      "como_chegar": "Família sem rede → tocar em \"Adicionar membro\""
+    },
+    {
+      "id": "dados-voltou-da-criacao",
+      "tela": "DadosEConexao",
+      "estado": "voltouDaCriacao",
+      "rfs": [
+        "RF-APP-DADOS-006"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Adicionar membro"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Bia"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Fechar"
+          }
+        ]
+      },
+      "como_chegar": "Família → Adicionar membro → criar o convite da Bia → voltar"
+    },
+    {
+      "id": "nav-secoes-alimentacao",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoesAlimentacao",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "menu?persona=semfalha",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tocar em Alimentação"
+    },
+    {
+      "id": "nav-secoes-gaveta",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Seções de Saúde listadas na gaveta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=visaoGeral&persona=semfalha",
+        "tamanhos": [
+          "large"
+        ]
+      },
+      "como_chegar": "Tocar em Saúde numa janela large"
+    },
+    {
+      "id": "nav-tela-interna-larga",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?persona=semfalha",
+        "tamanhos": [
+          "medium"
+        ]
+      },
+      "como_chegar": "Família → tocar num adulto, em tablet"
+    },
+    {
+      "id": "nav-ordem-salva",
+      "tela": "NavegacaoPrincipal",
+      "estado": "salvo",
+      "rfs": [
+        "RF-APP-NAV-010",
+        "RF-APP-DADOS-005"
+      ],
+      "criterios": [
+        "RF-APP-NAV-010:C01",
+        "RF-APP-DADOS-005:C01"
+      ],
+      "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family?persona=semfalha",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "clicar": "Personalizar navegação"
+          },
+          {
+            "clicar": "Mover Assistente para cima"
+          },
+          {
+            "clicar": "Salvar"
+          },
+          {
+            "clicar": "Voltar"
+          }
+        ]
+      },
+      "como_chegar": "Personalizar navegação → mudar a ordem → Salvar"
+    },
+    {
+      "id": "tela-formulario",
+      "tela": "TecladoEFolhas",
+      "estado": "formulario",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [],
+      "descricao": "Formulário sem teclado: ação principal no rodapé",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/add",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Adicionar membro"
+    },
+    {
+      "id": "tela-formulario-teclado",
+      "tela": "TecladoEFolhas",
+      "estado": "formularioTeclado",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Família → Adicionar membro → tocar em Nome"
+    },
+    {
+      "id": "tela-treino-teclado",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTeclado",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "descricao": "Série em edição durante o descanso, com o teclado numérico",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Saúde → iniciar treino → registrar a série 1 → tocar na carga da série seguinte"
+    },
+    {
+      "id": "tela-treino-teclado-iphone",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTecladoIphone",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
+      "plataformas": [
+        "ios"
+      ],
+      "como_chegar": "Saúde → iniciar treino → tocar na carga da série"
+    },
+    {
+      "id": "tela-folha",
+      "tela": "TecladoEFolhas",
+      "estado": "folha",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [],
+      "descricao": "Folha de ações da receita aberta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "recipes/receita-frango-ao-curry-com-arroz",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Mais ações"
+          }
+        ]
+      },
+      "como_chegar": "Receitas → Frango ao curry → Mais ações"
+    },
+    {
+      "id": "tela-folha-arrastando",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaArrastando",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Folha acompanhando o dedo",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)"
+    },
+    {
+      "id": "tela-folha-teclado",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaTeclado",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Folha com campo acima do teclado",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Família → Renomear a família → tocar no campo"
+    },
+    {
+      "id": "nav-fonte-grande",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Zoom de 200% no navegador numa janela de 640 px: os rótulos da barra ficam inteiros, em uma linha",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "family?persona=semfalha",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "zoom": {
+              "percentual": 200,
+              "janela": [
+                640,
+                1136
+              ]
+            }
+          }
+        ]
+      },
+      "como_chegar": "Família com o navegador em 200% de zoom"
+    },
+    {
+      "id": "nav-entrada",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir um link de convite"
     }
   ]
 }

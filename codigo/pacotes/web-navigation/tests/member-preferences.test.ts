@@ -3,8 +3,10 @@ import {
   applyUpdate,
   configureMemberPreferences,
   getMemberPreferences,
+  refreshMemberPreferences,
   retryMemberPreferences,
   updateMemberPreferences,
+  type MemberPreferences,
   type PreferencesBackend,
   type PreferencesUpdate,
 } from '../src/index.ts';
@@ -54,6 +56,52 @@ describe('ADR-0070 preferências do membro no web-app', () => {
     expect(getMemberPreferences().pending).toBe(false);
   });
 
+  it('[RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta', async () => {
+    const f = fakeBackend();
+    configureMemberPreferences(f.backend, { now: () => at(2) });
+    await tick();
+    f.setOnline(false);
+    updateMemberPreferences({ navigationOrder: ['home', 'assistant', 'nutrition', 'health', 'family'] });
+    updateMemberPreferences({ dismissNotice: 'failed-invite:01ANA' });
+    await tick();
+    expect(getMemberPreferences().preferences.navigationOrder?.value?.[1]).toBe('assistant');
+    expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:01ANA']);
+    expect(f.saved).toEqual([]);
+    f.setOnline(true);
+    await retryMemberPreferences();
+    expect(f.saved).toEqual([
+      {
+        navigationOrder: { value: ['home', 'assistant', 'nutrition', 'health', 'family'], updatedAt: at(2).toISOString() },
+        notices: [{ key: 'failed-invite:01ANA', dismissed: true, updatedAt: at(2).toISOString() }],
+      },
+    ]);
+    expect(getMemberPreferences().pending).toBe(false);
+  });
+
+  it('[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último', async () => {
+    // The service of the two devices, with its rule: per field, the latest change wins.
+    let remote: MemberPreferences = { dismissedNotices: [] };
+    let online = true;
+    const phone: PreferencesBackend = {
+      load: async () => remote,
+      save: async (update) => {
+        if (!online) throw new Error('offline');
+        remote = applyUpdate(remote, update);
+      },
+    };
+    configureMemberPreferences(phone, { now: () => at(3) });
+    await tick();
+    online = false;
+    updateMemberPreferences({ navigationOrder: ['home', 'health'] }); // 12:03, on the phone, without a connection
+    await tick();
+    remote = applyUpdate(remote, { navigationOrder: { value: ['home', 'family'], updatedAt: at(7).toISOString() } }); // 12:07, on the computer
+    online = true;
+    await retryMemberPreferences();
+    await refreshMemberPreferences();
+    expect(remote.navigationOrder?.value).toEqual(['home', 'family']);
+    expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family']);
+  });
+
   it('[RF-INI-PASSOS-003] vale a mais recente por campo ao ler o serviço', async () => {
     const remote = {
       firstStepsDismissed: { value: true, updatedAt: at(5).toISOString() },
@@ -96,7 +144,6 @@ describe('ADR-0070 preferências do membro no web-app', () => {
     await tick();
     updateMemberPreferences({ dismissNotice: 'failed-invite:I-ANA' });
     await tick();
-    const { refreshMemberPreferences } = await import('../src/index.ts');
     await refreshMemberPreferences(); // the service does not have it yet
     expect(getMemberPreferences().preferences.dismissedNotices.map((n) => n.key)).toEqual(['failed-invite:I-ANA']);
     release();

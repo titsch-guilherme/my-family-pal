@@ -98,6 +98,26 @@ describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
     expect(finished).toBe(1);
   });
 
+  it('[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns', async () => {
+    let online = false;
+    const sent: HttpRequest[] = [];
+    const { http } = fakeHttp({
+      ...context,
+      FinishWorkoutSession: (request: HttpRequest) => {
+        if (!online) throw new TypeError('Failed to fetch');
+        sent.push(request);
+        return { status: 'completed', aggregateId: 's-1', result: { nextWorkoutId: null } };
+      },
+    });
+    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
+    expect((await gateway.finishSession(session, finishOptions)).offline).toBe(true);
+    expect(sent).toEqual([]);
+    online = true;
+    window.dispatchEvent(new Event('online'));
+    await new Promise((r) => setTimeout(r, 10));
+    expect(JSON.stringify(sent.map((r) => r.body))).toMatch(/"reps":12/);
+  });
+
   it('a session kept whole by an older build is dropped from the browser when read', async () => {
     localStorage.setItem('mfp.workouts.session.s-1', JSON.stringify({ revision: 2, unsynced: { ...session, unsynced: true } }));
     const { http } = fakeHttp({ ...context, GetActiveWorkoutSession: { session: wire(2) } });

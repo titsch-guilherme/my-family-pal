@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-007-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: d18d60da6b9f297a
-atualizado: 2026-12-13
+base: 8cba60df0b04cb77
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-OBJETIVO-007 · app-ios — Gerenciar os objetivos de um dependente
@@ -264,7 +264,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
 | Tela | `saude-e-exercicios/Objetivos` | `2e5e69d468e389ca` |
 | Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -276,11 +276,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -301,3 +301,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `Card` (novo); Componente `NavigationRail` (1ef68b25→4feab192); Componente `ProgressChart` (novo); Componente `Sheet` (893ee580→d93df143); Componente `StatGroup` (novo); Contrato `codigo/contratos/health/commands/CreateGoal.v1.json` (2baf8785→a226d4a3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f); Tela `saude-e-exercicios/Objetivos` (60836eb1→6727f760); Tela `saude-e-exercicios/Progresso` (novo) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/Objetivos` (6727f760→2e5e69d4); Tela `saude-e-exercicios/Progresso` (ff7c3913→6f0f86d0) |
 | 2026-12-13 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

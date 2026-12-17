@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { button, cardTitles, renderRecipes, words } from './harness.tsx';
+import { createFakeRecipesGateway } from '../src/adapters/outbound/fake-recipes-gateway.ts';
+import { button, cardTitles, CURRY, renderRecipes, words } from './harness.tsx';
 
 describe('RF-ALI-RECEITA-001 Listar e buscar receitas da família', () => {
   it('[RF-ALI-RECEITA-001] C01 Lista com filtro: o chip mostra só as receitas da refeição, com refeições, tempo, porções e macros por porção', async () => {
@@ -26,5 +27,18 @@ describe('RF-ALI-RECEITA-001 Listar e buscar receitas da família', () => {
     await renderRecipes('/recipes', { persona: 'emptyFamily' });
     expect(await screen.findByText('Nenhuma receita ainda')).toBeTruthy();
     expect(await button('Criar receita')).toBeTruthy();
+  });
+});
+
+describe('RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem', () => {
+  it('[RF-APP-DADOS-006] C05 Criação feita por outro caminho: a receita criada fora da lista aparece quando a lista abre', async () => {
+    const { state } = await renderRecipes('/recipes');
+    await screen.findByText('Feijoada');
+    cleanup();
+    // The assistant (not this screen) created the recipe through the same service.
+    const [curry] = state.recipes.filter((r) => r.recipeId === CURRY);
+    await createFakeRecipesGateway(state).createRecipe('f-1', { name: 'Sopa de abóbora', servings: 4, meals: ['dinner'], ingredients: curry!.ingredients.flatMap(({ foodId, measureId, quantity }) => (measureId ? [{ foodId, measureId, quantity }] : [])) });
+    await renderRecipes('/recipes', { state });
+    expect(await screen.findByText('Sopa de abóbora')).toBeTruthy();
   });
 });

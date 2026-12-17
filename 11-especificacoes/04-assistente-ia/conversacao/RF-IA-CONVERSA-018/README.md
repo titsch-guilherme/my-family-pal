@@ -4,14 +4,14 @@ status: gerado
 rf: RF-IA-CONVERSA-018
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-IA-CONVERSA-018 — Assistente pausado pela equipe
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-CONVERSA-018](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-018--assistente-pausado-pela-equipe) · capacidade `conversacao` · revisão: — em — · registro de validação: `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-018.md`
+Requisito: [RF-IA-CONVERSA-018](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-018--assistente-pausado-pela-equipe) · capacidade `conversacao` · revisão: aprovado em 2026-12-14-r07 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-018.md`
 
 ## Specs por componente
 

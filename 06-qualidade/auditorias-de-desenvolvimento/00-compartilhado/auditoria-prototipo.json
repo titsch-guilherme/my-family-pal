@@ -1,0 +1,115 @@
+{
+  "modulo": "00-compartilhado",
+  "sha": "205f87130",
+  "gerado_em": "2026-12-17T13:11:29",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "DadosEConexao": {
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "025b2951c1eb445e",
+      "estados": [
+        "guardado",
+        "atualizando",
+        "primeiraVez",
+        "voltouDaCriacao",
+        "puxando",
+        "meioDaLista",
+        "atualizado",
+        "semConexao",
+        "puxarSemConexao",
+        "acaoIndisponivel"
+      ],
+      "renderizacoes": 40,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 36,
+        "dado": 6,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "NavegacaoPrincipal": {
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "e78f982bd0cc4fa4",
+      "estados": [
+        "padrao",
+        "selo",
+        "secoes",
+        "secoesAlimentacao",
+        "telaInterna",
+        "comMais",
+        "maisAberto",
+        "personalizar",
+        "personalizarAlterada",
+        "personalizarAtalhos",
+        "atalhosLimite",
+        "restaurar",
+        "salvo",
+        "perfilPreferencias",
+        "dependente"
+      ],
+      "renderizacoes": 60,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 191,
+        "dado": 9,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "TecladoEFolhas": {
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "5d77bc65d6cc0df2",
+      "estados": [
+        "formulario",
+        "formularioTeclado",
+        "treinoTeclado",
+        "treinoTecladoIphone",
+        "folha",
+        "folhaArrastando",
+        "folhaTeclado"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 84,
+        "dado": 8,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 3,
+    "estados": 32,
+    "renderizacoes": 128,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 311,
+      "dado": 23,
+      "fora": 0
+    }
+  }
+}
