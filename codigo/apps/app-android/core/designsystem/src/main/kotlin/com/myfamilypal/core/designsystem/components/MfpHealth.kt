@@ -1,5 +1,12 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.text.BasicTextField
@@ -329,9 +336,13 @@ fun MfpSetRow(
         MfpSetState.Skipped -> c.textDisabled
     }
     val bar = c.actionPrimaryBg
+    // RN-APP-TELA-001: the whole row stays above the footer while one of its values is being typed.
+    var editing by remember { mutableStateOf(false) }
     Column(
         modifier
             .fillMaxWidth()
+            .onFocusChanged { editing = it.hasFocus }
+            .mfpKeepInView(editing)
             .background(if (state == MfpSetState.Current) c.actionSecondaryBg else Color.Transparent)
             .then(
                 if (state == MfpSetState.Current) Modifier.drawBehind {
@@ -397,10 +408,14 @@ private fun SetInput(cell: MfpSetCell) {
         Box(box.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { Text(cell.value, maxLines = 1, style = style) }
         return
     }
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    MfpTrackTyped(cell.value, focused)
     BasicTextField(
         value = cell.value,
         onValueChange = change,
         singleLine = true,
+        interactionSource = interaction,
         textStyle = style,
         cursorBrush = SolidColor(c.textPrimary),
         keyboardOptions = KeyboardOptions(keyboardType = if (cell.decimal) KeyboardType.Decimal else KeyboardType.Number, imeAction = ImeAction.Done),
@@ -475,10 +490,30 @@ fun MfpRestTimer(
     next: String? = null,
     done: Boolean = false,
     shape: RoundedCornerShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+    /** One line with the time and [skipText], while the keyboard is open (RN-APP-TELA-003). The count goes on. */
+    oneLine: Boolean = false,
+    skipText: String = "",
+    skipLabel: String = skipText,
+    onSkip: (() -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val bg = if (done) c.successBg else c.bgBrand
     val fg = if (done) c.successFg else c.textOnBrand
+    if (oneLine) {
+        // kf-rest: padding 8 16, label and 24 sp time on the same baseline 12 apart, the pill with 44.
+        Row(
+            modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp).heightIn(min = 44.dp)
+                .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(label.uppercase(), color = fg.copy(alpha = 0.85f), modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
+                Text(time, color = fg, modifier = Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge.copy(fontSize = 24.sp, lineHeight = 25.2.sp, fontFeatureSettings = "tnum"))
+            }
+            if (!done && onSkip != null) RestAdjust(skipText, skipLabel, fg, onSkip, minHeight = 44.dp)
+        }
+        return
+    }
     Column(
         modifier.fillMaxWidth()
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
@@ -503,9 +538,9 @@ fun MfpRestTimer(
 }
 
 @Composable
-private fun RestAdjust(text: String, label: String, color: Color, onClick: () -> Unit) {
+private fun RestAdjust(text: String, label: String, color: Color, onClick: () -> Unit, minHeight: Dp = 48.dp) {
     Box(
-        Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).clip(CircleShape).border(1.5.dp, color, CircleShape)
+        Modifier.widthIn(min = 64.dp).heightIn(min = minHeight).clip(CircleShape).border(1.5.dp, color, CircleShape)
             .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold), modifier = Modifier.clearAndSetSemantics {}) }

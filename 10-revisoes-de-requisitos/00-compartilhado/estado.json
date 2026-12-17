@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T14:32:06",
+  "atualizado": "2026-12-17T14:33:44",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -864,13 +864,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-575: textos da folha já aprovados; Pular vem do TecladoEFolhas aprovado na r14",
+          "regra": "DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)",
           "divergencias": [
             "DIV-157"
           ],
-          "hash": "09994950b20c4547",
+          "hash": "4bd3a7fe6ba12f2b",
           "hash_anterior": "fcb7334381808b0d",
-          "feedback": "correção mecânica (DEC-575: textos da folha já aprovados; Pular vem do TecladoEFolhas aprovado na r14); DIV-157"
+          "feedback": "correção mecânica (DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)); DIV-157"
         },
         {
           "rodada": "2026-12-16-r13",
@@ -878,13 +878,27 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-632: Próximo vem do TecladoEFolhas (treinoTecladoIphone) aprovado na r15",
+          "regra": "DEC-575 e DEC-635: só destino novo em texto já aprovado",
           "divergencias": [
             "DIV-157"
           ],
-          "hash": "a3b1cbd5b4cfa8dd",
-          "hash_anterior": "09994950b20c4547",
-          "feedback": "correção mecânica (DEC-632: Próximo vem do TecladoEFolhas (treinoTecladoIphone) aprovado na r15); DIV-157"
+          "hash": "5acb9f8a08e5b267",
+          "hash_anterior": "4bd3a7fe6ba12f2b",
+          "feedback": "correção mecânica (DEC-575 e DEC-635: só destino novo em texto já aprovado); DIV-157"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-575, DEC-635 e DEC-632: textos da folha, Pular e Próximo já aprovados (r14 e r15)",
+          "divergencias": [
+            "DIV-157"
+          ],
+          "hash": "fda7e6e51de8b07c",
+          "hash_anterior": "5acb9f8a08e5b267",
+          "feedback": "correção mecânica (DEC-575, DEC-635 e DEC-632: textos da folha, Pular e Próximo já aprovados (r14 e r15)); DIV-157"
         }
       ],
       "decisao": "aprovado",
@@ -892,7 +906,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a3b1cbd5b4cfa8dd"
+      "hash": "fda7e6e51de8b07c"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -2309,7 +2323,7 @@
     },
     {
       "data": "2026-12-17",
-      "gerado_em": "2026-12-17T14:32:06",
+      "gerado_em": "2026-12-17T14:33:44",
       "total_rf": 18,
       "prontos": 18,
       "percentual": 100.0,

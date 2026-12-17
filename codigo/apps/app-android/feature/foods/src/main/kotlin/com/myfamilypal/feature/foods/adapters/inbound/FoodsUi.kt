@@ -45,6 +45,7 @@ import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
+import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import androidx.compose.material3.SnackbarResult
 import kotlinx.coroutines.launch
 import com.myfamilypal.core.designsystem.components.MfpSpinner
@@ -255,6 +256,7 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
 @Composable
 internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
+    val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
         MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
@@ -267,6 +269,7 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
             options.forEach { (id, name) ->
                 MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
+                    choosing()
                     onPick(id)
                     open = false
                 })

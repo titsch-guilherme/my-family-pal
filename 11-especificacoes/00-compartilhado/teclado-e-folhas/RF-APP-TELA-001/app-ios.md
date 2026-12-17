@@ -132,9 +132,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `tela-formulario` | TecladoEFolhas `formulario` | compact | — |
-| `tela-formulario-teclado` | TecladoEFolhas `formularioTeclado` | compact | — |
-| `tela-treino-teclado` | TecladoEFolhas `treinoTeclado` | compact | — |
-| `tela-treino-teclado-iphone` | TecladoEFolhas `treinoTecladoIphone` | compact | — |
+| `tela-formulario-teclado` | TecladoEFolhas `formularioTeclado` | compact | só evidência, sem nota |
+| `tela-treino-teclado` | TecladoEFolhas `treinoTeclado` | compact | só evidência, sem nota |
+| `tela-treino-teclado-iphone` | TecladoEFolhas `treinoTecladoIphone` | compact | só evidência, sem nota |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

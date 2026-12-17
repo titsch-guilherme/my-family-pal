@@ -132,8 +132,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `tela-formulario` | TecladoEFolhas `formulario` | compact | — |
-| `tela-formulario-teclado` | TecladoEFolhas `formularioTeclado` | compact | — |
-| `tela-treino-teclado` | TecladoEFolhas `treinoTeclado` | compact | — |
+| `tela-formulario-teclado` | TecladoEFolhas `formularioTeclado` | compact | só evidência, sem nota |
+| `tela-treino-teclado` | TecladoEFolhas `treinoTeclado` | compact | só evidência, sem nota |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

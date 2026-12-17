@@ -50,14 +50,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Arrastar para fechar | and, ios |  |  |  |  |  |
-| C02 Desistir de arrastar | and, ios |  |  |  |  |  |
-| C03 Folha com conteúdo rolado | and, ios |  |  |  |  |  |
-| C04 Campo dentro da folha | and, ios |  |  |  |  |  |
-| C05 Enviando | and, ios |  |  |  |  |  |
-| C06 Alteração não salva | and, ios |  |  |  |  |  |
-| C07 Fechar sem arrastar | and, ios |  |  |  |  |  |
-| C08 Só uma escolha mudou | and, ios |  |  |  |  |  |
+| C01 Arrastar para fechar | ios |  |  |  |  |  |
+| C02 Desistir de arrastar | ios |  |  |  |  |  |
+| C03 Folha com conteúdo rolado | ios |  |  |  |  |  |
+| C04 Campo dentro da folha | ios |  |  |  |  |  |
+| C05 Enviando | ios |  |  |  |  |  |
+| C06 Alteração não salva | ios |  |  |  |  |  |
+| C07 Fechar sem arrastar | ios |  |  |  |  |  |
+| C08 Só uma escolha mudou | ios |  |  |  |  |  |
 | C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
@@ -71,6 +71,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Só uma escolha mudou | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
 | C08 Só uma escolha mudou | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
 | C08 Só uma escolha mudou | web | mockado | `codigo/apps/web-app/modules/workouts/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Arrastar para fechar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Desistir de arrastar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Folha com conteúdo rolado | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Campo dentro da folha | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Alteração não salva | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C07 Fechar sem arrastar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C08 Só uma escolha mudou | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C08 Só uma escolha mudou | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino011Test.kt` | Local (JVM, Gradle) | E4 | passou |
 
 ## 2. Execuções
 
@@ -81,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
+| E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 
 ## 3. RNF verificados junto
 

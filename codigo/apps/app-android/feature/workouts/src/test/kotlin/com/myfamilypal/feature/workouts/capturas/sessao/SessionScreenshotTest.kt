@@ -16,7 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -74,6 +78,8 @@ class SessionCase(
     val id: String,
     val build: (SessionWorld) -> SessionScreen,
     val sizes: List<SessionSize> = listOf(SessionSize.compact),
+    /** What the person does on the screen before the capture (keyboard, drag), after [SessionScreen.act]. */
+    val gesture: (ComposeContentTestRule.() -> Unit)? = null,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -131,11 +137,15 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         compose.runOnIdle { screen.act() }
-        repeat(4) {
-            compose.mainClock.advanceTimeBy(500)
-            ShadowLooper.idleMainLooper()
-        }
+        settle()
+        // Only after a gesture: more time would take a snackbar away (`resumo-treino-salvo`).
+        v.case.gesture?.let { it(compose); settle() }
         captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
+    }
+
+    private fun settle() = repeat(4) {
+        compose.mainClock.advanceTimeBy(500)
+        ShadowLooper.idleMainLooper()
     }
 
     companion object {
@@ -331,6 +341,24 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 val s = start(workoutId = null)
                 clock.advance(12)
                 s
+            }),
+            // TecladoEFolhas (00-compartilhado, RF-APP-TELA-001 and -002): the workout and its note sheet with the keyboard; the other states are in the app's capture test.
+            SessionCase(
+                listOf("RF-APP-TELA-001"), "tela-treino-teclado",
+                session {
+                    val s = atPullover(before = 2)
+                    val logged = sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0)
+                    clock.advance(2)
+                    logged
+                },
+                gesture = {
+                    onNodeWithContentDescription("Carga da série 2", substring = true).performClick()
+                    SimulatedKeyboard.show()
+                },
+            ),
+            SessionCase(listOf("RF-APP-TELA-002"), "tela-folha-teclado", session({ openNote() }) { afterFirstPulloverSet() }, gesture = {
+                onNodeWithContentDescription("Nota").performClick()
+                SimulatedKeyboard.show()
             }),
             // ResumoTreino
             SessionCase(listOf("RF-SAU-EXECUCAO-007", "RF-SAU-EXERCICIO-006", "RF-SAU-TREINO-007"), "resumo-treino-resumo", summary { prototypeSummary() }, sizes = all),

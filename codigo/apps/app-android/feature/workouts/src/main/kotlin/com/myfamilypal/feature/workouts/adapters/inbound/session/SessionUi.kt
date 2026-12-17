@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.components.MfpSheet
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -36,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -124,41 +124,14 @@ internal fun muscleMap(primary: Set<String>, secondary: Set<String>): Map<MfpMus
     return out
 }
 
-/**
- * Bottom sheet contained in the screen (mfp-sheet--contained over mfp-scrim--contained): `bg-surface-raised`, 28 dp
- * top corners, the handle, 20 dp sides, at most 90% of the screen height; the scrim closes it.
- */
+/** The approved Sheet over the session (Material 3 sheet: it follows the finger and the system closes it). */
 @Composable
-internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val c = MfpTheme.colors
-    Box(Modifier.matchParentSize().background(c.scrim).clickable(interactionSource = rememberSource(), indication = null, onClick = onDismiss))
-    Column(
-        Modifier.align(Alignment.BottomCenter).widthIn(max = 640.dp).fillMaxWidth()
-            .layout { measurable, constraints ->
-                val max = if (constraints.hasBoundedHeight) (constraints.maxHeight * 0.9f).toInt() else constraints.maxHeight
-                val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = max))
-                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-            }
-            .background(c.bgSurfaceRaised, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-            .clickable(interactionSource = rememberSource(), indication = null) {}
-            .navigationBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp)
-            .semantics { if (title != null) paneTitle = title },
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape))
-        // mfp-sheet__header: the title and the Fechar icon button (DIV-031).
-        if (title != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
-            MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), onDismiss)
-        }
-        content()
-    }
-}
-
-@Composable
-private fun rememberSource(): MutableInteractionSource = androidx.compose.runtime.remember { MutableInteractionSource() }
+internal fun ContainedSheet(
+    title: String?,
+    onDismiss: () -> Unit,
+    actions: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), actions = actions, content = content)
 
 /** List item of the sheets (mfp-list-item in a list): bordered card with the 44 dp glyph tile, title and help. */
 @Composable

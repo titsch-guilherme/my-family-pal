@@ -17,6 +17,9 @@
     <string name="nav_goals">Objetivos</string>
     <string name="nav_nutrition">Alimentação</string>
     <string name="nav_health">Saúde</string>
+
+    <string name="shell_main_navigation">Navegação principal</string>
+
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>
     <string name="nav_menu_section">Cardápio</string>
@@ -43,4 +46,8 @@
 
     <string name="navigation_home_shortcuts_title">Atalhos no Início</string>
     <string name="navigation_home_shortcuts_limit">Até 4 atalhos</string>
+
+    <string name="sheet_discard_title">Descartar o que você mudou?</string>
+    <string name="sheet_keep_editing">Continuar editando</string>
+    <string name="sheet_discard">Descartar</string>
 </resources>
