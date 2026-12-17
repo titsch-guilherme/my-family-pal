@@ -1742,7 +1742,7 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
             cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(f.startswith(JORNADAS) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:
@@ -1797,7 +1797,11 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
         else:
             avisos.append(f"{rid}: ainda a revalidar em {', '.join(ROTULO_COMP.get(c, c) for c in sorted(comps))}, que este PR não muda")
     for c, ts in r["testes"].items():
-        bloqueios += [f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}" for t in ts if t["status"] == "falhou"]
+        for t in (t for t in ts if t["status"] == "falhou"):
+            if not com_e2e and (c, t.get("suite")) == ("web-app", "e2e"):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
+                avisos.append(f"{rid}: jornada do web falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
+            else:
+                bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
     # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
     exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
     crit_adiado = ck.get("criterios", {}).get("status") == ADIADO

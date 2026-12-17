@@ -244,6 +244,7 @@ class SuitesDoPrTest(unittest.TestCase):
             return ad.suites_do_pr({"03-a": {"suites": [s]}}, ["web-app"], {"03-a"}, {alterado}, lambda m, x: (["web sem resultado"], False), lambda m: True)
         self.assertEqual(run("codigo/apps/web-app/src/a.ts"), [])
         self.assertEqual(run("codigo/e2e-web/journeys/03-a/01-x.spec.mjs"), ["web sem resultado"])
+        self.assertEqual(run("codigo/e2e-mobile/flows/03-a/01-x.yaml"), [])
 
     def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
         """DEC-662: the E2E that does not exist yet waits for the quality gate."""
@@ -459,6 +460,16 @@ class CobrarRfTest(unittest.TestCase):
 
     def test_a_failing_test_blocks_in_any_component(self):
         testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-ios": [{"nome": "u", "status": "falhou"}]}
+        self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
+
+    def test_a_failing_web_journey_warns_in_the_code_gate_and_blocks_in_the_quality_gate(self):
+        """DEC-663: the journey opened the published app, so the PR that fixes the screen still sees it fail."""
+        testes = {"web-app": [{"nome": "t", "status": "passou"}, {"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
+        bloqueios, avisos = self.cobrar(testes=testes)
+        self.assertEqual(bloqueios, [])
+        self.assertIn("07 x", avisos[0])
+        self.assertEqual(len(self.cobrar(com_e2e=True, testes=testes)[0]), 1)
+        testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-android": [{"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
