@@ -57,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Criar convite de vínculo | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Criar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Criar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Criar convite de vínculo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Aceitar convite de vínculo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-014.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Aceitar convite de vínculo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Aceitar convite de vínculo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
@@ -79,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `13f7c07c9` | Local macOS: Vitest (web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR do convite de vínculo vencido (branch `claude/project-thread-n2oaao`); web-app family 156, Android 1779, iOS Family 171 e snapshots 115; nenhuma falha |
 | E6 | 2026-12-17 | `c788aa7dd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | PR titsch-guilherme/my-family-pal#267, depois da revisão (DEC-483); serviço 166 command-side + 91 query-side, web-app family 156, Android 1779, iOS Family 171 e snapshots 115; nenhuma falha |
 | E7 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
+| E8 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 
 ## 3. RNF verificados junto
 

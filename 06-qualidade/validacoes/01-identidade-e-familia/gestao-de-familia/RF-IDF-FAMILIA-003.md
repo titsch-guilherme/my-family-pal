@@ -56,6 +56,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sem permissão | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Sem permissão | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Sem permissão | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Sem permissão | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E9 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-14 | `1cef4d23` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#114: suítes web e serviço do módulo 01 depois da rodada r21 do protótipo (Família carregando): web-app family 127, account 17, shell 71, ui-web 49, web-auth 19, landing 163, command-side 107, query-side 58; suítes nativas reexecutadas na recaptura |
 | E7 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, web, depois da mudança do Sheet e do ActionDock |
 | E8 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
+| E9 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 
 ## 3. RNF verificados junto
 
