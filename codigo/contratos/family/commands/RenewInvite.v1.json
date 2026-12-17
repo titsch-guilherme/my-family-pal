@@ -2,13 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/commands/RenewInvite.v1.json",
   "title": "RenewInvite",
-  "description": "Gera um novo convite para um pendente com convite expirado.",
+  "description": "Gera um novo convite para um pendente com convite expirado. Publica também EVT-InviteExpired, quando o convite anterior já venceu.",
   "x-contract": {
     "id": "CMD-RenewInvite",
     "service": "family",
     "route": "POST /api/family/v1/commands/RenewInvite",
     "authorization": "admin (join); guardian (link, qualquer adulto ativo, DIV-015)",
     "events": [
+      "EVT-InviteExpired",
       "EVT-InviteCreated"
     ],
     "requirements": [
