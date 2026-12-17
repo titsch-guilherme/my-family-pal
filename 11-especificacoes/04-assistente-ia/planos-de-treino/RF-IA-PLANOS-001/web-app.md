@@ -7,7 +7,7 @@ rf: RF-IA-PLANOS-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 418263a20afd9f18
+base: 09a9bfa6a2182a6b
 atualizado: 2026-12-17
 ---
 
@@ -275,7 +275,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-PLANOS-007` | `67ac919349b15a7b` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Tela | `assistente-ia/Assistente` | `0bc9a1af310e1def` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -320,3 +320,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (ea72f65b→0c20c35c) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c) |

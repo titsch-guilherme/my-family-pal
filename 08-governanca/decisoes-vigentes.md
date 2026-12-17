@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (200)
+## Decisões de implementação perenes (201)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -189,9 +189,6 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-473 | Convite lido logo depois de criado: o cliente relê antes de dizer que não está disponível. | `web-networking` (`readUntilProjected`), `landing-page`, `web-app` (família), `app-android` e `app-ios`… |
 | DEC-475 | Decisões arquivadas que a auditoria ainda usava. | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/config.json`;… |
 | DEC-476 | Dois portões, com as respostas do responsável (ADR-0077). | ADR-0077; `06-qualidade/estrategia-de-testes`; `AGENTS.md`, seção 7 |
-| DEC-478 | No portão por PR, módulo sem RF tocado não bloqueia: só gera aviso. | `auditoria_dev.py gate`; DEC-472; ADR-0077 |
-| DEC-480 | No portão por PR, usar o mesmo componente não torna tocado o RF de outro módulo. | `auditoria_dev.py gate`; DEC-472; DEC-478; ADR-0044; ADR-0077 |
-| DEC-481 | A dívida antiga do RF tocado bloqueia o PR, e a thread responsável pelo PR resolve o bloqueio | ADR-0077, item 9; `auditoria_dev.py gate`; DEC-476, DEC-480 |
 | DEC-482 | Caso que o E2E não alcança passa para outra camada na tabela de casos de teste. | `revisoes/2026-12-17-portoes-e-casos-sem-e2e`; `cobertura-e2e.json` dos módulos 00 e 01; DEC-476 |
 | DEC-483 | A lista de convites pendentes devolve só o convite mais recente de cada pendente. | `query-side/src/application/queries.ts` do serviço de identidade e família; RN-IDF-CONVITE-009, RN-IDF-CONVITE-012;… |
 | DEC-485 | Android: a Saúde lê os registros de cada membro numa consulta só. Abrir Saúde ou Medidas no Android fazia, por membro visível, `ListGoals`, `ListBodyAssessments` e um… | `codigo/apps/app-android/feature/goals/src/main/kotlin/com/myfamilypal/feature/goals/adapters/outbound/HttpHealthGateway… |
@@ -204,6 +201,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-531 | Android: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no web do PR 228. (1) Objetivos: o `HealthUseCases` vira um só no app (`@Singleton`) e guarda o… | `codigo/apps/app-android` (`:core:designsystem`, `:feature:family`, `:feature:goals`, `:feature:workouts`) |
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
+| DEC-566 | Pular um exercício vale só para o dia. | Serviço de saúde, `CMD-FinishWorkoutSession`; `RF-SAU-EXECUCAO-008`; `RN-SAU-EXECUCAO-006` |
 | DEC-570 | Teclado e folhas: duas regras. (1) Com o teclado aberto, o painel de descanso vira uma linha com o tempo e "Pular", acima de "Registrar série". (2) Fechar uma folha com algo… | `RN-APP-TELA-003`, `RN-APP-TELA-006`; APP-P-11, APP-P-12 |
 | DEC-572 | O app segue o tema do sistema por padrão, e o membro pode mudar | `RNF-USAB-003`; ADR-0079; `BL-IDF-TEMA-01`; APP-P-14 |
 | DEC-573 | O estado `padrao` do protótipo NavegacaoPrincipal fica sem selo; | NavegacaoPrincipal; roteiro de captura do 00; APP-P-16 |
@@ -216,8 +214,11 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
+| DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
+| DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
+| DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
 
-## Decisões de implementação temporárias abertas (50)
+## Decisões de implementação temporárias abertas (51)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -265,6 +266,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-562 | etapa A do módulo 03 fechada | Exceção à DEC-523 para seis defeitos do treino achados na revisão do PR 251. |
 | DEC-563 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR 255, dos seis defeitos do treino (DEC-562). |
 | DEC-564 | etapa B do módulo 03 fechada | Como a etapa B do módulo 03 entra enquanto o responsável está fora (itens 13 a 18 da lista). |
+| DEC-567 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 263 (serviço da pausa e da carga com duas casas). |
 | DEC-571 | ADR-0079 aprovado | Tema escuro mais claro: vale a opção B |
 | DEC-574 | ADR-0080 aprovado | Logo sem o F: opção A |
 | DEC-576 | PR 256 mergeado | Exceção à DEC-523 para o PR 256, teclado e folhas no web. |
@@ -274,7 +276,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 
-## ADRs aprovados e propostos (76)
+## ADRs aprovados e propostos (77)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -356,3 +358,4 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família](../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md) | aprovado |
 | [ADR-0079 — Tema escuro mais claro](../03-arquitetura/01-sistema/02-decisoes-adr/0079-paleta-do-tema-escuro-mais-clara.md) | aprovado |
 | [ADR-0080 — Logo sem a letra, com versão clara e escura](../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) | aprovado |
+| [ADR-0081 — Portões de código e de qualidade por capacidade](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md) | aprovado |

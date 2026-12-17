@@ -78,8 +78,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E8 | passou |
 | C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C05 Abrir o treino sem iniciar |  |  |  |  |  |  |
-| C06 Tocar num exercício com o treino em andamento |  |  |  |  |  |  |
+| C05 Abrir o treino sem iniciar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C05 Abrir o treino sem iniciar | web |  |  |  |  |  |
+| C05 Abrir o treino sem iniciar | ios |  |  |  |  |  |
+| C05 Abrir o treino sem iniciar | and |  |  |  |  |  |
+| C06 Tocar num exercício com o treino em andamento | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Tocar num exercício com o treino em andamento | web |  |  |  |  |  |
+| C06 Tocar num exercício com o treino em andamento | ios |  |  |  |  |  |
+| C06 Tocar num exercício com o treino em andamento | and |  |  |  |  |  |
 
 ## 2. Execuções
 

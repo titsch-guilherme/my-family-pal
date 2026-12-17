@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: bc7e303f38bde655
+base: 70bcfe400ba3b050
 atualizado: 2026-12-17
 ---
 
@@ -94,7 +94,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
 | Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
 | RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -110,3 +110,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Deslizar entre exercícios` (novo); Cenário `Exercício com registro e não concluído` (novo); Cenário `Mudar o superset na sessão` (novo); Cenário `Pular exercício` (8e6bf54a→a52fe29a); Cenário `Ver o detalhe do exercício` (novo); RF `RF-SAU-EXECUCAO-005` (bba4fbf0→915f8b12); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089) |

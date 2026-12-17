@@ -17,7 +17,7 @@ Requisito: [RF-SAU-TREINO-007](../../../../01-requisitos-funcionais/03-saude-e-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | bloqueada |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | bloqueada |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |

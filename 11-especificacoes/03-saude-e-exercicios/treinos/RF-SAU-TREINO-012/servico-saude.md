@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-012-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-012
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 3ff30c9ded54c2ec
-atualizado: 2026-12-12
+base: bfb42f8afb8d6886
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-012 · servico-saude — Reordenar exercícios do treino
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Superset se move junto` | `e2332c8ecfb9065f` |
 | RN | `RN-SAU-TREINO-012` | `2b0e133143ce5d85` |
 | RN | `RN-SAU-TREINO-013` | `ba043842cff6ea22` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |

@@ -141,69 +141,129 @@ class CaptureScriptChargeTest(unittest.TestCase):
 
 
 class EstadoDoModuloTest(unittest.TestCase):
-    """Sem RF tocado, só bloqueia o que o próprio PR muda no módulo; a dívida de antes vira aviso (DEC-478)."""
+    """The package and the config belong to the module: only what the PR changes, or what is of its RFs and screens, blocks."""
 
-    def estado(self, tocados=(), mudou_config=False, do_pr=()):
-        return ad.estado_do_modulo("04-x", ["config.json: erro"], ["TELA:A", "TEXTO:a.b"], list(tocados), mudou_config, set(do_pr))
+    CONFIG = ["config.json `adiamentos` (RF-X-A-001): falta gatilho"]
+    PACOTE = ["TELA:Lista", "TELA:Lista-Detalhe", "TEXTO:a.b"]
+
+    def estado(self, escopo=(), mudou_config=False, do_pr=(), inteiro=False):
+        return ad.estado_do_modulo("04-x", self.CONFIG, self.PACOTE, set(escopo), mudou_config, set(do_pr), inteiro)
 
     def test_debt_older_than_the_pr_is_only_a_warning(self):
         bloqueios, avisos = self.estado()
         self.assertEqual(bloqueios, [])
-        self.assertEqual(len(avisos), 3)
+        self.assertEqual(len(avisos), 4)
 
     def test_a_stamped_item_changed_by_the_pr_blocks_and_the_others_warn(self):
         bloqueios, avisos = self.estado(do_pr=["TEXTO:a.b"])
         self.assertEqual(len(bloqueios), 1)
         self.assertIn("TEXTO:a.b", bloqueios[0])
-        self.assertEqual(len(avisos), 2)
+        self.assertEqual(len(avisos), 3)
 
-    def test_with_a_touched_rf_everything_blocks(self):
-        bloqueios, avisos = self.estado(tocados=["RF-X-Y-001"])
-        self.assertEqual(len(bloqueios), 3)
-        self.assertEqual(avisos, [])
+    def test_a_screen_of_the_touched_rf_blocks_and_one_with_a_similar_name_does_not(self):
+        bloqueios, _ = self.estado(escopo=["Lista"])
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("TELA:Lista mudou", bloqueios[0])
 
-    def test_a_config_changed_by_the_pr_blocks(self):
-        self.assertEqual(self.estado(mudou_config=True)[0], ["config.json: erro"])
+    def test_the_config_blocks_when_the_pr_changes_it_or_it_names_the_rf(self):
+        self.assertEqual(self.estado(mudou_config=True)[0], self.CONFIG)
+        self.assertEqual(self.estado(escopo=["RF-X-A-001"])[0], self.CONFIG)
+        self.assertEqual(self.estado(escopo=["RF-X-A-002"])[0], [])
 
-
-class RfsPeloComponenteTest(unittest.TestCase):
-    """DEC-480 covers the shared apps only: a change in a service still touches the RFs that use it."""
-
-    RFS = [{"id": "RF-X-A-001", "componentes": ["servico-x", "web-app"]}, {"id": "RF-X-A-002", "componentes": ["web-app"]}]
-
-    def test_a_shared_app_makes_neighbours(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["web-app"]), ([], ["RF-X-A-001", "RF-X-A-002"]))
-
-    def test_a_service_touches_the_rfs_that_use_it(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["servico-x", "web-app"]), (["RF-X-A-001"], []))
-
-    def test_a_component_the_module_does_not_use_changes_nothing(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["app-ios"]), ([], []))
+    def test_the_quality_gate_also_blocks_what_has_no_owner(self):
+        bloqueios, _ = self.estado(inteiro=True)
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("TEXTO:a.b", bloqueios[0])
 
 
-class DividaDoComponenteTest(unittest.TestCase):
-    """DEC-480: sharing a component with the PR only warns; a failing test still blocks."""
+class SuitesDoPrTest(unittest.TestCase):
+    WEB, E2E = "codigo/apps/web-app", "codigo/e2e-mobile"
 
-    COBRADOS = ["suíte web-app/goals: resultado velho (gerado em abc; a pasta mudou depois)",
-                "suíte web-app/ui: 2 teste(s) falhando",
-                "RF-X-A-001: falta captura `a` (Web)", "RF-X-A-001: falta captura `b` (Web)", "RF-X-A-002: falta captura `c` (Web)"]
+    def suites(self, estados, tocados=(), alterados=("codigo/apps/web-app/src/a.ts",), afetados=("web-app",),
+               com_jornada=lambda m: True):
+        """`estados`: {(module, suite): (problems, failed)}; a suite named `maestro` lives in the journeys folder."""
+        cfgs = {}
+        for mod, nome in estados:
+            comp, pasta = ("app-ios", self.E2E) if nome == "maestro" else ("web-app", self.WEB)
+            cfgs.setdefault(mod, {"suites": []})["suites"].append({"componente": comp, "nome": nome, "pasta": pasta})
+        return ad.suites_do_pr(cfgs, list(afetados), set(tocados), set(alterados), lambda m, s: estados[(m, s["nome"])], com_jornada)
 
-    def divida(self, falhas):
-        return ad.divida_do_componente("04-x", self.COBRADOS, falhas, ["RF-X-A-001", "RF-X-A-002"], ["web-app"])
+    def test_the_module_of_the_touched_rf_owes_every_suite_of_the_component(self):
+        e = {("03-a", "ui"): (["03 ui velha"], False), ("03-a", "app"): ([], False), ("01-b", "ui"): (["01 ui velha"], False)}
+        self.assertEqual(self.suites(e, tocados=["03-a"]), ["03 ui velha"])
 
-    def test_what_was_already_missing_only_warns(self):
-        bloqueios, avisos = self.divida([])
+    def test_a_failing_test_of_another_module_blocks(self):
+        e = {("03-a", "ui"): ([], False), ("01-b", "ui"): (["01 ui: 1 teste(s) falhando"], True)}
+        self.assertEqual(self.suites(e, tocados=["03-a"]), ["01 ui: 1 teste(s) falhando"])
+
+    def test_without_touched_rf_one_current_result_of_the_folder_is_enough(self):
+        e = {("03-a", "ui"): (["velha"], False), ("01-b", "ui"): ([], False)}
+        self.assertEqual(self.suites(e), [])
+        e[("01-b", "ui")] = (["sem resultado"], False)
+        self.assertEqual(len(self.suites(e)), 1)
+
+    def test_a_changed_journey_asks_for_the_suite_of_its_module_only(self):
+        e = {("01-b", "maestro"): (["01 maestro velha"], False), ("03-a", "maestro"): (["03 maestro velha"], False)}
+        self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/01-b/x.yaml"], afetados=[]), ["01 maestro velha"])
+        self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/b/x.yaml"], afetados=[]), ["01 maestro velha"])
+
+    def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
+        """DEC-662: the E2E that does not exist yet waits for the quality gate."""
+        e = {("02-c", "maestro"): (["02 maestro sem resultado"], False)}
+        self.assertEqual(self.suites(e, tocados=["02-c"], afetados=["app-ios"]), ["02 maestro sem resultado"])
+        self.assertEqual(self.suites(e, tocados=["02-c"], afetados=["app-ios"], com_jornada=lambda m: False), [])
+
+    def test_the_journeys_folder_says_if_the_module_has_one(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta):
+            for nome in ("01-b", "c"):
+                Path(pasta, self.E2E, "flows", nome).mkdir(parents=True)
+                Path(pasta, self.E2E, "flows", nome, "x.yaml").touch()
+            Path(pasta, self.E2E, "flows", "04-d").mkdir()
+            self.assertEqual([ad.tem_jornada(m) for m in ("01-b", "02-c", "03-a", "04-d")], [True, True, False, False])
+
+
+class CobrarRfTest(unittest.TestCase):
+    """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
+
+    RID = "RF-X-A-001"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def cobrar(self, com_e2e=False, afetados=("web-app",), **rf):
+        base = {"id": self.RID, "componentes": ["web-app", "app-ios"], "plataformas_ui": ["web", "ios"], "a_revalidar": None,
+                "testes": {"web-app": [{"nome": "t", "status": "passou"}]}, "sem_linha": [], "cenarios": [], "casos_faltas": [],
+                "checks": [{"chave": k, "status": ad.OK, "detalhe": "base mudou"} for k in ("registro", "base", "criterios", "execucao", "casos")]}
+        d = {"modulo": "04-x", "aderencia": {"comparacoes": [], "limiar": 0.95}, "roteiro": [], "capturas": []}
+        return ad.cobrar_rf({**base, **rf}, d, list(afetados), {"web"}, com_e2e)
+
+    def test_a_proved_rf_owes_nothing(self):
+        self.assertEqual(self.cobrar(), ([], []))
+
+    def test_a_component_the_pr_does_not_change_is_not_charged(self):
+        self.assertEqual(len(self.cobrar(afetados=["web-app", "app-ios"])[0]), 1)
+
+    def test_a_case_without_journey_warns_in_the_code_gate_and_blocks_in_the_quality_gate(self):
+        faltas = [{"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "e2e"},
+                  {"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "unitário"}]
+        bloqueios, avisos = self.cobrar(casos_faltas=faltas)
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("1 caso(s) E2E sem jornada", avisos[0])
+        self.assertEqual(len(self.cobrar(com_e2e=True, casos_faltas=faltas)[0]), 2)
+
+    def test_the_revalidation_is_charged_only_in_the_changed_component(self):
+        self.assertIn("revalidar --componentes", self.cobrar(a_revalidar=["web-app"])[0][0])
+        bloqueios, avisos = self.cobrar(a_revalidar=["app-ios"])
         self.assertEqual(bloqueios, [])
-        self.assertIn("5 pendência(s) nos 2 RF(s)", avisos[1])
-        self.assertIn("RF-X-A-001 2, RF-X-A-002 1", avisos[1])
+        self.assertIn("ainda a revalidar em", avisos[0])
 
-    def test_a_failing_test_blocks(self):
-        bloqueios, avisos = self.divida([self.COBRADOS[1]])
-        self.assertEqual(bloqueios, [self.COBRADOS[1]])
-        self.assertIn("4 pendência(s)", avisos[1])
+    def test_a_record_that_does_not_name_the_component_is_charged_everywhere(self):
+        self.assertEqual(len(self.cobrar(a_revalidar=[])[0]), 1)
 
-    def test_the_author_is_told_to_cite_the_rf_when_the_change_is_of_the_module(self):
-        self.assertIn("cite o RF", self.divida([])[1][0])
+    def test_a_failing_test_blocks_in_any_component(self):
+        testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-ios": [{"nome": "u", "status": "falhou"}]}
+        self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
 class ItensMudadosPeloPrTest(unittest.TestCase):
@@ -230,41 +290,77 @@ class ItensMudadosPeloPrTest(unittest.TestCase):
             self.assertEqual(self.mudados([f"{ad.pasta_mod('04-x')}/{f}"]), set(self.ITENS))
 
 
-class RfsCitadosTest(unittest.TestCase):
-    """Only the rows regenerated by `validacao.py indice --matriz` stop counting as touched by the pull request."""
+class RfsDoCodigoTest(unittest.TestCase):
+    """The PR works on the RFs its own code and tests cite, on added or removed lines (ADR-0081)."""
 
-    MATRIZ = "06-qualidade/rastreabilidade/README.md"
-    INDICE = "06-qualidade/validacoes/01-identidade-e-familia/README.md"
+    def diff(self, arquivo, *linhas, antes=None, depois=None):
+        return "\n".join([f"diff --git a/{arquivo} b/{arquivo}", f"--- {antes or 'a/' + arquivo}", f"+++ {depois or 'b/' + arquivo}",
+                          "@@ -1 +1 @@", *linhas])
 
-    def diff(self, arquivo, *linhas):
-        return "\n".join([f"diff --git a/{arquivo} b/{arquivo}", f"--- a/{arquivo}", f"+++ b/{arquivo}", "@@ -1 +1 @@",
-                          *linhas])
+    def test_added_and_removed_lines_count(self):
+        d = self.diff("codigo/a.ts", f"+// {RF_A}", f"-// {RF_B}", " // RF-IDF-EXEMPLO-001")
+        self.assertEqual(ad.rfs_do_codigo(d, set()), {RF_A, RF_B})
 
-    def test_regenerated_module_index_row_does_not_count(self):
-        d = self.diff(self.INDICE, f"-| {RF_A} | Title | automatizado |", f"+| {RF_A} | Title | automatizado, revalidar |")
-        self.assertEqual(ad.rfs_citados(d), set())
-
-    def test_matrix_row_with_only_the_test_column_changed_does_not_count(self):
-        d = self.diff(self.MATRIZ, f"-| {RF_A} | Title | and | AUT 1/1 |", f"+| {RF_A} | Title | and | AUT 1/1 revalidar |")
-        self.assertEqual(ad.rfs_citados(d), set())
-
-    def test_matrix_row_with_another_column_changed_counts(self):
-        d = self.diff(self.MATRIZ, f"-| {RF_A} | Title | and | AUT 1/1 |", f"+| {RF_A} | Title | and, web | AUT 1/1 |")
-        self.assertEqual(ad.rfs_citados(d), {RF_A})
-
-    def test_new_matrix_row_counts(self):
-        self.assertEqual(ad.rfs_citados(self.diff(self.MATRIZ, f"+| {RF_A} | Title | and | |")), {RF_A})
-
-    def test_every_other_file_counts(self):
-        for arquivo in ("06-qualidade/validacoes/01-identidade-e-familia/sobre-o-app/record.md", "codigo/apps/web-app/a.test.ts",
-                        "05-design/telas/3-aprovado/x/README.md", "codigo/contratos/family/commands/X.v1.json",
-                        "06-qualidade/validacoes/README.md"):
+    def test_documents_logs_journeys_and_generated_files_do_not_count(self):
+        for arquivo in ("06-qualidade/validacoes/01-x/README.md", "11-especificacoes/app-ios/x.md", "codigo/apps/web-app/README.md",
+                        "08-governanca/revisoes-de-pr/log.md", "codigo/e2e-mobile/flows/01-x/login.yaml", "codigo/e2e-web/journeys/a.ts",
+                        "codigo/gerado.ts"):
             with self.subTest(arquivo):
-                self.assertEqual(ad.rfs_citados(self.diff(arquivo, f"+text {RF_B}")), {RF_B})
+                self.assertEqual(ad.rfs_do_codigo(self.diff(arquivo, f"+{RF_A}"), {"codigo/gerado.ts"}), set())
 
-    def test_file_after_the_index_still_counts_and_removed_lines_do_not(self):
-        d = self.diff(self.INDICE, f"+| {RF_A} |") + "\n" + self.diff("codigo/a.ts", f"+// {RF_B}", "-// RF-IDF-EXEMPLO-001")
-        self.assertEqual(ad.rfs_citados(d), {RF_B})
+    def test_a_log_before_and_after_a_code_file_does_not_leak_into_it(self):
+        log = self.diff("08-governanca/log.md", f"+{RF_A}")
+        self.assertEqual(ad.rfs_do_codigo("\n".join([log, self.diff("codigo/a.ts", f"+{RF_B}"), log]), set()), {RF_B})
+
+    def test_a_deleted_test_counts(self):
+        self.assertEqual(ad.rfs_do_codigo(self.diff("codigo/a.test.ts", f"-{RF_A}", depois="/dev/null"), set()), {RF_A})
+
+    def test_a_removed_line_that_looks_like_a_header_is_content(self):
+        d = self.diff("codigo/a.sql", f"--- {RF_A}", f"+{RF_B}")
+        self.assertEqual(ad.rfs_do_codigo(d, set()), {RF_A, RF_B})
+
+
+class ArquivoGeradoTest(unittest.TestCase):
+    def test_only_a_header_written_by_the_generator_marks_the_file(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta):
+            for texto, gerado in (("// GERADO por x.py a partir de y.json\n", True), ("<?xml version='1.0'?>\n<!-- GENERATED by x.ts -->\n", True),
+                                  ('{\n  "$comment": "GERADO por x.mjs"\n}\n', True), ("/**\n * @generated\n */\n", True),
+                                  (f"// About ({RF_A}).\n// Everything comes with the app (license lists generated by the builds).\n", False),
+                                  ("// Pure lookups; the data is generated from the artifact.\n", False)):
+                with self.subTest(texto):
+                    Path(pasta, "a.ts").write_text(texto, encoding="utf-8")
+                    self.assertEqual(ad.arquivo_gerado("a.ts", "HEAD"), gerado)
+
+
+class FaltaDeclararTest(unittest.TestCase):
+    MAPA = {RF_A: "01-x/sobre"}
+
+    def falta(self, produto=("codigo/apps/a.ts",), tocados=(), declaradas=(), compartilhado=False):
+        return ad.falta_declarar(list(produto), set(tocados), list(declaradas), compartilhado, self.MAPA)
+
+    def test_product_code_without_capability_blocks(self):
+        self.assertEqual(len(self.falta()), 1)
+
+    def test_documents_only_shared_or_found_capability_pass(self):
+        self.assertEqual(self.falta(produto=()), [])
+        self.assertEqual(self.falta(compartilhado=True), [])
+        self.assertEqual(self.falta(tocados=[RF_A]), [])
+
+    def test_a_declared_capability_needs_its_rf(self):
+        self.assertIn("01/sobre", self.falta(declaradas=["01-x/sobre"])[0])
+        self.assertEqual(self.falta(tocados=[RF_A], declaradas=["01-x/sobre"]), [])
+
+
+class PortaoTest(unittest.TestCase):
+    def test_the_pr_gate_refuses_the_old_module_argument_and_names_the_new_command(self):
+        with self.assertRaises(SystemExit) as e:
+            ad.portao_de_codigo(SimpleNamespace(alvo="03"))
+        self.assertIn("gate 03 --fechamento", str(e.exception))
+
+    def test_every_rf_has_one_capability(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.assertEqual(ad.mapa_de_capacidades()["RF-SAU-EXECUCAO-002"], "03-saude-e-exercicios/execucao-de-treino")
 
 
 class TestesExecutarTest(unittest.TestCase):

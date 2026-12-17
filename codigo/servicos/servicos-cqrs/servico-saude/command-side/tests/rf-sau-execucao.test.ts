@@ -190,6 +190,15 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
   });
 });
 
+describe('RF-SAU-EXECUCAO-002 Precisão da carga', () => {
+  it('[RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 23.75 });
+    expect(h.doc<Session>('SESSION', 'S-1')?.exercises[0]?.sets[0]?.loadKg).toBe(23.75);
+  });
+});
+
 describe('RF-SAU-EXECUCAO-003 Séries a mais ou a menos na sessão', () => {
   it('[RF-SAU-EXECUCAO-003] C01 Acrescentar série', async () => {
     const h = await makeHarness();
@@ -428,6 +437,120 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     expect(workout.exercises[0]?.sets).toEqual([{ reps: 12 }, { reps: 12 }, { reps: 12 }]);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o exercício pulado continua no treino', async () => {
+    const h = await makeHarness();
+    const a = await pull1(h);
+    const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+    await start(h, a);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    const exercises = asInput(h.doc<Session>('SESSION', 'S-1') as Session);
+    exercises[0] = { ...exercises[0]!, restSeconds: 45 };
+    exercises[1] = { ...exercises[1]!, skipped: true };
+    await draft(h, exercises);
+    await finishStored(h, 'S-1', { updateWorkout: true });
+    const after = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+    // Skipping is only for today (DEC-566): the other change, the new rest, goes to the workout.
+    expect(after.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.row, EX.pullUp]);
+    expect(after[0]!.restSeconds).toBe(45);
+    expect(after[1]).toEqual(before[1]);
+  });
+
+  describe('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: pular vale só para o dia (DEC-566)', () => {
+    /** Saves "Puxar 1" (pullover, row, pull-up) with the session the edit returns; what the workout has after it. */
+    const after = async (edit: (own: ReturnType<typeof asInput>) => object[]) => {
+      const h = await makeHarness();
+      const a = await pull1(h);
+      const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      await start(h, a);
+      await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+      await draft(h, edit(asInput(h.doc<Session>('SESSION', 'S-1') as Session)));
+      await finishStored(h, 'S-1', { updateWorkout: true });
+      const exercises = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      return { before, exercises, ids: exercises.map((e) => e.exerciseId) };
+    };
+    const sets = [{ setIndex: 0, reps: 10 }];
+    const own = [EX.pullover, EX.row, EX.pullUp];
+
+    it('[RF-SAU-EXECUCAO-008] C02 o adicionado hoje e pulado não entra', async () => {
+      expect((await after(([a, b, c]) => [a!, b!, { exerciseId: EX.squat, sets, skipped: true }, c!])).ids).toEqual(own);
+      expect((await after(([a, b, c]) => [a!, b!, c!, { exerciseId: EX.squat, sets, skipped: true }])).ids).toEqual(own);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 o adicionado hoje e feito entra', async () => {
+      expect((await after(([a, b, c]) => [a!, b!, { exerciseId: EX.squat, sets }, c!])).ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 o trocado hoje e pulado devolve o lugar ao exercício do treino', async () => {
+      const { before, exercises } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, restSeconds: 15, skipped: true }, c!]);
+      expect(exercises[1]).toEqual(before[1]);
+      expect(exercises).toHaveLength(3);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 trocados lado a lado: só o pulado volta', async () => {
+      const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets }, { ...c!, exerciseId: EX.squat, sets, skipped: true }]);
+      expect(ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado, com um adicionado ao lado: o treino não perde o exercício', async () => {
+      const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true }, { exerciseId: EX.squat, sets }, c!]);
+      expect(ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+  });
+
+  describe('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o pulado no que o Android e o iPhone enviam, só as séries feitas (DEC-566)', () => {
+    /** Saves "Puxar 1" in one command, as the apps do: no draft in the service and only the sets done. */
+    const after = async (row: object, extra: object = {}) => {
+      const h = await makeHarness();
+      const a = await pull1(h);
+      const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      const completedAt = START.toISOString();
+      const all = (e: (typeof before)[number], loadKg?: number) => e.sets.map((s, setIndex) => ({ setIndex, reps: s.reps ?? 8, ...(loadKg ? { loadKg } : {}), completedAt }));
+      const [pullover, own, pullUp] = before;
+      await h.ok(PEOPLE.guilherme, 'FinishWorkoutSession', {
+        memberId: 'guilherme', sessionId: 'S-APP', workoutId: a, startedAt: completedAt, finishedAt: completedAt, updateWorkout: true, ...extra,
+        exercises: [
+          { exerciseId: EX.pullover, sets: all(pullover!, 14), restSeconds: pullover!.restSeconds },
+          { exerciseId: EX.row, restSeconds: own!.restSeconds, skipped: true, ...row },
+          { exerciseId: EX.pullUp, sets: all(pullUp!), restSeconds: pullUp!.restSeconds },
+        ],
+      });
+      return { before, exercises: (h.doc<Workout>('WORKOUT', a) as Workout).exercises };
+    };
+    const done = { setIndex: 0, reps: 9, loadKg: 42.5, completedAt: START.toISOString() };
+
+    it('[RF-SAU-EXECUCAO-008] C02 pulado sem nenhuma série feita: continua no treino como era', async () => {
+      const { before, exercises } = await after({ sets: [] });
+      expect(exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.row, EX.pullUp]);
+      expect(exercises[1]).toEqual(before[1]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 pulado com 1 de 2 séries feitas: continua com as duas, e só a feita leva a carga de hoje', async () => {
+      const { before, exercises } = await after({ sets: [done] });
+      expect(before[1]!.sets).toHaveLength(2);
+      expect(exercises[1]).toEqual(before[1]);
+      const loads = await after({ sets: [done] }, { useTodayLoadsAsTargets: true });
+      expect(loads.exercises[1]!.sets).toEqual([{ ...before[1]!.sets[0], loadKg: 42.5 }, before[1]!.sets[1]]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 trocado hoje e pulado sem série feita: volta o exercício do treino', async () => {
+      const { before, exercises } = await after({ exerciseId: EX.oneArmRow, sets: [] });
+      expect(exercises).toHaveLength(3);
+      expect(exercises[1]).toEqual(before[1]);
+    });
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {
+    const h = await makeHarness();
+    await start(h, null);
+    const completedAt = START.toISOString();
+    await draft(h, [
+      { exerciseId: EX.row, sets: [{ setIndex: 0, reps: 10, loadKg: 40, completedAt }] },
+      { exerciseId: EX.pullUp, sets: [{ setIndex: 0, reps: 8 }], skipped: true },
+    ]);
+    const { createdWorkoutId } = await finishStored(h, 'S-1', { saveAsNewWorkoutName: 'Costas' });
+    expect((h.doc<Workout>('WORKOUT', createdWorkoutId!) as Workout).exercises.map((e) => e.exerciseId)).toEqual([EX.row]);
+  });
+
   it('[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo', async () => {
     const h = await makeHarness();
     const a = await pull1(h);
@@ -571,5 +694,71 @@ describe('RF-SAU-EXECUCAO-010 Quem executa', () => {
     await start(h, null, 'S-M', 'marina', PEOPLE.marina);
     expect(h.doc<Session>('SESSION', 'S-G')?.status).toBe('in_progress');
     expect(h.doc<Session>('SESSION', 'S-M')?.status).toBe('in_progress');
+  });
+});
+
+describe('RF-SAU-EXECUCAO-011 Pausar e retomar o treino', () => {
+  const T0 = START.getTime();
+  const at = (h: Harness, min: number) => { h.clock.current = new Date(T0 + minutes(min)); };
+
+  it('[RF-SAU-EXECUCAO-011] C01 Pausar o treino', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    const pausedAt = new Date(T0 + minutes(32)).toISOString();
+    at(h, 32);
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 60, pausedAt });
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds: 60, pausedAt });
+    // An app build without the pause does not erase it.
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session));
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds: 60, pausedAt });
+  });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: registrar uma série retoma e a pausa sai da duração', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    at(h, 32);
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt: h.clock.current.toISOString() });
+    at(h, 42);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds: 600, pausedAt: null });
+    // finishStored saves one minute later: 43 minutes since the start, 10 of them paused.
+    expect((await finishStored(h)).durationMinutes).toBe(33);
+  });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: salvar com o treino em pausa, e com o total enviado pelo aparelho', async () => {
+    for (const [extra, expected] of [[{}, 32], [{ pausedSeconds: 1200 }, 23]] as const) {
+      const h = await makeHarness();
+      await start(h, await pull1(h));
+      await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+      at(h, 32);
+      await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt: h.clock.current.toISOString() });
+      at(h, 42);
+      expect((await finishStored(h, 'S-1', extra)).durationMinutes).toBe(expected);
+    }
+  });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: pausa de mais de um dia é aceita no rascunho e ao salvar', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    at(h, 32);
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt: h.clock.current.toISOString() });
+    at(h, 32 + 30 * 60);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    const pausedSeconds = 30 * 3600;
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds, pausedAt: null });
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds, pausedAt: null });
+    expect((await finishStored(h, 'S-1', { pausedSeconds })).durationMinutes).toBe(33);
+  });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: corrigir uma série já feita não retoma', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    at(h, 32);
+    const pausedAt = h.clock.current.toISOString();
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt });
+    at(h, 42);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 14 });
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds: 0, pausedAt });
   });
 });
