@@ -8,8 +8,8 @@
   "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, thread do E2E, 2026-12-17 01:28:49 UTC: \"revisao de Portões e casos sem E2E aprovada\"",
   "itens": {
     "PERGUNTA:D1": {
-      "decisao": "pendente",
-      "feedback": "Escolha entre duas opções: a aprovação da rodada não diz qual. Opção seguida por recomendação na DEC-481, a revisar.",
+      "decisao": "respondida",
+      "feedback": "Guilherme, conversa do projeto, 2026-12-17 02:11:22 UTC: \"por regra bloqueia e a thread responsavel pelo PR deve resolver o bloqueio\". Registrada na DEC-481.",
       "hash": "184a776b11b1ad5f",
       "tipo": "pergunta",
       "id": "D1",

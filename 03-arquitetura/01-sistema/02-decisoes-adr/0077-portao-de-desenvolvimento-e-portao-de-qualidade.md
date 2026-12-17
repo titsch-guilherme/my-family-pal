@@ -8,7 +8,7 @@ atualizado: 2026-12-17
 
 # ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito
 
-O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"); o efeito da dívida antiga do RF tocado, pergunta D1 da rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json), foi decidido na ausência dele e espera a revisão dele (`DEC-481`). Ele aprovou a rodada em 2026-12-17, em palavras ("revisao de Portões e casos sem E2E aprovada"), sem dizer qual das duas opções da D1 escolhe. A separação dos dois portões na ferramenta ainda não foi implementada; até lá vale o `gate` atual.
+O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"), aprovou a rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json) ("revisao de Portões e casos sem E2E aprovada") e respondeu à pergunta D1 dela: a dívida antiga do RF tocado bloqueia o PR (`DEC-481`). A separação dos dois portões na ferramenta ainda não foi implementada; até lá vale o `gate` atual.
 
 ## Contexto
 
@@ -30,10 +30,12 @@ Dois portões, com perguntas diferentes:
 | Olha para | O que o PR mudou | O RF inteiro, em todas as camadas e plataformas |
 | Quando | Antes de o PR entrar | Quando o RF é dado por concluído; pode levar vários PRs |
 | Resultado | O PR pode ser mergeado | O RF passa a `implementado` e o registro a `verificado em dev` |
-| Dívida antiga | A de RF não tocado aparece como aviso. A do RF tocado também é aviso, e fica com dono: quem mexeu nele (item 9, a revisar) | Bloqueia |
+| Dívida antiga | A de RF não tocado aparece como aviso. A do RF tocado bloqueia, e a thread do PR resolve (item 9) | Bloqueia |
 | Comando | `gate <modulo> --base origin/main` | `gate <modulo> --fechamento`, para o módulo ou para RFs escolhidos |
 
 ### O que cada portão cobra
+
+A coluna do PR diz o que se cobra da mudança. **Para o RF que o PR toca, a dívida antiga também bloqueia** (item 9): nele valem todos os bloqueios que o `gate` por PR já cobra, inclusive os que existiam antes do PR.
 
 | Assunto | Portão de desenvolvimento (PR) | Portão de qualidade (RF) |
 |---|---|---|
@@ -51,7 +53,7 @@ No web, o E2E roda contra o app publicado em dev. Se o PR muda o próprio web-ap
 
 ### Para onde vai cada bloqueio de hoje
 
-Contagem no modo `--fechamento`, na `main` de 2026-12-16. A coluna "Desenvolvimento" diz quando o bloqueio também vale para um PR.
+Contagem no modo `--fechamento`, na `main` de 2026-12-16. A coluna "Desenvolvimento" diz quando o bloqueio vale para um PR por causa da mudança dele; no RF tocado, o bloqueio antigo também vale (item 9).
 
 | Bloqueio do `gate` | 00 | 01 | 03 | Desenvolvimento (PR) | Qualidade (RF) |
 |---|---|---|---|---|---|
@@ -75,15 +77,16 @@ Zero em aderência não quer dizer que todas as telas estão aderentes: a captur
 
 ## Consequências
 
-- Um PR pequeno deixa de herdar a dívida do requisito que ele cita. Em troca, "o PR entrou" deixa de sugerir que o requisito está pronto.
-- A dívida continua visível: o portão do PR passa a imprimir, como aviso, quantos bloqueios de qualidade o RF ainda tem.
-- A ferramenta precisa aprender a separar o que o PR causou do que já existia. Hoje ela mede a idade da captura pela pasta inteira do app, então qualquer mudança no app envelhece todas as capturas. A implementação terá de ligar arquivos a telas, e enquanto isso não existir a lista de telas alteradas é declarada no PR e conferida na revisão.
+- O PR deixa de herdar a dívida dos requisitos que ele não toca, mas resolve a dos que toca. Uma correção pequena pode precisar de testes, capturas ou revalidação do requisito inteiro, e isso entra no planejamento dela.
+- "O PR entrou" não quer dizer que o requisito está concluído: specs, registro em dev e status são do portão de qualidade.
+- A dívida continua visível: o portão do PR imprime, como aviso, quantos bloqueios de qualidade ainda há nos RFs que o PR não toca.
+- A ferramenta precisa ligar a mudança às telas. Hoje ela mede a idade da captura pela pasta inteira do app, então qualquer mudança no app envelhece todas as capturas. A implementação terá de ligar arquivos a telas, e enquanto isso não existir a lista de telas alteradas é declarada no PR e conferida na revisão.
 - O comando `pronto` só sabe cobrar o módulo inteiro. Ele precisa aceitar uma lista de RFs, para a correção de defeito.
 - A mudança da ferramenta, do README da auditoria, da estratégia de testes (§4), dos templates de PR e do `AGENTS.md` vai num PR próprio. Até lá vale o `gate` atual com a `DEC-472`.
 
 ## Alternativas
 
-- **Manter um portão com dois modos, como hoje.** Não resolve: o modo do PR continua cobrando a dívida do RF citado.
+- **Manter um portão com dois modos, como hoje.** Não resolve: mistura, no mesmo comando, se a mudança pode entrar e se o requisito está concluído.
 - **Comparar o total de bloqueios do PR com o da `main` e só exigir que não suba.** É simples, mas aceita trocar um bloqueio por outro e obriga a rodar tudo duas vezes.
 - **Cobrar a qualidade só por módulo.** Adia a prova para o fim e deixa requisitos prontos presos aos que não estão.
 
@@ -102,4 +105,4 @@ Respostas de 2026-12-17, às sugestões feitas na conversa do projeto ("2. ok"):
 6. **"Cobertura 0" vale por plataforma:** um caso coberto no Android e sem teste no iOS conta como sem cobertura no iOS.
 7. **Caso que não existe numa plataforma:** conta como "não se aplica", com o motivo escrito na tabela de casos de teste.
 8. **Portão de requisitos na correção de defeito:** cobra só os RFs tocados.
-9. **Dívida antiga do RF tocado:** fica com quem mexeu nele. O responsável aceitou essa frase, mas não escolheu o efeito dela no PR. **Decidido na ausência dele, por recomendação, e a revisar por ele (`DEC-481`):** a dívida só tem dono. O PR entra se não criar nem piorar nada, e quem mexeu responde pelo RF até o portão de qualidade. A alternativa é a dívida bloquear o PR, com exceção dele caso a caso. **Até ele confirmar, o `gate` continua com a alternativa:** bloqueia, e só uma exceção dele libera.
+9. **Dívida antiga do RF tocado** (pergunta D1, respondida em 2026-12-17 02:11 UTC, `DEC-481`): "por regra bloqueia e a thread responsavel pelo PR deve resolver o bloqueio". A opção recomendada, em que a dívida só teria dono e o PR entraria, foi recusada. O `gate` por PR já funciona assim. A exceção continua sendo a do item 2.
