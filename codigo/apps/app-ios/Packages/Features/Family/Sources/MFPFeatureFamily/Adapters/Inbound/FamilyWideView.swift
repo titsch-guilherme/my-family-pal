@@ -160,7 +160,7 @@ struct FamilyWideView: View {
         .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false) {
             if list.state.value?.viewer.isAdmin == true {
                 MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if list.requireOnline() { renaming = true } }
-                    .opacity(list.isOnline ? 1 : 0.4)
+                    .mfpUnavailable(!list.isOnline)
             }
         }
         .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: list.state.value?.family.name ?? "", help: T.familyRenameHelp) { name in

@@ -311,11 +311,11 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
                     .accessibilityAddTraits(.isHeader)
                 MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: close).disabled(busy)
             }
-            // The system's handle sits over the top of the sheet; the drawn one takes 16 pt above the header.
-            .padding(.horizontal, MfpSpace.s5).padding(.top, system ? MfpSpace.s6 : 20).padding(.bottom, MfpSpace.s2)
+            // The system's handle sits over the top of the sheet; the drawn one takes 16 pt above the header: same title place.
+            .padding(.horizontal, MfpSpace.s5).padding(.top, system ? 36 : 20).padding(.bottom, MfpSpace.s2)
         } else if let title {
             Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
-                .padding(.horizontal, MfpSpace.s6).padding(.top, system ? MfpSpace.s6 : MfpSpace.s4).padding(.bottom, MfpSpace.s2)
+                .padding(.horizontal, MfpSpace.s6).padding(.top, system ? 28 : MfpSpace.s4).padding(.bottom, MfpSpace.s2)
                 .accessibilityAddTraits(.isHeader)
         } else if system {
             Color.clear.frame(height: MfpSpace.s4)

@@ -578,10 +578,12 @@ struct MfpSnackbarView: View {
 
 extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
-    public func mfpSnackbar(_ center: MfpSnackbarCenter) -> some View {
+    /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
+    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
         overlay(alignment: .bottom) {
             if let message = center.current {
                 MfpSnackbarView(message: message, center: center)
+                    .padding(.bottom, docks?.height ?? 0)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(message.id)
             }

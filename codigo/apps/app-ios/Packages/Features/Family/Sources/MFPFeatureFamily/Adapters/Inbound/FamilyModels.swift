@@ -212,7 +212,11 @@ public final class FamilyDataEnvironment {
 }
 
 /// "14:32" no formato do aparelho.
-func dataTime(_ date: Date?) -> String { date.map { $0.formatted(date: .omitted, time: .shortened) } ?? "" }
+func dataTime(_ date: Date?) -> String {
+    // In the app language's format, as on the Home (18:42 in Portuguese, 6:42 PM in English).
+    let locale = Locale(identifier: T.portuguese ? "pt_BR" : "en_US")
+    return date.map { $0.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)) } ?? ""
+}
 
 private func asFamilyError(_ error: Error) -> FamilyError { error as? FamilyError ?? FamilyError(.network) }
 

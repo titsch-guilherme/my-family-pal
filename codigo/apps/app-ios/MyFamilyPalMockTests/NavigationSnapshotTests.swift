@@ -43,12 +43,12 @@ import UIKit
     /// writes the image of that window. No safe area, like Roborazzi on Android and the captures of the feature
     /// packages: the prototype frame (390×844 etc.) is the app area, without status or gesture bars.
     private func capture<V: View>(_ id: String, _ size: Size = .compact, @ViewBuilder _ screen: () -> V,
-                                  after act: @MainActor () -> Void = {}) async throws {
-        for style in [UIUserInterfaceStyle.light, .dark] { try await capture(id, size, style, screen, after: act) }
+                                  after act: @MainActor () -> Void = {}, press label: (@MainActor (String) -> Bool)? = nil) async throws {
+        for style in [UIUserInterfaceStyle.light, .dark] { try await capture(id, size, style, screen, after: act, press: label) }
     }
 
     private func capture<V: View>(_ id: String, _ size: Size, _ style: UIUserInterfaceStyle, _ screen: () -> V,
-                                  after act: @MainActor () -> Void) async throws {
+                                  after act: @MainActor () -> Void, press label: (@MainActor (String) -> Bool)?) async throws {
         // The sheets and dialogs of the screen are drawn over it, as the prototype draws them.
         let host = MfpDialogHost()
         let root = screen()
@@ -76,6 +76,13 @@ import UIKit
         try await settle()
         act()
         try await settle()
+        if let label {
+            Self.readable()
+            try await settle()
+            let button = try #require(Self.element(in: window, label), "the button is on screen")
+            #expect(button.accessibilityActivate())
+            try await settle()
+        }
         let format = UIGraphicsImageRendererFormat()
         format.scale = 2
         let image = UIGraphicsImageRenderer(size: size.screen, format: format).image { _ in
@@ -87,6 +94,27 @@ import UIKit
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try png.write(to: folder.appendingPathComponent("ios-\(id)-\(size.rawValue)\(style == .dark ? "-escuro" : "").png"))
         }
+    }
+
+    /// SwiftUI only builds its accessibility elements when something asks for them, as the interface tests do.
+    private static func readable() {
+        let root = ProcessInfo.processInfo.environment["IPHONE_SIMULATOR_ROOT"] ?? ""
+        guard let library = dlopen(root + "/usr/lib/libAccessibility.dylib", RTLD_NOW),
+              let symbol = dlsym(library, "_AXSSetAutomationEnabled") else { return }
+        unsafeBitCast(symbol, to: (@convention(c) (Int32) -> Void).self)(1)
+    }
+
+    /// The element VoiceOver reads with this label, found in the window the way an assistive technology walks it.
+    private static func element(in root: NSObject, _ matches: (String) -> Bool) -> NSObject? {
+        if root.isAccessibilityElement, root.accessibilityTraits.contains(.button), let label = root.accessibilityLabel, matches(label) { return root }
+        var children = (root.accessibilityElements ?? []).compactMap { $0 as? NSObject }
+        if children.isEmpty {
+            let count = root.accessibilityElementCount()
+            if count != NSNotFound, count > 0 { children = (0..<count).compactMap { root.accessibilityElement(at: $0) as? NSObject } }
+        }
+        if children.isEmpty, let view = root as? UIView { children = view.subviews }
+        for child in children { if let found = element(in: child, matches) { return found } }
+        return nil
     }
 
     private struct DialogLayer: View {
@@ -173,7 +201,11 @@ import UIKit
     @Test("[RF-APP-NAV-007] nav-secoes-gaveta")
     func navSecoesGaveta() async throws {
         let d = await app()
-        try await capture("nav-secoes-gaveta", .large) { RootView(dependencies: d, router: d.router) } after: { d.router.select(.health) }
+        // The example of the prototype: no expired invite, and the day of "Pernas 1" open beside the list.
+        try await capture("nav-secoes-gaveta", .large) { RootView(dependencies: d, router: d.router) } after: {
+            d.router.select(.health)
+            DestinationBadges.shared.publish(.family, nil)
+        } press: { $0.contains("Pernas 1") }
     }
 
     @Test("[RF-APP-NAV-005] nav-tela-interna-larga")

@@ -257,8 +257,8 @@ struct DataStatus: ViewModifier {
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
                     if let text = model.offlineText(hasData: hasData) {
-                        MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
-                            .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+                        MfpBanner(text, tone: .warning, glyph: model.isOnline ? MfpGlyph.warning : MfpGlyph.wifiOff)
+                            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s1)
                             .accessibilityIdentifier("mfp-offline-banner")
                     }
                 }

@@ -179,6 +179,7 @@ public struct MfpNavRail: View {
                                 .mfpLineHeight(1.2, size: 14)
                                 .padding(.leading, 52).padding(.trailing, MfpSpace.s4)
                                 .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                                .background(section.selected ? MfpColor.bgSubtle : .clear, in: .capsule)
                                 .contentShape(.capsule)
                         }
                         .buttonStyle(.plain)

@@ -442,12 +442,28 @@ extension View {
     }
 }
 
+/// Height of the action dock on screen, for the messages of the app, which sit above it (`.mfp-snackbar`).
+@MainActor @Observable
+public final class MfpDocks {
+    private var heights: [UUID: CGFloat] = [:]
+    public init() {}
+    public var height: CGFloat { heights.values.max() ?? 0 }
+    func set(_ id: UUID, _ height: CGFloat?) { if heights[id] != height { heights[id] = height } }
+}
+
+extension EnvironmentValues {
+    @Entry public var mfpDocks: MfpDocks?
+}
+
 /// Faixa inferior com a ação primária (`mfp-action-dock`): não rola com o conteúdo, degradê de `bg-app` (opaco até
 /// 72 % da altura), 12/16 pt de respiro. Em largura compacta o botão ocupa a largura toda; em regular, alinhado ao fim
 /// com no mínimo 220 pt.
 public struct MfpActionDock<Content: View>: View {
     let content: Content
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.mfpDocks) private var docks
+    @State private var id = UUID()
+    @State private var height: CGFloat = 0
     public init(@ViewBuilder content: () -> Content) { self.content = content() }
 
     public var body: some View {
@@ -469,6 +485,10 @@ public struct MfpActionDock<Content: View>: View {
             LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
                            startPoint: .top, endPoint: .bottom)
         )
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0; docks?.set(id, $0) }
+        // A destination that leaves the screen stays mounted: only the dock on screen counts.
+        .onAppear { if height > 0 { docks?.set(id, height) } }
+        .onDisappear { docks?.set(id, nil) }
     }
 }
 

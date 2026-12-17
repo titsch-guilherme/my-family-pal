@@ -17,12 +17,24 @@ public enum MfpButtonSize: Sendable {
     var paddingX: CGFloat { switch self { case .small: 16; case .medium: 22; case .large: 26 } }
 }
 
+extension EnvironmentValues {
+    /// The button looks disabled and still answers the tap, to say why it is not available (RF-APP-DADOS-004 C01).
+    @Entry var mfpUnavailable = false
+}
+
+extension View {
+    /// Draws the buttons inside as disabled while keeping the tap, which explains why (RF-APP-DADOS-004 C01).
+    public func mfpUnavailable(_ unavailable: Bool) -> some View { environment(\.mfpUnavailable, unavailable) }
+}
+
 /// Estilo de botão em cápsula. Desativado: `bg-subtle`, `text-disabled` e borda tracejada (a cor nunca é o único sinal).
 public struct MfpButtonStyle: ButtonStyle {
     let variant: MfpButtonVariant
     let size: MfpButtonSize
     let fullWidth: Bool
-    @Environment(\.isEnabled) private var enabled
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.mfpUnavailable) private var unavailable
+    private var enabled: Bool { isEnabled && !unavailable }
 
     public init(_ variant: MfpButtonVariant = .primary, large: Bool = false, size: MfpButtonSize? = nil, fullWidth: Bool = true) {
         self.variant = variant; self.size = size ?? (large ? .large : .medium); self.fullWidth = fullWidth
@@ -217,7 +229,9 @@ public enum MfpIconButtonVariant: Sendable { case standard, outline, tonal, fill
 public struct MfpIconButtonStyle: ButtonStyle {
     let variant: MfpIconButtonVariant
     let large: Bool
-    @Environment(\.isEnabled) private var enabled
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.mfpUnavailable) private var unavailable
+    private var enabled: Bool { isEnabled && !unavailable }
 
     public init(_ variant: MfpIconButtonVariant = .standard, large: Bool = false) { self.variant = variant; self.large = large }
 

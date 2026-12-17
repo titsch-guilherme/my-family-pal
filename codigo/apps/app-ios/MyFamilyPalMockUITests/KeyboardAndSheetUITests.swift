@@ -109,7 +109,7 @@ import XCTest
             MainActor.assumeIsolated { Self.save(XCUIScreen.main.screenshot(), as: "tela-folha-arrastando") }
         }
         let from = title.coordinate(withNormalizedOffset: CGVector(dx: -4, dy: 0.5))
-        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 99)), withVelocity: 300, thenHoldForDuration: 2)
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 135)), withVelocity: 300, thenHoldForDuration: 2)
         held.invalidate()
         settle()
         XCTAssertTrue(title.exists)

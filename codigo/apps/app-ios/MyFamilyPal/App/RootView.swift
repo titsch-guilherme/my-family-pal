@@ -19,6 +19,8 @@ struct RootView: View {
     @State private var keyboardOpen = false
     /// What the app itself confirms ("Ordem da navegação salva").
     @State var notices = MfpSnackbarCenter()
+    /// The action dock on screen: the app's messages sit above it.
+    @State private var docks = MfpDocks()
 
     var body: some View {
         Group {
@@ -119,7 +121,8 @@ struct RootView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .mfpSnackbar(notices)
+                    .environment(\.mfpDocks, docks)
+                    .mfpSnackbar(notices, above: docks)
                     .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
