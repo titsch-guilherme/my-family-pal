@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c19be4f46",
-  "base": "a76300880036664cc921ffcccc6b429c379c6427",
-  "gerado_em": "2026-12-16T17:03:53",
+  "sha": "4d22916ef",
+  "base": "9bf373e835df3a60d1f20894817ef3f6fc026ef9",
+  "gerado_em": "2026-12-17T13:39:46",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "9fbf6c7cf50dcf6e",
+      "hash": "ec4a706dbf55e63d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,26 +70,7 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {
-        "lista": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "filtro": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "trocar": [
-          "large",
-          "expanded",
-          "compact",
-          "medium"
-        ]
-      }
+      "mudou": {}
     },
     "ExecucaoTreino": {
       "hash": "9cd87367927f0496",
@@ -123,98 +104,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "serie": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "permissao": [
-          "large",
-          "expanded",
-          "medium",
-          "compact"
-        ],
-        "descanso": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "descansoFim": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "pesoCorporal": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "superset": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "menu": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "historico": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "dependente": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "retomar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "segundoPlano": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "livre": [
-          "compact",
-          "large",
-          "medium",
-          "expanded"
-        ],
-        "trocarNaHora": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "adicionarNaHora": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "trocarBusca": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Objetivos": {
       "hash": "9cd97a54d2c48186",
@@ -316,48 +206,7 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {
-        "resumo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "incompleto": [
-          "compact",
-          "large",
-          "medium",
-          "expanded"
-        ],
-        "descartar": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "salvo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "semRede": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "semRecorde": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "livre": [
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "TreinosPlano": {
       "hash": "2818493142451816",
@@ -391,154 +240,18 @@
           "estados_diferentes": 5
         }
       },
-      "mudou": {
-        "trocar": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     }
   },
-  "escopo": {
-    "BibliotecaExercicios": {
-      "rfs": [
-        "RF-SAU-EXERCICIO-001",
-        "RF-SAU-EXERCICIO-002",
-        "RF-SAU-EXERCICIO-003",
-        "RF-SAU-EXERCICIO-004",
-        "RF-SAU-EXERCICIO-005",
-        "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-014"
-      ],
-      "capacidades": [
-        "exercicios",
-        "treinos"
-      ],
-      "telas_sem_mudanca": []
-    },
-    "ExecucaoTreino": {
-      "rfs": [
-        "RF-SAU-EXERCICIO-005",
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-002",
-        "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-004",
-        "RF-SAU-EXECUCAO-005",
-        "RF-SAU-EXECUCAO-006",
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXECUCAO-009",
-        "RF-SAU-EXECUCAO-010",
-        "RF-SAU-EXECUCAO-011",
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "capacidades": [
-        "exercicios",
-        "execucao-de-treino"
-      ],
-      "telas_sem_mudanca": []
-    },
-    "ResumoTreino": {
-      "rfs": [
-        "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007",
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXECUCAO-008",
-        "RF-SAU-EXECUCAO-009"
-      ],
-      "capacidades": [
-        "exercicios",
-        "treinos",
-        "execucao-de-treino"
-      ],
-      "telas_sem_mudanca": []
-    },
-    "TreinosPlano": {
-      "rfs": [
-        "RF-SAU-TREINO-001",
-        "RF-SAU-TREINO-002",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-004",
-        "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006",
-        "RF-SAU-TREINO-008",
-        "RF-SAU-TREINO-010",
-        "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-013",
-        "RF-SAU-TREINO-014",
-        "RF-SAU-TREINO-015",
-        "RF-SAU-TREINO-016",
-        "RF-SAU-EXECUCAO-001"
-      ],
-      "capacidades": [
-        "treinos",
-        "execucao-de-treino"
-      ],
-      "telas_sem_mudanca": []
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "BibliotecaExercicios",
-      "detalhe": "`mfp-badge` \"Da família\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
-      "onde": [
-        "BibliotecaExercicios:lista@compact",
-        "BibliotecaExercicios:lista@expanded",
-        "BibliotecaExercicios:lista@large",
-        "BibliotecaExercicios:lista@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "BibliotecaExercicios",
-      "detalhe": "`mfp-list-item` \"Remada invertida na mesa Costas · peso corporal\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
-      "onde": [
-        "BibliotecaExercicios:lista@compact",
-        "BibliotecaExercicios:lista@expanded",
-        "BibliotecaExercicios:lista@large",
-        "BibliotecaExercicios:lista@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "ExecucaoTreino",
-      "detalhe": "`mfp-list-item` \"Supino inclinado com halteres Peito · ombros, tríceps · halteres em pa…\": saiu em ExecucaoTreino: trocarNaHora@compact, trocarNaHora@expanded, trocarNaHora@large, trocarNaHora@medium; continua como era em ExecucaoTreino: trocarBusca@compact, trocarBusca@expanded, trocarBusca@large, trocarBusca@medium",
-      "onde": [
-        "ExecucaoTreino:trocarBusca@compact",
-        "ExecucaoTreino:trocarBusca@expanded",
-        "ExecucaoTreino:trocarBusca@large",
-        "ExecucaoTreino:trocarBusca@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
-      "tela": "ResumoTreino",
-      "detalhe": "mudou só em expanded, large (1 estado(s): livre); compact, medium iguais à base",
-      "onde": [
-        "ResumoTreino:livre@compact",
-        "ResumoTreino:livre@medium"
-      ],
-      "ocorrencias": 2,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 376,
-    "telas_mudadas": 4,
+    "celulas": 380,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 4,
+    "conferir": 0,
     "aceitos": 0
   }
 }

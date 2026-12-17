@@ -11,7 +11,8 @@
 //   - `classe`     classe `mfp-*` que não existe em `mfp-components.css`;
 //   - `estado`     estado declarado no README que o protótipo não desenha (tela vazia ou igual ao estado padrão
 //                  quando o nome é outro), e erro de script na página;
-//   - `texto`      texto visível que não é entrada do catálogo de textos (pt-BR) nem dado de exemplo.
+//   - `texto`      texto visível que não é entrada do catálogo de textos nem dado de exemplo. Vale o pt-BR; num estado com `web.idioma` no
+//                  roteiro de captura (ex.: en-US), vale o texto daquele idioma.
 // As cinco primeiras bloqueiam. `texto` bloqueia o comando `pronto` (auditoria_dev.py), não este script, porque a
 // lista também serve para escrever o catálogo do módulo.
 //
@@ -84,11 +85,11 @@ function telasDoModulo(design) {
 const norm = (s) => s.normalize('NFC').replace(/[   ]/g, ' ').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
 const escRx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function carregarTextos(req) {
+function carregarTextos(req, idioma = 'pt-BR') {
   const cat = lerJson(path.join(raiz, '01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json'), { textos: {} });
   const exatos = new Set(); const padroes = [];
   for (const v of Object.values(cat.textos || {})) {
-    const t = v && v['pt-BR'];
+    const t = v && v[idioma];
     if (typeof t !== 'string') continue;
     const n = norm(t).toLowerCase();
     if (/\{[^}]*\}/.test(n)) padroes.push(new RegExp('^' + n.split(/\{[^}]*\}/).map(escRx).join('.+?') + '$'));
@@ -207,6 +208,11 @@ function servir() {
     + fs.readFileSync(path.join(raiz, '05-design/design-system/tokens/tokens.css'), 'utf8');
   const classesDs = new Set([...css.matchAll(/\.(mfp-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
   const T = carregarTextos(req);
+  // Estado desenhado em outro idioma (`web.idioma` no roteiro de captura): confere com o catálogo daquele idioma.
+  const roteiro = lerJson(path.join(raiz, '06-qualidade/auditorias-de-desenvolvimento', req, 'roteiro-de-captura.json'), {});
+  const idiomaDe = new Map((roteiro.capturas || []).filter((c) => c.web && c.web.idioma && c.web.idioma !== 'pt-BR').map((c) => [`${c.tela}|${c.estado}`, c.web.idioma]));
+  const textosPorIdioma = {};
+  const textosDe = (tela, estado) => { const i = idiomaDe.get(`${tela}|${estado}`); return i ? (textosPorIdioma[i] ||= carregarTextos(req, i)) : T; };
   let telas = telasDoModulo(design);
   if (o.telas) telas = telas.filter((t) => o.telas.split(',').includes(t.nome));
   const tamanhos = (o.tamanhos ? o.tamanhos.split(',') : Object.keys(TAMANHOS)).filter((t) => TAMANHOS[t]);
@@ -273,7 +279,7 @@ function servir() {
       return [...g.values()].map(({ estado, tamanho, onde, ...r }) => ({ ...r, ocorrencias: onde.length, onde: onde.slice(0, 8) })); };
     reg.achados = junta(reg.achados); reg.aceitos = junta(reg.aceitos);
     const tx = { catalogo: 0, dado: 0, fora: 0 };
-    for (const [x, e] of (textosDaTela[t.nome] || new Map())) { const c = classificar(x, T); tx[c] += 1; if (c === 'fora') reg.textos_fora.push({ texto: x, estado: e }); }
+    for (const [x, e] of (textosDaTela[t.nome] || new Map())) { const c = classificar(x, textosDe(t.nome, e)); tx[c] += 1; if (c === 'fora') reg.textos_fora.push({ texto: x, estado: e }); }
     reg.textos = tx;
     reg.bloqueios = reg.achados.filter((a) => BLOQUEIAM.includes(a.checagem)).length;
   }

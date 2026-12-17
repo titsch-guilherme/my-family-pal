@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-17T11:02:23",
+  "atualizado": "2026-12-17T13:36:23",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -767,8 +767,9 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e66aab34882b7d80",
+      "hash": "17035746a3cd4186",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
         "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
@@ -834,6 +835,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "05b121d426816855"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-641: tela em inglês aprovada pelo responsável",
+          "divergencias": [
+            "DIV-169"
+          ],
+          "hash": "17035746a3cd4186",
+          "hash_anterior": "e66aab34882b7d80",
+          "feedback": "correção mecânica (DEC-641: tela em inglês aprovada pelo responsável); DIV-169"
         }
       ]
     },

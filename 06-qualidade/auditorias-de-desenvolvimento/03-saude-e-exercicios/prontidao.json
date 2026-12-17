@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "e9bb2a9e2",
-  "data": "2026-12-17T11:05:55",
+  "sha": "4d22916ef",
+  "data": "2026-12-17T13:41:21",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,19 +17,14 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "376 renderizações em 7 telas"
+      "resumo": "380 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [
-        "BibliotecaExercicios [parcial] `mfp-badge` \"Da família\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
-        "BibliotecaExercicios [parcial] `mfp-list-item` \"Remada invertida na mesa Costas · peso corporal\": saiu em BibliotecaExercicios: trocar@compact, trocar@expanded, trocar@large, trocar@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
-        "ExecucaoTreino [parcial] `mfp-list-item` \"Supino inclinado com halteres Peito · ombros, tríceps · halteres em pa…\": saiu em ExecucaoTreino: trocarNaHora@compact, trocarNaHora@expanded, trocarNaHora@large, trocarNaHora@medium; continua como era em ExecucaoTreino: trocarBusca@compact, trocarBusca@expanded, trocarBusca@large, trocarBusca@medium",
-        "ResumoTreino [tamanho] mudou só em expanded, large (1 estado(s): livre); compact, medium iguais à base"
-      ],
-      "resumo": "376 células em 7 telas"
+      "avisos": [],
+      "resumo": "380 células em 7 telas"
     },
     {
       "chave": "textos",
