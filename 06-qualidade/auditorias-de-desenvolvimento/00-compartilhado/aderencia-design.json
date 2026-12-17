@@ -2,7 +2,7 @@
   "modulo": "00-compartilhado",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-17T19:41:08",
+  "atualizado": "2026-12-17T20:56:57",
   "comparacoes": [
     {
       "arquivo": "and-dados-atualizado-compact-nativo.png",
@@ -944,8 +944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "bf2d5ebbf",
-      "comparado_em": "2026-12-17T19:41:08"
+      "sha": "08584ab43",
+      "comparado_em": "2026-12-17T20:56:57"
     },
     {
       "arquivo": "web-nav-barra-compact.png",

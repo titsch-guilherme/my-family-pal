@@ -2,7 +2,7 @@
   "modulo": "03-saude-e-exercicios",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-17T19:33:08",
+  "atualizado": "2026-12-17T20:57:14",
   "comparacoes": [
     {
       "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -25374,8 +25374,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a290e7dd1",
-      "comparado_em": "2026-12-17T19:33:01"
+      "sha": "08584ab43",
+      "comparado_em": "2026-12-17T20:57:10"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-expanded-escuro.png",
@@ -25420,8 +25420,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a290e7dd1",
-      "comparado_em": "2026-12-17T19:33:04"
+      "sha": "08584ab43",
+      "comparado_em": "2026-12-17T20:57:11"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-large-escuro.png",
@@ -25466,8 +25466,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a290e7dd1",
-      "comparado_em": "2026-12-17T19:33:06"
+      "sha": "08584ab43",
+      "comparado_em": "2026-12-17T20:57:13"
     },
     {
       "arquivo": "web-treinos-plano-visao-geral-medium-escuro.png",
@@ -25512,8 +25512,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a290e7dd1",
-      "comparado_em": "2026-12-17T19:33:08"
+      "sha": "08584ab43",
+      "comparado_em": "2026-12-17T20:57:14"
     }
   ]
 }
