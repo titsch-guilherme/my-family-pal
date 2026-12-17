@@ -1,7 +1,7 @@
 // State of the guided session screens: the household, the member whose session it is (`?member=`, the viewer by
 // default) and the active session, kept in React state and changed through the session use cases.
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import type { ActiveSession } from '../../../domain/session.ts';
@@ -46,16 +46,6 @@ export function useSessionData() {
     setAttempt((n) => n + 1);
   }, []);
   return { state, setSession, retry };
-}
-
-/** Runs changes one after the other (each one starts from the session the previous one saved). */
-export function useSerial() {
-  const chain = useRef<Promise<unknown>>(Promise.resolve());
-  return useCallback(<T,>(task: () => Promise<T>): Promise<T> => {
-    const next = chain.current.then(task, task);
-    chain.current = next.catch(() => undefined);
-    return next;
-  }, []);
 }
 
 /** The viewer leads the session of a dependent they are responsible for (RF-SAU-EXECUCAO-010). */

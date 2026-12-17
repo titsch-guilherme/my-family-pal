@@ -9,6 +9,8 @@ export interface LoadSuggestion {
   readonly loadKg: number;
   /** Load of the last sessions, the base of the suggestion. */
   readonly currentKg: number;
+  /** Kept only because the last sessions were not all at this load: every set reached its target (DEC-565 k). */
+  readonly newLoad?: true;
 }
 
 const DUMBBELLS: ReadonlyArray<Equipment> = ['dumbbell_pair', 'dumbbell_single', 'kettlebell'];
@@ -45,5 +47,6 @@ export function suggestLoad(history: ReadonlyArray<ExerciseHistoryItem>, targets
     return { kind: 'raise', loadKg: hundredths(load + step), currentKg: load };
   const missed = (s: ExerciseHistoryItem) => mainLoad(s) === load && s.sets.filter((x, i) => !reached(x, i)).length * 2 >= s.sets.length;
   if (load > step && sessions.slice(0, SESSIONS_TO_LOWER).every(missed)) return { kind: 'lower', loadKg: hundredths(load - step), currentKg: load };
-  return { kind: 'keep', loadKg: load, currentKg: load };
+  const allReached = sessions.slice(0, SESSIONS_TO_RAISE).every((s) => s.sets.every(reached));
+  return { kind: 'keep', loadKg: load, currentKg: load, ...(allReached ? { newLoad: true as const } : {}) };
 }

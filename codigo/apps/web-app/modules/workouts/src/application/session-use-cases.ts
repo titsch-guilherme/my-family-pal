@@ -22,8 +22,18 @@ const newSessionId = (): string => globalThis.crypto.randomUUID();
  */
 const ended = new Map<string, number>();
 
-/** A new page starts with nothing ended (the tests render one page after another in the same process). */
-export const forgetEndedSessions = (): void => ended.clear();
+/**
+ * Changes on their way to the service, by member. Kept for the page, as `ended`: the person may leave the session (the
+ * exercise detail, the list) before the last change got there and come back to a new screen, which must not read the
+ * session as it was before (RF-SAU-EXECUCAO-005 C08).
+ */
+const saving = new Map<string, Promise<unknown>>();
+
+/** A new page starts with nothing ended nor on its way (the tests render one page after another in the same process). */
+export const forgetEndedSessions = (): void => {
+  ended.clear();
+  saving.clear();
+};
 
 /** For how long a read that still brings a session saved or discarded here is ignored. */
 export const ENDED_HOLD_MS = 30_000;
@@ -40,8 +50,16 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     device,
 
     async getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null> {
+      await saving.get(memberId);
       const read = await session.getActiveSession(memberId, call);
       return read && (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
+    },
+
+    /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
+    inOrder<T>(memberId: string, task: () => Promise<T>): Promise<T> {
+      const next = (saving.get(memberId) ?? Promise.resolve()).then(task);
+      saving.set(memberId, next.catch(() => undefined));
+      return next;
     },
 
     /** RF-SAU-EXECUCAO-001 C05: the workout before it starts, with its sets and targets. */

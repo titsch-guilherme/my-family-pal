@@ -101,7 +101,7 @@ describe('Regras da execução do treino', () => {
     // Barbells and machines go up 2,5 kg.
     expect(suggestLoad(sessionsAt(40, TARGET, TARGET, TARGET), TARGET, 'barbell')?.loadKg).toBe(42.5);
     // The load went up in the last session: it is not three sessions at the same load yet.
-    expect(suggestLoad([...sessionsAt(15, TARGET), ...sessionsAt(14, TARGET, TARGET).map((x) => ({ ...x, performedAt: '2026-11-01T10:00:00Z' }))], TARGET, 'dumbbell_pair')?.kind).toBe('keep');
+    expect(suggestLoad([...sessionsAt(15, TARGET), ...sessionsAt(14, TARGET, TARGET).map((x) => ({ ...x, performedAt: '2026-11-01T10:00:00Z' }))], TARGET, 'dumbbell_pair')).toEqual({ kind: 'keep', loadKg: 15, currentKg: 15, newLoad: true });
   });
 
   it('[RF-SAU-EXECUCAO-012] C02 Diminuir (regra)', () => {

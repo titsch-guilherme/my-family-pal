@@ -56,7 +56,7 @@ import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf } from './session-icons.tsx';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
-import { leadsDependent, useSerial, useSessionData, useTick } from './session-state.ts';
+import { leadsDependent, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { t } from './texts.ts';
 import './session.css';
@@ -301,7 +301,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const proto = useProtoState();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const serial = useSerial();
+  const serial = <T,>(task: () => Promise<T>) => uc.inOrder(member.memberId, task);
   const latest = useRef(session);
   latest.current = session;
   // What the service has, and how many changes were made: the screen shows each change at once and the service follows.
@@ -852,7 +852,7 @@ function LoadTip({ suggestion, onUse }: { readonly suggestion: LoadSuggestion; r
       <Icon d={ICON[kind]} />
       <span>
         <strong>{kind === 'raise' ? t.session.suggestRaise(load) : kind === 'lower' ? t.session.suggestLower(load) : t.session.suggestKeep(load)}</strong>
-        {kind === 'raise' ? t.session.suggestRaiseWhy(formatKg(suggestion.currentKg)) : kind === 'lower' ? t.session.suggestLowerWhy : t.session.suggestKeepWhy}
+        {kind === 'raise' ? t.session.suggestRaiseWhy(formatKg(suggestion.currentKg)) : kind === 'lower' ? t.session.suggestLowerWhy : suggestion.newLoad ? t.session.suggestKeepNewLoadWhy : t.session.suggestKeepWhy}
       </span>
       {onUse ? (
         <button type="button" onClick={onUse}>

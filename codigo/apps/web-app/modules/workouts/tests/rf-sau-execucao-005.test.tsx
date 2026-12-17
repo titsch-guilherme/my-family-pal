@@ -2,7 +2,7 @@
 // RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão, on the web-app over the fakes.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { click, heading, open, sessionOf, type } from './session-helpers.ts';
+import { click, heading, open, sessionOf, settle, type } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -150,5 +150,23 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(await screen.findByLabelText('Carga da série 2')).toBeTruthy();
     expect(screen.getByRole('timer', { name: 'Descanso: faltam 48 segundos' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Pausar o treino' }).textContent).toBe('32:24 de treino');
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C08 Ver o detalhe do exercício, com a troca de página ainda a caminho do serviço', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    const { saveDraft } = fake.session;
+    (fake.session as { saveDraft: unknown }).saveDraft = async (s: never) => {
+      await new Promise((r) => setTimeout(r, 300));
+      return saveDraft(s);
+    };
+    await click('Próximo exercício');
+    const name = screen.getByRole('heading', { level: 1 }).textContent!;
+    expect(name).not.toBe('Pullover com halter');
+    await click(name, 'link');
+    await click('Voltar', 'link');
+    expect(await heading(name)).toBeTruthy();
+    await settle();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(name);
   });
 });

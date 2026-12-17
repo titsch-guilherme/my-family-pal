@@ -16,6 +16,15 @@ describe('RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carg
     expect(screen.getByText(/Você fez todas as séries com 14 kg nos 3 últimos treinos/)).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-012] C03 Manter: a carga mudou entre os treinos, com todas as séries no alvo', async () => {
+    await open('/workouts/session?state=serie', {
+      edit: (f) => f.state.session.history.set('dumbbell-pullover', [...sessionsAt(14, TARGET), ...sessionsAt(12, TARGET, TARGET).map((x) => ({ ...x, performedAt: '2026-11-01T10:00:00Z' }))]),
+    });
+    expect(await screen.findByText('Sugestão: manter 14 kg')).toBeTruthy();
+    expect(screen.getByText(/Suba depois de 3 treinos com todas as séries nesta carga\./)).toBeTruthy();
+    expect(screen.queryByText(/Nem todas as séries/)).toBeNull();
+  });
+
   it('[RF-SAU-EXECUCAO-012] C04 Histórico insuficiente', async () => {
     await open('/workouts/session?state=serie');
     await heading('Pullover com halter');
