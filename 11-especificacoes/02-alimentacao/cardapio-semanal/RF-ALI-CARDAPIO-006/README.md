@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-CARDAPIO-006 — Gerar de novo, substituindo o cardápio existente

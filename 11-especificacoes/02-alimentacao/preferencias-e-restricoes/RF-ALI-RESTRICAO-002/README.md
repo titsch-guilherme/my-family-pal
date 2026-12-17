@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RESTRICAO-002
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-RESTRICAO-002 — Definir alergias e intolerâncias do membro

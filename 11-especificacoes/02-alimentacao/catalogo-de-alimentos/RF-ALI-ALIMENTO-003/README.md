@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-003
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-ALIMENTO-003 — Ver detalhes do alimento

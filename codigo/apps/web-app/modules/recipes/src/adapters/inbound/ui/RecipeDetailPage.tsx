@@ -87,7 +87,7 @@ export function RecipeDetailPage() {
       gap={4}
       topBar={<RecipeBar title={r.name} back={back} actions={more} />}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           <Link to={logLink} className="mfp-button mfp-button--primary">
             {t.recipes.logToDiary}
           </Link>

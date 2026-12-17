@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: d3e76042f5cdaf64
-atualizado: 2026-12-16
+base: 7c1258bb52860e98
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-MEMBRO-008 · web-app — Perfil de membro adulto
@@ -194,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` |
@@ -221,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (2efc7bd7→cef4b6dc) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

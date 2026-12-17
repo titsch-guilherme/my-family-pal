@@ -9,8 +9,8 @@ import {
   useMemo,
   useRef,
   useState,
-  type FocusEvent,
   type ReactNode,
+  type SyntheticEvent,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { isTextField, useKeyboardOpen } from './keyboard.ts';
@@ -72,7 +72,7 @@ const useModal = (open: boolean, onClose: () => void, dismissible: boolean) => {
 
 const portal = (node: ReactNode) => (typeof document === 'undefined' ? node : createPortal(node, document.body));
 
-/** Texts of the question asked before discarding what was typed in a Sheet (RN-APP-TELA-006). */
+/** Texts of the question asked before discarding what was changed in a Sheet (RN-APP-TELA-006). */
 export interface SheetTexts {
   readonly discardTitle: string;
   readonly keepEditing: string;
@@ -80,7 +80,7 @@ export interface SheetTexts {
 }
 
 const SheetTextsContext = createContext<SheetTexts>({
-  discardTitle: 'Descartar o que você digitou?',
+  discardTitle: 'Descartar o que você mudou?',
   keepEditing: 'Continuar editando',
   discard: 'Descartar',
 });
@@ -88,24 +88,57 @@ const SheetTextsContext = createContext<SheetTexts>({
 /** The app passes the texts in the language of the interface once, above every screen. */
 export const SheetTextsProvider = SheetTextsContext.Provider;
 
-type TextControl = HTMLInputElement | HTMLTextAreaElement;
+type ValueControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+/** Controls that hold a choice. Icon buttons that toggle (favorite) act at once, and tabs only switch what is shown. */
+const CHOICE = 'select, input[type="checkbox"], input[type="radio"], [role="radio"], .mfp-chip[aria-pressed], .mfp-segmented__item[aria-pressed], .mfp-date-field__button';
+
+const choiceOf = (target: EventTarget): Element | null => {
+  if (!(target instanceof Element)) return null;
+  const found = target.closest(CHOICE) ?? target.closest('label')?.control ?? null;
+  return found?.matches(CHOICE) ? found : null;
+};
+
+/** The options of a single choice change together: leaving one and coming back has to read as no change. */
+const withItsGroup = (choice: Element): Element[] => {
+  if (choice instanceof HTMLInputElement && choice.type === 'radio') {
+    const all = [...(choice.closest('.mfp-sheet') ?? document).querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    return all.filter((other) => other === choice || (choice.name !== '' && other.name === choice.name));
+  }
+  if (choice.getAttribute('role') === 'radio') return [...(choice.closest('[role="radiogroup"]')?.querySelectorAll('[role="radio"]') ?? [choice])];
+  return [choice];
+};
+
+const valueOf = (control: Element): string => {
+  if (control instanceof HTMLInputElement && (control.type === 'checkbox' || control.type === 'radio')) return String(control.checked);
+  if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement) return control.value;
+  if (control.matches('.mfp-date-field__button')) return control.getAttribute('data-value') ?? '';
+  return control.getAttribute('aria-checked') ?? control.getAttribute('aria-pressed') ?? '';
+};
 
 /**
- * Something typed and not saved: a text field whose value is no longer the one it had when the person entered it.
- * Search fields do not count, nor does a field that went back to its first value.
+ * Something changed and not saved (RN-APP-TELA-006): a text field or a choice (option, checkbox, date) whose value is no
+ * longer the one it had when the person first reached it. Search fields do not count, nor does a control that went back
+ * to its first value.
  */
-const useTyped = (open: boolean) => {
-  const initial = useRef(new Map<TextControl, string>());
+const useChanges = (open: boolean) => {
+  const initial = useRef(new Map<Element, string>());
   useEffect(() => {
     if (!open) initial.current.clear();
   }, [open]);
+  const remember = (control: Element) => {
+    if (!initial.current.has(control)) initial.current.set(control, valueOf(control));
+  };
+  const reach = (event: SyntheticEvent) => {
+    const field = event.target as Element;
+    const choice = choiceOf(field);
+    if (choice) withItsGroup(choice).forEach(remember);
+    else if (event.type === 'focus' && isTextField(field) && 'value' in field && (field as ValueControl).type !== 'search') remember(field);
+  };
   return {
-    onFocusCapture: (event: FocusEvent) => {
-      const field = event.target as Element as TextControl;
-      if (!isTextField(field) || !('value' in field) || field.type === 'search' || initial.current.has(field)) return;
-      initial.current.set(field, field.value);
-    },
-    hasTyped: () => [...initial.current].some(([field, value]) => field.isConnected && field.value !== value),
+    // Before the change: the press (Safari does not focus buttons and checkboxes) or the focus that leads to it.
+    handlers: { onFocusCapture: reach, onPointerDownCapture: reach },
+    hasChanged: () => [...initial.current].some(([control, value]) => control.isConnected && valueOf(control) !== value),
   };
 };
 
@@ -122,8 +155,9 @@ export interface SheetProps {
   /** False while a destructive action is running. */
   readonly dismissible?: boolean;
   /**
-   * Closing would lose something: asks before discarding. By default the Sheet finds out by itself when a text field in
-   * it changed; pass `false` when each change is saved as it is made, or the screen's own answer for other controls.
+   * Closing would lose something: asks before discarding. By default the Sheet finds out by itself when a text field
+   * or a choice in it changed; pass `false` when each change is saved as it is made, or the screen's own answer when
+   * something else counts (a row added or removed).
    */
   readonly unsaved?: boolean;
   /** Decorative illustration above the title (a question sheet, e.g. asking for the notice permission). */
@@ -134,11 +168,11 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
   const titleId = useId();
   const texts = useContext(SheetTextsContext);
   const [asking, setAsking] = useState(false);
-  const { onFocusCapture, hasTyped } = useTyped(open);
+  const { handlers, hasChanged } = useChanges(open);
   /** True when the sheet closes; false when it stays (an action is being sent, or the person has to answer first). */
   const requestClose = () => {
     if (!dismissible) return false;
-    if (unsaved ?? hasTyped()) {
+    if (unsaved ?? hasChanged()) {
       setAsking(true);
       return false;
     }
@@ -162,7 +196,7 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        onFocusCapture={onFocusCapture}
+        {...handlers}
       >
         {side ? null : <div className="mfp-sheet__handle" aria-hidden="true" />}
         {illustration ? <div className="mfp-sheet__illustration">{illustration}</div> : null}

@@ -1,7 +1,7 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "405ddd1d4",
-  "gerado_em": "2026-12-17T00:55:21",
+  "sha": "205f87130",
+  "gerado_em": "2026-12-17T13:11:29",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,7 +12,7 @@
     "DadosEConexao": {
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "etapa": "3-aprovado",
-      "hash": "47d790d61f4d2635",
+      "hash": "025b2951c1eb445e",
       "estados": [
         "guardado",
         "atualizando",
@@ -30,8 +30,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 30,
-        "dado": 5,
+        "catalogo": 36,
+        "dado": 6,
         "fora": 0
       },
       "bloqueios": 0
@@ -39,7 +39,7 @@
     "NavegacaoPrincipal": {
       "prototipo": "05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html",
       "etapa": "3-aprovado",
-      "hash": "5652c3e600c00a0d",
+      "hash": "e78f982bd0cc4fa4",
       "estados": [
         "padrao",
         "selo",
@@ -62,31 +62,32 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 93,
-        "dado": 8,
+        "catalogo": 191,
+        "dado": 9,
         "fora": 0
       },
       "bloqueios": 0
     },
     "TecladoEFolhas": {
       "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "ba1e30eb159d1f73",
+      "etapa": "3-aprovado",
+      "hash": "5d77bc65d6cc0df2",
       "estados": [
         "formulario",
         "formularioTeclado",
         "treinoTeclado",
+        "treinoTecladoIphone",
         "folha",
         "folhaArrastando",
         "folhaTeclado"
       ],
-      "renderizacoes": 24,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 40,
-        "dado": 4,
+        "catalogo": 84,
+        "dado": 8,
         "fora": 0
       },
       "bloqueios": 0
@@ -94,8 +95,8 @@
   },
   "resumo": {
     "telas": 3,
-    "estados": 31,
-    "renderizacoes": 124,
+    "estados": 32,
+    "renderizacoes": 128,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -106,8 +107,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 163,
-      "dado": 17,
+      "catalogo": 311,
+      "dado": 23,
       "fora": 0
     }
   }

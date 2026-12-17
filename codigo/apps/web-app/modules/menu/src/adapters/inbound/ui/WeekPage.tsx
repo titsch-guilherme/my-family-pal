@@ -236,7 +236,7 @@ export function WeekPage() {
           ))
         : null}
       {body}
-      <GenerateSheet open={sheet === 'generate'} context={ctx} weekStart={weekStart} menu={current} onClose={() => setSheet(null)} onGenerate={(o) => void generate(o)} />
+      {sheet === 'generate' ? <GenerateSheet context={ctx} weekStart={weekStart} menu={current} onClose={() => setSheet(null)} onGenerate={(o) => void generate(o)} /> : null}
       <RepeatWeekSheet open={sheet === 'repeat'} context={ctx} weekStart={weekStart} today={today} onClose={() => setSheet(null)} onPick={(source) => void repeatWeek(source, weekStart, false)} />
       <Sheet open={sheet === 'more'} title={t.nutrition.moreActions} onClose={() => setSheet(null)} closeLabel={t.common.close}>
         <ul className="mfp-list">
@@ -300,8 +300,8 @@ function GeneratingPanel({ context, menu }: { readonly context: MenuContext; rea
   );
 }
 
+/** Mounted only while open: what was chosen and discarded does not come back (RN-APP-TELA-006). */
 function GenerateSheet(props: {
-  readonly open: boolean;
   readonly context: MenuContext;
   readonly weekStart: string;
   readonly menu: WeeklyMenu | null;
@@ -311,12 +311,12 @@ function GenerateSheet(props: {
   const { context, menu } = props;
   const [lateSnack, setLateSnack] = useState(menu?.includeLateSnack ?? false);
   const [replaceIt, setReplaceIt] = useState(true);
-  const restrictions = useRestrictions(props.open ? context : null, context.members.map((m) => m.memberId));
+  const restrictions = useRestrictions(context, context.members.map((m) => m.memberId));
   // RN-ALI-RESTRICAO-004: the note names, per member, the restrictions the generator respects.
   const loaded = (restrictions.data ?? []).some((r) => r.diet || r.excludedAllergens.length > 0);
   const exists = menu !== null;
   return (
-    <Sheet open={props.open} title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet open title={`${t.menu.generate} · ${weekRangeShort(props.weekStart)}`} onClose={props.onClose} closeLabel={t.common.close}>
       {loaded ? <p className="mfp-nutri-note">{t.menu.generateBody(tableRestrictionsText(context.members, restrictions.data ?? []))}</p> : null}
       <div className="mfp-nutri-sheet-body">
         <Checkbox label={t.menu.includeLateSnack} checked={lateSnack} onChange={(e) => setLateSnack(e.target.checked)} />

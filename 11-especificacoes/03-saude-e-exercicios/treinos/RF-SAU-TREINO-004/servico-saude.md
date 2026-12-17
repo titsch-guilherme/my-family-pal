@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-004-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: e1e7720de21b059a
-atualizado: 2026-12-12
+base: c8be4a02d4baeee1
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-004 · servico-saude — Editar treino
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-SAU-TREINO-004` | `758c7c937173c89d` |
 | Cenário | `Atualizar carga` | `b8220fd799d5d120` |
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
 <!-- gerado:fim -->
 
@@ -98,3 +98,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |

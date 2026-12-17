@@ -373,7 +373,7 @@ export function AddFoodPage() {
 
   const dock =
     chosen.length > 0 ? (
-      <ActionDock>
+      <ActionDock className="mfp-nutri-action-dock">
         <Button busy={action.busy} onClick={() => void log(chosen)}>
           {t.addFood.logCount(String(chosen.length))}
         </Button>

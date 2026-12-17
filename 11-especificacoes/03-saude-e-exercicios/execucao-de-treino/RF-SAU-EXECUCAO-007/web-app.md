@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-007-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 99358a9f140d58a0
-atualizado: 2026-12-16
+base: ab6a952d1b79ea01
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-007 · web-app — Resumo do treino concluído
@@ -24,12 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | ResumoTreino |
-| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
+| Telas em `3-aprovado` | ✅ | ExecucaoTreino, ResumoTreino |
+| Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-28 |
 
 **Pronta.**
 
@@ -54,16 +55,21 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
+| ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
+| ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 | ResumoTreino | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
-| ResumoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
-| ResumoTreino | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+| ResumoTreino | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+| ResumoTreino | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -74,19 +80,39 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
 | Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
+| EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
 | IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
 | MuscleMap | [MuscleMap/web-app.md](../../../00-design-system/MuscleMap/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| RestTimer | [RestTimer/web-app.md](../../../00-design-system/RestTimer/web-app.md) | 3-aprovado |
+| SetRow | [SetRow/web-app.md](../../../00-design-system/SetRow/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | StatGroup | [StatGroup/web-app.md](../../../00-design-system/StatGroup/web-app.md) | 3-aprovado |
+| StepProgress | [StepProgress/web-app.md](../../../00-design-system/StepProgress/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
+| ExecucaoTreino | `mfp-badge` | — | `Badge` | ✓ |
+| ExecucaoTreino | `mfp-button` | `block`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| ExecucaoTreino | `mfp-chip` | — | `Chip` | ✓ |
+| ExecucaoTreino | `mfp-dialog` | — | `Dialog` | ✓ |
+| ExecucaoTreino | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| ExecucaoTreino | `mfp-field` | `leading` | `Field` | ✓ |
+| ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `IconButton` | ✓ |
+| ExecucaoTreino | `mfp-list-item` | — | `ListItem` | ✓ |
+| ExecucaoTreino | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `RestTimer` | ✓ |
+| ExecucaoTreino | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
+| ExecucaoTreino | `mfp-set-table` | `reps` | `SetTable` | ✓ |
+| ExecucaoTreino | `mfp-sheet` | `contained` | `Sheet` | ✓ |
+| ExecucaoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | ResumoTreino | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | ResumoTreino | `mfp-banner` | `warning` | `Banner` | ✓ |
 | ResumoTreino | `mfp-button` | `danger`, `lg`, `primary`, `text` | `Button` | ✓ |
@@ -102,12 +128,64 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | ResumoTreino | `mfp-stat` | `accent` | `Stat` | falta |
 | ResumoTreino | `mfp-stat-group` | — | `StatGroup` | ✓ |
+| ResumoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | ResumoTreino | `mfp-top-bar` | — | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
 **Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
 
+- ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
+- ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
+- ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
+- ExecucaoTreino: `.ex-art svg`: width 40px · height 40px
+- ExecucaoTreino: `.ex-name`: margin 0 · font 600 24px/1.15 "Fraunces", Georgia, "Times New Roman", serif
+- ExecucaoTreino: `.ex-meta`: margin 4px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-chips`: gap 8px · padding 12px 16px 4px
+- ExecucaoTreino: `.ex-note`: margin 4px 16px 8px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-ss`: margin 8px 16px 4px · padding 10px 12px · border-radius 0 12px 12px 0 · font 500 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-for`: gap 8px · padding 8px 16px · font 700 13px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-dock`: gap 10px · padding 12px 16px 16px
+- ExecucaoTreino: `.ex-chart`: gap 10px · height 120px · padding 8px 0
+- ExecucaoTreino: `.ex-chart span`: border-radius 6px 6px 0 0
+- ExecucaoTreino: `.ex-chart-x`: gap 10px · font 400 11px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-dock .mfp-button` (min-width: 600px): min-width 280px
+- ExecucaoTreino: `.ex-wrap` (min-width: 840px): gap 24px
+- ExecucaoTreino: `.ex-side` (min-width: 840px): margin-top 16px
+- ExecucaoTreino: `.ex-side`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- ExecucaoTreino: `.ex-side ol`: margin 8px 0 0 · padding 0 · gap 2px
+- ExecucaoTreino: `.ex-side li`: gap 8px · padding 8px 10px · border-radius 12px · font 500 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os`: gap 14px · padding 48px 16px 24px
+- ExecucaoTreino: `.ex-os__clock`: margin 0 0 8px · font 600 56px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__tag`: margin 4px 0 0 · font 700 11px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__card`: padding 14px · border-radius 22px
+- ExecucaoTreino: `.ex-os__card--android`: border-radius 16px
+- ExecucaoTreino: `.ex-os__row`: gap 10px
+- ExecucaoTreino: `.ex-os__app`: width 28px · height 28px · border-radius 8px
+- ExecucaoTreino: `.ex-os__app svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-os__title`: min-width 0 · margin 0 · font 700 15px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__sub`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-os__time`: margin 0 · font 600 30px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__bar`: height 6px · margin 12px 0 · border-radius 99px
+- ExecucaoTreino: `.ex-os__bar span`: width 70% · height 100%
+- ExecucaoTreino: `.ex-os__actions`: gap 8px
+- ExecucaoTreino: `.ex-os__actions a`: padding 9px 10px · border-radius 99px · font 700 14px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-os__card--android .ex-os__actions a`: border-radius 8px · padding-inline 0
+- ExecucaoTreino: `.ex-os__note`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+- ResumoTreino: `.rs-left`: margin 4px 0 0 · font 700 14px/1.4 "DM Sans"
+- ResumoTreino: `.rs-sets td a`: gap 2px 8px · min-height 44px
+- ResumoTreino: `.rs-edit`: gap 8px · padding 8px 0
 - ResumoTreino: `.rs-hero`: gap 12px
 - ResumoTreino: `.rs-hero__text`: min-width 0
 - ResumoTreino: `.rs-title`: margin 0 · font 600 30px/1.1 "Fraunces", Georgia, "Times New Roman", serif
@@ -130,17 +208,26 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `execucao-treino-ultimo` | ExecucaoTreino `ultimo` | compact | — |
 | `resumo-treino-resumo` | ResumoTreino `resumo` | compact, medium, expanded, large | — |
 | `resumo-treino-incompleto` | ResumoTreino `incompleto` | compact | — |
 | `resumo-treino-salvo` | ResumoTreino `salvo` | compact | — |
+| `resumo-treino-por-fazer` | ResumoTreino `porFazer` | compact | — |
+| `resumo-treino-corrigir` | ResumoTreino `corrigir` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
+- **DEC-024** (2026-12-12): Módulo 03, segundo plano: ExecucaoTreino e o fluxo `02-fazer-treino-guiado` ganham o estado `segundoPlano` (Live Activity no iOS, notificação fixa no Android, aviso só com a aba aberta no web), conforme o RF-SAU-EXECUCAO-004 e a ADR-0039. Muda o protótipo, não o RF (DEC-003); reaprovação na mini rodada r07 do módulo…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-026** (2026-12-12): Módulo 03, plataformas: as 7 telas valem em Android, iOS e web; o estado `segundoPlano` da ExecucaoTreino só em Android e iOS (ADR-0039). Registrado em `telas_por_plataforma` na configuração da auditoria do 03 (D3)
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-039** (2026-12-12): O estado `segundoPlano` da ExecucaoTreino (Live Activity no iOS, notificação fixa no Android) é só evidência (`so_evidencia`): prova o fluxo, sem nota de aderência e sem bloquear o gate
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
 - **DEC-045** (2026-12-12): O cabeçalho do resumo do treino usa a data longa da plataforma ("terça-feira, 8 de dezembro"), sem texto do catálogo
 - **DEC-046** (2026-12-12): Salvar treino livre como novo pede o nome, preenchido com "Treino livre"; o checkbox começa desmarcado
+- **DEC-089** (2026-12-13): **Modo treino: o painel é do app, não do modelo** (ADR-0065, proposto). O painel `WorkoutCoach` lê e grava a mesma sessão da tela `ExecucaoTreino`, no aparelho, e funciona sem conexão; tocar em "Registrar série" não chama o modelo nem conta no teto de uso. Só fala e texto passam pelo modelo, que devolve uma ação de…
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-220** (2026-12-13): (DEC-201 a DEC-219 são de outras threads.) **Maestro e Playwright são testes E2E e usam tudo real, sem nenhum mock: 100% caixa preta**, contra a API de dev. Testes automatizados nativos do Android e do iOS (JVM/Roborazzi, swift-snapshot-testing) podem ter dados simulados
@@ -180,7 +267,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-007` | **Volume** = soma de carga × repetições das séries feitas; em par de halteres, carga por halter × 2; peso corporal sem carga extra não soma volume. **Séries** = número de séries feitas. Exibido na unidade configurada (`SAU-P-19`). |
-| `RN-SAU-EXECUCAO-008` | **Resumo:** duração, volume, séries, recordes da sessão (`RN-SAU-EXERCICIO-007`) e **mapa muscular**: grupos primários dos exercícios com ao menos uma série feita em tom forte, secundários em tom claro; exercícios sem grupo muscular não aparecem no mapa. "Concluir treino" com séries por fazer pede confirmação ("Concluir com {feitas} de {total} séries?"). Sessão sem nenhuma série feita não pode ser salva, só descartada. Descartar tem confirmação simples. Salvar faz o plano avançar (`RN-SAU-TREINO-010`). |
+| `RN-SAU-EXECUCAO-008` | **Resumo:** duração, volume, séries, recordes da sessão (`RN-SAU-EXERCICIO-007`) e **mapa muscular**: grupos primários dos exercícios com ao menos uma série feita em tom forte, secundários em tom claro; exercícios sem grupo muscular não aparecem no mapa. O resumo é a **última página da execução**, depois do último exercício (DEC-560): chega-se a ela por "Concluir treino", no rodapé do último exercício, deslizando ou tocando no último segmento da barra; ao registrar a última série do treino, o app vai para ela sozinho. Não há mais "Concluir treino" no topo. Com séries por fazer, a página avisa "{feitas} de {total} séries feitas" e o botão "Salvar treino" pede confirmação ("Concluir com {feitas} de {total} séries?"). Enquanto não salvar, a pessoa volta a qualquer exercício. Sessão sem nenhuma série feita não pode ser salva, só descartada. Descartar tem confirmação simples. Salvar faz o plano avançar (`RN-SAU-TREINO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -197,6 +284,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Recordes em destaque | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` |
 | C03 Séries não feitas | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` |
 | C04 Volume com halteres | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` |
+| C05 Ir ao resumo e voltar | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` |
+| C06 Corrigir uma série no resumo | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-007] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-007 codigo/` achar todos.
 
@@ -213,31 +302,40 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` |
+| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` |
+| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` |
 | Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` |
-| Cenário | `Resumo` | `fb21282b8d25b5cb` |
-| Cenário | `Séries não feitas` | `7afc2a6bd0c77de3` |
+| Cenário | `Resumo` | `9b56a52b92e8b242` |
+| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` |
 | Cenário | `Volume com halteres` | `4675e39aa8505b2a` |
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` |
-| RN | `RN-SAU-EXECUCAO-008` | `977504f883c7a810` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `55a1f0952935f458` |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `99c07256e577734d` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4b18825efd3465ee` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -256,5 +354,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
-| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Corrigir uma série no resumo` (novo); Cenário `Ir ao resumo e voltar` (novo); Cenário `Resumo` (fb21282b→9b56a52b); Cenário `Séries não feitas` (7afc2a6b→75be57b1); Componente `Chip` (novo); Componente `EmptyState` (novo); Componente `ListItem` (novo); Componente `RestTimer` (novo); Componente `SetRow` (novo); Componente `StepProgress` (novo); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589); Tela `saude-e-exercicios/ExecucaoTreino` (novo); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→66b64dc0); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (99c07256→4b18825e) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

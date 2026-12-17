@@ -88,7 +88,7 @@ import MFPAuthFakes
         #expect(model.outcome == .restricted)
     }
 
-    @Test("[RF-IDF-AUTH-005] C01/C02/C03 termos, criar família ou início")
+    @Test("[RF-IDF-AUTH-005] C01/C03 termos, criar família ou início")
     func destinations() async {
         #expect(await start(nil) == .accountTerms)
         #expect(await start(noFamily) == .familyCreate)

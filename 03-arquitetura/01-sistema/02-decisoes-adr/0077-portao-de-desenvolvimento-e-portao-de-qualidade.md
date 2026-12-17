@@ -8,6 +8,8 @@ atualizado: 2026-12-17
 
 # ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito
 
+> **Desde 2026-12-17, a [ADR-0081](0081-portoes-por-capacidade.md) define a unidade de cada portão:** o do PR roda uma vez, sobre os RFs que o código toca (`gate --base origin/main`), e o de qualidade, por capacidade (`gate 03/execucao-de-treino --fechamento`). Os comandos por módulo citados abaixo são os de antes. O item 9 (dívida do RF tocado) vale só nos componentes que o PR muda e sem o caso E2E que falta (`DEC-662`).
+
 O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"), aprovou a rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json) ("revisao de Portões e casos sem E2E aprovada") e respondeu à pergunta D1 dela: a dívida antiga do RF tocado bloqueia o PR (`DEC-481`). A separação dos dois portões na ferramenta ainda não foi implementada; até lá vale o `gate` atual.
 
 ## Contexto

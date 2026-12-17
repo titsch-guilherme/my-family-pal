@@ -1,0 +1,245 @@
+{
+  "modulo": "03-saude-e-exercicios",
+  "sha": "c19be4f46",
+  "gerado_em": "2026-12-16T22:01:22",
+  "tamanhos": [
+    "compact",
+    "medium",
+    "expanded",
+    "large"
+  ],
+  "telas": {
+    "AvaliacaoCorporal": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/AvaliacaoCorporal/AvaliacaoCorporal.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "4d0d00242650475b",
+      "estados": [
+        "protocolo",
+        "dobras3",
+        "erroFaixa",
+        "perfil",
+        "confirmar",
+        "resultado",
+        "circunferencias",
+        "dependente",
+        "excluir"
+      ],
+      "renderizacoes": 36,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 91,
+        "dado": 11,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "BibliotecaExercicios": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9fbf6c7cf50dcf6e",
+      "estados": [
+        "lista",
+        "filtro",
+        "trocar",
+        "vazio",
+        "criar",
+        "detalhe",
+        "historico"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 179,
+        "dado": 10,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "ExecucaoTreino": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9cd87367927f0496",
+      "estados": [
+        "serie",
+        "permissao",
+        "descanso",
+        "descansoFim",
+        "pesoCorporal",
+        "superset",
+        "menu",
+        "historico",
+        "dependente",
+        "retomar",
+        "segundoPlano",
+        "livre",
+        "trocarNaHora",
+        "adicionarNaHora",
+        "trocarBusca",
+        "naoIniciado",
+        "pausado",
+        "descansoPausado",
+        "descansoAjustado",
+        "sugestaoCarga",
+        "ultimo"
+      ],
+      "renderizacoes": 84,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 210,
+        "dado": 1,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Objetivos": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9cd97a54d2c48186",
+      "estados": [
+        "lista",
+        "vazio",
+        "criarTipo",
+        "criarMedida",
+        "criarValores",
+        "criado",
+        "alvoAtingido",
+        "acoes",
+        "editar",
+        "concluidos",
+        "arquivados",
+        "excluir",
+        "excluirSimples",
+        "dependente",
+        "avisoDependente"
+      ],
+      "renderizacoes": 60,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 120,
+        "dado": 6,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "Progresso": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "35fa431d143251b0",
+      "estados": [
+        "medidas",
+        "objetivo",
+        "foco",
+        "tabela",
+        "umRegistro",
+        "registrar",
+        "registrado",
+        "erro",
+        "registro",
+        "partida",
+        "excluir",
+        "semObjetivo",
+        "dependente",
+        "dependenteConta",
+        "acoesDependente"
+      ],
+      "renderizacoes": 60,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 181,
+        "dado": 8,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "ResumoTreino": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "5777270d5e74a682",
+      "estados": [
+        "resumo",
+        "incompleto",
+        "descartar",
+        "salvo",
+        "semRede",
+        "semRecorde",
+        "livre",
+        "porFazer",
+        "corrigir"
+      ],
+      "renderizacoes": 36,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 116,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "TreinosPlano": {
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "2818493142451816",
+      "estados": [
+        "visaoGeral",
+        "dia",
+        "acoes",
+        "series",
+        "trocar",
+        "removido",
+        "copiar",
+        "copiado",
+        "emAndamento",
+        "sessaoAberta",
+        "dependente",
+        "vazio",
+        "acoesTreino",
+        "editarTreino",
+        "excluirTreino",
+        "planoSemanal",
+        "criarPlano",
+        "copiarDe"
+      ],
+      "renderizacoes": 72,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 208,
+        "dado": 14,
+        "fora": 0
+      },
+      "bloqueios": 0
+    }
+  },
+  "resumo": {
+    "telas": 7,
+    "estados": 94,
+    "renderizacoes": 376,
+    "bloqueios": 0,
+    "aceitos": 0,
+    "por_checagem": {
+      "nativo": 0,
+      "tamanho": 0,
+      "vazamento": 0,
+      "classe": 0,
+      "estado": 0
+    },
+    "textos": {
+      "catalogo": 1105,
+      "dado": 50,
+      "fora": 0
+    }
+  }
+}

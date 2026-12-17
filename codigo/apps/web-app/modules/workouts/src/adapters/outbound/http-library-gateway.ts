@@ -22,7 +22,8 @@ const LIBRARY_TTL_MS = 60_000;
 const LIBRARY_SETTLE_MS = 20_000;
 const LIBRARY_SETTLING_TTL_MS = 900;
 
-export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway {
+/** The gateway, plus `forget` to drop the cached list (a finished workout changes "last used"). */
+export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway & { readonly forget: () => void } {
   // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
   const http = withTimeZone(client);
   const get = async <T>(name: string, p: Record<string, unknown>, call?: Call) =>
@@ -54,6 +55,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
   };
 
   return {
+    forget: () => library.clear(),
     // ADR-0076: the app downloads the whole library (every page; it was cut at 100) and ranks the text itself, with the
     // algorithm the service and the native apps share. The list is kept a minute, so typing does not download it again.
     searchExercises: async ({ text, ...rest }, call) => {

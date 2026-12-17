@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Resumo do estado do projeto
@@ -21,6 +21,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Revisão de PR (2026-12-16, `DEC-600`):** cada PR é revisado numa thread nova com a skill `/revisar-pr`, e o log entra no próprio PR, em `08-governanca/atas-e-decisoes/revisoes-de-pr/`. Log: `logs/2026-12-16-skill-de-revisao-de-pr.md`.
 
 - **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Web do teclado, das folhas e do esqueleto pronto na branch `claude/project-thread-9rlr9x`; faltam tema escuro, logo, Android e iOS. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
+- **Portões por capacidade (2026-12-17, ADR-0081, `DEC-660` a `DEC-662`):** o portão de código roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o código toca, nos componentes que ele muda; o de qualidade, por capacidade (`gate 03/execucao-de-treino --fechamento`). A auditoria de requisito continua por módulo. Log: `logs/2026-12-17-portoes-por-capacidade.md`.
 
 ## Decisões vigentes do responsável
 

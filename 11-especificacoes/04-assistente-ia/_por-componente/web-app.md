@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IA
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Fila de `web-app` — 04-assistente-ia
@@ -75,6 +75,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 29 | RF-IA-CONVERSA-015 | Ditado por voz | [spec](../conversacao/RF-IA-CONVERSA-015/web-app.md) | a fazer | pronta |  |
 | 30 | RF-IA-CONVERSA-016 | Cartões de visualização | [spec](../conversacao/RF-IA-CONVERSA-016/web-app.md) | a fazer | pronta |  |
 | 31 | RF-IA-CONVERSA-017 | Avaliar a resposta | [spec](../conversacao/RF-IA-CONVERSA-017/web-app.md) | a fazer | pronta |  |
-| 32 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/web-app.md) | a fazer | pronta |  |
-| 33 | RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | [spec](../receita-por-foto-ou-texto/RF-IA-RECEITA-001/web-app.md) | a fazer | pronta |  |
-| 34 | RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | [spec](../registro-alimentar/RF-IA-REGISTRO-001/web-app.md) | a fazer | pronta |  |
+| 32 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | [spec](../conversacao/RF-IA-CONVERSA-018/web-app.md) | a fazer | bloqueada |  |
+| 33 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/web-app.md) | a fazer | pronta |  |
+| 34 | RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | [spec](../receita-por-foto-ou-texto/RF-IA-RECEITA-001/web-app.md) | a fazer | pronta |  |
+| 35 | RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | [spec](../registro-alimentar/RF-IA-REGISTRO-001/web-app.md) | a fazer | pronta |  |

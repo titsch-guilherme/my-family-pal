@@ -110,7 +110,7 @@ export function DietPage() {
       gap={4}
       topBar={topBar}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           <Button busy={action.busy} disabled={value === current} onClick={() => void save(value, query.data.restrictions)}>
             {t.common.save}
           </Button>
@@ -159,7 +159,7 @@ export function AllergiesPage() {
       gap={4}
       topBar={topBar}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           <Button busy={action.busy} disabled={!changed} onClick={() => void save(query.data.diet, value)}>
             {t.common.save}
           </Button>

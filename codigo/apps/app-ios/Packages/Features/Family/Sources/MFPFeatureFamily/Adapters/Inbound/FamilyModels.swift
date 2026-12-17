@@ -562,6 +562,8 @@ public final class MemberModel: FamilyActionModel {
     }
 
     public func renewInvite() async {
+        // A new link invite replaces the expired one; RenewInvite is only for a pending member (RN-IDF-CONVITE-009).
+        if content?.member.kind == .dependent { return await inviteAccountLink() }
         guard let c = content, let link = await act({ try await useCases.renewInvite(c.data.viewer.familyId, memberId: memberId) }, confirmed: pending) else { return }
         request(link)
     }

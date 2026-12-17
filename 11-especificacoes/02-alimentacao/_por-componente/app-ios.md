@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-ALI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-ios` — 02-alimentacao
