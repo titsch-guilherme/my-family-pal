@@ -851,7 +851,10 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)"
+      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)",
+      "so_evidencia": [
+        "ios"
+      ]
     },
     {
       "id": "tela-folha-teclado",
