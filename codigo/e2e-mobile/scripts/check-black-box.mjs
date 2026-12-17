@@ -13,15 +13,14 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /**
- * Mock-variant flows that still exist, one file per line: the sign-in screen, the three invite link ones (the dev iOS
- * app does not get the link, PQ-182) and the workout ones of module 03, which have no black-box journey yet. Never add
- * to it: a new flow is a real journey or a native test.
+ * Mock-variant flows that still exist, one file per line: the three invite link ones (the dev iOS app does not get the
+ * link, PQ-182) and the workout ones of module 03, which have no black-box journey yet. Never add to it: a new
+ * flow is a real journey or a native test.
  */
 export const LEGACY = [
   'flows/identidade-e-familia/aceitar-convite-fluxo.yaml',
   'flows/identidade-e-familia/aceitar-convite.yaml',
   'flows/identidade-e-familia/convite-indisponivel.yaml',
-  'flows/identidade-e-familia/login.yaml',
   'flows/saude-e-exercicios/01-montar-plano.yaml',
   'flows/saude-e-exercicios/02-fazer-treino-guiado.yaml',
   'flows/saude-e-exercicios/fazer-treino-guiado.yaml',

@@ -1,0 +1,74 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "e2e",
+  "rodada": "2026-12-17-decisoes-da-ausencia",
+  "gerado_em": "2026-12-17T12:40:50Z",
+  "exportado_em": "2026-12-17T13:06:45.592Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "DEC:DEC-483": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "b988a0b13ea9fafb",
+      "tipo": "decisao",
+      "id": "DEC-483",
+      "titulo": "Lista de convites: só o mais recente de cada pessoa"
+    },
+    "PERGUNTA:PQ-371": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "31ae47960b0543c1",
+      "tipo": "pergunta",
+      "id": "PQ-371",
+      "titulo": "Escrever no contrato que a lista traz um convite por pessoa"
+    },
+    "PERGUNTA:PQ-372": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "690e342e685a09a2",
+      "tipo": "pergunta",
+      "id": "PQ-372",
+      "titulo": "Convite vencido: o serviço segue a tabela, ou a tabela muda?"
+    },
+    "PERGUNTA:PORTAO-EXCECAO": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "f15a9c145d40d828",
+      "tipo": "pergunta",
+      "id": "PORTAO-EXCECAO",
+      "titulo": "Dívida antiga num PR: quando cabe exceção?"
+    },
+    "PERGUNTA:IOS-JORNADA-03": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "Desabilitar o teste e deixar como item pendente de backlog com o identificador do teste",
+      "hash": "ffe9ef4a5844791f",
+      "tipo": "pergunta",
+      "id": "IOS-JORNADA-03",
+      "titulo": "Jornada de convites no iPhone falha às vezes no login"
+    },
+    "DEC:PR-267-RODADAS": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "9296a974506b9e46",
+      "tipo": "decisao",
+      "id": "PR-267-RODADAS",
+      "titulo": "PR 267 entrou sem três rodadas seguidas no iPhone"
+    },
+    "PERGUNTA:PQ-345": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "c8624ac2a24f236c",
+      "tipo": "pergunta",
+      "id": "PQ-345",
+      "titulo": "Saúde no celular: duas partes que ficaram abertas"
+    }
+  }
+}

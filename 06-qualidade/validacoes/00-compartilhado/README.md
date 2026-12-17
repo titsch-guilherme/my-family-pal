@@ -42,5 +42,5 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 5/11 | E3 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
+| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 6/12 | E3 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 13/21 | E3 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
