@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-SAU-EXERCICIO-005 Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)
@@ -17,34 +17,35 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-005` | `da6ccbbce980cda8` | E2 |
-| Cenário | `Histórico` | `72c7f83e01ff9054` | E2 |
-| Cenário | `Durante a execução` | `51795958ea625ff3` | E2 |
-| Cenário | `Histórico de outro membro` | `a27d53b569d81699` | E2 |
-| RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` | E2 |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` | E2 |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `05b121d426816855` | E3 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `c76bdd42c5fcd13e` | E3 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
-| Componente | `RestTimer` | `14d6d0372f28a999` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `SetRow` | `9b27b89f868bc0ca` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E2 |
-| Componente | `StepProgress` | `84ba4408cd950179` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-005` | `da6ccbbce980cda8` | E2 | — |
+| Cenário | `Histórico` | `72c7f83e01ff9054` | E2 | — |
+| Cenário | `Durante a execução` | `51795958ea625ff3` | E2 | — |
+| Cenário | `Histórico de outro membro` | `a27d53b569d81699` | E2 | — |
+| RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` | E2 | — |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` | E4 | and, ios, sau |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` | E4 | and, ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | E4 | and, ios |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E4 | and, ios |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 | — |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E4 | and, ios |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E4 | and, ios |
+| Componente | `Sheet` | `d93df14393e5f570` | E2 | — |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E4 | and, ios |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -54,13 +55,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Durante a execução | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Durante a execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Durante a execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Durante a execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Histórico de outro membro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Histórico de outro membro | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Histórico de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Histórico de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Durante a execução | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Histórico de outro membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -74,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E3 | 2026-12-16 | `6cea1580` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois da aprovação da r22 e do merge da main. Suítes: serviço 207+89, web-app 150+101+61, Android 436 JVM (200 capturas Roborazzi), iOS 86+145+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E4 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 
 ## 3. RNF verificados junto
 
@@ -88,6 +90,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
 | V2 | 2026-12-16 | Tela `saude-e-exercicios/BibliotecaExercicios` 2d2bab5f→05b121d4; Tela `saude-e-exercicios/ExecucaoTreino` d6f14731→c76bdd42 | C01, C02, C03 | — | E3 |
+| V3 | 2026-12-17 | só web: Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` 892e6632→d3b3e902; Tela `saude-e-exercicios/BibliotecaExercicios` 05b121d4→e66aab34; Tela `saude-e-exercicios/ExecucaoTreino` c76bdd42→a8eae146; Componente `Checkbox` novo; Componente `RestTimer` 14d6d037→863e1849; Componente `SetRow` 9b27b89f→7ca14cad; Componente `StepProgress` 84ba4408→31f51219 | C01, C02, C03 | — | E4 |
 
 ## 5. Critérios retirados
 
