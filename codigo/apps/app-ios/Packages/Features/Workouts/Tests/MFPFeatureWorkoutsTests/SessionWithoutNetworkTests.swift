@@ -141,6 +141,21 @@ import Testing
         #expect(await w.store.pendingUploads().count == 1)
     }
 
+    @Test("[RF-SAU-EXECUCAO-009] C01 Sessão de quem saiu da conta não abre para a conta seguinte")
+    func signedOutSessionIsGone() async throws {
+        let w = await World()
+        let (_, flow, _) = try await opened(w)
+        let left = try #require(flow.session)
+        await w.uc.signedOut()
+        await w.uc.persist(left, language: .ptBR) // a write that was already on its way
+        await w.gateway.setOffline(true)
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow())
+        await training.refresh()
+        #expect(training.offlineSession == nil)
+        #expect(await w.store.open().isEmpty)
+        #expect(await w.alerts.ended == 1, "a Live Activity sai junto")
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C01 Salvar recusado pelo serviço avisa e mantém a sessão")
     func refusedSaveKeepsSession() async throws {
         let w = await World()

@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (184)
+## Decisões de implementação perenes (185)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -193,13 +193,14 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-500 | As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta. Pedido do responsável na thread: "vamos… | ADR-0072; `02-requisitos-nao-funcionais/02-por-componente/api-agente`;… |
 | DEC-510 | Reduzir agora os alarmes do CloudWatch, enquanto o custo ainda é pequeno. O aviso de free tier (9,14 de 10 alarmes em um dia e meio) levou à leitura das contas: 87 alarmes e 226… | ADR-0073; `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md` §2; `codigo/infra` |
 | DEC-521 | Receitas da planilha do responsável entram só com ingredientes e quantidades. | `08-governanca/backlog/README.md` (`BL-ALI-CARGA-02`); ADR-0074 item 8 |
-| DEC-523 | Auditorias como portão. | Todos os módulos; `pronto` e `gate` da `auditoria_dev.py` |
+| DEC-523 | Auditorias como portão. | Todos os módulos; `pronto` e `gate` da `auditoria_dev.py`; DEC-472, DEC-476 |
 | DEC-525 | Execução de treino: cinco regras. | `RN-SAU-EXECUCAO-003`, `-004`, `-006`, `-013`, `RF-SAU-EXECUCAO-005`, ADR-0039, contrato de saúde (a mudar na rodada do… |
 | DEC-526 | Alimentação: quatro regras. | `RN-APP-NAV-008`, `RF-ALI-DIARIO-002`, `RF-ALI-CARDAPIO-008`, `RN-ALI-CARDAPIO-009`, `RN-ALI-DIARIO-001`, `-007` (a… |
 | DEC-531 | Android: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no web do PR 228. (1) Objetivos: o `HealthUseCases` vira um só no app (`@Singleton`) e guarda o… | `codigo/apps/app-android` (`:core:designsystem`, `:feature:family`, `:feature:goals`, `:feature:workouts`) |
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
+| DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 
 ## Decisões de implementação temporárias abertas (37)
 
@@ -245,7 +246,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-528 | primeira rodada de feedbacks fechada | Decisões do documento consolidado de feedbacks valem como entrada das rodadas |
 | DEC-561 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR da etapa A do módulo 03. |
 
-## ADRs aprovados e propostos (73)
+## ADRs aprovados e propostos (76)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -324,3 +325,6 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0075 — Relevância na busca do catálogo base de alimentos](../03-arquitetura/01-sistema/02-decisoes-adr/0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) | aprovado |
 | [ADR-0076 — Busca de exercícios com relevância, no app (catálogo baixado)](../03-arquitetura/01-sistema/02-decisoes-adr/0076-busca-de-exercicios-com-relevancia-no-app.md) | aprovado |
 | [ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) | proposto |
+| [ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família](../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md) | proposto |
+| [ADR-0079 — Tema escuro mais claro](../03-arquitetura/01-sistema/02-decisoes-adr/0079-paleta-do-tema-escuro-mais-clara.md) | proposto |
+| [ADR-0080 — Logo sem a letra, com versão clara e escura](../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) | proposto |

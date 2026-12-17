@@ -233,6 +233,12 @@ public struct WorkoutsUseCases: Sendable {
         await store.open().first { $0.state == .inProgress && $0.memberId == $0.recordedBy }
     }
 
+    /// Sair da conta apaga as sessões em andamento do aparelho (ADR-0038, item 3): sem isto, `ownOngoing` mostraria o
+    /// treino de quem saiu à próxima conta. A fila de envio fica.
+    public func signedOut() async {
+        for s in await store.open() { await ended(s) }
+    }
+
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
     /// O histórico não é esperado: chega depois, com a sessão já na tela (`history(for:)`).
     public func start(workout: Workout?, member: HealthMember, viewer: Viewer, freeName: String, replacing: Bool = false) async throws -> WorkoutSession {

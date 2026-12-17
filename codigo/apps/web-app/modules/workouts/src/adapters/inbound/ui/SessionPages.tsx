@@ -58,7 +58,7 @@ export function SessionPage() {
   const { state, setSession, retry } = useSessionData();
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <LoadError onRetry={retry} />;
-  return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} />;
+  return <SessionStart household={state.data.household} member={state.data.member} session={state.data.session} setSession={setSession} reload={retry} />;
 }
 
 export function Loading() {
@@ -87,7 +87,7 @@ interface ViewProps {
 }
 
 /** Starts the asked workout, or offers to continue the session in progress (RF-SAU-EXECUCAO-001). */
-function SessionStart({ household, member, session, setSession }: ViewProps) {
+function SessionStart({ household, member, session, setSession, reload }: ViewProps & { readonly reload: () => void }) {
   const uc = useSessionUseCases();
   const [params, setParams] = useSearchParams();
   const wanted = params.get('workout');
@@ -126,7 +126,9 @@ function SessionStart({ household, member, session, setSession }: ViewProps) {
   useEffect(() => {
     if (conflict && wantedId) void uc.workoutName(wantedId).then(setWantedName);
   }, [conflict, wantedId, uc]);
-  if (!session && wanted !== null && failed) return <LoadError onRetry={() => void start()} />;
+  // Reads the session again before starting: when only the answer was lost, the service already has it and would refuse
+  // a second start (409 session-in-progress) every time.
+  if (!session && wanted !== null && failed) return <LoadError onRetry={reload} />;
   if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Loading />;
   const started = formatTime(session.startedAt);
   return (
