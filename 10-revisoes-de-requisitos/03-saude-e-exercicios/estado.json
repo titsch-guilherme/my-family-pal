@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-17T08:00:54",
+  "atualizado": "2026-12-17T09:43:56",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3227,7 +3227,7 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d8e0558f7514ad09",
+      "hash": "96295fe40befcb32",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3306,6 +3306,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "89436302932d65ac"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565: item k, texto novo do motivo de manter a carga",
+          "divergencias": [
+            "DIV-161"
+          ],
+          "hash": "96295fe40befcb32",
+          "hash_anterior": "d8e0558f7514ad09",
+          "feedback": "correção mecânica (DEC-565: item k, texto novo do motivo de manter a carga); DIV-161"
         }
       ]
     },
