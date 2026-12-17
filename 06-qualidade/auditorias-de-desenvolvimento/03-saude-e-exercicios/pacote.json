@@ -602,7 +602,7 @@
     "TEXTO:workouts.tabOverview": "9de73fff00eb7e51",
     "TEXTO:workouts.targetShort": "8734d783ceb88572",
     "TEXTO:workouts.targetShortWeight": "ba91213c855966d8",
-    "TEXTO:workouts.timeOf": "c3f8fa4600b571cc",
+    "TEXTO:workouts.timeOf": "4e1be41d6e576ad9",
     "TEXTO:workouts.todayAt": "0e83a4da4b3cf430",
     "TEXTO:workouts.tomorrowAt": "72d1cfbf0e5c74dc",
     "TEXTO:workouts.undoSuperset": "26d050de4b6f1116",
@@ -615,7 +615,7 @@
     "DADOS": "21671eafd0ce329e",
     "ROTEIRO": "a11c4cb0b947551b",
     "TEXTO:session.skipRestShort": "1c6df63cee5e701d",
-    "TEXTO:session.suggestKeepNewLoadWhy": "3dc07b3f7e841a1f"
+    "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443"
   },
   "mudancas": [
     {
@@ -635,6 +635,24 @@
       "sha": "81d9f4d75",
       "de": "",
       "para": "3dc07b3f7e841a1f"
+    },
+    {
+      "item": "TEXTO:workouts.timeOf",
+      "classe": "mecanica",
+      "ref": "DIV-168",
+      "em": "2026-12-17T13:08:07",
+      "sha": "3de31d949",
+      "de": "c3f8fa4600b571cc",
+      "para": "4e1be41d6e576ad9"
+    },
+    {
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
+      "classe": "decisao",
+      "ref": "DEC-565",
+      "em": "2026-12-17T13:08:08",
+      "sha": "3de31d949",
+      "de": "3dc07b3f7e841a1f",
+      "para": "022e3cd40c86d443"
     }
   ]
 }
