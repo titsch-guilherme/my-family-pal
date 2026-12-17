@@ -101,4 +101,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- 2026-12-17: a RN-APP-NAV-004 também vale para os formulários. No web, "Adicionar membro" guarda o nome e a opção ao trocar de destino (`codigo/apps/web-app/modules/family/tests/rf-app-nav-003.test.tsx`, Vitest, passou). O caso C02 continua `N/A` no web, porque o cenário é da mensagem do Assistente (DEC-578). Os outros formulários estão na DIV-160.
