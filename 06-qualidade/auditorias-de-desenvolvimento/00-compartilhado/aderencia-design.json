@@ -2,7 +2,7 @@
   "modulo": "00-compartilhado",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-17T16:24:59",
+  "atualizado": "2026-12-17T15:56:29",
   "comparacoes": [
     {
       "arquivo": "and-dados-atualizado-compact-nativo.png",
@@ -304,100 +304,6 @@
       "comparado_em": "2026-12-17T16:24:53"
     },
     {
-      "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
-      "plataforma": "and",
-      "roteiro": "tela-folha-arrastando",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaArrastando",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "prototipo_img": "proto-TecladoEFolhas-folhaArrastando-compact-light-and.png",
-      "diff_img": "diff-and-tela-folha-arrastando-compact-nativo.png",
-      "ssim": 0.8391,
-      "layout": 0.9937,
-      "cor": 0.3885,
-      "conteudo": 0.8153,
-      "aderencia": 0.7953,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1076,
-          "x": 0.041,
-          "y": 0.427,
-          "w": 0.923,
-          "h": 0.246
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0667,
-          "x": 0.041,
-          "y": 0.019,
-          "w": 0.923,
-          "h": 0.209
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0471,
-          "x": 0.267,
-          "y": 0.227,
-          "w": 0.677,
-          "h": 0.199
-        }
-      ],
-      "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "2bd27c595",
-      "comparado_em": "2026-12-17T16:24:56"
-    },
-    {
-      "arquivo": "and-tela-folha-compact-nativo.png",
-      "plataforma": "and",
-      "roteiro": "tela-folha",
-      "tela": "TecladoEFolhas",
-      "estado": "folha",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "prototipo_img": "proto-TecladoEFolhas-folha-compact-light-and.png",
-      "diff_img": "diff-and-tela-folha-compact-nativo.png",
-      "ssim": 0.9822,
-      "layout": 1,
-      "cor": 0.9941,
-      "conteudo": 0.5072,
-      "aderencia": 0.9899,
-      "deslocamento": 0,
-      "regioes": [],
-      "limiar": 0.95,
-      "status": "ok",
-      "sha": "2bd27c595",
-      "comparado_em": "2026-12-17T16:24:58"
-    },
-    {
-      "arquivo": "and-tela-formulario-compact-nativo.png",
-      "plataforma": "and",
-      "roteiro": "tela-formulario",
-      "tela": "TecladoEFolhas",
-      "estado": "formulario",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "prototipo_img": "proto-TecladoEFolhas-formulario-compact-light-and.png",
-      "diff_img": "diff-and-tela-formulario-compact-nativo.png",
-      "ssim": 0.9683,
-      "layout": 0.9985,
-      "cor": 0.9993,
-      "conteudo": 0.4423,
-      "aderencia": 0.9836,
-      "deslocamento": 0,
-      "regioes": [],
-      "limiar": 0.95,
-      "status": "ok",
-      "sha": "2bd27c595",
-      "comparado_em": "2026-12-17T16:24:59"
-    },
-    {
       "arquivo": "ios-dados-atualizado-compact-nativo.png",
       "plataforma": "ios",
       "roteiro": "dados-atualizado",
@@ -417,8 +323,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:30"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:14"
     },
     {
       "arquivo": "ios-dados-guardado-compact-nativo.png",
@@ -440,8 +346,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:31"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:15"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
@@ -454,17 +360,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-ios.png",
       "diff_img": "diff-ios-dados-sem-conexao-compact-nativo.png",
-      "ssim": 0.7729,
-      "layout": 0.9807,
+      "ssim": 0.7757,
+      "layout": 0.9812,
       "cor": 0.9442,
       "conteudo": 0.8204,
-      "aderencia": 0.8695,
+      "aderencia": 0.8711,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:32"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:16"
     },
     {
       "arquivo": "ios-nav-barra-compact-nativo.png",
@@ -486,8 +392,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:34"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:17"
     },
     {
       "arquivo": "ios-nav-dependente-compact-nativo.png",
@@ -509,8 +415,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:35"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:19"
     },
     {
       "arquivo": "ios-nav-gaveta-expanded-nativo.png",
@@ -532,8 +438,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:36"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:20"
     },
     {
       "arquivo": "ios-nav-gaveta-large-nativo.png",
@@ -555,8 +461,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:37"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:21"
     },
     {
       "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
@@ -578,8 +484,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:38"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:22"
     },
     {
       "arquivo": "ios-nav-personalizar-compact-nativo.png",
@@ -601,8 +507,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:40"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:24"
     },
     {
       "arquivo": "ios-nav-rail-medium-nativo.png",
@@ -624,8 +530,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:41"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:25"
     },
     {
       "arquivo": "ios-nav-secoes-compact-nativo.png",
@@ -647,8 +553,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:42"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:26"
     },
     {
       "arquivo": "ios-nav-selo-compact-nativo.png",
@@ -670,8 +576,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:43"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:27"
     },
     {
       "arquivo": "ios-nav-tela-interna-compact-nativo.png",
@@ -693,8 +599,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:44"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:28"
     },
     {
       "arquivo": "web-dados-acao-indisponivel-compact.png",
@@ -1339,6 +1245,100 @@
       "status": "ok",
       "sha": "9767de52f",
       "comparado_em": "2026-12-17T15:30:17"
+    },
+    {
+      "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "tela-folha-arrastando",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaArrastando",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
+      "prototipo_img": "proto-TecladoEFolhas-folhaArrastando-compact-light-and.png",
+      "diff_img": "diff-and-tela-folha-arrastando-compact-nativo.png",
+      "ssim": 0.8391,
+      "layout": 0.9937,
+      "cor": 0.3885,
+      "conteudo": 0.8153,
+      "aderencia": 0.7953,
+      "deslocamento": 0,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.1076,
+          "x": 0.041,
+          "y": 0.427,
+          "w": 0.923,
+          "h": 0.246
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0667,
+          "x": 0.041,
+          "y": 0.019,
+          "w": 0.923,
+          "h": 0.209
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0471,
+          "x": 0.267,
+          "y": 0.227,
+          "w": 0.677,
+          "h": 0.199
+        }
+      ],
+      "limiar": 0.95,
+      "status": "abaixo",
+      "sha": "2bd27c595",
+      "comparado_em": "2026-12-17T16:24:56"
+    },
+    {
+      "arquivo": "and-tela-folha-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "tela-folha",
+      "tela": "TecladoEFolhas",
+      "estado": "folha",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
+      "prototipo_img": "proto-TecladoEFolhas-folha-compact-light-and.png",
+      "diff_img": "diff-and-tela-folha-compact-nativo.png",
+      "ssim": 0.9822,
+      "layout": 1,
+      "cor": 0.9941,
+      "conteudo": 0.5072,
+      "aderencia": 0.9899,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "2bd27c595",
+      "comparado_em": "2026-12-17T16:24:58"
+    },
+    {
+      "arquivo": "and-tela-formulario-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "tela-formulario",
+      "tela": "TecladoEFolhas",
+      "estado": "formulario",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
+      "prototipo_img": "proto-TecladoEFolhas-formulario-compact-light-and.png",
+      "diff_img": "diff-and-tela-formulario-compact-nativo.png",
+      "ssim": 0.9683,
+      "layout": 0.9985,
+      "cor": 0.9993,
+      "conteudo": 0.4423,
+      "aderencia": 0.9836,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "2bd27c595",
+      "comparado_em": "2026-12-17T16:24:59"
     }
   ]
 }

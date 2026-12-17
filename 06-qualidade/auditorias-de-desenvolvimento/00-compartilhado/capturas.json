@@ -18,8 +18,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:54",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -58,8 +58,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:54",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -100,8 +100,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -151,8 +151,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -194,8 +194,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -221,27 +221,6 @@
       "origem": "maestro"
     },
     {
-      "arquivo": "and-nav-fonte-grande-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "NavegacaoPrincipal",
-      "estado": "padrao",
-      "rfs": [
-        "RF-APP-NAV-004"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
-      "roteiro": "nav-fonte-grande",
-      "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
       "arquivo": "and-nav-gaveta-expanded-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -262,8 +241,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -308,8 +287,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -350,8 +329,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -391,8 +370,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -436,8 +415,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -478,8 +457,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -518,8 +497,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -560,8 +539,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -584,88 +563,6 @@
       "origem": "maestro"
     },
     {
-      "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaArrastando",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Folha acompanhando o dedo",
-      "roteiro": "tela-folha-arrastando",
-      "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-folha-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folha",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Folha de ações da receita aberta",
-      "roteiro": "tela-folha",
-      "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-folha-teclado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaTeclado",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Folha com campo acima do teclado",
-      "roteiro": "tela-folha-teclado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a9cdf7484",
-      "capturado_em": "2026-12-16T23:23:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-folha-teclado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaTeclado",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [
-        "C04"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Folha com campo acima do teclado",
-      "roteiro": "tela-folha-teclado",
-      "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
       "arquivo": "and-tela-formulario-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -680,8 +577,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -701,50 +598,8 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2bd27c595",
-      "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-treino-teclado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "treinoTeclado",
-      "rfs": [
-        "RF-APP-TELA-001"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Série em edição durante o descanso, com o teclado numérico",
-      "roteiro": "tela-treino-teclado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a9cdf7484",
-      "capturado_em": "2026-12-16T23:23:22",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-treino-teclado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "treinoTeclado",
-      "rfs": [
-        "RF-APP-TELA-001"
-      ],
-      "criterios": [
-        "C03"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Série em edição durante o descanso, com o teclado numérico",
-      "roteiro": "tela-treino-teclado",
-      "dados": "app com adaptadores simulados",
-      "sha": "a9cdf7484",
-      "capturado_em": "2026-12-16T23:23:22",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:55:53",
       "origem": "roborazzi"
     },
     {
@@ -764,8 +619,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:03",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -804,8 +659,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:03",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -846,8 +701,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:03",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -897,8 +752,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:03",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -940,8 +795,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:04",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -987,8 +842,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:04",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1033,8 +888,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:05",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1075,8 +930,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:05",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1116,8 +971,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:06",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1161,8 +1016,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:06",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1203,8 +1058,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:06",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1243,8 +1098,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:06",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1285,8 +1140,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "b802ca6cb",
-      "capturado_em": "2026-12-16T21:33:06",
+      "sha": "e8230ba98",
+      "capturado_em": "2026-12-17T10:53:44",
       "origem": "xctest-render"
     },
     {
@@ -1986,7 +1841,152 @@
       "sha": "9767de52f",
       "capturado_em": "2026-12-17T10:29:34",
       "origem": "playwright"
+    },
+    {
+      "arquivo": "and-nav-fonte-grande-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
+      "roteiro": "nav-fonte-grande",
+      "dados": "app com adaptadores simulados",
+      "sha": "2bd27c595",
+      "capturado_em": "2026-12-17T11:23:55",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaArrastando",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha acompanhando o dedo",
+      "roteiro": "tela-folha-arrastando",
+      "dados": "app com adaptadores simulados",
+      "sha": "2bd27c595",
+      "capturado_em": "2026-12-17T11:23:55",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-folha-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "folha",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de ações da receita aberta",
+      "roteiro": "tela-folha",
+      "dados": "app com adaptadores simulados",
+      "sha": "2bd27c595",
+      "capturado_em": "2026-12-17T11:23:55",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-folha-teclado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaTeclado",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha com campo acima do teclado",
+      "roteiro": "tela-folha-teclado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a9cdf7484",
+      "capturado_em": "2026-12-16T23:23:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-folha-teclado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "folhaTeclado",
+      "rfs": [
+        "RF-APP-TELA-002"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha com campo acima do teclado",
+      "roteiro": "tela-folha-teclado",
+      "dados": "app com adaptadores simulados",
+      "sha": "2bd27c595",
+      "capturado_em": "2026-12-17T11:23:55",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-treino-teclado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTeclado",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Série em edição durante o descanso, com o teclado numérico",
+      "roteiro": "tela-treino-teclado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a9cdf7484",
+      "capturado_em": "2026-12-16T23:23:22",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-tela-treino-teclado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTeclado",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Série em edição durante o descanso, com o teclado numérico",
+      "roteiro": "tela-treino-teclado",
+      "dados": "app com adaptadores simulados",
+      "sha": "a9cdf7484",
+      "capturado_em": "2026-12-16T23:23:22",
+      "origem": "roborazzi"
     }
   ],
-  "atualizado": "2026-12-17T11:23:55"
+  "atualizado": "2026-12-17T10:55:53"
 }
