@@ -3,13 +3,7 @@ package com.myfamilypal.feature.workouts.sessao
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onRoot
-import androidx.core.graphics.Insets
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import com.myfamilypal.feature.workouts.domain.ExerciseSession
-import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
@@ -24,6 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import java.time.LocalDate
 
 /** The scenarios of Treinos and Exercícios that happen during a session, mocked layer (DEC-261). */
@@ -115,19 +110,15 @@ class SessionHistoryScreenTest {
         x.doesNotSee("Recorde")
     }
 
-    // Seen on the device: the sheets of the workout are drawn in the screen, and a short one stayed whole behind the keyboard.
+    // Seen on the device: a short sheet stayed whole behind the keyboard.
     @Test
     fun `a folha da nota fica inteira acima do teclado`() {
         x.session(atPullover())
         x.tap("Nota")
-        val keyboard = 900
-        compose.runOnIdle {
-            val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, keyboard)).setVisible(WindowInsetsCompat.Type.ime(), true).build()
-            ViewCompat.dispatchApplyWindowInsets(compose.activity.window.decorView, insets)
-        }
+        compose.runOnIdle { SimulatedKeyboard.show() }
         compose.waitForIdle()
-        val screen = compose.onRoot().fetchSemanticsNode().size.height
-        val save = compose.onNode(hasText("Salvar") and hasClickAction()).fetchSemanticsNode().boundsInRoot
-        assertTrue("$save, $screen", save.bottom <= screen - keyboard)
+        val save = compose.onNode(hasText("Salvar") and hasClickAction()).fetchSemanticsNode().boundsInWindow
+        val screen = compose.activity.window.decorView.height
+        assertTrue("$save, $screen", save.bottom <= screen - SimulatedKeyboard.HEIGHT)
     }
 }

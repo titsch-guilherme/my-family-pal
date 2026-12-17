@@ -247,7 +247,7 @@ class HttpHealthStoreTest {
         assertValid("FinishWorkoutSession")
         val sent = command("FinishWorkoutSession")
         assertEquals(fixtureSession.id, sent.request.headers[MfpHeaders.IDEMPOTENCY_KEY])
-        val sets = sent.body!!.jsonObject["exercises"]!!.jsonArray.sumOf { it.jsonObject["sets"]!!.jsonArray.size }
+        val sets = sent.body!!.jsonObject["exercises"]!!.jsonArray.sumOf { e -> e.jsonObject["sets"]!!.jsonArray.count { "completedAt" in it.jsonObject } }
         assertEquals(fixtureSession.exercises.sumOf { e -> e.sets.count { it.done } }, sets, "every set logged offline went")
     }
 

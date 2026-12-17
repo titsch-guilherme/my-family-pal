@@ -17,10 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -859,23 +856,24 @@ private fun SwapSheet(e: WorkoutExercise, o: PlanOverlay.Swap, ui: PlanUi, vm: W
 private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val rest = stringResource(R.string.workouts_rest)
     val names = ui.overview.workouts.map { it.id to it.name }
-    PlanSheet(vm::close, stringResource(R.string.workouts_plan_by_weekday)) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            java.time.DayOfWeek.entries.forEach { d ->
-                val day = weekdayLong(d)
-                val workoutId = o.workouts[d]
-                // The boxes line up even where the label of the time takes two lines.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-                    Box(Modifier.weight(2f)) {
-                        ChoiceSelect<String?>(day, names.firstOrNull { it.first == workoutId }?.second ?: rest, listOf<Pair<String?, String>>(null to rest) + names) { vm.setWeekday(d, it) }
-                    }
-                    Box(Modifier.weight(1f)) {
-                        MfpField(label = stringResource(R.string.workouts_time_of, day), value = o.times[d].orEmpty(), onValueChange = { vm.setWeekdayTime(d, it) }, maxLength = 5, enabled = workoutId != null)
-                    }
+    PlanSheet(
+        vm::close,
+        stringResource(R.string.workouts_plan_by_weekday),
+        actions = { MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth()) },
+    ) {
+        java.time.DayOfWeek.entries.forEach { d ->
+            val day = weekdayLong(d)
+            val workoutId = o.workouts[d]
+            // The boxes line up even where the label of the time takes two lines.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+                Box(Modifier.weight(2f)) {
+                    ChoiceSelect<String?>(day, names.firstOrNull { it.first == workoutId }?.second ?: rest, listOf<Pair<String?, String>>(null to rest) + names) { vm.setWeekday(d, it) }
+                }
+                Box(Modifier.weight(1f)) {
+                    MfpField(label = stringResource(R.string.workouts_time_of, day), value = o.times[d].orEmpty(), onValueChange = { vm.setWeekdayTime(d, it) }, maxLength = 5, enabled = workoutId != null)
                 }
             }
         }
-        MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth())
     }
 }
 
