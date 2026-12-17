@@ -230,7 +230,7 @@ Decisão do responsável (2026-12-10, [ADR-0044](../../03-arquitetura/01-sistema
 | Aderência de cada **captura de estado** ao protótipo aprovado, com limiar mínimo | `comparar-design.cjs` (protótipo de `05-design/telas` × captura; `aderencia_minima` na `config.json`); capturas de origem `maestro` e `playwright-e2e` ficam fora (ADR-0066) |
 | Registro de validação, base e ⚠ revalidar, specs | `06-qualidade/validacoes`, `11-especificacoes` |
 
-O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos (simulados nas capturas de estado; contas de teste no E2E); os binários ficam em `_local/` (fora do git) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
+O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos (simulados nas capturas de estado; contas de teste no E2E); os binários ficam fora do git (imagens e vídeos em `~/projects/my-family-pal-screenshots/`, `DEC-602`; o resto em `_local/`) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
 
 Fora de módulo, a evidência continua no template: build de loja (versão/build, faixa interna/TestFlight, mapeamento/dSYM), roteiro de fumaça do assistente com `--llm dev` quando o PR muda prompt, modelo ou catálogo de ferramentas (o que foi pedido e o que aconteceu, em texto) e mudança só de infraestrutura.
 

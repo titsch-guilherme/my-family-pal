@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (185)
+## Decisões de implementação perenes (186)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -201,14 +201,14 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
+| DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
 
-## Decisões de implementação temporárias abertas (37)
+## Decisões de implementação temporárias abertas (36)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
 | ID | Gatilho | Decisão |
 |---|---|---|
-| DEC-010 | ADR-0045 aprovado | Enquanto o ADR-0045 estiver adiado, as evidências da auditoria (capturas, vídeos, diffs) ficam centralizadas no clone principal do Mac… |
 | DEC-020 | módulo 07 fechado | A tela InicioDependente fica para o módulo 07-inicio e será construída e capturada na implementação do Início. No módulo 01, o… |
 | DEC-021 | módulo 01 fechado | Aceitas as dez recomendações da revisão crítica do EP-22. O que vira regra: (a) captura só vale se veio do código da worktree que a… |
 | DEC-022 | contas AWS no IaC | Contas AWS da ADR-0001 criadas pelo console (sem IaC por enquanto): OUs `Security`, `Infrastructure`, `Workloads/NonProd`, `Workloads/Prod`… |

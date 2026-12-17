@@ -4,7 +4,7 @@
 # Navegue até a tela descrita em `como_chegar` no roteiro e rode, na raiz do repositório:
 #   06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-dispositivo.sh <modulo> <and|ios> <id-do-roteiro> [--video <segundos>]
 # Com --video, a gravação começa na hora e dura <segundos>: faça o fluxo enquanto grava.
-# A imagem/vídeo vai para <modulo>/_local/midia/ e entra no manifesto capturas.json (tela, estado, RFs do roteiro).
+# A imagem/vídeo vai para a pasta de imagens (DEC-602) e entra no manifesto capturas.json (tela, estado, RFs do roteiro).
 # MFP_DADOS descreve os dados usados (padrão: app com adaptadores simulados). MFP_PYTHON escolhe o Python (3.9+).
 set -euo pipefail
 MOD="${1:?módulo}"; PLAT="${2:?and ou ios}"; ID="${3:?id do roteiro}"; shift 3

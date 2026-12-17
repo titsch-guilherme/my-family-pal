@@ -3,7 +3,7 @@
 //
 // Lê `<modulo>/roteiro-de-captura.json`, abre cada captura com plataforma "web" no Playwright,
 // em cada tamanho de tela pedido (compact 390, medium 673, expanded 1024, large 1440), executa os
-// passos, salva a imagem (e o vídeo, se `video: true`) em `<modulo>/_local/midia/` e registra no
+// passos, salva a imagem (e o vídeo, se `video: true`) na pasta de imagens (DEC-602) e registra no
 // manifesto `capturas.json` pelo `auditoria_dev.py registrar-captura`.
 //
 // Uso (na raiz do repositório, com o web-app de pé, ex.: `pnpm local:up --profile memory --only web-app`):
@@ -80,7 +80,8 @@ function conferirServidor(base, externo) {
   }
   return `servidor desta worktree (pid ${procs.map((p) => p.pid).join(', ')})`;
 }
-const PY = process.env.MFP_PYTHON || 'python3';
+// auditoria_dev.py needs Python 3.12+; the python3 of macOS is 3.9.
+const PY = process.env.MFP_PYTHON || (spawnSync('python3.14', ['--version']).status === 0 ? 'python3.14' : 'python3');
 const FERRAMENTA = path.join(raiz, '06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py');
 
 function resolverModulo(m) {
@@ -146,9 +147,10 @@ async function fecharCookies(page, modo = 'recusar') {
   if (o['conferir-servidor']) return;
   o.dados = `${o.dados} · ${origem}`;
   const { chromium } = require('playwright');
-  const midia = path.join(pastaMod, '_local', 'midia');
+  const pastaImagens = spawnSync(PY, ['-I', FERRAMENTA, 'pasta-imagens', mod, 'midia'], { cwd: raiz, encoding: 'utf8' });
+  if (pastaImagens.status) throw new Error(pastaImagens.stderr || pastaImagens.stdout);
+  const midia = pastaImagens.stdout.trim();
   const tmpVideo = path.join(pastaMod, '_local', 'video-tmp');
-  fs.mkdirSync(midia, { recursive: true });
   const so = o.so ? new Set(o.so.split(',')) : null;
   const browser = await chromium.launch();
   let n = 0;

@@ -41,7 +41,7 @@ Para achar a prova de um requisito, basta o ID: `RF-IDF-CONVITE-001` fica em `va
 | Item | Onde fica | Por quê |
 |---|---|---|
 | Registro de validação: critérios, testes, execuções, resultados em texto, links | **Aqui**, versionado | É pequeno, em texto, e não tem dado pessoal. Sobrevive à expiração dos artefatos da CI. Mostra a história da validação no `git log` |
-| Relatórios, capturas, vídeos, `.xcresult`, `.zip` de testes locais | `_local/` da [auditoria de desenvolvimento](../auditorias-de-desenvolvimento/README.md) do módulo, publicados com o relatório consolidado e linkados no PR (ADR-0044) | ADR-0036 §7: binários incham o repositório e podem carregar dado pessoal |
+| Relatórios, capturas, vídeos, `.xcresult`, `.zip` de testes locais | Imagens e vídeos na pasta de imagens (`DEC-602`) e o resto em `_local/` da [auditoria de desenvolvimento](../auditorias-de-desenvolvimento/README.md) do módulo, publicados com o relatório consolidado e linkados no PR (ADR-0044) | ADR-0036 §7: binários incham o repositório e podem carregar dado pessoal |
 | Relatórios dos testes da CI | Run do `ci-<componente>.yml` / `deploy-dev.yml` | Gerados pelo pipeline; o registro guarda o link e o resumo (passou/falhou) |
 | O teste em si | `codigo/<tipo>/<componente>/...` | ADR-0030 |
 
