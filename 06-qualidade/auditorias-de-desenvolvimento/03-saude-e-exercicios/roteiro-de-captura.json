@@ -268,7 +268,9 @@
       "rfs": [
         "RF-SAU-TREINO-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01"
+      ],
       "descricao": "Trocar por equivalente",
       "plataformas": [
         "web",
