@@ -27,4 +27,25 @@ describe('RF-IDF-CONVITE-008 Gerar novo convite para pendente com convite expira
     expect((await h.send(PEOPLE.pedro, 'AcceptInvite', { inviteToken: h.tokenOf(first.url) })).body.code).toBe('invite-unavailable');
     await h.ok(PEOPLE.pedro, 'AcceptInvite', { inviteToken: h.tokenOf(renewed.url) });
   });
+
+  it.each([['before the sweep', false], ['after the sweep', true]])(
+    '[RF-IDF-CONVITE-008] C01 o convite vencido continua expirado quando nasce o novo (%s)',
+    async (_when, swept) => {
+      const h = await makeHarness();
+      const { familyId } = await h.familyWithMembers();
+      const first = await h.ok<{ inviteId: string; memberId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
+      h.clock.current = new Date(h.clock.current.getTime() + days(8));
+      if (swept) await h.container.expireOverdueInvites();
+      const renewed = await h.ok<{ inviteId: string }>(PEOPLE.guilherme, 'RenewInvite', { familyId, memberId: first.memberId });
+      const status = (id: string) => h.family(familyId)?.invites.find((i) => i.inviteId === id)?.status;
+      expect([status(first.inviteId), status(renewed.inviteId)]).toEqual(['expired', 'open']);
+      expect(h.eventTypes().filter((type) => type === 'InviteExpired')).toHaveLength(1);
+
+      // Cancelling the old one from a stale screen must not remove who holds the new link.
+      const stale = await h.send(PEOPLE.guilherme, 'RevokeInvite', { familyId, inviteId: first.inviteId });
+      expect(stale.body.code).toBe('invite-not-revocable');
+      expect(h.member(familyId, first.memberId)?.status).toBe('pending');
+      expect(status(renewed.inviteId)).toBe('open');
+    },
+  );
 });

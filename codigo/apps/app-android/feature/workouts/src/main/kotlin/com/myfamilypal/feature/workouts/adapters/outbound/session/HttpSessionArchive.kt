@@ -128,7 +128,7 @@ class HttpSessionArchive(
         /**
          * The FinishWorkoutSession body of a finished session, without the family: every exercise with every set in its
          * position; the ones done carry the instant they were logged (cr01 SAU-001, SAU-010). The ones still to do go
-         * without it, so "Atualizar o treino" does not take them out of the workout (DIV-159). And the options of the
+         * without it, so "Atualizar o treino" does not take them out of the workout (DIV-165). And the options of the
          * summary (cr01 SAU-005).
          */
         fun body(s: CompletedSession): JsonObject {

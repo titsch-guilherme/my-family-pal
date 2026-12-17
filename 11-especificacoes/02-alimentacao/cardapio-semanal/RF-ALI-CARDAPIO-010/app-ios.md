@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: b4463ad30da72f2d
-atualizado: 2026-12-14
+base: eb6962a0f11a1a57
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-CARDAPIO-010 · app-ios — Replicar (duplicar) uma refeição de outro dia ou refeição
@@ -161,13 +161,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
-- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
 - **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
-- **DEC-337** (2026-12-14): **Protótipo Cardápio sincronizado com os requisitos e os apps (rodada r11).** Com a edição da tela aprovada liberada pelo responsável, o protótipo passa a mostrar a próxima semana (rascunho e aprovado) com os avisos de meta e de poucas receitas, os chips dos dias e a cobertura ao lado das refeições do dia de `medium…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-477** (2026-12-16): **Exceção do portão de desenvolvimento, só para o PR 249.** O responsável aceitou 32 bloqueios que já existiam na `main` para o PR entrar. Módulo 00 (4): entrada `adiamentos` de RF-APP-DADOS-005, que cita a DEC-034 arquivada; RF-APP-NAV-003, RF-APP-NAV-004 e RF-APP-NAV-009 a revalidar. Módulo 02 (24): entrada `adiam…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -213,7 +214,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `2f932aa7056e35ef` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 | Tela | `alimentacao/Cardapio` | `7fbc12ef7ca67859` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -226,10 +227,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -252,3 +253,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Cardapio` (bf4d544a→50b0e982) |
 | 2026-12-14 | base alterada | Tela `alimentacao/Cardapio` (50b0e982→7fbc12ef) |
+| 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

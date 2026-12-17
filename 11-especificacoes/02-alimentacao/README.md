@@ -3,14 +3,14 @@ id: ESP-ALI
 status: gerado
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Specs de implementação — 02-alimentacao
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 02-alimentacao`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**266 specs** em 71 RFs, **266 prontas** para implementar (209 a atualizar, 16 a fazer, 41 em implementação).
+**266 specs** em 71 RFs, **266 prontas** para implementar (209 a atualizar, 15 a fazer, 42 em implementação).
 
 **Filas por componente:** [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -34,7 +34,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-ALI-ALIMENTO-014](catalogo-de-alimentos/RF-ALI-ALIMENTO-014/README.md) | Distribuição das calorias por macro | [EI](catalogo-de-alimentos/RF-ALI-ALIMENTO-014/servico-alimentacao.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-014/app-android.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-014/app-ios.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-014/web-app.md) |
 | [RF-ALI-ALIMENTO-015](catalogo-de-alimentos/RF-ALI-ALIMENTO-015/README.md) | Selo de alimento verificado | [EI](catalogo-de-alimentos/RF-ALI-ALIMENTO-015/servico-alimentacao.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-015/app-android.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-015/app-ios.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-015/web-app.md) |
 | [RF-ALI-ALIMENTO-016](catalogo-de-alimentos/RF-ALI-ALIMENTO-016/README.md) | Cadastrar alimento com os valores de uma porção do rótulo | [EI](catalogo-de-alimentos/RF-ALI-ALIMENTO-016/servico-alimentacao.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-016/app-android.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-016/app-ios.md) | [AT](catalogo-de-alimentos/RF-ALI-ALIMENTO-016/web-app.md) |
-| [RF-ALI-ALIMENTO-017](catalogo-de-alimentos/RF-ALI-ALIMENTO-017/README.md) | Gerar o catálogo inicial de alimentos (carga única) | [AF](catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) |  |  |  |
+| [RF-ALI-ALIMENTO-017](catalogo-de-alimentos/RF-ALI-ALIMENTO-017/README.md) | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | [EI](catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) |  |  |  |
 | [RF-ALI-RECEITA-001](catalogo-de-receitas/RF-ALI-RECEITA-001/README.md) | Listar e buscar receitas da família | [AT](catalogo-de-receitas/RF-ALI-RECEITA-001/servico-alimentacao.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-001/app-android.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-001/app-ios.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-001/web-app.md) |
 | [RF-ALI-RECEITA-002](catalogo-de-receitas/RF-ALI-RECEITA-002/README.md) | Ver receita | [AT](catalogo-de-receitas/RF-ALI-RECEITA-002/servico-alimentacao.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-002/app-android.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-002/app-ios.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-002/web-app.md) |
 | [RF-ALI-RECEITA-003](catalogo-de-receitas/RF-ALI-RECEITA-003/README.md) | Criar receita | [EI](catalogo-de-receitas/RF-ALI-RECEITA-003/servico-alimentacao.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-003/app-android.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-003/app-ios.md) | [AT](catalogo-de-receitas/RF-ALI-RECEITA-003/web-app.md) |

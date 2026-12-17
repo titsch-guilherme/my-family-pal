@@ -2,10 +2,10 @@
 id: TELA-APP-NAVEGACAO
 status: aprovado
 modulo: compartilhado
-componentes: [TabBar, NavigationRail, TopBar, IconButton, ListItem, Avatar, Badge, SegmentedControl, Sheet, Button, ActionDock, Snackbar, Checkbox]
+componentes: [TabBar, NavigationRail, TopBar, IconButton, ListItem, Avatar, Badge, SegmentedControl, Sheet, Button, ActionDock, Snackbar, Checkbox, Chip, ProgressBar]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 aprovado_em: 2026-12-11
 ---
 
@@ -19,22 +19,22 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 |---|---|
 | Estados (`?state=`) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `personalizarAtalhos`, `atalhosLimite`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` |
 | Tamanhos de tela | `compact` (TabBar), `medium` e `expanded` (NavigationRail), `large` (gaveta com todos os destinos, sem "Mais") |
-| Requisitos | RF-APP-NAV-001 a RF-APP-NAV-010; RF-INI-ATALHO-002, RF-INI-ATALHO-003 (Atalhos no Início, `DEC-310`) |
+| Requisitos | RF-APP-NAV-001 a RF-APP-NAV-010; RF-APP-DADOS-005 (estado `salvo`); RF-INI-ATALHO-002, RF-INI-ATALHO-003 (Atalhos no Início, `DEC-310`) |
 | Componentes do design system | [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
 
 ## Estado por requisito
 
 | Estado | O que mostra | Requisitos |
 |---|---|---|
-| `padrao` | Cinco destinos na ordem padrão, Família ativa, com a lista de Família como no protótipo Familia do 01 (descrição, renomear, Ana com convite expirado e por isso o selo, "Adicionar membro"); a partir de 840 px, lista e detalhe lado a lado com "Escolha um membro" (FamiliaAdaptativa) | RF-APP-NAV-001, -002, -004 |
-| `selo` | Selo "1" em Família, anunciado como "1 convite falhou" | RF-APP-NAV-006 |
-| `secoes` | Saúde com Treinos, Objetivos e Medidas (SegmentedControl no celular, subitens na gaveta) | RF-APP-NAV-007 |
-| `secoesAlimentacao` | Alimentação com Cardápio, Diário, Receitas e Alimentos, aberta em Cardápio (APP-P-03; ALI-P-35) | RF-APP-NAV-007 |
+| `padrao` | Cinco destinos na ordem padrão, Família ativa, com a lista de Família como no protótipo Familia do 01 (descrição, renomear, Ana com convite aguardando, sem selo, "Adicionar membro"); a partir de 840 px, lista e detalhe lado a lado com "Escolha um membro" (FamiliaAdaptativa) | RF-APP-NAV-001, -002, -004 |
+| `selo` | A mesma lista, com o convite da Ana expirado: selo "1" em Família, anunciado como "1 convite falhou" | RF-APP-NAV-006 |
+| `secoes` | Saúde com Treinos, Objetivos e Medidas (SegmentedControl no celular, subitens na gaveta, o atual com fundo), aberta em Treinos como em TreinosPlano (`visaoGeral`) | RF-APP-NAV-007 |
+| `secoesAlimentacao` | Alimentação com Cardápio, Diário, Receitas e Alimentos, aberta em Cardápio como em Cardapio (`semana`) (APP-P-03; ALI-P-35) | RF-APP-NAV-007 |
 | `telaInterna` | Perfil da Marina visto pelo administrador (PerfilAdulto, `adminVeMembro`): no celular a barra some e aparece "Voltar"; em tela larga a navegação fica | RF-APP-NAV-005 |
 | `comMais`, `maisAberto` | Sete destinos (Calendário e Tarefas só como exemplo): barra com quatro + "Mais", "Mais" atual com o Calendário aberto por ele; a folha lista os outros e "Personalizar navegação"; a gaveta (`large`) lista os sete | RF-APP-NAV-010 |
 | `personalizar`, `personalizarAlterada` | Ordem com Início fixo em primeiro, mover para cima e para baixo (acessível) e arrastar; "Salvar" e "Restaurar padrão" só com a ordem mudada | RF-APP-NAV-010 |
 | `personalizarAtalhos`, `atalhosLimite` | Seção "Atalhos no Início" ("Até 4 atalhos") depois da ordem dos destinos: uma caixa de seleção por seção (Cardápio, Diário, Receitas, Alimentos; Treinos, Objetivos, Medidas) e por destino (Assistente, Família); Receitas e Medidas marcados; com quatro marcados, as outras opções ficam indisponíveis. A ordem no Início é a ordem em que foram marcados | RF-INI-ATALHO-002 |
-| `restaurar`, `salvo` | Confirmação de restaurar ("…e os atalhos do Início voltam ao padrão") e Snackbar "Ordem da navegação salva" | RF-APP-NAV-010, RF-INI-ATALHO-003 |
+| `restaurar`, `salvo` | Confirmação de restaurar ("…e os atalhos do Início voltam ao padrão") e Snackbar "Ordem da navegação salva" acima de "Adicionar membro" (`DEC-630`), igual com e sem conexão (a ordem é enviada quando a conexão volta) | RF-APP-NAV-010, RF-APP-DADOS-005, RF-INI-ATALHO-003 |
 | `perfilPreferencias` | "Seu perfil" (PerfilAdulto, `proprioUltimoAdmin`) com a entrada "Personalizar navegação" depois das ações da conta (APP-P-07) | RF-APP-NAV-010 |
 | `dependente` | A Lia vê os mesmos cinco destinos; em Família, só os nomes dos membros e nenhuma ação (RF-IDF-MEMBRO-005), com o mesmo conteúdo do estado `familia` do InicioDependente: texto de apoio, papel de cada adulto, sem convites pendentes e o Badge só na linha dela | RF-APP-NAV-008 |
 
@@ -51,7 +51,7 @@ Alinhado aos requisitos a pedido do Guilherme ("desatualizados em relação ao r
 
 - RF-APP-NAV-007 (APP-P-03): novo estado `secoesAlimentacao`, que faltava.
 - RF-APP-NAV-010: "Mais" atual com o Calendário aberto por ele, como no cenário.
-- O conteúdo de exemplo de Família, da tela interna e de "Seu perfil" segue os protótipos aprovados do 01 (Familia, FamiliaAdaptativa, PerfilAdulto); a entrada "Personalizar navegação" fica em "Seu perfil" (APP-P-07). Com a Ana de convite expirado, o selo aparece também em `padrao`.
+- O conteúdo de exemplo de Família, da tela interna e de "Seu perfil" segue os protótipos aprovados do 01 (Familia, FamiliaAdaptativa, PerfilAdulto); a entrada "Personalizar navegação" fica em "Seu perfil" (APP-P-07). O selo só aparece em `selo`, com o convite da Ana expirado; em `padrao` o convite dela está aguardando (atualização de 2026-12-17, `DEC-573`; aguarda reaprovação).
 - RF-APP-NAV-008: a Lia continua vendo só os nomes.
 
 A navegação não mudou. Aguarda reaprovação.
@@ -67,3 +67,17 @@ A navegação não mudou. Aguarda reaprovação.
 - "Salvar" e "Restaurar padrão" ficam ativos também quando só os atalhos mudaram.
 
 A tela fica em `3-aprovado` porque os três apps já comparam a navegação com este caminho; a mudança vai para reaprovação na rodada r03 do `07-inicio`.
+
+## Atualização de 2026-12-16 (RF-APP-DADOS-005)
+
+A tela passa a citar RF-APP-DADOS-005, que não tinha tela: a ordem salva sem conexão é o estado `salvo` (antes só o README de DadosEConexao dizia isso). O protótipo não muda. Vai para reaprovação na próxima rodada.
+
+## Atualização de 2026-12-17 (`DEC-577`, `DEC-630`)
+
+- "Sobre o app" depois da lista de Família (RF-IDF-SOBRE-001) e "Atualizar" na TopBar larga do web-app (RF-APP-DADOS-002), como em FamiliaAdaptativa.
+- `secoes` e `secoesAlimentacao` mostram o conteúdo real de TreinosPlano e Cardapio, no lugar das três linhas de exemplo. Os donos do desenho continuam sendo aqueles protótipos.
+- Na gaveta, a seção atual tem fundo (classe `mfp-nav-rail__section` do NavigationRail, que os protótipos dos módulos já usavam).
+- `salvo`: o Assistente subiu uma posição, e o Snackbar fica acima do botão principal.
+- `dependente`: o texto e os papéis do estado `familia` de InicioDependente, que é a origem.
+
+Vai para reaprovação na r15.

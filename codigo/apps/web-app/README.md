@@ -50,6 +50,7 @@ Adicionar um módulo: criar `modules/<id>` (copiar um placeholder), acrescentar 
 | Todos os remotes | `pnpm --filter "./apps/web-app/modules/*" --parallel dev` |
 | Build (shell + remotes) | `pnpm --filter "./apps/web-app/**" build` |
 | Testes / tipos | `pnpm -r test`, `pnpm -r typecheck` |
+| Teclado e folhas num navegador de verdade (com os servidores de dev no ar; precisa do `playwright`) | `node apps/web-app/tooling/check-keyboard.mjs` |
 | Regras de dependência | `pnpm --filter @mfp/web-app-shell lint` |
 
 Portas: shell 3000; `account` 3101, `family` 3102, `home` 3103, `foods` 3104, `recipes` 3105, `menu` 3106, `workouts` 3107, `goals` 3108, `assistant` 3109. Remote que não estiver rodando aparece como "indisponível" no shell.

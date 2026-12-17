@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RESTRICAO-001
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-RESTRICAO-001 — Definir a dieta do membro

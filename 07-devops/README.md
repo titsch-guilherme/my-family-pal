@@ -55,7 +55,7 @@ Comandos reais da fundação (iteração 06); a CI executa os que não dependem 
 | Escopo | Diretório | Comandos |
 |---|---|---|
 | Todo o JS/TS (web, serviços, contratos, pacotes) | `codigo/` | `pnpm install` (CI: `--frozen-lockfile`), `pnpm -r typecheck`, `pnpm -r test`, `pnpm -r lint` (checagens de arquitetura), `pnpm -r build` |
-| Um pacote ou app JS/TS | `codigo/` | `pnpm --filter <pacote> typecheck\|test\|lint\|build` (ex.: `@mfp/web-app-shell`, `"./apps/web-app/**"`, `@mfp/web-admin-app`, `@mfp/landing-page`) |
+| Um pacote ou app JS/TS | `codigo/` | `pnpm --filter <pacote> typecheck\|test\|lint\|build` (ex.: `@mfp/web-app-shell`, `"./apps/web-app/**"`, `@mfp/web-admin-app`, `@mfp/landing-page`). Um script por comando: em `typecheck test`, o `test` vira argumento do `typecheck` e não roda. Vários de uma vez: `pnpm --filter <pacote> run "/^(typecheck\|test\|lint\|build)$/"` (sem as barras invertidas, que são só da tabela) |
 | Serviço CQRS (cada lado) | `codigo/servicos/servicos-cqrs/<servico>/{command-side,query-side}` | `pnpm typecheck`, `pnpm test` (inclui o teste de arquitetura), `pnpm build` (bundle esbuild por função) |
 | Android | `codigo/apps/app-android` | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (PR); `assembleProdDebug`/release no merge |
 | iOS (local, Mac) | `codigo/apps/app-ios` | `scripts/verify.sh`; `scripts/generate-project.sh` (variável `XCODEGEN` aponta para o binário); `xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Dev -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`; testes no simulador pelo MCP do Xcode (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`) ou `xcodebuild test` |

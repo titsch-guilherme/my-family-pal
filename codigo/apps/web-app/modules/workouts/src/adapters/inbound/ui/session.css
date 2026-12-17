@@ -5,6 +5,8 @@
 .mfp-sx { overflow: hidden; }
 .mfp-sx-body { padding-inline: 0; gap: 0; }
 .mfp-sx-body > * { flex-shrink: 0; }
+/* Keyboard on a short screen: without the rest panel, the body may shrink to the set being edited, so the action stays in view. */
+[data-mfp-keyboard] .mfp-sx.mfp-sx--tight > .mfp-sx-body { min-height: 4rem; }
 .mfp-sx-top { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px var(--mfp-space-4) 0; }
 .mfp-sx-top__title { flex: 1; min-width: 0; margin: 0; font: 600 14px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); text-align: center; }
 .mfp-sx-top__title strong { display: block; color: var(--mfp-text-primary); font-size: 15px; }
@@ -94,3 +96,7 @@ body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6);
 .mfp-sheet > .mfp-list--divided { overflow-y: auto; }
 /* 2px of the row padding for the line: the app font is a fraction wider than the prototype and would break one word. */
 .mfp-sheet > .mfp-list--divided .mfp-list-item__meta { margin-right: -2px; }
+
+/* The font the app serves is a fraction of a pixel wider than the prototype's: one pixel of the side padding keeps
+   "… · halter único" on one line, as in ExecucaoTreino `trocarNaHora`. */
+.mfp-sheet .mfp-list-item__meta { margin-inline-end: -1px; }

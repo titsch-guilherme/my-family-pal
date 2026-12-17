@@ -5,10 +5,11 @@
 
 import { ActionDock, ASSISTIVE_ONLY, Avatar, avatarToneFor, Badge, Button, EmptyState, FirstLoad, IconButton, isWaitingForNetwork, ListItemContent, PullToRefresh, SkeletonList, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { forgetAddMemberDraft } from './add-member-draft.ts';
 import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
@@ -75,6 +76,10 @@ export function FamilyPage() {
   const detail = useMatch({ path: '/family/:section/*' });
   const adding = useMatch({ path: '/family/add' });
   const about = useMatch({ path: '/family/about/*' });
+  // Leaving "Adicionar membro" for another screen of Family ends what was being typed; another destination does not.
+  useEffect(() => {
+    if (!adding) forgetAddMemberDraft();
+  }, [adding]);
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
   const data = useDataScreen([members, summary, invites, context]);
@@ -102,7 +107,15 @@ export function FamilyPage() {
   // RN-APP-DADOS-002). The screen says so and loads by itself when the connection is back (RN-APP-DADOS-004).
   if (isWaitingForNetwork(context)) return <EmptyState role="status" title={t.data.offlineAction} />;
   // First load: nothing for 300 ms, then the skeleton of the member list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
-  if (context.isPending) return <FirstLoad loading skeleton={<SkeletonList label={t.family.loading} />} />;
+  // The screen keeps its frame (title, margins and "Sobre o app") while the family itself is not known yet.
+  if (context.isPending) {
+    return (
+      <Screen className={wide ? 'mfp-family-wide' : undefined} aria-labelledby="family-title" topBar={<TopBar large id="family-title" title={t.family.title} />}>
+        <FirstLoad loading skeleton={<SkeletonList label={t.family.loading} />} />
+        <AboutEntry />
+      </Screen>
+    );
+  }
   if (context.error) {
     return <EmptyState role="alert" tone="danger" title={t.family.loadError} actions={<Button onClick={() => void context.refetch()}>{t.common.retry}</Button>} />;
   }

@@ -55,7 +55,7 @@ class HttpFamilyGatewayTest {
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
 
     @Test
-    fun `(RF-IDF-FAMILIA-001) C01 CreateFamily reads the family id from the result of the reply`() = runTest {
+    fun `(RF-IDF-FAMILIA-001) C02 CreateFamily reads the family id from the result of the reply`() = runTest {
         assertEquals("f-9", gateway().createFamily("Silva").ok())
     }
 

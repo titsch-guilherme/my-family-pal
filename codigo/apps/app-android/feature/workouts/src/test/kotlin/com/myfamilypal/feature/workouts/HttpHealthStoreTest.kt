@@ -281,7 +281,7 @@ class HttpHealthStoreTest {
     fun `cr01 SAU-001 SAU-010 every set goes with its own position, and only the done ones say when they were logged`() {
         val sets = HttpSessionArchive.body(fixtureSession)["exercises"]!!.let { it as kotlinx.serialization.json.JsonArray }[0].jsonObject["sets"].toString()
         assertTrue(listOf(0, 1, 2).all { "\"setIndex\":$it" in sets }, sets)
-        assertEquals(2, sets.split("\"completedAt\"").size - 1, "the set not done goes without the time (DIV-159): $sets")
+        assertEquals(2, sets.split("\"completedAt\"").size - 1, "the set not done goes without the time (DIV-165): $sets")
         assertTrue("\"loadKg\":60," in sets && "\"loadKg\":62.5" in sets, sets)
         assertTrue("\"completedAt\":\"2026-12-08T10:12:00Z\"" in sets, sets)
     }

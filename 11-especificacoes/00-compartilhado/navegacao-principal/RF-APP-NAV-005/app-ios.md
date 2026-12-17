@@ -7,8 +7,8 @@ rf: RF-APP-NAV-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-ios]
-base: 0acbfedf3f904ad2
-atualizado: 2026-12-14
+base: e95db97a0bc7d363
+atualizado: 2026-12-17
 ---
 
 # RF-APP-NAV-005 · app-ios — Onde a navegação aparece e onde some
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r01 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | NavegacaoPrincipal |
-| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
 
 **Pronta.**
 
@@ -54,8 +54,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | NavegacaoPrincipal | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | NavegacaoPrincipal | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| NavegacaoPrincipal | expanded | NavigationRail (3 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| NavegacaoPrincipal | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| NavegacaoPrincipal | expanded | NavigationRail (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| NavegacaoPrincipal | large | rail expandido (gaveta) (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -66,9 +66,11 @@ Sem contrato próprio. Matriz: —.
 | Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
 | Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
 | Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
 | IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
 | ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
@@ -80,17 +82,21 @@ Sem contrato próprio. Matriz: —.
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
 | NavegacaoPrincipal | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
-| NavegacaoPrincipal | `mfp-avatar` | `lg`, `tone-`, `tone-1`, `tone-2` | `MfpAvatar` | ✓ |
+| NavegacaoPrincipal | `mfp-avatar` | `lg`, `sm`, `tone-`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
 | NavegacaoPrincipal | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
 | NavegacaoPrincipal | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| NavegacaoPrincipal | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| NavegacaoPrincipal | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | NavegacaoPrincipal | `mfp-card` | — | `MfpCard` | ✓ |
 | NavegacaoPrincipal | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| NavegacaoPrincipal | `mfp-chip` | — | `MfpChip` | ✓ |
 | NavegacaoPrincipal | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | NavegacaoPrincipal | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | NavegacaoPrincipal | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | NavegacaoPrincipal | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| NavegacaoPrincipal | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
+| NavegacaoPrincipal | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
 | NavegacaoPrincipal | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| NavegacaoPrincipal | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | NavegacaoPrincipal | `mfp-segmented` | — | `MfpSegmented` | falta |
 | NavegacaoPrincipal | `mfp-sheet` | `contained` | `MfpSheet` | falta |
 | NavegacaoPrincipal | `mfp-snackbar` | — | `MfpSnackbar` | falta |
@@ -101,24 +107,70 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 **Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
 
-- NavegacaoPrincipal: `.nav-sections`: gap 2px
-- NavegacaoPrincipal: `.nav-sections a`: padding 8px 12px · border-radius 999px · font 500 14px/1.3 "DM Sans"
 - NavegacaoPrincipal: `.nav-reorder`: gap 4px
 - NavegacaoPrincipal: `.nav-ld`: gap 24px
+- NavegacaoPrincipal: `.tp-section`: width 100%
+- NavegacaoPrincipal: `.tp-members`: gap 8px · padding 2px 0 4px
+- NavegacaoPrincipal: `.tp-plan`: gap 12px · padding 16px · border-radius 20px
+- NavegacaoPrincipal: `.tp-plan__icon`: width 48px · height 48px · border-radius 16px
+- NavegacaoPrincipal: `.tp-plan__icon svg`: width 26px · height 26px
+- NavegacaoPrincipal: `.tp-plan__text`: min-width 0
+- NavegacaoPrincipal: `.tp-plan__name`: margin 0 · font 600 20px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- NavegacaoPrincipal: `.tp-plan__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- NavegacaoPrincipal: `.tp-split`: gap 24px
+- NavegacaoPrincipal: `.tp-pane`: gap 12px · min-width 0
+- NavegacaoPrincipal: `.tp-days`: gap 10px · margin 0 · padding 0
+- NavegacaoPrincipal: `.tp-day`: gap 10px · padding 12px 12px 12px 6px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
+- NavegacaoPrincipal: `.tp-handle`: width 20px · height 20px
+- NavegacaoPrincipal: `.tp-num`: width 56px · height 56px · border-radius 12px
+- NavegacaoPrincipal: `.tp-num small`: font 600 10px/1 "DM Sans"
+- NavegacaoPrincipal: `.tp-num strong`: font 600 24px/1 "Fraunces", Georgia, "Times New Roman", serif
+- NavegacaoPrincipal: `.tp-day__name`: margin 0 · font 700 16px/1.25 "DM Sans"
+- NavegacaoPrincipal: `.tp-day__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- NavegacaoPrincipal: `.tp-day__right`: gap 6px · font 400 12px/1.2 "DM Sans"
+- NavegacaoPrincipal: `.tp-dayhead`: gap 12px
+- NavegacaoPrincipal: `.tp-dayhead__text`: min-width 0
+- NavegacaoPrincipal: `.tp-dayhead h2`: margin 0 · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- NavegacaoPrincipal: `.tp-ex`: margin 0 · padding 0
+- NavegacaoPrincipal: `.tp-ex__item`: gap 10px · padding 10px 0
+- NavegacaoPrincipal: `.tp-ex__art`: width 52px · height 52px · border-radius 12px
+- NavegacaoPrincipal: `.tp-ex__art svg`: width 28px · height 28px
+- NavegacaoPrincipal: `.tp-ex__name`: margin 0 · font 700 15px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.tp-ex__target`: margin 2px 0 0 · font 400 14px/1.35 "DM Sans"
+- NavegacaoPrincipal: `.tp-ss`: margin 6px 0 · padding-left 12px
+- NavegacaoPrincipal: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.tp-ss__label svg`: width 14px · height 14px
+- NavegacaoPrincipal: `.tp-add`: gap 8px
+- NavegacaoPrincipal: `.sx-section`: width 100%
+- NavegacaoPrincipal: `.sx-stack`: gap 12px · min-width 0
+- NavegacaoPrincipal: `.sx-split`: gap 16px
+- NavegacaoPrincipal: `.sx-day`: gap 8px
+- NavegacaoPrincipal: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- NavegacaoPrincipal: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- NavegacaoPrincipal: `.sx-chips`: gap 8px
+- NavegacaoPrincipal: `.sx-row`: gap 12px
+- NavegacaoPrincipal: `.sx-fab-space`: height 72px
+- NavegacaoPrincipal: `.nav-about`: margin-top 12px
+- NavegacaoPrincipal: `.nav-about` (min-width: 840px): margin-top 0
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `nav-barra` | NavegacaoPrincipal `padrao` | compact | — |
 | `nav-tela-interna` | NavegacaoPrincipal `telaInterna` | compact | — |
+| `nav-tela-interna-larga` | NavegacaoPrincipal `telaInterna` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
-- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e…
-- **DEC-111** (2026-12-13): **Catálogo, diário, metas, restrições e leitor de código no iOS (módulo 02).** (1) O pacote `MFPFeatureFoods` tem uma porta só, `FoodsGateway` (catálogo, diário, metas e restrições, como no web e no Android), com o adaptador HTTP e o simulado em `MFPFeatureFoodsFakes` (ADR-0051), que lê os dados de exemplo de `foods… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e… _(vigente; voltou do arquivo em 2026-12-16 (DEC-475))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
@@ -127,6 +179,11 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-573** (2026-12-17): **O estado `padrao` do protótipo NavegacaoPrincipal fica sem selo;** só o estado `selo` tem convite expirado. As exceções visuais aceitas para as capturas do `padrao` deixam de valer, e essas capturas são refeitas na implementação
+- **DEC-577** (2026-12-17): **PR 256: as 23 diferenças visuais do web não são aceitas.** Os protótipos do 00 são atualizados e voltam para aprovação antes do merge, e as três diferenças pequenas (fundo da seção atual na gaveta, largura do botão principal, lugar do membro recém-criado na lista) são corrigidas antes do merge
+- **DEC-630** (2026-12-17): (Faixa DEC-630 a DEC-639, continuação do módulo 00.) **O Snackbar fica acima do botão principal da tela,** nunca por cima dele
+- **DEC-635** (2026-12-17): **Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?"** em todas as folhas, para texto digitado e para escolha trocada. Os botões continuam "Continuar editando" e "Descartar". Substitui só a pergunta da DEC-575
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -174,17 +231,19 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Telas de entrada sem navegação` | `9f1d9d76cf5200ae` |
 | Cenário | `Telas raiz com navegação` | `6968b8779efa584b` |
 | RN | `RN-APP-NAV-006` | `829cc01efcb5ad6c` |
-| Tela | `compartilhado/NavegacaoPrincipal` | `2277e5bfdd1c76d9` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `43a5408964662dd9` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -206,3 +265,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `compartilhado/NavegacaoPrincipal` (0902a098→6c0eaae2) |
 | 2026-12-13 | base alterada | Tela `compartilhado/NavegacaoPrincipal` (6c0eaae2→97ced48c) |
 | 2026-12-14 | base alterada | Componente `Checkbox` (novo); Tela `compartilhado/NavegacaoPrincipal` (97ced48c→2277e5bf) |
+| 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698); Tela `compartilhado/NavegacaoPrincipal` (2277e5bf→5bd0f43f) |
+| 2026-12-17 | base alterada | Componente `Chip` (novo); Componente `ProgressBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (5bd0f43f→43a54089) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

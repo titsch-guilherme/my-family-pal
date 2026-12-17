@@ -212,8 +212,8 @@ class Mapa:
         for it in rot.get("capturas", []):
             if rid not in it.get("rfs", []) or plat not in it.get("plataformas", []):
                 continue
-            tamanhos = (it.get("web") or {}).get("tamanhos", ["compact"]) if plat == "web" else ["compact"]
-            estado = it.get("estado_movel") if plat != "web" and it.get("estado_movel") else it.get("estado", "")
+            tamanhos = (it.get("web") or {}).get("tamanhos", ["compact"]) if plat in ("web", "admin") else ["compact"]
+            estado = it.get("estado_movel") if plat not in ("web", "admin") and it.get("estado_movel") else it.get("estado", "")
             out.append({"id": it["id"], "tela": it["tela"], "estado": estado, "tamanhos": tamanhos,
                         "por_tamanho": {k: v.get("tela", it["tela"]) for k, v in (it.get("design_por_tamanho") or {}).items()},
                         "so_evidencia": plat in it.get("so_evidencia", []), "video": bool(it.get("video")),

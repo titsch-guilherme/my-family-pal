@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-ATALHO-001
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/atalhos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-INI-ATALHO-001 — Atalhos no Início

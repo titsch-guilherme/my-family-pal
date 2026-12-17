@@ -1912,6 +1912,18 @@ def previa_dados(arquivo: str, max_linhas: int = 40) -> str:
     return f"<details><summary>Prévia</summary>{tabela}</details>"
 
 
+def comparacoes_html(md: str, fonte: str, saida: str) -> str:
+    """Páginas de comparação de uma proposta de design (`05-design/**/propostas/**/*.html`) citadas no texto, abertas
+    dentro do item: quem decide vê as opções sem sair da rodada, e o arquivo único leva a página junto."""
+    vistos: list[str] = []
+    for alvo in re.findall(r"\]\(([^)\s#]+\.html)\)", md):
+        destino = posixpath.normpath(posixpath.join(posixpath.dirname(fonte), alvo))
+        if destino.startswith("05-design/") and "/propostas/" in destino and existe(destino) and destino not in vistos:
+            vistos.append(destino)
+    return "".join(f'<details class="lazy"><summary>Comparar as opções lado a lado</summary><div class="frame comp">'
+                   f'<iframe loading="lazy" data-src="{esc(rel_link(d, saida))}" title="Comparação das opções"></iframe></div></details>' for d in vistos)
+
+
 def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, revisor: str,
                  consolidado: bool = False, est_global: dict | None = None) -> str:
     """Página de revisão de uma rodada. Com `consolidado`, só leitura: todos os itens, com o histórico de decisões."""
@@ -2143,6 +2155,7 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
         corpo = (f'<p><strong>Pergunta:</strong> {md_inline(p["titulo"], {"fonte": p["fontes"][0], "saida": saida_dir})}</p>'
                  f'<p><strong>Sugestão / decisão registrada:</strong> {md_inline(p["sugestao"], {"fonte": p["fontes"][0], "saida": saida_dir})}</p>'
                  f'<div class="rel">' + "".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in p["rfs"] if f"RF:{r}" in itens) + "</div>"
+                 + comparacoes_html(p["sugestao"], p["fontes"][0], saida_dir) +
                  f'<p class="small muted">Aprovar = aceitar a sugestão como decisão. Rejeitar = a sugestão precisa ser refeita (diga a decisão no feedback).</p>')
         add(k, secao_item(k, "", corpo), p["id"])
     # ADRs
@@ -2150,7 +2163,7 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
         a = itens[k]
         corpo = (f'<div class="small muted">Por que está aqui: {esc("; ".join(a.get("motivos", [])[:6]))}</div>'
                  f'<div class="rel">' + "".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in rfs_por_adr.get(a["id"], [])) + "</div>"
-                 + doc(a["fontes"][0], "Texto do ADR"))
+                 + comparacoes_html(ler(a["fontes"][0]), a["fontes"][0], saida_dir) + doc(a["fontes"][0], "Texto do ADR"))
         add(k, secao_item(k, "", corpo), a["id"] + " " + a["titulo"][:26])
     # Componentes
     for k in sorted(x for x in itens if x.startswith("COMP:")):

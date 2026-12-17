@@ -120,6 +120,55 @@ class FaltaDaDecisaoTest(unittest.TestCase):
         self.assertEqual(len(regras["erros"]), 1)
 
 
+class CaptureScriptChargeTest(unittest.TestCase):
+    """`pronto` asks for a capture item per RF, screen and platform, unless a decision waives it."""
+
+    RULES = {"telas": {"Wide": {"plataformas": ["web"]}}, "sem_visual": {"RF-APP-NAV-003": "DEC-042"}}
+
+    def charged(self, rid, screen="Nav", platform="and", deferred=()):
+        return ad.roteiro_cobrado(rid, screen, platform, self.RULES, deferred)
+
+    def test_a_requirement_with_a_screen_is_charged(self):
+        self.assertTrue(self.charged("RF-APP-NAV-001"))
+
+    def test_a_requirement_decided_as_not_visual_is_not_charged(self):
+        self.assertFalse(self.charged("RF-APP-NAV-003"))
+
+    def test_deferred_screen_and_other_platform_are_not_charged(self):
+        self.assertFalse(self.charged("RF-APP-NAV-001", deferred=("Nav",)))
+        self.assertFalse(self.charged("RF-APP-NAV-001", screen="Wide"))
+        self.assertTrue(self.charged("RF-APP-NAV-001", screen="Wide", platform="web"))
+
+
+class DeferredCasesTest(unittest.TestCase):
+    """A deferral that names cases or components covers only those: the decision is per case, not per requirement."""
+
+    @staticmethod
+    def missing(case, component):
+        return {"caso": case, "camada": "screenshot", "abrev": component[-3:], "componente": component, "titulo": "x"}
+
+    def deferral(self, **scope):
+        return {"rf": RF_A, "verificacoes": ["casos"], "decisao": "DEC-901", "gatilho": "x", **scope}
+
+    def test_only_the_named_case_and_component_are_deferred(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web, android, other = self.missing("C05", "web-app"), self.missing("C05", "app-android"), self.missing("C01", "web-app")
+        left = ad.adiar_casos(check, [web, android, other], [self.deferral(casos=["C05"], componentes=["web-app"])])
+        self.assertEqual(left, [android, other])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_the_check_is_deferred_when_nothing_else_is_missing(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        self.assertEqual(ad.adiar_casos(check, [self.missing("C05", "web-app")], [self.deferral(casos=["C05"])]), [])
+        self.assertEqual(check["status"], ad.ADIADO)
+
+    def test_a_deferral_without_scope_is_left_to_the_whole_requirement(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web = self.missing("C05", "web-app")
+        self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
+        self.assertFalse(ad.adiamento_limitado(self.deferral()))
+
+
 class EstadoDoModuloTest(unittest.TestCase):
     """The package and the config belong to the module: only what the PR changes, or what is of its RFs and screens, blocks."""
 

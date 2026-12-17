@@ -13,7 +13,7 @@
 //                        pausado, descansoPausado, descansoAjustado, sugestaoCarga, ultimo
 // Without a session and without `workout`, it goes back to the plan.
 
-import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useSnackbar, type SetCell } from '@mfp/ui';
+import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -344,7 +344,11 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   useTick(started && !session.pausedAt);
   const remaining = rest ? Math.ceil(restLeftMs(rest, uc.now()) / 1000) : 0;
   const resting = !!rest && remaining > 0;
+  const typing = useKeyboardOpen();
   const restEnded = !!rest && remaining <= 0;
+  const pane = useRef<HTMLElement>(null);
+  const restPanel = useRef<HTMLDivElement>(null);
+  const restFits = useFooterPanelFits(pane, restPanel, resting || restEnded);
   const pulsed = useRef<number | null>(null);
   const notified = useRef<number | null>(null);
   const restExercise = ex;
@@ -483,11 +487,11 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       ? t.health.joinDot(t.session.step(index + 1, total), t.session.skipped(skippedBefore.exerciseName))
       : t.session.step(index + 1, total);
 
-  /* main action */
+  /* main action: with the keyboard open the rest shrinks to one line (with its own "Pular") and the set can be logged */
   let main: { label: string; secondary?: boolean; onClick: () => void };
   if (onStart) main = { label: t.session.startWorkout, onClick: onStart };
   else if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
-  else if (resting) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
+  else if (resting && !typing) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
   else if (allDone || (current < 0 && index === total - 1)) main = { label: t.session.finish, onClick: () => void openSummary() };
   else if (current >= 0) main = { label: t.session.logSet, onClick: () => submit(index, current) };
   else main = { label: t.session.nextExercise, onClick: () => goTo(nextExercise(session, index)) };
@@ -514,7 +518,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       : null;
 
   return (
-    <section className={`mfp-pane mfp-sx${device.prefersReducedMotion() ? ' mfp-sx--still' : ''}`} aria-labelledby="sx-exercise">
+    <section ref={pane} className={`mfp-pane mfp-sx${device.prefersReducedMotion() ? ' mfp-sx--still' : ''}${restFits ? '' : ' mfp-sx--tight'}`} aria-labelledby="sx-exercise">
       {leads ? (
         <div className="mfp-sx-for" role="status">
           <Icon d={ICON.person} className="mfp-badge__icon" />
@@ -666,28 +670,35 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           ) : null}
         </div>
       </div>
-      <div className="mfp-sx-bottom">
-        {resting && rest ? (
-          <RestTimer
-            label={rest.paused ? t.session.restPaused : t.session.rest}
-            paused={!!rest.paused}
-            pauseText={rest.paused ? t.session.resume : t.session.pause}
-            onTogglePause={() => void change((x) => toggleRest(x, uc.now()))}
-            keepText={kept ? t.session.keepRest(formatRest(kept.seconds)) : undefined}
-            onKeep={() => void change(keepRest)}
-            remainingSeconds={remaining}
-            totalSeconds={rest.totalSeconds}
-            ariaLabel={rest.paused ? t.session.restPausedAt(remaining) : t.session.restTimer(remaining)}
-            minusLabel={t.session.minusSecondsLabel(15)}
-            plusLabel={t.session.plusSecondsLabel(15)}
-            minusText={t.session.minusSeconds(15)}
-            plusText={t.session.plusSeconds(15)}
-            onAdjust={(d) => void change((x) => adjustRest(x, d, uc.now()))}
-            next={nextUp ? t.session.restNext(nextUp.n, nextUp.target) : undefined}
-          />
-        ) : restEnded ? (
-          <RestTimer label={t.session.restDone} remainingSeconds={0} totalSeconds={0} done next={nextUp ? t.health.joinDot(t.health.setN(nextUp.n), nextUp.target) : undefined} />
-        ) : null}
+      <div className="mfp-sx-bottom" data-keeps-keyboard>
+        {/* Without room for it, the rest goes away before the set and the action (RN-APP-TELA-003); its end is still read aloud. */}
+        <div ref={restPanel} className={restFits ? undefined : 'mfp-visually-hidden'}>
+          {resting && rest && restFits ? (
+            <RestTimer
+              label={rest.paused ? t.session.restPaused : t.session.rest}
+              paused={!!rest.paused}
+              pauseText={rest.paused ? t.session.resume : t.session.pause}
+              onTogglePause={() => void change((x) => toggleRest(x, uc.now()))}
+              keepText={kept ? t.session.keepRest(formatRest(kept.seconds)) : undefined}
+              onKeep={() => void change(keepRest)}
+              remainingSeconds={remaining}
+              totalSeconds={rest.totalSeconds}
+              ariaLabel={rest.paused ? t.session.restPausedAt(remaining) : t.session.restTimer(remaining)}
+              minusLabel={t.session.minusSecondsLabel(15)}
+              plusLabel={t.session.plusSecondsLabel(15)}
+              minusText={t.session.minusSeconds(15)}
+              plusText={t.session.plusSeconds(15)}
+              onAdjust={(d) => void change((x) => adjustRest(x, d, uc.now()))}
+              compact={typing}
+              skipText={t.session.skipRestShort}
+              skipLabel={t.session.skipRest}
+              onSkip={() => void skipRest()}
+              next={nextUp ? t.session.restNext(nextUp.n, nextUp.target) : undefined}
+            />
+          ) : restEnded ? (
+            <RestTimer label={t.session.restDone} remainingSeconds={0} totalSeconds={0} done compact={typing} next={nextUp ? t.health.joinDot(t.health.setN(nextUp.n), nextUp.target) : undefined} />
+          ) : null}
+        </div>
         <div className="mfp-sx-dock">
           <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started} onClick={() => setOverlay({ kind: 'swap' })}>
             <Icon d={ICON.swap} />

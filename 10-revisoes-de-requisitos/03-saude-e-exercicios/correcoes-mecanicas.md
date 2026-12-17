@@ -13,4 +13,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |
 |---|---|---|---|---|---|
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-083 | DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03) | Catálogo com chaves do 01 da main, assessment.errorUnder18 e sem assessment.age/ageUnit; dados de exemplo do 02 da r07 | `0c97799e` → `f9dafa35` |
-| 2026-12-17 | Artefato ART-TEXTOS | DIV-161 | DEC-565: item k, texto novo do motivo de manter a carga | Texto session.suggestKeepNewLoadWhy, confirmado pelo responsável na DEC-565 (k) | `d8e0558f` → `96295fe4` |
+| 2026-12-17 | Artefato ART-TEXTOS | DIV-167 | DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável | Um texto do treino e os textos da r15 do módulo 00, vindos da main | `fcb73343` → `47f78f3e` |

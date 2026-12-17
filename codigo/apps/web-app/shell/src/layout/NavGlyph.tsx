@@ -17,7 +17,7 @@ const PATHS: Readonly<Record<NavIcon, string>> = {
 
 export function NavGlyph(props: { readonly icon: NavIcon }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={PATHS[props.icon]} />
     </svg>
   );

@@ -1,8 +1,12 @@
 appId: ${APP_ID}
 name: "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web"
+# DESATIVADA por decisão do responsável (2026-12-17, DEC-613): falhou em 3 de 5 rodadas no login pelo Safari,
+# com o teclado do simulador que some enquanto o Maestro digita. Sem a tag `ios`, a suíte não a roda. Pendência no
+# backlog (EP-26, `03-convites-com-aceite-pelo-web`). Para religar: troque a tag `ios-desativada` por `ios` e devolva as
+# linhas dela na matriz `cobertura-e2e.json`.
 tags:
   - 01-identidade-e-familia
-  - ios
+  - ios-desativada
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -71,6 +75,7 @@ onFlowComplete:
 
 
 # Adicionar membro adulto: formulário, nome obrigatório e a folha de compartilhamento do sistema.
+- startRecording: ${PLAT}-compartilhar-convite-compact
 - tapOn: "Adicionar membro"
 - extendedWaitUntil:
     visible: "Compartilhar convite"
@@ -90,6 +95,7 @@ onFlowComplete:
 - assertVisible: "Convite para a família de Ana.·.vale por 7 dias"
 # Captura `compartilhar-convite` do roteiro: só evidência (DEC-006). A folha do iOS não mostra o link.
 - takeScreenshot: ${PLAT}-compartilhar-convite-compact
+- stopRecording
 - tapOn: "Fechar"
 - extendedWaitUntil:
     visible: "Pendente"
@@ -265,6 +271,7 @@ onFlowComplete:
     visible: "Tornar administrador"
     timeout: 15000
 - assertVisible: "Os adultos da família veem e editam as informações uns dos outros.*"
+- startRecording: ${PLAT}-promover-admin-compact
 - tapOn: "Tornar administrador"
 - extendedWaitUntil:
     visible: "Tornar Rui administrador\\?"
@@ -277,6 +284,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover papel de administrador"
     timeout: 30000
+- stopRecording
 - tapOn: "Remover papel de administrador"
 - extendedWaitUntil:
     visible: "Remover o papel de administrador de Rui\\?"

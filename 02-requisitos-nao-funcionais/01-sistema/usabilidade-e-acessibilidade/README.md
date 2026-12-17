@@ -3,7 +3,7 @@ id: RNF-USAB
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/README, 05-design]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-16
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 # usabilidade-e-acessibilidade
@@ -28,6 +28,7 @@ O produto é usado por famílias inteiras, incluindo pessoas idosas e dependente
 | RNF-USAB-010 | Eficiência nas tarefas principais | Passos/tempo | Aceitar convite em <= 3 telas; registrar peso em <= 3 toques; teste com usuários: >= 90% concluem sem ajuda | Testes de usabilidade com 5 famílias por release principal | apps, web | proposto |
 | RNF-USAB-011 | Linguagem clara e mensagens de erro úteis | Padrão | Texto simples no idioma do usuário (en-US ou pt-BR); erro indica causa e ação; sem códigos técnicos para o usuário | Revisão de conteúdo | clientes | proposto |
 | RNF-USAB-012 | Assistente acessível | Alternativas | Chat operável por leitor de tela, com alternativa a voz e texto; confirmação de ações sensíveis acessível | Auditoria manual | clientes, api-agente | proposto |
+| RNF-USAB-013 | Teclado e rodapé nunca escondem o que está em uso | Sobreposição com o teclado aberto | 0 px do campo em edição e da ação principal cobertos pelo teclado ou pelo rodapé, em todas as telas com campo; toda folha inferior fecha com o gesto de arrastar do sistema. Verificado na altura do menor aparelho suportado e com fonte em 200% | Teste de interface por plataforma nos componentes Sheet e ActionDock, com teclado aberto, e captura de cada tela com campo | app-android, app-ios, web-app | proposto |
 
 ## Cenários de qualidade
 

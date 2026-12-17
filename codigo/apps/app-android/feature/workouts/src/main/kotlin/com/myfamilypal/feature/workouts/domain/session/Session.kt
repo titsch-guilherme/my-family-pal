@@ -412,7 +412,7 @@ object SessionRules {
 
     /**
      * The finished session; null when nothing was logged (RN-SAU-EXECUCAO-008). Every exercise and set goes, in place:
-     * the ones done carry the instant they were logged, and the others tell the workout it did not lose them (DIV-159). It ends at the last activity, not when it is
+     * the ones done carry the instant they were logged, and the others tell the workout it did not lose them (DIV-165). It ends at the last activity, not when it is
      * saved, so a session forgotten open does not count the hours it sat (cr01 SAU-006).
      */
     fun complete(s: WorkoutSession, date: LocalDate, now: Instant, options: SaveOptions = SaveOptions()): CompletedSession? {

@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-16-r14",
+  "gerado_em": "2026-12-16T19:56:13",
+  "exportado_em": "2026-12-17T01:02:22Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "\"aprovado\", na thread \"Melhorar base e design system\" em 2026-12-17 01:02 UTC, em resposta à pergunta que pedia a aprovação dos 4 itens da r14, com o logo na opção A, e a propagação da r13 e da r14. Transcrito da mensagem.",
+  "itens": {
+    "PQ:APP-P-15": {
+      "decisao": "aprovado",
+      "feedback": "Opção A.",
+      "hash": "44dce1515ac84ca5",
+      "tipo": "PQ",
+      "id": "APP-P-15",
+      "titulo": "Qual desenho para o logo sem o F?"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5bd0f43fdfb465d7",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    },
+    "ADR:ADR-0079": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6abf646fda2998e4",
+      "tipo": "ADR",
+      "id": "ADR-0079",
+      "titulo": "Tema escuro mais claro"
+    },
+    "ADR:ADR-0080": {
+      "decisao": "aprovado",
+      "feedback": "Opção A.",
+      "hash": "81db952b83440d62",
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura"
+    }
+  }
+}

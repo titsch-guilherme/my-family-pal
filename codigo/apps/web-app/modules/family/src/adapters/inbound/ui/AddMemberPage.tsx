@@ -7,7 +7,8 @@ import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { NAME_MAX_LENGTH, isValidName, normalizeName, viewerOf, type InviteLink } from '../../../domain/family.ts';
+import { NAME_MAX_LENGTH, isValidName, normalizeName, viewerOf, type InviteLink, type Viewer } from '../../../domain/family.ts';
+import { forgetAddMemberDraft, keepAddMemberDraft, loadAddMemberDraft, type AddMemberDraft } from './add-member-draft.ts';
 import { DetailBar } from './DetailBar.tsx';
 import { ShareInviteDialog } from './dialogs.tsx';
 import { ShareIcon } from './icons.tsx';
@@ -16,11 +17,22 @@ import { t } from './texts.ts';
 
 export function AddMemberPage() {
   const context = useMyContext();
+  const viewer = context.data ? viewerOf(context.data) : null;
+  if (context.data && !viewer?.isGuardian) return <Navigate to={routes.family.root()} replace />;
+  return viewer ? <AddMemberForm viewer={viewer} /> : null;
+}
+
+function AddMemberForm({ viewer }: { readonly viewer: Viewer }) {
   const useCases = useFamilyUseCases();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const [name, setName] = useState('');
-  const [checked, setDependent] = useState(false);
+  const [draft, setDraft] = useState(() => loadAddMemberDraft(viewer.memberId));
+  const { name, dependent: checked } = draft;
+  const change = (part: Partial<AddMemberDraft>) => {
+    const next = { ...draft, ...part };
+    setDraft(next);
+    keepAddMemberDraft(viewer.memberId, next);
+  };
   const [invite, setInvite] = useState<InviteLink | null>(null);
   // RF-APP-DADOS-006: the list of Família shows the new member on the way back (RN-APP-DADOS-008).
   const inviteAdult = useAction(useCases.inviteAdult, undefined, {
@@ -31,9 +43,6 @@ export function AddMemberPage() {
     saved: (client, created, familyId: string, dependentName: string) =>
       writeNewMember(client, familyId, { memberId: created.memberId, displayName: normalizeName(dependentName), kind: 'dependent', role: null, status: 'active', hasLinkedAccount: false, isGuardianOf: true }),
   });
-  const viewer = context.data ? viewerOf(context.data) : null;
-  if (context.data && !viewer?.isGuardian) return <Navigate to={routes.family.root()} replace />;
-  if (!viewer) return null;
   const onlyDependent = !viewer.isAdmin;
   const dependent = onlyDependent || checked;
 
@@ -43,13 +52,17 @@ export function AddMemberPage() {
     if (dependent) {
       const result = await addDependent.run(viewer.familyId, name);
       if (result.ok) {
+        forgetAddMemberDraft();
         snackbar({ text: t.add.dependentCreated(normalizeName(name)) });
         navigate(routes.family.member(result.value.memberId), { replace: true });
       }
       return;
     }
     const result = await inviteAdult.run(viewer.familyId, name);
-    if (result.ok) setInvite(result.value);
+    if (result.ok) {
+      forgetAddMemberDraft();
+      setInvite(result.value);
+    }
   };
 
   return (
@@ -96,7 +109,7 @@ export function AddMemberPage() {
           value={name}
           maxLength={NAME_MAX_LENGTH}
           autoComplete="off"
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) => change({ name: event.target.value })}
           help={t.common.nameHelpRequired}
           enterKeyHint="done"
           data-autofocus
@@ -106,7 +119,7 @@ export function AddMemberPage() {
             {t.add.adultsByAdmin}
           </p>
         ) : (
-          <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />
+          <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => change({ dependent: event.target.checked })} />
         )}
         <Banner
           tone="info"

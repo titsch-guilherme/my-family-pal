@@ -1,0 +1,99 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-17-r15",
+  "gerado_em": "2026-12-17T08:15:40",
+  "exportado_em": "2026-12-17T15:09:32Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "\"aprovar Rodada r15 do módulo 00 e casos do iphone\", no chat do projeto em 2026-12-17 15:09 UTC. A pergunta feita na thread do módulo 00 (13:16 UTC) pedia a aprovação dos 11 itens, com o texto \"Descartar o que você mudou?\", e a propagação. Transcrito da mensagem.",
+  "itens": {
+    "PQ:APP-P-17": {
+      "decisao": "aprovado",
+      "feedback": "Descartar o que você mudou?",
+      "hash": "5b33c5fbec0b6dfc",
+      "tipo": "PQ",
+      "id": "APP-P-17",
+      "titulo": "\"Descartar o que você digitou?\" não serve quando só uma escolha mudou. Qual texto usar?"
+    },
+    "RF:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b93b99baf06b9a3d",
+      "tipo": "RF",
+      "id": "RF-APP-TELA-001",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    },
+    "RF:RF-APP-TELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "92350fe157a660bf",
+      "tipo": "RF",
+      "id": "RF-APP-TELA-002",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado"
+    },
+    "CAP:teclado-e-folhas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "692a944d27cf063f",
+      "tipo": "CAP",
+      "id": "CAP-APP-TELA",
+      "titulo": "teclado-e-folhas"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c47e745930515eb1",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "CT:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "724c3449c10350b6",
+      "tipo": "CT",
+      "id": "RF-APP-TELA-001 · casos de teste",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    },
+    "CT:RF-APP-TELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "460409d26f967389",
+      "tipo": "CT",
+      "id": "RF-APP-TELA-002 · casos de teste",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b1fbc59349abd50b",
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "43a5408964662dd9",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    },
+    "TELA:compartilhado/TecladoEFolhas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f256488a366ea20c",
+      "tipo": "TELA",
+      "id": "compartilhado/TecladoEFolhas",
+      "titulo": "Teclado e folhas"
+    },
+    "COMP:NavigationRail": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6018bfc482d1154d",
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail"
+    }
+  }
+}
