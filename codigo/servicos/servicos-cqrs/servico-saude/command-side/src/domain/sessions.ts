@@ -408,24 +408,63 @@ const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | unde
   });
 
 /**
- * Workout exercises from the session. Skipping is only for today (DEC-566): a skipped exercise stays in the workout. A free
- * workout saved as a new one has no workout to keep, so it takes only what was not skipped.
+ * What a skipped exercise leaves in the workout: skipping is only for today (DEC-566), so the workout keeps its own
+ * exercise. One of the workout stays; one swapped today gives the place back to the exercise it took; one added today
+ * does not enter (null). The command says neither "swapped" nor "added", so it follows from the order: between two
+ * exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing than new
+ * ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
  */
-const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] =>
-  normalizeSupersets(
-    session.exercises
-      .filter((e) => (workout !== undefined || !e.skipped) && e.sets.length > 0)
-      .map((e, index) => {
-        const original = workout?.exercises.find((w) => w.exerciseId === e.exerciseId) ?? workout?.exercises[index];
-        return {
+const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionExercise, WorkoutExercise | null> => {
+  const kept = new Map<SessionExercise, WorkoutExercise | null>();
+  const missing = new Set(workout.exercises);
+  const before = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
+  let last: WorkoutExercise | null = null;
+  for (const e of session.exercises) {
+    const own = [...missing].find((w) => w.exerciseId === e.exerciseId);
+    if (own) {
+      missing.delete(own);
+      before.set(own, []);
+      if (e.skipped) kept.set(e, own);
+      last = own;
+    } else before.get(last)!.push(e);
+  }
+  for (const [anchor, fresh] of before) {
+    const gap: WorkoutExercise[] = [];
+    for (const w of workout.exercises.slice(anchor ? workout.exercises.indexOf(anchor) + 1 : 0)) {
+      if (!missing.has(w)) break;
+      gap.push(w);
+    }
+    const skipped = fresh.filter((e) => e.skipped);
+    for (const e of skipped) kept.set(e, gap[(gap.length < fresh.length ? skipped : fresh).indexOf(e)] ?? null);
+  }
+  return kept;
+};
+
+/**
+ * Workout exercises from the session. A free workout saved as a new one has no workout to keep, so it takes only what was
+ * not skipped.
+ */
+const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] => {
+  const kept = workout ? keptBySkipped(session, workout) : new Map<SessionExercise, WorkoutExercise | null>();
+  return normalizeSupersets(
+    session.exercises.flatMap((e): WorkoutExercise[] => {
+      const original = e.skipped ? (kept.get(e) ?? undefined) : workout?.exercises.find((w) => w.exerciseId === e.exerciseId);
+      if (e.skipped && !original) return [];
+      // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
+      if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
+      if (e.sets.length === 0) return [];
+      return [
+        {
           exerciseId: e.exerciseId,
-          sets: targetsFrom(e, original?.exerciseId === e.exerciseId ? original : undefined, todayLoads),
+          sets: targetsFrom(e, original, todayLoads),
           restSeconds: e.restSeconds,
           supersetGroup: e.supersetGroup,
           ...(e.note ? { note: e.note } : {}),
-        };
-      }),
+        },
+      ];
+    }),
   );
+};
 
 /**
  * CMD-FinishWorkoutSession (RF-SAU-EXECUCAO-006 to -010): saves the session sent by the device (mobile) or the draft

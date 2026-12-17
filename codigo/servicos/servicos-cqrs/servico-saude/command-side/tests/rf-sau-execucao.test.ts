@@ -455,6 +455,48 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     expect(after[1]).toEqual(before[1]);
   });
 
+  describe('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: pular vale só para o dia (DEC-566)', () => {
+    /** Saves "Puxar 1" (pullover, row, pull-up) with the session the edit returns; what the workout has after it. */
+    const after = async (edit: (own: ReturnType<typeof asInput>) => object[]) => {
+      const h = await makeHarness();
+      const a = await pull1(h);
+      const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      await start(h, a);
+      await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+      await draft(h, edit(asInput(h.doc<Session>('SESSION', 'S-1') as Session)));
+      await finishStored(h, 'S-1', { updateWorkout: true });
+      const exercises = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      return { before, exercises, ids: exercises.map((e) => e.exerciseId) };
+    };
+    const sets = [{ setIndex: 0, reps: 10 }];
+    const own = [EX.pullover, EX.row, EX.pullUp];
+
+    it('[RF-SAU-EXECUCAO-008] C02 o adicionado hoje e pulado não entra', async () => {
+      expect((await after(([a, b, c]) => [a!, b!, { exerciseId: EX.squat, sets, skipped: true }, c!])).ids).toEqual(own);
+      expect((await after(([a, b, c]) => [a!, b!, c!, { exerciseId: EX.squat, sets, skipped: true }])).ids).toEqual(own);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 o adicionado hoje e feito entra', async () => {
+      expect((await after(([a, b, c]) => [a!, b!, { exerciseId: EX.squat, sets }, c!])).ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 o trocado hoje e pulado devolve o lugar ao exercício do treino', async () => {
+      const { before, exercises } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, restSeconds: 15, skipped: true }, c!]);
+      expect(exercises[1]).toEqual(before[1]);
+      expect(exercises).toHaveLength(3);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 trocados lado a lado: só o pulado volta', async () => {
+      const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets }, { ...c!, exerciseId: EX.squat, sets, skipped: true }]);
+      expect(ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado, com um adicionado ao lado: o treino não perde o exercício', async () => {
+      const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true }, { exerciseId: EX.squat, sets }, c!]);
+      expect(ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {
     const h = await makeHarness();
     await start(h, null);
