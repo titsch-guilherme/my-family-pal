@@ -6,7 +6,7 @@ import { createFakeSessionState, sessionsAt } from '../src/adapters/outbound/fak
 import { suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
-import { linkSuperset, sessionChanges, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
+import { addExerciseAfter, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
 import { sessionSteps } from '../src/adapters/inbound/ui/session-steps.ts';
 
 const MIN = 60_000;
@@ -65,6 +65,21 @@ describe('Regras da execução do treino', () => {
     const heavier = { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...e, sets: e.sets.map((x, k) => (k === 0 ? { ...x, loadKg: 16 } : x)) } : e)) };
     // 2 kg more in each of the two dumbbells, 14 times.
     expect(summarize(heavier, NOW).volumeKg - summarize(s, NOW).volumeKg).toBe(56);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o adicionado ou trocado hoje e pulado não aparece (regra)', () => {
+    const s = state('serie');
+    expect(hasChanges(s)).toBe(false);
+    const squat = { exerciseId: 'back-squat', exerciseName: 'Agachamento livre', restSeconds: 90 } as Parameters<typeof addExerciseAfter>[2];
+    const added = addExerciseAfter(s, 3, squat, {});
+    expect(sessionChanges(added).other).toBe(true);
+    expect(hasChanges(skipExercise(added, 4))).toBe(false);
+    const swapped = { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...e, exerciseName: 'Puxada na polia', restChanged: true, setsChanged: true, swappedFrom: { exerciseId: e.exerciseId, exerciseName: e.exerciseName } } : e)) };
+    expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Pullover com halter', to: 'Puxada na polia' }], other: true });
+    expect(hasChanges(skipExercise(swapped, 3))).toBe(false);
+    // In a superset, the swapped and skipped one counts by the exercise of the workout.
+    const together = skipExercise(linkSuperset(swapped, 3), 3);
+    expect(sessionChanges(together).supersets).toContainEqual(['Pullover com halter', s.exercises[4]!.exerciseName]);
   });
 
   it('[RF-SAU-EXECUCAO-011] C01 Pausar o treino: os dois relógios param (regra)', () => {

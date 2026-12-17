@@ -374,13 +374,28 @@ export function summarize(s: ActiveSession, finishedAtMs: number): SessionSummar
 export const missingExercises = (s: ActiveSession): ReadonlyArray<string> =>
   s.exercises.filter((e) => !e.skipped && e.sets.some((x) => !isDone(x))).map((e) => e.exerciseName);
 
-/** Changes the person can take to the workout when saving (RF-SAU-EXECUCAO-008). */
-export const sessionChanges = (s: ActiveSession) => ({
-  swaps: s.exercises.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),
-  rests: s.exercises.filter((e) => e.restChanged).map((e) => ({ name: e.exerciseName, seconds: e.restSeconds })),
-  supersets: s.regrouped ? s.exercises.flatMap((_, i) => (supersetOf(s, i).length > 1 && supersetOf(s, i)[0] === i ? [supersetOf(s, i).map((k) => s.exercises[k]!.exerciseName)] : [])) : [],
-  other: s.exercises.some((e) => e.added || e.setsChanged),
-});
+/**
+ * The exercise the workout has in this place after saving with the changes: skipping is only for today (DEC-566), so one
+ * added today and skipped does not enter (null), and one swapped today and skipped gives the place back.
+ */
+const nameInWorkout = (e: SessionExercise): string | null => (!e.skipped ? e.exerciseName : e.added ? null : (e.swappedFrom?.exerciseName ?? e.exerciseName));
+
+/** Changes the person can take to the workout when saving (RF-SAU-EXECUCAO-008): the same ones the service applies. */
+export const sessionChanges = (s: ActiveSession) => {
+  const enters = s.exercises.filter((e) => nameInWorkout(e) === e.exerciseName);
+  return {
+    swaps: enters.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),
+    rests: enters.filter((e) => e.restChanged).map((e) => ({ name: e.exerciseName, seconds: e.restSeconds })),
+    supersets: s.regrouped
+      ? s.exercises.flatMap((_, i) => {
+          const group = supersetOf(s, i);
+          const names = group[0] === i ? group.flatMap((k) => nameInWorkout(s.exercises[k]!) ?? []) : [];
+          return names.length > 1 ? [names] : [];
+        })
+      : [],
+    other: enters.some((e) => e.added || e.setsChanged),
+  };
+};
 
 export const hasChanges = (s: ActiveSession): boolean => {
   const c = sessionChanges(s);
