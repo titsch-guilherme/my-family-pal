@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem
@@ -17,29 +17,29 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-APP-DADOS-006` | `18f068849a68dfe2` | E7 |
-| Cenário | `Criar e voltar` | `2b096f65bc8b101b` | E7 |
-| Cenário | `A lista já tinha itens` | `c28a525382e32425` | E7 |
-| Cenário | `Voltar sem criar` | `b9a30ebba00dbbe1` | E7 |
-| Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` | E7 |
-| Cenário | `Criação feita por outro caminho` | `ba058a640fe947a8` | E7 |
-| RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` | E7 |
-| Tela | `compartilhado/DadosEConexao` | `6ebdc28014d0d07b` | E7 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E7 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E7 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E7 |
-| Componente | `Button` | `14619664fcc3d575` | E7 |
-| Componente | `IconButton` | `9f61e15a74322502` | E7 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E7 |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E7 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E7 |
-| Componente | `Skeleton` | `8c231d77db883013` | E7 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E7 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E7 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E7 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-APP-DADOS-006` | `18f068849a68dfe2` | E7 | — |
+| Cenário | `Criar e voltar` | `2b096f65bc8b101b` | E7 | — |
+| Cenário | `A lista já tinha itens` | `c28a525382e32425` | E7 | — |
+| Cenário | `Voltar sem criar` | `b9a30ebba00dbbe1` | E7 | — |
+| Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` | E7 | — |
+| Cenário | `Criação feita por outro caminho` | `ba058a640fe947a8` | E7 | — |
+| RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` | E7 | — |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` | E8 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E7 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E7 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E7 | — |
+| Componente | `Button` | `14619664fcc3d575` | E7 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E7 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E7 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E8 | and, ios |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E7 | — |
+| Componente | `Skeleton` | `8c231d77db883013` | E7 | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E7 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E7 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E7 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -51,30 +51,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Criar e voltar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Criar e voltar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C01 Criar e voltar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Criar e voltar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 Criar e voltar | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
 | C01 Criar e voltar | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C02 A lista já tinha itens | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 A lista já tinha itens | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 A lista já tinha itens | and | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `voltouDaCriacao` de DadosEConexao (dono: design); pendente | — | — | pendente |
 | C02 A lista já tinha itens | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 A lista já tinha itens | ios | unitário | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 A lista já tinha itens | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
+| C02 A lista já tinha itens | web | unitário (Vitest) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 A lista já tinha itens | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 A lista já tinha itens | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E8 | passou |
 | C03 Voltar sem criar | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Voltar sem criar | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C03 Voltar sem criar | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Voltar sem criar | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
 | C04 O serviço ainda não mostra o item novo | and | unitário (JUnit + Robolectric) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 O serviço ainda não mostra o item novo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppDados006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 O serviço ainda não mostra o item novo | ios | unitário | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 O serviço ainda não mostra o item novo | ios | mockado (SwiftUI + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfAppDados006Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 O serviço ainda não mostra o item novo | web | unitário (Vitest) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
+| C04 O serviço ainda não mostra o item novo | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/goals/tests/rf-app-dados-006.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Criação feita por outro caminho | and | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 | C05 Criação feita por outro caminho | ios | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
-| C05 Criação feita por outro caminho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E7 | passou |
+| C05 Criação feita por outro caminho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-001.test.tsx` | Local (Vitest) | E8 | passou |
 | C05 Criação feita por outro caminho | web | E2E | N/A — jornada E2E caixa preta contra dev (ADR-0066), da thread E2E; pendente | — | — | pendente |
 
 ## 2. Execuções
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-14 | `7a9278b92` | Local (swift test, macOS) | passou | PR do iOS do lote 1 (branch `claude/project-thread-uf5doc`): goals `RfAppDados006Tests` 7, family `RfAppDadosSkeletonAnd006Tests` 8 (o item salvo só aparece para a conta que o criou); app-ios core 86, family 163, goals 91 |
 | E6 | 2026-12-14 | `bdaa0541f` | Local (swift test, macOS) | passou | PR do iOS do lote 1: family `RfAppDadosSkeletonAnd006Tests` 10, goals `RfAppDados006Tests` 8 (C01 do 001 mockado; C02 e C03 do 006 unitários) |
 | E7 | 2026-12-17 | `3b5b1945` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: recipes 31 e family 157 testes; captura `dados-voltou-da-criacao` |
+| E8 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 
 ## 3. RNF verificados junto
 
@@ -103,6 +104,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-16 | validação inicial | C01, C02, C03, C04, C05 | — | E7 |
+| V2 | 2026-12-17 | só web: Tela `compartilhado/DadosEConexao` 6ebdc280→b1fbc593; Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04, C05 | — | E8 |
 
 ## 5. Critérios retirados
 

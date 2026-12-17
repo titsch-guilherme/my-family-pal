@@ -57,15 +57,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Enviando | and, ios |  |  |  |  |  |
 | C06 Alteração não salva | and, ios |  |  |  |  |  |
 | C07 Fechar sem arrastar | and, ios |  |  |  |  |  |
-| C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
-| C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
-| C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
-| C04 Campo dentro da folha | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
-| C05 Enviando | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/goals/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Alteração não salva | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
-| C07 Fechar sem arrastar | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
+| C08 Só uma escolha mudou | and, ios |  |  |  |  |  |
+| C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
+| C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
+| C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
+| C04 Campo dentro da folha | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
+| C05 Enviando | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/goals/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Enviando | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C06 Alteração não salva | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
+| C06 Alteração não salva | web | mockado | `codigo/apps/web-app/modules/goals/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C07 Fechar sem arrastar | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
+| C08 Só uma escolha mudou | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
+| C08 Só uma escolha mudou | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
+| C08 Só uma escolha mudou | web | mockado | `codigo/apps/web-app/modules/workouts/tests/rf-app-tela-002.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -75,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
+| E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 
 ## 3. RNF verificados junto
 
