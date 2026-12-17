@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e arquitetura**
-- [ ] `pnpm --filter @mfp/web-admin-app typecheck test lint build` verde localmente; `ci-web-admin-app` verde
+- [ ] `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` verde localmente; `ci-web-admin-app` verde
 - [ ] Camadas respeitadas (`domain`/`application` sem React nem `fetch`); módulo não depende de outro módulo de domínio
 - [ ] Chamadas só por rotas administrativas `Admin<Nome>` com contrato publicado (`03-cqrs-e-eventos` §2.2)
 

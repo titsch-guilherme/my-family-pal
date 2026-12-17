@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e arquitetura**
-- [ ] `pnpm --filter "./apps/web-app/**" typecheck test lint build` verde localmente; `ci-web-app` verde
+- [ ] `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint|build)$/"` verde localmente; `ci-web-app` verde
 - [ ] Regras R1–R7 (remote não importa outro remote; `domain`/`application` sem React nem `fetch`; shell não importa remotes estaticamente)
 - [ ] Contrato do remote (`assertFeatureModule`) preservado; mudança só aditiva ou novo exposto em paralelo (ADR-0032); shell novo funciona com os remotes atuais e vice-versa (RNF-COMPAT-008)
 - [ ] Remote novo: registrado no catálogo de `09-modulos-e-camadas`, com porta de dev em `tooling/web-app.mjs` e entrada no `config.json`
