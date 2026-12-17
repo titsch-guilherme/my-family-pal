@@ -1171,7 +1171,8 @@
       "cenario": "C03",
       "titulo": "Busca no idioma do app",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -2764,7 +2765,8 @@
       "cenario": "C03",
       "titulo": "Treino sem exercícios",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3232,7 +3234,8 @@
       "cenario": "C01",
       "titulo": "Arrastar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-TREINO-012",
@@ -3275,7 +3278,8 @@
       "cenario": "C03",
       "titulo": "Superset se move junto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-TREINO-013",

@@ -1,0 +1,38 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "e2e",
+  "rodada": "2026-12-17-casos-do-iphone",
+  "gerado_em": "2026-12-17T13:48:16Z",
+  "exportado_em": "2026-12-17T15:09:32Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, conversa do projeto, 2026-12-17 15:09:32 UTC: \"aprovar Rodada r15 do módulo 00 e casos do iphone\". A r15 do módulo 00 é de outra rodada. Nos três itens desta página vale a opção A, a recomendada.",
+  "itens": {
+    "CT:IOS-23-CASOS": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "1181a8809a2ccf03",
+      "tipo": "ct",
+      "id": "IOS-23-CASOS",
+      "titulo": "iPhone: o que prova os 23 casos da jornada pausada"
+    },
+    "DEC:DEC-611": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "f087ce35b2062957",
+      "tipo": "decisao",
+      "id": "DEC-611",
+      "titulo": "Cancelar um convite que já foi trocado por outro"
+    },
+    "PERGUNTA:PQ-373": {
+      "decisao": "aprovado",
+      "opcao": "A",
+      "feedback": "",
+      "hash": "5ee8355986ef34b7",
+      "tipo": "pergunta",
+      "id": "PQ-373",
+      "titulo": "Essa recusa: o que escrever e o que mostrar"
+    }
+  }
+}
