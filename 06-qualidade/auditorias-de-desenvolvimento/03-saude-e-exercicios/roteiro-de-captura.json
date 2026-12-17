@@ -9,7 +9,7 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": ["C01"],
       "descricao": "Escolher exercícios para o treino",
       "plataformas": [
         "web",
@@ -34,7 +34,7 @@
       "rfs": [
         "RF-SAU-EXERCICIO-001"
       ],
-      "criterios": [],
+      "criterios": ["C02"],
       "descricao": "Filtros: costas + halteres",
       "plataformas": [
         "web",
@@ -79,7 +79,7 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-EXERCICIO-003"
       ],
-      "criterios": [],
+      "criterios": ["C04"],
       "descricao": "Busca sem resultado",
       "plataformas": [
         "web",
