@@ -17,6 +17,9 @@
     <string name="nav_goals">Goals</string>
     <string name="nav_nutrition">Nutrition</string>
     <string name="nav_health">Health</string>
+
+    <string name="shell_main_navigation">Main navigation</string>
+
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>
     <string name="nav_menu_section">Menu</string>

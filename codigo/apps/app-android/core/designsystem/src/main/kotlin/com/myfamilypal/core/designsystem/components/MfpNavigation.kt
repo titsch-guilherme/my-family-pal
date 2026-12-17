@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -55,6 +56,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.Dp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 // TabBar e NavigationRail (05-design/design-system/componentes/3-aprovado): a troca barra → rail → gaveta é do
@@ -106,6 +110,8 @@ fun MfpNavigationSuite(
     /** Seções do destino selecionado, em linhas abaixo dele na gaveta (RF-APP-NAV-007). */
     drawerSections: List<MfpNavSection> = emptyList(),
     onSelectSection: (MfpNavSection) -> Unit = {},
+    /** Nome da navegação para o leitor de tela (RF-APP-NAV-004 C02: "Navegação principal"). */
+    label: String? = null,
     content: @Composable () -> Unit,
 ) {
     val c = MfpTheme.colors
@@ -137,11 +143,11 @@ fun MfpNavigationSuite(
     val suite: @Composable () -> Unit = {
         when (layoutType) {
             // Compact: the approved TabBar (52 dp items, 56 x 30 pill, 12 sp labels) instead of Material's 80 dp bar.
-            NavigationSuiteType.NavigationBar -> MfpTabBar(destinations, selected, onSelect)
+            NavigationSuiteType.NavigationBar -> MfpTabBar(destinations, selected, onSelect, label = label)
             // Medium and expanded: the approved rail (mfp-nav-rail) instead of Material's.
-            NavigationSuiteType.NavigationRail -> MfpNavRail(destinations, selected, onSelect)
+            NavigationSuiteType.NavigationRail -> MfpNavRail(destinations, selected, onSelect, label = label)
             // Large: the approved drawer (mfp-nav-rail--expanded), with the sections of the current destination.
-            NavigationSuiteType.NavigationDrawer -> MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection)
+            NavigationSuiteType.NavigationDrawer -> MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, label)
             // No navigation (entry flows, detail screens and the open keyboard on the phone).
             else -> Unit
         }
@@ -153,19 +159,24 @@ fun MfpNavigationSuite(
     )
 }
 
+/** The tabs as one group, with the name the screen reader gives to the navigation. */
+private fun Modifier.navigationGroup(label: String?) = selectableGroup().then(if (label == null) Modifier else Modifier.semantics { contentDescription = label })
+
 /**
  * TabBar (mfp-tab-bar): `bg-surface` with a 1 dp top line, padding 6/4 plus the system bar, items of 52 dp with the
  * icon in a 56 x 30 pill (module pair when active, `bg-subtle` for Início and Família), label 12 sp (700 when active).
  */
 @Composable
-fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier) {
+fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier, label: String? = null) {
     val c = MfpTheme.colors
+    val barWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } - 8.dp
+    val labelSize = navLabelSize(destinations, barWidth / destinations.size.coerceAtLeast(1))
     Column(modifier.fillMaxWidth().background(c.bgSurface).testTag(MfpNavTags.TAB_BAR)) {
         HorizontalDivider(color = c.borderDefault)
         Row(
-            Modifier.fillMaxWidth().selectableGroup().navigationBarsPadding().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+            Modifier.fillMaxWidth().navigationGroup(label).navigationBarsPadding().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         ) {
-            destinations.forEach { d -> NavItem(d, d.key == selected, onSelect, Modifier.weight(1f).heightIn(min = 52.dp)) }
+            destinations.forEach { d -> NavItem(d, d.key == selected, labelSize, onSelect, Modifier.weight(1f).heightIn(min = 52.dp)) }
         }
     }
 }
@@ -175,34 +186,58 @@ fun MfpTabBar(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (
  * items of 60 dp 4 apart, each with the icon in a 56 x 30 pill (module pair when active) and the label 12 sp below.
  */
 @Composable
-fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier) {
+fun MfpNavRail(destinations: List<MfpNavDestination>, selected: Any?, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier = Modifier, label: String? = null) {
     val c = MfpTheme.colors
+    val labelSize = navLabelSize(destinations, 79.dp)
     Row(modifier.fillMaxHeight().background(c.bgSurface).testTag(MfpNavTags.RAIL)) {
         Column(
             Modifier
                 .width(79.dp)
                 .fillMaxHeight()
-                .selectableGroup()
+                .navigationGroup(label)
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
                 .padding(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            destinations.forEach { d -> NavItem(d, d.key == selected, onSelect, Modifier.fillMaxWidth().heightIn(min = 60.dp)) }
+            destinations.forEach { d -> NavItem(d, d.key == selected, labelSize, onSelect, Modifier.fillMaxWidth().heightIn(min = 60.dp)) }
         }
         VerticalDivider(color = c.borderDefault)
     }
 }
 
+/** Sides of a TabBar or rail item, around its label. */
+private val NAV_ITEM_SIDE = 2.dp
+
+/**
+ * Label size of the TabBar and the rail: 12 sp, following the system font while the longest label fits in one line of
+ * [itemWidth]. With a larger font every label takes the same size that fits, never under 12 dp (RF-APP-NAV-004 C04).
+ */
+@Composable
+private fun navLabelSize(destinations: List<MfpNavDestination>, itemWidth: Dp): TextUnit {
+    val density = LocalDensity.current
+    if (density.fontScale <= 1f) return 12.sp
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    return remember(destinations.map { it.label }, itemWidth, density, style) {
+        with(density) {
+            val room = (itemWidth - NAV_ITEM_SIDE * 2).toPx()
+            val longest = destinations.maxOfOrNull { measurer.measure(it.label, style, softWrap = false, maxLines = 1).size.width } ?: 0
+            // One pixel less than the room: glyph widths are rounded up when the text is laid out.
+            if (longest <= room) 12.sp else (12.sp.toPx() * (room - 1) / longest).coerceAtLeast(12.dp.toPx()).toSp()
+        }
+    }
+}
+
 /** One TabBar or rail item: 56 x 30 pill with the icon (and badge), 3 dp, label 12/14.4 (700 when active). */
 @Composable
-private fun NavItem(d: MfpNavDestination, active: Boolean, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier) {
+private fun NavItem(d: MfpNavDestination, active: Boolean, labelSize: TextUnit, onSelect: (MfpNavDestination) -> Unit, modifier: Modifier) {
     val c = MfpTheme.colors
     val (pill, iconOn) = if (d.module != null) moduleColors(d.module) else c.bgSubtle to c.textPrimary
     Column(
         modifier
             .clip(RoundedCornerShape(12.dp))
             .selectable(selected = active, onClick = { onSelect(d) }, role = Role.Tab)
-            .padding(horizontal = 2.dp, vertical = 4.dp),
+            .padding(horizontal = NAV_ITEM_SIDE, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
@@ -222,8 +257,8 @@ private fun NavItem(d: MfpNavDestination, active: Boolean, onSelect: (MfpNavDest
         Text(
             d.label,
             color = if (active) c.textPrimary else c.textSecondary,
-            fontSize = 12.sp,
-            lineHeight = 14.4.sp,
+            fontSize = labelSize,
+            lineHeight = labelSize * 1.2f,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
         )
@@ -323,6 +358,7 @@ private fun MfpNavDrawer(
     onSelect: (MfpNavDestination) -> Unit,
     sections: List<MfpNavSection>,
     onSelectSection: (MfpNavSection) -> Unit,
+    label: String?,
 ) {
     val c = MfpTheme.colors
     Row(Modifier.fillMaxHeight().background(c.bgSurface).testTag(MfpNavTags.DRAWER)) {
@@ -335,7 +371,7 @@ private fun MfpNavDrawer(
                 .padding(12.dp),
         ) {
             MfpBrandLogo(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 20.dp))
-            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.navigationGroup(label), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 destinations.forEach { d ->
                     val active = d.key == selected
                     DrawerItem(d, active, onSelect)

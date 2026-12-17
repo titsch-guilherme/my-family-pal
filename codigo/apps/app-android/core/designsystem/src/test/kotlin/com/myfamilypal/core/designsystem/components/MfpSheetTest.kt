@@ -172,7 +172,7 @@ class MfpSheetTest {
         MfpCheckboxCard("É dependente", kind, { kind = it })
     }
 
-    @Test fun `(RF-APP-TELA-002) C06 Escolha trocada tambem pergunta`() {
+    @Test fun `(RF-APP-TELA-002) C08 So uma escolha mudou`() {
         listOf("Repetir na quarta", "É dependente").let { options ->
             openChoices()
             options.forEach { option ->
@@ -189,7 +189,7 @@ class MfpSheetTest {
         assertEquals(1, closed)
     }
 
-    @Test fun `(RF-APP-TELA-002) C06 Escolha que chegou sozinha nao e mudanca`() {
+    @Test fun `(RF-APP-TELA-002) C08 Escolha que chegou sozinha nao e mudanca`() {
         var loaded by mutableStateOf(false)
         open { MfpCheckbox("Incluir a ceia", loaded, {}) }
         compose.runOnIdle { loaded = true }

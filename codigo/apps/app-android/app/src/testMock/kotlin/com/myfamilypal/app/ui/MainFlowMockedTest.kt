@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -14,7 +16,9 @@ import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
@@ -177,6 +181,36 @@ class MainFlowMockedTest {
         assertEquals("the bar gave way to the rail", 0, app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().size)
         see("Helena")
         assertEquals("still on the form, not back on the list", 0, count("Marina"))
+    }
+
+    @Test
+    fun `(RF-APP-NAV-004) C02 Leitor de tela - the bar is announced as the main navigation and the current destination as selected`() {
+        openFamily()
+        val bar = hasContentDescription("Navegação principal")
+        app.onNode(bar).assertExists()
+        app.onNode(hasText("Família") and hasAnyAncestor(bar)).assertIsSelected()
+        app.onNode(hasText("Saúde") and hasAnyAncestor(bar)).assertIsNotSelected()
+    }
+
+    @Test
+    fun `(RF-APP-NAV-010) C01 Reordenar os destinos - Assistente goes to the second place and the bar follows after saving`() {
+        openFamily()
+        tap("Guilherme (você)")
+        see("Personalizar navegação")
+        app.onAllNodesWithText("Personalizar navegação").onLast().performScrollTo().performClick()
+        repeat(2) { app.onNode(hasContentDescription("Mover Assistente para cima")).performClick() }
+        tap("Salvar")
+        app.waitUntil(WAIT) { app.onAllNodes(hasContentDescription("Mover Assistente para cima")).fetchSemanticsNodes().isEmpty() }
+        while (app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty()) {
+            app.runOnUiThread { app.activity.onBackPressedDispatcher.onBackPressed() }
+            app.waitForIdle()
+        }
+        val labels = listOf("Início", "Alimentação", "Saúde", "Assistente", "Família")
+        val inBar = hasAnyAncestor(hasTestTag(MfpNavTags.TAB_BAR))
+        assertEquals(
+            listOf("Início", "Assistente", "Alimentação", "Saúde", "Família"),
+            labels.sortedBy { app.onNode(hasText(it) and inBar).fetchSemanticsNode().positionInRoot.x },
+        )
     }
 
     @Test

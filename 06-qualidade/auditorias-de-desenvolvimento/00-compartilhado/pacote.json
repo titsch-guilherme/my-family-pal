@@ -115,20 +115,66 @@
     "TEXTO:password.signingIn": "15cecb5aee576b62",
     "TEXTO:password.tooMany": "118ee6893760bd18",
     "TEXTO:password.wrongCredentials": "865ff15fe85303b3",
-    "TEXTO:sheet.discard": "e27c786bbc2a6a07",
-    "TEXTO:sheet.discardTitle": "fab5959e6507a195",
-    "TEXTO:sheet.keepEditing": "223b67700c7a8f32",
+    "TEXTO:sheet.discard": "955ef2df5264fe70",
+    "TEXTO:sheet.discardTitle": "e34b269b92d19d7f",
+    "TEXTO:sheet.keepEditing": "584c5e5377b284c8",
     "TEXTO:shell.checkingSession": "d4c15815cb6a01a3",
     "TEXTO:shell.finishingSignIn": "87c58a094c980939",
     "TEXTO:shell.loadingModule": "54b9922dcbb00295",
-    "TEXTO:shell.mainNavigation": "25dc76f66a769fd8",
+    "TEXTO:shell.mainNavigation": "aaa631a5225707d4",
     "TEXTO:shell.moduleUnavailable": "d363525598ca421c",
     "TEXTO:shell.moduleUnavailableBody": "46af73c0d0faedb4",
     "TEXTO:shell.notFoundBody": "0fcbef7d475195ea",
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "86a166c11fa8494a"
+    "ROTEIRO": "51ab11ce0f9ef817"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TEXTO:sheet.discard",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:34",
+      "sha": "95a3a5901",
+      "de": "e27c786bbc2a6a07",
+      "para": "955ef2df5264fe70"
+    },
+    {
+      "item": "TEXTO:sheet.discardTitle",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:34",
+      "sha": "95a3a5901",
+      "de": "fab5959e6507a195",
+      "para": "e34b269b92d19d7f"
+    },
+    {
+      "item": "TEXTO:sheet.keepEditing",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:35",
+      "sha": "95a3a5901",
+      "de": "223b67700c7a8f32",
+      "para": "584c5e5377b284c8"
+    },
+    {
+      "item": "TEXTO:shell.mainNavigation",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:35",
+      "sha": "95a3a5901",
+      "de": "25dc76f66a769fd8",
+      "para": "aaa631a5225707d4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-17T11:09:43",
+      "sha": "95a3a5901",
+      "de": "86a166c11fa8494a",
+      "para": "51ab11ce0f9ef817"
+    }
+  ]
 }

@@ -1055,7 +1055,8 @@
       "pt-BR": "Navegação principal",
       "destinos": [
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:app"
       ],
       "nota": "Rótulo acessível da navegação (rail e tab bar)."
     },

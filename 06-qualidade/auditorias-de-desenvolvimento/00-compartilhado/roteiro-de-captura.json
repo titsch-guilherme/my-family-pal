@@ -869,12 +869,14 @@
       "criterios": [
         "C04"
       ],
-      "descricao": "Zoom de 200% no navegador numa janela de 640 px: os rótulos da barra ficam inteiros, em uma linha",
+      "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "so_evidencia": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "family?persona=semfalha",
@@ -896,7 +898,7 @@
           }
         ]
       },
-      "como_chegar": "Família com o navegador em 200% de zoom"
+      "como_chegar": "Família com a fonte do sistema em 200%, ou o navegador em 200% de zoom"
     },
     {
       "id": "nav-entrada",

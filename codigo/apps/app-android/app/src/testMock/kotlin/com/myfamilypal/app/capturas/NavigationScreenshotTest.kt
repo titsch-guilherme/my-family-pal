@@ -53,7 +53,7 @@ enum class Size(val qualifiers: String) {
  * One screen state of `roteiro-de-captura.json` of 00-compartilhado (ADR-0044). The name cites the RFs, like the other
  * tests, so the audit links the result to the RF; `id` is the one in the script.
  */
-class Case(val rfs: List<String>, val id: String, val size: Size = Size.compact, val persona: String = "admin", val act: App.() -> Unit) {
+class Case(val rfs: List<String>, val id: String, val size: Size = Size.compact, val persona: String = "admin", val fontScale: Float = 1f, val act: App.() -> Unit) {
     /** `<platform>-<id>-<size>`, the convention the audit imports. */
     val file get() = "and-$id-${size.name}"
     override fun toString() = rfs.joinToString("") { "[$it]" } + " $id ${size.name}"
@@ -64,12 +64,14 @@ private class LaunchRule(private val case: Case) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
             RuntimeEnvironment.setQualifiers("pt-rBR-${case.size.qualifiers}-notnight-xhdpi")
+            RuntimeEnvironment.setFontScale(case.fontScale)
             MockLaunch.persona = case.persona
             network(validated = true)
             try {
                 base.evaluate()
             } finally {
                 MockLaunch.persona = "admin"
+                RuntimeEnvironment.setFontScale(1f)
             }
         }
     }
@@ -160,6 +162,7 @@ class NavigationScreenshotTest(private val case: Case) {
             wide("nav-rail", Size.medium),
             wide("nav-gaveta", Size.expanded),
             wide("nav-gaveta", Size.large),
+            Case(listOf("RF-APP-NAV-004"), "nav-fonte-grande", fontScale = 2f) { family() },
             Case(listOf("RF-APP-NAV-005"), "nav-tela-interna") {
                 family()
                 tap("Marina")

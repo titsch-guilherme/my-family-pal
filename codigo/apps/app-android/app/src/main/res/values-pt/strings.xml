@@ -17,6 +17,9 @@
     <string name="nav_goals">Objetivos</string>
     <string name="nav_nutrition">Alimentação</string>
     <string name="nav_health">Saúde</string>
+
+    <string name="shell_main_navigation">Navegação principal</string>
+
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>
     <string name="nav_menu_section">Cardápio</string>

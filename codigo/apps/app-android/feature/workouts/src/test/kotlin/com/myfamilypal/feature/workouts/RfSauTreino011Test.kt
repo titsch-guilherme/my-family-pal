@@ -55,7 +55,7 @@ class RfSauTreino011Test {
 
     /** The sets sheet asks before discarding a set added or removed and the "apply" box, not only what was typed (DEC-631). */
     @Test
-    fun `(RF-APP-TELA-002) C06 Serie incluida ou caixa marcada conta como mudanca`() = runTest(main.dispatcher) {
+    fun `(RF-APP-TELA-002) C08 Serie incluida ou caixa marcada conta como mudanca`() = runTest(main.dispatcher) {
         val world = HealthWorld()
         val vm = WorkoutsPlanViewModel(world.workouts, world.exercises)
         vm.load()

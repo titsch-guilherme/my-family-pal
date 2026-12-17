@@ -162,6 +162,7 @@ fun MfpApp(
         // RF-APP-NAV-007: in the drawer, the destination's sections are rows under it (Treinos · Objetivos · Medidas).
         drawerSections = sections?.items.orEmpty().map { MfpNavSection(it.route, it.label, it.selected) },
         onSelectSection = { section -> navigator.navigate(section.key as MfpRoute) },
+        label = stringResource(R.string.shell_main_navigation),
     ) {
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
