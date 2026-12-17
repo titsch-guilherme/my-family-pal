@@ -196,7 +196,7 @@ class InvitesTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-010) C01 com sessão e sem família aceita e entra`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-CONVITE-010) C02 com sessão e sem família aceita e entra`() = runTest(main.dispatcher) {
         val w = World("u-pedro")
         val vm = invite(w, PEDRO_TOKEN)
         val effects = effectsOf(vm)
@@ -209,7 +209,7 @@ class InvitesTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-010) C02 entrar com Google aceita sem segundo toque`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-CONVITE-010)(RF-IDF-AUTH-005) CONVITE-010 C01 e AUTH-005 C02 - entrar com Google aceita sem segundo toque`() = runTest(main.dispatcher) {
         val w = World("u-pedro")
         val vm = invite(w, PEDRO_TOKEN, FakeSessionProvider(session = null))
         val effects = effectsOf(vm)
@@ -252,7 +252,7 @@ class InvitesTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-013) C01 sai da família atual e aceita`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-CONVITE-013) C01 e C02 sai da família atual e aceita`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         // Casey tem a própria família, com outro adulto (Pedro) para não ser o único.
         val created = (w.useCases.createFamily("Família de Casey") as com.myfamilypal.core.common.MfpResult.Success).value
@@ -271,7 +271,7 @@ class InvitesTest {
 
     // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
     @Test
-    fun `(RF-IDF-CONVITE-013) C01 convite cancelado durante a troca - o único adulto continua na família atual`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-CONVITE-013) C02 convite cancelado durante a troca - o único adulto continua na família atual`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         val created = (w.useCases.createFamily("Família de Casey") as com.myfamilypal.core.common.MfpResult.Success).value
         val vm = invite(w, PEDRO_TOKEN)
