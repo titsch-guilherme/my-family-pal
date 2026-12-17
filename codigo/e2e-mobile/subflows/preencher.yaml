@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: preencher um campo
+---
+# CAMPO: o rótulo do campo. TEXTO: o que digitar. No Android o rótulo visível e o campo têm o mesmo texto: o campo é o
+# segundo. O teclado pode ficar aberto: a tela rola até o campo seguinte. O que o app sugeriu no campo sai antes.
+- scrollUntilVisible:
+    element: ${CAMPO}
+    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}
+- eraseText: 80
+- inputText: ${TEXTO}

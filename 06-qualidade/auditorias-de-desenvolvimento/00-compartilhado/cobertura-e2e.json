@@ -95,16 +95,15 @@
       "plataforma": "and",
       "situacao": "a-cobrir",
       "jornada": "01-navegacao-e-dados",
-      "nota": "O app já implementa o RF (Android no PR 230, iOS no PR 233); falta o passo de criar e voltar na jornada 00 do celular."
+      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
     },
     {
       "rf": "RF-APP-DADOS-006",
       "cenario": "C01",
       "titulo": "Criar e voltar",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "01-navegacao-e-dados",
-      "nota": "O app já implementa o RF (Android no PR 230, iOS no PR 233); falta o passo de criar e voltar na jornada 00 do celular."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-DADOS-006",
@@ -457,96 +456,149 @@
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "and",
       "situacao": "a-cobrir",
-      "nota": "A jornada reordena e confere a ordem neste aparelho. O app do Android já guarda a ordem na conta (ADR-0070), mas a jornada ainda não confere a mesma ordem num segundo aparelho da pessoa."
+      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador.",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-NAV-010",
       "cenario": "C01",
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C01",
+      "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C04",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C07",
+      "titulo": "Restaurar a ordem padrão",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "and",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "cenario": "C08",
+      "titulo": "A ordem é de cada membro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "and",
       "situacao": "a-cobrir",
-      "nota": "A jornada reordena e confere a ordem neste aparelho, mas no iOS a ordem só fica guardada no aparelho: o app ainda não lê nem grava a preferência no serviço (ADR-0070), então \"a mesma ordem nos outros aparelhos\" não acontece nele."
+      "jornada": "01-navegacao-e-dados",
+      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
     },
     {
-      "rf": "RF-APP-NAV-010",
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "ios",
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "web",
+      "situacao": "a-cobrir",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "Falta o passo na jornada 00 do web."
+    },
+    {
+      "rf": "RF-APP-TELA-002",
       "cenario": "C01",
-      "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C04",
-      "titulo": "Cinco destinos ou menos",
+      "titulo": "Arrastar para fechar",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
+      "situacao": "a-cobrir",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
     },
     {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C04",
-      "titulo": "Cinco destinos ou menos",
+      "rf": "RF-APP-TELA-002",
+      "cenario": "C01",
+      "titulo": "Arrastar para fechar",
       "plataforma": "ios",
       "situacao": "coberto",
       "jornada": "01-navegacao-e-dados"
     },
     {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C04",
-      "titulo": "Cinco destinos ou menos",
+      "rf": "RF-APP-TELA-002",
+      "cenario": "C01",
+      "titulo": "Arrastar para fechar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C07",
-      "titulo": "Restaurar a ordem padrão",
-      "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C07",
-      "titulo": "Restaurar a ordem padrão",
-      "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C07",
-      "titulo": "Restaurar a ordem padrão",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C08",
-      "titulo": "A ordem é de cada membro",
-      "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C08",
-      "titulo": "A ordem é de cada membro",
-      "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-010",
-      "cenario": "C08",
-      "titulo": "A ordem é de cada membro",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-navegacao-e-dados"
+      "situacao": "a-cobrir",
+      "jornada": "01-navegacao-e-dados",
+      "nota": "Falta o passo na jornada 00 do web."
     }
   ],
-  "atualizado": "2026-12-14"
+  "atualizado": "2026-12-17"
 }
