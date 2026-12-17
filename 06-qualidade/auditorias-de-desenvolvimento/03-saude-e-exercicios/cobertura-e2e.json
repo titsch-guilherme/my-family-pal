@@ -57,8 +57,7 @@
       "cenario": "C02",
       "titulo": "Iniciar outro treino",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -79,8 +78,7 @@
       "cenario": "C03",
       "titulo": "Treino livre",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -101,8 +99,7 @@
       "cenario": "C04",
       "titulo": "Já há uma sessão em andamento",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -123,8 +120,7 @@
       "cenario": "C05",
       "titulo": "Abrir o treino sem iniciar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -145,8 +141,7 @@
       "cenario": "C06",
       "titulo": "Tocar num exercício com o treino em andamento",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -277,8 +272,7 @@
       "cenario": "C06",
       "titulo": "Peso corporal",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -335,8 +329,7 @@
       "cenario": "C10",
       "titulo": "Carga da série anterior",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-002",
@@ -357,8 +350,7 @@
       "cenario": "C11",
       "titulo": "Carga com duas casas decimais",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -475,8 +467,7 @@
       "cenario": "C05",
       "titulo": "Web sem segundo plano",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -497,8 +488,7 @@
       "cenario": "C06",
       "titulo": "Superset",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -519,8 +509,7 @@
       "cenario": "C09",
       "titulo": "Pausar o descanso",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -541,8 +530,7 @@
       "cenario": "C10",
       "titulo": "Guardar o novo descanso",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -651,8 +639,7 @@
       "cenario": "C05",
       "titulo": "Deslizar entre exercícios",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -673,8 +660,7 @@
       "cenario": "C06",
       "titulo": "Exercício com registro e não concluído",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -695,8 +681,7 @@
       "cenario": "C07",
       "titulo": "Mudar o superset na sessão",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -717,8 +702,7 @@
       "cenario": "C08",
       "titulo": "Ver o detalhe do exercício",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -804,8 +788,7 @@
       "cenario": "C02",
       "titulo": "Recordes em destaque",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -848,8 +831,7 @@
       "cenario": "C04",
       "titulo": "Volume com halteres",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -870,8 +852,7 @@
       "cenario": "C05",
       "titulo": "Ir ao resumo e voltar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -892,8 +873,7 @@
       "cenario": "C06",
       "titulo": "Corrigir uma série no resumo",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -936,8 +916,7 @@
       "cenario": "C02",
       "titulo": "Atualizar o treino com as mudanças",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -958,8 +937,7 @@
       "cenario": "C03",
       "titulo": "Atualizar as cargas alvo",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -980,8 +958,7 @@
       "cenario": "C04",
       "titulo": "Descartar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-008",
@@ -1002,8 +979,7 @@
       "cenario": "C06",
       "titulo": "Voltar depois de salvar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-009",
@@ -1046,8 +1022,7 @@
       "cenario": "C01",
       "titulo": "Responsável conduz",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-010",
@@ -1089,8 +1064,7 @@
       "cenario": "C01",
       "titulo": "Pausar o treino",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-011",
@@ -1111,8 +1085,7 @@
       "cenario": "C02",
       "titulo": "Retomar",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-012",
@@ -1133,8 +1106,7 @@
       "cenario": "C04",
       "titulo": "Histórico insuficiente",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1459,8 +1431,7 @@
       "cenario": "C02",
       "titulo": "Durante a execução",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -1502,8 +1473,7 @@
       "cenario": "C01",
       "titulo": "Recorde na sessão",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -1545,8 +1515,7 @@
       "cenario": "C03",
       "titulo": "Primeira vez não é recorde",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -2944,8 +2913,7 @@
       "cenario": "C01",
       "titulo": "Registrar sessão",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3372,8 +3340,7 @@
       "cenario": "C03",
       "titulo": "Descanso do superset",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-execucao-guiada"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-TREINO-014",
@@ -3550,5 +3517,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-16"
+  "atualizado": "2026-12-17"
 }

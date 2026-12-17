@@ -342,6 +342,11 @@ export interface RestTimerProps {
   /** "Usar 1:15 sempre", offered after ±15 s. */
   readonly keepText?: string | undefined;
   readonly onKeep?: () => void;
+  /** One line with the time and "Pular", while the on-screen keyboard is open (RN-APP-TELA-003). The count goes on. */
+  readonly compact?: boolean;
+  readonly skipText?: string;
+  readonly skipLabel?: string;
+  readonly onSkip?: () => void;
 }
 
 export const formatClock = (seconds: number): string => {
@@ -349,20 +354,32 @@ export const formatClock = (seconds: number): string => {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep }: RestTimerProps) {
+export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep, compact, skipText, skipLabel, onSkip }: RestTimerProps) {
   const center = (
     <div className="mfp-rest-timer__center">
       <p className="mfp-rest-timer__label">{label}</p>
       <p className="mfp-rest-timer__time">{formatClock(done ? 0 : remainingSeconds)}</p>
-      {next ? <p className="mfp-rest-timer__next">{next}</p> : null}
+      {next && !compact ? <p className="mfp-rest-timer__next">{next}</p> : null}
     </div>
   );
   if (done) {
     return (
-      <section className="mfp-rest-timer mfp-rest-timer--done" role="status" aria-live="assertive">
-        <span />
+      <section className={compact ? 'mfp-rest-timer mfp-rest-timer--done mfp-rest-timer--compact' : 'mfp-rest-timer mfp-rest-timer--done'} role="status" aria-live="assertive">
+        {compact ? null : <span />}
         {center}
-        <span />
+        {compact ? null : <span />}
+      </section>
+    );
+  }
+  if (compact) {
+    return (
+      <section className={cx('mfp-rest-timer mfp-rest-timer--compact', paused && 'mfp-rest-timer--paused')} role="timer" aria-live="off" aria-label={ariaLabel}>
+        {center}
+        {onSkip ? (
+          <button type="button" className="mfp-rest-timer__adjust" aria-label={skipLabel} onClick={onSkip}>
+            {skipText}
+          </button>
+        ) : null}
       </section>
     );
   }

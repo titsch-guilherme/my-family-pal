@@ -116,7 +116,7 @@ struct World {
 
     // E2E journey 01 on iOS against dev (2026-12-14): CreateFamily was projected 1.25 s later; Família, opened in
     // between, read "no family" and sent the person back to "Criar sua família".
-    @Test("[RF-IDF-FAMILIA-001] C01 família recém-criada que a leitura ainda não tem: a lista espera em vez de voltar a criar família")
+    @Test("[RF-IDF-FAMILIA-001] C02 família recém-criada que a leitura ainda não tem: a lista espera em vez de voltar a criar família")
     func listWaitsForTheFamilyJustCreated() async throws {
         let w = World("u-casey")
         var lagging = LaggingRenameGateway(base: w.gateway)
@@ -138,7 +138,7 @@ struct World {
         #expect(!w.flash.hasJustCreatedFamily())
     }
 
-    @Test("[RF-IDF-FAMILIA-001] C01 se a família criada não aparece depois das esperas, a lista mostra a falha e não volta a criar família")
+    @Test("[RF-IDF-FAMILIA-001] C02 se a família criada não aparece depois das esperas, a lista mostra a falha e não volta a criar família")
     func listFailsInsteadOfGoingBackToCreate() async throws {
         let w = World("u-casey")
         var lagging = LaggingRenameGateway(base: w.gateway)
@@ -810,7 +810,6 @@ private actor Counter {
     func add() { count += 1 }
 }
 
-/// Accepts CMD-UpdateMemberProfile and CMD-RenameFamily without changing the read model, like a projection that has not caught up yet.
 /// The pending invites as they were before a command, for the next reads.
 private actor LateInvites {
     private var old: [PendingInvite] = []
@@ -823,6 +822,7 @@ private actor LateInvites {
     }
 }
 
+/// Accepts CMD-UpdateMemberProfile and CMD-RenameFamily without changing the read model, like a projection that has not caught up yet.
 private struct LaggingRenameGateway: FamilyGateway {
     let base: FakeFamilyGateway
     /// How many reads of a profile still answer "not found" (a member the read model does not have yet).

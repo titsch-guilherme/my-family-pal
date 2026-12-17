@@ -257,6 +257,7 @@ function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: strin
       title={t.menu.repeatMealIn(mealInText(props.meal.meal), weekdayInText(props.meal.date))}
       onClose={props.onClose}
       closeLabel={t.common.close}
+      dismissible={!props.busy}
     >
       <div className="mfp-nutri-sheet-body">
         {days.map((d) => (

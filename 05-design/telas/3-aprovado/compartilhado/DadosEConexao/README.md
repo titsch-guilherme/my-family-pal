@@ -5,7 +5,7 @@ modulo: compartilhado
 componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar, Skeleton]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 aprovado_em: 2026-12-14
 ---
 
@@ -27,9 +27,9 @@ Mostra, sobre a lista de Família (aprovada em [`Familia`](../../identidade-e-fa
 | Estado | O que mostra | Requisitos |
 |---|---|---|
 | `guardado` | A lista aparece na hora com o que está guardado; com conexão não há aviso de dado antigo | RF-APP-DADOS-001, -003 (APP-P-10) |
-| `atualizando` | Só o ProgressBar indeterminado no topo, sem texto; o botão "Atualizar" fica indisponível enquanto atualiza | RF-APP-DADOS-001, -003 |
+| `atualizando` | Só o ProgressBar indeterminado no topo, sem texto e sem empurrar a lista; o botão "Atualizar" fica indisponível enquanto atualiza | RF-APP-DADOS-001, -003 |
 | `primeiraVez` | Nada guardado: o esqueleto com brilho da lista de membros (componente Skeleton) até os dados chegarem; parado com "reduzir movimento"; o leitor de tela ouve "Carregando membros" | RF-APP-DADOS-001 (revisto em 2026-12-14, `BL-APP-DADOS-01`) |
-| `voltouDaCriacao` | De volta de "Adicionar membro": a Bia já aparece na lista, no lugar dela, sem esqueleto nem estado vazio; o ProgressBar no topo mostra a busca em segundo plano | RF-APP-DADOS-006 (`BL-APP-DADOS-02`) |
+| `voltouDaCriacao` | De volta de "Adicionar membro": a Bia já aparece no fim da lista (a lista segue a ordem de criação, com a própria pessoa em primeiro), sem esqueleto nem estado vazio; o ProgressBar no topo mostra a busca em segundo plano e o Snackbar confirma o convite | RF-APP-DADOS-006 (`BL-APP-DADOS-02`) |
 | `puxando` | No celular, o indicador circular aparece no topo da lista; na janela larga, o botão "Atualizar" faz o mesmo e o progresso vai para o ProgressBar | RF-APP-DADOS-002 |
 | `meioDaLista` | A lista está rolada: arrastar para baixo só rola, sem atualizar | RF-APP-DADOS-002 |
 | `atualizado` | Fim da atualização: a tela não muda de lugar; o leitor de tela anuncia "Atualizado" | RF-APP-DADOS-002 |
@@ -47,3 +47,18 @@ RF-APP-DADOS-005 (preferências e trabalho em andamento sem conexão) não tem e
 ## Atualização de 2026-12-12
 
 Família leva o selo "1" na navegação, porque o convite da Ana expirou (RF-APP-NAV-006, DEC-036), como no app. Aguarda reaprovação.
+
+## Atualização de 2026-12-16 (auditoria do protótipo)
+
+- `atualizando`, `puxando` e `atualizado` passam a ter no protótipo o texto que o leitor de tela ouve ("Atualizando", "Atualizado"), que antes só estava descrito na tabela acima. O desenho não muda. Vai para reaprovação na próxima rodada.
+
+## Atualização de 2026-12-17 (`DEC-577`)
+
+Alinhado ao app e aos protótipos do 01, que são os donos da tela Família:
+
+- "Sobre o app" depois da lista, em todos os estados (RF-IDF-SOBRE-001), como em Familia e FamiliaAdaptativa.
+- A partir de 840 px, lista e detalhe lado a lado, como em FamiliaAdaptativa.
+- O ProgressBar fica no respiro do topo: a lista não se move quando ele aparece ou some.
+- `voltouDaCriacao`: a Bia no fim da lista, não mais em segundo, e o Snackbar do convite.
+
+Vai para reaprovação na r15.

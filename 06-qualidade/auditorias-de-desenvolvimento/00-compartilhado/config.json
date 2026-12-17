@@ -34,6 +34,33 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "workouts",
+      "pasta": "codigo/apps/web-app/modules/workouts",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "recipes",
+      "pasta": "codigo/apps/web-app/modules/recipes",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "foods",
+      "pasta": "codigo/apps/web-app/modules/foods",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "teclado",
+      "pasta": "codigo",
+      "requer": [
+        "$MFP_WEB_BASE"
+      ],
+      "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit {saida}"
+    },
+    {
       "componente": "app-android",
       "nome": "unit-jvm",
       "pasta": "codigo/apps/app-android",
@@ -125,6 +152,24 @@
       "decisao": "DEC-035",
       "gatilho": "teste de fonte grande no web (Playwright com zoom de texto)",
       "motivo": "O critério C04 (fonte grande) não tem teste automatizado no web; Android e iOS têm. Adiado pelo Guilherme em 2026-12-12."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "casos": [
+        "C05"
+      ],
+      "componentes": [
+        "web-app"
+      ],
+      "decisao": "DEC-578",
+      "gatilho": "sexto destino da navegação no web",
+      "motivo": "C05 (destino atual dentro de \"Mais\"): com cinco destinos não existe \"Mais\" na barra do web, então falta só a captura desse caso; a regra tem teste mockado. Confirmado pelo Guilherme em 2026-12-17."
     }
   ],
   "excecoes_aderencia": [
@@ -666,5 +711,304 @@
       "decisao": "DEC-042",
       "motivo": "endereços do navegador e voltar do Android não têm estado visual no protótipo aprovado (r05); provados nos testes do web e do Android"
     }
-  ]
+  ],
+  "catalogo_destinos": [
+    "app",
+    "shell"
+  ],
+  "contrato": "family",
+  "nativos": [
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha (DEC-056, como nos módulos 01 e 02)."
+    },
+    {
+      "componente": "Indicador de puxar para atualizar",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "so_evidencia",
+      "motivo": "O gesto e o indicador são do sistema (PullToRefreshBox do Material 3 e `.refreshable` do SwiftUI); a captura só prova que ele aparece."
+    },
+    {
+      "componente": "Teclado do sistema",
+      "plataformas": [
+        "and",
+        "ios",
+        "web"
+      ],
+      "comparacao": "so_evidencia",
+      "motivo": "O teclado é do sistema e muda por aparelho e idioma; o protótipo desenha só o espaço que ele ocupa."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-APP-DADOS-001",
+      "criterios": [
+        "C04",
+        "C05"
+      ],
+      "motivo": "A carga em até 300 ms mostra a lista direto (desenho de `guardado`), e o cache da aba do navegador não muda o desenho. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-DADOS-002",
+      "criterios": [
+        "C02",
+        "C03",
+        "C06"
+      ],
+      "motivo": "Arrastar no meio da lista, a ação do leitor de tela e a tela de tarefa sem o gesto são comportamento, sem desenho novo. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-DADOS-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Quando a conexão volta, a tela passa de `semConexao` para `guardado`: é transição entre estados já capturados. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-DADOS-004",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Nada ser enfileirado é regra do caso de uso; a ação que volta com a conexão é o desenho de `guardado`. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-DADOS-005",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "O conflito entre aparelhos é regra do serviço de preferências, e as séries sem conexão são da tela ExecucaoTreino do módulo 03. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-DADOS-006",
+      "criterios": [
+        "C01",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "O exemplo é de outro módulo (objetivos, receitas) ou o desenho é o mesmo de `voltouDaCriacao` e `guardado`. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Módulo novo no fim da ordem é regra da lista de destinos; não há módulo novo para mostrar. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-002",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Mudar a largura sem perder o lugar é comportamento entre dois estados já capturados. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Manter o lugar, voltar à raiz e rolar ao topo não têm estado visual próprio (DEC-042). Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-004",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Leitor de tela, teclado do navegador e fonte grande não são estados do protótipo. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "criterios": [
+        "C01",
+        "C02",
+        "C05"
+      ],
+      "motivo": "Telas de entrada são capturadas no módulo 01; a tela raiz com navegação é o estado `padrao`; a barra escondida com o teclado não tem estado no protótipo. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-006",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "A ausência do selo é o desenho comum da navegação. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "criterios": [
+        "C02",
+        "C03",
+        "C06",
+        "C07",
+        "C08",
+        "C09"
+      ],
+      "motivo": "Membro que acompanha a seção, seção lembrada e os caminhos do voltar são comportamento, sem desenho novo. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Endereços do navegador e voltar do Android não têm estado visual (DEC-042). Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "criterios": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "motivo": "Hoje há cinco destinos: \"Mais\" e a gaveta com sete são exemplo futuro no protótipo. Restaurar a ordem e a ordem de cada membro são regra. Provado por teste de unidade ou de componente, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "criterios": [
+        "C01",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Gesto, rolagem ou foco sem desenho próprio: provado por teste de interface com o teclado aberto, na camada da tabela de casos de teste."
+    },
+    {
+      "rf": "RF-APP-TELA-002",
+      "criterios": [
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "motivo": "Gesto, rolagem ou foco sem desenho próprio: provado por teste de interface com o teclado aberto, na camada da tabela de casos de teste."
+    }
+  ],
+  "estados_sem_captura": [
+    {
+      "tela": "DadosEConexao",
+      "estados": [
+        "meioDaLista"
+      ],
+      "motivo": "Rolar no meio da lista sem atualizar é comportamento (RF-APP-DADOS-002 C02), provado por teste de componente."
+    },
+    {
+      "tela": "NavegacaoPrincipal",
+      "estados": [
+        "comMais",
+        "maisAberto"
+      ],
+      "motivo": "Nenhum app tem mais de cinco destinos hoje; Calendário e Tarefas são exemplo futuro. A regra do \"Mais\" é provada por teste (RF-APP-NAV-010 C03 e C05)."
+    },
+    {
+      "tela": "NavegacaoPrincipal",
+      "estados": [
+        "personalizarAlterada",
+        "restaurar"
+      ],
+      "motivo": "Variações da tela de `personalizar` (RF-APP-NAV-010 C01 e C07), provadas por teste de componente."
+    },
+    {
+      "tela": "NavegacaoPrincipal",
+      "estados": [
+        "personalizarAtalhos",
+        "atalhosLimite"
+      ],
+      "motivo": "A escolha dos atalhos do Início é do módulo 07 (RF-INI-ATALHO-002), que a captura no próprio roteiro."
+    }
+  ],
+  "consistencia": {
+    "aceitos": [
+      {
+        "tela": "DadosEConexao",
+        "checagem": "entrou",
+        "contem": "Escolha um membro",
+        "motivo": "A partir de 840 px, lista e detalhe lado a lado, como em FamiliaAdaptativa, que é a dona da tela (DEC-002).",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Atualizar",
+        "motivo": "\"Atualizar\" só existe na TopBar larga do web-app; no celular o gesto atualiza (APP-P-09), como em FamiliaAdaptativa.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Adicionar exercício",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Desfazer superset",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Ações de ",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Ações do treino",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Músculos do dia",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Visão do plano",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Cerca de 1 h 02",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "texto",
+        "contem": "estado(s): secoes",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`): no celular, uma aba por vez; a partir de 840 px, lado a lado.",
+        "decisao": "DEC-577"
+      }
+    ]
+  }
 }

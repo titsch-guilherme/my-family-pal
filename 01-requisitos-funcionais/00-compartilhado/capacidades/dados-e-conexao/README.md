@@ -3,7 +3,7 @@ id: CAP-APP-DADOS
 status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 aprovado_em: 2026-12-11   # revisão r04 do 00-compartilhado
 ---
 
@@ -51,9 +51,35 @@ O pedido da r02 foi levar o puxar para atualizar a **todas as telas já definida
 
 Telas sem dados do usuário (Login, Termos, CriarFamilia, AceitarConvite, Convite, Compartilhar) não mudam.
 
+## Esqueleto por tela
+
+Auditoria de 2026-12-16 (`FB-DAD-01`), lendo o código das três plataformas. "Pronto" = usa o componente [Skeleton](../../../../05-design/design-system/componentes/3-aprovado/Skeleton/README.md). Cada módulo aplica o formato nas suas telas, no próprio lote; o módulo 00 entrega as formas do componente.
+
+| Módulo | Tela | Hoje | Formato do esqueleto |
+|---|---|---|---|
+| 00, 01 | Família (lista e tela larga) | Pronto nas três | Linhas com avatar e selo |
+| 01 | Perfil do membro, conta e perfil próprio | Barra ou indicador nas três | Cabeçalho com avatar, depois linhas |
+| 01 | Aceitar convite | Barra ou indicador nas três | Avatar, título e bloco |
+| 01 | Sobre o app e licenças | Barra ou indicador nas três | Linhas sem avatar |
+| 02 | Alimentos (lista) | Barra nas três | Campo de busca real e linhas |
+| 02 | Detalhe do alimento, entrada do diário | Barra nas três | Título, bloco de nutrientes e linhas |
+| 02 | Diário | Barra nas três | Bloco do resumo do dia e quatro grupos de linhas |
+| 02 | Receitas (lista) | Barra nas três | Linhas com imagem |
+| 02 | Receita (detalhe) | Barra nas três | Bloco, título e linhas de ingredientes |
+| 02 | Cardápio (semana, hoje, refeição) | Barra nas três | Título do dia e cartões de refeição |
+| 03 | Objetivos | Pronto nas três | Linhas |
+| 03 | Progresso | Pronto no web; moldura vazia no Android | Bloco do gráfico e linhas |
+| 03 | Treinos (plano) e biblioteca de exercícios | Plano pronto nas três; biblioteca pronta no web e no Android | Linhas com ícone |
+| 03 | Execução do treino | Pronto no Android; texto no web | Título, chips e linhas de séries |
+| 03 | Histórico e resumo do treino | Texto no web | Blocos e linhas |
+| 04 | Assistente (conversa) | Texto no web, indicador no Android | Balões dos dois lados |
+| 07 | Início | Formas próprias nas três, sem o componente | Cartões no tamanho real |
+
+Formulários de criação (novo alimento, nova receita, criar família) abrem sem dados e não têm esqueleto; os de **edição** usam o mesmo formato do detalhe.
+
 ## Relações
 
 - Arquitetura: [ADR-0042](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md); ADR-0038 (armazenamento local, PR 14).
 - RNF: `RNF-DISP-007` ([disponibilidade e resiliência](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md)), `RNF-USAB-011`, `RNF-USAB-006` (anúncio do estado de atualização).
-- Design: o gesto e o indicador de atualização, e o aviso de "sem conexão" (Banner), precisam de definição no design system. O primeiro carregamento usa o componente [Skeleton](../../../../05-design/design-system/componentes/3-aprovado/Skeleton/README.md) (em revisão, 2026-12-14).
+- Design: o gesto e o indicador de atualização, e o aviso de "sem conexão" (Banner), precisam de definição no design system. O primeiro carregamento usa o componente [Skeleton](../../../../05-design/design-system/componentes/3-aprovado/Skeleton/README.md).
 - Validação: `06-qualidade/validacoes/00-compartilhado/dados-e-conexao/`.

@@ -75,6 +75,7 @@ export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: D
       title={entry.name}
       onClose={onClose}
       closeLabel={t.common.close}
+      dismissible={!action.busy}
       actions={
         <Button block busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
           {t.common.save}

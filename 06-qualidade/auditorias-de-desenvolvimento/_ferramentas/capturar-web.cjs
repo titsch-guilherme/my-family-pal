@@ -102,6 +102,18 @@ async function localizar(page, alvo) {
   return page.getByText(nome, { exact: !!exato }).first();
 }
 
+const puxar = (alvo) => alvo.evaluate(async (el) => {
+  const toque = async (tipo, y) => {
+    const t = new Touch({ identifier: 1, target: el, clientX: 190, clientY: y });
+    // Um evento por quadro, como o dedo: a tela redesenha entre um e outro.
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+    el.dispatchEvent(new TouchEvent(tipo, { bubbles: true, cancelable: true, touches: tipo === 'touchend' ? [] : [t], changedTouches: [t] }));
+  };
+  await toque('touchstart', 200);
+  for (let y = 220; y <= 360; y += 20) await toque('touchmove', y);
+  await toque('touchend', 360);
+});
+
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
   // Campo de busca (`type="search"`) tem o papel searchbox.
@@ -115,6 +127,14 @@ async function passo(page, p, base) {
   if (p.pausa) return page.waitForTimeout(p.pausa);
   // `{"offline": true}` corta a rede da página (estados sem conexão, RF-APP-DADOS-003); `false` religa.
   if (p.offline !== undefined) return page.context().setOffline(!!p.offline);
+  // `{"sessao": {"chave": "valor"}}` grava no sessionStorage da aba (ex.: a demora dos dados simulados, para ver a primeira carga).
+  if (p.sessao) return page.evaluate((v) => { for (const [k, x] of Object.entries(v)) sessionStorage.setItem(k, String(x)); }, p.sessao);
+  // `{"zoom": {"percentual": 200, "janela": [640, 1136]}}`: o zoom do navegador, que deixa menos px para a página (RNF-USAB-005).
+  if (p.zoom) return page.setViewportSize({ width: Math.round(p.zoom.janela[0] * 100 / p.zoom.percentual), height: Math.round(p.zoom.janela[1] * 100 / p.zoom.percentual) });
+  // `{"tocar": "Texto"}`: toca também no controle indisponível (`aria-disabled`), que responde com um aviso.
+  if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
+  // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.
+  if (p.puxar) return puxar(page.getByText(p.puxar).first());
   if (p.ir) return page.goto(/^https?:/.test(p.ir) ? p.ir : base.replace(/\/$/, '') + '/' + p.ir.replace(/^\//, ''), { waitUntil: 'networkidle' });
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
@@ -162,6 +182,8 @@ async function fecharCookies(page, modo = 'recusar') {
       const [w, h] = TAMANHOS[tam];
       const ctx = await browser.newContext({
         viewport: { width: w, height: h }, locale: web.idioma || 'pt-BR', colorScheme: o.tema === 'escuro' ? 'dark' : 'light',
+        // `movimento_reduzido: true` no item: o sistema pede menos movimento, e o brilho do esqueleto fica parado.
+        reducedMotion: web.movimento_reduzido ? 'reduce' : 'no-preference',
         permissions: ['clipboard-read', 'clipboard-write'],
         ...(web.userAgent ? { userAgent: web.userAgent, isMobile: tam === 'compact', hasTouch: tam === 'compact' } : {}),
         ...(c.video ? { recordVideo: { dir: tmpVideo, size: { width: w, height: h } } } : {}),
