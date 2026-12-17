@@ -115,8 +115,8 @@ a { color: inherit; }
 
 /* Logotipo oficial (símbolo K3 sobre bg-brand) */
 .proto-logo { display: inline-flex; align-items: center; gap: 12px; font: 600 22px/1 var(--mfp-font-display); color: var(--mfp-text-primary); }
-.proto-logo__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--mfp-bg-brand); flex: none; }
-.proto-logo__symbol img { width: 62%; height: 62%; }
+.proto-logo__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; }
+.proto-logo__symbol img { width: 100%; height: 100%; }
 .proto-wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 
 /* Telas de entrada (Login, Termos, CriarFamilia, AceitarConvite, ConviteWeb): 1 coluna → cartão centrado → marca + formulário */

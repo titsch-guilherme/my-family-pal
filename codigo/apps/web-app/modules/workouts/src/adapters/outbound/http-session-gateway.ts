@@ -7,11 +7,12 @@
 // comes from the service too (cr01 SAU-008).
 
 import { uiLocale } from '@mfp/web-navigation';
-import { command, query, type HttpClient } from '@mfp/web-networking';
+import { command, query, readUntilProjected, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
-import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
+import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
+import { isDone, withPreviousBest, type ActiveSession, type FinishResult, type SessionExercise, type SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
 import { withTimeZone } from './health-http-client.ts';
@@ -65,6 +66,8 @@ interface WireSummary {
 
 const DEVICE_KEY = 'mfp.workouts.session.';
 const DEFAULT_REST = 90;
+/** Finished sessions read of an exercise: the last note, the load to suggest, the chart and the marks to beat. */
+const HISTORY_LIMIT = '50';
 
 /** What only the screen needs and the contract does not carry: never sets, loads or notes (cr01 SAU-007). */
 interface DeviceState {
@@ -165,6 +168,23 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     return out;
   }
 
+  const history = async (memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>> =>
+    (await get<{ items: Array<Omit<ExerciseHistoryItem, 'sets'> & { sets: DoneSet[] }> }>('GetExerciseHistory', { memberId, exerciseId, limit: HISTORY_LIMIT }, call)).items;
+
+  // The marks before a session do not change while it runs: one read for each exercise of it.
+  const before = new Map<string, Promise<PreviousBest | null>>();
+  function bestBefore(sessionId: string, memberId: string, exerciseId: string): Promise<PreviousBest | null> {
+    const key = `${sessionId}|${exerciseId}`;
+    const known = before.get(key);
+    if (known) return known;
+    const read = history(memberId, exerciseId).then(previousBest);
+    before.set(key, read);
+    return read.catch(() => {
+      before.delete(key);
+      return null;
+    });
+  }
+
   async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
     const device = forgetLegacy(w.sessionId, readDevice(w.sessionId));
     const best = await bests(w.memberId, call);
@@ -174,7 +194,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         const sets = [...e.sets].sort((a, b) => a.setIndex - b.setIndex).map(({ setIndex: _i, ...s }) => s);
         const b = best.get(e.exerciseId);
         const swapped = device.swapped?.[i];
-        return {
+        const exercise: SessionExercise = {
           exerciseId: e.exerciseId,
           exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
           logType: d?.logType ?? 'weight_reps',
@@ -191,6 +211,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
           ...(b ? { best: b } : {}),
           ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
         };
+        // With a set already done the summary counts records, without the exercise ever being on screen here.
+        return sets.some(isDone) ? withPreviousBest(exercise, await bestBefore(w.sessionId, w.memberId, e.exerciseId)) : exercise;
       }),
     );
     return {
@@ -251,7 +273,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     async startSession(memberId, workoutId, sessionId) {
       // The result is `{ sessionId, revision, exercises }` (x-result of CMD-StartWorkoutSession); the revision starts the draft.
       const started = await send<{ revision?: number }>('StartWorkoutSession', { memberId, sessionId, workoutId, startedAt: new Date().toISOString() });
-      const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId });
+      // The read model may still lack the session this command just created.
+      const { session } = await readUntilProjected(() => get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }), (read) => read.session !== null);
       if (!session) throw Object.assign(new Error('session_not_started'), { status: 409 });
       const read = await toSession(session);
       const s = started.result?.revision !== undefined ? { ...read, revision: started.result.revision } : read;
@@ -320,10 +343,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       await send('DiscardWorkoutSession', { sessionId: session.sessionId });
       writeDevice(session.sessionId, null);
     },
-    async exerciseHistory(memberId, exerciseId, call): Promise<ReadonlyArray<ExerciseHistoryItem>> {
-      const { items } = await get<{ items: Array<Omit<ExerciseHistoryItem, 'sets'> & { sets: DoneSet[] }> }>('GetExerciseHistory', { memberId, exerciseId, limit: '6' }, call);
-      return items;
-    },
+    exerciseHistory: history,
     async exerciseChoices(memberId, exerciseId, text, call): Promise<ReadonlyArray<ExerciseChoice>> {
       const choice = (e: { exerciseId: string; name: string; logType: LogType; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
         exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },

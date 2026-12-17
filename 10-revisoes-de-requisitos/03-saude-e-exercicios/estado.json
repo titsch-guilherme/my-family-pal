@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-17T13:36:23",
+  "atualizado": "2026-12-17T16:21:20",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -767,7 +767,7 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "17035746a3cd4186",
+      "hash": "6186bb39b2420217",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
@@ -849,6 +849,20 @@
           "hash": "17035746a3cd4186",
           "hash_anterior": "e66aab34882b7d80",
           "feedback": "correção mecânica (DEC-641: tela em inglês aprovada pelo responsável); DIV-169"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-642: três desenhos de treino aprovados pelo responsável",
+          "divergencias": [
+            "DIV-171"
+          ],
+          "hash": "6186bb39b2420217",
+          "hash_anterior": "17035746a3cd4186",
+          "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
         }
       ]
     },
@@ -861,8 +875,9 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a8eae146f18e86ca",
+      "hash": "312d0c849d02b71e",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
@@ -940,6 +955,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c76bdd42c5fcd13e"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-642: três desenhos de treino aprovados pelo responsável",
+          "divergencias": [
+            "DIV-171"
+          ],
+          "hash": "312d0c849d02b71e",
+          "hash_anterior": "a8eae146f18e86ca",
+          "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
         }
       ]
     },
@@ -1028,8 +1057,9 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "08eaf45a28dba42d",
+      "hash": "b6970de6cdf3a62f",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
         "RF-SAU-TREINO-002": "961253c8c4b81275",
@@ -1134,6 +1164,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "08eaf45a28dba42d"
+        },
+        {
+          "rodada": "2026-12-16-r25",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-642: três desenhos de treino aprovados pelo responsável",
+          "divergencias": [
+            "DIV-171"
+          ],
+          "hash": "b6970de6cdf3a62f",
+          "hash_anterior": "08eaf45a28dba42d",
+          "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
         }
       ]
     },

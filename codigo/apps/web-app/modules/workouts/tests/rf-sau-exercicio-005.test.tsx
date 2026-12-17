@@ -3,7 +3,9 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { lastSession } from '../src/domain/exercises.ts';
+import { sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { renderWorkouts } from './harness.tsx';
+import { click, heading, open } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -34,5 +36,15 @@ describe('RF-SAU-EXERCICIO-005', () => {
     const items = within(await screen.findByRole('list', { name: 'Sessões' })).getAllByRole('listitem');
     expect(items).toHaveLength(2);
     expect(items[0]!.textContent).toContain('4 de dezembro');
+  });
+
+  it('[RF-SAU-EXERCICIO-005] C02 Durante a execução: cargas diferentes nas séries aparecem com os quilos', async () => {
+    const [last] = sessionsAt(14, [12, 12]);
+    await open('/workouts/session?state=serie', {
+      edit: (f) => f.state.session.history.set('dumbbell-pullover', [{ ...last!, sets: [{ setIndex: 0, loadKg: 14, reps: 12 }, { setIndex: 1, loadKg: 16.5, reps: 10 }] }]),
+    });
+    await heading('Pullover com halter');
+    await click('Histórico');
+    expect(await screen.findByText(/^Última vez, .*: 14 × 12 · 16,5 × 10 por halter\./)).toBeTruthy();
   });
 });

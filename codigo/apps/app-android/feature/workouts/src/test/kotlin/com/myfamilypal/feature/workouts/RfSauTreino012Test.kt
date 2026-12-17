@@ -1,5 +1,14 @@
 package com.myfamilypal.feature.workouts
 
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
+import com.myfamilypal.feature.workouts.adapters.inbound.PlanNotice
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutPlan
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import kotlinx.coroutines.flow.first
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
@@ -48,5 +57,28 @@ class RfSauTreino012Test {
         val i = moved.indexOfFirst { it.id == thrust.id }
         assertEquals(listOf("barbell-hip-thrust", "crunch"), moved.subList(i, i + 2).map { it.exerciseId }, "both move together")
         assertEquals("lying-leg-curl", moved[i + 2].exerciseId)
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C01 Arrastar, a ordem que não foi salva volta e avisa`() = runTest(main.dispatcher) {
+        val world = HealthWorld()
+        val refusing = object : WorkoutRepository by world.store.workoutRepository {
+            override suspend fun save(workout: Workout) = MfpResult.Failure(MfpError.Network())
+            override suspend fun savePlan(plan: WorkoutPlan) = MfpResult.Failure(MfpError.Network())
+        }
+        val store = world.store
+        val vm = WorkoutsPlanViewModel(WorkoutUseCases(refusing, store.exercises, store.healthMembers, store.sessionProbe, store.clock) { "id" }, world.exercises)
+        vm.load()
+        advanceUntilIdle()
+        val shown = { (vm.state.value as Load.Ready).value }
+        val before = shown()
+        vm.moveExerciseTo(0, 1)
+        advanceUntilIdle()
+        assertEquals(PlanNotice.NotSaved, vm.notice.first())
+        assertEquals(before.day!!.exercises, shown().day!!.exercises)
+        vm.moveDay(0, 1)
+        advanceUntilIdle()
+        assertEquals(PlanNotice.NotSaved, vm.notice.first())
+        assertEquals(before.overview.days.map { it.workout?.id }, shown().overview.days.map { it.workout?.id })
     }
 }

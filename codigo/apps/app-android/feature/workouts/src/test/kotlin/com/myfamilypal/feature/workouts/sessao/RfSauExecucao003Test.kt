@@ -2,9 +2,12 @@ package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SessionEffect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 /** RF-SAU-EXECUCAO-003: add or remove sets in the session only. */
 class RfSauExecucao003Test {
@@ -27,10 +30,11 @@ class RfSauExecucao003Test {
         val vm = SessionVmHarness(w)
         val start = w.sessions.goTo(w.start(PULL1), pullover)
         vm.open(start)
-        vm.vm.openSet(pullover, 2)
-        vm.vm.removeSet() // no confirmation
+        vm.vm.removeSet() // "Remover série": the last one still to do, no confirmation
         assertEquals(2, vm.session().exercises[pullover].sets.size)
-        vm.vm.undo(start) // "Desfazer" in the Snackbar
+        val removed = assertIs<SessionEffect.Removed>(vm.vm.effects.first())
+        assertEquals(3, removed.setNumber)
+        vm.vm.undo(removed) // "Desfazer" in the Snackbar
         assertEquals(3, vm.session().exercises[pullover].sets.size)
         // A logged set is not removed.
         var s = w.sessions.log(start, pullover, 0)

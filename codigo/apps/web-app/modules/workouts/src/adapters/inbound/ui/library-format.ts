@@ -4,7 +4,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
-import type { Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
+import type { DoneSet, Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
 import { t } from './texts.ts';
 
 const locale = () => uiLocale();
@@ -109,6 +109,16 @@ export const weekdayName = (d: Weekday, style: 'long' | 'plain' | 'short' = 'lon
 /** Sets of one exercise of a session: "14 × 12 · 14 × 12". */
 export const doneSets = (sets: ReadonlyArray<{ readonly loadKg?: number; readonly reps?: number; readonly durationSeconds?: number }>): string =>
   dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(num(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? seconds(s.durationSeconds) : '')));
+
+/** "14 kg × 12, 12, 12 e 10 por halter" (same load) or "14 kg × 12 · 12 kg × 10". */
+export function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
+  const loads = new Set(sets.map((s) => s.loadKg));
+  const text =
+    loads.size === 1 && sets[0]?.loadKg !== undefined && sets.every((s) => s.reps !== undefined)
+      ? t.health.setWeightReps(kg(sets[0].loadKg), list(sets.map((s) => num(s.reps!))))
+      : doneSets(sets);
+  return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
+}
 
 /** Targets as the sets sheet edits them. */
 export const setValue = (v: number | undefined): string => (v === undefined ? '' : new Intl.NumberFormat(locale(), { maximumFractionDigits: 2, useGrouping: false }).format(v));

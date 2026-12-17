@@ -24,6 +24,8 @@ const TOOLING_DIR = import.meta.dirname;
 /** config.json de dev servido em /app/config.json pelo shell e pelos remotes standalone. */
 const DEV_PUBLIC_DIR = path.resolve(TOOLING_DIR, '../shell/public');
 const HTML_TEMPLATE = path.join(TOOLING_DIR, 'index.html');
+/** Official favicon, light and dark in the same file (ADR-0080). */
+const FAVICON = path.resolve(TOOLING_DIR, '../../../../05-design/marca/logotipo/favicon.svg');
 
 /** Bundled fonts and icons of @mfp/ui, added to the shell's license list (ADR-0068 item 2). */
 const BUNDLED_ASSETS = path.resolve(TOOLING_DIR, '../../../pacotes/ui-web/src/licenses/bundled-assets.json');
@@ -154,7 +156,7 @@ export function createShellConfig({ dir, mode }) {
         // Disponibiliza o runtime do MF para os remotes (que não o embutem em produção).
         experiments: { provideExternalRuntime: true },
       }),
-      new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal' }),
+      new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal', favicon: FAVICON }),
       new tools.DefinePlugin({ __MFP_WEB_APP_BUILD__: JSON.stringify(webAppBuild()) }),
       new LicensesPlugin({ bundledAssetsFile: BUNDLED_ASSETS }),
       ...releasePlugins(tools, mode !== 'production'),

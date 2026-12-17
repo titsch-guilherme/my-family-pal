@@ -42,6 +42,11 @@ class RecordingRestAlerts(var asked: Boolean = true) : RestAlerts {
     override fun countdown() { countdowns++ }
     var finished = 0
     override fun restFinished() { finished++ }
+    val pauses = mutableListOf<Boolean>()
+    var soundPreference = true
+    override fun paused(session: WorkoutSession) { pauses += session.paused }
+    override fun soundOn() = soundPreference
+    override fun setSound(on: Boolean) { soundPreference = on }
     override fun appVisible(visible: Boolean) { this.visible = visible }
     override fun sessionEnded() { ended++ }
 }

@@ -30,6 +30,12 @@ function mainLoad(item: ExerciseHistoryItem): number | null {
   return [...count].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? null;
 }
 
+/** "Nota da última vez" (RN-SAU-EXECUCAO-009): the note of the last session of the exercise, and only of that one. */
+export function lastNoteOf(history: ReadonlyArray<ExerciseHistoryItem>): string | null {
+  const last = [...history].sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0];
+  return last?.note?.trim() || null;
+}
+
 /**
  * `targets`: target reps of each set of the exercise. Null with fewer than 3 sessions, without target reps or without
  * load in the last session.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Four blocks" symbol in one colour, for the themed icons (05-design/marca/logotipo/simbolo-uma-cor.svg). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 48 grid at 1.17, centred: 28 dp from the centre to the farthest corner, inside the 66 dp safe area. -->
+    <group
+        android:scaleX="1.17"
+        android:scaleY="1.17"
+        android:translateX="25.92"
+        android:translateY="25.92">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M10.5,6h8a4.5,4.5 0,0 1,4.5,4.5v12a4.5,4.5 0,0 1,-4.5,4.5h-8a4.5,4.5 0,0 1,-4.5,-4.5v-12a4.5,4.5 0,0 1,4.5,-4.5z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M42,14.5a8.5,8.5 0,1 1,-17,0a8.5,8.5 0,1 1,17,0z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M29.5,25h8a4.5,4.5 0,0 1,4.5,4.5v8a4.5,4.5 0,0 1,-4.5,4.5h-8a4.5,4.5 0,0 1,-4.5,-4.5v-8a4.5,4.5 0,0 1,4.5,-4.5z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M10.5,29h8a4.5,4.5 0,0 1,4.5,4.5v4a4.5,4.5 0,0 1,-4.5,4.5h-8a4.5,4.5 0,0 1,-4.5,-4.5v-4a4.5,4.5 0,0 1,4.5,-4.5z" />
+    </group>
+</vector>

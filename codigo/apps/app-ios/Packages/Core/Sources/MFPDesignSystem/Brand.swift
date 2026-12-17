@@ -1,27 +1,43 @@
 import SwiftUI
 
 // Brand pieces of the entry screens (Login, Terms, Create your family, Accept invite), as the approved prototypes
-// draw them (05-design/marca): the K3 symbol on the brand tile with the name, and the block illustration of the cover.
+// draw them (05-design/marca): the four-block symbol with the name, and the block illustration of the cover.
 
 private extension Color {
     init(rgb: UInt32) { self.init(red: Double((rgb >> 16) & 0xFF) / 255, green: Double((rgb >> 8) & 0xFF) / 255, blue: Double(rgb & 0xFF) / 255) }
 }
 
-/// K3 symbol ("F on the rosé ball"); decorative, the name beside it is the accessible text.
+/// Colours of the four blocks: sage, rosé, fir and walnut. The brand art uses primitives, one set per appearance.
+struct BrandBlocks: Equatable {
+    let sage: UInt32, rose: UInt32, fir: UInt32, walnut: UInt32
+    static let light = BrandBlocks(sage: 0x4A5539, rose: 0xC58680, fir: 0x437158, walnut: 0x8D6D52)
+    static let dark = BrandBlocks(sage: 0x8B966C, rose: 0xD9A39B, fir: 0x7FA78F, walnut: 0xC0A084)
+    static func of(_ scheme: ColorScheme) -> BrandBlocks { scheme == .dark ? dark : light }
+}
+
+/// The "four blocks" symbol (05-design/marca/logotipo/simbolo.svg, ADR-0080), without a tile behind; decorative, the
+/// name beside it is the accessible text. The drawing takes 110 % of its 48 grid, centred.
 public struct MfpBrandSymbol: View {
-    static let letter = "M27.16 14.7Q27.66 14.7 27.98 14.57Q28.31 14.44 28.57 14.33Q28.83 14.21 29.1 14.21Q29.49 14.21 29.7 14.41Q29.9 14.61 30.03 15.11L31.14 19.13Q31.24 19.43 31.08 19.62Q30.92 19.82 30.63 19.87Q30.37 19.91 30.14 19.82Q29.91 19.72 29.76 19.4Q29.08 17.97 28.48 17.23Q27.89 16.5 27.25 16.23Q26.61 15.97 25.74 15.97H22.81V31.47Q22.81 31.75 22.97 31.95Q23.14 32.14 23.49 32.21L24.7 32.37Q25.03 32.43 25.16 32.58Q25.3 32.74 25.3 33.02Q25.3 33.28 25.11 33.44Q24.93 33.6 24.54 33.6H17.43Q17.03 33.6 16.85 33.44Q16.67 33.28 16.67 33.02Q16.67 32.55 17.2 32.37L17.99 32.21Q18.33 32.12 18.49 31.93Q18.65 31.75 18.65 31.47V16.83Q18.65 16.55 18.49 16.37Q18.33 16.19 17.99 16.09L17.2 15.93Q16.67 15.75 16.67 15.28Q16.67 15.01 16.85 14.86Q17.03 14.7 17.43 14.7ZM21.2 23.92H25.47Q26.35 23.92 26.72 23.58Q27.09 23.23 27.28 22.23Q27.36 21.95 27.51 21.82Q27.66 21.69 27.89 21.68Q28.41 21.64 28.55 22.19L29.56 26.28Q29.64 26.59 29.55 26.78Q29.45 26.97 29.21 27.05Q28.95 27.13 28.74 27.05Q28.52 26.96 28.33 26.7Q27.95 26.09 27.64 25.76Q27.32 25.43 26.93 25.3Q26.54 25.18 25.92 25.18H21.2Z"
+    @Environment(\.colorScheme) private var scheme
     public init() {}
     public var body: some View {
-        ZStack {
-            Circle().fill(Color(rgb: 0xD9A39B)).scaleEffect(36.0 / 48.0)
-            SVGPathShape48(Self.letter).fill(Color(rgb: 0x384129))
+        let blocks = BrandBlocks.of(scheme)
+        Canvas { ctx, size in
+            let s = min(size.width, size.height) / 48 * 1.1
+            let dx = size.width / 2 - 24 * s, dy = size.height / 2 - 24 * s
+            func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect { CGRect(x: dx + x * s, y: dy + y * s, width: w * s, height: h * s) }
+            func block(_ rect: CGRect) -> Path { Path(roundedRect: rect, cornerRadius: 4.5 * s, style: .circular) }
+            ctx.fill(block(r(6, 6, 17, 21)), with: .color(Color(rgb: blocks.sage)))
+            ctx.fill(Path(ellipseIn: r(25, 6, 17, 17)), with: .color(Color(rgb: blocks.rose)))
+            ctx.fill(block(r(25, 25, 17, 17)), with: .color(Color(rgb: blocks.fir)))
+            ctx.fill(block(r(6, 29, 17, 13)), with: .color(Color(rgb: blocks.walnut)))
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
     }
 }
 
-/// The symbol's path is on a 48 grid.
+/// A path drawn on a 48 grid.
 struct SVGPathShape48: Shape {
     let d: String
     init(_ d: String) { self.d = d }
@@ -31,15 +47,13 @@ struct SVGPathShape48: Shape {
     }
 }
 
-/// Symbol on the 44 pt brand tile, with the name in Fraunces 22 beside it.
+/// The 44 pt symbol, with the name in Fraunces 22 beside it.
 public struct MfpBrandLogo: View {
     let name: String
     public init(_ name: String = "My Family Pal") { self.name = name }
     public var body: some View {
         HStack(spacing: MfpSpace.s3) {
-            MfpBrandSymbol().frame(width: 27, height: 27)
-                .frame(width: 44, height: 44)
-                .background(MfpColor.bgBrand, in: .rect(cornerRadius: MfpRadius.md))
+            MfpBrandSymbol().frame(width: 44, height: 44)
             Text(name).font(MfpFont.serif(22, .title2)).foregroundStyle(MfpColor.textPrimary)
         }
         .accessibilityElement(children: .combine)
@@ -74,7 +88,7 @@ public struct MfpBrandArt: View {
     }
 }
 
-/// Large lockup of the Login (`login-lockup`): the 44 pt symbol tile above the name in Fraunces 44 (56 from 840 pt),
+/// Large lockup of the Login (`login-lockup`): the 44 pt symbol above the name in Fraunces 44 (56 from 840 pt),
 /// 12 pt apart (16 from 840 pt).
 public struct MfpBrandLockup: View {
     let name: String
@@ -82,9 +96,7 @@ public struct MfpBrandLockup: View {
     public init(_ name: String = "My Family Pal", wide: Bool = false) { self.name = name; self.wide = wide }
     public var body: some View {
         VStack(alignment: .leading, spacing: wide ? MfpSpace.s4 : MfpSpace.s3) {
-            MfpBrandSymbol().frame(width: 27, height: 27)
-                .frame(width: 44, height: 44)
-                .background(MfpColor.bgBrand, in: .rect(cornerRadius: MfpRadius.md))
+            MfpBrandSymbol().frame(width: 44, height: 44)
             // proto-wordmark has a line height of 0.95: the text box is shorter than the natural Fraunces line
             // (extra space above and below), and what comes next sits closer.
             Text(name).font(MfpFont.serif(wide ? 56 : 44, .largeTitle)).foregroundStyle(MfpColor.textPrimary)

@@ -208,6 +208,30 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"historico\" do protótipo: Histórico, 1RM estimado e recordes"
     },
     {
+      "id": "biblioteca-exercicios-historico-membro",
+      "tela": "BibliotecaExercicios",
+      "estado": "historicoMembro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C03"
+      ],
+      "descricao": "Histórico de outro membro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/exercises/back-squat/history?member=m-marina&state=historicoMembro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"historicoMembro\" do protótipo: histórico de Agachamento livre da Marina"
+    },
+    {
       "id": "treinos-plano-visao-geral",
       "tela": "TreinosPlano",
       "estado": "visaoGeral",
@@ -272,6 +296,31 @@
         ]
       },
       "como_chegar": "Saúde → TreinosPlano, estado \"dia\" do protótipo: Detalhe do dia: alvos por série e superset"
+    },
+    {
+      "id": "treinos-plano-arrastar",
+      "tela": "TreinosPlano",
+      "estado": "arrastar",
+      "rfs": [
+        "RF-SAU-TREINO-012"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-012:C01"
+      ],
+      "descricao": "Arrastar um exercício para mudar a ordem",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=arrastar",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"arrastar\" do protótipo: Mesa flexora sendo arrastada para cima de Leg press 45°"
     },
     {
       "id": "treinos-plano-acoes",
@@ -748,6 +797,30 @@
         ]
       },
       "como_chegar": "Saúde → ExecucaoTreino, estado \"descanso\" do protótipo: Descanso automático com ±15 s e recorde"
+    },
+    {
+      "id": "execucao-treino-primeira-vez",
+      "tela": "ExecucaoTreino",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-006:C03"
+      ],
+      "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=primeiraVez",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"primeiraVez\" do protótipo: primeira série de um exercício nunca feito"
     },
     {
       "id": "execucao-treino-descanso-fim",
