@@ -15,6 +15,13 @@ final class TestClock: MFPClock, @unchecked Sendable {
     func advance(_ seconds: TimeInterval) { lock.withLock { value = value.addingTimeInterval(seconds) } }
 }
 
+/// The account signed in on the device.
+final class Account: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: String? = "u-1"
+    var user: String? { get { lock.withLock { value } } set { lock.withLock { value = newValue } } }
+}
+
 /// Ids previsíveis e únicos.
 final class CountingIDs: IDGenerator, @unchecked Sendable {
     private let lock = NSLock()
@@ -32,6 +39,7 @@ struct World {
     let alerts: RecordingRestAlerts
     let clock: TestClock
     let uc: WorkoutsUseCases
+    let account = Account()
 
     init(viewer: String = World.g, seed: FakeWorkoutsGateway.Seed = .prototype, withLia: Bool = false, decided: Bool = true) async {
         gateway = FakeWorkoutsGateway(viewer: viewer, seed: seed)
@@ -41,7 +49,8 @@ struct World {
         store = InMemorySessionStore()
         alerts = RecordingRestAlerts(decided: decided)
         clock = TestClock()
-        uc = WorkoutsUseCases(gateway: gateway, store: store, alerts: alerts, clock: clock, ids: CountingIDs())
+        uc = WorkoutsUseCases(gateway: gateway, store: store, alerts: alerts, clock: clock, ids: CountingIDs(),
+                              currentUser: { [account] in account.user })
     }
 
     func viewer() async throws -> Viewer { try await gateway.viewer() }
