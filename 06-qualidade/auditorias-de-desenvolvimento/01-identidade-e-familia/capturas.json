@@ -537,8 +537,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "cc7aab6df",
-      "capturado_em": "2026-12-17T09:32:15",
+      "sha": "64a40288e",
+      "capturado_em": "2026-12-17T18:45:10",
       "origem": "maestro"
     },
     {
@@ -558,8 +558,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "cc7aab6df",
-      "capturado_em": "2026-12-17T09:32:15",
+      "sha": "64a40288e",
+      "capturado_em": "2026-12-17T18:45:11",
       "origem": "maestro"
     },
     {
@@ -2966,8 +2966,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "cc7aab6df",
-      "capturado_em": "2026-12-17T09:32:15",
+      "sha": "64a40288e",
+      "capturado_em": "2026-12-17T18:45:10",
       "origem": "maestro"
     },
     {
@@ -4615,9 +4615,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "contas de teste reais em dev",
-      "sha": "8ab671f79",
-      "capturado_em": "2026-12-17T14:13:36",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
+      "sha": "5ed0ec13d",
+      "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
     },
     {
@@ -4636,9 +4636,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "contas de teste reais em dev",
-      "sha": "8ab671f79",
-      "capturado_em": "2026-12-17T14:13:36",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
+      "sha": "5ed0ec13d",
+      "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
     },
     {
@@ -6918,9 +6918,9 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "app com adaptadores simulados",
-      "sha": "7640ce73",
-      "capturado_em": "2026-12-13T22:32:58",
+      "dados": "app dev contra o ambiente de dev, com conta de teste",
+      "sha": "5ed0ec13d",
+      "capturado_em": "2026-12-17T18:22:58",
       "origem": "maestro"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T15:25:09"
+  "atualizado": "2026-12-17T18:45:11"
 }
