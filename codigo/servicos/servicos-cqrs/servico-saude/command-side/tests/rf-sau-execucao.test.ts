@@ -476,6 +476,17 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
       expect((await after(([a, b, c]) => [a!, b!, c!, { exerciseId: EX.squat, sets, skipped: true }])).ids).toEqual(own);
     });
 
+    it('[RF-SAU-EXECUCAO-008] C02 o superset feito hoje com um exercício adicionado e pulado deixa de ser superset', async () => {
+      const { exercises, ids } = await after(([a, b, c]) => [a!, { ...b!, supersetGroup: 1 }, { exerciseId: EX.squat, sets, supersetGroup: 1, skipped: true }, c!]);
+      expect(ids).toEqual(own);
+      expect(exercises.map((e) => e.supersetGroup)).toEqual([null, null, null]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 o superset que ainda tem dois exercícios continua', async () => {
+      const { exercises } = await after(([a, b, c]) => [a!, { ...b!, supersetGroup: 2 }, { exerciseId: EX.squat, sets, supersetGroup: 2, skipped: true }, { ...c!, supersetGroup: 2 }]);
+      expect(exercises.map((e) => [e.exerciseId, e.supersetGroup])).toEqual([[EX.pullover, null], [EX.row, 1], [EX.pullUp, 1]]);
+    });
+
     it('[RF-SAU-EXECUCAO-008] C02 o adicionado hoje e feito entra', async () => {
       expect((await after(([a, b, c]) => [a!, b!, { exerciseId: EX.squat, sets }, c!])).ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
     });
@@ -549,6 +560,18 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     ]);
     const { createdWorkoutId } = await finishStored(h, 'S-1', { saveAsNewWorkoutName: 'Costas' });
     expect((h.doc<Workout>('WORKOUT', createdWorkoutId!) as Workout).exercises.map((e) => e.exerciseId)).toEqual([EX.row]);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o superset com um exercício pulado deixa de ser superset', async () => {
+    const h = await makeHarness();
+    await start(h, null);
+    const completedAt = START.toISOString();
+    await draft(h, [
+      { exerciseId: EX.row, sets: [{ setIndex: 0, reps: 10, loadKg: 40, completedAt }], supersetGroup: 1 },
+      { exerciseId: EX.pullUp, sets: [{ setIndex: 0, reps: 8 }], supersetGroup: 1, skipped: true },
+    ]);
+    const { createdWorkoutId } = await finishStored(h, 'S-1', { saveAsNewWorkoutName: 'Costas' });
+    expect((h.doc<Workout>('WORKOUT', createdWorkoutId!) as Workout).exercises.map((e) => [e.exerciseId, e.supersetGroup])).toEqual([[EX.row, null]]);
   });
 
   it('[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo', async () => {
