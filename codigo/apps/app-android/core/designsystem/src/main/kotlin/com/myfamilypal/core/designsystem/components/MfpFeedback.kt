@@ -556,7 +556,7 @@ fun MfpDialog(
                 }
                 content?.invoke()
                 // mfp-dialog__actions: flex-wrap, end-aligned, 8 apart; a confirm label that does not fit goes to its own line.
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MfpButton(dismiss, onDismiss, style = MfpButtonStyle.Text, enabled = !busy)
                     MfpButton(confirm, onConfirm, style = if (danger) MfpButtonStyle.Danger else MfpButtonStyle.Primary, busy = busy, enabled = confirmEnabled)
                 }

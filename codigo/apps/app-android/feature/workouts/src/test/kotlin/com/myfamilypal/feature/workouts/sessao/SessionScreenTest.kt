@@ -562,4 +562,55 @@ class SessionScreenTest {
         x.tap("Usar")
         x.label("Carga da série 1").assertTextEquals("15")
     }
+
+    // ------------------------------------------------------------------------------------ review of PR 282
+
+    private fun back() {
+        compose.runOnIdle { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-001) C04 Já há uma sessão em andamento, voltar não descarta`() {
+        val open = atPullover()
+        x.route(MfpRoute.WorkoutSession(workoutId = LEGS1, memberId = GUILHERME, exercise = 0))
+        x.tap("Iniciar treino")
+        back()
+        x.sees("Você já tem um treino em andamento")
+        assertEquals(listOf(open.id), x.w.drafts.sessions.values.map { it.id }, "the workout in progress stays")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C03 Sessão esquecida, aberta por um exercício do plano`() {
+        val open = atPullover()
+        x.w.clock.advance(7 * 3600)
+        x.route(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME, exercise = 0))
+        x.sees("Concluir com o que foi registrado", "Descartar")
+        assertEquals(open.lastActivityAt, x.current.lastActivityAt, "the hours it sat open do not count")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C01 Ir para outro exercício e voltar guarda o que foi digitado`() {
+        openedPullover()
+        x.type("Repetições da série 1", "7")
+        x.tapLabel("Próximo exercício")
+        x.tapLabel("Exercício anterior")
+        assertEquals("7", x.vm.ui!!.reps)
+        x.tap("Registrar série")
+        assertEquals(7, set(0).reps)
+        assertEquals("12", x.vm.ui!!.reps, "the next set has its own values")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C07 Mudar o superset na sessão, o grupo tem no máximo 4 exercícios`() {
+        x.session(
+            x.prepare {
+                val s = sessions.goTo(start(PULL1), 0)
+                sessions.update(s) { w -> w.copy(regrouped = true, exercises = w.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = if (i in 1..4) 1 else null)) }) }
+            },
+        )
+        x.tapLabel("Mais ações do exercício")
+        x.sees("Adicionar exercício depois deste")
+        x.doesNotSee("Fazer em superset com o próximo")
+    }
 }

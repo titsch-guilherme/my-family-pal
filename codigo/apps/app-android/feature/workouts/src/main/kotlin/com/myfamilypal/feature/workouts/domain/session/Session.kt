@@ -293,7 +293,7 @@ object SessionRules {
         val copied = s.exercises.filter { it.origin != SessionOrigin.Added }
         if (copied.map { it.item.id }.toSet() != now.keys || copied.size != workout.size) return s
         val groups = s.exercises.map { e -> if (e.origin == SessionOrigin.Added) null else now.getValue(e.item.id).supersetGroup }
-        val next = groups.mapIndexed { i, g -> g.takeIf { it != null && (groups.getOrNull(i - 1) == it || groups.getOrNull(i + 1) == it) } }
+        val next = runs(groups)
         if (next == s.exercises.map { it.item.supersetGroup }) return s
         return s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = next[i])) })
     }
@@ -307,12 +307,18 @@ object SessionRules {
     /** Removes a set not done yet (RN-SAU-EXECUCAO-003); a logged one stays. */
     fun removeSet(s: WorkoutSession, exercise: Int, set: Int, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
         if (e.sets.getOrNull(set)?.done != false) e else e.copy(sets = e.sets.filterIndexed { i, _ -> i != set }, setsChanged = true)
-    }
+    }.restToPending(exercise)
 
     /** "Desfazer" of a removed set: it comes back to its exercise ([itemId]), without touching what was logged since. */
     fun restoreSet(s: WorkoutSession, itemId: String, set: SessionSet, setsChanged: Boolean, now: Instant): WorkoutSession {
         val exercise = s.exercises.indexOfFirst { it.item.id == itemId }
-        return if (exercise < 0) s else updateExercise(s, exercise, now) { it.copy(sets = it.sets + set, setsChanged = setsChanged) }
+        return if (exercise < 0) s else updateExercise(s, exercise, now) { it.copy(sets = it.sets + set, setsChanged = setsChanged) }.restToPending(exercise)
+    }
+
+    /** The rest announces the set to do next: with a set removed or brought back, it may be another, or none. */
+    private fun WorkoutSession.restToPending(exercise: Int): WorkoutSession {
+        fun RestState.pointed() = if (exerciseIndex == exercise) copy(setIndex = exercises[exercise].pendingSet) else this
+        return copy(rest = rest?.pointed(), restDone = restDone?.pointed())
     }
 
     /** "Usar" of the load suggestion: the load of the sets still to do (RF-SAU-EXECUCAO-012 C05). */
@@ -347,16 +353,39 @@ object SessionRules {
     fun addAfter(s: WorkoutSession, exercise: Int, item: WorkoutExercise, history: List<ExerciseSession>, now: Instant): WorkoutSession {
         val added = snapshot(item.copy(supersetGroup = null), history, SessionOrigin.Added)
         val at = if (s.exercises.isEmpty()) 0 else exercise + 1
-        val list = s.exercises.toMutableList().also { it.add(at, added) }
+        val placed = s.exercises.toMutableList().also { it.add(at, added) }
+        val groups = runs(placed.map { it.item.supersetGroup })
+        val list = placed.mapIndexed { i, e -> if (e.item.supersetGroup == groups[i]) e else e.copy(item = e.item.copy(supersetGroup = groups[i])) }
         // The rest goes on over the same set, one place further when the new exercise entered before it.
         fun moved(r: RestState?) = r?.copy(exerciseIndex = if (r.exerciseIndex >= at) r.exerciseIndex + 1 else r.exerciseIndex, from = if (r.from >= at) r.from + 1 else r.from)
         return s.copy(exercises = list, current = at, rest = moved(s.rest), restDone = moved(s.restDone), lastActivityAt = now)
     }
 
+    /**
+     * Each superset is one run of exercises in a row: a run cut in two by an exercise added in its middle becomes two, and
+     * an exercise left alone has none. The service refuses the same group in two places (RN-SAU-TREINO-013).
+     */
+    private fun runs(groups: List<Int?>): List<Int?> {
+        val seen = mutableSetOf<Int>()
+        var last = groups.maxOfOrNull { it ?: 0 } ?: 0
+        var run: Int? = null
+        return groups.mapIndexed { i, g ->
+            if (g == null || (groups.getOrNull(i - 1) != g && groups.getOrNull(i + 1) != g)) return@mapIndexed null
+            if (groups.getOrNull(i - 1) != g) run = if (seen.add(g)) g else ++last
+            run
+        }
+    }
+
+    private fun joinedWithNext(s: WorkoutSession, exercise: Int): Set<Int> = (blockOf(s, exercise) + blockOf(s, exercise + 1)).toSet()
+
+    /** There is a next exercise, and the superset of both has at most 4 (RN-SAU-TREINO-013): the service refuses a larger one. */
+    fun canLinkSuperset(s: WorkoutSession, exercise: Int): Boolean =
+        exercise + 1 in s.exercises.indices && joinedWithNext(s, exercise).size <= Workouts.SUPERSET_MAX
+
     /** Links an exercise with the next one in a superset, for this session (RF-SAU-EXECUCAO-005 C07); groups already made join. */
     fun linkSuperset(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession {
-        if (exercise + 1 !in s.exercises.indices) return s
-        val joined = (blockOf(s, exercise) + blockOf(s, exercise + 1)).toSet()
+        if (!canLinkSuperset(s, exercise)) return s
+        val joined = joinedWithNext(s, exercise)
         val group = (s.exercises.maxOfOrNull { it.item.supersetGroup ?: 0 } ?: 0) + 1
         return regroup(s, now) { i, g -> if (i in joined) group else g }
     }

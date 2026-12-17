@@ -734,7 +734,8 @@
         "android:foods",
         "android:menu",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "android:workouts"
       ]
     },
     "common.loading": {

@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T14:38:04",
+  "atualizado": "2026-12-17T14:40:57",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -928,6 +928,20 @@
           "hash": "da2d5f00a25b45c9",
           "hash_anterior": "5acb9f8a08e5b267",
           "feedback": "correção mecânica (DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 282 e 265); DIV-157, DIV-167"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: texto já aprovado, só destino novo",
+          "divergencias": [
+            "DIV-168"
+          ],
+          "hash": "72cce8f6b08a053f",
+          "hash_anterior": "da2d5f00a25b45c9",
+          "feedback": "correção mecânica (DEC-003: texto já aprovado, só destino novo); DIV-168"
         }
       ],
       "decisao": "aprovado",
@@ -935,7 +949,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "da2d5f00a25b45c9"
+      "hash": "72cce8f6b08a053f"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",

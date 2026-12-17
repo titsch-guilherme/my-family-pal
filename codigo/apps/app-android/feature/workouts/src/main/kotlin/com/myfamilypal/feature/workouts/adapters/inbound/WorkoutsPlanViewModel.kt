@@ -56,10 +56,11 @@ sealed interface PlanOverlay {
     data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
 }
 
-/** Snackbars of the screen: what was removed (with undo) or where the plan was copied. */
+/** Snackbars of the screen: what was removed (with undo), where the plan was copied or a new order that was not saved. */
 sealed interface PlanNotice {
     data class Removed(val name: String, val dayNumber: Int?, val workoutName: String) : PlanNotice
     data class Copied(val targetName: String) : PlanNotice
+    data object NotSaved : PlanNotice
 }
 
 data class PlanUi(
@@ -296,7 +297,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun moveExerciseTo(from: Int, to: Int) {
         val day = ui?.day ?: return
         edit { it.copy(overview = it.overview.reordered(day.id, Workouts.moveBlock(day.exercises, from, to))) }
-        viewModelScope.launch { workouts.moveBlock(day.id, from, to); refresh() }
+        saveOrder { workouts.moveBlock(day.id, from, to) }
+    }
+
+    /** The new order is already on screen: one that was not saved goes back to what the service has, and says so. */
+    private fun saveOrder(block: suspend () -> MfpResult<*>) {
+        viewModelScope.launch {
+            if (block() is MfpResult.Failure) notices.trySend(PlanNotice.NotSaved)
+            refresh()
+        }
     }
 
     private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
@@ -332,7 +341,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             // The day the person had chosen goes with its workout.
             if (moved.followsNext) moved else moved.copy(dayPosition = moved.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: moved.dayPosition)
         }
-        viewModelScope.launch { workouts.movePlanDay(s.overview.member.id, from, to); refresh() }
+        saveOrder { workouts.movePlanDay(s.overview.member.id, from, to) }
     }
 
     fun openWeekly() = edit { s ->

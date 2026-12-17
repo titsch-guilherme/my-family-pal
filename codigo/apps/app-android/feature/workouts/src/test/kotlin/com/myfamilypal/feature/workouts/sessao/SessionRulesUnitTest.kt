@@ -140,4 +140,38 @@ class SessionRulesUnitTest {
     fun `(RF-SAU-EXECUCAO-012) C04 Histórico insuficiente`() {
         assertNull(suggest(listOf(12, 12, 12), listOf(12, 12, 12)))
     }
+
+    private val alone get() = session.copy(exercises = session.exercises.map { it.copy(item = it.item.copy(supersetGroup = null)) })
+    private fun linked(vararg at: Int) = at.fold(alone) { s, i -> SessionRules.linkSuperset(s, i, now) }
+    private val WorkoutSession.groups get() = exercises.map { it.item.supersetGroup }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C07 Mudar o superset na sessão, de 2 a 4 exercícios`() {
+        val four = linked(0, 1, 2)
+        assertEquals(listOf(0, 1, 2, 3), SessionRules.blockOf(four, 0))
+        assertTrue(!SessionRules.canLinkSuperset(four, 3))
+        assertEquals(four, SessionRules.linkSuperset(four, 3, now))
+        val threes = linked(0, 1, 3, 4)
+        assertEquals(threes, SessionRules.linkSuperset(threes, 2, now), "two groups of 3 do not join")
+        assertEquals(listOf(0, 1, 2, 3), SessionRules.blockOf(SessionRules.linkSuperset(linked(0, 2), 1, now), 0), "two pairs do")
+        assertTrue(!SessionRules.canLinkSuperset(alone, alone.exercises.lastIndex))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C07 Mudar o superset na sessão, exercício adicionado no meio do grupo`() {
+        val item = alone.exercise(6).item.copy(id = "added")
+        val (a, b, added, c, d) = SessionRules.addAfter(linked(0, 1, 2), 1, item, emptyList(), now).groups
+        assertEquals(listOf(true, null, true, false), listOf(a == b, added, c == d, a == c), "two groups, not the same one twice")
+        assertEquals(listOf(null, null, null), SessionRules.addAfter(linked(0), 0, item, emptyList(), now).groups.take(3))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C01 Descanso automático, a série anunciada foi removida`() {
+        val rest = SessionRules.log(session, pullover, 0, now)
+        assertEquals(1, rest.rest!!.setIndex)
+        val one = SessionRules.removeSet(SessionRules.removeSet(rest, pullover, 2, now), pullover, 1, now)
+        assertNull(one.rest!!.setIndex, "nothing left to announce")
+        val back = SessionRules.restoreSet(one, one.exercise(pullover).item.id, rest.exercise(pullover).sets[1], false, now)
+        assertEquals(1, back.rest!!.setIndex)
+    }
 }

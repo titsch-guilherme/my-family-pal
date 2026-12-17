@@ -603,7 +603,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                     SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
                     val grouped = SessionRules.blockOf(s, s.current).size > 1
-                    if (grouped || s.current < s.exercises.lastIndex) {
+                    if (grouped || SessionRules.canLinkSuperset(s, s.current)) {
                         SheetAction(SessionGlyphs.Link, stringResource(if (grouped) R.string.workouts_undo_superset else R.string.session_superset_with_next), stringResource(R.string.session_superset_hint), onClick = vm::toggleSuperset)
                     }
                 }
@@ -675,6 +675,8 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 dismiss = stringResource(R.string.workouts_discard_and_start),
                 onConfirm = vm::continueOpen,
                 onDismiss = vm::discardAndStart,
+                // Back and the scrim choose nothing: the workout in progress stays (RN-SAU-EXECUCAO-010).
+                dismissOnScrim = false,
             )
         }
         SessionOverlay.Rest -> if (e != null) ContainedSheet(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), vm::close) {

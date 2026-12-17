@@ -122,6 +122,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     val r = snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed, n.name, where), actionLabel = res.getString(R.string.common_undo)))
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
+                PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_copied, n.targetName)))
             }
         }
@@ -683,6 +684,8 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                 dismiss = stringResource(R.string.workouts_discard_and_start),
                 onConfirm = vm::continueSession,
                 onDismiss = vm::discardAndStart,
+                // Back and the scrim choose nothing: the workout in progress stays (RN-SAU-EXECUCAO-010).
+                dismissOnScrim = false,
             )
         }
     }

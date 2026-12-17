@@ -7,6 +7,7 @@
     <string name="common_back">Back</string>
     <string name="common_retry">Try again</string>
     <string name="common_name">Name</string>
+    <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
     <string name="common_loading">Loading…</string>
     <string name="workouts_error">Couldn\'t load. Try again in a moment.</string>
     <string name="common_main_action">Main action</string>

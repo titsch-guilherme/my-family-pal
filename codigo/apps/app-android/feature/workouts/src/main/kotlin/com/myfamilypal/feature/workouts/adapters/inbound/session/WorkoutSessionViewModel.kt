@@ -129,7 +129,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             val exercise = route.exercise
             if (exercise != null && workoutId != null && memberId != null) {
                 if (session?.workoutId != workoutId) return@launch showPreview(memberId, workoutId, exercise)
-                session = sessions.goTo(session, exercise)
+                // A forgotten session asks first: going to the exercise would count the hours it sat open (RF-SAU-EXECUCAO-009 C03).
+                if (!sessions.idle(session)) session = sessions.goTo(session, exercise)
             }
             if (session == null) {
                 if (memberId == null) { _state.value = SessionLoad.Missing; return@launch }
@@ -239,7 +240,23 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
+    /** What was typed and not logged yet, by exercise and set: going to another exercise and back keeps it. */
+    private val typed = mutableMapOf<Pair<String, Int>, Pair<String, String>>()
+
+    private fun keepTyped() {
+        val u = ui ?: return
+        val e = u.session.currentExercise ?: return
+        e.pendingSet?.let { typed[e.item.id to it] = u.load to u.reps }
+    }
+
+    private fun forgetTyped(itemId: String) { typed.keys.removeAll { it.first == itemId } }
+
     private fun fieldsOf(s: WorkoutSession): Pair<String, String> {
+        val item = s.currentExercise ?: return "" to ""
+        return typed[item.item.id to (item.pendingSet ?: return "" to "")] ?: valuesOf(s)
+    }
+
+    private fun valuesOf(s: WorkoutSession): Pair<String, String> {
         val e = s.currentExercise ?: return "" to ""
         val pending = e.pendingSet ?: return "" to ""
         val set = e.sets[pending]
@@ -263,7 +280,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                     it.copy(
                         context = it.context.copy(session = next), now = sessions.clock.instant(), overlay = overlay,
                         load = if (keepFields) it.load else fields.first, reps = if (keepFields) it.reps else fields.second,
-                        typed = keepFields && it.typed, focusFields = false,
+                        typed = if (keepFields) it.typed else fields != valuesOf(next), focusFields = false,
                     ).let { n -> n.copy(suggestion = suggestion(n)) }
                 }
             }
@@ -309,8 +326,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     // --------------------------------------------------------------------------------------------- logging
 
-    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }
-    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }
+    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }.also { keepTyped() }
+    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }.also { keepTyped() }
 
     /**
      * "Registrar série", the keyboard send key or the row check (RN-SAU-EXECUCAO-002): logs the current set with the
@@ -346,8 +363,9 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val load = parse(u.load)
         // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
         apply(then = { if (it.allDone) openSummary() }) {
-            val typed = if (it.current == exercise) sessions.edit(it, exercise, set, reps, load) else it
-            sessions.log(typed, exercise, set)
+            forgetTyped(it.exercises[exercise].item.id)
+            val filled = if (it.current == exercise) sessions.edit(it, exercise, set, reps, load) else it
+            sessions.log(filled, exercise, set)
         }
     }
 
@@ -400,6 +418,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     /** "Usar" of the load suggestion: the sets still to do take the load, and the person goes on changing it (C05). */
     fun useSuggestion() {
         val load = ui?.suggestion?.loadKg ?: return
+        // Only the load is the suggested one: the repetitions typed stay.
+        typed.entries.filter { it.key.first == ui?.session?.currentExercise?.item?.id }.forEach { it.setValue(plain(load) to it.value.second) }
         apply { sessions.applyLoad(it, it.current, load) }
     }
 
@@ -540,7 +560,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun pick(exercise: Exercise) {
         val u = ui ?: return
         val o = u.overlay as? SessionOverlay.Picker ?: return
-        if (o.swap && u.session.currentExercise != null) apply { sessions.swap(it, u.session.current, exercise) }
+        if (o.swap && u.session.currentExercise != null) apply { forgetTyped(it.exercises[u.session.current].item.id); sessions.swap(it, u.session.current, exercise) }
         else apply { s -> sessions.addAfter(s, s.current, exercise); sessions.session(s.id) ?: s }
     }
 
