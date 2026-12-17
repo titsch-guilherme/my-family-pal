@@ -117,7 +117,8 @@ export const doneSets = (ex: SessionExercise): number => ex.sets.filter(isDone).
 export const pendingSet = (ex: SessionExercise): number => ex.sets.findIndex((s) => !isDone(s));
 export const isFinished = (ex: SessionExercise): boolean => !!ex.skipped || pendingSet(ex) < 0;
 
-export const totalSetCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped).reduce((n, e) => n + e.sets.length, 0);
+/** Sets of the session; of a skipped exercise only the ones done count, so the total is never below the sets done. */
+export const totalSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + (e.skipped ? doneSets(e) : e.sets.length), 0);
 export const doneSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + doneSets(e), 0);
 export const doneExerciseCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
 
@@ -176,11 +177,15 @@ export function removeSet(s: ActiveSession, exercise: number, set: number): Acti
   return replaceExercise(s, exercise, (ex) => (ex.sets[set] && !isDone(ex.sets[set]) ? { ...ex, sets: ex.sets.filter((_, i) => i !== set), setsChanged: true } : ex));
 }
 
+/** Puts back the set "Remover série" took ("Desfazer"), without touching what was logged since. */
+export const restoreSet = (s: ActiveSession, exercise: number, set: SessionSet, setsChanged: boolean): ActiveSession =>
+  replaceExercise(s, exercise, ({ setsChanged: _changed, ...ex }) => ({ ...ex, sets: [...ex.sets, set], ...(setsChanged ? { setsChanged } : {}) }));
+
 /** Last set still to do, the one "Remover série" takes; -1 when every set is done. */
 export const lastPendingSet = (ex: SessionExercise): number => ex.sets.reduce((found, x, i) => (isDone(x) ? found : i), -1);
 
 /** Puts the suggested load in the sets still to do (the person tapped "Usar", RF-SAU-EXECUCAO-012). */
-export const useLoad = (s: ActiveSession, exercise: number, loadKg: number): ActiveSession =>
+export const applyLoad = (s: ActiveSession, exercise: number, loadKg: number): ActiveSession =>
   replaceExercise(s, exercise, (ex) => ({ ...ex, sets: ex.sets.map((x) => (isDone(x) ? x : { ...x, loadKg })) }));
 
 export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, skipped: true }));
@@ -373,11 +378,11 @@ export const missingExercises = (s: ActiveSession): ReadonlyArray<string> =>
 export const sessionChanges = (s: ActiveSession) => ({
   swaps: s.exercises.filter((e) => e.swappedFrom).map((e) => ({ from: e.swappedFrom!.exerciseName, to: e.exerciseName })),
   rests: s.exercises.filter((e) => e.restChanged).map((e) => ({ name: e.exerciseName, seconds: e.restSeconds })),
-  supersets: !!s.regrouped,
+  supersets: s.regrouped ? s.exercises.flatMap((_, i) => (supersetOf(s, i).length > 1 && supersetOf(s, i)[0] === i ? [supersetOf(s, i).map((k) => s.exercises[k]!.exerciseName)] : [])) : [],
   other: s.exercises.some((e) => e.added || e.setsChanged),
 });
 
 export const hasChanges = (s: ActiveSession): boolean => {
   const c = sessionChanges(s);
-  return c.swaps.length > 0 || c.rests.length > 0 || c.supersets || c.other;
+  return c.swaps.length > 0 || c.rests.length > 0 || !!s.regrouped || c.other;
 };

@@ -3,13 +3,16 @@
 // (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in 11-especificacoes/00-design-system/<Name>/web-app.md).
 // Texts always come from the caller (catalog); nothing here is hard-coded copy.
 
-import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type FocusEvent, type FormEvent, type HTMLAttributes, type ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
 const CHECK = 'M5 12.5l4.5 4.5L19 7';
 const STAR = 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z';
 const PLUS = 'M12 5v14M5 12h14';
+const MINUS = 'M5 12h14';
+const PAUSE = 'M9 5v14M15 5v14';
+const PLAY = 'M8 5l11 7-11 7z';
 
 function Glyph({ d, className, width = 2 }: { readonly d: string; readonly className?: string; readonly width?: number }) {
   return (
@@ -331,6 +334,14 @@ export interface RestTimerProps {
   readonly minusText?: string;
   readonly plusText?: string;
   readonly onAdjust?: (deltaSeconds: number) => void;
+  /** Standing still: the time is dimmed and the action is "Retomar" (`label` and `ariaLabel` say it is paused). */
+  readonly paused?: boolean;
+  /** Text of the action that stops or resumes the count ("Pausar", "Retomar"); no action without it. */
+  readonly pauseText?: string | undefined;
+  readonly onTogglePause?: () => void;
+  /** "Usar 1:15 sempre", offered after ±15 s. */
+  readonly keepText?: string | undefined;
+  readonly onKeep?: () => void;
 }
 
 export const formatClock = (seconds: number): string => {
@@ -338,7 +349,7 @@ export const formatClock = (seconds: number): string => {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust }: RestTimerProps) {
+export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, ariaLabel, minusLabel, plusLabel, minusText, plusText, onAdjust, paused, pauseText, onTogglePause, keepText, onKeep }: RestTimerProps) {
   const center = (
     <div className="mfp-rest-timer__center">
       <p className="mfp-rest-timer__label">{label}</p>
@@ -357,7 +368,7 @@ export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, a
   }
   const fraction = totalSeconds > 0 ? Math.max(0, Math.min(1, remainingSeconds / totalSeconds)) : 0;
   return (
-    <section className="mfp-rest-timer" role="timer" aria-live="off" aria-label={ariaLabel} style={{ ['--mfp-rest-value' as string]: fraction.toFixed(2) }}>
+    <section className={cx('mfp-rest-timer', paused && 'mfp-rest-timer--paused')} role="timer" aria-live="off" aria-label={ariaLabel} style={{ ['--mfp-rest-value' as string]: fraction.toFixed(2) }}>
       <button type="button" className="mfp-rest-timer__adjust" aria-label={minusLabel} onClick={() => onAdjust?.(-15)}>
         {minusText}
       </button>
@@ -368,6 +379,21 @@ export function RestTimer({ label, remainingSeconds, totalSeconds, next, done, a
       <div className="mfp-rest-timer__track" aria-hidden="true">
         <div className="mfp-rest-timer__fill" />
       </div>
+      {pauseText || keepText ? (
+        <div className="mfp-rest-timer__actions">
+          {pauseText ? (
+            <button type="button" className="mfp-rest-timer__action" onClick={onTogglePause}>
+              <Glyph d={paused ? PLAY : PAUSE} />
+              {pauseText}
+            </button>
+          ) : null}
+          {keepText ? (
+            <button type="button" className="mfp-rest-timer__action" onClick={onKeep}>
+              {keepText}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -394,11 +420,20 @@ export interface SetTableProps {
   readonly headers: { readonly index: string; readonly values: ReadonlyArray<string>; readonly done: string };
   readonly addLabel?: string;
   readonly onAdd?: () => void;
+  /** "Remover série", beside the one that adds; absent when there is no set to remove. */
+  readonly removeLabel?: string | undefined;
+  readonly onRemove?: () => void;
   readonly className?: string;
   readonly children?: ReactNode;
 }
 
-export function SetTable({ label, headers, addLabel, onAdd, className, children }: SetTableProps) {
+export function SetTable({ label, headers, addLabel, onAdd, removeLabel, onRemove, className, children }: SetTableProps) {
+  const add = addLabel ? (
+    <button type="button" className="mfp-set-table__add" onClick={onAdd}>
+      <Glyph d={PLUS} className="mfp-button__icon" />
+      {addLabel}
+    </button>
+  ) : null;
   return (
     <div className={cx('mfp-set-table', headers.values.length === 1 && 'mfp-set-table--reps', className)} role="table" aria-label={label}>
       <div className="mfp-set-table__head" role="row">
@@ -413,12 +448,17 @@ export function SetTable({ label, headers, addLabel, onAdd, className, children 
         </span>
       </div>
       {children}
-      {addLabel ? (
-        <button type="button" className="mfp-set-table__add" onClick={onAdd}>
-          <Glyph d={PLUS} className="mfp-button__icon" />
-          {addLabel}
-        </button>
-      ) : null}
+      {removeLabel ? (
+        <div className="mfp-set-table__actions">
+          {add}
+          <button type="button" className="mfp-set-table__add" onClick={onRemove}>
+            <Glyph d={MINUS} className="mfp-button__icon" />
+            {removeLabel}
+          </button>
+        </div>
+      ) : (
+        add
+      )}
     </div>
   );
 }
@@ -432,22 +472,52 @@ export interface SetCell {
   readonly hint?: ReactNode;
   /** "Recorde" mark next to the value. */
   readonly record?: ReactNode;
+  /** Takes the focus when the row opens (a set just added that is the current one). */
+  readonly autoFocus?: boolean;
 }
 
 export interface SetRowProps {
   readonly index: number;
   readonly status: 'pending' | 'current' | 'done' | 'skipped';
   readonly cells: ReadonlyArray<SetCell>;
-  /** Accessible name of the check ("Registrar série 2", "Feita", "Série 3"). */
-  readonly checkLabel: string;
+  /** Accessible name of the check ("Registrar série 2", "Feita", "Série 3"); without it the row has no check (a workout not started). */
+  readonly checkLabel?: string;
   /** On the current row the check submits the row (Enter in an input does the same). */
   readonly onSubmit?: () => void;
   /** On the other rows the check becomes a button with `checkLabel` (e.g. "Corrigir série 1" on a done set). */
   readonly onSelect?: () => void;
+  /** The keyboard was closed on the current row: the focus left it and no other control was touched. */
+  readonly onDismiss?: () => void;
 }
 
-export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }: SetRowProps) {
+const CONTROL = 'a, button, input, select, textarea, label, summary, [role="button"]';
+/** A touch on a control takes the focus off the input right after (Safari gives no `relatedTarget`). */
+const TOUCH_MS = 1000;
+
+/** Tells "the keyboard was closed" from "another control was touched", when the focus leaves the row. */
+function useDismiss(onDismiss: (() => void) | undefined) {
+  const touched = useRef({ at: -TOUCH_MS, on: null as Element | null });
+  const listen = !!onDismiss;
+  useEffect(() => {
+    if (!listen) return undefined;
+    const note = (e: Event) => {
+      touched.current = { at: performance.now(), on: e.target instanceof Element ? e.target.closest(CONTROL) : null };
+    };
+    document.addEventListener('pointerdown', note, true);
+    return () => document.removeEventListener('pointerdown', note, true);
+  }, [listen]);
+  return (e: FocusEvent<HTMLFormElement>) => {
+    // Another field, another control, or the whole window lost the focus (the input is still the active element).
+    if (!onDismiss || e.relatedTarget || document.activeElement === e.target) return;
+    const { at, on } = touched.current;
+    if (on && on !== e.target && performance.now() - at < TOUCH_MS) return;
+    onDismiss();
+  };
+}
+
+export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect, onDismiss }: SetRowProps) {
   const current = status === 'current';
+  const left = useDismiss(current ? onDismiss : undefined);
   const content = (
     <>
       <span className="mfp-set-row__index" role="cell">
@@ -462,6 +532,7 @@ export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }:
               value={c.value}
               inputMode={c.inputMode ?? 'numeric'}
               enterKeyHint="done"
+              autoFocus={c.autoFocus}
               onChange={(e) => c.onChange?.(e.target.value)}
             />
           ) : (
@@ -477,7 +548,7 @@ export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }:
         </span>
       ))}
       <span role="cell">
-        {current && onSubmit ? (
+        {checkLabel === undefined ? null : current && onSubmit ? (
           <button type="submit" className="mfp-set-row__check" aria-label={checkLabel}>
             <Glyph d={CHECK} />
           </button>
@@ -499,6 +570,7 @@ export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }:
       <form
         className={cls}
         role="row"
+        onBlur={left}
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           onSubmit();
@@ -544,14 +616,18 @@ export function StatGroup({ stats, className, ...rest }: HTMLAttributes<HTMLDLis
 export interface Step {
   /** Accessible name ("Exercício 4 de 7: Pullover com halter (atual)"). */
   readonly label: string;
-  readonly status: 'done' | 'current' | 'pending' | 'skipped';
+  /** `partial`: with sets done but not finished, and not the one on screen. */
+  readonly status: 'done' | 'current' | 'pending' | 'skipped' | 'partial';
+  /** The last page of the session (the summary): a short, outlined segment. */
+  readonly summary?: boolean;
+  readonly disabled?: boolean;
 }
 
 export interface StepProgressProps {
   readonly label: string;
   readonly steps: ReadonlyArray<Step>;
-  /** Visible caption under the segments (required: not only color). */
-  readonly caption: ReactNode;
+  /** Visible caption under the segments (not only color); leave it out when the caller shows it between "previous" and "next". */
+  readonly caption?: ReactNode;
   readonly onSelect?: (index: number) => void;
   readonly className?: string;
 }
@@ -561,12 +637,12 @@ export function StepProgress({ label, steps, caption, onSelect, className }: Ste
     <div className={className}>
       <ol className="mfp-step-progress" aria-label={label}>
         {steps.map((s, i) => (
-          <li key={i} className={cx('mfp-step-progress__step', `mfp-step-progress__step--${s.status}`)}>
-            <button type="button" className="mfp-step-progress__btn" aria-label={s.label} aria-current={s.status === 'current' ? 'step' : undefined} onClick={() => onSelect?.(i)} />
+          <li key={i} className={cx('mfp-step-progress__step', s.summary && 'mfp-step-progress__step--summary', (!s.summary || s.status === 'current') && `mfp-step-progress__step--${s.status}`)}>
+            <button type="button" className="mfp-step-progress__btn" aria-label={s.label} aria-current={s.status === 'current' ? 'step' : undefined} disabled={s.disabled} onClick={() => onSelect?.(i)} />
           </li>
         ))}
       </ol>
-      <p className="mfp-step-progress__label">{caption}</p>
+      {caption ? <p className="mfp-step-progress__label">{caption}</p> : null}
     </div>
   );
 }

@@ -3,11 +3,18 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { recordSets } from '../src/domain/session.ts';
-import { click, heading, held, open, sessionOf, type } from './session-helpers.ts';
+import { click, heading, held, open, sessionOf, settle, type } from './session-helpers.ts';
+import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 
 afterEach(cleanup);
 
 const pullover = (fake: Parameters<typeof sessionOf>[0]) => sessionOf(fake).exercises[3]!;
+
+/** "Pullover com halter" without a target load nor a last session. */
+const withoutLoads = (fake: FakeWorkouts) => {
+  const s = sessionOf(fake);
+  fake.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...e, sets: [{ reps: 12 }, { reps: 12 }, { reps: 12 }] } : e)) });
+};
 
 describe('RF-SAU-EXECUCAO-002 Registrar série', () => {
   it('[RF-SAU-EXECUCAO-002] C01 Valores sugeridos', async () => {
@@ -128,5 +135,78 @@ describe('RF-SAU-EXECUCAO-002 Registrar série', () => {
     const revisions = fake.state.session.drafts.map((d) => d.revision);
     expect(revisions).toEqual([...revisions].sort((a, b) => a - b));
     expect(new Set(revisions).size).toBe(revisions.length);
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type('Repetições da série 1', '10');
+    fireEvent.blur(screen.getByLabelText('Repetições da série 1'));
+    expect(await screen.findByRole('timer')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 10, completedAt: expect.any(String) }));
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado: tocar em outro controle não registra', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    const reps = screen.getByLabelText('Repetições da série 1');
+    type('Repetições da série 1', '10');
+    // To the other field of the row, then (Safari: no relatedTarget) to a button of the screen.
+    fireEvent.blur(reps, { relatedTarget: screen.getByLabelText('Carga da série 1') });
+    const history = screen.getByRole('button', { name: 'Histórico' });
+    fireEvent.pointerDown(history);
+    fireEvent.blur(reps);
+    fireEvent.click(history);
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(sessionOf(fake).exercises[3]!.sets[0]!.completedAt).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado: "Registrar série" registra uma vez', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type('Repetições da série 1', '10');
+    const log = screen.getByRole('button', { name: 'Registrar série' });
+    fireEvent.pointerDown(log);
+    fireEvent.blur(screen.getByLabelText('Repetições da série 1'));
+    fireEvent.click(log);
+    expect(await screen.findByRole('timer')).toBeTruthy();
+    await waitFor(() => expect(fake.state.session.logged).toHaveLength(1));
+    expect(sessionOf(fake).exercises[3]!.sets.filter((x) => x.completedAt)).toHaveLength(1);
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C09 Fechar o teclado com campo vazio', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type('Carga da série 1', '');
+    fireEvent.blur(screen.getByLabelText('Carga da série 1'));
+    await settle();
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(fake.state.session.logged).toEqual([]);
+    expect(screen.getByLabelText('Carga da série 1')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C10 Carga da série anterior', async () => {
+    const fake = await open('/workouts/session?state=serie', { edit: withoutLoads });
+    await heading('Pullover com halter');
+    expect((screen.getByLabelText('Carga da série 1') as HTMLInputElement).value).toBe('');
+    type('Carga da série 1', '20');
+    await click('Registrar série');
+    expect(((await screen.findByLabelText('Carga da série 2')) as HTMLInputElement).value).toBe('20');
+    expect(screen.getByText('Depois: série 2 · 20 kg × 12')).toBeTruthy();
+    await click('Registrar série 2');
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[1]).toMatchObject({ loadKg: 20, reps: 12 }));
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type('Carga da série 1', '23,75');
+    await click('Registrar série');
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]!.loadKg).toBe(23.75));
+    expect(screen.getByText('23,75')).toBeTruthy();
+    cleanup();
+    await open('/workouts/session/summary', { fake });
+    expect(await screen.findByText('23,75 kg × 12')).toBeTruthy();
   });
 });

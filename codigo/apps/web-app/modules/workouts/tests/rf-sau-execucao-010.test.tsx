@@ -16,8 +16,9 @@ describe('RF-SAU-EXECUCAO-010 Sessão guiada de um dependente', () => {
     expect(sessionOf(fake, THEO).memberId).toBe(THEO);
     cleanup();
     await open('/workouts/session/summary?member=m-theo', { fake });
-    await heading('Treino concluído');
+    await heading('Resumo do treino');
     await click('Salvar treino');
+    await click('Salvar assim');
     await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
     expect(fake.state.session.finished[0]!.session.memberId).toBe(THEO);
     expect(fake.state.session.finished[0]!.options.recordedBy).toBe(GUILHERME);

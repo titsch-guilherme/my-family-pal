@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão, on the web-app over the fakes.
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { click, heading, open, sessionOf, type } from './session-helpers.ts';
 
@@ -15,7 +15,7 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(await heading('Barra fixa')).toBeTruthy();
     await waitFor(() => expect(sessionOf(fake).current).toBe(0));
     expect(sessionOf(fake).exercises[3]!.sets).toEqual(before);
-    await click('Exercício 4 de 7: Pullover com halter');
+    await click('Exercício 4 de 7: Pullover com halter (1 de 3 séries feitas)');
     expect(await heading('Pullover com halter')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
   });
@@ -76,11 +76,78 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
   it('[RF-SAU-EXECUCAO-005] C04 Pular exercício', async () => {
     const fake = await open('/workouts/session?state=serie');
     await heading('Pullover com halter');
-    await click('Mais ações do exercício');
+    // Visible on the screen, without opening the menu.
     await click('Pular exercício');
     expect(await heading('Puxada na polia')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Exercício 4 de 7: Pulado: Pullover com halter' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Exercício 4 de 7: Pullover com halter (pulado)' })).toBeTruthy();
     expect(screen.getByText('Exercício 5 de 7 · Pulado: Pullover com halter')).toBeTruthy();
     await waitFor(() => expect(sessionOf(fake).exercises[3]!.skipped).toBe(true));
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C05 Deslizar entre exercícios', async () => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    const swipe = (from: number, to: number) => {
+      const body = document.querySelector('.mfp-sx-body')!;
+      fireEvent.touchStart(body, { touches: [{ clientX: from, clientY: 300 }] });
+      fireEvent.touchEnd(body, { changedTouches: [{ clientX: to, clientY: 310 }] });
+    };
+    swipe(300, 120);
+    expect(await heading('Puxada na polia')).toBeTruthy();
+    swipe(120, 300);
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    // A short drag is not a swipe.
+    swipe(200, 170);
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    // The same without the gesture.
+    await click('Próximo exercício');
+    expect(await heading('Puxada na polia')).toBeTruthy();
+    await click('Exercício anterior');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).current).toBe(3));
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C06 Exercício com registro e não concluído', async () => {
+    await open('/workouts/session?state=superset');
+    await heading('Rosca direta');
+    const step = (name: string) => screen.getByRole('button', { name }).closest('li')!.className;
+    expect(step('Exercício 2 de 7: Remada curvada com barra (2 de 3 séries feitas)')).toContain('--partial');
+    expect(step('Exercício 1 de 7: Barra fixa (feito)')).toContain('--done');
+    expect(step('Exercício 5 de 7: Puxada na polia (pulado)')).toContain('--skipped');
+    expect(step('Exercício 6 de 7: Rosca direta (atual)')).toContain('--current');
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão', async () => {
+    const fake = await open('/workouts/session?state=superset');
+    await heading('Rosca direta');
+    await click('Mais ações do exercício');
+    await click(/^Desfazer superset/);
+    await waitFor(() => expect(screen.queryByText(/^Superset · 1 de 2/)).toBeNull());
+    await click('Mais ações do exercício');
+    await click(/^Fazer em superset com o próximo/);
+    expect(await screen.findByText(/^Superset · 1 de 2: Rosca direta → Tríceps corda/)).toBeTruthy();
+    await click('Registrar série');
+    expect(await heading('Tríceps corda')).toBeTruthy();
+    expect(screen.queryByRole('timer')).toBeNull();
+    await click('Registrar série');
+    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 150 segundos' })).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).regrouped).toBe(true));
+    cleanup();
+    await open('/workouts/session/summary', { fake });
+    expect(await screen.findByText('Superset · Rosca direta e Tríceps corda')).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C08 Ver o detalhe do exercício', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    await click('Pullover com halter', 'link');
+    expect(await screen.findByText('Halteres em par (carga por halter)')).toBeTruthy();
+    fake.state.household.now += 10_000;
+    await click('Voltar', 'link');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    expect(await screen.findByLabelText('Carga da série 2')).toBeTruthy();
+    expect(screen.getByRole('timer', { name: 'Descanso: faltam 48 segundos' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Pausar o treino' }).textContent).toBe('32:24 de treino');
   });
 });

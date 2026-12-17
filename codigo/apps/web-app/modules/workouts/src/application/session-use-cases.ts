@@ -5,7 +5,9 @@
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
-import { afterLog, isFinished, logSet, withWorkoutSupersets, type ActiveSession, type FinishOptions, type SessionSet } from '../domain/session.ts';
+import { suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
+import type { Member } from '../domain/workouts.ts';
+import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
@@ -41,6 +43,9 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       const read = await session.getActiveSession(memberId, call);
       return read && (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
     },
+
+    /** RF-SAU-EXECUCAO-001 C05: the workout before it starts, with its sets and targets. */
+    preview: session.previewSession,
 
     /** RF-SAU-EXECUCAO-001: from the plan's next day, any workout of the member, or empty (`null`, treino livre). */
     startSession: (memberId: string, workoutId: string | null) => session.startSession(memberId, workoutId, newSessionId()),
@@ -113,6 +118,19 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     async workoutName(workoutId: string): Promise<string | null> {
       try {
         return (await library.getWorkout(workoutId)).name;
+      } catch {
+        return null;
+      }
+    },
+
+    /**
+     * RF-SAU-EXECUCAO-012: raise, keep or lower the load, from the last sessions; none for a dependent
+     * (RN-SAU-EXECUCAO-015), without load, or when the history cannot be read.
+     */
+    async loadSuggestion(member: Member, ex: SessionExercise, call?: Call): Promise<LoadSuggestion | null> {
+      if (member.kind === 'dependent' || !weighted(ex)) return null;
+      try {
+        return suggestLoad(await session.exerciseHistory(member.memberId, ex.exerciseId, call), ex.sets.map((x) => x.reps), ex.equipment);
       } catch {
         return null;
       }

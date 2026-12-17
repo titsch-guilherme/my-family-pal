@@ -4,18 +4,27 @@
 import type { NoticePermission, SessionDevice } from '../../domain/session-device.ts';
 
 const ASKED_KEY = 'mfp.workouts.noticeAsked';
+const SOUND_KEY = 'mfp.workouts.restSound';
 
-const storedAsked = (): boolean => {
+const stored = (key: string): string | null => {
   try {
-    return globalThis.localStorage?.getItem(ASKED_KEY) === '1';
+    return globalThis.localStorage?.getItem(key) ?? null;
   } catch {
-    return false;
+    return null;
+  }
+};
+const store = (key: string, value: string): void => {
+  try {
+    globalThis.localStorage?.setItem(key, value);
+  } catch {
+    /* storage unavailable: the choice lasts only for this page */
   }
 };
 
 export function createBrowserSessionDevice(): SessionDevice {
   // The question is asked once (SAU-P-20): the answer is kept on the device.
-  let asked = storedAsked();
+  let asked = stored(ASKED_KEY) === '1';
+  let sound = stored(SOUND_KEY) !== 'off';
   let audio: AudioContext | null = null;
   const api = (): typeof Notification | undefined => (typeof Notification === 'undefined' ? undefined : Notification);
   return {
@@ -23,11 +32,7 @@ export function createBrowserSessionDevice(): SessionDevice {
     noticeAsked: () => asked,
     async answerNotice(allow) {
       asked = true;
-      try {
-        globalThis.localStorage?.setItem(ASKED_KEY, '1');
-      } catch {
-        /* storage unavailable: asked again next time */
-      }
+      store(ASKED_KEY, '1');
       const n = api();
       if (!n) return 'unsupported';
       if (!allow) return n.permission as NoticePermission;
@@ -42,7 +47,13 @@ export function createBrowserSessionDevice(): SessionDevice {
         // Some browsers only notify from a service worker; the in-app panel still shows the end of the rest.
       }
     },
+    soundOn: () => sound,
+    setSound(on) {
+      sound = on;
+      store(SOUND_KEY, on ? 'on' : 'off');
+    },
     pulse() {
+      if (!sound) return;
       try {
         audio ??= new AudioContext();
         const osc = audio.createOscillator();

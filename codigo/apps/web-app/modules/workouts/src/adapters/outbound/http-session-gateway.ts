@@ -13,7 +13,7 @@ import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
 import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
-import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView } from '../../domain/workouts.ts';
+import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
 import { withTimeZone } from './health-http-client.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -241,6 +241,12 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
       if (session) return toSession(session, call);
       return null;
+    },
+    async previewSession(memberId, workoutId, call) {
+      const w = await get<Pick<Workout, 'name' | 'exercises'>>('GetWorkout', { workoutId }, call);
+      const at = new Date().toISOString();
+      const exercises = w.exercises.map((e): WireExercise => ({ ...e, sets: e.sets.map((x, setIndex) => ({ ...x, setIndex })) }));
+      return toSession({ sessionId: `preview-${workoutId}`, memberId, workoutId, workoutName: w.name, startedAt: at, lastActivityAt: at, exercises, recordedBy: memberId, stale: false }, call);
     },
     async startSession(memberId, workoutId, sessionId) {
       // The result is `{ sessionId, revision, exercises }` (x-result of CMD-StartWorkoutSession); the revision starts the draft.

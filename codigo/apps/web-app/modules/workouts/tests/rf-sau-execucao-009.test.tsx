@@ -40,6 +40,6 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(within(dialog).getByText('Puxar 1, hoje às 7:42. Você registrou 9 de 21 séries. Quer concluir com o que foi registrado ou descartar?')).toBeTruthy();
     expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeTruthy();
     await click('Concluir com o que foi registrado');
-    expect(await heading('Treino concluído')).toBeTruthy();
+    expect(await heading('Resumo do treino')).toBeTruthy();
   });
 });

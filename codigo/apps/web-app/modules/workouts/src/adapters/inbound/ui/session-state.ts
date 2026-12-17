@@ -60,3 +60,13 @@ export function useSerial() {
 
 /** The viewer leads the session of a dependent they are responsible for (RF-SAU-EXECUCAO-010). */
 export const leadsDependent = (household: Household, member: Member): boolean => member.kind === 'dependent' && member.memberId !== household.viewerMemberId;
+
+/** Renders again every second while `running`, for a clock read from the start time. */
+export function useTick(running: boolean): void {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+}

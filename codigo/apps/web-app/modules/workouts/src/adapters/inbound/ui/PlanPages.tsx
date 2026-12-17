@@ -430,7 +430,7 @@ export function PlanPage() {
                     <MoreIcon />
                   </button>
                 </div>
-                <DayExercises exercises={exercises} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onMove={(from, to) => void commit(moveExerciseTo(exercises, from, to))} />
+                <DayExercises exercises={exercises} open={(index) => `${sessionHref(workout.workoutId)}&exercise=${index + 1}`} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onMove={(from, to) => void commit(moveExerciseTo(exercises, from, to))} />
                 <Link to={libraryHref({ add: workout.workoutId, ...(position !== null ? { day: String(position + 1) } : {}) })} className="mfp-button mfp-button--outline">
                   <PlusIcon />
                   {t.workouts.addExercise}
@@ -669,7 +669,7 @@ function DayNumber(props: { readonly n: number; readonly small?: string }) {
  * `flat` (the workout form): one row per exercise, supersets are made and undone in the day view; `plainArt`: the
  * generic art of the form instead of the equipment's.
  */
-function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onMove: (from: number, to: number) => void; readonly flat?: boolean; readonly plainArt?: boolean }) {
+function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onMove: (from: number, to: number) => void; readonly flat?: boolean; readonly plainArt?: boolean; readonly open?: (index: number) => string }) {
   const { exercises } = props;
   const [drag, setDrag] = useState<number | null>(null);
   const row = (i: number, handle: boolean) => {
@@ -683,10 +683,18 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
       >
         {handle ? <HandleIcon /> : null}
         <ExerciseArt equipment={props.plainArt ? 'barbell' : e.equipment} />
-        <span>
-          <p className="tp-ex__name">{e.exerciseName}</p>
-          <p className="tp-ex__target">{target(e)}</p>
-        </span>
+        {props.open ? (
+          // RF-SAU-EXECUCAO-001 C05, C06: the workout at this exercise, without starting it, or the session in progress.
+          <Link className="tp-ex__open" to={props.open(i)} draggable={false}>
+            <p className="tp-ex__name">{e.exerciseName}</p>
+            <p className="tp-ex__target">{target(e)}</p>
+          </Link>
+        ) : (
+          <span>
+            <p className="tp-ex__name">{e.exerciseName}</p>
+            <p className="tp-ex__target">{target(e)}</p>
+          </span>
+        )}
         <button type="button" className={`${iconButtonClass()} tp-ex__menu`} aria-label={t.workouts.exerciseActions(e.exerciseName)} onClick={() => props.onMenu(i)}>
           <MoreIcon />
         </button>
