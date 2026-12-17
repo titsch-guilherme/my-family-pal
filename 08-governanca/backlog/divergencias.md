@@ -183,3 +183,5 @@ As três divergências da rodada final do módulo 01 foram achadas antes deste r
 | DIV-H01 | plataforma | ConviteWeb, `afeta: [app-android, app-ios, web-app]` | A tela é uma página da landing; não existe versão nativa | decidida | DEC-019 |
 | DIV-H02 | irmãos | InicioDependente no módulo 01 | Estados com conteúdo dos módulos 02, 03 e 07 | decidida | DEC-020 |
 | DIV-H03 | texto | RF-IDF-CONVITE-011: "Ir para o início do app" | ConviteWeb: "Conhecer o My Family Pal" | decidida | rodada r09 do RF-IDF-CONVITE-011 |
+| DIV-155 | texto | RF-SAU-EXECUCAO-007, C03: botão "Concluir" na confirmação | ResumoTreino `incompleto` e catálogo (`summary.saveAnyway`): "Salvar assim" | 2026-12-17, implementação da etapa B no web | aceita | DEC-565 (vale o texto da tela aprovada na r23, até a revisão do responsável) | — |
+| DIV-156 | estado ausente | ExecucaoTreino `sugestaoCarga`: a "Nota da última vez" não aparece junto da sugestão | No app as duas aparecem quando o exercício tem nota e sugestão; nenhum requisito esconde a nota | 2026-12-17, implementação da etapa B no web | aceita | DEC-565 | — |

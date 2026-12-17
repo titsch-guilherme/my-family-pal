@@ -53,6 +53,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Manter | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Histórico insuficiente | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C05 A sugestão não muda a carga | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C01 Aumentar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Histórico insuficiente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 A sugestão não muda a carga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Aumentar | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Diminuir | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Manter | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Histórico insuficiente | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -60,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR-WEB |
 
 ## 3. RNF verificados junto
 
