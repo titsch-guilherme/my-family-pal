@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (194)
+## Decisões de implementação perenes (204)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -202,6 +202,16 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 | DEC-566 | Pular um exercício vale só para o dia. | Serviço de saúde, `CMD-FinishWorkoutSession`; `RF-SAU-EXECUCAO-008`; `RN-SAU-EXECUCAO-006` |
+| DEC-570 | Teclado e folhas: duas regras. (1) Com o teclado aberto, o painel de descanso vira uma linha com o tempo e "Pular", acima de "Registrar série". (2) Fechar uma folha com algo… | `RN-APP-TELA-003`, `RN-APP-TELA-006`; APP-P-11, APP-P-12 |
+| DEC-572 | O app segue o tema do sistema por padrão, e o membro pode mudar | `RNF-USAB-003`; ADR-0079; `BL-IDF-TEMA-01`; APP-P-14 |
+| DEC-573 | O estado `padrao` do protótipo NavegacaoPrincipal fica sem selo; | NavegacaoPrincipal; roteiro de captura do 00; APP-P-16 |
+| DEC-575 | Textos da pergunta de descarte das folhas aprovados: | RF-APP-TELA-002; `sheet.discardTitle`, `sheet.keepEditing` e `sheet.discard` do catálogo de textos |
+| DEC-630 | O Snackbar fica acima do botão principal da tela, nunca por cima dele | Snackbar; NavegacaoPrincipal (`salvo`); PQ-366, DIV-158 |
+| DEC-631 | Fechar uma folha depois de mudar só uma escolha também pede confirmação, | RN-APP-TELA-006; Sheet; PQ-368 |
+| DEC-632 | Barra com "Próximo" no teclado numérico, só no iPhone. | iOS; TecladoEFolhas; PQ-370 (PR 266) |
+| DEC-633 | Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme | Android; ADR-0080; PQ-369 (PR 259) |
+| DEC-634 | Escolhas de implementação da primeira rodada do 00 confirmadas: | PRs 256, 259, 265 e 266 |
+| DEC-635 | Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?" | APP-P-17; RF-APP-TELA-002, RN-APP-TELA-006; `sheet.discardTitle`; telas DadosEConexao, NavegacaoPrincipal e… |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
@@ -211,7 +221,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
 
-## Decisões de implementação temporárias abertas (46)
+## Decisões de implementação temporárias abertas (52)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -260,11 +270,17 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-563 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR 255, dos seis defeitos do treino (DEC-562). |
 | DEC-564 | etapa B do módulo 03 fechada | Como a etapa B do módulo 03 entra enquanto o responsável está fora (itens 13 a 18 da lista). |
 | DEC-567 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 263 (serviço da pausa e da carga com duas casas). |
+| DEC-571 | ADR-0079 aprovado | Tema escuro mais claro: vale a opção B |
+| DEC-574 | ADR-0080 aprovado | Logo sem o F: opção A |
+| DEC-576 | PR 256 mergeado | Exceção à DEC-523 para o PR 256, teclado e folhas no web. |
+| DEC-577 | PR 256 mergeado | PR 256: as 23 diferenças visuais do web não são aceitas. |
+| DEC-578 | conversa do Assistente e sexto destino no web | Dois casos do web ficam adiados até a tela existir: |
+| DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
 | DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
 | DEC-613 | a jornada passar três rodadas seguidas | A jornada `03-convites-com-aceite-pelo-web` do iOS fica desativada e vira item pendente do backlog. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 
-## ADRs aprovados e propostos (74)
+## ADRs aprovados e propostos (77)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -343,4 +359,7 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0075 — Relevância na busca do catálogo base de alimentos](../03-arquitetura/01-sistema/02-decisoes-adr/0075-relevancia-na-busca-do-catalogo-base-de-alimentos.md) | aprovado |
 | [ADR-0076 — Busca de exercícios com relevância, no app (catálogo baixado)](../03-arquitetura/01-sistema/02-decisoes-adr/0076-busca-de-exercicios-com-relevancia-no-app.md) | aprovado |
 | [ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) | aprovado |
+| [ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família](../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md) | aprovado |
+| [ADR-0079 — Tema escuro mais claro](../03-arquitetura/01-sistema/02-decisoes-adr/0079-paleta-do-tema-escuro-mais-clara.md) | aprovado |
+| [ADR-0080 — Logo sem a letra, com versão clara e escura](../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) | aprovado |
 | [ADR-0081 — Portões de código e de qualidade por capacidade](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md) | aprovado |

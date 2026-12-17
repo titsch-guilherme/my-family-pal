@@ -1,4 +1,5 @@
 export { ThemeProvider, useTheme, type ColorScheme, type ThemeMode, type ThemeProviderProps, type ThemeState } from './theme.tsx';
+export { useFooterPanelFits, useKeyboardOpen } from './keyboard.ts';
 export { getWindowSizeClass, useWindowSizeClass, WINDOW_SIZE_BREAKPOINTS, type WindowSizeClass } from './window-size-class.ts';
 export {
   Button,
@@ -108,11 +109,13 @@ export {
 export {
   Dialog,
   Sheet,
+  SheetTextsProvider,
   Snackbar,
   SnackbarProvider,
   useSnackbar,
   type DialogProps,
   type SheetProps,
+  type SheetTexts,
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
@@ -165,8 +168,12 @@ export {
   FirstLoad,
   SKELETON_DELAY_MS,
   Skeleton,
+  SkeletonCards,
+  SkeletonChat,
+  SkeletonDetail,
   SkeletonList,
   SkeletonShape,
+  SkeletonSummary,
   useDelayedFlag,
   useReducedMotion,
   type FirstLoadProps,

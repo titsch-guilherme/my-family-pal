@@ -68,7 +68,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Abertura do app no Android ou iOS | cobre | E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth001Test.kt` |
+| C01 Abertura do app no Android ou iOS | cobre | Unitário | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth001Test.kt` |
 | C02 Fim da splash sem sessão | cobre | Mockado, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth001Test.kt` |
 | C03 Fim da splash com sessão | cobre | Mockado, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth001Test.kt` |
 

@@ -74,7 +74,8 @@ Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_a
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
   "motivo"}]`: essas verificações do RF ficam `adiadas` até o gatilho; o RF aparece como "adiado (DEC-NNN)", que não
-  conta como completo nem como parcial e não bloqueia o gate.
+  conta como completo nem como parcial e não bloqueia o gate. Na verificação `casos`, `"casos": ["C05"]` e
+  `"componentes": ["web-app"]` (opcionais) limitam o adiamento ao que a decisão cobre; o resto continua cobrado.
 - `sem_estado_visual`: `[{"rf", "decisao": "DEC-NNN", "motivo"}]`: o protótipo aprovado diz que o RF não tem estado
   visual próprio (só comportamento, provado nos testes); a auditoria não cobra captura nem aderência dele.
 As duas só valem com a `DEC-NNN` no registro de decisões de implementação; sem ela, a entrada é ignorada e o gate bloqueia.
@@ -698,6 +699,30 @@ def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comp
     return {"status": st, "detalhe": det, "faltas": faltas, "aprovados": aprovados, "tabela": tabela}
 
 
+def adiamento_limitado(a: dict) -> bool:
+    """O adiamento de `casos` diz quais casos ou componentes cobre, em vez do RF inteiro?"""
+    return "casos" in a["verificacoes"] and bool(a.get("casos") or a.get("componentes"))
+
+
+def adiar_casos(check: dict, faltas: list[dict], adiamentos: list[dict]) -> list[dict]:
+    """Tira das faltas só os casos que um adiamento limitado cobre e devolve as que continuam cobradas.
+
+    A verificação só vira `adiada` quando não sobra falta nenhuma."""
+    for a in adiamentos:
+        if not adiamento_limitado(a):
+            continue
+        cobre = [f for f in faltas if f["caso"] in (a.get("casos") or [f["caso"]])
+                 and f["componente"] in (a.get("componentes") or [f["componente"]])]
+        if not cobre:
+            continue
+        faltas = [f for f in faltas if f not in cobre]
+        check["detalhe"] += (f"; adiado ({a['decisao']}, retoma em: {a['gatilho']}): "
+                             + ", ".join(f"{f['caso']} × {f['abrev']}" for f in cobre))
+        if not faltas:
+            check["status"] = ADIADO
+    return faltas
+
+
 def nivel_status(checks: list[dict]) -> str:
     sts = [c["status"] for c in checks if c["status"] not in (NA, ADIADO)]
     if not sts:
@@ -861,7 +886,7 @@ def coletar(mod: str) -> dict:
         ct = evidencia_casos(rf, crit, caps, e2e, comps)
         checks.append({"chave": "casos", "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
                        "status": ct["status"], "detalhe": ct["detalhe"]})
-        casos_faltas = ct["faltas"] if ct.get("aprovados") else []
+        casos_faltas = adiar_casos(checks[-1], ct["faltas"], adi_rf) if ct.get("aprovados") else []
 
         # Cenários: critérios do registro + testes executados + capturas, por cenário
         cens = []
@@ -878,6 +903,8 @@ def coletar(mod: str) -> dict:
         # Outras verificações adiadas por decisão (as de captura e design já foram tratadas acima).
         for x in adi_rf:
             for c in checks:
+                if c["chave"] == "casos" and adiamento_limitado(x):
+                    continue   # já aplicado por `adiar_casos`
                 if c["chave"] in x["verificacoes"] and c["chave"] not in ("visual", "design") and c["status"] in (AVISO, FALHA):
                     c["status"] = ADIADO
                     c["detalhe"] += f"; adiado ({x['decisao']}, retoma em: {x['gatilho']})"
@@ -1949,6 +1976,15 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
+def roteiro_cobrado(rid: str, tela: str, plat: str, regras: dict, adiadas) -> bool:
+    """O RF precisa de um item do roteiro nesta tela e plataforma? Não, se a tela é só de outra plataforma, se está
+    adiada, ou se o RF foi decidido como sem evidência visual (`sem_visual`: gesto, foco, ordem de leitura)."""
+    regra = regras["telas"].get(tela)
+    if regra and plat not in regra["plataformas"]:
+        return False
+    return tela not in adiadas and rid not in regras["sem_visual"]
+
+
 def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
     """Checagens de leitura do pré-voo: devolve os grupos de achados e as regras de cobrança."""
     rot = roteiro(mod).get("capturas", [])
@@ -1974,8 +2010,7 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
         # 1. O roteiro pede captura de cada tela do RF em cada plataforma de interface do RF?
         for t in telas:
             for p in plats:
-                regra = regras["telas"].get(t)
-                if (regra and p not in regra["plataformas"]) or t in adiadas:
+                if not roteiro_cobrado(rid, t, p, regras, adiadas):
                     continue
                 itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
                          and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]

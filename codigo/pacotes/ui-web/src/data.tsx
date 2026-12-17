@@ -106,6 +106,14 @@ export function PullToRefresh({ onRefresh, refreshing, label, disabled, children
   const root = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
   const [pull, setPull] = useState(0);
+  /** The refresh in progress came from this gesture: any other one shows only the progress bar (DadosEConexao `atualizando`). */
+  const [pulled, setPulled] = useState(false);
+  useEffect(() => {
+    if (!pulled || refreshing) return;
+    // Over, or never started (offline).
+    const id = setTimeout(() => setPulled(false), 300);
+    return () => clearTimeout(id);
+  }, [pulled, refreshing]);
   const onTouchStart = (e: TouchEvent) => {
     start.current = !disabled && !refreshing && scrolledToTop(root.current) ? (e.touches[0]?.clientY ?? null) : null;
   };
@@ -114,17 +122,21 @@ export function PullToRefresh({ onRefresh, refreshing, label, disabled, children
     setPull(Math.max(0, (e.touches[0]?.clientY ?? start.current) - start.current));
   };
   const onTouchEnd = () => {
-    if (start.current !== null && pull >= PULL_THRESHOLD) onRefresh();
+    if (start.current !== null && pull >= PULL_THRESHOLD) {
+      setPulled(true);
+      onRefresh();
+    }
     start.current = null;
     setPull(0);
   };
-  const showPuck = refreshing || pull > 8;
+  const spinning = refreshing && pulled;
+  const showPuck = spinning || pull > 8;
   return (
     <div ref={root} className="mfp-pull" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd}>
       {showPuck ? (
-        <div className="mfp-pull__indicator" role={refreshing ? 'status' : undefined} aria-label={refreshing ? label : undefined}>
-          <span className="mfp-pull__puck" style={refreshing ? undefined : { transform: `rotate(${Math.min(pull, PULL_THRESHOLD) * 4}deg)` }}>
-            <span className={refreshing ? 'mfp-spinner' : 'mfp-pull__arrow'} aria-hidden="true" />
+        <div className="mfp-pull__indicator" role={spinning ? 'status' : undefined} aria-label={spinning ? label : undefined}>
+          <span className="mfp-pull__puck" style={spinning ? undefined : { transform: `rotate(${Math.min(pull, PULL_THRESHOLD) * 4}deg)` }}>
+            <span className={spinning ? 'mfp-spinner' : 'mfp-pull__arrow'} aria-hidden="true" />
           </span>
         </div>
       ) : null}

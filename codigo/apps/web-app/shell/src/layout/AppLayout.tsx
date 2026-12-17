@@ -4,14 +4,13 @@
 // navegacao-principal): destinos na ordem do membro com "Mais", destino atual, selo, onde a navegação aparece,
 // último lugar de cada destino e tocar no destino atual.
 
-import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
+import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useKeyboardOpen, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
 import { useDestinationBadges, useNavigationOrder } from '../navigation/navigation-context.tsx';
-import { useKeyboardOpen } from '../navigation/use-keyboard-open.ts';
 import { NavGlyph } from './NavGlyph.tsx';
 import { ModuleSessionEffects } from '../remotes/ModuleSessionEffects.tsx';
 import { t } from '../texts.ts';
