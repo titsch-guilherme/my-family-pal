@@ -6,6 +6,7 @@ import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.session.RestPause
 import com.myfamilypal.feature.workouts.domain.session.RestState
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.SessionMember
@@ -65,17 +66,20 @@ private data class DraftDto(
     val startedAt: Long, val lastActivityAt: Long, val exercises: List<ExerciseDto>, val current: Int,
     val rest: RestDto?, val restDone: RestDto?, val note: String?,
     val member: MemberDto? = null,
+    val pausedMs: Long = 0, val pausedAt: Long? = null, val regrouped: Boolean = false,
 ) {
     constructor(s: WorkoutSession) : this(
         s.id, s.memberId, s.loggedBy, s.workoutId, s.workoutName, s.startedAt.toEpochMilli(), s.lastActivityAt.toEpochMilli(),
         s.exercises.map(::ExerciseDto), s.current, s.rest?.let(::RestDto), s.restDone?.let(::RestDto), s.note,
         s.member?.let { MemberDto(it.name, it.tone, it.dependent) },
+        s.pausedMillis, s.pausedAt?.toEpochMilli(), s.regrouped,
     )
 
     fun toDomain() = WorkoutSession(
         id, memberId, loggedBy, workoutId, workoutName, Instant.ofEpochMilli(startedAt), Instant.ofEpochMilli(lastActivityAt),
         exercises.map { it.toDomain() }, current, rest?.toDomain(), restDone?.toDomain(), note,
         member?.let { SessionMember(it.name, it.tone, it.dependent) },
+        pausedMs, pausedAt?.let(Instant::ofEpochMilli), regrouped,
     )
 }
 
@@ -83,9 +87,12 @@ private data class DraftDto(
 private data class MemberDto(val name: String, val tone: Int, val dependent: Boolean)
 
 @Serializable
-private data class RestDto(val total: Int, val endsAt: Long, val exercise: Int, val set: Int?) {
-    constructor(r: RestState) : this(r.totalSeconds, r.endsAt.toEpochMilli(), r.exerciseIndex, r.setIndex)
-    fun toDomain() = RestState(total, Instant.ofEpochMilli(endsAt), exercise, set)
+private data class RestDto(
+    val total: Int, val endsAt: Long, val exercise: Int, val set: Int?,
+    val from: Int? = null, val adjusted: Int = 0, val pausedLeft: Long? = null, val pausedWithWorkout: Boolean = false,
+) {
+    constructor(r: RestState) : this(r.totalSeconds, r.endsAt.toEpochMilli(), r.exerciseIndex, r.setIndex, r.from, r.adjustedBy, r.paused?.leftMillis, r.paused?.withWorkout == true)
+    fun toDomain() = RestState(total, Instant.ofEpochMilli(endsAt), exercise, set, from ?: exercise, adjusted, pausedLeft?.let { RestPause(it, pausedWithWorkout) })
 }
 
 @Serializable
@@ -104,6 +111,7 @@ private data class LastDto(val sessionId: String, val date: String, val workoutN
 private data class ExerciseDto(
     val item: ItemDto, val sets: List<SetDto>, val origin: String, val swappedFrom: String?, val skipped: Boolean,
     val note: String?, val lastNote: String?, val last: LastDto?,
+    val setsChanged: Boolean = false, val restChanged: Boolean = false,
 ) {
     constructor(e: SessionExercise) : this(
         ItemDto(
@@ -113,6 +121,7 @@ private data class ExerciseDto(
         e.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds, it.done, it.record, it.completedAt?.toEpochMilli()) },
         e.origin.name, e.swappedFrom, e.skipped, e.note, e.lastNote,
         e.last?.let { l -> LastDto(l.sessionId, l.date.toString(), l.workoutName, l.sets.map { SetDto(it.reps, it.loadKg, it.durationSeconds) }, l.note) },
+        e.setsChanged, e.restChanged,
     )
 
     fun toDomain() = SessionExercise(
@@ -123,5 +132,6 @@ private data class ExerciseDto(
         sets = sets.map { SessionSet(it.reps, it.load, it.duration, it.done, it.record, it.at?.let(Instant::ofEpochMilli)) },
         origin = SessionOrigin.valueOf(origin), swappedFrom = swappedFrom, skipped = skipped, note = note, lastNote = lastNote,
         last = last?.let { l -> ExerciseSession(l.sessionId, LocalDate.parse(l.date), l.workoutName, l.sets.map { LoggedSet(it.reps, it.load, it.duration) }, l.note) },
+        setsChanged = setsChanged, restChanged = restChanged,
     )
 }

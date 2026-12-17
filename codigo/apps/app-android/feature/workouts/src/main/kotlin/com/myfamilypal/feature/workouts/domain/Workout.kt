@@ -123,6 +123,14 @@ object Workouts {
         return blocks.flatten()
     }
 
+    /** Takes the block at [from] to the place [to], counted in blocks: a superset moves whole (RF-SAU-TREINO-012 C01, C03). */
+    fun moveBlock(exercises: List<WorkoutExercise>, from: Int, to: Int): List<WorkoutExercise> {
+        val blocks = blocks(exercises).toMutableList()
+        if (from !in blocks.indices || to !in blocks.indices) return exercises
+        blocks.add(to, blocks.removeAt(from))
+        return blocks.flatten()
+    }
+
     fun canMove(exercises: List<WorkoutExercise>, exerciseId: String, up: Boolean): Boolean = move(exercises, exerciseId, up) != exercises
 
     /**

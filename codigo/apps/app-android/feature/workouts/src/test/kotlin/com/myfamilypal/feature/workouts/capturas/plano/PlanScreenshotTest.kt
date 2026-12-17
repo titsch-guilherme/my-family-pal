@@ -42,6 +42,10 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.LoggedSet
+import java.time.LocalDate
+import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -54,7 +58,16 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 
 /** Screen sizes of the roteiro (the same widths as comparar-design.cjs), fixed density (2x). */
 enum class PlanSize(val qualifiers: String) {
@@ -78,8 +91,13 @@ class PlanCase(
     val destination: Boolean = false,
     val prepare: (HealthWorld) -> Unit = {},
     val sizes: List<PlanSize> = listOf(PlanSize.compact),
+    val locale: Locale = Locale.forLanguageTag("pt-BR"),
+    /** The scenario the capture proves, when the name of the state does not say it. */
+    val scenario: String? = null,
+    /** What the person does on the screen before the capture (a drag), after [PlanScreen.act]. */
+    val gesture: (ComposeContentTestRule.() -> Unit)? = null,
 ) {
-    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
 
 class PlanVariant(val case: PlanCase, val size: PlanSize, val dark: Boolean) {
@@ -91,8 +109,15 @@ class PlanVariant(val case: PlanCase, val size: PlanSize, val dark: Boolean) {
 class PlanQualifiersRule(private val v: PlanVariant) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
-            RuntimeEnvironment.setQualifiers("pt-rBR-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
-            base.evaluate()
+            val before = Locale.getDefault()
+            val locale = v.case.locale
+            RuntimeEnvironment.setQualifiers("${locale.language}-r${locale.country}-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            Locale.setDefault(locale)
+            try {
+                base.evaluate()
+            } finally {
+                Locale.setDefault(before)
+            }
         }
     }
 }
@@ -143,11 +168,14 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         compose.runOnIdle { screen.act() }
-        repeat(4) {
-            compose.mainClock.advanceTimeBy(500)
-            ShadowLooper.idleMainLooper()
-        }
+        settle()
+        v.case.gesture?.let { it(compose); settle() }
         captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
+    }
+
+    private fun settle() = repeat(4) {
+        compose.mainClock.advanceTimeBy(500)
+        ShadowLooper.idleMainLooper()
     }
 
     companion object {
@@ -197,6 +225,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         val cases = listOf(
             // BibliotecaExercicios
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-TREINO-003"), "biblioteca-exercicios-lista", library(pickDay3) { rowSearch() }, sizes = all),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-ingles", library(pickDay3) { setQuery("row"); toggle("one-arm-dumbbell-row"); toggle("barbell-bent-over-row") },
+                locale = Locale.US, scenario = "C03 Busca no idioma do app"),
             PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtro", library(pickDay3) {
                 toggle("one-arm-dumbbell-row")
                 toggle(PULLOVER)
@@ -220,12 +250,40 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 val vm = ExerciseHistoryViewModel(w.exercises)
                 PlanScreen({ ExerciseHistoryRoute(MfpRoute.ExerciseHistory(PULLOVER, GUILHERME), vm) })
             }),
+            // BibliotecaExercicios · historicoMembro (DEC-642): Marina's back squat, two free sessions (26/11 and 4/12).
+            PlanCase(listOf("RF-SAU-EXERCICIO-005"), "biblioteca-exercicios-historico-membro", { w ->
+                val vm = ExerciseHistoryViewModel(w.exercises)
+                PlanScreen({ ExerciseHistoryRoute(MfpRoute.ExerciseHistory("back-squat", MARINA), vm) })
+            }, prepare = { w ->
+                w.store.history[MARINA to "back-squat"] = mutableListOf(
+                    ExerciseSession("s-marina-1", LocalDate.of(2026, 11, 26), "Treino livre", listOf(LoggedSet(8, 55.0))),
+                    ExerciseSession("s-marina-2", LocalDate.of(2026, 12, 4), "Treino livre", listOf(LoggedSet(8, 60.0))),
+                )
+            }, scenario = "C03 Histórico de outro membro"),
             // TreinosPlano
             PlanCase(listOf("RF-SAU-TREINO-010", "RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005", "RF-SAU-TREINO-006"), "treinos-plano-visao-geral", plan(), destination = true, sizes = all),
             PlanCase(listOf("RF-SAU-TREINO-011", "RF-SAU-TREINO-013"), "treinos-plano-dia", plan { openDay(2) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-012", "RF-SAU-TREINO-014"), "treinos-plano-acoes", plan { w -> openDay(2); openActions(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-011", "RF-SAU-TREINO-015"), "treinos-plano-series", plan { w -> openDay(2); editSets(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-014"), "treinos-plano-trocar", plan { w -> openDay(2); openSwap(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
+            // TreinosPlano · arrastar (DEC-642): Mesa flexora held by the row and taken up over Leg press 45°, still held.
+            PlanCase(listOf("RF-SAU-TREINO-012"), "treinos-plano-arrastar", plan { openDay(2) }, destination = true, sizes = listOf(PlanSize.compact, PlanSize.expanded), scenario = "C01 Arrastar", gesture = {
+                fun frames() = repeat(3) { mainClock.advanceTimeBy(200); ShadowLooper.idleMainLooper() }
+                val scroll = onAllNodes(hasScrollAction()).onFirst()
+                // Mesa flexora is below the fold: bring it up without animation (the clock does not run by itself here).
+                scroll.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 700f) }
+                frames()
+                val from = onNodeWithText("Mesa flexora").fetchSemanticsNode().boundsInRoot
+                val to = onNodeWithText("Leg press 45°").fetchSemanticsNode().boundsInRoot
+                println("drag from=$from to=$to")
+                onRoot().performTouchInput { down(from.center) }
+                frames()
+                onRoot().performTouchInput { repeat(6) { moveBy(Offset(0f, (to.center.y - from.center.y) / 6f), delayMillis = 50) } }
+                frames()
+                // Back to the top of the screen, as the prototype, with the finger still down.
+                scroll.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -10_000f) }
+                frames()
+            }),
             PlanCase(listOf("RF-SAU-TREINO-012"), "treinos-plano-removido", plan { w -> openDay(2); remove(exerciseId(w, LEGS1, LEG_CURL)) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiar", plan { openCopy(); chooseCopyTarget(MARINA) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiado", plan { openCopy(); chooseCopyTarget(MARINA); copy() }, destination = true),

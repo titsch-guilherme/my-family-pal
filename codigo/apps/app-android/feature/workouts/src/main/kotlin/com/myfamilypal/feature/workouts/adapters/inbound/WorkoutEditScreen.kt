@@ -91,6 +91,8 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
     fun openMenu(exerciseId: String) = edit { it.copy(menuFor = exerciseId) }
     fun closeMenu() = edit { it.copy(menuFor = null) }
     fun move(exerciseId: String, up: Boolean) = edit { s -> s.copy(exercises = Workouts.move(s.exercises, exerciseId, up) ?: s.exercises, menuFor = null) }
+    /** Dragged by the handle: the exercise, or its whole superset, to another place (RF-SAU-TREINO-012 C01). */
+    fun moveTo(from: Int, to: Int) = edit { s -> s.copy(exercises = Workouts.moveBlock(s.exercises, from, to)) }
     fun remove(exerciseId: String) = edit { s -> s.copy(exercises = Workouts.remove(s.exercises, exerciseId) ?: s.exercises, menuFor = null) }
     fun askDelete() = edit { it.copy(deleting = true) }
     fun cancelDelete() = edit { it.copy(deleting = false) }
@@ -166,10 +168,12 @@ fun WorkoutEditRoute(route: MfpRoute.WorkoutEdit, viewModel: WorkoutEditViewMode
 private fun EditBody(ui: WorkoutEditUi, vm: WorkoutEditViewModel) {
     val c = MfpTheme.colors
     MfpField(label = stringResource(R.string.workouts_workout_name), value = ui.name, onValueChange = vm::setName, kind = MfpFieldKind.Text)
+    val order = rememberDragOrder()
+    val blocks = Workouts.blocks(ui.exercises)
     Column(Modifier.semantics { contentDescription = "" }) {
-        ui.exercises.forEach { e ->
+        blocks.forEachIndexed { i, block -> Column(Modifier.dragItem(order, i, blocks.size, vm::moveTo)) { block.forEach { e ->
             Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.size(20.dp))
+                Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.dragHandle(order, i, blocks.size, vm::moveTo).size(20.dp))
                 ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
                 Column(Modifier.weight(1f)) {
                     Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -178,7 +182,7 @@ private fun EditBody(ui: WorkoutEditUi, vm: WorkoutEditViewModel) {
                 MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_exercise_actions, e.name), { vm.openMenu(e.id) })
             }
             HorizontalDivider(color = c.borderDefault)
-        }
+        } } }
     }
     Text(stringResource(R.string.workouts_estimated_duration, duration(Workouts.estimatedMinutes(ui.workout.copy(exercises = ui.exercises)))), style = bodySm(), color = c.textSecondary)
     MfpButton(stringResource(R.string.workouts_add_exercise), vm::addExercise, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add, modifier = Modifier.fillMaxWidth())

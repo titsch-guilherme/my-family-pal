@@ -72,6 +72,10 @@ object Plans {
         return plan.copy(cycle = list, lastDonePosition = last)
     }
 
+    /** The structure seen by weekday (RF-SAU-TREINO-010 C08): its first seven positions from Monday on; the member adjusts them. */
+    fun weekOf(plan: WorkoutPlan): Map<DayOfWeek, String?> =
+        DayOfWeek.entries.associateWith { if (plan.model == PlanModel.Weekly) plan.weekly[it] else plan.cycle.getOrNull(it.ordinal) }
+
     /** Copy for another member: independent, without sessions (RN-SAU-TREINO-016). */
     fun copyFor(plan: WorkoutPlan, newId: String, targetMemberId: String, workoutIds: Map<String, String>, builtBy: String?): WorkoutPlan = plan.copy(
         id = newId,

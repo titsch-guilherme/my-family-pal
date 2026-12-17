@@ -10,6 +10,9 @@ import com.myfamilypal.feature.workouts.application.session.StartResult
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
+import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -34,13 +37,17 @@ sealed interface SessionOverlay {
     data class History(val sessions: List<ExerciseSession>) : SessionOverlay
     /** Forgotten session (6 h without activity, RN-SAU-EXECUCAO-010). */
     data object Resume : SessionOverlay
+    /** "Iniciar treino" with the session of another workout in progress (RF-SAU-EXECUCAO-001 C04). */
+    data class Conflict(val open: WorkoutSession) : SessionOverlay
+    /** Rest of the exercise for the next sets of the session (RN-SAU-EXECUCAO-005). */
+    data object Rest : SessionOverlay
     /**
      * "Trocar só hoje" (suggestions with the same muscles, then "Buscar outro exercício" opens the search) or "Adicionar
      * exercício depois deste" (the search) — ExecucaoTreino `trocarNaHora` and `adicionarNaHora`.
      */
     data class Picker(val swap: Boolean, val query: String = "", val searching: Boolean = !swap) : SessionOverlay
     data class Note(val text: String) : SessionOverlay
-    /** Correct a logged set, or remove one still to do (RN-SAU-EXECUCAO-002 C07, -003 C02). */
+    /** Correct a logged set, or change one still to do (RN-SAU-EXECUCAO-002 C07). */
     data class EditSet(val exercise: Int, val set: Int, val load: String, val reps: String) : SessionOverlay
 }
 
@@ -54,6 +61,16 @@ data class SessionScreenUi(
     val catalog: ExerciseCatalog? = null,
     /** Read when the picker opens, for the order of its search. */
     val lastUsed: Map<String, Instant>? = null,
+    /** The workout is only shown, not started: no clock, nothing to log (RF-SAU-EXECUCAO-001 C05). */
+    val preview: Boolean = false,
+    /** Something was typed in the fields of the current set. */
+    val typed: Boolean = false,
+    /** The set just added is the current one: its first field takes the focus (RF-SAU-EXECUCAO-003 C01). */
+    val focusFields: Boolean = false,
+    /** Raise, keep or lower the load of the exercise on screen (RF-SAU-EXECUCAO-012). */
+    val suggestion: LoadSuggestion? = null,
+    /** "Som do fim do descanso" (RN-SAU-EXECUCAO-013). */
+    val sound: Boolean = true,
 ) {
     val session: WorkoutSession get() = context.session
 }
@@ -70,15 +87,16 @@ sealed interface SessionEffect {
     data class Replace(val route: MfpRoute) : SessionEffect
     data object Back : SessionEffect
     /** Snackbar with "Desfazer" (a removed set). */
-    data class Removed(val setNumber: Int, val undo: WorkoutSession) : SessionEffect
+    data class Removed(val setNumber: Int, val itemId: String, val set: SessionSet, val setsChanged: Boolean) : SessionEffect
     /** Ask the system for the notification permission (and activity recognition for the health foreground service). */
     data object RequestPermission : SessionEffect
 }
 
 /**
  * ExecucaoTreino (RF-SAU-EXECUCAO-001 to -006, -009, -010): the guided session of a member. Opens the member's session
- * (or starts [MfpRoute.WorkoutSession.workoutId] / a free one), keeps a 1 s tick while resting and saves every change
- * on the device.
+ * (or starts [MfpRoute.WorkoutSession.workoutId] / a free one), keeps a 1 s tick while the workout or the rest runs and
+ * saves every change on the device. With [MfpRoute.WorkoutSession.exercise] and no session of that workout, it shows the
+ * workout without starting it.
  */
 @HiltViewModel
 class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionUseCases) : ViewModel() {
@@ -95,6 +113,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     /** One change at a time, each over the session the previous one left. */
     private val changes = Mutex()
     private var reading: Job? = null
+    private var starting: Job? = null
+    private var inFront = true
 
     val ui: SessionScreenUi? get() = (_state.value as? SessionLoad.Ready)?.ui
 
@@ -105,6 +125,13 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         viewModelScope.launch {
             val memberId = route.memberId ?: sessions.viewerId()
             var session = if (memberId != null) sessions.open(memberId) else sessions.openOnDevice()
+            val workoutId = route.workoutId
+            val exercise = route.exercise
+            if (exercise != null && workoutId != null && memberId != null) {
+                if (session?.workoutId != workoutId) return@launch showPreview(memberId, workoutId, exercise)
+                // A forgotten session asks first: going to the exercise would count the hours it sat open (RF-SAU-EXECUCAO-009 C03).
+                if (!sessions.idle(session)) session = sessions.goTo(session, exercise)
+            }
             if (session == null) {
                 if (memberId == null) { _state.value = SessionLoad.Missing; return@launch }
                 session = when (val r = sessions.start(memberId, if (route.free) null else route.workoutId)) {
@@ -133,10 +160,51 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         viewModelScope.launch { show(session, overlay) }
     }
 
-    private suspend fun show(session: WorkoutSession, overlay: SessionOverlay?) {
+    private suspend fun showPreview(memberId: String, workoutId: String, exercise: Int) {
+        when (val r = sessions.preview(memberId, workoutId, exercise)) {
+            is MfpResult.Success -> show(r.value, null, preview = true)
+            is MfpResult.Failure -> _state.value = SessionLoad.Missing
+        }
+    }
+
+    /** "Iniciar treino" of the workout shown without starting: at its first exercise (RF-SAU-EXECUCAO-001 C05). */
+    fun startWorkout() {
+        val s = ui?.takeIf { it.preview }?.session ?: return
+        begin { sessions.start(s.memberId, s.workoutId) }
+    }
+
+    /** "Descartar e começar outra". */
+    fun discardAndStart() {
+        val s = ui?.takeIf { it.preview }?.session ?: return
+        begin { sessions.discardAndStart(s.memberId, s.workoutId) }
+    }
+
+    /** "Continuar a sessão": the one in progress, of another workout. */
+    fun continueOpen() {
+        val open = (ui?.overlay as? SessionOverlay.Conflict)?.open ?: return
+        viewModelScope.launch { show(open, if (sessions.idle(open)) SessionOverlay.Resume else null) }
+    }
+
+    private fun begin(start: suspend () -> MfpResult<StartResult>) {
+        if (starting?.isActive == true) return
+        starting = viewModelScope.launch {
+            when (val r = start()) {
+                is MfpResult.Success -> when (val v = r.value) {
+                    is StartResult.Started -> show(v.session, null)
+                    is StartResult.AlreadyOpen -> edit { it.copy(overlay = SessionOverlay.Conflict(v.open)) }
+                }
+                is MfpResult.Failure -> _state.value = SessionLoad.Missing
+            }
+        }
+    }
+
+    private suspend fun show(session: WorkoutSession, overlay: SessionOverlay?, preview: Boolean = false) {
         val ctx = (sessions.context(session) as? MfpResult.Success)?.value ?: run { _state.value = SessionLoad.Missing; return }
+        reading?.cancel()
         val (load, reps) = fieldsOf(session)
-        _state.value = SessionLoad.Ready(SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay))
+        _state.value = SessionLoad.Ready(
+            SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay, preview = preview, sound = sessions.alerts.soundOn()).let { it.copy(suggestion = suggestion(it)) },
+        )
         syncTicker()
         // What comes from the network arrives with the session already on screen (RN-APP-DADOS-007).
         viewModelScope.launch {
@@ -152,35 +220,63 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         if (reading?.isActive == true) return
         reading = viewModelScope.launch {
             while (true) {
-                val s = ui?.session ?: return@launch
-                val id = sessions.withoutHistory(s).firstOrNull() ?: return@launch
+                val u = ui ?: return@launch
+                val s = u.session
+                // Not started: only the exercise on screen.
+                val id = sessions.withoutHistory(s).firstOrNull { !u.preview || it == s.currentExercise?.item?.exerciseId } ?: return@launch
                 // No network: stops here, and the next change of the person tries again.
                 if (!sessions.readHistory(s, id)) return@launch
-                change { sessions.withHistory(it, id) }
+                change { if (u.preview) sessions.withPreviewHistory(it, id) else sessions.withHistory(it, id) }
             }
         }
     }
 
     /** A superset made or undone in the workout shows in the session (DEC-524). */
     private fun followWorkout() {
-        val s = ui?.session ?: return
+        val s = ui?.takeIf { !it.preview }?.session ?: return
         viewModelScope.launch {
             val workout = sessions.workoutExercises(s) ?: return@launch
             change { sessions.withSupersets(it, workout) }
         }
     }
 
+    /** The fields the person typed in a set; null where nothing was typed, so the value of the set goes on showing. */
+    private data class TypedFields(val load: String? = null, val reps: String? = null)
+
+    /** What was typed and not logged yet, by exercise and set: going to another exercise and back keeps it. */
+    private val typed = mutableMapOf<Pair<String, Int>, TypedFields>()
+
+    private fun keepTyped(change: (TypedFields) -> TypedFields) {
+        val e = ui?.session?.currentExercise ?: return
+        val key = e.item.id to (e.pendingSet ?: return)
+        typed[key] = change(typed[key] ?: TypedFields())
+    }
+
+    private fun forgetTyped(itemId: String) { typed.keys.removeAll { it.first == itemId } }
+
     private fun fieldsOf(s: WorkoutSession): Pair<String, String> {
         val e = s.currentExercise ?: return "" to ""
-        val set = e.pendingSet?.let { e.sets[it] } ?: return "" to ""
-        return (set.loadKg?.let(::plain) ?: "") to (set.reps?.toString() ?: set.durationSeconds?.toString() ?: "")
+        val kept = typed[e.item.id to (e.pendingSet ?: return "" to "")]
+        val (load, reps) = valuesOf(s)
+        return (kept?.load ?: load) to (kept?.reps ?: reps)
     }
+
+    private fun valuesOf(s: WorkoutSession): Pair<String, String> {
+        val e = s.currentExercise ?: return "" to ""
+        val pending = e.pendingSet ?: return "" to ""
+        val set = e.sets[pending]
+        return (e.shownLoad(pending)?.let(::plain) ?: "") to (set.reps?.toString() ?: set.durationSeconds?.toString() ?: "")
+    }
+
+    private fun suggestion(u: SessionScreenUi): LoadSuggestion? =
+        if (u.preview) null else sessions.loadSuggestion(u.session, u.session.current, u.context.member.dependent)
 
     private fun edit(change: (SessionScreenUi) -> SessionScreenUi) = _state.update { s -> if (s is SessionLoad.Ready) SessionLoad.Ready(change(s.ui)) else s }
 
     /** Applies a session change and refreshes the screen (the fields follow the new current set). */
-    private fun apply(overlay: SessionOverlay? = null, keepFields: Boolean = false, change: suspend (WorkoutSession) -> WorkoutSession) {
-        if (ui == null) return
+    private fun apply(overlay: SessionOverlay? = null, keepFields: Boolean = false, then: (WorkoutSession) -> Unit = {}, change: suspend (WorkoutSession) -> WorkoutSession) {
+        // The workout not started has nothing to change.
+        if (ui?.preview != false) return
         viewModelScope.launch {
             changes.withLock {
                 val next = change(ui?.session ?: return@withLock)
@@ -189,10 +285,12 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                     it.copy(
                         context = it.context.copy(session = next), now = sessions.clock.instant(), overlay = overlay,
                         load = if (keepFields) it.load else fields.first, reps = if (keepFields) it.reps else fields.second,
-                    )
+                        typed = if (keepFields) it.typed else fields != valuesOf(next), focusFields = false,
+                    ).let { n -> n.copy(suggestion = suggestion(n)) }
                 }
             }
             syncTicker()
+            ui?.session?.let(then)
             // An exercise swapped in or added, or a history that could not be read before.
             ui?.session?.let { if (sessions.withoutHistory(it).isNotEmpty()) readHistories() }
         }
@@ -209,13 +307,15 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
                 context = it.context.copy(session = next),
                 load = if (it.load != old.first) it.load else fields.first,
                 reps = if (it.reps != old.second) it.reps else fields.second,
-            )
+            ).let { n -> n.copy(suggestion = suggestion(n)) }
         }
     }
 
     /** Back in front: the notification actions may have changed the session meanwhile. */
     fun visible(visible: Boolean) {
         sessions.alerts.appVisible(visible)
+        inFront = visible
+        if (ui?.preview == true) return
         val id = ui?.session?.id ?: return
         if (!visible) return
         viewModelScope.launch {
@@ -231,15 +331,15 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     // --------------------------------------------------------------------------------------------- logging
 
-    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6)) }
-    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4)) }
+    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }.also { keepTyped { it.copy(load = ui?.load) } }
+    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }.also { keepTyped { it.copy(reps = ui?.reps) } }
 
     /**
      * "Registrar série", the keyboard send key or the row check (RN-SAU-EXECUCAO-002): logs the current set with the
      * values shown. Before the very first rest, the notification question comes first (SAU-P-20).
      */
     fun logCurrent() {
-        val u = ui ?: return
+        val u = ui?.takeIf { !it.preview } ?: return
         val e = u.session.currentExercise ?: return
         val set = e.pendingSet ?: return
         if (!sessions.alerts.permissionAsked()) {
@@ -249,13 +349,28 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         logSet(u.session.current, set)
     }
 
+    /**
+     * The keyboard was closed on the current set (RF-SAU-EXECUCAO-002 C08, C09): with something typed and every field
+     * filled it is "Registrar série"; with an empty field, nothing.
+     */
+    fun keyboardClosed() {
+        val u = ui ?: return
+        val e = u.session.currentExercise ?: return
+        if (!u.typed || u.overlay != null) return
+        if (e.item.logType == LogType.WeightReps && parse(u.load) == null) return
+        if ((u.reps.toIntOrNull() ?: 0) == 0) return
+        logCurrent()
+    }
+
     fun logSet(exercise: Int, set: Int) {
         val u = ui ?: return
         val reps = u.reps.toIntOrNull()
         val load = parse(u.load)
-        apply {
-            val typed = if (it.current == exercise) sessions.edit(it, exercise, set, if (it.exercises[exercise].item.logType.key == "duration") null else reps, load) else it
-            sessions.log(typed, exercise, set)
+        // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
+        apply(then = { if (it.allDone) openSummary() }) {
+            forgetTyped(it.exercises[exercise].item.id)
+            val filled = if (it.current == exercise) sessions.edit(it, exercise, set, reps, load) else it
+            sessions.log(filled, exercise, set)
         }
     }
 
@@ -268,12 +383,16 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         logSet(o.exercise, o.set)
     }
 
-    fun addSet() = ui?.takeIf { it.session.currentExercise != null }?.let { u -> apply(keepFields = true) { sessions.addSet(it, u.session.current) } }
+    fun addSet() {
+        val e = ui?.session?.currentExercise ?: return
+        val current = e.pendingSet == null
+        apply(keepFields = !current, then = { if (current) edit { it.copy(focusFields = true) } }) { sessions.addSet(it, it.current) }
+    }
 
     fun openSet(exercise: Int, set: Int) {
         val s = ui?.session ?: return
         val v = s.exercises[exercise].sets[set]
-        edit { it.copy(overlay = SessionOverlay.EditSet(exercise, set, v.loadKg?.let(::plain) ?: "", v.reps?.toString() ?: "")) }
+        edit { it.copy(overlay = SessionOverlay.EditSet(exercise, set, v.loadKg?.let(::plain) ?: "", (v.reps ?: v.durationSeconds)?.toString() ?: "")) }
     }
 
     fun editSetFields(load: String, reps: String) = edit { u ->
@@ -290,26 +409,53 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
-    /** Removes a set still to do, without confirmation, with "Desfazer" (RN-SAU-EXECUCAO-003). */
+    /** "Remover série": the last set still to do goes, without confirmation, with "Desfazer" (RF-SAU-EXECUCAO-003 C02). */
     fun removeSet() {
-        val o = ui?.overlay as? SessionOverlay.EditSet ?: return
-        val before = ui?.session ?: return
-        apply { sessions.removeSet(it, o.exercise, o.set) }
-        _effects.trySend(SessionEffect.Removed(o.set + 1, before))
+        val s = ui?.takeIf { !it.preview }?.session ?: return
+        val e = s.currentExercise ?: return
+        val set = e.removableSet ?: return
+        apply(keepFields = set != e.pendingSet) { sessions.removeSet(it, s.current, set) }
+        _effects.trySend(SessionEffect.Removed(set + 1, e.item.id, e.sets[set], e.setsChanged))
     }
 
-    fun undo(session: WorkoutSession) = apply { sessions.update(it) { session } }
+    fun undo(removed: SessionEffect.Removed) = apply { sessions.restoreSet(it, removed.itemId, removed.set, removed.setsChanged) }
+
+    /** "Usar" of the load suggestion: the sets still to do take the load, and the person goes on changing it (C05). */
+    fun useSuggestion() {
+        val load = ui?.suggestion?.loadKg ?: return
+        // Only the load is the suggested one: the repetitions typed stay.
+        typed.entries.filter { it.key.first == ui?.session?.currentExercise?.item?.id }.forEach { it.setValue(it.value.copy(load = null)) }
+        apply { sessions.applyLoad(it, it.current, load) }
+    }
 
     // ------------------------------------------------------------------------------------------------ rest
 
     fun plus15() = apply(keepFields = true) { sessions.adjustRest(it, 15) }
     fun minus15() = apply(keepFields = true) { sessions.adjustRest(it, -15) }
     fun skipRest() = apply(keepFields = true) { sessions.skipRest(it) }
+    fun toggleRest() = apply(keepFields = true) { sessions.toggleRest(it) }
+    /** "Usar 1:15 sempre": the next sets of the exercise rest as this one (RF-SAU-EXECUCAO-004 C10). */
+    fun keepRest() = apply(keepFields = true) { sessions.keepRest(it) }
+    /** The clock of the workout: pauses or resumes it, with the rest (RF-SAU-EXECUCAO-011). */
+    fun toggleWorkout() = apply(keepFields = true) { sessions.toggleWorkout(it) }
+
+    fun openRest() = edit { it.copy(overlay = SessionOverlay.Rest) }
+    fun changeRest(delta: Int) = apply(overlay = SessionOverlay.Rest, keepFields = true) { s ->
+        s.currentExercise?.let { sessions.setExerciseRest(s, s.current, it.item.restSeconds + delta) } ?: s
+    }
+
+    /** "Som do fim do descanso": the vibration goes on (RN-SAU-EXECUCAO-013). */
+    fun toggleSound() {
+        val on = !(ui ?: return).sound
+        sessions.alerts.setSound(on)
+        edit { it.copy(sound = on) }
+    }
 
     /** Advances the clock of the screen; plays the 3 pulses at 3 s and shows "Descanso acabou" at zero. */
     fun tick() {
         val u = ui ?: return
-        val rest = u.session.rest
+        // A paused rest makes no sound and gives no notice (RN-SAU-EXECUCAO-014).
+        val rest = u.session.rest?.takeIf { it.paused == null }
         val now = sessions.clock.instant()
         if (rest != null && rest.remainingSeconds(now) in 1..3 && countdownFor != rest.endsAt) {
             countdownFor = rest.endsAt
@@ -324,16 +470,18 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         } else edit { it.copy(now = now) }
     }
 
-    /** The 1 s ticker of the rest; tests and captures drive [tick] themselves. */
+    /** The 1 s ticker of the two clocks; tests and captures drive [tick] themselves. */
     var tickerEnabled = true
 
+    /** Outside the screen only the rest needs the count: the clock of the workout is read when the person comes back. */
+    private val ticking: Boolean get() = ui?.let { !it.preview && !it.session.paused && (inFront || it.session.rest != null) } == true
+
     private fun syncTicker() {
-        val resting = ui?.session?.rest != null
-        if (tickerEnabled && resting && ticker?.isActive != true) {
+        if (tickerEnabled && ticking && ticker?.isActive != true) {
             ticker = viewModelScope.launch {
-                while (isActive && ui?.session?.rest != null) {
+                while (isActive && ticking) {
                     delay(TICK_MS)
-                    tick()
+                    if (ticking) tick()
                 }
             }
         }
@@ -341,7 +489,39 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     // ------------------------------------------------------------------------------------- moving around
 
-    fun goTo(exercise: Int) = apply { sessions.goTo(it, exercise) }
+    /** A segment of the bar; the one after the last exercise is the summary. */
+    fun goTo(exercise: Int) {
+        val u = ui ?: return
+        val s = u.session
+        when {
+            exercise == s.exercises.size -> openSummary()
+            exercise !in s.exercises.indices -> Unit
+            u.preview -> {
+                edit { it.copy(context = it.context.copy(session = s.copy(current = exercise))) }
+                readHistories()
+            }
+            else -> apply { sessions.goTo(it, exercise) }
+        }
+    }
+
+    /** "Exercício anterior", "Próximo exercício" and the swipe (RF-SAU-EXECUCAO-005 C05). */
+    fun previousExercise() { ui?.session?.let { if (it.current > 0) goTo(it.current - 1) } }
+    fun nextExercise() { ui?.session?.let { if (it.exercises.isNotEmpty()) goTo(it.current + 1) } }
+
+    /** The main action when the exercise on screen has nothing left: the next one with a set to do. */
+    fun goToPending() {
+        val s = ui?.session ?: return
+        val pending = s.exercises.indices.filter { s.exercises[it].pendingSet != null }
+        (pending.firstOrNull { it > s.current } ?: pending.firstOrNull())?.let(::goTo)
+    }
+
+    /** The name of the exercise: its detail, over the session, which goes on (RF-SAU-EXECUCAO-005 C08). */
+    fun openDetail() {
+        val s = ui?.session ?: return
+        val e = s.currentExercise ?: return
+        _effects.trySend(SessionEffect.Navigate(MfpRoute.ExerciseDetail(e.item.exerciseId, s.memberId)))
+    }
+
     fun openMenu() = edit { it.copy(overlay = SessionOverlay.Menu) }
     fun close() = edit { it.copy(overlay = null) }
 
@@ -361,7 +541,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         _effects.trySend(SessionEffect.Navigate(MfpRoute.ExerciseHistory(e.item.exerciseId, u.session.memberId)))
     }
 
-    fun skipExercise() = ui?.let { u -> apply { sessions.skip(it, u.session.current) } }
+    fun skipExercise() {
+        val s = ui?.takeIf { !it.preview }?.session ?: return
+        // A finished exercise has nothing to skip: only the next one opens.
+        if (s.currentExercise?.finished == true) return nextExercise()
+        apply(then = { if (it.allDone) openSummary() }) { sessions.skip(it, s.current) }
+    }
+
+    fun toggleSuperset() = apply(keepFields = true) { sessions.toggleSuperset(it, it.current) }
 
     fun openPicker(swap: Boolean) {
         val u = ui ?: return
@@ -378,7 +565,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun pick(exercise: Exercise) {
         val u = ui ?: return
         val o = u.overlay as? SessionOverlay.Picker ?: return
-        if (o.swap && u.session.currentExercise != null) apply { sessions.swap(it, u.session.current, exercise) }
+        if (o.swap && u.session.currentExercise != null) apply { forgetTyped(it.exercises[u.session.current].item.id); sessions.swap(it, u.session.current, exercise) }
         else apply { s -> sessions.addAfter(s, s.current, exercise); sessions.session(s.id) ?: s }
     }
 
@@ -390,11 +577,16 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         apply(keepFields = true) { sessions.exerciseNote(it, u.session.current, o.text) }
     }
 
-    /** "Concluir treino" / "Concluir com o que foi registrado": the summary decides (incomplete, nothing logged). */
-    fun finish() {
-        val u = ui ?: return
-        close()
-        _effects.trySend(SessionEffect.Replace(MfpRoute.WorkoutSummary(u.session.id)))
+    /** "Concluir treino", the last page and "Concluir com o que foi registrado": the summary, over the session as it is. */
+    fun openSummary() {
+        if (ui?.preview != false) return
+        viewModelScope.launch {
+            changes.withLock {
+                val next = sessions.reachSummary(ui?.session ?: return@launch)
+                edit { it.copy(context = it.context.copy(session = next), overlay = null) }
+                _effects.send(SessionEffect.Replace(MfpRoute.WorkoutSummary(next.id)))
+            }
+        }
     }
 
     /** "Descartar" on the forgotten session dialog. */
@@ -409,7 +601,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     companion object {
         const val TICK_MS = 1000L
 
-        fun parse(text: String): Double? = text.replace(',', '.').toDoubleOrNull()
+        /** Two decimals, as plates and dumbbells in pounds need (RF-SAU-EXECUCAO-002 C11). */
+        fun parse(text: String): Double? = text.replace(',', '.').toDoubleOrNull()?.let { Math.round(it * 100) / 100.0 }
 
         /** 14, 12.5 (the field text; the screen shows it in the app locale). */
         fun plain(v: Double): String = if (v % 1.0 == 0.0) v.toLong().toString() else v.toString()
