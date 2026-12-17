@@ -160,10 +160,10 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
     ChipRow(stringResource(R.string.exercises_filter_muscle_label)) {
-        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }) }
+        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, suggestion = false, onClick = { vm.selectMuscle(chip) }) }
     }
     ChipRow(stringResource(R.string.exercises_filter_equipment_label)) {
-        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }) }
+        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, suggestion = false, onClick = { vm.toggleEquipment(chip) }) }
     }
     val rows = s.rows
     if (rows.isEmpty()) {
@@ -631,7 +631,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             // bl-chips: one scrolling line in `compact`, wrapping from `medium` (r11).
             ChipRow(stringResource(R.string.exercises_primary_muscle)) {
                 val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + f.primaries).distinct()
-                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }) }
+                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, suggestion = false, onClick = { viewModel.selectMuscle(m) }) }
                 if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
             }
         }

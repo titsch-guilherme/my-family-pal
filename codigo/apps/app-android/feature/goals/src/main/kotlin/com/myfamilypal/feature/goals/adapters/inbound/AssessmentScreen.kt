@@ -257,7 +257,7 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     (AssessmentViewModel.CUSTOM_SHORTLIST + form.customIds.filterNot { it in AssessmentViewModel.CUSTOM_SHORTLIST }).forEach { id ->
-                        MfpChip(measureName(id), selected = id in form.customIds, onClick = { vm.toggleCustom(id) })
+                        MfpChip(measureName(id), selected = id in form.customIds, suggestion = false, onClick = { vm.toggleCustom(id) })
                     }
                 }
                 if (!form.pickerOpen) {
