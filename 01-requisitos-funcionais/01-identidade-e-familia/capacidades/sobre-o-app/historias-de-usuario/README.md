@@ -281,5 +281,5 @@ Cenário: Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)
 | C02 Abrir uma resposta | — | and, ios, web | and, ios, web | and, ios, web | — |
 | C03 Só o que existe na versão | and, ios, web | — | — | — | — |
 | C04 Idioma e sem conexão | — | and, ios, web | — | — | — |
-| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | — | — | and, ios, web | web | nos celulares, volta ao E2E quando o Assistente for lançado em dev |
+| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | — | web | and, ios, web | — | volta ao E2E quando o Assistente for lançado em dev |
 

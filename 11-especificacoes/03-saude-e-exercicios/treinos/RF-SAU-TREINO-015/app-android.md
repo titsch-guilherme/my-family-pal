@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 52607fea6b9c1924
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-015 · app-android — Descanso por exercício e duração estimada do treino
@@ -261,5 +261,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878); Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (fa09d1d5→c92f9293) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878); Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` (fa09d1d5→c92f9293) |

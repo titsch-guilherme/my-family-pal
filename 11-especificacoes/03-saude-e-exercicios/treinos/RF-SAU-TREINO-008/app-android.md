@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 0d5093affcf37643
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-008 · app-android — Gerenciar os treinos de um dependente
@@ -260,5 +260,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Não responsável` (removido); Cenário `Quem não é responsável` (novo) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |

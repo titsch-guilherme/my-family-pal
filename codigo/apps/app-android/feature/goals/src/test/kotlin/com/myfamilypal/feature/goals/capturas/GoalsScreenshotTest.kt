@@ -62,6 +62,11 @@ enum class Tamanho(val qualifiers: String) {
 class Mundo(val state: FakeState) {
     val gateway = FakeHealthGateway(state)
     val useCases = HealthUseCases(gateway) { state.today }
+
+    init {
+        // The member chosen in a section of Saúde is shared by the screens (RN-APP-NAV-008): each capture starts without one.
+        MfpDestinationMember.select(null)
+    }
 }
 
 /**

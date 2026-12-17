@@ -17,6 +17,13 @@ import Testing
         #expect(found.contains { $0.id == "fam-inverted-row" && $0.isFamily })
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação")
+    func searchWithTypo() async throws {
+        let w = await World()
+        let found = try await w.uc.search("agachameto", filter: .init(), language: .ptBR, memberId: World.g)
+        #expect(found.prefix(3).contains { $0.id == "back-squat" }, "\(found.prefix(3).map(\.id))")
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento")
     func filterByMuscleAndEquipment() async throws {
         let w = await World()
