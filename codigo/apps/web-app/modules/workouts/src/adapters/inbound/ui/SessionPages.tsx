@@ -54,7 +54,7 @@ import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '
 import { MAX_REST_SECONDS, adjustRest, keepRest, restToKeep, setExerciseRest } from '../../../domain/session-rest.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
-import { ICON, Icon, artOf } from './session-icons.tsx';
+import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
@@ -1020,7 +1020,7 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
               as="button"
               leading={
                 <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
-                  <Icon d={artOf(c.exercise.equipment, c.exercise.logType)} />
+                  <Icon d={listArtOf(c.exercise.equipment)} />
                 </span>
               }
               title={c.exercise.exerciseName}

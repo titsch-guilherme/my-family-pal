@@ -12,11 +12,8 @@ import Testing
         #expect(!list.contains { $0.id == "leg-press-45" })
         let ids = list.map(\.id)
         for id in ["goblet-squat", "walking-lunge", "fam-box-step-up"] { #expect(ids.contains(id)) }
-        // Ordem da RN: mais músculos principais em comum, depois o mesmo equipamento, depois o nome.
-        // O catálogo gerado (ADR-0074) tem outros com os mesmos músculos (ex.: terra sumô) entre estes.
-        let known = ["goblet-squat", "back-squat", "walking-lunge", "fam-box-step-up"]
-        #expect(ids.filter(known.contains) == known, "\(ids)")
-        #expect(ids.first == "goblet-squat")
+        // Ordem da RN: os curados com os mesmos músculos principais vêm antes; o personalizado não é curado.
+        #expect(Array(ids.prefix(3)) == ["back-squat", "walking-lunge", "goblet-squat"], "\(ids.prefix(6))")
         let counts = list.prefix { !Set($0.primary).isDisjoint(with: [.quadriceps, .glutes]) }
             .map { Set($0.primary).intersection([.quadriceps, .glutes]).count }
         #expect(counts == counts.sorted(by: >))
@@ -36,14 +33,16 @@ import Testing
         #expect(lunge.restSeconds == 90)
     }
 
-    @Test("[RF-SAU-TREINO-014] Ordem literal da RN e exclusão do que o treino já tem (decisão 2 da r11)")
+    @Test("[RF-SAU-TREINO-014] Ordem da RN e exclusão do que o treino já tem")
     func literalOrder() async throws {
         let w = await World()
         let pull = Set(await w.workout("w-pull1").items.map(\.exercise.id))
-        // The catalog generated from the free-exercise-db (ADR-0074) has many more candidates, so the literal order of
-        // the RN is checked as a rule: more primary muscles in common first, then the same equipment.
+        // The catalog generated from the free-exercise-db (ADR-0074) has many more candidates, so the order of the RN
+        // is checked as a rule; the reference swaps are in ExerciseRelevanceTests.
         func key(_ e: Exercise, _ source: Exercise) -> [Int] {
-            [-e.primary.filter { source.primary.contains($0) }.count, e.equipment == source.equipment ? 0 : 1]
+            let shared = e.primary.filter { source.primary.contains($0) }.count
+            return [-shared, e.primary.count - shared, e.curated == true ? 0 : 1, e.equipment == source.equipment ? 0 : 1,
+                    -e.secondary.filter { source.secondary.contains($0) }.count]
         }
         for sourceId in ["barbell-bent-over-row", "dumbbell-pullover"] {
             let source = ex(sourceId)

@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 1980da2c4fcf4181
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-003 · servico-saude — Ajustar séries durante a sessão
@@ -104,6 +104,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (ca331648→f1697900) |
 | 2026-12-12 | status a fazer → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Acrescentar série` (75de4a33→c787bc0e); Cenário `Remover série` (c39138a6→da8c9b0f); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→1dff4c5f) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (1dff4c5f→fb45a089) |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Acrescentar série` (75de4a33→c787bc0e); Cenário `Remover série` (c39138a6→da8c9b0f); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089) |

@@ -109,7 +109,11 @@ export function LibraryPage() {
   // Swapping without a search shows the suggestions: the exercises sharing a primary muscle, in the order of
   // RN-SAU-TREINO-014 (the search already sorts them), at most five.
   const suggestions = ctx.swap && !text && source.data ? filtered.filter((e) => sharedPrimaryMuscles(e, source.data) > 0).slice(0, RECENT_COUNT) : null;
-  const shown = recent.length ? recent : (suggestions ?? filtered);
+  // In the order they were chosen; one chosen by a prototype state comes from the list on screen.
+  const chosen = picked.map((id) => pickedOnes.find((e) => e.exerciseId === id) ?? (search.data ?? []).find((e) => e.exerciseId === id)).filter((e): e is ExerciseSummary => !!e);
+  // Adding: the chosen ones stay on top, as in the prototype, Android and iOS, even when the search no longer finds them.
+  const listed = recent.length ? recent : (suggestions ?? filtered);
+  const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh = household.data;
@@ -126,8 +130,6 @@ export function LibraryPage() {
     setPicked((p) => (p.includes(e.exerciseId) ? p.filter((x) => x !== e.exerciseId) : [...p, e.exerciseId]));
     setPickedOnes((p) => (p.some((x) => x.exerciseId === e.exerciseId) ? p.filter((x) => x.exerciseId !== e.exerciseId) : [...p, e]));
   };
-  // In the order they were chosen; one chosen by a prototype state comes from the list on screen.
-  const chosen = picked.map((id) => pickedOnes.find((e) => e.exerciseId === id) ?? (search.data ?? []).find((e) => e.exerciseId === id)).filter((e): e is ExerciseSummary => !!e);
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
