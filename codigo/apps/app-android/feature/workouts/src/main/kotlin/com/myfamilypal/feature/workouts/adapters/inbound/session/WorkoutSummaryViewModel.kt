@@ -10,6 +10,7 @@ import com.myfamilypal.feature.workouts.application.session.SessionContext
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.SessionChanges
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSummary
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
@@ -38,9 +39,16 @@ data class SummaryUi(
     val busy: Boolean = false,
     val saved: SavedOutcome? = null,
     val showAll: Boolean = false,
+    /** The set being corrected under its table (RF-SAU-EXECUCAO-007 C06). */
+    val editing: SummaryEdit? = null,
+    /** A load of today is not the target of the workout: "Usar as cargas de hoje como alvo" has something to take. */
+    val loadsDiffer: Boolean = false,
 ) {
     val session: WorkoutSession get() = context.session
+    val changes: SessionChanges get() = SessionChanges.of(session)
 }
+
+data class SummaryEdit(val exercise: Int, val set: Int, val load: String, val reps: String)
 
 sealed interface SummaryLoad {
     data object Loading : SummaryLoad
@@ -94,11 +102,10 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
     private suspend fun show(s: WorkoutSession, dialog: SummaryDialog? = null) {
         val ctx = (sessions.context(s) as? MfpResult.Success)?.value ?: run { _state.value = SummaryLoad.Missing; return }
         val summary = SessionRules.summary(s, sessions.clock.instant())
-        // Sets still to do: "Concluir com 18 de 24 séries?" before the summary (RN-SAU-EXECUCAO-008).
-        val ask = dialog ?: if (summary.canSave && !summary.complete) SummaryDialog.Incomplete else null
         _state.value = SummaryLoad.Ready(
-            SummaryUi(ctx, summary, LocalDate.ofInstant(s.startedAt, sessions.clock.zone), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = ask),
+            SummaryUi(ctx, summary, LocalDate.ofInstant(s.startedAt, sessions.clock.zone), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = dialog),
         )
+        viewModelScope.launch { readLoads() }
         // The day of the plan and the catalog arrive with the summary already on screen (RN-APP-DADOS-007).
         viewModelScope.launch {
             val plan = sessions.planPosition(s.memberId)
@@ -108,6 +115,11 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
             val catalog = sessions.catalog()
             edit { it.copy(catalog = catalog) }
         }
+    }
+
+    private suspend fun readLoads() {
+        val differ = sessions.loadsDiffer(ui?.session ?: return)
+        edit { it.copy(loadsDiffer = differ) }
     }
 
     private fun edit(change: (SummaryUi) -> SummaryUi) = _state.update { s -> if (s is SummaryLoad.Ready) SummaryLoad.Ready(change(s.ui)) else s }
@@ -128,20 +140,63 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
     fun closeDialog() = edit { it.copy(dialog = null) }
     fun askDiscard() = edit { it.copy(dialog = SummaryDialog.Discard) }
 
-    /** "Voltar ao treino". */
-    fun backToWorkout() {
+    // ------------------------------------------------------------------------------- correcting a set here
+
+    fun editSet(exercise: Int, set: Int) {
         val u = ui ?: return
+        if (u.busy || u.saved != null) return
+        val v = u.session.exercises[exercise].sets[set]
+        val same = u.editing?.exercise == exercise && u.editing.set == set
+        edit { it.copy(editing = if (same) null else SummaryEdit(exercise, set, v.loadKg?.let(WorkoutSessionViewModel::plain).orEmpty(), (v.reps ?: v.durationSeconds)?.toString().orEmpty())) }
+    }
+
+    fun editFields(load: String, reps: String) = edit { u ->
+        u.copy(editing = u.editing?.copy(load = load.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), reps = reps.filter(Char::isDigit).take(4)))
+    }
+
+    /** "Pronto": volume, records and 1RM follow from the corrected set. */
+    fun saveEdit() {
+        val u = ui ?: return
+        val e = u.editing ?: return
+        val reps = e.reps.toIntOrNull()?.takeIf { it > 0 } ?: return
+        val load = WorkoutSessionViewModel.parse(e.load)
+        if (load == null && u.session.exercises[e.exercise].sets[e.set].loadKg != null) return
+        viewModelScope.launch {
+            val next = sessions.correctInSummary(u.session, e.exercise, e.set, reps, load)
+            edit { it.copy(context = it.context.copy(session = next), summary = SessionRules.summary(next, sessions.clock.instant()), editing = null) }
+            readLoads()
+        }
+    }
+
+    /** "Voltar ao treino", the swipe to the right and "voltar": the last exercise, with what was written here kept. */
+    fun backToWorkout() = toExercise(null)
+
+    /** A segment of the bar: the session at that exercise. */
+    fun toExercise(exercise: Int?) {
+        val u = ui ?: return
+        if (u.busy || u.saved != null) return
         closeDialog()
-        _effects.trySend(SummaryEffect.Replace(MfpRoute.WorkoutSession(workoutId = u.session.workoutId, memberId = u.session.memberId, free = u.session.free)))
+        viewModelScope.launch {
+            if (u.note != u.session.note.orEmpty()) sessions.sessionNote(u.session, u.note)
+            _effects.send(SummaryEffect.Replace(MfpRoute.WorkoutSession(workoutId = u.session.workoutId, memberId = u.session.memberId, free = u.session.free, exercise = exercise)))
+        }
+    }
+
+    /** "Salvar treino": with sets still to do, "Concluir com 18 de 21 séries?" comes first (RF-SAU-EXECUCAO-007 C03). */
+    fun askSave() {
+        val u = ui ?: return
+        if (u.summary.canSave && !u.summary.complete) edit { it.copy(dialog = SummaryDialog.Incomplete) } else save()
     }
 
     fun save() {
         val u = ui ?: return
         if (!u.summary.canSave || u.busy || u.saved != null) return
-        edit { it.copy(busy = true) }
+        edit { it.copy(busy = true, dialog = null, editing = null) }
         viewModelScope.launch {
             val noted = if (u.note != u.session.note.orEmpty()) sessions.sessionNote(u.session, u.note) else u.session
-            when (val r = sessions.save(noted, u.options)) {
+            // Only what the screen offers: a correction may have taken the difference away.
+            val options = u.options.copy(updateWorkout = u.options.updateWorkout && u.changes.any, useTodayLoads = u.options.useTodayLoads && u.loadsDiffer)
+            when (val r = sessions.save(noted, options)) {
                 is MfpResult.Success -> {
                     edit { it.copy(busy = false, saved = r.value) }
                     _effects.send(SummaryEffect.Saved(r.value))

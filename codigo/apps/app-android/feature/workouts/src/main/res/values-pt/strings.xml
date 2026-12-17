@@ -353,6 +353,7 @@
     <string name="session_suggest_keep">Sugestão: manter %1$s</string>
     <string name="session_suggest_lower">Sugestão: diminuir para %1$s</string>
     <string name="session_suggest_raise_why">Você fez todas as séries com %1$s nos 3 últimos treinos. Não substitui um profissional de educação física.</string>
+    <string name="session_suggest_keep_new_load_why">Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.</string>
     <string name="session_suggest_keep_why">Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.</string>
     <string name="session_suggest_lower_why">Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.</string>
     <string name="session_use_suggestion">Usar</string>

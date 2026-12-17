@@ -102,8 +102,11 @@ sealed interface MfpRoute : NavKey {
     /** Editar treino (RF-SAU-TREINO-004/-005): nome, exercícios e excluir. */
     @Serializable data class WorkoutEdit(val workoutId: String) : MfpRoute
 
-    /** Execução guiada (RF-SAU-EXECUCAO-*): `workoutId` nulo = treino livre ou a sessão aberta. */
-    @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false) : MfpRoute
+    /**
+     * Execução guiada (RF-SAU-EXECUCAO-*): `workoutId` nulo = treino livre ou a sessão aberta. Com `exercise` (posição no
+     * treino, a partir de 0): o exercício tocado no treino, na sessão em andamento dele ou, sem ela, parado, sem iniciar.
+     */
+    @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false, val exercise: Int? = null) : MfpRoute
     @Serializable data class WorkoutSummary(val sessionId: String) : MfpRoute
 
     /** Objetivos e medidas de outro membro, criar objetivo, andamento e avaliação corporal (RF-SAU-OBJETIVO-*, -PROGRESSO-*). */

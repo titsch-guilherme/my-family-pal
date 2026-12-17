@@ -126,9 +126,10 @@ class HttpSessionArchive(
         fun body(familyId: String, s: CompletedSession): JsonObject = withFamily(familyId, body(s))
 
         /**
-         * The FinishWorkoutSession body of a finished session, without the family: every exercise, only the sets that
-         * were done, each with its own position and the instant it was logged (cr01 SAU-001, SAU-010), and the options
-         * of the summary (cr01 SAU-005).
+         * The FinishWorkoutSession body of a finished session, without the family: every exercise with every set in its
+         * position; the ones done carry the instant they were logged (cr01 SAU-001, SAU-010). The ones still to do go
+         * without it, so "Atualizar o treino" does not take them out of the workout (DIV-159). And the options of the
+         * summary (cr01 SAU-005).
          */
         fun body(s: CompletedSession): JsonObject {
             val finished = s.finishedAt ?: s.date.atTime(12, 0).toInstant(ZoneOffset.UTC)
@@ -140,6 +141,7 @@ class HttpSessionArchive(
                 put("workoutId", s.workoutId?.let(::JsonPrimitive) ?: kotlinx.serialization.json.JsonNull)
                 put("startedAt", instant(started))
                 put("finishedAt", instant(finished))
+                if (s.pausedSeconds > 0) put("pausedSeconds", s.pausedSeconds)
                 put(
                     "exercises",
                     JsonArray(
@@ -150,15 +152,14 @@ class HttpSessionArchive(
                                 put(
                                     "sets",
                                     JsonArray(
-                                        e.sets.take(20).mapIndexedNotNull { index, set ->
-                                            if (!set.done) return@mapIndexedNotNull null
+                                        e.sets.take(20).mapIndexed { index, set ->
                                             buildJsonObject {
                                                 put("setIndex", index)
                                                 set.reps?.takeIf { it > 0 }?.let { put("reps", it) }
                                                 set.durationSeconds?.takeIf { it > 0 }?.let { put("durationSeconds", it) }
                                                 set.loadKg?.let { put("loadKg", JsonPrimitive(HttpHealthStore.load(it))) }
                                                 // Sets logged before this field existed count at the end of the session.
-                                                put("completedAt", instant((set.completedAt ?: finished).coerceIn(started, finished)))
+                                                if (set.done) put("completedAt", instant((set.completedAt ?: finished).coerceIn(started, finished)))
                                             }
                                         },
                                     ),

@@ -72,7 +72,7 @@ internal fun kg(value: Double): String = "${number(value)} $KG"
 @Composable
 internal fun number(value: Double): String = number(value, appLocale())
 
-internal fun number(value: Double, locale: Locale): String = NumberFormat.getInstance(locale).apply { maximumFractionDigits = 1 }.format(value)
+internal fun number(value: Double, locale: Locale): String = NumberFormat.getInstance(locale).apply { maximumFractionDigits = 2 }.format(value)
 
 internal const val KG = "kg"
 

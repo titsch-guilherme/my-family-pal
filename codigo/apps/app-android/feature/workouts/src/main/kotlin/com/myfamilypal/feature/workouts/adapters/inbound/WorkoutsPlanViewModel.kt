@@ -317,6 +317,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         }
     }
 
+    /** An exercise of the day tapped: its page in the session in progress, or the workout not started yet (RF-SAU-EXECUCAO-001 C05, C06). */
+    fun openExercise(exerciseId: String) {
+        val s = ui ?: return
+        val day = s.day ?: return
+        val index = day.exercises.indexOfFirst { it.id == exerciseId }.takeIf { it >= 0 } ?: return
+        effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = day.id, memberId = s.overview.member.id, exercise = index)))
+    }
+
     fun discardAndStart() {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.Conflict ?: return

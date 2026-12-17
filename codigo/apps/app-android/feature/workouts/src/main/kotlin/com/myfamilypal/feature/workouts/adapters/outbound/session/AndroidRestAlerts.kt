@@ -55,14 +55,16 @@ data class OngoingSession(
     val setTotal: Int,
     val restEndsAt: Instant?,
     val restTotalSeconds: Int,
+    /** Paused by the person: no count and no end of the rest (RN-SAU-EXECUCAO-014). */
+    val paused: Boolean = false,
 )
 
 /**
  * The session outside the screen on Android (RN-SAU-EXECUCAO-004/-005/-013, ADR-0039): a WorkManager worker promoted to
  * a `health` foreground service shows the persistent notification ("Treino em andamento" channel, silent) with the
  * system countdown and "Pular descanso" / "+15 s"; 3 s before the end it posts the "Descanso do treino" notification
- * with `rest-countdown.wav`. With the app in front the sound plays in the app, on the alert channel (the music is ducked,
- * not stopped). Without ACTIVITY_RECOGNITION there is no foreground service: the worker only posts the notifications.
+ * and plays `rest-countdown.wav`. With the app in front the sound plays in the app. Always at the media volume, over the
+ * music (ducked, not stopped), unless the person turned it off. Without ACTIVITY_RECOGNITION there is no foreground service: the worker only posts the notifications.
  */
 class AndroidRestAlerts(private val context: Context) : RestAlerts {
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -80,6 +82,15 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         ongoing.value = ongoing.value?.copy(restEndsAt = null)
     }
 
+    override fun paused(session: WorkoutSession) {
+        val rest = session.rest
+        if (rest == null) ongoing.value = ongoing.value?.copy(paused = session.paused)
+        else if (session.paused) ongoing.value = of(session, rest) else restStarted(session, rest)
+    }
+
+    override fun soundOn() = soundOn(context)
+    override fun setSound(on: Boolean) = prefs.edit().putBoolean(KEY_SOUND, on).apply()
+
     override fun appVisible(visible: Boolean) {
         inApp.value = visible
         // Back in the app, the panel "Descanso acabou" says what the notification said.
@@ -87,8 +98,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     }
 
     override fun countdown() {
-        if (!inApp.value) return
-        play(context)
+        if (inApp.value && soundOn()) play(context)
     }
 
     override fun restFinished() {
@@ -108,9 +118,13 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     companion object {
         const val PREFS = "health.session"
         const val KEY_ASKED = "notification_permission_asked"
+        const val KEY_SOUND = "rest_sound"
         const val WORK = "workout-session"
         const val CHANNEL_ONGOING = "workout_ongoing"
-        const val CHANNEL_REST = "workout_rest"
+        /** Vibrates and shows the end of the rest. Silent: the sound plays by itself, so the person can turn it off. */
+        const val CHANNEL_REST = "workout_rest_2"
+        /** The channel of older builds, with a sound that followed the ringer. */
+        private const val OLD_CHANNEL_REST = "workout_rest"
         const val ONGOING_ID = 3101
         const val REST_ID = 3102
         const val ACTION_SKIP = "com.myfamilypal.workouts.SKIP_REST"
@@ -125,16 +139,19 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             val index = rest?.exerciseIndex ?: s.current
             val e = s.exercises.getOrNull(index)
             val set = (rest?.setIndex ?: e?.pendingSet ?: 0) + 1
-            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt, rest?.totalSeconds ?: 0)
+            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt?.takeIf { rest.paused == null }, rest?.totalSeconds ?: 0, paused = s.paused || rest?.paused != null)
         }
+
+        fun soundOn(context: Context): Boolean = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SOUND, true)
 
         fun channels(context: Context) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
             val nm = context.getSystemService(NotificationManager::class.java)
+            nm.deleteNotificationChannel(OLD_CHANNEL_REST)
             nm.createNotificationChannel(NotificationChannel(CHANNEL_ONGOING, context.getString(R.string.session_channel_ongoing), NotificationManager.IMPORTANCE_LOW).apply { setSound(null, null) })
             nm.createNotificationChannel(
                 NotificationChannel(CHANNEL_REST, context.getString(R.string.session_channel_rest), NotificationManager.IMPORTANCE_HIGH).apply {
-                    setSound(sound(context), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                    setSound(null, null)
                     enableVibration(true)
                 },
             )
@@ -142,10 +159,13 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
 
         private fun sound(context: Context): Uri = Uri.parse("android.resource://${context.packageName}/${R.raw.rest_countdown}")
 
-        /** rest-countdown.wav on the alert channel, with transient ducking focus (the music keeps playing). */
+        /**
+         * rest-countdown.wav at the media volume, so it plays with the device in silent mode too (RN-SAU-EXECUCAO-013),
+         * with transient ducking focus: the music keeps playing.
+         */
         fun play(context: Context) {
             val am = context.getSystemService(AudioManager::class.java) ?: return
-            val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+            val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
             val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
             am.requestAudioFocus(focus)
             runCatching {
@@ -207,13 +227,15 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
                     if (o.restTotalSeconds > 0) setProgress(o.restTotalSeconds, left.coerceAtMost(o.restTotalSeconds), false)
                     addAction(0, context.getString(R.string.session_skip_rest), action(context, ACTION_SKIP, o.memberId, 1))
                     addAction(0, context.getString(R.string.session_plus_seconds, 15), action(context, ACTION_PLUS, o.memberId, 2))
+                } else if (o.paused) {
+                    setContentText(context.getString(R.string.health_join_dot, context.getString(R.string.session_paused), o.workoutName))
                 } else {
                     setContentText(o.workoutName)
                 }
             }
             .build()
 
-        /** "Descanso acabou: série 3 de Pullover com halter", with the sound and vibration of its channel. */
+        /** "Descanso acabou: série 3 de Pullover com halter", with the vibration of its channel. */
         fun restDoneNotification(context: Context, o: OngoingSession) = NotificationCompat.Builder(context, CHANNEL_REST)
             .setSmallIcon(R.drawable.ic_stat_workout)
             .setContentTitle(context.applicationInfo.loadLabel(context.packageManager))
@@ -258,7 +280,10 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
                 val end = o.restEndsAt
                 if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
                     alertedFor = end
-                    if (!AndroidRestAlerts.inApp.value && AndroidRestAlerts.canNotify(ctx)) nm.notify(AndroidRestAlerts.REST_ID, AndroidRestAlerts.restDoneNotification(ctx, o))
+                    if (!AndroidRestAlerts.inApp.value && AndroidRestAlerts.canNotify(ctx)) {
+                        nm.notify(AndroidRestAlerts.REST_ID, AndroidRestAlerts.restDoneNotification(ctx, o))
+                        if (AndroidRestAlerts.soundOn(ctx)) AndroidRestAlerts.play(ctx)
+                    }
                 }
                 delay(1000)
             }

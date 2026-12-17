@@ -353,6 +353,7 @@
     <string name="session_suggest_keep">Suggestion: stay at %1$s</string>
     <string name="session_suggest_lower">Suggestion: go down to %1$s</string>
     <string name="session_suggest_raise_why">You completed every set at %1$s in your last 3 workouts. This doesn’t replace a fitness professional.</string>
+    <string name="session_suggest_keep_new_load_why">Go up after 3 workouts with every set at this weight. This doesn’t replace a fitness professional.</string>
     <string name="session_suggest_keep_why">Not every set reached the target reps yet. This doesn’t replace a fitness professional.</string>
     <string name="session_suggest_lower_why">Half or more of your sets fell short in your last 2 workouts. This doesn’t replace a fitness professional.</string>
     <string name="session_use_suggestion">Use</string>

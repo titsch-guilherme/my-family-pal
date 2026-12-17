@@ -19156,6 +19156,7 @@
       "en-US": "Go up after 3 workouts with every set at this weight. This doesn’t replace a fitness professional.",
       "pt-BR": "Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
