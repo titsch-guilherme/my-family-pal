@@ -15,28 +15,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -69,6 +64,7 @@ import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCard
 import com.myfamilypal.core.designsystem.components.MfpCardTitle
+import com.myfamilypal.core.designsystem.components.MfpCheckboxMark
 import com.myfamilypal.core.designsystem.components.MfpChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpDividedList
@@ -194,8 +190,8 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
                 trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
-                        if (s.mode == LibraryMode.Pick) SmallCheck(e.id in s.selected, stringResource(R.string.exercises_select, e.name)) { vm.toggle(e.id) }
-                        if (s.mode == LibraryMode.Swap) SmallRadio(e.id == s.swapChoice, e.name) { vm.open(e) }
+                        if (s.mode == LibraryMode.Pick) MfpCheckboxMark(e.id in s.selected, stringResource(R.string.exercises_select, e.name), { vm.toggle(e.id) })
+                        if (s.mode == LibraryMode.Swap) MfpCheckboxMark(e.id == s.swapChoice, e.name, { vm.open(e) }, radio = true)
                     }
                 }) else null,
             )
@@ -238,37 +234,6 @@ internal fun ChipRow(label: String, content: @Composable () -> Unit) {
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 2.dp).semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) { content() }
-}
-
-/** bl-check: native 22 dp checkbox in the primary colour. */
-@Composable
-internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
-    val c = MfpTheme.colors
-    val shape = RoundedCornerShape(3.dp)
-    // 22 dp with a 44 dp touch area around it. As in the radio, the native margin (4 dp left, 3 dp elsewhere) is part of
-    // its footprint in the row.
-    Box(Modifier.padding(start = 4.dp, end = 3.dp, top = 3.dp, bottom = 3.dp).size(22.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.requiredSize(44.dp).toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle() }).semantics { contentDescription = label })
-        Box(
-            Modifier.size(22.dp).background(if (checked) c.actionPrimaryBg else c.bgSurface, shape).border(if (checked) 0.dp else 1.5.dp, c.borderControl, shape),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (checked) Icon(MfpGlyphs.Check, contentDescription = null, tint = c.actionPrimaryFg, modifier = Modifier.size(16.dp))
-        }
-    }
-}
-
-/** Single choice of the swap list (DIV-028): a 22 dp radio with a 44 dp touch area. */
-@Composable
-internal fun SmallRadio(selected: Boolean, label: String, onSelect: () -> Unit) {
-    val c = MfpTheme.colors
-    // The native radio's margin (3 dp top and right, 5 dp left) is part of its footprint in the row.
-    Box(Modifier.padding(start = 5.dp, end = 3.dp, top = 3.dp).size(22.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.requiredSize(44.dp).selectable(selected, role = Role.RadioButton, onClick = onSelect).semantics { contentDescription = label })
-        Box(Modifier.size(22.dp).border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderControl, CircleShape), contentAlignment = Alignment.Center) {
-            if (selected) Box(Modifier.size(12.dp).background(c.actionPrimaryBg, CircleShape))
-        }
-    }
 }
 
 /** Search Field with the leading magnifier and a visually hidden label (mfp-field--leading). */

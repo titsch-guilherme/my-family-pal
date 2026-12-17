@@ -1,5 +1,6 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.graphics.Shape
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
@@ -217,11 +218,28 @@ fun MfpCheckboxCard(
     }
 }
 
+/**
+ * The Checkbox without its text, for a row whose content already says what is chosen: `label` is read aloud and the
+ * touch area is 44 dp. `radio` makes it one choice of a group, drawn round: selecting it never unselects.
+ */
+@Composable
+fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false) {
+    Box(
+        modifier
+            .size(44.dp)
+            .then(
+                if (radio) Modifier.selectable(checked, role = Role.RadioButton, onClick = { onCheckedChange(true) })
+                else Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+            )
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { MfpCheckboxBox(checked, enabled = true, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
+}
+
 /** mfp-checkbox__box: 24 dp, 2 dp `border-control` border, radius 7, `bg-surface`; checked fills with the primary action. */
 @Composable
-private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = false) {
+private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = false, shape: Shape = RoundedCornerShape(7.dp)) {
     val c = MfpTheme.colors
-    val shape = RoundedCornerShape(7.dp)
     val fill = when {
         !enabled -> c.bgSubtle
         checked -> if (error) c.dangerFg else c.actionPrimaryBg
