@@ -22,7 +22,7 @@ const goal = (page, name) => main(page).getByRole('link', { name });
 // (DEC-372): what a command changed is on screen within that window.
 const SETTLED = { timeout: 20_000 };
 
-test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
+test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006][RF-SAU-TREINO-007] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -198,6 +198,8 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
     await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ })).toContainText('2 exercícios');
     await expect(dayExercises(page).nth(1)).toContainText('Remada curvada com barra');
+    // The loads of the session stay in the session.
+    await expect(dayExercises(page).nth(0)).not.toContainText('65');
   });
 
   await test.step('objetivos e medidas começam vazios', async () => {

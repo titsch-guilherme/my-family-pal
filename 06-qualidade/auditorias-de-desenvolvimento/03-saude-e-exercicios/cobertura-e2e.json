@@ -2966,7 +2966,8 @@
       "cenario": "C02",
       "titulo": "Sessão com ajustes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-TREINO-007",
