@@ -5,6 +5,7 @@
 
 import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, ListItemIcon, Screen, SegmentedControl, Sheet, iconButtonClass, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
+import { retryLateMember } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -92,9 +93,9 @@ export function PlanPage() {
   const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent') : undefined;
   const member = useMember(hh, params.get('member') ? undefined : protoMember);
   const memberId = member?.memberId ?? '';
-  const overview = useQuery({ queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
+  const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
-  const ongoing = useQuery({ queryKey: [...keys.plan(memberId), 'session'], queryFn: ({ signal }) => sessions.getActiveSession(memberId, { signal }), enabled: !!member && askSession });
+  const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getActiveSession(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[]; readonly since: string } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
@@ -190,7 +191,7 @@ export function PlanPage() {
     if (proto === 'sessaoAberta' && ongoing.data) setOverlay({ kind: 'conflict' });
   }, [proto, ongoing.data]);
 
-  if (!hh || !member) return <LoadState error={household.error} />;
+  if (!hh || !member) return <LoadState of={[household]} />;
   const keep = memberParam(hh, member);
   const here = (p: Record<string, string>) => withParams(ROOT, { ...keep, ...p });
   const libraryHref = (p: Record<string, string> = {}) => withParams(`${ROOT}/exercises`, { ...keep, ...p });
@@ -265,7 +266,7 @@ export function PlanPage() {
           </Link>
         </section>
       ) : null}
-      {overview.isPending || overview.error ? <LoadState error={overview.error} /> : null}
+      {overview.isPending || overview.error ? <LoadState of={[overview]} /> : null}
       {empty ? (
         <EmptyState
           tone="saude"
@@ -1010,7 +1011,7 @@ export function WorkoutEditPage() {
     if (member) draftOf.current = member.memberId;
   }, [member, workoutId]);
 
-  if (!hh || !member || exercises === null) return <LoadState error={household.error ?? editing.error ?? chosen.error} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };

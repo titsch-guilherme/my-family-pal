@@ -4,6 +4,7 @@
 // Pure (R2): no React, HTTP or browser.
 
 import { elapsedMs } from './session-pause.ts';
+import type { PreviousBest } from './exercises.ts';
 import { SUPERSET_MAX } from './plan.ts';
 import { estimatedOneRepMax, type Equipment, type LogType, type Muscle } from './workouts.ts';
 
@@ -14,13 +15,6 @@ export interface SessionSet {
   readonly durationSeconds?: number;
   readonly distanceMeters?: number;
   readonly completedAt?: string | null;
-}
-
-/** Best marks of the member before this session (QRY-ListPersonalRecords), to flag records (RN-SAU-EXERCICIO-007). */
-export interface PreviousBest {
-  readonly loadKg?: number;
-  readonly oneRmKg?: number;
-  readonly reps?: number;
 }
 
 export interface SessionExercise {
@@ -43,8 +37,6 @@ export interface SessionExercise {
   readonly setsChanged?: boolean;
   /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004). */
   readonly restChanged?: boolean;
-  /** Note of the last session of this exercise ("Nota da última vez", RF-SAU-EXECUCAO-006). */
-  readonly lastNote?: string | null;
   /** Estimated 1RM shown under the name: the current estimate, or the one of the last session. */
   readonly oneRm?: { readonly kg: number; readonly fromLastSession: boolean } | null;
   readonly best?: PreviousBest;
@@ -341,6 +333,20 @@ export const setOneRm = (set: SessionSet): number | null => (set.loadKg && set.r
 
 /** The 1RM as shown: rounded to 0.5 kg (RN-SAU-EXERCICIO-006). */
 export const roundHalf = (kg: number): number => Math.round(kg * 2) / 2;
+
+/** The exercise with the marks its finished sessions left, whichever is higher of those and the ones it already had. */
+export function withPreviousBest(ex: SessionExercise, best: PreviousBest | null | undefined): SessionExercise {
+  if (!best) return ex;
+  const top = (a: number | undefined, b: number | undefined) => Math.max(a ?? 0, b ?? 0) || undefined;
+  const loadKg = top(ex.best?.loadKg, best.loadKg);
+  const oneRmKg = top(ex.best?.oneRmKg, best.oneRmKg);
+  const reps = top(ex.best?.reps, best.reps);
+  return {
+    ...ex,
+    best: { ...(loadKg ? { loadKg } : {}), ...(oneRmKg ? { oneRmKg } : {}), ...(reps ? { reps } : {}) },
+    ...(!ex.oneRm && best.oneRmKg ? { oneRm: { kg: best.oneRmKg, fromLastSession: true } } : {}),
+  };
+}
 
 /**
  * Sets of the exercise that beat the member's previous best (heaviest load, estimated 1RM or most reps): the first set
