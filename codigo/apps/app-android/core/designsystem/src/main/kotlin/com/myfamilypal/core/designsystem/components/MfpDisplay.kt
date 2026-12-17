@@ -1,5 +1,10 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.DisposableEffect
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import androidx.compose.ui.layout.Layout
 import androidx.compose.foundation.BorderStroke
@@ -515,9 +520,13 @@ fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
 @Composable
 fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, content: @Composable () -> Unit) {
     val bg = MfpTheme.colors.bgApp
+    val docks = LocalMfpDocks.current
+    val self = remember { Any() }
+    DisposableEffect(docks) { onDispose { docks?.heights?.remove(self) } }
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
+            .onSizeChanged { docks?.heights?.set(self, it.height) }
             // mfp-action-dock: bg-app from the bottom up to 72 % of the height, fading to transparent at the top.
             .background(Brush.verticalGradient(0f to Color.Transparent, 0.28f to bg, 1f to bg))
             .then(if (withTabBar) Modifier else Modifier.navigationBarsPadding()),
@@ -534,6 +543,15 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
         }
     }
 }
+
+/** The docks on screen, so that a notice of the app itself stays above their buttons (DEC-630). Provided by the app. */
+class MfpDocks {
+    internal val heights = mutableStateMapOf<Any, Int>()
+    /** Height in pixels of the tallest one; 0 when the screen has none. */
+    val height: Int get() = heights.values.maxOrNull() ?: 0
+}
+
+val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable

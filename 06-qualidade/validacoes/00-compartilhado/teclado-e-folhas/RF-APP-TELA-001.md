@@ -47,11 +47,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Campo no fim do formulário | and, ios |  |  |  |  |  |
-| C02 Ação principal com o teclado aberto | and, ios |  |  |  |  |  |
-| C03 Série do treino durante o descanso | and, ios |  |  |  |  |  |
-| C04 Passar para o próximo campo | and, ios |  |  |  |  |  |
-| C05 Fonte grande e tela baixa | and, ios |  |  |  |  |  |
+| C01 Campo no fim do formulário | ios |  |  |  |  |  |
+| C02 Ação principal com o teclado aberto | ios |  |  |  |  |  |
+| C03 Série do treino durante o descanso | ios |  |  |  |  |  |
+| C04 Passar para o próximo campo | ios |  |  |  |  |  |
+| C05 Fonte grande e tela baixa | ios |  |  |  |  |  |
 | C06 Avançar no teclado numérico do iPhone | ios |  |  |  |  |  |
 | C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
@@ -59,6 +59,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C06 Avançar no teclado numérico do iPhone | web | — | N/A — o caso é só do iPhone: o teclado numérico do iOS não tem tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
+| C01 Campo no fim do formulário | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Ação principal com o teclado aberto | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Série do treino durante o descanso | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Passar para o próximo campo | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Avançar no teclado numérico do iPhone | and | — | N/A — o caso é só do iPhone: o teclado numérico do Android já tem a tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
 
 ## 2. Execuções
 
@@ -69,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: `check-keyboard.mjs` 16 de 16, com o treino em 360 × 640, 320 × 568 e 375 × 553 (revisão do PR) |
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
+| E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 
 ## 3. RNF verificados junto
 
