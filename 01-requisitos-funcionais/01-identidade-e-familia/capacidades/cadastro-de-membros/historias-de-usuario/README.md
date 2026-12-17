@@ -311,9 +311,9 @@ Cenário: Mesma regra no assistente
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Interface esconde ações não permitidas | agente, id-fam | — | — | and, ios, web |
-| C02 Servidor recusa mesmo sem a interface | agente, id-fam | — | — | and, ios, web |
-| C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Interface esconde ações não permitidas | agente, id-fam | — | — | and, ios, web | — |
+| C02 Servidor recusa mesmo sem a interface | agente, id-fam | and, ios | — | web | nos celulares, pede dois aparelhos ao mesmo tempo |
+| C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web | — |
 

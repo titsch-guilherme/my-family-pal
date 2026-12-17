@@ -115,60 +115,6 @@
       "jornada": "01-navegacao-e-dados"
     },
     {
-      "rf": "RF-APP-DADOS-006",
-      "cenario": "C05",
-      "titulo": "Criação feita por outro caminho",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
-    },
-    {
-      "rf": "RF-APP-DADOS-006",
-      "cenario": "C05",
-      "titulo": "Criação feita por outro caminho",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
-    },
-    {
-      "rf": "RF-APP-DADOS-006",
-      "cenario": "C05",
-      "titulo": "Criação feita por outro caminho",
-      "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "A criação por outro caminho do cenário é pelo assistente, que não foi lançado nos apps de dev nem aparece no web-app de dev."
-    },
-    {
-      "rf": "RF-APP-NAV-001",
-      "cenario": "C01",
-      "titulo": "Os cinco destinos de hoje, na ordem padrão",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O app Android de dev mostra quatro dos cinco destinos (Início, Alimentação, Saúde e Família, DEC-342); o Assistente não foi lançado nele. A jornada confere Início à esquerda e Família à direita de Saúde, que Alimentação aparece e que Assistente e \"Mais\" não aparecem; a posição de Alimentação na barra não é conferida."
-    },
-    {
-      "rf": "RF-APP-NAV-001",
-      "cenario": "C01",
-      "titulo": "Os cinco destinos de hoje, na ordem padrão",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O app iOS de dev mostra quatro dos cinco destinos (Início, Alimentação, Saúde e Família, DEC-343); o Assistente não foi lançado nele. A jornada confere Início à esquerda e Família à direita de Saúde, que Alimentação aparece e que Assistente e \"Mais\" não aparecem; a posição de Alimentação na barra não é conferida."
-    },
-    {
-      "rf": "RF-APP-NAV-001",
-      "cenario": "C01",
-      "titulo": "Os cinco destinos de hoje, na ordem padrão",
-      "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "Os apps de dev não mostram os cinco destinos à jornada: os do celular têm três (sem Alimentação e Assistente), e no web-app a jornada não conta com o Assistente, que está sendo escondido na build de dev (PR 174). A jornada confere a ordem padrão dos demais: Início, Alimentação, Saúde e Família no web; Início, Saúde e Família no celular."
-    },
-    {
       "rf": "RF-APP-NAV-001",
       "cenario": "C03",
       "titulo": "Módulo que ainda não existe não aparece",
@@ -185,57 +131,12 @@
       "jornada": "01-navegacao-e-dados"
     },
     {
-      "rf": "RF-APP-NAV-001",
-      "cenario": "C03",
-      "titulo": "Módulo que ainda não existe não aparece",
-      "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "Com Alimentação lançada no web-app de dev, o único módulo que pode faltar é o Assistente (escondido na build de dev pelo PR 174), e a jornada não depende dele, nem para dizer que aparece, nem que falta."
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C01",
-      "titulo": "Voltar a um destino retoma onde parou",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C01",
-      "titulo": "Voltar a um destino retoma onde parou",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
-    },
-    {
       "rf": "RF-APP-NAV-003",
       "cenario": "C01",
       "titulo": "Voltar a um destino retoma onde parou",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-navegacao-e-dados"
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C02",
-      "titulo": "Rascunho não se perde ao trocar de destino",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C02",
-      "titulo": "Rascunho não se perde ao trocar de destino",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
     },
     {
       "rf": "RF-APP-NAV-003",
@@ -244,24 +145,6 @@
       "plataforma": "web",
       "situacao": "a-cobrir",
       "nota": "A jornada ainda não deixa um rascunho num destino para trocar de destino e voltar."
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C03",
-      "titulo": "Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
-    },
-    {
-      "rf": "RF-APP-NAV-003",
-      "cenario": "C03",
-      "titulo": "Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No celular a barra some nas telas internas, então não dá para trocar de destino a partir de uma delas; o caso só existe em janela larga (tablet), que a jornada não usa. Coberto no web."
     },
     {
       "rf": "RF-APP-NAV-003",

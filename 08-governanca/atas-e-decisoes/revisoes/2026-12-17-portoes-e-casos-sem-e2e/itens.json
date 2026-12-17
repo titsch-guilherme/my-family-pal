@@ -1,0 +1,121 @@
+{
+ "formato": "mfp-revisao/1",
+ "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+ "gerado_em": "2026-12-17T01:22:59Z",
+ "itens": [
+  {
+   "chave": "PERGUNTA:D1",
+   "id": "D1",
+   "titulo": "A dívida antiga do requisito que o PR toca bloqueia o PR?",
+   "hash": "184a776b11b1ad5f"
+  },
+  {
+   "chave": "ADR:ADR-0077",
+   "id": "ADR-0077",
+   "titulo": "Portão de desenvolvimento e portão de qualidade",
+   "hash": "6258c3e8db2869b7"
+  },
+  {
+   "chave": "CT:RF-APP-NAV-001",
+   "id": "RF-APP-NAV-001",
+   "titulo": "Destinos principais e ordem padrão",
+   "hash": "48e1b50cb2fdf6a1"
+  },
+  {
+   "chave": "CT:RF-APP-NAV-003",
+   "id": "RF-APP-NAV-003",
+   "titulo": "Trocar de destino sem perder o lugar",
+   "hash": "6d69e00191d452b2"
+  },
+  {
+   "chave": "CT:RF-APP-NAV-007",
+   "id": "RF-APP-NAV-007",
+   "titulo": "Seções dentro de um destino, com voltar entre seções",
+   "hash": "857b9c4fc517e004"
+  },
+  {
+   "chave": "CT:RF-APP-DADOS-006",
+   "id": "RF-APP-DADOS-006",
+   "titulo": "Voltar de uma criação atualiza a tela de origem",
+   "hash": "d8d617468362b157"
+  },
+  {
+   "chave": "CT:RF-IDF-AUTH-001",
+   "id": "RF-IDF-AUTH-001",
+   "titulo": "Splash padrão do sistema operacional",
+   "hash": "02b851517e18cd42"
+  },
+  {
+   "chave": "CT:RF-IDF-AUTH-005",
+   "id": "RF-IDF-AUTH-005",
+   "titulo": "Destino após o login (decidido em 2026-12-07, PQ-022)",
+   "hash": "d84229ea8a16064c"
+  },
+  {
+   "chave": "CT:RF-IDF-MEMBRO-010",
+   "id": "RF-IDF-MEMBRO-010",
+   "titulo": "Ações conforme papel, em todos os canais",
+   "hash": "284f3605765f65dd"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-004",
+   "id": "RF-IDF-CONVITE-004",
+   "titulo": "Abertura do link (decidido em 2026-12-07, PQ-021)",
+   "hash": "5ffeeee371f19f49"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-007",
+   "id": "RF-IDF-CONVITE-007",
+   "titulo": "Cancelar convite pendente",
+   "hash": "9309fb6b62ad5970"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-009",
+   "id": "RF-IDF-CONVITE-009",
+   "titulo": "Tela de aceite: convite válido",
+   "hash": "df8d826722c5e3b3"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-010",
+   "id": "RF-IDF-CONVITE-010",
+   "titulo": "Aceitar convite",
+   "hash": "1dc1ecde38eb06c2"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-011",
+   "id": "RF-IDF-CONVITE-011",
+   "titulo": "Convite indisponível",
+   "hash": "a982c4eba6e055ae"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-013",
+   "id": "RF-IDF-CONVITE-013",
+   "titulo": "Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)",
+   "hash": "5fd9559f35753c7e"
+  },
+  {
+   "chave": "CT:RF-IDF-CONVITE-014",
+   "id": "RF-IDF-CONVITE-014",
+   "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+   "hash": "aa00ee6ca8daba02"
+  },
+  {
+   "chave": "CT:RF-IDF-FAMILIA-001",
+   "id": "RF-IDF-FAMILIA-001",
+   "titulo": "Criar a primeira família (decidido em 2026-12-07, PQ-022)",
+   "hash": "194d5cf11cf34437"
+  },
+  {
+   "chave": "CT:RF-IDF-SOBRE-003",
+   "id": "RF-IDF-SOBRE-003",
+   "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+   "hash": "9299dc1cc1801b34"
+  },
+  {
+   "chave": "CT:RF-IDF-SOBRE-006",
+   "id": "RF-IDF-SOBRE-006",
+   "titulo": "Perguntas frequentes sobre as funcionalidades",
+   "hash": "d6564d871090d1da"
+  }
+ ]
+}

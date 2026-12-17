@@ -1,0 +1,115 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+  "gerado_em": "2026-12-17T01:22:59Z",
+  "exportado_em": "2026-12-17T01:28:49Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, thread do E2E, 2026-12-17 01:28:49 UTC: \"revisao de Portões e casos sem E2E aprovada\"",
+  "itens": {
+    "CT:RF-IDF-AUTH-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02b851517e18cd42",
+      "tipo": "ct",
+      "id": "RF-IDF-AUTH-001",
+      "titulo": "Splash padrão do sistema operacional"
+    },
+    "CT:RF-IDF-AUTH-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d84229ea8a16064c",
+      "tipo": "ct",
+      "id": "RF-IDF-AUTH-005",
+      "titulo": "Destino após o login (decidido em 2026-12-07, PQ-022)"
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "284f3605765f65dd",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-010",
+      "titulo": "Ações conforme papel, em todos os canais"
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ffeeee371f19f49",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-004",
+      "titulo": "Abertura do link (decidido em 2026-12-07, PQ-021)"
+    },
+    "CT:RF-IDF-CONVITE-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9309fb6b62ad5970",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-007",
+      "titulo": "Cancelar convite pendente"
+    },
+    "CT:RF-IDF-CONVITE-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "df8d826722c5e3b3",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-009",
+      "titulo": "Tela de aceite: convite válido"
+    },
+    "CT:RF-IDF-CONVITE-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1dc1ecde38eb06c2",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-010",
+      "titulo": "Aceitar convite"
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a982c4eba6e055ae",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-011",
+      "titulo": "Convite indisponível"
+    },
+    "CT:RF-IDF-CONVITE-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5fd9559f35753c7e",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-013",
+      "titulo": "Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)"
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aa00ee6ca8daba02",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-014",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente"
+    },
+    "CT:RF-IDF-FAMILIA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "194d5cf11cf34437",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-001",
+      "titulo": "Criar a primeira família (decidido em 2026-12-07, PQ-022)"
+    },
+    "CT:RF-IDF-SOBRE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9299dc1cc1801b34",
+      "tipo": "ct",
+      "id": "RF-IDF-SOBRE-003",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app"
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d6564d871090d1da",
+      "tipo": "ct",
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades"
+    }
+  }
+}
