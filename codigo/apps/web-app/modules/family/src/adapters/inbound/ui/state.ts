@@ -7,7 +7,7 @@ import { useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tans
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import type { MemberItem, MemberProfile, MyContext } from '../../../domain/family.ts';
+import type { InviteLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../../domain/family.ts';
 import { t } from './texts.ts';
 
 /** An action tried without connection: nothing was sent and nothing is queued (RN-APP-DADOS-005). */
@@ -385,6 +385,19 @@ export const writeMemberName = (client: QueryClient, familyId: string, memberId:
   );
   holdFresh(client, familyKeys.profile(familyId, memberId));
   holdFresh(client, familyKeys.members(familyId));
+};
+
+/**
+ * The invite the service just answered (CMD-CreateAccountLinkInvite, CMD-RenewInvite), in the cached invites at once:
+ * the profile shows it pending, and the settle reads of `useAction` keep it while the projection still lacks it. A
+ * change of another command arriving first no longer ends the wait (E2E journey 03 against dev, 2026-12-16).
+ */
+export const writeInvite = (client: QueryClient, familyId: string, invitedName: string, link: InviteLink): void => {
+  const sent: PendingInvite = { inviteId: link.inviteId, type: link.type, targetMemberId: link.memberId, invitedName, state: 'open', expiresAt: link.expiresAt };
+  client.setQueryData<ReadonlyArray<PendingInvite>>(familyKeys.invites(familyId), (old) =>
+    old ? [...old.filter((i) => i.targetMemberId !== sent.targetMemberId || i.type !== sent.type), sent] : old,
+  );
+  holdFresh(client, familyKeys.invites(familyId));
 };
 
 /**

@@ -40,10 +40,27 @@ if [ "$PLAT" = ios ]; then
   esac
 fi
 
+# Android: o link de convite tem de abrir no app dev. Módulo sem jornada de convite não precisa dele.
+if [ "$PLAT" = and ] && grep -rqs 'openLink' "$AQUI/flows/$MODULO"; then
+  sh "$AQUI/scripts/link-do-convite.sh" "$APARELHO"
+fi
+
 node "$AQUI/scripts/check-black-box.mjs"
 mkdir -p "$SAIDA"
 export MAESTRO_CLI_NO_ANALYTICS=1
 cd "$AQUI"
+# iOS: a preferência conferida acima não garante o efeito (Xcode 27.3). A sonda digita e vê se o teclado continua na tela.
+# Só avisa: as jornadas têm contorno para isso (README, "Teclado do simulador iOS").
+if [ "$PLAT" = ios ]; then
+  if maestro --platform ios --device "$SIM" test scripts/sonda-teclado.yaml -e APP_ID=com.myfamilypal.app.dev \
+    --test-output-dir "$SAIDA/sonda-teclado" > "$SAIDA/sonda-teclado.log" 2>&1; then
+    echo "Teclado do simulador: continua na tela depois de digitar."
+  elif grep -q 'Assertion is false: "space' "$SAIDA/sonda-teclado.log"; then
+    echo "AVISO: o teclado do simulador $SIM some depois de digitar; o contorno das jornadas está ativo." >&2
+  else
+    echo "AVISO: a sonda do teclado não chegou ao fim ($SAIDA/sonda-teclado.log); o efeito não foi medido." >&2
+  fi
+fi
 # O Maestro expõe aos fluxos e scripts as variáveis de ambiente com prefixo MAESTRO_ só com esse nome; por isso a chave
 # segue por -e. Ela não é escrita em arquivo nem aparece no relatório.
 exec maestro --platform "$PLATAFORMA" ${APARELHO:+--device "$APARELHO"} test "flows/$MODULO" --config config.yaml \

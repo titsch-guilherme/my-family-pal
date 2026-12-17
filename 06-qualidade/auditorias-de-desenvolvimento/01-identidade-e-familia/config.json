@@ -111,7 +111,8 @@
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "and",
-        "origem": "maestro"
+        "origem": "maestro",
+        "dados": "app dev contra o ambiente de dev, com conta de teste"
       }
     },
     {
@@ -123,7 +124,8 @@
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
-        "origem": "maestro"
+        "origem": "maestro",
+        "dados": "app dev contra o ambiente de dev, com conta de teste"
       }
     }
   ],

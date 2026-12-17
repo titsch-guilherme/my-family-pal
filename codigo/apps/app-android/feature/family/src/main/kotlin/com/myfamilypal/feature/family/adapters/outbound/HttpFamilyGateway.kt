@@ -44,8 +44,10 @@ import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
+import kotlinx.coroutines.delay
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.milliseconds
 
 /** HTTP adapter of [FamilyGateway] over `:core:networking`. Invite links of this run stay in memory only. */
 @Singleton
@@ -88,7 +90,21 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
             }
         }
 
-    override suspend fun getInvitePreview(token: String) =
+    /**
+     * The link can be opened before the invite is projected, and the service answers "unavailable" for both: it reads
+     * again for up to 2 s, the p95 target for a command to show up in the queries (RNF-CQRS-CONS-001).
+     */
+    override suspend fun getInvitePreview(token: String): MfpResult<InvitePreview> {
+        var preview = readInvitePreview(token)
+        for (wait in listOf(500.milliseconds, 1500.milliseconds)) {
+            if ((preview as? MfpResult.Success)?.value != InvitePreview.Unavailable) break
+            delay(wait)
+            preview = readInvitePreview(token)
+        }
+        return preview
+    }
+
+    private suspend fun readInvitePreview(token: String): MfpResult<InvitePreview> =
         api.query<InvitePreviewDto>(C.getInvitePreviewPath, mapOf("inviteToken" to token)).map {
             if (it.state == "valid" && it.familyName != null && it.inviterFirstName != null && it.invitedName != null) {
                 InvitePreview.Valid(inviteType(it.type), it.familyName!!, it.inviterFirstName!!, it.invitedName!!)

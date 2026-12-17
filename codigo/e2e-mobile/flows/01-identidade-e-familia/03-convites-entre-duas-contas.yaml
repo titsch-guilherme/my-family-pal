@@ -91,6 +91,12 @@ onFlowComplete:
 - inputText: "Rui"
 - hideKeyboard
 - tapOn: "Compartilhar convite"
+# Captura `compartilhar-convite` do roteiro: só evidência (DEC-006). A folha do Android mostra o link; este convite é
+# cancelado mais abaixo.
+- extendedWaitUntil:
+    visible: ".*https://[a-z.-]+/invite/.*"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-compartilhar-convite-compact
 - runFlow: ../../subflows/copiar-link-do-convite.yaml
 - evalScript: ${output.linkCancelado = output.link}
 - extendedWaitUntil:
@@ -122,7 +128,10 @@ onFlowComplete:
     env:
       ATUAL: "Rui"
       NOVO: "Rui Lima"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/salvar-dialogo.yaml
+    env:
+      AJUDA: "O convite passa a mostrar.*"
 - extendedWaitUntil:
     visible: "“Você aparecerá como Rui Lima”"
     timeout: 20000
