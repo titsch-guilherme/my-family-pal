@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: d63c9066c301993e
+base: 3038506793dd27aa
 atualizado: 2026-12-16
 ---
 
@@ -306,9 +306,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
 | RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
-| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `eaa0a11bff43c46e` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `969fd7a4115ca225` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `243b50fa28f9754e` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -354,3 +354,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Cenário `Abrir o treino sem iniciar` (novo); Cenário `Tocar num exercício com o treino em andamento` (novo); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-002` (722e5adc→39d44eee); Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→069d9444) |
 | 2026-12-16 | base alterada | Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Tela `saude-e-exercicios/ExecucaoTreino` (069d9444→a8eae146); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
 | 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |
+| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (eaa0a11b→509a342b); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (969fd7a4→243b50fa) |
