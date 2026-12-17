@@ -1,19 +1,16 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "205f87130",
-  "data": "2026-12-17T08:12:54",
-  "pronto": false,
-  "bloqueios": 2,
+  "sha": "0d8c8a972",
+  "data": "2026-12-17T10:16:17",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "18 RF(s) não prontos: RF-APP-DADOS-001, RF-APP-DADOS-002, RF-APP-DADOS-003, RF-APP-DADOS-004, RF-APP-DADOS-005, RF-APP-DADOS-006, RF-APP-NAV-001, RF-APP-NAV-002…",
-        "9 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-APP-TELA-001, RF-APP-TELA-002, CAP-APP-TELA, ART-DADOS-EXEMPLO, RF-APP-TELA-001 · casos de teste, RF-APP-TELA-002 · casos de teste, compartilhado/DadosEConexao, compartilhado/NavegacaoPrincipal…"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 18 RFs prontos"
+      "resumo": "18 de 18 RFs prontos"
     },
     {
       "chave": "prototipo",

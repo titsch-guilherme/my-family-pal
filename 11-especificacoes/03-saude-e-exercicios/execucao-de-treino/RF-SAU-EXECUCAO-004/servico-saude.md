@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-004-servico-saude
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-004
 componente: servico-saude
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
-| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20, SAU-P-29 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 

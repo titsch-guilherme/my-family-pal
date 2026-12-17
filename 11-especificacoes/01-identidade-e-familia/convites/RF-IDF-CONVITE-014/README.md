@@ -17,9 +17,9 @@ Requisito: [RF-IDF-CONVITE-014](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-013-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-013
 componente: app-android
@@ -25,14 +25,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
-| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento, Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-27 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 

@@ -17,9 +17,9 @@ Requisito: [RF-IDF-MEMBRO-005](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -5,11 +5,17 @@
 import { act, cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ActionDock, Button, Field, RestTimer, Screen, Sheet, useKeyboardOpen } from '../src/index.ts';
+import { ActionDock, Button, Checkbox, Chip, ChipGroup, DateField, Field, RestTimer, Screen, SelectField, Sheet, useKeyboardOpen } from '../src/index.ts';
 
 const vv = Object.assign(new EventTarget(), { height: 768, offsetTop: 0, scale: 1 });
 const root = document.documentElement;
 const scrolled: Element[] = [];
+
+const DATE_LABELS = {
+  choose: 'Escolher data', today: 'Hoje', yesterday: 'Ontem', inMonths: (n: number) => `Em ${n} meses`, use: (d: string) => `Usar ${d}`,
+  previousMonth: 'Mês anterior', nextMonth: 'Próximo mês', previousYear: 'Ano anterior', nextYear: 'Próximo ano', chooseMonth: 'escolher mês e ano',
+  typeDate: 'Digitar', calendar: 'Calendário', mask: 'dd/mm/aaaa', invalid: 'Data inválida', dayToday: (day: string) => `${day}, hoje`,
+};
 
 const openKeyboard = (field: HTMLElement) => {
   act(() => {
@@ -224,7 +230,7 @@ describe('sheet', () => {
     const handle = document.querySelector('.mfp-sheet__handle')!;
     drag(handle, [100, 300, 500], 16);
     expect(onClose).not.toHaveBeenCalled();
-    expect(screen.getByRole('alertdialog', { name: 'Descartar o que você digitou?' })).toBeTruthy();
+    expect(screen.getByRole('alertdialog', { name: 'Descartar o que você mudou?' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(document.activeElement).toBe(field);
@@ -246,6 +252,70 @@ describe('sheet', () => {
     fireEvent.change(screen.getByLabelText('Buscar'), { target: { value: 'supino' } });
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  const question = () => screen.queryByRole('alertdialog', { name: 'Descartar o que você mudou?' });
+  /** A real press: Safari does not focus what is not typed in, so the press alone has to be enough. */
+  const press = (el: Element) => {
+    fireEvent.pointerDown(el);
+    fireEvent.click(el);
+  };
+  const Choices = () => {
+    const [snack, setSnack] = useState(false);
+    const [diet, setDiet] = useState('none');
+    const [model, setModel] = useState('cycle');
+    const [meal, setMeal] = useState('lunch');
+    const [date, setDate] = useState('2026-12-17');
+    return (
+      <Sheet open title="Gerar cardápio" onClose={onClose} actions={<Button>Salvar</Button>}>
+        <Checkbox label="Ceia" checked={snack} onChange={(e) => setSnack(e.target.checked)} />
+        {['none', 'vegan'].map((id) => <Checkbox key={id} type="radio" name="diet" label={id} checked={diet === id} onChange={() => setDiet(id)} />)}
+        <ChipGroup label="Modelo" single>
+          {['cycle', 'weekly'].map((id) => <Chip key={id} mode="radio" selected={model === id} onClick={() => setModel(id)}>{id}</Chip>)}
+        </ChipGroup>
+        <SelectField label="Refeição" value={meal} onChange={(e) => setMeal(e.target.value)} options={[{ value: 'lunch', label: 'Almoço' }, { value: 'dinner', label: 'Jantar' }]} />
+        <DateField label="Data" value={date} today="2026-12-17" shortcuts="record" presentation="popover" labels={DATE_LABELS} onChange={setDate} />
+      </Sheet>
+    );
+  };
+  const choices: ReadonlyArray<readonly [string, (changed: boolean) => void]> = [
+    ['checkbox', () => press(screen.getByLabelText('Ceia'))],
+    ['checkbox, pressed on its label', () => press(screen.getByText('Ceia'))],
+    ['option', (changed) => press(screen.getByLabelText(changed ? 'vegan' : 'none'))],
+    ['chip', (changed) => press(screen.getByRole('radio', { name: changed ? 'weekly' : 'cycle' }))],
+    ['list', (changed) => {
+      const list = screen.getByLabelText('Refeição');
+      fireEvent.pointerDown(list);
+      fireEvent.change(list, { target: { value: changed ? 'dinner' : 'lunch' } });
+    }],
+    ['date', (changed) => {
+      press(document.querySelector('.mfp-date-field__button')!);
+      press(screen.getByRole('button', { name: changed ? 'Ontem' : 'Hoje' }));
+    }],
+  ];
+
+  it.each(choices)('[RF-APP-TELA-002] C08 Só uma escolha mudou: %s asks before discarding, and going back to the first choice closes at once', (_, choose) => {
+    render(<Choices />);
+    choose(true);
+    fireEvent.click(document.querySelector('.mfp-scrim')!);
+    expect(question()).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar editando' }));
+    expect(question()).toBeNull();
+    choose(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    expect(question()).toBeNull();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('[RF-APP-TELA-002] C08 Só uma escolha mudou: an option that already acts has nothing to discard', () => {
+    const onPick = vi.fn();
+    options({ children: <Button onClick={onPick}>Almoço de terça</Button> });
+    press(screen.getByRole('button', { name: 'Almoço de terça' }));
+    expect(onPick).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(question()).toBeNull();
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   it('[RF-APP-TELA-002] C07 Fechar sem arrastar: Fechar and Esc close, and the focus goes back to where it was', () => {

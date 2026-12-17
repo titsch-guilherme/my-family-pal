@@ -19000,8 +19000,8 @@
       ]
     },
     "sheet.discardTitle": {
-      "en-US": "Discard what you typed?",
-      "pt-BR": "Descartar o que você digitou?",
+      "en-US": "Discard what you changed?",
+      "pt-BR": "Descartar o que você mudou?",
       "destinos": [
         "web:shell"
       ]

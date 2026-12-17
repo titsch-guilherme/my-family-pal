@@ -152,6 +152,32 @@
       "decisao": "DEC-035",
       "gatilho": "teste de fonte grande no web (Playwright com zoom de texto)",
       "motivo": "O critério C04 (fonte grande) não tem teste automatizado no web; Android e iOS têm. Adiado pelo Guilherme em 2026-12-12."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "criterios",
+        "status_teste"
+      ],
+      "decisao": "DEC-578",
+      "gatilho": "conversa do Assistente no web",
+      "motivo": "C02: o rascunho do Assistente ao trocar de destino não tem como ser testado no web até a conversa existir. Só esse caso; o rascunho de \"Adicionar membro\" é corrigido e testado à parte. Confirmado pelo Guilherme em 2026-12-17."
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "criterios",
+        "status_teste"
+      ],
+      "decisao": "DEC-578",
+      "gatilho": "sexto destino da navegação no web",
+      "motivo": "C05: com cinco destinos não existe \"Mais\" na barra do web, então o destino atual dentro dele não acontece. Confirmado pelo Guilherme em 2026-12-17."
     }
   ],
   "excecoes_aderencia": [
