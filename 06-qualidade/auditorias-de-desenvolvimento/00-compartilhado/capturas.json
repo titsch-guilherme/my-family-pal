@@ -684,8 +684,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "e69f3b40f",
-      "capturado_em": "2026-12-17T14:42:53",
+      "sha": "9d19388ca",
+      "capturado_em": "2026-12-17T14:59:06",
       "origem": "roborazzi"
     },
     {
@@ -705,8 +705,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "e69f3b40f",
-      "capturado_em": "2026-12-17T14:42:54",
+      "sha": "9d19388ca",
+      "capturado_em": "2026-12-17T14:59:06",
       "origem": "roborazzi"
     },
     {
@@ -766,8 +766,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "e69f3b40f",
-      "capturado_em": "2026-12-17T14:42:54",
+      "sha": "9d19388ca",
+      "capturado_em": "2026-12-17T14:59:06",
       "origem": "roborazzi"
     },
     {
@@ -787,8 +787,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "e69f3b40f",
-      "capturado_em": "2026-12-17T14:42:54",
+      "sha": "9d19388ca",
+      "capturado_em": "2026-12-17T14:59:06",
       "origem": "roborazzi"
     },
     {
@@ -2032,5 +2032,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T14:41:04"
+  "atualizado": "2026-12-17T14:59:06"
 }
