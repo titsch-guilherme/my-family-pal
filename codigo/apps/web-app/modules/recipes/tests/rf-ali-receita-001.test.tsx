@@ -37,7 +37,7 @@ describe('RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem', (
     cleanup();
     // The assistant (not this screen) created the recipe through the same service.
     const [curry] = state.recipes.filter((r) => r.recipeId === CURRY);
-    await createFakeRecipesGateway(state).createRecipe('f-1', { name: 'Sopa de abóbora', servings: 4, meals: ['dinner'], ingredients: curry!.ingredients.map((i) => ({ ...i, measureId: i.measureId ?? null })) });
+    await createFakeRecipesGateway(state).createRecipe('f-1', { name: 'Sopa de abóbora', servings: 4, meals: ['dinner'], ingredients: curry!.ingredients.flatMap(({ foodId, measureId, quantity }) => (measureId ? [{ foodId, measureId, quantity }] : [])) });
     await renderRecipes('/recipes', { state });
     expect(await screen.findByText('Sopa de abóbora')).toBeTruthy();
   });
