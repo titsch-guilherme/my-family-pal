@@ -202,6 +202,58 @@ class SuitesDoPrTest(unittest.TestCase):
             self.assertEqual([ad.tem_jornada(m) for m in ("01-b", "02-c", "03-a", "04-d")], [True, True, False, False])
 
 
+class AreasDaSuiteTest(unittest.TestCase):
+    """Modules share the app folder but run different tests in it: a result only counts for the area its command runs."""
+
+    AND, IOS = "codigo/apps/app-android", "codigo/apps/app-ios"
+    WORKOUTS = "./gradlew --console=plain :feature:workouts:testDebugUnitTest :core:designsystem:testDebugUnitTest -Proborazzi.test.record=true"
+    TUDO = "./gradlew --console=plain testMockDebugUnitTest testDebugUnitTest :core:common:test -Proborazzi.test.record=true"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def areas(self, pasta, comando):
+        return ad.areas_da_suite({"pasta": pasta, "comando": comando})
+
+    def test_gradle_tasks_name_their_modules_and_an_unqualified_task_runs_them_all(self):
+        self.assertEqual(self.areas(self.AND, self.WORKOUTS), {f"{self.AND}/feature/workouts", f"{self.AND}/core/designsystem"})
+        self.assertIsNone(self.areas(self.AND, self.TUDO))
+
+    def test_ios_snapshots_name_their_packages_or_use_the_default_of_the_script(self):
+        foods = {f"{self.IOS}/Packages/Features/{x}" for x in ("Foods", "Menu")}
+        fim = " scripts/snapshots.sh {saida_dir} {saida}"
+        self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES='Foods Menu'" + fim), foods)
+        self.assertEqual(self.areas(self.IOS, 'MFP_SNAPSHOT_PACKAGES="${MFP_SNAPSHOT_PACKAGES:-Foods Menu}"' + fim), foods)
+        self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=Home" + fim), {f"{self.IOS}/Packages/Features/Home"})
+        self.assertIn(f"{self.IOS}/MyFamilyPalMockTests", self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=App" + fim))
+        self.assertIn(f"{self.IOS}/Packages/Features/Family", self.areas(self.IOS, fim.strip()))
+
+    def test_a_suite_of_another_kind_runs_its_whole_folder(self):
+        self.assertIsNone(self.areas("codigo/apps/web-app", "pnpm vitest run"))
+
+    def suites(self, alterados, **estados):
+        """Module 03 is the touched one and runs only workouts; module 02 runs the whole app."""
+        cfgs = {m: {"suites": [{"componente": "app-android", "nome": "unit-jvm", "pasta": self.AND, "comando": c}]}
+                for m, c in (("02-alimentacao", self.TUDO), ("03-saude", self.WORKOUTS))}
+        return ad.suites_do_pr(cfgs, ["app-android"], {"03-saude"}, {f"{self.AND}/{a}" for a in alterados},
+                               lambda m, s: estados["m" + m[:2]], lambda m: True)
+
+    def test_a_changed_feature_the_touched_module_does_not_run_still_owes_its_tests(self):
+        estados = {"m02": (["02 sem resultado"], False), "m03": ([], False)}
+        self.assertEqual(self.suites(["feature/workouts/A.kt"], **estados), [])
+        out = self.suites(["feature/workouts/A.kt", "feature/foods/B.kt", "feature/foods/C.kt"], **estados)
+        self.assertEqual(len(out), 1)
+        self.assertIn("02 sem resultado", out[0])
+        self.assertIn("feature/foods/B.kt", out[0])
+
+    def test_a_current_result_that_runs_the_feature_is_enough(self):
+        self.assertEqual(self.suites(["feature/foods/B.kt"], m02=([], False), m03=([], False)), [])
+
+    def test_a_readme_owes_nothing(self):
+        self.assertEqual(self.suites(["feature/foods/README.md"], m02=(["02 sem resultado"], False), m03=([], False)), [])
+
+
 class CobrarRfTest(unittest.TestCase):
     """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
 
