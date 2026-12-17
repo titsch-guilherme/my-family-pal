@@ -213,7 +213,7 @@ function RecordSheet(props: {
   const valueError = touched && errors.value ? (errors.value === 'range' && range ? t.assessment.rangeError(2, 80) : t.progress.errorPositive) : undefined;
   const invalid = !!errors.value || !!errors.date;
   return (
-    <Sheet open={props.open} title={props.title} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet open={props.open} title={props.title} onClose={props.onClose} closeLabel={t.common.close} dismissible={!busy}>
       <form
         className="mfp-goals-sheet-body"
         noValidate
@@ -264,6 +264,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
   const [value, setValue] = useState('');
   const [date, setDate] = useState('');
   const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
   const last = useRef<string | null>(null);
   if (entry && last.current !== entry.entryId) {
     last.current = entry.entryId;
@@ -278,14 +279,19 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
   const author = memberOf(series.household, entry.createdBy);
   const time = entry.createdAt ? formatTimeOf(entry.createdAt) : null;
   return (
-    <Sheet open title={start ? t.progress.startEntryTitle(formatDate(entry.date)) : t.progress.entryTitle(formatDate(entry.date))} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet open title={start ? t.progress.startEntryTitle(formatDate(entry.date)) : t.progress.entryTitle(formatDate(entry.date))} onClose={props.onClose} closeLabel={t.common.close} dismissible={!busy}>
       <form
         className="mfp-goals-sheet-body"
         noValidate
         onSubmit={async (e) => {
           e.preventDefault();
           if (errors.value || errors.date || parsed === null) return;
-          await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          setBusy(true);
+          try {
+            await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         {start ? (
@@ -302,11 +308,11 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
         <div className="mfp-goals-sheet-dock" data-sheet-actions>
           {start ? null : (
-            <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} onClick={() => props.onDelete(entry)}>
+            <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} disabled={busy} onClick={() => props.onDelete(entry)}>
               <TrashIcon />
             </button>
           )}
-          <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg">
+          <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy}>
             {t.common.save}
           </button>
         </div>
