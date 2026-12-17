@@ -59,19 +59,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Objetivo de peso | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Objetivo de peso | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Objetivo de peso | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Objetivo de peso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Medida corporal | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Medida corporal | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Medida corporal | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Medida corporal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Desempenho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Desempenho | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Desempenho | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Alvo igual ao valor atual | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Alvo igual ao valor atual | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C04 Alvo igual ao valor atual | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Alvo igual ao valor atual | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo002Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C05 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-002.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Objetivo de peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Medida corporal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Desempenho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo002Tests.swift` | Local (swift test, macOS) | E2 | passou |

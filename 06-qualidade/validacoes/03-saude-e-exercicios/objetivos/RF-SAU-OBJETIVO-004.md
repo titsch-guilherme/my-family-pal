@@ -54,10 +54,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Alterar alvo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Alterar alvo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Alterar alvo | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Alterar alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Tipo e unidade | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Tipo e unidade | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo004Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Tipo e unidade | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Tipo e unidade | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-004.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Alterar alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Tipo e unidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo004Tests.swift` | Local (swift test, macOS) | E2 | passou |
 

@@ -51,10 +51,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Detalhe de um exercício base | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Detalhe de um exercício base | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Detalhe de um exercício base | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Detalhe de um exercício base | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Atalho para o histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Atalho para o histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Atalho para o histórico | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Atalho para o histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Detalhe de um exercício base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Atalho para o histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E4 | passou |
 

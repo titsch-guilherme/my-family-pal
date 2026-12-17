@@ -57,16 +57,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Montar o plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Montar o plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Montar o plano | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Montar o plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Próximo treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Próximo treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Próximo treino | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Próximo treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Folga | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Folga | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Folga | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Folga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Sem lembrete | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Sem lembrete | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Sem lembrete | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Sem lembrete | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Montar o plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Próximo treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Folga | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino006Tests.swift` | Local (swift test, macOS) | E3 | passou |

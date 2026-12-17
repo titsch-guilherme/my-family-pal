@@ -55,16 +55,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Responsável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
 | C01 Responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Responsável | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Responsável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Responsável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Quem não é responsável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Quem não é responsável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino008Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Quem não é responsável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Quem não é responsável | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Quem não é responsável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-008.test.tsx` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
