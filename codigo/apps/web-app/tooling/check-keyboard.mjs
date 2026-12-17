@@ -106,6 +106,21 @@ const drag = async (page, ys, stepMs, sheet) => {
   check('[RF-APP-TELA-001] C03 Série do treino durante o descanso: the set, the rest in one line and the action are in view', f.bottom <= bottom.top && bottom.bottom === 544 && /00:\d\d/.test(text) && text.includes('Registrar série'), { f, bottom });
   await picture(page, 'workout');
 }
+// Short screens: the rest goes away before the set being typed and the action do (RN-APP-TELA-003).
+for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375, 553, 260]]) {
+  const page = await open('workouts/session?state=descanso', { width, height });
+  const field = page.locator('.mfp-set-row input').first();
+  await type(page, field, keyboard);
+  const visible = height - keyboard;
+  const [f, bottom, button] = [await box(field), await box(page.locator('.mfp-sx-bottom')), await box(page.getByRole('button', { name: 'Registrar série', exact: true }))];
+  const rest = await page.locator('.mfp-rest-timer').count();
+  check(`[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on ${width} x ${height} with ${visible} px left: no rest panel, the set and the action in view`, rest === 0 && f.top >= 0 && f.bottom <= bottom.top && button.bottom <= visible, { f, bottom, button, rest });
+  await picture(page, `workout-${height}`);
+  // Taller again (the keyboard closed): the rest is back.
+  await page.evaluate(() => window.showKeyboard(0));
+  await page.waitForTimeout(300);
+  check(`[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on ${width} x ${height}: the rest is back when the keyboard closes`, (await page.locator('.mfp-rest-timer').count()) === 1);
+}
 {
   const page = await open('goals/g-weight?state=registrar', { height: 640 });
   const sheet = page.locator('.mfp-sheet');

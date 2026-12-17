@@ -1,5 +1,5 @@
 export { ThemeProvider, useTheme, type ColorScheme, type ThemeMode, type ThemeProviderProps, type ThemeState } from './theme.tsx';
-export { useKeyboardOpen } from './keyboard.ts';
+export { useFooterPanelFits, useKeyboardOpen } from './keyboard.ts';
 export { getWindowSizeClass, useWindowSizeClass, WINDOW_SIZE_BREAKPOINTS, type WindowSizeClass } from './window-size-class.ts';
 export {
   Button,
