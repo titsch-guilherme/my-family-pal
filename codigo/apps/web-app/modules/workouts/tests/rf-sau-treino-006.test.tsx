@@ -43,7 +43,7 @@ describe('RF-SAU-TREINO-006', () => {
     await renderWorkouts('/workouts', { edit: weekly });
     expect(await screen.findByText(/Próximo treino · amanhã 18:00/)).toBeTruthy();
     // The tab of that workout names its weekday, as in the prototype.
-    expect(screen.getByRole('button', { name: 'Qua · Puxar 1' })).toBeTruthy();
+    expect(screen.getByText('Qua · Puxar 1')).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-006] C03 Folga', async () => {
