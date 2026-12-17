@@ -347,6 +347,67 @@ class CobrarRfTest(unittest.TestCase):
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
+class CapturaVelhaTest(unittest.TestCase):
+    """A capture grows old with the module that draws the screen and with the shared base, not with the other modules."""
+
+    WEB = "codigo/apps/web-app/modules/"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.d = {"modulo": "03-saude-e-exercicios", "rfs": [{"id": "RF-T", "capacidade": "treinos"}, {"id": "RF-O", "capacidade": "objetivos"},
+                                                            {"id": "RF-N", "capacidade": "sem-modulo"}]}
+
+    def outras(self, rfs, plat="web", rota=""):
+        return ad.modulos_de_outras_telas({"rfs": rfs, "web": {"rota": rota}}, plat, self.d)
+
+    def test_the_other_modules_are_left_out(self):
+        fora = self.outras(["RF-T"])
+        self.assertIn(self.WEB + "family", fora)
+        self.assertNotIn(self.WEB + "workouts", fora)
+
+    def test_the_folder_name_follows_the_platform(self):
+        self.assertIn("codigo/apps/app-android/feature/family", self.outras(["RF-T"], "and"))
+        ios = self.outras(["RF-T"], "ios")
+        self.assertIn("codigo/apps/app-ios/Packages/Features/Family", ios)
+        self.assertNotIn("codigo/apps/app-ios/Packages/Features/Workouts", ios)
+
+    def test_every_rf_and_the_route_count(self):
+        fora = self.outras(["RF-T", "RF-O"], rota="family/members?state=lista")
+        for m in ("workouts", "goals", "family"):
+            self.assertNotIn(self.WEB + m, fora)
+
+    def test_a_screen_without_a_known_module_looks_at_the_whole_app(self):
+        self.assertEqual(self.outras(["RF-N"]), [])
+        self.assertEqual(self.outras(["RF-T", "RF-DESCONHECIDO"]), [])
+        self.assertEqual(self.outras([]), [])
+
+    def test_a_change_in_a_folder_left_out_does_not_count(self):
+        antes = ad.R
+        with tempfile.TemporaryDirectory() as tmp:
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=tmp, check=True,
+                                            capture_output=True, text=True).stdout.strip()
+            git("init", "-q")
+            for m in ("a", "b"):
+                os.makedirs(os.path.join(tmp, "app", m))
+                Path(tmp, "app", m, "x.ts").write_text("1")
+            git("add", ".")
+            git("commit", "-qm", "x")
+            sha = git("rev-parse", "HEAD")
+            try:
+                ad.R = tmp
+                Path(tmp, "app", "b", "x.ts").write_text("2")
+                Path(tmp, "app", "b", "novo.ts").write_text("2")
+                self.assertTrue(ad.mudou_desde(sha, ["app"]))
+                self.assertFalse(ad.mudou_desde(sha, ["app"], ["app/b"]))
+                Path(tmp, "app", "a", "x.ts").write_text("2")
+                ad._mudou_desde.cache_clear()
+                self.assertTrue(ad.mudou_desde(sha, ["app"], ["app/b"]))
+            finally:
+                ad.R = antes
+                ad._mudou_desde.cache_clear()
+
+
 class ItensMudadosPeloPrTest(unittest.TestCase):
     ITENS = ["DADOS", "ROTEIRO", "TELA:Chat", "TELA:Saiu", "TEXTO:a.b", "TEXTO:a.c", "TEXTO:a.novo"]
 
