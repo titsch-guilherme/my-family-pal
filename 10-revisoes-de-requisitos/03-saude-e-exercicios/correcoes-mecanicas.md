@@ -14,3 +14,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 |---|---|---|---|---|---|
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-083 | DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03) | Catálogo com chaves do 01 da main, assessment.errorUnder18 e sem assessment.age/ageUnit; dados de exemplo do 02 da r07 | `0c97799e` → `f9dafa35` |
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-167 | DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável | Um texto do treino e os textos da r15 do módulo 00, vindos da main | `fcb73343` → `47f78f3e` |
+| 2026-12-17 | Artefato ART-TEXTOS | DIV-168 | DEC-565: textos do treino já decididos; o mesmo texto aprovado passou a existir também no Android | workouts.timeOf ganhou o destino Android; nenhum texto mudou | `47f78f3e` → `727b725c` |

@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T11:02:23",
+  "atualizado": "2026-12-17T13:10:24",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -871,6 +871,20 @@
           "hash": "47f78f3e7e25d365",
           "hash_anterior": "fcb7334381808b0d",
           "feedback": "correção mecânica (DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável); DIV-167"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565: textos do treino já decididos; o mesmo texto aprovado passou a existir também no Android",
+          "divergencias": [
+            "DIV-168"
+          ],
+          "hash": "727b725ca240934a",
+          "hash_anterior": "47f78f3e7e25d365",
+          "feedback": "correção mecânica (DEC-565: textos do treino já decididos; o mesmo texto aprovado passou a existir também no Android); DIV-168"
         }
       ],
       "decisao": "aprovado",
@@ -878,7 +892,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "47f78f3e7e25d365"
+      "hash": "727b725ca240934a"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",

@@ -1,16 +1,14 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "3de31d949",
-  "data": "2026-12-17T13:08:45",
-  "pronto": false,
-  "bloqueios": 1,
+  "sha": "a58d1650f",
+  "data": "2026-12-17T13:10:26",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "49 de 49 RFs prontos"
     },
