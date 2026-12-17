@@ -49,11 +49,36 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     const h = await makeHarness();
     await h.save(session('S1', 'guilherme', '2026-12-05T10:00:00.000Z', [sessionExercise('lat-pulldown', sets('2026-12-05T10:00:00.000Z', [50, 10]))]));
     // A seleção múltipla é do cliente; a busca devolve o tipo de registro de cada um (para as 3 séries) e ordena:
-    // correspondência exata, os já usados pelo membro, depois alfabética.
+    // por relevância (ADR-0076), com os já usados pelo membro e o nome igual ao texto acima.
     const items = await search(h, { text: 'puxada', memberId: 'guilherme' });
     expect(items[0]).toMatchObject({ exerciseId: 'lat-pulldown', lastUsedAt: '2026-12-05T10:00:00.000Z', logType: 'weight_reps' });
     const exact = await search(h, { text: 'barra fixa', memberId: 'guilherme' });
     expect(exact[0]?.exerciseId).toBe('pull-up');
+  });
+});
+
+describe('RF-SAU-EXERCICIO-001 Erro de digitação', () => {
+  it('[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação', async () => {
+    const h = await makeHarness();
+    expect((await search(h, { text: 'agachameto' })).slice(0, 3).map((i) => i.exerciseId)).toContain('back-squat');
+  });
+});
+
+describe('RF-SAU-TREINO-014 Sugestões de troca', () => {
+  it('[RF-SAU-TREINO-014] C01 Sugestões de troca', async () => {
+    const h = await makeHarness();
+    const swaps = async (params: Record<string, string>) => (await search(h, params)).map((i) => i.exerciseId);
+    expect((await swaps({ similarTo: 'barbell-bench-press' })).slice(0, 3)).toEqual(['push-up', 'incline-dumbbell-press', 'dumbbell-fly']);
+    expect((await swaps({ similarTo: 'pull-up' })).slice(0, 3)).toEqual(['lat-pulldown', 'seated-cable-row', 'barbell-bent-over-row']);
+    expect(await swaps({ similarTo: 'pull-up' })).not.toContain('pull-up');
+  });
+
+  it('[RF-SAU-TREINO-014] com texto, a semelhança vem antes da relevância', async () => {
+    const h = await makeHarness();
+    const items = await search(h, { similarTo: 'barbell-bench-press', text: 'barra' });
+    const chest = items.map((i) => i.primaryMuscles.includes('chest'));
+    expect(chest[0]).toBe(true);
+    expect(chest).toEqual([...chest].sort((a, b) => Number(b) - Number(a)));
   });
 });
 
