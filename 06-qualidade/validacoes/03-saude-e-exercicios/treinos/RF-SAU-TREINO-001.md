@@ -55,13 +55,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Lista | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Lista | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Sem treinos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Sem treinos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Sem treinos | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Sem treinos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Outro adulto | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-001.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Sem treinos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino001Tests.swift` | Local (swift test, macOS) | E2 | passou |

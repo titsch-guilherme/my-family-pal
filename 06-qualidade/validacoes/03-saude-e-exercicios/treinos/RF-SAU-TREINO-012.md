@@ -55,10 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Arrastar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Arrastar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Arrastar | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Arrastar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Reordenar sem arrastar (acessibilidade) | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Reordenar sem arrastar (acessibilidade) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Superset se move junto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Superset se move junto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Superset se move junto | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E1 | passou |

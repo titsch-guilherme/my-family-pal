@@ -58,7 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Descanso padrão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Duração estimada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Duração estimada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino015Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Duração estimada | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Duração estimada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Descanso padrão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Duração estimada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E2 | passou |
 
