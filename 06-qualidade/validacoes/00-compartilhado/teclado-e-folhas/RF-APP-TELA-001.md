@@ -58,6 +58,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
+| C06 Avançar no teclado numérico do iPhone | web | — | N/A — o caso é só do iPhone: o teclado numérico do iOS não tem tecla de avançar (APP-P-16 e tabela de casos aprovada) | — | — | — |
 
 ## 2. Execuções
 
