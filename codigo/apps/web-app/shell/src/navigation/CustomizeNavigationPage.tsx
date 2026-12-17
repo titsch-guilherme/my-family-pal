@@ -111,7 +111,7 @@ export function CustomizeNavigationPage() {
           }
           trailing={
             fixed ? undefined : (
-              <>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--mfp-space-1)' }}>
                 <IconButton label={t.navigation.moveUp(name)} disabled={index <= 1} onClick={() => move(id, moveDestination(draft, id, -1))}>
                   <Arrow up />
                 </IconButton>
@@ -121,7 +121,7 @@ export function CustomizeNavigationPage() {
                 <span className={iconButtonClass()} aria-hidden="true" title={t.navigation.dragHandle(name)} style={{ cursor: 'grab' }}>
                   <Grip />
                 </span>
-              </>
+              </span>
             )
           }
         />
@@ -131,8 +131,6 @@ export function CustomizeNavigationPage() {
 
   return (
     <Screen
-      centered
-      gap={4}
       topBar={
         <TopBar
           title={t.navigation.customize}
@@ -145,7 +143,7 @@ export function CustomizeNavigationPage() {
       }
       dock={
         <ActionDock>
-          <Button onClick={onSave} disabled={draft.join() === order.join() && !shortcutsChanged}>
+          <Button size="lg" onClick={onSave} disabled={draft.join() === order.join() && !shortcutsChanged}>
             {t.common.save}
           </Button>
         </ActionDock>
@@ -174,53 +172,56 @@ export function CustomizeNavigationPage() {
         />
       }
     >
-      <p className="mfp-text-body mfp-text-secondary">{t.navigation.customizeBody}</p>
-      {more.length ? <h2 className="mfp-text-overline">{t.navigation.inBar}</h2> : null}
-      <ul className="mfp-list" aria-label={more.length ? t.navigation.inBar : t.navigation.customize}>
-        {bar.map(row)}
-      </ul>
-      {more.length ? (
-        <>
-          <h2 className="mfp-text-overline">{t.navigation.inMore}</h2>
-          <ul className="mfp-list" aria-label={t.navigation.inMore}>
-            {more.map(row)}
-          </ul>
-        </>
-      ) : null}
-      <section
-        aria-labelledby="home-shortcuts-title"
-        style={{ display: 'flex', flexDirection: 'column', gap: 'var(--mfp-space-2)', marginTop: 'var(--mfp-space-4)' }}
-      >
-        <h2 className="mfp-text-title" id="home-shortcuts-title">
-          {t.navigation.homeShortcutsTitle}
-        </h2>
-        <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
-          {t.navigation.homeShortcutsLimit}
+      {/* The bar spans the pane; only the content is held to the form width (NavegacaoPrincipal `personalizar`). */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--mfp-space-3)', width: '100%', maxWidth: 'var(--mfp-size-form-max)', marginInline: 'auto' }}>
+        <p className="mfp-text-body-sm mfp-text-secondary">{t.navigation.customizeBody}</p>
+        {more.length ? <h2 className="mfp-text-overline">{t.navigation.inBar}</h2> : null}
+        <ul className="mfp-list" aria-label={more.length ? t.navigation.inBar : t.navigation.customize}>
+          {bar.map(row)}
+        </ul>
+        {more.length ? (
+          <>
+            <h2 className="mfp-text-overline">{t.navigation.inMore}</h2>
+            <ul className="mfp-list" aria-label={t.navigation.inMore}>
+              {more.map(row)}
+            </ul>
+          </>
+        ) : null}
+        <section
+          aria-labelledby="home-shortcuts-title"
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--mfp-space-2)', marginTop: 'var(--mfp-space-4)' }}
+        >
+          <h2 className="mfp-text-title" id="home-shortcuts-title">
+            {t.navigation.homeShortcutsTitle}
+          </h2>
+          <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+            {t.navigation.homeShortcutsLimit}
+          </p>
+          {shortcutOptions(destinations).map((option) => {
+            const checked = picked.includes(option.id);
+            return (
+              <Checkbox
+                key={option.id}
+                label={option.section ? sectionLabel(option.section) : destinationLabel(option.destination)}
+                description={option.section ? destinationLabel(option.destination) : undefined}
+                checked={checked}
+                disabled={!checked && picked.length >= MAX_HOME_SHORTCUTS}
+                onChange={() => setPicked((current) => toggleShortcut(current, option.id))}
+              />
+            );
+          })}
+        </section>
+        <div>
+          <Button
+            variant="secondary"
+            disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available) && chosenShortcuts === null} onClick={() => setConfirming(true)}>
+            {t.navigation.restore}
+          </Button>
+        </div>
+        <p className="mfp-visually-hidden" role="status" aria-live="polite">
+          {announcement}
         </p>
-        {shortcutOptions(destinations).map((option) => {
-          const checked = picked.includes(option.id);
-          return (
-            <Checkbox
-              key={option.id}
-              label={option.section ? sectionLabel(option.section) : destinationLabel(option.destination)}
-              description={option.section ? destinationLabel(option.destination) : undefined}
-              checked={checked}
-              disabled={!checked && picked.length >= MAX_HOME_SHORTCUTS}
-              onChange={() => setPicked((current) => toggleShortcut(current, option.id))}
-            />
-          );
-        })}
-      </section>
-      <div>
-        <Button
-          variant="secondary"
-          disabled={isDefaultOrder(order, available) && isDefaultOrder(draft, available) && chosenShortcuts === null} onClick={() => setConfirming(true)}>
-          {t.navigation.restore}
-        </Button>
       </div>
-      <p className="mfp-visually-hidden" role="status" aria-live="polite">
-        {announcement}
-      </p>
     </Screen>
   );
 }

@@ -24,8 +24,8 @@ const check = (name, ok, detail) => {
   results.push({ name, ok });
 };
 
-const open = async (route, { width = 390, height = 844 } = {}) => {
-  const context = await browser.newContext({ viewport: { width, height }, locale: 'pt-BR', hasTouch: true, isMobile: true });
+const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: 'pt-BR', hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await page.addInitScript(() => {
     let keyboard = 0;
@@ -135,11 +135,9 @@ const drag = async (page, ys, stepMs, sheet) => {
   const after = await content.evaluate((el) => el.scrollTop);
   check('[RF-APP-TELA-002] C03 Folha com conteúdo rolado: in the middle of the content, dragging scrolls it', before > after && after >= 0 && moved === '' && (await box(sheet)).top === top, { before, after, moved });
 }
-for (const width of [390, 320]) {
-  // The browser's larger font setting doubles the root size.
-  const page = await open('family', { width });
-  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-  await page.waitForTimeout(200);
+{
+  // On the web the larger font is the browser's zoom (RNF-USAB-005): 200% on a 640 px window leaves 320 px for the page.
+  const page = await open('family', { width: 640 / 2, height: 1136 / 2, scale: 2 });
   const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
     links.map((a) => {
       const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
@@ -153,8 +151,8 @@ for (const width of [390, 320]) {
       return { text: node.textContent, size: parseFloat(fontSize), lines: rects.length, cut: overflow === 'hidden' || rects.some((r) => r.left < Math.max(0, item.left - 4) || r.right > Math.min(window.innerWidth, item.right + 4)) };
     }),
   );
-  check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more on a ${width} px phone`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
-  await picture(page, `tab-bar-200-${width}`);
+  check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more, with 200% zoom on a 640 px window`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
+  await picture(page, 'tab-bar-200');
 }
 
 await browser.close();

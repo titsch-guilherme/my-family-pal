@@ -129,6 +129,9 @@ body,
    list. */
 :where(*:has(> .mfp-data-progress)) { position: relative; }
 .mfp-data-progress { position: absolute; top: 0; left: var(--mfp-space-4); right: var(--mfp-space-4); height: 4px; }
+/* One indicator at a time (DadosEConexao `puxando`): the puck on the phone, the bar on a wide window. */
+@media (max-width: 839.98px) { :where(*:has(.mfp-pull__puck)) > .mfp-data-progress { display: none; } }
+@media (min-width: 840px) { .mfp-pull__indicator { display: none; } }
 /* Atualizar below expanded: for screen readers and the keyboard only; drawn while it has keyboard focus. */
 .mfp-assistive-only:not(:focus-visible) {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

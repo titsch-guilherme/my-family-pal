@@ -31,10 +31,24 @@ function devPersona(): FakePersona {
   }
 }
 
+const MEMBERS_DELAY_KEY = 'mfp.dev-fake.members-delay';
+
+/** The fake with the member list answering after `mfp.dev-fake.members-delay` ms (sessionStorage), to look at the first load and at a refresh in progress. */
+function withMembersDelay(gateway: FamilyGateway): FamilyGateway {
+  return {
+    ...gateway,
+    listMembers: async (familyId, call) => {
+      const ms = Number(sessionStorage.getItem(MEMBERS_DELAY_KEY)) || 0;
+      if (ms) await new Promise((resolve) => setTimeout(resolve, ms));
+      return gateway.listMembers(familyId, call);
+    },
+  };
+}
+
 let fake: FamilyGateway | undefined;
 
 const adapters: LocalAdapters = {
-  gateway: () => (fake ??= createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150)),
+  gateway: () => (fake ??= withMembersDelay(createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150))),
   licenseSource: () => createFakeLicenseSource(),
 };
 

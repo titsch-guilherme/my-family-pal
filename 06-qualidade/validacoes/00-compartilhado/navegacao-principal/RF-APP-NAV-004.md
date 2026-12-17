@@ -46,7 +46,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C04 Fonte grande | web | mockado (Chromium, fonte de 200%) | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Chromium) | E5 | passou |
+| C04 Fonte grande | web | mockado (Chromium, zoom de 200%) | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Chromium) | E5 | passou |
 | C01 Destino atual destacado | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Destino atual destacado | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Leitor de tela | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |

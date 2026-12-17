@@ -135,7 +135,7 @@
         "ios"
       ],
       "web": {
-        "rota": "settings/navigation",
+        "rota": "settings/navigation?persona=semfalha",
         "tamanhos": [
           "compact",
           "expanded"
@@ -369,6 +369,20 @@
         "tamanhos": [
           "compact",
           "large"
+        ],
+        "movimento_reduzido": true,
+        "passos": [
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "ir": "family"
+          },
+          {
+            "pausa": 600
+          }
         ]
       },
       "como_chegar": "Aparelho sem nada guardado e resposta atrasada em mais de 300 ms (adaptador simulado), com \"reduzir movimento\" ligado"
@@ -393,6 +407,31 @@
         "rota": "family",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Saúde"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": {
+              "texto": "Família",
+              "exato": false
+            }
+          },
+          {
+            "esperar": "Marina"
+          }
         ]
       },
       "como_chegar": "Família com dados guardados e resposta atrasada (adaptador simulado)"
@@ -461,6 +500,20 @@
         "rota": "family",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "puxar": "Marina"
+          }
         ]
       },
       "como_chegar": "Família sem rede → puxar a lista (no web, a ação \"Atualizar\")"
@@ -485,6 +538,20 @@
         "rota": "family",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "tocar": "Adicionar membro"
+          }
         ]
       },
       "como_chegar": "Família sem rede → tocar em \"Adicionar membro\""
@@ -509,6 +576,34 @@
         "rota": "family",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Adicionar membro"
+          },
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Bia"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "clicar": "Compartilhar convite"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Fechar"
+          }
         ]
       },
       "como_chegar": "Família → Adicionar membro → criar o convite da Bia → voltar"
@@ -604,9 +699,29 @@
         "ios"
       ],
       "web": {
-        "rota": "settings/navigation",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "clicar": "Personalizar navegação"
+          },
+          {
+            "clicar": "Mover Assistente para cima"
+          },
+          {
+            "clicar": "Salvar"
+          },
+          {
+            "clicar": "Voltar"
+          }
         ]
       },
       "como_chegar": "Personalizar navegação → mudar a ordem → Salvar"
@@ -631,7 +746,12 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → Adicionar membro"
+      "como_chegar": "Família → Adicionar membro",
+      "so_evidencia": [
+        "web",
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "tela-formulario-teclado",
@@ -687,7 +807,12 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → opções do Pedro"
+      "como_chegar": "Família → opções do Pedro",
+      "so_evidencia": [
+        "web",
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "tela-folha-arrastando",
@@ -722,6 +847,71 @@
         "ios"
       ],
       "como_chegar": "Família → Renomear a família → tocar no campo"
+    },
+    {
+      "id": "nav-fonte-grande",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "descricao": "Zoom de 200% no navegador numa janela de 640 px: os rótulos da barra ficam inteiros, em uma linha",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "family?persona=semfalha",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "zoom": {
+              "percentual": 200,
+              "janela": [
+                640,
+                1136
+              ]
+            }
+          }
+        ]
+      },
+      "como_chegar": "Família com o navegador em 200% de zoom"
+    },
+    {
+      "id": "nav-entrada",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "invite/token-pedro-0000000000000",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir um link de convite"
     }
   ]
 }
