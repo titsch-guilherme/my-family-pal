@@ -695,6 +695,7 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
     // Our own card shows what is being dragged, so the browser's copy of the row is hidden; Firefox only drags with data.
     ev.dataTransfer?.setData('text/plain', exercises[index]!.exerciseName);
     ev.dataTransfer?.setDragImage?.(document.createElement('span'), 0, 0);
+    if (ev.dataTransfer) ev.dataTransfer.effectAllowed = 'move';
     hovered.current = null;
     setDrag({ from: index, beside: index, side: 'before' });
     lift.current = setTimeout(() => setLifted(true), 0);
