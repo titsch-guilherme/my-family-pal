@@ -10,7 +10,7 @@ atualizado: 2026-12-17
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 54 de 63 RFs; a revalidar: 46.
+Registros: 54 de 63 RFs; a revalidar: 44.
 
 ### `autenticacao-email-senha`
 
@@ -34,7 +34,7 @@ Registros: 54 de 63 RFs; a revalidar: 46.
 | RF-IDF-AUTH-002 | Tela de introdução | automatizado ⚠ revalidar (3 artefato(s)) | 4/4 | E2 2026-12-12 `623c7d3` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-AUTH-002.md](autenticacao-google/RF-IDF-AUTH-002.md) |
 | RF-IDF-AUTH-003 | Entrar com conta Google | automatizado ⚠ revalidar (3 artefato(s)) | 6/6 | E4 2026-12-13 `279e414` Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS: passou | [RF-IDF-AUTH-003.md](autenticacao-google/RF-IDF-AUTH-003.md) |
 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | automatizado | 1/1 | E4 2026-12-12 `ceb5d6c` Local macOS: Vitest (serviço command-side 92 e query-side 41; web-app 159): passou | [RF-IDF-AUTH-004.md](autenticacao-google/RF-IDF-AUTH-004.md) |
-| RF-IDF-AUTH-005 | Destino após o login | automatizado ⚠ revalidar (1 artefato(s)) | 14/14 | E7 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-IDF-AUTH-005.md](autenticacao-google/RF-IDF-AUTH-005.md) |
+| RF-IDF-AUTH-005 | Destino após o login | automatizado ⚠ revalidar (2 artefato(s)) | 14/14 | E7 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-IDF-AUTH-005.md](autenticacao-google/RF-IDF-AUTH-005.md) |
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | verificado em dev | 16/16 | E8 2026-12-14 `2003d0c` prod (`https://my-family-pal.com/app/`), depois do deploy-prod 49197444371: teste manual do Guilherme com a conta dele, C03 web (link direto `/app/workouts/new?ex=back-squat` numa aba nova, logado, abre sem o login): passou | [RF-IDF-AUTH-006.md](autenticacao-google/RF-IDF-AUTH-006.md) |
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | automatizado ⚠ revalidar (2 artefato(s)) | 4/4 | E2 2026-12-12 `623c7d3` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-AUTH-007.md](autenticacao-google/RF-IDF-AUTH-007.md) |
 | RF-IDF-AUTH-008 | Sair da conta | automatizado ⚠ revalidar (3 artefato(s)) | 6/6 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-AUTH-008.md](autenticacao-google/RF-IDF-AUTH-008.md) |
@@ -86,9 +86,9 @@ Registros: 54 de 63 RFs; a revalidar: 46.
 | RF-IDF-FAMILIA-003 | Nome da família | automatizado ⚠ revalidar (1 artefato(s)) | 9/9 | E10 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-FAMILIA-003.md](gestao-de-familia/RF-IDF-FAMILIA-003.md) |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | automatizado ⚠ revalidar (3 artefato(s)) | 10/10 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-FAMILIA-004.md](gestao-de-familia/RF-IDF-FAMILIA-004.md) |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | automatizado ⚠ revalidar (3 artefato(s)) | 10/10 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-FAMILIA-005.md](gestao-de-familia/RF-IDF-FAMILIA-005.md) |
-| RF-IDF-FAMILIA-006 | Remover membro adulto | regrediu ⚠ revalidar (3 artefato(s)) | 15/18 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou, com C01 em falta | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
+| RF-IDF-FAMILIA-006 | Remover membro adulto | regrediu | 18/19 | E6 2026-12-17 `d2e20ea` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), Maestro no emulador Android contra dev: passou, com C01 do iOS em falta | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | automatizado ⚠ revalidar (1 artefato(s)) | 4/4 | E7 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-FAMILIA-007.md](gestao-de-familia/RF-IDF-FAMILIA-007.md) |
-| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | automatizado ⚠ revalidar (3 artefato(s)) | 18/18 | E5 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-FAMILIA-008.md](gestao-de-familia/RF-IDF-FAMILIA-008.md) |
+| RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | automatizado | 18/18 | E6 2026-12-17 `d2e20ea` Local macOS: Gradle JVM e Roborazzi (Android), Maestro no emulador Android contra dev: passou | [RF-IDF-FAMILIA-008.md](gestao-de-familia/RF-IDF-FAMILIA-008.md) |
 
 ### `login-de-teste`
 
