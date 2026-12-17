@@ -255,12 +255,13 @@ def cmd_testes(a) -> None:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
+            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
-                    "maquina": os.uname().sysname}
+                    "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
             with open(arq + ".meta.json", "w", encoding="utf-8") as f:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
@@ -371,7 +372,8 @@ def carregar_testes(mod: str) -> dict:
             crit = re.findall(r"\bC(\d{2})\b", c["nome"])
             for rid in ids:
                 por_rf.setdefault(rid, {}).setdefault(comp, []).append(
-                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", "")})
+                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", ""),
+                     "sha_publicado": meta.get("sha_publicado", "")})
     return {"suites": suites, "por_rf": por_rf}
 
 
@@ -671,13 +673,13 @@ COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-ap
 SEM_JORNADA = "sem jornada"
 
 
-def cobertura_e2e(mod: str, testes: dict, capacidades: dict[str, str]) -> dict[tuple[str, str, str], str]:
+def cobertura_e2e(mod: str, testes: dict, capacidades: dict[str, str], componentes: dict[str, list[str]] | None = None) -> dict[tuple[str, str, str], str]:
     """(RF, C01, plataforma) → "" quando a jornada que cobre o caso rodou e passou contra dev; senão, o que falta (DEC-663).
 
     A matriz (`cobertura-e2e.json`, ADR-0066, DEC-232) tem uma linha por caso de teste de camada E2E da tabela do RF
     (DEC-263): `rf`, `cenario` (`C01`), `plataforma` (`and`, `ios`, `web`), `situacao`, `jornada` e `motivo`. A linha
     `coberto` diz qual jornada percorre o caso; a prova é o resultado dela em `_local/testes`. `testes` vem de
-    `carregar_testes` e `capacidades` é RF → capacidade.
+    `carregar_testes`, `capacidades` é RF → capacidade e `componentes`, RF → componentes.
     """
     j = ler_json(f"{pasta_mod(mod)}/{COBERTURA_E2E}", {}) or {}
     cob, out = _ferramenta("cobertura_e2e", COBERTURA_E2E_PY), {}
@@ -688,7 +690,8 @@ def cobertura_e2e(mod: str, testes: dict, capacidades: dict[str, str]) -> dict[t
             motivo = f"a jornada não alcança (`{l.get('motivo')}`): mude a camada na tabela ou adie, com o responsável"
         elif l.get("situacao") == "coberto":
             arq = os.path.relpath(cob.arquivo_da_jornada(mod, plat, l.get("jornada") or "-"), cob.RAIZ)
-            motivo = falta_da_jornada(rid, plat, arq, testes, pastas_do_rf(mod, rid, capacidades.get(rid, ""), plat))
+            motivo = falta_da_jornada(rid, plat, arq, testes, pastas_do_rf(mod, rid, capacidades.get(rid, ""), plat,
+                                                                                (componentes or {}).get(rid, [])))
         out[(rid, l.get("cenario", ""), plat)] = motivo
     return out
 
@@ -697,6 +700,8 @@ def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tu
     """Por que o resultado da jornada `arquivo` ainda não prova o RF na plataforma; "" quando prova.
 
     `codigo`: pastas do app em que o RF mora e as que não contam. Mudança nelas depois da rodada pede outra rodada.
+    No web, a jornada abre o app publicado em dev, e não a worktree: a tela é comparada com o SHA que o `deploy-dev`
+    tinha publicado quando a rodada começou (`sha_publicado`), e não com o SHA da worktree.
     """
     nome = os.path.splitext(os.path.basename(arquivo))[0].removesuffix(".spec")
     if not os.path.isfile(os.path.join(R, arquivo)):
@@ -707,14 +712,20 @@ def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tu
         return f"jornada `{nome}` sem resultado contra dev"
     if any(c["status"] != "passou" for c in casos):
         return f"jornada `{nome}` não passou"
-    if any(mudou_desde(c["sha"], [arquivo]) or mudou_desde(c["sha"], *codigo) for c in casos):
-        return f"jornada `{nome}` rodou antes da última mudança nela ou na tela"
+    if any(mudou_desde(c["sha"], [arquivo]) for c in casos):
+        return f"jornada `{nome}` rodou antes da última mudança nela"
+    if plat == "web" and not all(c.get("sha_publicado") for c in casos):
+        return f"jornada `{nome}` sem o SHA publicado em dev na rodada (rode pelo `testes`, com o `gh` autenticado)"
+    if any(mudou_desde(c["sha_publicado"] if plat == "web" else c["sha"], *codigo) for c in casos):
+        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat == "web" else "")
     return ""
 
 
-def pastas_do_rf(mod: str, rid: str, cap: str, plat: str) -> tuple[list[str], list[str]]:
+def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ()) -> tuple[list[str], list[str]]:
     """(pastas do app em que o RF mora, pastas que não contam): o módulo de cliente dele ou, sem módulo próprio
-    (ex.: a navegação), o app sem os módulos de cliente."""
+    (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
+    if plat == "web" and "landing-page" in comps and "web-app" not in comps:
+        return [RAIZ_COMP["landing-page"]], []
     modelo = MODULOS_PLAT.get(plat)
     if not modelo:
         return [], []
@@ -847,7 +858,7 @@ def coletar(mod: str) -> dict:
     comp_por_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     regras = regras_de_cobranca(mod)
     abrev_comp = {v: k for k, v in val.COMPONENTES.items()}
-    e2e = cobertura_e2e(mod, testes, {r["id"]: r["cap"] for r in ctx["rfs"]})
+    e2e = cobertura_e2e(mod, testes, {r["id"]: r["cap"] for r in ctx["rfs"]}, {r["id"]: r["comps"] for r in ctx["rfs"]})
     rfs = []
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
@@ -1685,6 +1696,19 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
     if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
     return out, bool(tot["falhou"])
+
+
+def sha_em_dev() -> str:
+    """SHA da última execução bem-sucedida do `deploy-dev` na `main`: o que o web de dev serve agora. "" sem o `gh`."""
+    try:
+        r = subprocess.run(["gh", "run", "list", "--workflow", "deploy-dev.yml", "--branch", "main", "--status", "success",
+                            "--limit", "1", "--json", "headSha", "--jq", ".[0].headSha"], cwd=R, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    sha = r.stdout.strip()
+    if re.fullmatch(r"[0-9a-f]{40}", sha) and subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=R).returncode:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=R)
+    return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else ""
 
 
 def na_pasta(caminho: str, pasta: str) -> bool:
