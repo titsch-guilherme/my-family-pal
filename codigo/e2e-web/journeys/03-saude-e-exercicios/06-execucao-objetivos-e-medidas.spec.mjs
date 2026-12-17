@@ -1,7 +1,7 @@
 // Journey 06 of module 03 — Running a workout, goals and measurements. Black box against the real dev environment
 // (ADR-0066): one empty test account creates its family with a dependent, builds a workout, runs it set by set, saves
 // the session, and then follows goals and measurements. Nothing is mocked or intercepted.
-import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
+import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
@@ -40,15 +40,15 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Leo');
-    await tick(page.getByRole('checkbox', { name: /É dependente/ }));
+    await page.getByRole('checkbox', { name: /É dependente/ }).check();
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
     await search(page).fill('remada curvada');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }));
+    await page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }).check();
     await page.getByRole('button', { name: /^Adicionar 2/ }).click();
     await expect(dayExercises(page)).toHaveCount(2);
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
@@ -342,7 +342,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await warning.getByRole('button', { name: 'Entendi' }).click();
     await expect(title(page, 'Novo objetivo')).toBeVisible();
     await expect(main(page).getByText('Saúde · Leo', { exact: true })).toBeVisible();
-    await tick(main(page).getByRole('radio', { name: /^Desempenho/ }));
+    await main(page).getByRole('radio', { name: /^Desempenho/ }).check();
     await main(page).getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('textbox', { name: 'Nome do desempenho' }).fill('Nadar');
     await page.getByRole('textbox', { name: 'Unidade' }).fill('m');
@@ -379,7 +379,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     const ask = page.getByRole('dialog', { name: 'Excluir “Nadar 400 m”?' });
     await expect(ask).toContainText('Os 2 registros de');
     await expect(ask.getByRole('button', { name: 'Excluir', exact: true })).toBeDisabled();
-    await tick(ask.getByRole('checkbox', { name: 'Entendo que os 2 registros serão apagados' }));
+    await ask.getByRole('checkbox', { name: 'Entendo que os 2 registros serão apagados' }).check();
     await ask.getByRole('button', { name: 'Excluir', exact: true }).click();
     await expect(title(page, 'Objetivos')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhum objetivo ainda' })).toBeVisible(SETTLED);
