@@ -63,6 +63,7 @@ class MfpNavigationSuiteTest {
     private fun assertForm(tabBar: Boolean, rail: Boolean) {
         assertEquals(tabBar, compose.onAllNodesWithTagCount(MfpNavTags.TAB_BAR) > 0, "barra")
         assertEquals(rail, compose.onAllNodesWithTagCount(MfpNavTags.RAIL) > 0, "rail")
+        assertEquals(!tabBar && !rail, compose.onAllNodesWithTagCount(MfpNavTags.DRAWER) > 0, "gaveta")
         labels.forEach { compose.onNodeWithText(it).assertExists() }
     }
 
@@ -88,6 +89,16 @@ class MfpNavigationSuiteTest {
     fun `RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos`() {
         show()
         assertForm(tabBar = false, rail = false)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1280dp-h800dp-land")
+    fun `RF-APP-NAV-004 the drawer carries the logo, the current destination and the badge read aloud`() {
+        show(selected = "Família", badge = 1 to "1 convite falhou")
+        compose.onNodeWithText("My Family Pal").assertIsDisplayed()
+        compose.onNodeWithText("Família").assertIsSelected()
+        compose.onNodeWithText("Início").assertIsNotSelected()
+        compose.onNodeWithContentDescription("1 convite falhou").assertExists()
     }
 
     @Test

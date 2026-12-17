@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -28,17 +29,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.material3.PermanentDrawerSheet
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItemColors
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldLayout
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -86,39 +79,11 @@ data class MfpNavDestination(
 /** A section row of the drawer (`mfp-nav-rail__section`, RF-APP-NAV-007): "Treinos" under Saúde. */
 data class MfpNavSection(val key: Any, val label: String, val current: Boolean)
 
-@Composable
-private fun itemColors(module: MfpModule?): NavigationSuiteItemColors {
-    val c = MfpTheme.colors
-    val (pill, iconOn) = if (module != null) moduleColors(module) else c.bgSubtle to c.textPrimary
-    return NavigationSuiteDefaults.itemColors(
-        navigationBarItemColors = NavigationBarItemDefaults.colors(
-            indicatorColor = pill,
-            selectedIconColor = iconOn,
-            selectedTextColor = c.textPrimary,
-            unselectedIconColor = c.textSecondary,
-            unselectedTextColor = c.textSecondary,
-        ),
-        navigationRailItemColors = NavigationRailItemDefaults.colors(
-            indicatorColor = pill,
-            selectedIconColor = iconOn,
-            selectedTextColor = c.textPrimary,
-            unselectedIconColor = c.textSecondary,
-            unselectedTextColor = c.textSecondary,
-        ),
-        navigationDrawerItemColors = NavigationDrawerItemDefaults.colors(
-            selectedContainerColor = pill,
-            selectedIconColor = iconOn,
-            selectedTextColor = c.textPrimary,
-            unselectedIconColor = c.textSecondary,
-            unselectedTextColor = c.textSecondary,
-        ),
-    )
-}
-
-/** Tags de teste das formas da navegação (RF-APP-NAV-002); a gaveta é a que não tem barra nem rail. */
+/** Tags de teste das formas da navegação (RF-APP-NAV-002). */
 object MfpNavTags {
     const val TAB_BAR = "mfp-tab-bar"
     const val RAIL = "mfp-nav-rail"
+    const val DRAWER = "mfp-nav-drawer"
 }
 
 /**
@@ -155,8 +120,6 @@ fun MfpNavigationSuite(
             Box(Modifier.fillMaxSize().then(if (barBelow.value) Modifier else Modifier.imePadding()), propagateMinConstraints = true) { latestContent() }
         }
     }
-    // Item colors are read in composition here: the `navigationSuiteItems` builder is not composable.
-    val colorsByModule = listOf<MfpModule?>(null, *MfpModule.entries.toTypedArray()).associateWith { itemColors(it) }
     // ADR-0028 / RN-APP-NAV-003: barra < 600, rail 600–1199, gaveta permanente ≥ 1200 (pela largura da janela).
     val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
     // Só a largura decide (RF-APP-NAV-002 C02/C04): celular em paisagem, com altura compact, também usa o rail.
@@ -167,59 +130,26 @@ fun MfpNavigationSuite(
     }
     // The TabBar shows only at the main destinations (detail screens take the whole height); the rail stays.
     val layoutType = if (!visible || (adaptive == NavigationSuiteType.NavigationBar && !showTabBar)) NavigationSuiteType.None else adaptive
-    // Large without section rows keeps Material's drawer below. Every other form goes through ONE layout call, so
-    // the screen never moves to another parent when only the navigation changes: moving it (movable content) while
-    // the keyboard opened on a root screen with a search field hid the TabBar crashed with "LayoutNode should be
-    // attached to an owner" (the screens measure through Scaffold and BoxWithConstraints, subcompositions).
-    val suite: (@Composable () -> Unit)? = when {
-        layoutType == NavigationSuiteType.NavigationBar -> {
+    // Every form goes through ONE layout call, so the screen never moves to another parent when only the navigation
+    // changes: moving it (movable content) while the keyboard opened on a root screen with a search field hid the
+    // TabBar crashed with "LayoutNode should be attached to an owner" (the screens measure through Scaffold and
+    // BoxWithConstraints, subcompositions).
+    val suite: @Composable () -> Unit = {
+        when (layoutType) {
             // Compact: the approved TabBar (52 dp items, 56 x 30 pill, 12 sp labels) instead of Material's 80 dp bar.
-            { MfpTabBar(destinations, selected, onSelect) }
+            NavigationSuiteType.NavigationBar -> MfpTabBar(destinations, selected, onSelect)
+            // Medium and expanded: the approved rail (mfp-nav-rail) instead of Material's.
+            NavigationSuiteType.NavigationRail -> MfpNavRail(destinations, selected, onSelect)
+            // Large: the approved drawer (mfp-nav-rail--expanded), with the sections of the current destination.
+            NavigationSuiteType.NavigationDrawer -> MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection)
+            // No navigation (entry flows, detail screens and the open keyboard on the phone).
+            else -> Unit
         }
-        layoutType == NavigationSuiteType.NavigationDrawer && drawerSections.isNotEmpty() -> {
-            // Large: the drawer with the section rows of the current destination (mfp-nav-rail__section).
-            { MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, colorsByModule) }
-        }
-        // Medium and expanded: the approved rail (mfp-nav-rail) instead of Material's.
-        layoutType == NavigationSuiteType.NavigationRail -> { { MfpNavRail(destinations, selected, onSelect) } }
-        // No navigation (entry flows, detail screens and the open keyboard on the phone).
-        layoutType == NavigationSuiteType.None -> { {} }
-        else -> null
     }
-    if (suite != null) {
-        NavigationSuiteScaffoldLayout(
-            navigationSuite = suite,
-            layoutType = layoutType,
-            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
-        )
-        return
-    }
-    NavigationSuiteScaffold(
-        modifier = modifier,
+    NavigationSuiteScaffoldLayout(
+        navigationSuite = suite,
         layoutType = layoutType,
-        navigationSuiteColors = NavigationSuiteDefaults.colors(
-            navigationBarContainerColor = c.bgSurface,
-            navigationRailContainerColor = c.bgSurface,
-            navigationDrawerContainerColor = c.bgSurface,
-        ),
-        containerColor = c.bgApp,
-        navigationSuiteItems = {
-            val drawer = layoutType == NavigationSuiteType.NavigationDrawer
-            (if (drawer) drawerDestinations else destinations).forEach { d ->
-                val active = d.key == (if (drawer) drawerSelected else selected)
-                item(
-                    selected = active,
-                    onClick = { onSelect(d) },
-                    icon = { Icon(if (active) d.selectedIcon else d.icon, contentDescription = null) },
-                    label = { Text(d.label, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium) },
-                    badge = d.badge?.let { count ->
-                        { Badge(containerColor = c.dangerFg, contentColor = c.bgSurface, modifier = Modifier.semantics { d.badgeLabel?.let { contentDescription = it } }) { Text("$count") } }
-                    },
-                    colors = colorsByModule.getValue(d.module),
-                )
-            }
-        },
-        content = screen,
+        content = { Box(modifier.fillMaxSize().background(c.bgApp)) { screen() } },
     )
 }
 
@@ -382,8 +312,9 @@ internal fun segmentWidths(mins: List<Int>, available: Int): IntArray {
 }
 
 /**
- * The permanent drawer (`mfp-nav-rail--expanded`) with section rows: Material's drawer items, and under the selected
- * one its sections, 48 dp high, 52 dp indent, 14 sp 500 secondary; the current one primary and 700.
+ * The permanent drawer (`mfp-nav-rail--expanded`): 320 dp of `bg-surface` with a 1 dp line on the right, the logo on
+ * top, and items of 56 dp with the icon and the label (15 sp, 700 when active) in a pill of the module pair. Under the
+ * selected one, its sections: 48 dp high, 52 dp indent, 14 sp 500 secondary; the current one primary and 700.
  */
 @Composable
 private fun MfpNavDrawer(
@@ -392,48 +323,78 @@ private fun MfpNavDrawer(
     onSelect: (MfpNavDestination) -> Unit,
     sections: List<MfpNavSection>,
     onSelectSection: (MfpNavSection) -> Unit,
-    colorsByModule: Map<MfpModule?, NavigationSuiteItemColors>,
 ) {
     val c = MfpTheme.colors
-    PermanentDrawerSheet(drawerContainerColor = c.bgSurface) {
+    Row(Modifier.fillMaxHeight().background(c.bgSurface).testTag(MfpNavTags.DRAWER)) {
         Column(
             Modifier
+                .width(319.dp)
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
                 .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            destinations.forEach { d ->
-                val active = d.key == selected
-                NavigationDrawerItem(
-                    label = { Text(d.label, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium) },
-                    selected = active,
-                    onClick = { onSelect(d) },
-                    icon = { Icon(if (active) d.selectedIcon else d.icon, contentDescription = null) },
-                    badge = d.badge?.let { count -> { Badge(containerColor = c.dangerFg, contentColor = c.bgSurface) { Text("$count") } } },
-                    colors = colorsByModule.getValue(d.module).navigationDrawerItemColors,
-                )
-                if (active) sections.forEach { section ->
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .clip(CircleShape)
-                            .selectable(selected = section.current, onClick = { onSelectSection(section) }, role = Role.Tab)
-                            .padding(start = 52.dp, end = 16.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        Text(
-                            section.label,
-                            color = if (section.current) c.textPrimary else c.textSecondary,
-                            fontSize = 14.sp,
-                            lineHeight = 16.8.sp,
-                            fontWeight = if (section.current) FontWeight.Bold else FontWeight.Medium,
-                        )
-                    }
+            MfpBrandLogo(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 20.dp))
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                destinations.forEach { d ->
+                    val active = d.key == selected
+                    DrawerItem(d, active, onSelect)
+                    if (active) sections.forEach { DrawerSection(it, onSelectSection) }
                 }
             }
         }
+        VerticalDivider(color = c.borderDefault)
+    }
+}
+
+@Composable
+private fun DrawerItem(d: MfpNavDestination, active: Boolean, onSelect: (MfpNavDestination) -> Unit) {
+    val c = MfpTheme.colors
+    val (pill, on) = if (d.module != null) moduleColors(d.module) else c.bgSubtle to c.textPrimary
+    val color = if (active) on else c.textSecondary
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(CircleShape)
+            .background(if (active) pill else Color.Transparent)
+            .selectable(selected = active, onClick = { onSelect(d) }, role = Role.Tab)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box {
+            Icon(if (active) d.selectedIcon else d.icon, contentDescription = null, tint = color, modifier = Modifier.size(24.dp))
+            if (d.badge != null) {
+                Badge(
+                    containerColor = c.dangerFg,
+                    contentColor = c.bgSurface,
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp).semantics { d.badgeLabel?.let { contentDescription = it } },
+                ) { Text("${d.badge}") }
+            }
+        }
+        Text(d.label, color = color, fontSize = 15.sp, lineHeight = 18.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun DrawerSection(section: MfpNavSection, onSelect: (MfpNavSection) -> Unit) {
+    val c = MfpTheme.colors
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(CircleShape)
+            .selectable(selected = section.current, onClick = { onSelect(section) }, role = Role.Tab)
+            .padding(start = 52.dp, end = 16.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            section.label,
+            color = if (section.current) c.textPrimary else c.textSecondary,
+            fontSize = 14.sp,
+            lineHeight = 16.8.sp,
+            fontWeight = if (section.current) FontWeight.Bold else FontWeight.Medium,
+        )
     }
 }

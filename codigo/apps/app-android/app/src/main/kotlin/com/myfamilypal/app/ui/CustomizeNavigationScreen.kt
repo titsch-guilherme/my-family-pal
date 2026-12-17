@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 /**
  * Personalizar navegação (RF-APP-NAV-010, RN-APP-NAV-013): arrastar pela alça (ou "Mover para cima/baixo", também como
  * ações do TalkBack) muda a ordem; o Início fica fixo em primeiro; "Salvar" grava e "Restaurar padrão" volta à ordem de
- * fábrica, com confirmação. Sem protótipo aprovado ainda: TopBar, ListItem, IconButton, Button, ActionDock e Dialog.
+ * fábrica, com confirmação. Protótipo NavegacaoPrincipal, estado personalizar: TopBar, ListItem, IconButton, Button, ActionDock e Dialog.
  */
 @Composable
 internal fun CustomizeNavigationScreen(
@@ -103,9 +103,9 @@ internal fun CustomizeNavigationScreen(
         MfpTopBar(title = stringResource(R.string.navigation_customize), onBack = onBack, backLabel = stringResource(R.string.common_back))
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.navigation_customize_body), style = MaterialTheme.typography.bodyLarge, color = c.textSecondary)
+            Text(stringResource(R.string.navigation_customize_body), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
             listOf(arranged.bar to R.string.navigation_in_bar, arranged.more to R.string.navigation_in_more).forEach { (group, title) ->
                 if (group.isEmpty()) return@forEach
                 if (arranged.more.isNotEmpty()) Text(stringResource(title), style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
@@ -156,17 +156,10 @@ internal fun CustomizeNavigationScreen(
                     }
                 }
             }
-            MfpButton(
-                stringResource(R.string.navigation_restore),
-                { confirming = true },
-                style = MfpButtonStyle.Secondary,
-                enabled = draft != factory || order != factory || chosenShortcuts != null,
-                modifier = Modifier.widthIn(min = 0.dp),
-            )
             if (preferences != null) {
-                Text(stringResource(R.string.navigation_home_shortcuts_title), style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
-                Text(stringResource(R.string.navigation_home_shortcuts_limit), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.navigation_home_shortcuts_title), style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                    Text(stringResource(R.string.navigation_home_shortcuts_limit), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
                     HomeShortcuts.options(draft).forEach { option ->
                         val checked = option.id in picked
                         val destinationName = stringResource(TopLevelDestination.of(option.destination).label)
@@ -180,6 +173,13 @@ internal fun CustomizeNavigationScreen(
                     }
                 }
             }
+            MfpButton(
+                stringResource(R.string.navigation_restore),
+                { confirming = true },
+                style = MfpButtonStyle.Secondary,
+                enabled = draft != factory || order != factory || chosenShortcuts != null,
+                modifier = Modifier.widthIn(min = 0.dp),
+            )
             Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))
         }
         MfpActionDock {
