@@ -181,7 +181,13 @@
       ],
       "decisao": "DEC-578",
       "gatilho": "conversa do Assistente no web",
-      "motivo": "C02: o cenário é o da mensagem do Assistente, que ainda não existe no web. O rascunho de \"Adicionar membro\" já tem teste (rf-app-nav-003.test.tsx do módulo family). Confirmado pelo Guilherme em 2026-12-17."
+      "motivo": "C02: o cenário é o da mensagem do Assistente, que ainda não existe no web. O rascunho de \"Adicionar membro\" já tem teste (rf-app-nav-003.test.tsx do módulo family). Confirmado pelo Guilherme em 2026-12-17.",
+      "casos": [
+        "C02"
+      ],
+      "componentes": [
+        "web-app"
+      ]
     }
   ],
   "excecoes_aderencia": [
