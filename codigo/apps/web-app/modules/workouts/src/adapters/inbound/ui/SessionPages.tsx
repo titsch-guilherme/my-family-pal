@@ -1024,7 +1024,7 @@ function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPic
         </div>
       )}
       {choices === null ? <Spinner label={t.common.loading} /> : null}
-      <ul className="mfp-list mfp-list--divided">
+      <ul className="mfp-list mfp-list--divided mfp-rs-sheet-list">
         {shown.map((c) => (
           <li key={c.exercise.exerciseId}>
             <ListItem

@@ -178,7 +178,7 @@ export function SwapSheet(props: { readonly exercise: WorkoutExercise | null; re
           {t.exercises.sameMuscles(list(primary.map((m) => lowerFirst(muscle(m)))))}
         </p>
       ) : null}
-      <ul className="mfp-list mfp-list--divided tp-swap-list">
+      <ul className="mfp-list mfp-list--divided tp-swap-list mfp-rs-sheet-list">
         {shown.map((x) => (
           <li key={x.exerciseId}>
             <button type="button" className={item()} onClick={() => props.onPick(x)}>
