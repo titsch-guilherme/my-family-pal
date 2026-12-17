@@ -57,7 +57,7 @@ gh pr checks <N>
 | Catálogo de textos | `catalogo_de_textos.py verificar` |
 | Arquivo gerado | rode o gerador e confirme que não sobra diferença |
 
-Uma suíte pesada por vez: outras threads usam o mesmo Mac. O `emulator-5554` é reservado para o E2E. Teste que falha: rode também na `main` pura antes de culpar o PR.
+O Mac é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.
 
 ## 3. Ler o código
 

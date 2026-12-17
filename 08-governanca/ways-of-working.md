@@ -1,24 +1,25 @@
 ---
 id: GOV-WAYS-OF-WORKING
-status: proposto
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-670]
+status: aprovado
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-670, DEC-671, DEC-672]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-17
+aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
 # Ways of working
 
 Como o Guilherme (o responsável), o coordenador e as threads trabalham neste projeto, do pedido até o `prod`. Pedido dele em 2026-12-17 (`DEC-670`).
 
-Este documento dá a visão do processo. A regra completa de cada passo fica no [`AGENTS.md`](../AGENTS.md) (seção 7), no ADR ou na decisão citada, e em caso de diferença valem eles. Só as seções 2 e 6 têm aqui a sua casa. As regras marcadas com **(a confirmar)** já são praticadas, mas ainda não têm decisão escrita do responsável; a lista está na seção 9.
+Este documento dá a visão do processo. A regra completa de cada passo fica no [`AGENTS.md`](../AGENTS.md) (seção 7), no ADR ou na decisão citada, e em caso de diferença valem eles. Só as seções 2 e 6 têm aqui a sua casa.
 
 ## 1. Quem faz o quê
 
 | Papel | Faz | Não faz |
 |---|---|---|
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
-| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac **(a confirmar)**, avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
-| **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador **(a confirmar)** |
+| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
+| **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
 | **Thread de E2E** | Escreve e roda as jornadas contra dev e mergeia os próprios PRs depois de aprovados | Não usa mock |
 | **Thread de revisão** | Revisa um PR que não escreveu, grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
 
@@ -29,7 +30,7 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 - **Tudo no Mac do responsável**, e a nuvem o mínimo possível (`DEC-009`, regra 14). O clone principal é `/Users/jessicatitschkoski/projects/my-family-pal`; não se cria outro clone.
 - **Uma worktree por thread**, em `.claude/worktrees/<nome>`, com a skill `/iniciar-trabalho`.
 - **As threads trabalham por módulo** (ADR-0081). O web abre caminho em cada capacidade; Android e iOS vêm depois (`DEC-055`, regra 22).
-- **Faixa de números por thread (a confirmar).** Antes de criar `DEC`, ADR, PQ, DIV ou rodada, a thread pede uma faixa ao coordenador e anota a faixa na primeira linha que usar, como em "(Faixa DEC-660 a DEC-669 dos portões por capacidade.)". Confira também os PRs abertos: número repetido só aparece no merge.
+- **Faixa de números por thread (`DEC-672`).** Antes de criar `DEC`, ADR, PQ, DIV ou rodada, a thread pede uma faixa ao coordenador e anota a faixa na primeira linha que usar, como em "(Faixa DEC-660 a DEC-669 dos portões por capacidade.)". Confira também os PRs abertos: número repetido só aparece no merge.
 - **Decisão do responsável vira `DEC` no mesmo turno** (regra 16). Antes de perguntar de novo, leia as [decisões vigentes](decisoes-vigentes.md).
 
 ## 3. Do pedido ao `prod`
@@ -61,11 +62,11 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
 
 ## 6. O Mac é dividido
 
-Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele travou com um segundo emulador aberto, e o trabalho de todas parou.
+Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele travou com um segundo emulador aberto, e o trabalho de todas parou. As regras abaixo são da `DEC-672`, salvo a 4.
 
-1. **Um build ou suíte pesada por vez (a confirmar).** Peça a vez ao coordenador e devolva quando terminar.
-2. **Aparelhos por revezamento (a confirmar).** São dois: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max, UDID `06B3C5C0-A415-4D71-A870-5671E622A809` (iOS). O coordenador dá a vez, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13).
-3. **Nunca abra um emulador extra (a confirmar).** Nem por pouco tempo.
+1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
+2. **Aparelhos por revezamento.** São dois: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max, UDID `06B3C5C0-A415-4D71-A870-5671E622A809` (iOS). O coordenador dá a vez, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13).
+3. **Nunca abra um emulador extra.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh
    ./gradlew --status
@@ -75,14 +76,14 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
    ./gradlew --stop
    ```
    O `--stop` derruba os daemons da mesma versão do Gradle em todas as worktrees. Com um `BUSY` de outra thread, não encerre: avise o coordenador, e quem terminar por último limpa.
-5. **O Mac fica com a tampa aberta durante as rodadas (a confirmar).** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
-6. **Não encerre processo de outra thread (a confirmar).**
+5. **O Mac fica com a tampa aberta durante as rodadas de teste.** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
+6. **Não mexa em arquivo nem encerre processo de outra thread.** Combine pelo coordenador.
 
 ## 7. Como falar com o responsável
 
 - **Comece pelo resultado ou pela pergunta.** Diga o que passou, o que falta e, por capacidade, `X de Y` RFs completos.
 - **Perguntas num lote só,** cada uma com uma recomendação (regra 19).
-- **Revisão e relatório** são gerados no Mac e informados com o caminho completo (`DEC-009`), com versão standalone quando ele vai abrir sem o servidor (`/preparar-revisao`), e são publicados também como artefato, para abrir no celular **(a confirmar)**.
+- **Revisão e relatório** são gerados no Mac e informados com o caminho completo (`DEC-009`), com versão standalone quando ele vai abrir sem o servidor (`/preparar-revisao`), e são publicados também como artefato, para abrir no celular (`DEC-672`).
 - **Ele está ausente:** siga com o que pode ser desfeito, escolha a opção que parecer correta e registre para ele rever (`DEC-061`). O que está na seção 8 espera.
 
 ## 8. O que sempre espera o ok do responsável
@@ -95,19 +96,6 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
 
 A lista do que **não** pede ok está na regra 15 do `AGENTS.md`.
 
-## 9. Regras a confirmar
-
-| Regra | Seção | Por que está aqui |
-|---|---|---|
-| O coordenador reparte as faixas de numeração | 2 | Praticada desde 2026-12-13, depois de colisões entre PRs |
-| Um build pesado por vez | 6 | Já está na `/revisar-pr`; falta valer para todas as threads |
-| Dois aparelhos, por revezamento, sem emulador extra | 6 | Veio do travamento de 2026-12-17 |
-| Tampa do Mac aberta nas rodadas | 6 | Visto nas rodadas do iPhone em 2026-12-17: o Mac suspende com a tampa fechada |
-| Não mexer em arquivo nem encerrar processo de outra thread sem combinar pelo coordenador | 1 e 6 | Orientação do coordenador às threads; não há decisão escrita |
-| Relatório publicado também como artefato | 7 | Praticada nas rodadas desde 2026-12-13 |
-
-Com a confirmação, elas viram uma `DEC`, a marca sai do texto e o documento passa a `aprovado`.
-
-## 10. Como este documento muda
+## 9. Como este documento muda
 
 Regra nova entra primeiro na casa dela (`DEC`, ADR ou `AGENTS.md`) e depois aqui, no mesmo PR. Se este documento e a casa da regra divergirem, corrija este.
