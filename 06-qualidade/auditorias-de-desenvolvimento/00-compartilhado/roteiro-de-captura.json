@@ -763,6 +763,10 @@
         "and",
         "ios"
       ],
+      "so_evidencia": [
+        "and",
+        "ios"
+      ],
       "como_chegar": "Família → Adicionar membro → tocar em Nome"
     },
     {
@@ -780,6 +784,10 @@
         "and",
         "ios"
       ],
+      "so_evidencia": [
+        "and",
+        "ios"
+      ],
       "como_chegar": "Saúde → iniciar treino → registrar a série 1 → tocar na carga da série seguinte"
     },
     {
@@ -794,6 +802,9 @@
       ],
       "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
       "plataformas": [
+        "ios"
+      ],
+      "so_evidencia": [
         "ios"
       ],
       "como_chegar": "Saúde → iniciar treino → tocar na carga da série"
@@ -854,6 +865,10 @@
       ],
       "descricao": "Folha com campo acima do teclado",
       "plataformas": [
+        "and",
+        "ios"
+      ],
+      "so_evidencia": [
         "and",
         "ios"
       ],

@@ -16,13 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import com.myfamilypal.core.testing.SimulatedKeyboard
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -345,7 +342,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 clock.advance(12)
                 s
             }),
-            // TecladoEFolhas (00-compartilhado, RF-APP-TELA-001 and -002): the workout is where the app shows these states.
+            // TecladoEFolhas (00-compartilhado, RF-APP-TELA-001 and -002): the workout and its note sheet with the keyboard; the other states are in the app's capture test.
             SessionCase(
                 listOf("RF-APP-TELA-001"), "tela-treino-teclado",
                 session {
@@ -359,10 +356,6 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                     SimulatedKeyboard.show()
                 },
             ),
-            SessionCase(listOf("RF-APP-TELA-002"), "tela-folha", session({ openMenu() }) { afterFirstPulloverSet() }),
-            SessionCase(listOf("RF-APP-TELA-002"), "tela-folha-arrastando", session({ openMenu() }) { afterFirstPulloverSet() }, gesture = {
-                onNodeWithText("Ver histórico").performTouchInput { down(center); repeat(8) { moveBy(Offset(0f, 30f)) } }
-            }),
             SessionCase(listOf("RF-APP-TELA-002"), "tela-folha-teclado", session({ openNote() }) { afterFirstPulloverSet() }, gesture = {
                 onNodeWithContentDescription("Nota").performClick()
                 SimulatedKeyboard.show()

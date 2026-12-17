@@ -13,6 +13,9 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
@@ -146,6 +149,17 @@ class NavigationScreenshotTest(private val case: Case) {
             waitUntil(WAIT) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         }
 
+        /** Receitas → Frango ao curry com arroz → Mais ações. */
+        private fun App.recipeActions() {
+            tap("Alimentação")
+            tap("Receitas")
+            see("Frango ao curry com arroz")
+            onAllNodesWithText("Frango ao curry com arroz").onFirst().performScrollTo().performClick()
+            waitUntil(WAIT) { onAllNodesWithContentDescription("Mais ações").fetchSemanticsNodes().isNotEmpty() }
+            onAllNodesWithContentDescription("Mais ações").onFirst().performClick()
+            see("Marcar como favorita")
+        }
+
         private fun App.ownProfile() {
             family()
             tap("Guilherme (você)")
@@ -199,14 +213,19 @@ class NavigationScreenshotTest(private val case: Case) {
                 see("Marina")
                 check(onAllNodesWithText("Adicionar membro").fetchSemanticsNodes().isEmpty()) { "a dependent does not add members" }
             },
-            // TecladoEFolhas: the form with the keyboard; the workout and sheet states are in the capture test of workouts.
+            // TecladoEFolhas: the form with the keyboard and the sheet; the workout and the sheet with a field are in the capture test of workouts.
             Case(listOf("RF-APP-TELA-001"), "tela-formulario") { addMember() },
             Case(listOf("RF-APP-TELA-001"), "tela-formulario-teclado") {
                 addMember()
                 onAllNodes(hasSetTextAction()).onFirst().performClick()
-                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Pedro")
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bia")
                 waitForIdle()
                 runOnUiThread { SimulatedKeyboard.show() }
+            },
+            Case(listOf("RF-APP-TELA-002"), "tela-folha") { recipeActions() },
+            Case(listOf("RF-APP-TELA-002"), "tela-folha-arrastando") {
+                recipeActions()
+                onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 34f)) } }
             },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()
