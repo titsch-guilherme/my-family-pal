@@ -164,6 +164,18 @@
       "decisao": "DEC-578",
       "gatilho": "sexto destino da navegação no web",
       "motivo": "C05 (destino atual dentro de \"Mais\"): com cinco destinos não existe \"Mais\" na barra do web, então falta só a captura desse caso; a regra tem teste mockado. Confirmado pelo Guilherme em 2026-12-17."
+    },
+    {
+      "rf": "RF-APP-NAV-003",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "decisao": "DEC-578",
+      "gatilho": "conversa do Assistente no web",
+      "motivo": "C02: o cenário é o da mensagem do Assistente, que ainda não existe no web. O rascunho de \"Adicionar membro\" já tem teste (rf-app-nav-003.test.tsx do módulo family). Confirmado pelo Guilherme em 2026-12-17."
     }
   ],
   "excecoes_aderencia": [
