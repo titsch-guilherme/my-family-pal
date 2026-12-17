@@ -5,10 +5,11 @@
 
 import { ActionDock, ASSISTIVE_ONLY, Avatar, avatarToneFor, Badge, Button, EmptyState, FirstLoad, IconButton, isWaitingForNetwork, ListItemContent, PullToRefresh, SkeletonList, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { forgetAddMemberDraft } from './add-member-draft.ts';
 import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
@@ -75,6 +76,10 @@ export function FamilyPage() {
   const detail = useMatch({ path: '/family/:section/*' });
   const adding = useMatch({ path: '/family/add' });
   const about = useMatch({ path: '/family/about/*' });
+  // Leaving "Adicionar membro" for another screen of Family ends what was being typed; another destination does not.
+  useEffect(() => {
+    if (!adding) forgetAddMemberDraft();
+  }, [adding]);
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
   const data = useDataScreen([members, summary, invites, context]);
