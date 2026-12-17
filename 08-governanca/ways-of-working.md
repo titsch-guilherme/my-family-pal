@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-670, DEC-671, DEC-672]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-17
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -19,8 +19,8 @@ Este documento dá a visão do processo. A regra completa de cada passo fica no 
 |---|---|---|
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
 | **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
-| **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
-| **Thread de E2E** | Escreve e roda as jornadas contra dev e mergeia os próprios PRs depois de aprovados | Não usa mock |
+| **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código, **a jornada E2E do que implementa** (`DEC-673`) e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
+| **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas que faltam do que foi implementado antes da `DEC-673`, fora da rodada de feedbacks, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
 | **Thread de revisão** | Revisa um PR que não escreveu, grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
 
 O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclusive do coordenador, não é ok (`AGENTS.md`, regra 15).
@@ -39,10 +39,10 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 |---|---|---|---|
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
-| 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR | O comando |
+| 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
 | 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`) | Thread de revisão (`DEC-601`) |
-| 5. Dev | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; jornadas E2E contra dev, rodadas no Mac | A CI, no deploy; a thread de E2E, nas jornadas |
-| 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento` | O comando |
+| 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada no Mac contra dev. **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
+| 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |
 
 Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) e [ADR-0081](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md). O módulo fecha quando todas as capacidades passam no portão de qualidade. PR só de documentos não passa pelo portão de código.
@@ -57,6 +57,10 @@ Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-
 
 ## 5. Testes e ambientes
 
+- **Quem implementa escreve o próprio E2E (`DEC-673`).** Vale para tudo o que é novo e para todas as implementações da rodada de feedbacks, inclusive as que já estão em PR.
+  1. O PR da feature pode entrar sem a jornada nova. A revisão registra a pendência, com a thread que implementou como dona.
+  2. Depois do merge, a mesma thread escreve a jornada dos casos E2E que criou ou mudou e a roda contra dev.
+  3. Só com a jornada passando a feature conta como implementada. Até lá, o relato ao responsável diz "na `main`, falta o E2E".
 - **E2E é caixa preta e sem mock:** Maestro e Playwright contra dev, com contas criadas para o teste (ADR-0066, regra 24). Caso que o E2E não alcança passa para outra camada, com a aprovação do responsável (`DEC-476`, `DEC-482`).
 - **Nenhum mock em dev nem em `prod`** (ADR-0067, regra 23). Dado simulado só em teste nativo, teste de componente e captura de estado.
 
