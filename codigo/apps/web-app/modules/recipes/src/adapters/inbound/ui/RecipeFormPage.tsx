@@ -147,7 +147,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
       bodyAs="form"
       bodyProps={{ id: 'recipe-form', noValidate: true, onSubmit: (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); void save(); } } as never}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           <Button type="submit" form="recipe-form" busy={action.busy}>
             {recipeId ? t.recipes.saveChanges : t.recipes.save}
           </Button>
@@ -328,7 +328,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
       gap={3}
       topBar={props.topBar}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           {editing ? (
             <Button variant="text" onClick={props.onRemove}>
               {t.recipes.removeIngredient}
