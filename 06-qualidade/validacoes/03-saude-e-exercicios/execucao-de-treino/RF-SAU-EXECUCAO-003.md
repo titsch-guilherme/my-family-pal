@@ -49,20 +49,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Acrescentar série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Acrescentar série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Acrescentar série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C02 Remover série | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
-| C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E11 | passou |
+| C02 Remover série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Remover série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
-| C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E11 | passou |
+| C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 O treino não muda sozinho | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E9 | passou |
 | C01 Acrescentar série | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Remover série | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 O treino não muda sozinho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C01 Acrescentar série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C02 Remover série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C03 O treino não muda sozinho | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Acrescentar série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C02 Remover série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C03 O treino não muda sozinho | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 
 ## 2. Execuções
 
@@ -81,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E10 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 | E11 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E12 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 
 ## 3. RNF verificados junto
 

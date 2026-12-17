@@ -50,10 +50,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Detalhe | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Detalhe | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino002Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Detalhe | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino002Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Detalhe | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-002.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Detalhe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino002Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Detalhe | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Detalhe | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E6 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 | E7 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E8 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 
 ## 3. RNF verificados junto
 

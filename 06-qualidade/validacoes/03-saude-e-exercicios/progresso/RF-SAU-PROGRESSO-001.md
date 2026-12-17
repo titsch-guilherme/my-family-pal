@@ -58,19 +58,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Registro válido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Registro válido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Registro válido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Registro válido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Data futura | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Data futura | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Data futura | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Data futura | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Valor inválido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Valor inválido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Valor inválido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Valor inválido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Registro em data anterior | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Registro em data anterior | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Registro em data anterior | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Registro em data anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Alvo atingido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C05 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-001.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Registro válido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso001Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Data futura | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso001Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -90,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: treinos 164, metas 104 e shell 80 testes; NavigationRail da r15 |
 | E5 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 | E6 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E7 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
 
 ## 3. RNF verificados junto
 
