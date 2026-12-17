@@ -151,7 +151,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot, E2E | `codigo/apps/app-android/feature/navegacao-principal/src/test/kotlin/com/myfamilypal/feature/navegacao-principal/RfAppNav001Test.kt` |
+| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot | `codigo/apps/app-android/feature/navegacao-principal/src/test/kotlin/com/myfamilypal/feature/navegacao-principal/RfAppNav001Test.kt` |
 | C02 Mesma ordem em todas as plataformas e formas | cobre | Unitário, Screenshot | `codigo/apps/app-android/feature/navegacao-principal/src/test/kotlin/com/myfamilypal/feature/navegacao-principal/RfAppNav001Test.kt` |
 | C03 Módulo que ainda não existe não aparece | cobre | Unitário, Screenshot, E2E | `codigo/apps/app-android/feature/navegacao-principal/src/test/kotlin/com/myfamilypal/feature/navegacao-principal/RfAppNav001Test.kt` |
 | C04 Módulo novo entra no fim da ordem | cobre | Unitário | `codigo/apps/app-android/feature/navegacao-principal/src/test/kotlin/com/myfamilypal/feature/navegacao-principal/RfAppNav001Test.kt` |

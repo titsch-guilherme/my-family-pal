@@ -3,7 +3,7 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-16",
-  "gerado_em": "2026-12-16T20:03:20",
+  "gerado_em": "2026-12-16T21:24:09",
   "total_rf": 18,
   "prontos": 18,
   "percentual": 100.0,
@@ -691,7 +691,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-14-r11; cenários por camada: Unitário 4, Mockado 3, Screenshot 1, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-17-portoes-e-casos-sem-e2e; cenários por camada: Unitário 4, Mockado 4, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -820,7 +820,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r09; cenários por camada: Unitário 4, Screenshot 3, E2E 2"
+          "detalhe": "aprovados na rodada 2026-12-17-portoes-e-casos-sem-e2e; cenários por camada: Unitário 4, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1078,7 +1078,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r09; cenários por camada: Mockado 4, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-17-portoes-e-casos-sem-e2e; cenários por camada: Unitário 3, Mockado 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1594,7 +1594,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-13-r09; cenários por camada: Unitário 1, Mockado 7, Screenshot 3, E2E 8"
+          "detalhe": "aprovados na rodada 2026-12-17-portoes-e-casos-sem-e2e; cenários por camada: Unitário 2, Mockado 7, Screenshot 3, E2E 8"
         },
         {
           "grupo": "Requisito",
@@ -2512,14 +2512,14 @@
     "CT:RF-APP-DADOS-003": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-DADOS-004": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-DADOS-005": "aprovado na rodada 2026-12-13-r09",
-    "CT:RF-APP-DADOS-006": "aprovado na rodada 2026-12-14-r11",
-    "CT:RF-APP-NAV-001": "aprovado na rodada 2026-12-13-r09",
+    "CT:RF-APP-DADOS-006": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e",
+    "CT:RF-APP-NAV-001": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e",
     "CT:RF-APP-NAV-002": "aprovado na rodada 2026-12-13-r09",
-    "CT:RF-APP-NAV-003": "aprovado na rodada 2026-12-13-r09",
+    "CT:RF-APP-NAV-003": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e",
     "CT:RF-APP-NAV-004": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-005": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-006": "aprovado na rodada 2026-12-13-r09",
-    "CT:RF-APP-NAV-007": "aprovado na rodada 2026-12-13-r09",
+    "CT:RF-APP-NAV-007": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e",
     "CT:RF-APP-NAV-008": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-009": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-010": "aprovado na rodada 2026-12-13-r09",

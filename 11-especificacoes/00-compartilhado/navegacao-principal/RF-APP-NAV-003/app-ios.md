@@ -143,9 +143,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Voltar a um destino retoma onde parou | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
-| C02 Rascunho não se perde ao trocar de destino | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
+| C01 Voltar a um destino retoma onde parou | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
+| C02 Rascunho não se perde ao trocar de destino | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
 | C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav003Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-NAV-003] <título do cenário>`, para `grep -r RF-APP-NAV-003 codigo/` achar todos.

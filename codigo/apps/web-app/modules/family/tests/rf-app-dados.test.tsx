@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // RF-APP-DADOS-001 to -004 (00-compartilhado, dados-e-conexao; compartilhado/DadosEConexao prototype) on the Family
 // screen of the web-app: tab data in memory, refresh (pull and button), offline, and unavailable actions.
-import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { PullToRefresh } from '@mfp/ui';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { onlineManager } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FamilyGateway } from '../src/domain/family-gateway.ts';
@@ -92,6 +93,13 @@ describe('RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho', 
     c.release();
     expect(await list()).toBeTruthy();
     expect(screen.queryByRole('status', { name: 'Carregando membros' })).toBeNull();
+  });
+
+  it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton comes inside the screen, with the title, while the family is not known yet', async () => {
+    await renderFamily('/family', { gateway: { getMyContext: () => new Promise(() => undefined) } });
+    const skeleton = await screen.findByRole('status', { name: 'Carregando membros' });
+    expect(screen.getByRole('heading', { name: 'Família' })).toBeTruthy();
+    expect(skeleton.closest('.mfp-screen__body')).toBeTruthy();
   });
 
   it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a failed first read leaves the skeleton for the error', async () => {
@@ -193,6 +201,23 @@ describe('RF-APP-DADOS-002 Puxar para atualizar', () => {
     fireEvent.touchMove(target, { touches: [{ clientY: 120 }] });
     fireEvent.touchEnd(target);
     await waitFor(() => expect(c.calls()).toBe(before + 1));
+  });
+
+  it('[RF-APP-DADOS-001] C01 a refresh the app makes by itself shows the progress bar, without the indicator of the pull gesture', () => {
+    const ui = (refreshing: boolean) => (
+      <PullToRefresh onRefresh={() => undefined} refreshing={refreshing} label="Atualizando">
+        <p>lista</p>
+      </PullToRefresh>
+    );
+    const { rerender, container } = render(ui(true));
+    expect(container.querySelector('.mfp-pull__puck')).toBeNull();
+    rerender(ui(false));
+    const target = screen.getByText('lista');
+    fireEvent.touchStart(target, { touches: [{ clientY: 10 }] });
+    fireEvent.touchMove(target, { touches: [{ clientY: 120 }] });
+    fireEvent.touchEnd(target);
+    rerender(ui(true));
+    expect(screen.getByRole('status', { name: 'Atualizando' })).toBeTruthy();
   });
 
   it('[RF-APP-DADOS-002] C02 dragging in the middle of the list only scrolls, without refreshing', async () => {

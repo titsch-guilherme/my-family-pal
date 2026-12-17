@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+  "gerado_em": "2026-12-17T01:22:59Z",
+  "exportado_em": "2026-12-17T01:28:49Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, thread do E2E, 2026-12-17 01:28:49 UTC: \"revisao de Portões e casos sem E2E aprovada\"",
+  "itens": {
+    "CT:RF-APP-NAV-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "48e1b50cb2fdf6a1",
+      "tipo": "ct",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Destinos principais e ordem padrão"
+    },
+    "CT:RF-APP-NAV-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d69e00191d452b2",
+      "tipo": "ct",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar"
+    },
+    "CT:RF-APP-NAV-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "857b9c4fc517e004",
+      "tipo": "ct",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções"
+    },
+    "CT:RF-APP-DADOS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d8d617468362b157",
+      "tipo": "ct",
+      "id": "RF-APP-DADOS-006",
+      "titulo": "Voltar de uma criação atualiza a tela de origem"
+    }
+  }
+}

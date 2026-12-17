@@ -45,12 +45,12 @@ Cenário: Módulo novo entra no fim da ordem
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Os cinco destinos de hoje, na ordem padrão | and, ios, web | — | and, ios, web | and, ios, web |
-| C02 Mesma ordem em todas as plataformas e formas | and, ios, web | — | and, ios, web | — |
-| C03 Módulo que ainda não existe não aparece | and, ios, web | — | and, ios, web | and, ios, web |
-| C04 Módulo novo entra no fim da ordem | and, ios, web | — | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Os cinco destinos de hoje, na ordem padrão | and, ios, web | — | and, ios, web | — | volta ao E2E quando o Assistente for lançado em dev |
+| C02 Mesma ordem em todas as plataformas e formas | and, ios, web | — | and, ios, web | — | — |
+| C03 Módulo que ainda não existe não aparece | and, ios, web | — | and, ios, web | and, ios | no web, volta ao E2E quando o Assistente for lançado em dev |
+| C04 Módulo novo entra no fim da ordem | and, ios, web | — | — | — | — |
 
 ### RF-APP-NAV-002 — Forma da navegação pela largura da janela
 
@@ -132,12 +132,12 @@ Cenário: Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-1
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Voltar a um destino retoma onde parou | — | and, ios, web | — | and, ios, web |
-| C02 Rascunho não se perde ao trocar de destino | — | and, ios, web | — | and, ios, web |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | — | and, ios, web | — | and, ios, web |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | — | and, ios, web | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Voltar a um destino retoma onde parou | and, ios | web | — | web | não se aplica à tela de telefone: a barra some nas telas internas; o teste cobre a tela larga (tablet e iPad) |
+| C02 Rascunho não se perde ao trocar de destino | and, ios | web | — | web | não se aplica à tela de telefone (ver C01) |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and, ios | web | — | web | não se aplica à tela de telefone (ver C01) |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | — | and, ios, web | — | — | — |
 
 ### RF-APP-NAV-004 — Destino atual visível e anunciado
 
@@ -324,17 +324,17 @@ Cenário: Trocar de seção pelo seletor também empilha
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Seções de Saúde | — | — | and, ios, web | and, ios, web |
-| C02 O membro escolhido acompanha a troca de seção | — | and, ios, web | — | and, ios, web |
-| C03 Seção lembrada ao voltar ao destino | — | and, ios, web | — | and, ios, web |
-| C04 Seções na gaveta | — | and, ios, web | and, ios, web | — |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | — | — | and, ios, web | and, ios, web |
-| C06 Voltar do Android leva à seção anterior | — | and | — | and |
-| C07 Voltar do navegador leva à seção anterior | — | web | — | web |
-| C08 Na primeira seção aberta, vale o voltar da navegação principal | and | and | — | and |
-| C09 Trocar de seção pelo seletor também empilha | — | and | — | and |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Seções de Saúde | — | — | and, ios, web | and, ios, web | — |
+| C02 O membro escolhido acompanha a troca de seção | — | and, ios, web | — | and, ios, web | — |
+| C03 Seção lembrada ao voltar ao destino | — | and, ios, web | — | and, ios, web | — |
+| C04 Seções na gaveta | — | and, ios, web | and, ios, web | — | — |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | and, ios, web | — | and, ios, web | and, ios, web | — |
+| C06 Voltar do Android leva à seção anterior | — | and | — | and | — |
+| C07 Voltar do navegador leva à seção anterior | — | web | — | web | — |
+| C08 Na primeira seção aberta, vale o voltar da navegação principal | and | and | — | and | — |
+| C09 Trocar de seção pelo seletor também empilha | — | and | — | and | — |
 
 ### RF-APP-NAV-008 — Mesma navegação para o dependente
 

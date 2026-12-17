@@ -110,16 +110,23 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
 }
 
 /**
- * Persona of the dev fake: `admin` (the seed above), `nova` (Guilherme signed in, no family yet: CriarFamilia) or
- * `dependente` (Lia signed in with her linked dependent account, RF-APP-NAV-008).
+ * Persona of the dev fake: `admin` (the seed above), `nova` (Guilherme signed in, no family yet: CriarFamilia),
+ * `dependente` (Lia signed in with her linked dependent account, RF-APP-NAV-008) or `semfalha` (the seed with Ana's
+ * invite still valid, so nothing needs attention and no destination carries the badge, DEC-573).
  */
-export type FakePersona = 'admin' | 'nova' | 'dependente';
+export const FAKE_PERSONAS = ['admin', 'nova', 'dependente', 'semfalha'] as const;
+export type FakePersona = (typeof FAKE_PERSONAS)[number];
 
 export function createFakeStateFor(persona: FakePersona, now: () => Date = () => new Date()): FakeState {
   const state = createFakeState(now);
   if (persona === 'nova') {
     state.families.clear();
     for (const [id, user] of state.users) state.users.set(id, { ...user, familyId: undefined });
+  }
+  if (persona === 'semfalha') {
+    for (const family of state.families.values()) {
+      for (const invite of family.invites) invite.expiresAt = new Date(now().getTime() + 5 * DAY).toISOString();
+    }
   }
   if (persona === 'dependente') {
     state.users.set('u-lia', { userId: 'u-lia', name: 'Lia Silva', email: 'lia@example.test', familyId: 'f-1' });
