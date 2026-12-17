@@ -185,7 +185,7 @@ object SessionRules {
      * (RN-SAU-EXECUCAO-005): the exercise's, or, in a superset, only after the last exercise of the group, with the sum
      * of the group's rests. The session then moves to the next set to do.
      */
-    fun log(s: WorkoutSession, exercise: Int, set: Int, now: Instant, previous: List<ExerciseSession> = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession {
+    fun log(s: WorkoutSession, exercise: Int, set: Int, now: Instant, previous: List<ExerciseSession>? = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession {
         val logged = updateSet(s, exercise, set, now) { it.copy(done = true, completedAt = it.completedAt ?: now) }
         val withRecords = markRecords(logged, exercise, previous, now)
         val block = blockOf(withRecords, exercise)
@@ -206,8 +206,44 @@ object SessionRules {
     }
 
     /** Corrects a logged set (RN-SAU-EXECUCAO-002 C07): volume and records are recalculated. */
-    fun correct(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?, now: Instant, previous: List<ExerciseSession> = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession =
+    fun correct(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?, now: Instant, previous: List<ExerciseSession>? = s.exercises[exercise].last?.let(::listOf).orEmpty()): WorkoutSession =
         markRecords(updateSet(s, exercise, set, now) { it.copy(reps = reps, loadKg = loadKg) }, exercise, previous, now)
+
+    /**
+     * What the history adds to an exercise of the session once it is known (it is read after the session opens, never
+     * before: RN-SAU-EXECUCAO-010): the last values where a set still to do has none (RN-SAU-EXECUCAO-003), the last note
+     * and the records of the sets done. Not an activity of the person: `lastActivityAt` stays.
+     */
+    fun withHistory(s: WorkoutSession, exerciseId: String, previous: List<ExerciseSession>): WorkoutSession =
+        s.exercises.indices.filter { s.exercises[it].item.exerciseId == exerciseId }.fold(s) { acc, i ->
+            val filled = if (acc.exercises[i].last != null) acc else updateExercise(acc, i, acc.lastActivityAt) { e ->
+                val known = snapshot(e.item, previous)
+                e.copy(
+                    sets = e.sets.mapIndexed { n, set ->
+                        val k = known.sets.getOrNull(n)
+                        if (set.done || k == null) set else set.copy(reps = set.reps ?: k.reps, loadKg = set.loadKg ?: k.loadKg, durationSeconds = set.durationSeconds ?: k.durationSeconds)
+                    },
+                    lastNote = known.lastNote,
+                    last = known.last,
+                )
+            }
+            markRecords(filled, i, previous, acc.lastActivityAt)
+        }
+
+    /**
+     * The session with the supersets its workout has now (DEC-524): made or undone in the workout while the session is
+     * open, they show in the session. Only the grouping follows, and only while the workout still has the exercises the
+     * session was copied from (RN-SAU-EXECUCAO-002). The same object when nothing changes.
+     */
+    fun withWorkoutSupersets(s: WorkoutSession, workout: List<WorkoutExercise>): WorkoutSession {
+        val now = workout.associateBy { it.id }
+        val copied = s.exercises.filter { it.origin != SessionOrigin.Added }
+        if (copied.map { it.item.id }.toSet() != now.keys || copied.size != workout.size) return s
+        val groups = s.exercises.map { e -> if (e.origin == SessionOrigin.Added) null else now.getValue(e.item.id).supersetGroup }
+        val next = groups.mapIndexed { i, g -> g.takeIf { it != null && (groups.getOrNull(i - 1) == it || groups.getOrNull(i + 1) == it) } }
+        if (next == s.exercises.map { it.item.supersetGroup }) return s
+        return s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(item = e.item.copy(supersetGroup = next[i])) })
+    }
 
     /** "Adicionar série": a new set with the values of the last one (RN-SAU-EXECUCAO-003). */
     fun addSet(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
@@ -350,7 +386,9 @@ object SessionRules {
         return null
     }
 
-    private fun markRecords(s: WorkoutSession, exercise: Int, previous: List<ExerciseSession>, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
+    private fun markRecords(s: WorkoutSession, exercise: Int, previous: List<ExerciseSession>?, now: Instant): WorkoutSession = updateExercise(s, exercise, now) { e ->
+        // History not read yet: the records stay as they are until [withHistory].
+        if (previous == null) return@updateExercise e
         if (previous.isEmpty() || e.item.logType == LogType.Duration) return@updateExercise e.copy(sets = e.sets.map { it.copy(record = false) })
         val ordered = previous.sortedBy { it.date }
         val bestLoad = ordered.flatMap { it.sets }.mapNotNull { it.loadKg }.maxOrNull() ?: 0.0

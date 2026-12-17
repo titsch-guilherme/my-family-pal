@@ -32,9 +32,13 @@ public struct SessionExercise: Sendable, Equatable, Identifiable, Codable {
     public var lastNote: String?
     /// Sessões anteriores do exercício (sugestões e recordes).
     public var history: [ExerciseHistoryEntry]
+    /// `false` enquanto o histórico não foi lido: a sessão abre sem esperar por ele (RN-SAU-EXECUCAO-010). Opcional
+    /// para ler as sessões já guardadas no aparelho.
+    public var historyRead: Bool?
     public init(id: String, exercise: Exercise, sets: [SessionSet], restSeconds: Int, supersetId: String? = nil, skipped: Bool = false,
                 swappedFrom: Exercise? = nil, addedToday: Bool = false, note: String = "", lastNote: String? = nil,
-                history: [ExerciseHistoryEntry] = []) {
+                history: [ExerciseHistoryEntry] = [], historyRead: Bool? = nil) {
+        self.historyRead = historyRead
         self.id = id; self.exercise = exercise; self.sets = sets; self.restSeconds = restSeconds; self.supersetId = supersetId
         self.skipped = skipped; self.swappedFrom = swappedFrom; self.addedToday = addedToday; self.note = note
         self.lastNote = lastNote; self.history = history
@@ -111,7 +115,9 @@ public enum SessionRules {
     public static func start(id: String, workout: Workout?, memberId: String, recordedBy: String, at now: Date, freeName: String,
                              history: [String: [ExerciseHistoryEntry]]) -> WorkoutSession {
         let exercises = (workout?.items ?? []).enumerated().map { i, item in
-            sessionExercise(id: "\(id)-\(i)", item: item, history: history[item.exercise.id] ?? [])
+            var ex = sessionExercise(id: "\(id)-\(i)", item: item, history: history[item.exercise.id] ?? [])
+            if history[item.exercise.id] == nil { ex.historyRead = false }
+            return ex
         }
         return WorkoutSession(id: id, memberId: memberId, recordedBy: recordedBy, workoutId: workout?.id,
                               workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises)
@@ -163,7 +169,54 @@ public enum SessionRules {
         recomputeRecords(&s, exercise: e)
     }
 
+    /// Os exercícios cujo histórico falta ler, o da tela primeiro.
+    public static func withoutHistory(_ s: WorkoutSession) -> [String] {
+        var ids: [String] = []
+        for e in [s.current].compactMap({ $0 }) + s.exercises where e.historyRead == false && !ids.contains(e.exercise.id) { ids.append(e.exercise.id) }
+        return ids
+    }
+
+    /// O que o histórico traz quando chega: os valores da última vez onde a série por fazer está em branco
+    /// (RN-SAU-EXECUCAO-003), a última nota e os recordes das séries feitas.
+    public static func withHistory(_ s: inout WorkoutSession, exerciseId: String, _ history: [ExerciseHistoryEntry]) {
+        for i in s.exercises.indices where s.exercises[i].exercise.id == exerciseId && s.exercises[i].historyRead == false {
+            let last = history.max { $0.date < $1.date }
+            s.exercises[i].history = history
+            s.exercises[i].historyRead = true
+            s.exercises[i].lastNote = last?.note
+            for k in s.exercises[i].sets.indices where !s.exercises[i].sets[k].done {
+                let known = last.flatMap { $0.sets.indices.contains(k) ? $0.sets[k] : $0.sets.last }
+                let value = s.exercises[i].sets[k].value
+                if value.loadKg == nil, s.exercises[i].exercise.logType.hasLoad { s.exercises[i].sets[k].value.loadKg = known?.loadKg }
+                if value.reps == nil { s.exercises[i].sets[k].value.reps = known?.reps }
+            }
+            recomputeRecords(&s, exercise: i)
+        }
+    }
+
+    /// A sessão com os supersets que o treino tem agora (DEC-524): feitos ou desfeitos no treino com a sessão aberta,
+    /// aparecem nela. Só o agrupamento acompanha, e só enquanto o treino ainda tem os exercícios de que a sessão foi
+    /// copiada (RN-SAU-EXECUCAO-002).
+    public static func followSupersets(_ s: inout WorkoutSession, of items: [WorkoutItem]) {
+        var left = items
+        var groups: [String?] = []
+        for e in s.exercises {
+            if e.addedToday { groups.append(nil); continue }
+            let original = e.swappedFrom?.id ?? e.exercise.id
+            guard let at = left.firstIndex(where: { $0.exercise.id == original }) else { return }
+            groups.append(left.remove(at: at).supersetId)
+        }
+        guard left.isEmpty else { return }
+        for i in groups.indices {
+            let g = groups[i]
+            let paired = g != nil && ((i > 0 && groups[i - 1] == g) || (i + 1 < groups.count && groups[i + 1] == g))
+            s.exercises[i].supersetId = paired ? g : nil
+        }
+    }
+
     static func recomputeRecords(_ s: inout WorkoutSession, exercise e: Int) {
+        // Histórico ainda não lido: os recordes ficam como estão até `withHistory`.
+        guard s.exercises[e].historyRead != false else { return }
         var previous = s.exercises[e].history
         var sets = s.exercises[e].sets
         var today: [LoggedSet] = []
@@ -227,12 +280,13 @@ public enum SessionRules {
     }
 
     /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda.
-    public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]) {
+    public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]?) {
         guard var ex = s.current else { return }
         let original = ex.swappedFrom ?? ex.exercise
         let item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
                                                  supersetId: ex.supersetId), to: exercise)
-        var swapped = sessionExercise(id: ex.id, item: item, history: history)
+        var swapped = sessionExercise(id: ex.id, item: item, history: history ?? [])
+        if history == nil { swapped.historyRead = false }
         swapped.swappedFrom = original.id == exercise.id ? nil : original
         swapped.note = ex.note
         ex = swapped
@@ -240,8 +294,9 @@ public enum SessionRules {
     }
 
     /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).
-    public static func addExercise(_ s: inout WorkoutSession, _ exercise: Exercise, id: String, history: [ExerciseHistoryEntry]) {
-        var ex = sessionExercise(id: id, item: WorkoutRules.newItem(id: id, exercise: exercise), history: history)
+    public static func addExercise(_ s: inout WorkoutSession, _ exercise: Exercise, id: String, history: [ExerciseHistoryEntry]?) {
+        var ex = sessionExercise(id: id, item: WorkoutRules.newItem(id: id, exercise: exercise), history: history ?? [])
+        if history == nil { ex.historyRead = false }
         ex.addedToday = true
         let at = s.exercises.isEmpty ? 0 : s.currentIndex + 1
         s.exercises.insert(ex, at: at)
@@ -370,4 +425,6 @@ public struct SessionGlance: Sendable, Equatable, Codable {
 public enum RestCues {
     /// Três pulsos nos últimos 3 segundos (RN-SAU-EXECUCAO-005), com 1 s de intervalo.
     public static func pulse(remaining: Int) -> Bool { (1...3).contains(remaining) }
+    /// O descanso acabou agora, com a contagem na tela (não quando a pessoa volta ao app com ele já acabado).
+    public static func finished(from old: Int, to new: Int) -> Bool { new == 0 && pulse(remaining: old) }
 }

@@ -47,4 +47,40 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-legs-1'));
     expect(fake.state.session.discarded).toEqual(['s-serie']);
   });
+
+  it('[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano, depois de uma falha', async () => {
+    let fail = true;
+    const fake = await open('/workouts/session?workout=w-pull-1', {
+      edit: (f) => {
+        const session = f.session as { startSession: typeof f.session.startSession };
+        const start = session.startSession.bind(session);
+        session.startSession = async (...args) => (fail ? Promise.reject(new TypeError('offline')) : start(...args));
+      },
+    });
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    fail = false;
+    await click('Continuar');
+    await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-pull-1'));
+    expect(await heading(sessionOf(fake).exercises[0]!.exerciseName)).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano, com a resposta do início perdida', async () => {
+    let lost = true;
+    const fake = await open('/workouts/session?workout=w-pull-1', {
+      edit: (f) => {
+        const session = f.session as { startSession: typeof f.session.startSession };
+        const start = session.startSession.bind(session);
+        session.startSession = async (...args) => {
+          const started = await start(...args);
+          if (lost) throw new TypeError('the answer did not arrive');
+          return started;
+        };
+      },
+    });
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    lost = false;
+    // The service has the session: trying again opens it instead of asking for another one (409).
+    await click('Continuar');
+    expect(await heading(sessionOf(fake).exercises[0]!.exerciseName)).toBeTruthy();
+  });
 });

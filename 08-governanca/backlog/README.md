@@ -462,6 +462,27 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 
 Removido: `BL-IDF-SOBRE-01` (FAQ remoto editável no backoffice), tirado do backlog pelo responsável em 2026-12-14. O FAQ fica só dentro do app, no catálogo de textos (`RF-IDF-SOBRE-006`, `RN-IDF-SOBRE-007`).
 
+## Primeira rodada de feedbacks (2026-12-16)
+
+São 69 itens, com IDs `FB-<área>-NN`, divididos em uma thread por módulo (`DEC-522`). O [relatório da rodada](revisoes/2026-12-16-primeira-rodada-de-feedbacks/index.html) tem a situação, a causa apurada, a decisão e o que mudar em cada item. Ele substitui os lotes 3 a 9 da seção abaixo; os itens `BL-*` continuam valendo e aparecem nas rodadas de cada módulo.
+
+| Ordem | Thread | Itens | Começa |
+|---|---|---|---|
+| 1 | 03, etapa A: defeitos da execução | 7, mais o treino que não fecha | agora, com a exceção da `DEC-524` |
+| 1 | 00: base compartilhada e design system | 10 | agora |
+| 2 | 03, etapa B: execução de treino | 17 | depois da etapa A |
+| 3 | 03, etapa C: treinos, planos e exercícios | 19 | depois da etapa B e da r22 |
+| 4 | 02: alimentação | 9 | depois da primeira rodada aprovada do 03 e do 00 |
+| 4 | 01: configurações do membro | 3 | depois da primeira rodada aprovada do 03 e do 00 |
+| 5 | 07: Início | 2 | por último |
+
+Só no backlog, sem thread:
+
+| ID | Item | Módulo dono | Espera |
+|---|---|---|---|
+| BL-ALI-ROTULO-01 | **Criar alimento pela foto do rótulo** (FB-ALI-05) | `02-alimentacao` (`catalogo-de-alimentos`) | o assistente existir |
+| BL-SAU-MENTAL-01 | **Saúde mental como nova capacidade** (FB-MEN-01), com exercícios de controle e integração de bem-estar digital se houver API | `03-saude-e-exercicios` (capacidade nova) | reabrir SAU-P-13 e responder a PQ-088 |
+
 ## Primeiro round de melhorias (2026-12-14)
 
 Pedido do responsável no project chat em 2026-12-14 ([prompt](../../98-prompt/2026-12-14-022-primeiro-round-de-melhorias.md); `DEC-520`, faixa `DEC-520` a `DEC-599` repartida entre as threads do round). Cada lote passa por **design → RF/RNF/ADR com rodada de revisão aprovada pelo responsável → implementação** (web primeiro, depois Android e iOS, regra 22), em threads pequenas, sem quebrar os releases. Valem o E2E caixa preta (ADR-0066), nenhum mock na AWS (ADR-0067), review da thread "Revisar código dos PRs abertos" antes do merge e deploy em `prod` só com o ok do responsável. O round pausa quando o uso semanal da conta chegar a 97%.

@@ -89,6 +89,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
             when (e) {
                 is SummaryEffect.Replace -> navigator.replace(e.route)
                 SummaryEffect.Back -> navigator.back()
+                SummaryEffect.NotSaved -> snackbar.showSnackbar(res.getString(R.string.workouts_error))
                 // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
                 is SummaryEffect.Saved -> if (e.outcome.synced) {
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d, it) } ?: res.getString(R.string.workouts_day_n, d) }
@@ -100,7 +101,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
     }
     val ui = (state as? SummaryLoad.Ready)?.ui
     SessionBox {
-        if (ui != null) SummaryContent(ui, vm)
+        if (ui != null) SummaryContent(ui, vm) else SessionLoadState(failed = state is SummaryLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 24.dp))
         if (ui != null) when (ui.dialog) {
             SummaryDialog.Incomplete -> MfpDialog(
@@ -161,7 +162,8 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                         sum.records > 0 -> stringResource(R.string.summary_subtitle, ui.context.member.name, recordsText(sum.records))
                         else -> stringResource(R.string.summary_subtitle_no_records, ui.context.member.name)
                     }
-                    Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+                    // Without network after a restart the name is not known: no greeting with a blank.
+                    if (!sum.canSave || ui.context.member.name.isNotEmpty()) Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
                 }
                 MfpStatGroup(
                     listOf(

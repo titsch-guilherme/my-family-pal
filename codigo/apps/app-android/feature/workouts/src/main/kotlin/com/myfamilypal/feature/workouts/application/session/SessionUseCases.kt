@@ -28,6 +28,9 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /** Starting a session: it began, or the member already has one open (RN-SAU-EXECUCAO-001: one at a time). */
 sealed interface StartResult {
@@ -58,12 +61,19 @@ class SessionUseCases(
     val clock: Clock,
     private val ids: IdGenerator,
 ) : ActiveSessionProbe {
+    /** The exercise histories read for the open sessions: session and exercise. */
+    private val histories = ConcurrentHashMap<Pair<String, String>, List<ExerciseSession>>()
+
+    /** Sessions saved or discarded here: nothing puts them back. */
+    private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     private fun now() = clock.instant()
     private fun today() = LocalDate.now(clock)
 
     /**
      * Starts the workout [workoutId] (or a free one when null) for [memberId] (RN-SAU-EXECUCAO-001): the next day of the
-     * plan or any other workout. With a session already open, nothing starts.
+     * plan or any other workout. With a session already open, nothing starts. The history is not waited for: each
+     * exercise receives it with [withHistory].
      */
     suspend fun start(memberId: String, workoutId: String?): MfpResult<StartResult> {
         drafts.get(memberId)?.let { return MfpResult.Success(StartResult.AlreadyOpen(it)) }
@@ -77,10 +87,9 @@ class SessionUseCases(
                 is MfpResult.Failure -> return w
             }
         }
-        val history = workout?.exercises.orEmpty().map { it.exerciseId }.distinct().associateWith { history(memberId, it) }
         val session = SessionRules.start(
             id = ids.newId(), memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
-            workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = history, now = now(),
+            workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = emptyMap(), now = now(),
         )
         drafts.put(session)
         return MfpResult.Success(StartResult.Started(session))
@@ -88,12 +97,14 @@ class SessionUseCases(
 
     /** "Descartar e começar outra" (RN-SAU-EXECUCAO-001). */
     suspend fun discardAndStart(memberId: String, workoutId: String?): MfpResult<StartResult> {
-        drafts.get(memberId)?.let { drafts.remove(it.id) }
-        alerts.sessionEnded()
+        drafts.get(memberId)?.let { close(it.id) }
         return start(memberId, workoutId)
     }
 
     suspend fun open(memberId: String): WorkoutSession? = drafts.get(memberId)
+
+    /** The person's own open session, when [viewerId] is not known: the device is enough to go on (RN-SAU-EXECUCAO-010). */
+    suspend fun openOwn(): WorkoutSession? = drafts.own()
 
     /** The member who is looking (the session of "Iniciar treino" without a member is theirs). */
     suspend fun viewerId(): String? = (members.viewer() as? MfpResult.Success)?.value?.memberId
@@ -103,7 +114,10 @@ class SessionUseCases(
     suspend fun context(session: WorkoutSession): MfpResult<SessionContext> {
         val viewer = when (val v = members.viewer()) {
             is MfpResult.Success -> v.value
-            is MfpResult.Failure -> return v
+            // Without network after a restart the family is not known: the person's own session opens all the same.
+            is MfpResult.Failure -> return if (session.memberId != session.loggedBy) v else HealthMember(session.memberId, "", tone = 1, dependent = false).let {
+                MfpResult.Success(SessionContext(session, it, it, guardian = false))
+            }
         }
         val member = viewer.member(session.memberId) ?: return MfpResult.Failure(MfpError.NotFound())
         val by = viewer.member(session.loggedBy) ?: viewer.self
@@ -119,6 +133,8 @@ class SessionUseCases(
     /** Applies a change and keeps the draft (every set is saved on the device, RN-SAU-EXECUCAO-010). */
     suspend fun update(session: WorkoutSession, change: suspend (WorkoutSession) -> WorkoutSession): WorkoutSession {
         val next = change(session)
+        // A tick or a notification action that arrives after the session was saved or discarded does not reopen it.
+        if (session.id in ended) return next
         drafts.put(next)
         when {
             next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
@@ -128,16 +144,44 @@ class SessionUseCases(
     }
 
     suspend fun log(s: WorkoutSession, exercise: Int, set: Int) =
-        update(s) { SessionRules.log(it, exercise, set, now(), previousOf(s, exercise)) }
+        update(s) { SessionRules.log(it, exercise, set, now(), knownHistory(s, exercise)) }
 
     suspend fun edit(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?) =
         update(s) { SessionRules.edit(it, exercise, set, reps, loadKg, now()) }
 
     suspend fun correct(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?) =
-        update(s) { SessionRules.correct(it, exercise, set, reps, loadKg, now(), previousOf(s, exercise)) }
+        update(s) { SessionRules.correct(it, exercise, set, reps, loadKg, now(), knownHistory(s, exercise)) }
 
-    private suspend fun previousOf(s: WorkoutSession, exercise: Int): List<ExerciseSession> =
-        history(s.memberId, s.exercises[exercise].item.exerciseId).filter { it.sessionId != s.id }
+    /** The history already read for the exercise, null when it was not: logging never waits for the network (the records follow it). */
+    private fun knownHistory(s: WorkoutSession, exercise: Int): List<ExerciseSession>? =
+        histories[s.id to s.exercises[exercise].item.exerciseId]
+
+    /** The exercises of the session whose history was not read yet, the one on screen first. */
+    fun withoutHistory(s: WorkoutSession): List<String> =
+        (listOfNotNull(s.currentExercise) + s.exercises).map { it.item.exerciseId }.distinct().filter { !histories.containsKey(s.id to it) }
+
+    /** Reads the history of an exercise for the session; false when it could not be read (tried again later). */
+    suspend fun readHistory(s: WorkoutSession, exerciseId: String): Boolean {
+        val read = (exercises.history(s.memberId, exerciseId) as? MfpResult.Success)?.value ?: return false
+        histories[s.id to exerciseId] = read.filter { it.sessionId != s.id }
+        return true
+    }
+
+    /** The suggested values, the last note and the records that the history read brings to the session. */
+    suspend fun withHistory(s: WorkoutSession, exerciseId: String): WorkoutSession {
+        val known = histories[s.id to exerciseId] ?: return s
+        return update(s) { SessionRules.withHistory(it, exerciseId, known) }
+    }
+
+    /** The exercises of the session's workout as they are now; null for a free one or when they cannot be read. */
+    suspend fun workoutExercises(s: WorkoutSession): List<WorkoutExercise>? =
+        s.workoutId?.let { (workouts.get(it) as? MfpResult.Success)?.value?.exercises }
+
+    /** The supersets made or undone in the workout while the session is open (DEC-524). */
+    suspend fun withSupersets(s: WorkoutSession, workout: List<WorkoutExercise>): WorkoutSession {
+        val next = SessionRules.withWorkoutSupersets(s, workout)
+        return if (next === s) s else update(s) { next }
+    }
 
     suspend fun addSet(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.addSet(it, exercise, now()) }
     suspend fun removeSet(s: WorkoutSession, exercise: Int, set: Int) = update(s) { SessionRules.removeSet(it, exercise, set, now()) }
@@ -153,13 +197,13 @@ class SessionUseCases(
     suspend fun swap(s: WorkoutSession, exercise: Int, replacement: Exercise): WorkoutSession {
         val old = s.exercises[exercise].item
         val item = Workouts.swap(old, replacement)
-        return update(s) { SessionRules.swap(it, exercise, item, history(s.memberId, replacement.id), now()) }
+        return update(s) { SessionRules.swap(it, exercise, item, histories[s.id to replacement.id].orEmpty(), now()) }
     }
 
     /** "Adicionar exercício" (after the current one; the first one of a free workout), with 3 sets. */
     suspend fun addAfter(s: WorkoutSession, exercise: Int, added: Exercise): WorkoutExercise {
         val item = Workouts.newExercise(ids.newId(), added)
-        update(s) { SessionRules.addAfter(it, exercise, item, history(s.memberId, added.id), now()) }
+        update(s) { SessionRules.addAfter(it, exercise, item, histories[s.id to added.id].orEmpty(), now()) }
         return item
     }
 
@@ -177,7 +221,9 @@ class SessionUseCases(
      */
     suspend fun save(s: WorkoutSession, options: SaveOptions = SaveOptions()): MfpResult<SavedOutcome> {
         val done: CompletedSession = SessionRules.complete(s, today(), now(), options) ?: return MfpResult.Failure(MfpError.Validation(code = "no_sets"))
-        val receipt = when (val r = archive.save(done)) {
+        // Once sent, the session closes on the device even if the person leaves the screen before the answer: otherwise the
+        // service has the workout and the device still shows it in progress.
+        val receipt = when (val r = withContext(NonCancellable) { archive.save(done).also { if (it is MfpResult.Success) close(s.id) } }) {
             is MfpResult.Success -> r.value
             is MfpResult.Failure -> return r
         }
@@ -195,16 +241,21 @@ class SessionUseCases(
                 }
             }
         }
-        drafts.remove(s.id)
-        alerts.sessionEnded()
         return MfpResult.Success(SavedOutcome(receipt.synced, nextDay, nextName))
     }
 
     /** "Descartar" with its simple confirmation (RN-SAU-EXECUCAO-008): nothing is kept and the plan does not move. */
     override suspend fun discard(sessionId: String): MfpResult<Unit> {
-        drafts.remove(sessionId)
-        alerts.sessionEnded()
+        close(sessionId)
         return MfpResult.Success(Unit)
+    }
+
+    /** The session ended (saved or discarded): off the device, with its notifications. */
+    private suspend fun close(sessionId: String) {
+        ended += sessionId
+        drafts.remove(sessionId)
+        histories.keys.removeAll { it.first == sessionId }
+        alerts.sessionEnded()
     }
 
     /** The day the plan is on (the discard dialog). */
