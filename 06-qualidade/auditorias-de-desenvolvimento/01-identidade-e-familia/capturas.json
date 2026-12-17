@@ -4616,8 +4616,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "contas de teste reais em dev",
-      "sha": "d420b468f",
-      "capturado_em": "2026-12-17T12:50:33",
+      "sha": "8ab671f79",
+      "capturado_em": "2026-12-17T14:13:36",
       "origem": "maestro"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "contas de teste reais em dev",
-      "sha": "d420b468f",
-      "capturado_em": "2026-12-17T12:50:33",
+      "sha": "8ab671f79",
+      "capturado_em": "2026-12-17T14:13:36",
       "origem": "maestro"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T14:10:25"
+  "atualizado": "2026-12-17T14:13:36"
 }
