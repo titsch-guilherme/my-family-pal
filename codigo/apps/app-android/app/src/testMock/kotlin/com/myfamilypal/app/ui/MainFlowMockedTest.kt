@@ -193,8 +193,27 @@ class MainFlowMockedTest {
     }
 
     @Test
+    fun `(RF-APP-DADOS-005) C01 Preferência sem conexão - the order changes the bar at once and goes when the connection returns`() {
+        openFamily()
+        dropConnection()
+        putAssistantSecond()
+        assertEquals(ASSISTANT_SECOND, barOrder())
+        val store = app.activity.memberPreferences
+        assertTrue("still to send", store.state.value.pending)
+        restoreConnection()
+        app.waitUntil(WAIT) { !store.state.value.pending }
+        assertEquals(ASSISTANT_SECOND, barOrder())
+    }
+
+    @Test
     fun `(RF-APP-NAV-010) C01 Reordenar os destinos - Assistente goes to the second place and the bar follows after saving`() {
         openFamily()
+        putAssistantSecond()
+        assertEquals(ASSISTANT_SECOND, barOrder())
+    }
+
+    /** From Família: own profile → Personalizar navegação → Assistente up twice → Salvar, back to a screen with the bar. */
+    private fun putAssistantSecond() {
         tap("Guilherme (você)")
         see("Personalizar navegação")
         app.onAllNodesWithText("Personalizar navegação").onLast().performScrollTo().performClick()
@@ -205,12 +224,12 @@ class MainFlowMockedTest {
             app.runOnUiThread { app.activity.onBackPressedDispatcher.onBackPressed() }
             app.waitForIdle()
         }
-        val labels = listOf("Início", "Alimentação", "Saúde", "Assistente", "Família")
+    }
+
+    /** The destinations as the bar shows them, from left to right. */
+    private fun barOrder(): List<String> {
         val inBar = hasAnyAncestor(hasTestTag(MfpNavTags.TAB_BAR))
-        assertEquals(
-            listOf("Início", "Assistente", "Alimentação", "Saúde", "Família"),
-            labels.sortedBy { app.onNode(hasText(it) and inBar).fetchSemanticsNode().positionInRoot.x },
-        )
+        return ASSISTANT_SECOND.sorted().sortedBy { app.onNode(hasText(it) and inBar).fetchSemanticsNode().positionInRoot.x }
     }
 
     @Test
@@ -235,6 +254,7 @@ class MainFlowMockedTest {
 
     private companion object {
         const val WAIT = 10_000L
+        val ASSISTANT_SECOND = listOf("Início", "Assistente", "Alimentação", "Saúde", "Família")
         const val ADD_MEMBER = "Adicionar membro"
         const val OFFLINE_NOTICE = "Sem conexão"
         const val OFFLINE_ACTION = "Sem conexão. Tente quando estiver online"
