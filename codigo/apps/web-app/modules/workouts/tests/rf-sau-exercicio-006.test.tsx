@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { personalRecords } from '../src/domain/exercises.ts';
 import type { ExerciseHistoryItem, ExerciseSummary } from '../src/domain/workouts.ts';
 import { renderWorkouts } from './harness.tsx';
+import { click, heading, open, sessionOf, type } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -34,5 +35,34 @@ describe('RF-SAU-EXERCICIO-006', () => {
     const records = personalRecords(squat, [item('a', '01', 80, 6)]);
     // The first session sets the baseline: nothing is a record yet.
     expect(records).toEqual([]);
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C01 Recorde na sessão: a série ganha o selo e o resumo conta 1 recorde', async () => {
+    // The best load of "Pullover com halter" is 14 kg.
+    await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    const before = screen.queryAllByText('Recorde').length;
+    type('Carga da série 1', '16,5');
+    await click('Registrar série 1');
+    expect(await screen.findByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
+    expect(screen.getAllByText('Recorde')).toHaveLength(before + 1);
+    await click('Última página: resumo do treino');
+    await heading(/Resumo do treino|Treino concluído/);
+    expect(screen.getByRole('button', { name: 'Corrigir a série 1: 16,5 kg × 12' }).closest('tr, [role=row]')!.textContent).toContain('Recorde');
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde: nenhuma série ganha o selo', async () => {
+    const fake = await open('/workouts/session?state=serie', {
+      edit: (f) => {
+        const s = sessionOf(f);
+        f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map(({ best: _best, ...e }) => e) });
+      },
+    });
+    await heading('Pullover com halter');
+    type('Carga da série 1', '40');
+    await click('Registrar série 1');
+    expect(await screen.findByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
+    expect(sessionOf(fake).exercises[3]!.best).toBeUndefined();
+    expect(screen.queryByText('Recorde')).toBeNull();
   });
 });
