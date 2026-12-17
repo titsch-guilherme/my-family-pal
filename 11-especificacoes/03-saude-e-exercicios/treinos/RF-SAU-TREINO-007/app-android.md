@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-007
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 8cb63951f6f49fa2
+base: b25b3335321c8c9f
 atualizado: 2026-12-17
 ---
 
@@ -151,6 +151,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-560** (2026-12-16): (Faixa DEC-560 a DEC-569 do módulo 03 na primeira rodada de feedbacks.) **O resumo do treino passa a ser a última página da execução**, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela. Motivo: o treino que ficou aberto em 2026-12-15 sem nenhum pedido…
+- **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -202,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` |
 | Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
@@ -210,8 +211,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `StepProgress` | `31f512198ce7e7a4` |
@@ -235,3 +236,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `StepProgress` (novo); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

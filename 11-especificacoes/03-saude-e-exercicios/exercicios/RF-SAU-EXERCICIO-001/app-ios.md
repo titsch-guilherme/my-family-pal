@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 629c122ca521e44f
+base: c76e0cfedd7990ae
 atualizado: 2026-12-17
 ---
 
@@ -205,7 +205,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -217,7 +217,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
@@ -239,3 +239,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Buscar com erro de digitação` (novo); Cenário `Buscar por nome` (a0267280→b2a61227); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-EXERCICIO-004` (af91975c→02ea0427); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4) |
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `Checkbox` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4) |

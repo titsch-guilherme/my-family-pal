@@ -7,8 +7,8 @@ componente_ds: Skeleton
 componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Skeleton]
 afeta: [app-android]
-base: 023bc06390aa2ef1
-atualizado: 2026-12-14
+base: 659a58e44c717759
+atualizado: 2026-12-16
 ---
 
 # Skeleton · app-android
@@ -57,7 +57,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `Skeleton` | `c8647067f71a50b5` |
+| Componente | `Skeleton` | `8c231d77db883013` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -71,3 +71,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-14 | criada | gerada a partir do componente do design system |
+| 2026-12-16 | base alterada | Componente `Skeleton` (c8647067→8c231d77) |

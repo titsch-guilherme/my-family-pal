@@ -1,0 +1,182 @@
+// Real-browser check of the on-screen keyboard, of the sheets (RF-APP-TELA-001, RF-APP-TELA-002) and of the navigation
+// with a larger font (RF-APP-NAV-004): layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
+// that shrinks as a phone's does; the touches are real (DevTools protocol).
+//
+//   pnpm --filter "./apps/web-app/**" --parallel dev          (in another terminal)
+//   node apps/web-app/tooling/check-keyboard.mjs [--base http://localhost:3000/app/] [--images <folder>]
+//        [--junit <file>]
+//
+// Needs the `playwright` package resolvable (PW=<path of the package> otherwise).
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const { chromium } = createRequire(import.meta.url)(process.env.PW ?? 'playwright');
+const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
+const base = option('--base') ?? process.env.MFP_WEB_BASE ?? 'http://localhost:3000/app/';
+const images = option('--images');
+const junit = option('--junit');
+
+const browser = await chromium.launch();
+const results = [];
+const check = (name, ok, detail) => {
+  console.log(`${ok ? '✓' : '✗'} ${name}${detail === undefined ? '' : `  ${JSON.stringify(detail)}`}`);
+  results.push({ name, ok });
+};
+
+const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: 'pt-BR', hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    let keyboard = 0;
+    const viewport = Object.assign(new EventTarget(), { offsetTop: 0, scale: 1 });
+    Object.defineProperty(viewport, 'height', { get: () => window.innerHeight - keyboard });
+    Object.defineProperty(window, 'visualViewport', { configurable: true, value: viewport });
+    window.showKeyboard = (px) => {
+      keyboard = px;
+      viewport.dispatchEvent(new Event('resize'));
+    };
+  });
+  await page.goto(base + route, { waitUntil: 'networkidle' });
+  const decline = page.getByRole('button', { name: /^(Recusar|Decline)$/ });
+  if (await decline.count()) await decline.first().click();
+  await page.waitForTimeout(400);
+  return page;
+};
+const box = async (locator) => {
+  const r = await locator.boundingBox();
+  return r && { top: Math.round(r.y), bottom: Math.round(r.y + r.height) };
+};
+const type = async (page, field, keyboard) => {
+  await field.focus();
+  await page.evaluate((px) => window.showKeyboard(px), keyboard);
+  await page.waitForTimeout(300);
+};
+const picture = (page, name) => (images ? page.screenshot({ path: path.join(images, `${name}.png`) }) : undefined);
+const between = (from, to, steps = 12) => Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
+const drag = async (page, ys, stepMs, sheet) => {
+  const session = await page.context().newCDPSession(page);
+  const touch = (kind, y) => session.send('Input.dispatchTouchEvent', { type: kind, touchPoints: y === undefined ? [] : [{ x: 190, y }] });
+  await touch('touchStart', ys[0]);
+  for (const y of ys.slice(1)) {
+    await page.waitForTimeout(stepMs);
+    await touch('touchMove', y);
+  }
+  const moved = sheet ? await sheet.evaluate((el) => el.style.transform) : '';
+  await touch('touchEnd');
+  await page.waitForTimeout(600);
+  return moved;
+};
+
+{
+  const page = await open('foods/new', { height: 700 });
+  const field = page.locator('.mfp-field').last();
+  await type(page, field.getByRole('textbox'), 300);
+  const [f, dock] = [await box(field), await box(page.locator('.mfp-action-dock'))];
+  check('[RF-APP-TELA-001] C01 Campo no fim do formulário: last field of the form is whole above the dock', f.top >= 0 && f.bottom <= dock.top, { f, dock });
+  check('[RF-APP-TELA-001] C02 Ação principal com o teclado aberto: the dock sits on the keyboard', dock.bottom === 400, dock);
+  await picture(page, 'form');
+}
+{
+  const page = await open('foods/new', { width: 320, height: 568 });
+  // The system's larger font: every text twice its size, the layout in the same pixels.
+  await page.evaluate(() => {
+    const sizes = [...document.querySelectorAll('#root *')].map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
+    for (const [el, size, line] of sizes) {
+      el.style.fontSize = `${size * 2}px`;
+      if (line) el.style.lineHeight = `${line * 2}px`;
+    }
+  });
+  const input = page.getByRole('textbox').last();
+  await type(page, input, 260);
+  const f = await box(input);
+  check('[RF-APP-TELA-001] C05 Fonte grande e tela baixa: 200% font on a 320 x 568 phone: the field is in view', f.top >= 0 && f.bottom <= 308, f);
+  await picture(page, 'form-200');
+  await page.locator('.mfp-pane').evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await page.waitForTimeout(100);
+  const button = await box(page.locator('.mfp-action-dock button').last());
+  check('[RF-APP-TELA-001] C05 Fonte grande e tela baixa: the action is reachable', button.top >= 0 && button.bottom <= 308, button);
+}
+{
+  const page = await open('workouts/session?state=descanso');
+  const field = page.locator('.mfp-set-row input').first();
+  await type(page, field, 300);
+  const [f, bottom] = [await box(field), await box(page.locator('.mfp-sx-bottom'))];
+  const text = await page.locator('.mfp-sx-bottom').innerText();
+  check('[RF-APP-TELA-001] C03 Série do treino durante o descanso: the set, the rest in one line and the action are in view', f.bottom <= bottom.top && bottom.bottom === 544 && /00:\d\d/.test(text) && text.includes('Registrar série'), { f, bottom });
+  await picture(page, 'workout');
+}
+// Short screens: the rest goes away before the set being typed and the action do (RN-APP-TELA-003).
+for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375, 553, 260]]) {
+  const page = await open('workouts/session?state=descanso', { width, height });
+  const field = page.locator('.mfp-set-row input').first();
+  await type(page, field, keyboard);
+  const visible = height - keyboard;
+  const [f, bottom, button] = [await box(field), await box(page.locator('.mfp-sx-bottom')), await box(page.getByRole('button', { name: 'Registrar série', exact: true }))];
+  const rest = await page.locator('.mfp-rest-timer').count();
+  check(`[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on ${width} x ${height} with ${visible} px left: no rest panel, the set and the action in view`, rest === 0 && f.top >= 0 && f.bottom <= bottom.top && button.bottom <= visible, { f, bottom, button, rest });
+  await picture(page, `workout-${height}`);
+  // Taller again (the keyboard closed): the rest is back.
+  await page.evaluate(() => window.showKeyboard(0));
+  await page.waitForTimeout(300);
+  check(`[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on ${width} x ${height}: the rest is back when the keyboard closes`, (await page.locator('.mfp-rest-timer').count()) === 1);
+}
+{
+  const page = await open('goals/g-weight?state=registrar', { height: 640 });
+  const sheet = page.locator('.mfp-sheet');
+  const field = sheet.locator('.mfp-field').last();
+  await type(page, field.getByRole('textbox'), 300);
+  const [f, s, save] = [await box(field), await box(sheet), await box(sheet.locator('button[type=submit]'))];
+  check('[RF-APP-TELA-002] C04 Campo dentro da folha: the sheet goes up; the field and the action are above the keyboard', s.top >= 0 && s.bottom === 340 && save.bottom <= 340 && f.bottom <= save.top, { s, f, save });
+  await picture(page, 'sheet-keyboard');
+}
+{
+  const page = await open('goals?state=acoes');
+  const sheet = page.locator('.mfp-sheet');
+  const { top, bottom } = await box(sheet);
+  const short = await drag(page, between(top + 120, top + 160, 8), 60, sheet);
+  check('[RF-APP-TELA-002] C02 Desistir de arrastar: a short drag follows the finger and goes back', short === 'translateY(40px)' && (await box(sheet)).top === top, short);
+  await drag(page, between(top + 120, top + 120 + (bottom - top) * 0.6), 60);
+  check('[RF-APP-TELA-002] C01 Arrastar para fechar: a long drag from the content closes', (await sheet.count()) === 0);
+}
+{
+  const page = await open('workouts/session?state=trocarNaHora', { height: 420 });
+  const sheet = page.locator('.mfp-sheet');
+  const content = sheet.locator('.mfp-sheet__content');
+  const { top, bottom } = await box(sheet);
+  await drag(page, between(bottom - 30, bottom - 180), 16);
+  const before = await content.evaluate((el) => el.scrollTop);
+  const moved = await drag(page, between(bottom - 130, bottom - 90), 30, sheet);
+  const after = await content.evaluate((el) => el.scrollTop);
+  check('[RF-APP-TELA-002] C03 Folha com conteúdo rolado: in the middle of the content, dragging scrolls it', before > after && after >= 0 && moved === '' && (await box(sheet)).top === top, { before, after, moved });
+}
+{
+  // On the web the larger font is the browser's zoom (RNF-USAB-005): 200% on a 640 px window leaves 320 px for the page.
+  const page = await open('family', { width: 640 / 2, height: 1136 / 2, scale: 2 });
+  const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
+    links.map((a) => {
+      const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode();
+      while (node && node.parentElement.closest('[class*="badge"], [aria-hidden="true"]')) node = walker.nextNode();
+      const { fontSize, overflow } = getComputedStyle(node.parentElement);
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = [...range.getClientRects()];
+      const item = a.getBoundingClientRect();
+      return { text: node.textContent, size: parseFloat(fontSize), lines: rects.length, cut: overflow === 'hidden' || rects.some((r) => r.left < Math.max(0, item.left - 4) || r.right > Math.min(window.innerWidth, item.right + 4)) };
+    }),
+  );
+  check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more, with 200% zoom on a 640 px window`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
+  await picture(page, 'tab-bar-200');
+}
+
+await browser.close();
+const failures = results.filter((r) => !r.ok);
+if (junit) {
+  const text = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const cases = results.map((r) => `    <testcase classname="apps/web-app/tooling/check-keyboard.mjs" name="${text(r.name)}" time="0">${r.ok ? '' : '<failure/>'}</testcase>`);
+  const totals = `tests="${results.length}" failures="${failures.length}"`;
+  writeFileSync(junit, `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites ${totals}>\n  <testsuite name="check-keyboard" ${totals}>\n${cases.join('\n')}\n  </testsuite>\n</testsuites>\n`);
+}
+console.log(failures.length ? `\n${failures.length} failure(s)` : '\nall passed');
+process.exitCode = failures.length ? 1 : 0;

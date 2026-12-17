@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-005
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-INI-RESUMO-005 — Atalho para o assistente
@@ -19,7 +19,7 @@ Requisito: [RF-INI-RESUMO-005](../../../../01-requisitos-funcionais/07-inicio/ca
 |---|---|---|---|
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

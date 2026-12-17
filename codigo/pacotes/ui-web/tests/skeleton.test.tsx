@@ -2,7 +2,7 @@
 // Skeleton of the design system (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FirstLoad, SKELETON_DELAY_MS, SkeletonList, useDelayedFlag } from '../src/index.ts';
+import { FirstLoad, SKELETON_DELAY_MS, SkeletonCards, SkeletonChat, SkeletonDetail, SkeletonList, SkeletonSummary, useDelayedFlag } from '../src/index.ts';
 
 afterEach(() => {
   cleanup();
@@ -36,5 +36,20 @@ describe('Skeleton', () => {
     const status = screen.getByRole('status', { name: 'Carregando membros' });
     expect(status.querySelectorAll('.mfp-skeleton__row[aria-hidden="true"]')).toHaveLength(3);
     expect(status.querySelector('.mfp-skeleton__shape--chip')).toBeNull();
+  });
+
+  it('[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the ready shapes draw what each kind of screen will show', () => {
+    const shapes = (kind: string) => screen.getByRole('status').querySelectorAll(`.mfp-skeleton__shape--${kind}`).length;
+    render(<SkeletonDetail label="Carregando" rows={2} />);
+    expect([shapes('circle'), shapes('title'), shapes('text')]).toEqual([1, 1, 2]);
+    cleanup();
+    render(<SkeletonSummary label="Carregando" rows={3} />);
+    expect([shapes('block'), shapes('text'), shapes('circle')]).toEqual([1, 3, 0]);
+    cleanup();
+    render(<SkeletonCards label="Carregando" cards={2} cardHeight={180} />);
+    expect([shapes('title'), shapes('block')]).toEqual([2, 2]);
+    cleanup();
+    render(<SkeletonChat label="Carregando" messages={4} />);
+    expect([shapes('bubble'), shapes('end')]).toEqual([4, 2]);
   });
 });

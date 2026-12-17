@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-LND
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-android` — 06-landing-page
@@ -18,7 +18,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | em implementação | pronta |
-| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a atualizar | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
 | Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |

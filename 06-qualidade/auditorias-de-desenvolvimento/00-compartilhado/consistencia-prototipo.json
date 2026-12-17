@@ -1,11 +1,11 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "753234b5",
-  "base": "d500d25110967d9fdcd8cefcde2620f35842138e",
-  "gerado_em": "2026-12-14T07:46:10",
+  "sha": "205f87130",
+  "base": "8db57b24b9cbb32859ba340d467e6661d13272be",
+  "gerado_em": "2026-12-17T08:12:52",
   "telas": {
     "DadosEConexao": {
-      "hash": "9feec32fef256741",
+      "hash": "025b2951c1eb445e",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -23,23 +23,84 @@
         },
         "expanded": {
           "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
+          "paineis": 2,
+          "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         },
         "large": {
           "nav": "gaveta",
-          "paineis": 1,
-          "grade": 1,
+          "paineis": 2,
+          "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "guardado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "atualizando": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "primeiraVez": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "voltouDaCriacao": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "puxando": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "meioDaLista": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "atualizado": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "semConexao": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "puxarSemConexao": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "acaoIndisponivel": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "NavegacaoPrincipal": {
-      "hash": "86cbe1e19befbb25",
+      "hash": "e78f982bd0cc4fa4",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -60,28 +121,458 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 3
+          "estados_diferentes": 5
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
+          "estados_diferentes": 5
+        }
+      },
+      "mudou": {
+        "padrao": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "selo": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "secoes": [
+          "large",
+          "medium",
+          "compact",
+          "expanded"
+        ],
+        "secoesAlimentacao": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "salvo": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "dependente": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ]
+      }
+    },
+    "TecladoEFolhas": {
+      "hash": "5d77bc65d6cc0df2",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "total",
           "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 3,
+          "dock": "fim",
+          "estados_diferentes": 2
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 2
         }
       },
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
-  "aceitos": [],
+  "escopo": {
+    "DadosEConexao": {
+      "rfs": [
+        "RF-APP-DADOS-001",
+        "RF-APP-DADOS-002",
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004",
+        "RF-APP-DADOS-006"
+      ],
+      "capacidades": [
+        "dados-e-conexao"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "NavegacaoPrincipal": {
+      "rfs": [
+        "RF-APP-DADOS-005",
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-003",
+        "RF-APP-NAV-004",
+        "RF-APP-NAV-005",
+        "RF-APP-NAV-006",
+        "RF-APP-NAV-007",
+        "RF-APP-NAV-008",
+        "RF-APP-NAV-009",
+        "RF-APP-NAV-010"
+      ],
+      "capacidades": [
+        "dados-e-conexao",
+        "navegacao-principal"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-list-item` \"Ana Convite expirado · gere um novo\": saiu em NavegacaoPrincipal: padrao@compact, padrao@expanded, padrao@large, padrao@medium, salvo@compact, salvo@expanded (+2); continua como era em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@expanded, acaoIndisponivel@large, acaoIndisponivel@medium, atualizado@compact, atualizado@expanded (+30); NavegacaoPrincipal: selo@compact, selo@expanded, selo@large, selo@medium",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@expanded",
+        "DadosEConexao:acaoIndisponivel@large",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@expanded",
+        "DadosEConexao:atualizado@large",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@expanded",
+        "DadosEConexao:atualizando@large",
+        "DadosEConexao:atualizando@medium"
+      ],
+      "ocorrencias": 40,
+      "bloqueia": false
+    }
+  ],
+  "aceitos": [
+    {
+      "checagem": "entrou",
+      "tela": "DadosEConexao",
+      "detalhe": "`mfp-empty-state` \"Escolha um membro O perfil aparece aqui, ao lado da lista.\" entrou em DadosEConexao: acaoIndisponivel@expanded, acaoIndisponivel@large, atualizado@expanded, atualizado@large, atualizando@expanded, atualizando@large (+14) e não em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@medium, atualizado@compact, atualizado@medium, atualizando@compact, atualizando@medium (+14)",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@medium",
+        "DadosEConexao:guardado@compact",
+        "DadosEConexao:guardado@medium",
+        "DadosEConexao:meioDaLista@compact",
+        "DadosEConexao:meioDaLista@medium",
+        "DadosEConexao:primeiraVez@compact",
+        "DadosEConexao:primeiraVez@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-button` \"Adicionar exercício\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-button` \"Desfazer superset\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Atualizar\" entrou em NavegacaoPrincipal: padrao@expanded, padrao@large, salvo@expanded, salvo@large, selo@expanded, selo@large e não em NavegacaoPrincipal: padrao@compact, padrao@medium, salvo@compact, salvo@medium, selo@compact, selo@medium",
+      "onde": [
+        "NavegacaoPrincipal:padrao@compact",
+        "NavegacaoPrincipal:padrao@medium",
+        "NavegacaoPrincipal:salvo@compact",
+        "NavegacaoPrincipal:salvo@medium",
+        "NavegacaoPrincipal:selo@compact",
+        "NavegacaoPrincipal:selo@medium"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Abdominal supra\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Agachamento livre\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Cadeira extensora\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Elevação pélvica com barra\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Leg press 45°\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Mesa flexora\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Panturrilha em pé\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações do treino\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Músculos do dia\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-segmented` \"Visão do plano\" entrou em NavegacaoPrincipal: secoes@compact, secoes@medium e não em NavegacaoPrincipal: secoes@expanded, secoes@large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-text-body-sm` \"Cerca de 1 h 02 · 7 exercícios · descanso padrão 1:30\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 10 · 60 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 150 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 35 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 45 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"4 × 10, 8, 8, 6 · 60 a 80 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"4 × 15 · 50 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Dia 3 · Pernas 1\" entrou em compact, medium (1 estado(s): secoes); não em expanded, large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Superset · descanso no fim: 3:00 (1:30 + 1:30)\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Visão geral\" entrou em compact, medium (1 estado(s): secoes); não em expanded, large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true,
+      "decisao": "DEC-577"
+    }
+  ],
   "resumo": {
-    "telas": 2,
-    "celulas": 96,
-    "telas_mudadas": 0,
+    "telas": 3,
+    "celulas": 128,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
-    "aceitos": 0
+    "conferir": 1,
+    "aceitos": 24
   }
 }

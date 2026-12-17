@@ -4,6 +4,7 @@
 
 import type React from 'react';
 import { Fragment, type HTMLAttributes, type ReactNode } from 'react';
+import { useKeyboardOpen } from './keyboard.ts';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -199,8 +200,12 @@ export interface ActionDockProps extends HTMLAttributes<HTMLDivElement> {
   readonly overlay?: boolean;
 }
 
-/** Bottom band with the screen's main action; comes after the content in reading and focus order. */
+/**
+ * Bottom band with the screen's main action; comes after the content in reading and focus order. With the on-screen
+ * keyboard open it sits on the keyboard, and its buttons act on the first tap (RF-APP-TELA-001).
+ */
 export function ActionDock({ withTabBar, overlay, className, children, ...rest }: ActionDockProps) {
+  useKeyboardOpen();
   return (
     <div className={cx('mfp-action-dock', withTabBar && 'mfp-action-dock--with-tabbar', overlay && 'mfp-action-dock--overlay', className)} {...rest}>
       {children}

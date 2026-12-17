@@ -102,6 +102,48 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C05",
+      "titulo": "Abrir o treino sem iniciar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C05",
+      "titulo": "Abrir o treino sem iniciar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C05",
+      "titulo": "Abrir o treino sem iniciar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C06",
+      "titulo": "Tocar num exercício com o treino em andamento",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C06",
+      "titulo": "Tocar num exercício com o treino em andamento",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-001",
+      "cenario": "C06",
+      "titulo": "Tocar num exercício com o treino em andamento",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-002",
       "cenario": "C01",
       "titulo": "Valores sugeridos",
@@ -253,6 +295,62 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "06-execucao-objetivos-e-medidas"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C08",
+      "titulo": "Registrar ao fechar o teclado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C08",
+      "titulo": "Registrar ao fechar o teclado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C10",
+      "titulo": "Carga da série anterior",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C10",
+      "titulo": "Carga da série anterior",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C10",
+      "titulo": "Carga da série anterior",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C11",
+      "titulo": "Carga com duas casas decimais",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C11",
+      "titulo": "Carga com duas casas decimais",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "cenario": "C11",
+      "titulo": "Carga com duas casas decimais",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-003",
@@ -393,6 +491,48 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C09",
+      "titulo": "Pausar o descanso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C09",
+      "titulo": "Pausar o descanso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C09",
+      "titulo": "Pausar o descanso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C10",
+      "titulo": "Guardar o novo descanso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C10",
+      "titulo": "Guardar o novo descanso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "cenario": "C10",
+      "titulo": "Guardar o novo descanso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-005",
       "cenario": "C01",
       "titulo": "Ir para outro exercício",
@@ -479,6 +619,90 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "06-execucao-objetivos-e-medidas"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C05",
+      "titulo": "Deslizar entre exercícios",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C05",
+      "titulo": "Deslizar entre exercícios",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C05",
+      "titulo": "Deslizar entre exercícios",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C06",
+      "titulo": "Exercício com registro e não concluído",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C06",
+      "titulo": "Exercício com registro e não concluído",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C06",
+      "titulo": "Exercício com registro e não concluído",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C07",
+      "titulo": "Mudar o superset na sessão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C07",
+      "titulo": "Mudar o superset na sessão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C07",
+      "titulo": "Mudar o superset na sessão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C08",
+      "titulo": "Ver o detalhe do exercício",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C08",
+      "titulo": "Ver o detalhe do exercício",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "cenario": "C08",
+      "titulo": "Ver o detalhe do exercício",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXECUCAO-006",
@@ -610,6 +834,48 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C05",
+      "titulo": "Ir ao resumo e voltar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C05",
+      "titulo": "Ir ao resumo e voltar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C05",
+      "titulo": "Ir ao resumo e voltar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C06",
+      "titulo": "Corrigir uma série no resumo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C06",
+      "titulo": "Corrigir uma série no resumo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "cenario": "C06",
+      "titulo": "Corrigir uma série no resumo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-008",
       "cenario": "C01",
       "titulo": "Salvar",
@@ -695,6 +961,27 @@
       "situacao": "a-cobrir"
     },
     {
+      "rf": "RF-SAU-EXECUCAO-008",
+      "cenario": "C06",
+      "titulo": "Voltar depois de salvar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-008",
+      "cenario": "C06",
+      "titulo": "Voltar depois de salvar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-008",
+      "cenario": "C06",
+      "titulo": "Voltar depois de salvar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-009",
       "cenario": "C01",
       "titulo": "App fechado",
@@ -755,6 +1042,69 @@
       "rf": "RF-SAU-EXECUCAO-010",
       "cenario": "C02",
       "titulo": "Dependente com conta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C01",
+      "titulo": "Pausar o treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C01",
+      "titulo": "Pausar o treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C01",
+      "titulo": "Pausar o treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C02",
+      "titulo": "Retomar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C02",
+      "titulo": "Retomar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-011",
+      "cenario": "C02",
+      "titulo": "Retomar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "cenario": "C04",
+      "titulo": "Histórico insuficiente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "cenario": "C04",
+      "titulo": "Histórico insuficiente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-012",
+      "cenario": "C04",
+      "titulo": "Histórico insuficiente",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
@@ -3171,5 +3521,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-14"
+  "atualizado": "2026-12-17"
 }

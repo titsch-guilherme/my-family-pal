@@ -3,7 +3,7 @@ id: DS-COMP-ACTIONDOCK
 status: aprovado
 deriva_de: [05-design/design-system/README, 10-revisoes-de-requisitos/01-identidade-e-familia/revisoes/2026-12-07-r01 (feedback da tela Familia)]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-16
 aprovado_em: 2026-12-08
 ---
 
@@ -44,7 +44,14 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 
 ## Estados
 
-A faixa não tem estados próprios: os estados (hover, pressionado, foco, desativado, carregando) são do [Button](../Button/README.md). Com o teclado virtual aberto, a faixa sobe junto com a borda do teclado (Android `imePadding()`, iOS `safeAreaInset(edge: .bottom)`, web `env(keyboard-inset-height)` quando houver) para o botão continuar visível.
+A faixa não tem estados próprios: os estados (hover, pressionado, foco, desativado, carregando) são do [Button](../Button/README.md). Com o teclado virtual aberto, a faixa sobe junto com a borda do teclado (Android `imePadding()`, iOS `safeAreaInset(edge: .bottom)`, web pela `visualViewport`, porque o Safari do iOS não encolhe a página quando o teclado abre) para o botão continuar visível.
+
+Com o teclado aberto (RF-APP-TELA-001, atualizado em 2026-12-16; aguarda reaprovação):
+
+- a área segura inferior deixa de contar, e a faixa encosta no teclado;
+- o conteúdo ganha o espaço da faixa e do teclado, e o campo em edição rola até ficar inteiro acima dela;
+- um painel sobre a faixa (descanso do treino) vira uma linha;
+- tocar no botão aciona no primeiro toque.
 
 ## Regras
 

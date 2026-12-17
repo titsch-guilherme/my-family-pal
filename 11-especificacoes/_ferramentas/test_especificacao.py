@@ -34,6 +34,12 @@ class ComponentesTest(unittest.TestCase):
                 self.assertTrue(nivel)
                 self.assertTrue(teste.startswith(esp.PLAT[comp]["raiz"]))
 
+    def test_a_suggested_pnpm_command_does_not_chain_scripts(self):
+        """`pnpm typecheck test` runs only typecheck, with `test` as its argument."""
+        for comp, p in esp.PLAT.items():
+            with self.subTest(comp):
+                self.assertNotRegex(p["verificar"], r"pnpm [^`&]*\b(typecheck|test|lint|build) (typecheck|test|lint|build)\b")
+
     def test_the_backoffice_generates_every_spec(self):
         ctx = esp.contexto("05-backoffice")
         comps = set()
