@@ -662,7 +662,9 @@
         "android:foods",
         "android:menu",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "android:workouts",
+        "ios:workouts"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -803,7 +805,8 @@
         "ios:home",
         "ios:foods",
         "ios:recipes",
-        "ios:menu"
+        "ios:menu",
+        "ios:workouts"
       ],
       "chaves": {
         "android:home": "home_error",

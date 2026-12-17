@@ -55,7 +55,17 @@ struct World {
     func start(_ workoutId: String?, member: String = World.g, replacing: Bool = false) async throws -> WorkoutSession {
         let w: Workout? = if let workoutId { await workout(workoutId) } else { nil }
         let target = try await self.member(member)
-        return try await uc.start(workout: w, member: target, viewer: viewer(), freeName: "Treino livre", replacing: replacing)
+        return await withHistories(try await uc.start(workout: w, member: target, viewer: viewer(), freeName: "Treino livre", replacing: replacing))
+    }
+
+    /// A sessão como a tela a deixa quando os históricos chegam.
+    func withHistories(_ started: WorkoutSession) async -> WorkoutSession {
+        var s = started
+        for id in SessionRules.withoutHistory(s) {
+            if let history = await uc.history(for: s, exerciseId: id) { SessionRules.withHistory(&s, exerciseId: id, history) }
+        }
+        await store.save(s)
+        return s
     }
 }
 

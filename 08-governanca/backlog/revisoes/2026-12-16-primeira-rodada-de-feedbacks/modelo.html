@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Primeira rodada de feedbacks</title>
+<meta name="claude:search" content="Plano da primeira rodada de feedbacks de um app: 69 itens agrupados por módulo, com causa apurada, requisito a mudar e ordem de trabalho. A pessoa responde nove decisões e copia as respostas. Relatório de triagem em tons de verde-sálvia e cereja.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14140f);--ink:light-dark(#201f18,#f3f0e6);--mut:light-dark(#5a5849,#cbc6b6);--line:light-dark(#e2ddcf,#444336);--brand:light-dark(#4a5539,#384129);--soft:light-dark(#f1f3ea,#272e1d);--hot:light-dark(#a12630,#f1afaf);--bar:light-dark(#8b966c,#a9b38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1080px;margin-inline:auto}
+header{background:var(--brand);color:#fff}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin-block:0 16px;text-wrap:balance}
+header p{font-size:18px;max-width:1080px;margin-block:0 12px}header a{color:#fff}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin-block:0 12px}h3{font-size:18px;margin:0 0 4px}h4{font-size:16px;margin:0;flex:1 1 220px}
+.soft{background:var(--soft)}.bars{display:grid;gap:4px;margin-top:20px}
+.bars a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:12px;align-items:center;min-height:44px;color:inherit;text-decoration:none;border-bottom:1px solid #ffffff33}
+.bars i{height:14px;background:#e6d49e;border-radius:3px}.bars b{text-align:right}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}.two p{margin:0}
+details{border-top:1px solid var(--line)}summary{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:56px;cursor:pointer;font-weight:700;font-size:18px}summary b{flex:none;color:var(--mut);font-size:15px}
+.lead{margin:0 0 8px;color:var(--mut)}ul{margin:0;padding-left:20px}ul.items{list-style:none;padding:0 0 16px}
+.items li{padding:14px 0;border-top:1px solid var(--line)}.h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.h b{width:64px;color:var(--hot)}
+.items p{margin:4px 0 0;max-width:72ch}.c{color:var(--mut)}.s{font-size:14px;color:var(--mut)}.s.S,.s.E,.s.P{font-weight:700;color:var(--ink)}
+fieldset{border:0;border-top:1px solid var(--line);margin-block:0;padding:18px 0}legend{float:left;width:100%;font-weight:700;font-size:18px;line-height:1.3}legend+*{clear:both}small{display:block;font-size:14px;color:var(--mut)}fieldset p{margin:6px 0;max-width:72ch}
+label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 0;cursor:pointer}input{width:20px;height:20px;flex:none;accent-color:var(--hot)}em{font-style:normal;font-size:14px;color:var(--hot)}
+textarea{width:100%;min-height:90px;font:16px/1.5 inherit;font-family:inherit;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:8px}
+button{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--brand);color:#fff;font:700 16px "DM Sans",system-ui,sans-serif;cursor:pointer;margin-top:12px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "DM Sans",system-ui,sans-serif}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}code{overflow-wrap:anywhere}
+</style></head><body>
+<header><h1>Corrigir primeiro o que atrapalhou o treino real</h1>
+<p>São 69 itens em cinco módulos. Sete são defeitos da execução de treino, seis deles com a causa achada no código. Pelo novo critério de auditoria, nenhum módulo pode começar a desenvolver hoje, então cada thread começa fechando os requisitos.</p>
+<p><a href="#decisoes">Responder as {{NQ}} decisões</a></p>
+<div class="bars" aria-label="Itens por grupo, na ordem proposta">{{BARRAS}}</div></header>
+
+<section><h2>O treino da Jessica que não fecha</h2>
+<p>A conclusão do treino de 15/12 não chegou ao serviço naquele dia. Desde o dia 14, o serviço de dev também não recusou nenhuma conclusão de treino. Tudo indica que o bloqueio está no celular, e não no servidor.</p>
+<div class="two"><div><h3>O que o código mostra (Android)</h3><p>Se salvar falha, o resumo só volta ao estado anterior, sem mensagem. Enquanto o treino antigo não é salvo nem descartado, o app sempre reabre ele, e nenhum outro começa. Se o treino não tem nenhuma série marcada, “Salvar” fica desativado e só resta a lixeira.</p></div>
+<div><h3>O que falta saber</h3><p>Qual desses casos aconteceu. Há três conclusões aceitas em 16/12, às 12h12, 15h21 e 15h35 UTC, mas o registro não diz de quem são. Vale perguntar se o treino ainda está preso. Se estiver, não descarte: descartar apaga as séries.</p></div></div></section>
+
+<section class="soft" id="decisoes"><h2>Decisões para você</h2><p class="lead">A opção recomendada já vem marcada. Ajuste o que quiser, toque em copiar e cole na conversa.</p>
+<form id="f">{{PERGUNTAS}}<fieldset><legend><label for="obs">Observações</label></legend><textarea id="obs"></textarea></fieldset>
+<button type="submit">Copiar respostas</button><p id="msg" role="status"></p><pre id="txt" hidden></pre></form></section>
+
+<section><h2>O que preciso de você</h2><ul>
+<li><strong>Aprovar a r22 do módulo 03.</strong> Ela libera o PR 244, da busca e troca de exercícios, e uma das jornadas E2E. <a href="https://claude.ai/artifact/8QFc12xhKh2P3mGksSaspA">Abrir a r22</a>.</li>
+<li><strong>Três arquivos do catálogo de exercícios</strong> que não vieram no zip: <code>conciliacao-csv-x-catalogo.csv</code>, <code>novos-exercicios.json</code> e <code>catalogo-de-exercicios.proposto.json</code>. Sem eles, a conciliação precisa ser refeita.</li>
+<li><strong>O Crashlytics de dev</strong> de 15/12, das 10h às 11h50 no horário da costa leste dos EUA, para o app que fechou sozinho.</li>
+<li><strong>A planilha de receitas</strong>, para o catálogo base de receitas.</li></ul></section>
+
+<section class="soft"><h2>Os 69 itens, por thread</h2><p class="lead">“Já previsto na spec” quer dizer que a regra existe e o app não cumpre, ou que a pessoa não encontrou. As causas vêm da leitura do código da main, sem executar o app.</p>{{GRUPOS}}</section>
+
+<section><h2>O que parou no meio</h2><table><thead><tr><th>Trabalho</th><th>Situação em 16/12</th></tr></thead><tbody>
+<tr><td>Lote 1, carregamento e volta da criação</td><td>Na main. Falta a auditoria de todas as telas (DAD-01).</td></tr>
+<tr><td>Lote 2, cargas</td><td>Na main, menos a segunda parte dos alimentos (CAR-02).</td></tr>
+<tr><td>Lote 3, receitas, e lotes 4 a 9</td><td>Não começaram. Este plano substitui a divisão em lotes.</td></tr>
+<tr><td>r12 do módulo 00</td><td>Já aprovada em 14/12 e registrada. Não está pendente.</td></tr>
+<tr><td>Limite de 100 na biblioteca</td><td>Já corrigido no PR 243. Não está pendente.</td></tr>
+<tr><td>PR 244 e r22 do módulo 03</td><td>É o único PR aberto. Espera a sua aprovação.</td></tr>
+<tr><td>Testes E2E</td><td>Retomados hoje na thread deles, que continua com o emulador e o simulador.</td></tr>
+<tr><td>r09 do módulo 07</td><td>Pendente. Entra na thread do Início.</td></tr>
+<tr><td>Recusa de comando em Treinos e alvo inicial único (PQ-346)</td><td>Decidido e não implementado. Entra na etapa 3C.</td></tr>
+<tr><td>Cartão “Guia do exercício” do assistente</td><td>Ainda limita a 8 passos, e o catálogo aceita 30. Decidir antes de implementar o assistente.</td></tr>
+</tbody></table></section>
+
+<section class="soft"><h2>Nenhum módulo passa na auditoria de requisitos hoje</h2><p class="lead">Rodei a verificação de prontidão na main (commit 86cdad6e9). Parte dos bloqueios é de registro, e não de requisito que falta.</p><table><thead><tr><th>Módulo</th><th>Bloqueios</th><th>Principais</th></tr></thead><tbody>
+<tr><td>00</td><td>20</td><td>Telas sem roteiro de captura, dados de exemplo, decisões que foram arquivadas</td></tr>
+<tr><td>01</td><td>26</td><td>Telas sem roteiro de captura, requisitos de senha fora da tela de login, dados de exemplo</td></tr>
+<tr><td>02</td><td>13</td><td>Decisões arquivadas e uma divergência aberta (DIV-084)</td></tr>
+<tr><td>03</td><td>9</td><td>Dados de exemplo, configuração da auditoria e uma divergência já decidida, mas não fechada (DIV-035)</td></tr>
+<tr><td>07</td><td>7</td><td>21 de 48 cenários sem estado na tela</td></tr></tbody></table></section>
+
+<section><h2>Como cada thread trabalha</h2><ul>
+<li>Registra os itens no backlog e as suas respostas como decisões.</li>
+<li>Escreve RF, RN, RNF e ADR, atualiza telas e componentes e os casos de teste.</li>
+<li>Roda a auditoria de requisitos e manda uma rodada para você aprovar.</li>
+<li>Só implementa com a auditoria ok ou com a sua exceção escrita. A web vem primeiro, depois Android e iOS.</li>
+<li>O PR só entra com a auditoria de desenvolvimento ok ou com a sua exceção escrita, depois do code review na thread que já cuida disso.</li>
+<li>No Mac, um build pesado por vez. As rodadas de requisitos podem andar em paralelo.</li></ul></section>
+<script>{
+const f=document.getElementById('f'),K='mfp-rodada1',T=document.getElementById('txt'),M=document.getElementById('msg'),obs=document.getElementById('obs');
+const st=()=>({r:[...f.querySelectorAll('input:checked')].map(x=>x.id),o:obs.value});
+const put=d=>{if(!d||!d.r)return;d.r.forEach(i=>{const x=document.getElementById(i);if(x)x.checked=true});obs.value=d.o||''};
+try{put(JSON.parse(localStorage.getItem(K)))}catch(_){}
+const hot=window.claude?.hot;hot?.snapshot?.(st);hot?.ready?.(put);
+f.addEventListener('input',()=>{try{localStorage.setItem(K,JSON.stringify(st()))}catch(_){}T.hidden=true;M.textContent=''});
+f.addEventListener('submit',async ev=>{ev.preventDefault();
+const l=[...f.querySelectorAll('fieldset[data-t]')].map((x,i)=>`${i+1}. ${x.dataset.t}: ${x.querySelector('input:checked').value}`);
+if(obs.value.trim())l.push('Observações: '+obs.value.trim());
+T.textContent='Respostas da primeira rodada de feedbacks\n'+l.join('\n');T.hidden=false;
+try{await navigator.clipboard.writeText(T.textContent);M.textContent='Copiado. Cole na conversa.'}catch(_){M.textContent='Não consegui copiar sozinho. Selecione o texto abaixo.'}});
+const go=()=>{const d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS')d.open=true};
+addEventListener('hashchange',go);go();document.querySelectorAll('.bars a').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById(a.hash.slice(1));if(d)d.open=true}));
+}</script></body></html>

@@ -17,6 +17,7 @@ public actor FileSessionStore: SessionStore {
     }
 
     public func load(memberId: String) async -> WorkoutSession? { state.sessions[memberId] }
+    public func open() async -> [WorkoutSession] { Array(state.sessions.values) }
     public func save(_ s: WorkoutSession) async { state.sessions[s.memberId] = s; flush() }
     public func clear(memberId: String) async { state.sessions[memberId] = nil; flush() }
     public func pendingUploads() async -> [WorkoutSession] { state.uploads }

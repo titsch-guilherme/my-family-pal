@@ -73,6 +73,33 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     expect(sessionOf(fake).rest?.totalSeconds).toBe(150);
   });
 
+  it('[RF-SAU-EXECUCAO-004] C06 Superset criado no treino com a sessão aberta', async () => {
+    const fake = await open('/workouts/session?state=serie', {
+      edit: (f) => {
+        const library = f.library as { getWorkout: typeof f.library.getWorkout };
+        const exercise = (exerciseId: string, supersetGroup: number | null) => ({ exerciseId, supersetGroup });
+        library.getWorkout = (async () => ({
+          workoutId: 'w-pull-1',
+          name: 'Puxar 1',
+          exercises: [
+            exercise('pull-up', null),
+            exercise('barbell-bent-over-row', null),
+            exercise('one-arm-dumbbell-row', null),
+            exercise('dumbbell-pullover', 1),
+            exercise('lat-pulldown', 1),
+            exercise('barbell-curl', 2),
+            exercise('triceps-rope-pushdown', 2),
+          ],
+        })) as unknown as typeof library.getWorkout;
+      },
+    });
+    await heading('Pullover com halter');
+    expect(await screen.findByText(/^Superset · 1 de 2: Pullover com halter/)).toBeTruthy();
+    // Only the grouping follows the workout: the sets done stay.
+    await waitFor(() => expect(sessionOf(fake).exercises.map((e) => e.supersetGroup ?? null)).toEqual([null, null, null, 1, 1, 2, 2]));
+    expect(sessionOf(fake).exercises[0]!.sets.every((s) => s.completedAt)).toBe(true);
+  });
+
   it('[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos', async () => {
     const fake = await open('/workouts/session?state=descanso');
     await heading('Pullover com halter');

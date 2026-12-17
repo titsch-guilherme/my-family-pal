@@ -1,6 +1,11 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
@@ -8,14 +13,18 @@ import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
 import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.application.session.StartResult
+import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.RestState
+import com.myfamilypal.feature.workouts.domain.session.SaveReceipt
+import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.test.assertIs
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.setMain
 
 /** What the device would do around the rest, recorded. */
@@ -30,6 +39,8 @@ class RecordingRestAlerts(var asked: Boolean = true) : RestAlerts {
     override fun restStarted(session: WorkoutSession, rest: RestState) { started += rest }
     override fun restCleared() { cleared++ }
     override fun countdown() { countdowns++ }
+    var finished = 0
+    override fun restFinished() { finished++ }
     override fun appVisible(visible: Boolean) { this.visible = visible }
     override fun sessionEnded() { ended++ }
 }
@@ -46,16 +57,26 @@ class TestClock(var now: Instant, private val zone: ZoneId) : Clock() {
  * The family of the prototypes with the execution data (SessionSeed: "Puxar 1" of ExecucaoTreino) and the session use
  * cases over the in-memory adapters.
  */
-class SessionWorld(val store: FakeHealthStore = SessionSeed.apply(FakeHealthStore.prototype())) {
+class SessionWorld(
+    val store: FakeHealthStore = SessionSeed.apply(FakeHealthStore.prototype()),
+    val drafts: InMemorySessionDrafts = InMemorySessionDrafts(),
+) {
     private var seq = 0
+    /** The network, as the test wants it: the history waits for [History.gate], the family or the save fail. */
+    val history = History(store.exercises)
+    val members = Members(store.healthMembers)
     val clock = TestClock(store.clock.instant(), store.clock.zone)
-    val drafts = InMemorySessionDrafts()
     val archive = FakeSessionArchive(store)
+    val service = Service(archive)
     val alerts = RecordingRestAlerts()
-    val sessions = SessionUseCases(store.workoutRepository, store.exercises, store.healthMembers, drafts, archive, alerts, clock) { "session-${++seq}" }
+    val sessions = SessionUseCases(store.workoutRepository, history, members, drafts, service, alerts, clock) { "session-${++seq}" }
 
     suspend fun start(workoutId: String? = PULL1, memberId: String = GUILHERME): WorkoutSession =
-        assertIs<StartResult.Started>(sessions.start(memberId, workoutId).ok()).session
+        withHistories(assertIs<StartResult.Started>(sessions.start(memberId, workoutId).ok()).session)
+
+    /** The session as the screen leaves it once the histories arrive. */
+    suspend fun withHistories(s0: WorkoutSession): WorkoutSession =
+        sessions.withoutHistory(s0).fold(s0) { s, id -> sessions.readHistory(s, id); sessions.withHistory(s, id) }
 
     /** The open session after the change, as the device keeps it. */
     suspend fun reload(s: WorkoutSession) = drafts.byId(s.id)!!
@@ -68,6 +89,31 @@ class SessionWorld(val store: FakeHealthStore = SessionSeed.apply(FakeHealthStor
             s = sessions.skipRest(sessions.log(s, exercise, set))
         }
         return s
+    }
+}
+
+/** The exercise history over a network the test can hold. */
+class History(private val real: ExerciseRepository) : ExerciseRepository by real {
+    var gate: CompletableDeferred<Unit>? = null
+    override suspend fun history(memberId: String, exerciseId: String): MfpResult<List<ExerciseSession>> {
+        gate?.await()
+        return real.history(memberId, exerciseId)
+    }
+}
+
+/** The family, which cannot be read without network after the app restarts (it is only in memory). */
+class Members(private val real: HealthMembers) : HealthMembers {
+    var offline = false
+    override suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer> = if (offline) MfpResult.Failure(MfpError.Network()) else real.viewer(refresh)
+}
+
+/** FinishWorkoutSession as the test wants it: refused with [refusal], or answered after [gate]. */
+class Service(private val real: SessionArchive) : SessionArchive by real {
+    var refusal: MfpError? = null
+    var gate: CompletableDeferred<Unit>? = null
+    override suspend fun save(session: CompletedSession): MfpResult<SaveReceipt> {
+        gate?.await()
+        return refusal?.let { MfpResult.Failure(it) } ?: real.save(session)
     }
 }
 
@@ -93,6 +139,7 @@ class InMemorySessionDrafts : SessionDrafts {
     val sessions = linkedMapOf<String, WorkoutSession>()
     override suspend fun get(memberId: String) = sessions.values.firstOrNull { it.memberId == memberId }
     override suspend fun byId(sessionId: String) = sessions[sessionId]
+    override suspend fun own() = sessions.values.firstOrNull { it.memberId == it.loggedBy }
     override suspend fun put(session: WorkoutSession) { sessions[session.id] = session }
     override suspend fun remove(sessionId: String) { sessions.remove(sessionId) }
 }

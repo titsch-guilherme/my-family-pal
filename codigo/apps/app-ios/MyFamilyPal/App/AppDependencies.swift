@@ -35,6 +35,11 @@ struct FeatureModules {
     let assistant: AssistantModule
 }
 
+/// What sign-out erases besides the cache. The session provider is made before the modules, so they arrive here later.
+@MainActor private final class SignOutCleanup {
+    var workouts: WorkoutsModule?
+}
+
 /// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
 /// chama `AppDependencies.variant()` (no seu próprio target) com a sessão, os destinos e os módulos dela.
 @MainActor @Observable
@@ -80,8 +85,10 @@ final class AppDependencies {
         let router = AppRouter(preferences: MemberPreferencesStore(storage: UserDefaultsPendingStorage()), available: available)
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
+        let cleanup = SignOutCleanup()
         let session = AppSession(inner: inner) {
             await cache.removeAll()
+            await cleanup.workouts?.signedOut()
             await router.sessionEnded()
         }
         self.config = config
@@ -111,6 +118,7 @@ final class AppDependencies {
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts
+        cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant
     }
