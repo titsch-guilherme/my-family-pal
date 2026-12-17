@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-013
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 90e76f5c4c1fe137
+base: 40f293e7c34cc9bf
 atualizado: 2026-12-17
 ---
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -144,6 +144,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TreinosPlano: `.tp-ex__art svg`: width 28px · height 28px
 - TreinosPlano: `.tp-ex__name`: margin 0 · font 700 15px/1.3 "DM Sans"
 - TreinosPlano: `.tp-ex__target`: margin 2px 0 0 · font 400 14px/1.35 "DM Sans"
+- TreinosPlano: `.tp-drop`: height 73px · border 1.5px dashed var(--mfp-action-primary-bg) · border-radius 12px
+- TreinosPlano: `.tp-ex__item--lifted`: padding 10px 8px 10px 4px · border 1.5px solid var(--mfp-action-primary-bg) · border-radius 12px
 - TreinosPlano: `.tp-ss`: margin 6px 0 · padding-left 12px
 - TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
 - TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
@@ -181,6 +183,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
+- **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -227,7 +230,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-013` | `ba043842cff6ea22` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -269,3 +272,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c); Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (08eaf45a→b6970de6) |

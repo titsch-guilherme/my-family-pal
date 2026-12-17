@@ -84,7 +84,7 @@ export function GoalCreatePage() {
     return map;
   }, [entries]);
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const back = `${routes.goals.root()}${forMember}`;
@@ -252,7 +252,7 @@ export function GoalEditPage() {
   const [tried, setTried] = useState(false);
   const hh: Household | undefined = household.data;
   const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
-  if (!hh || !goal.data || !member) return <LoadState error={household.error ?? goal.error} />;
+  if (!hh || !goal.data || !member) return <LoadState of={[household, goal]} />;
   const g = goal.data;
   const short = g.type === 'performance';
   const target = edits.target ?? formatNumber(g.targetValue, g.unit, true);

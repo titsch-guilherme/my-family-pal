@@ -27,6 +27,7 @@ settings:
     SWIFT_VERSION: "6.0"            # language mode Swift 6 (checagem estrita de concorrência)
     SWIFT_STRICT_CONCURRENCY: complete
     TARGETED_DEVICE_FAMILY: "1,2"   # iPhone + iPad
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
   configs:
@@ -185,6 +186,8 @@ targets:
       displayName: My Family Pal
     sources:
       - MyFamilyPal
+      # App icon: light, dark and tinted, exported from 05-design/marca/logotipo (ADR-0080).
+      - Resources/Assets.xcassets
       # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
       - path: ../../../05-design/design-system/sons/rest-countdown.wav
         buildPhase: resources
@@ -257,6 +260,8 @@ targets:
     sources:
       - MyFamilyPal/App
       - MyFamilyPalMock
+      # App icon: light, dark and tinted, exported from 05-design/marca/logotipo (ADR-0080).
+      - Resources/Assets.xcassets
       # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
       - path: ../../../05-design/design-system/sons/rest-countdown.wav
         buildPhase: resources

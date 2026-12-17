@@ -34,7 +34,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` | E10 | and, ios, sau |
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` | E10 | and, ios, sau |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` | E10 | and, ios, sau |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | E10 | and, ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E12 | and, ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
@@ -57,25 +57,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Valores sugeridos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Valores sugeridos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C01 Valores sugeridos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Valores sugeridos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C02 Registrar com um toque | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Registrar com um toque | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Registrar com um toque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Registrar com um toque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C03 Ajustar antes de registrar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Ajustar antes de registrar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C03 Ajustar antes de registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C03 Ajustar antes de registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C04 Registrar pela tecla de envio do teclado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C04 Registrar pela tecla de envio do teclado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C04 Registrar pela tecla de envio do teclado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C04 Registrar pela tecla de envio do teclado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C05 Registrar pelo check da linha | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C05 Registrar pelo check da linha | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C05 Registrar pelo check da linha | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C05 Registrar pelo check da linha | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C06 Peso corporal | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C06 Peso corporal | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C06 Peso corporal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C06 Peso corporal | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C07 Corrigir série já registrada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C07 Corrigir série já registrada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C07 Corrigir série já registrada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C07 Corrigir série já registrada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Valores sugeridos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Registrar com um toque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Ajustar antes de registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
@@ -87,22 +87,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Corrigir série já registrada | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Valores sugeridos | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C11 Carga com duas casas decimais | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E7 | passou |
-| C11 Carga com duas casas decimais | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C11 Carga com duas casas decimais | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C11 Carga com duas casas decimais | ios |  |  |  |  |  |
 | C11 Carga com duas casas decimais | and |  |  |  |  |  |
 | C08 Registrar ao fechar o teclado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C08 Registrar ao fechar o teclado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C08 Registrar ao fechar o teclado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C08 Registrar ao fechar o teclado | ios |  |  |  |  |  |
 | C08 Registrar ao fechar o teclado | and |  |  |  |  |  |
 | C09 Fechar o teclado com campo vazio | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C09 Fechar o teclado com campo vazio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C09 Fechar o teclado com campo vazio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C09 Fechar o teclado com campo vazio | ios |  |  |  |  |  |
 | C09 Fechar o teclado com campo vazio | and |  |  |  |  |  |
 | C10 Carga da série anterior | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C10 Carga da série anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E11 | passou |
+| C10 Carga da série anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C10 Carga da série anterior | ios |  |  |  |  |  |
 | C10 Carga da série anterior | and |  |  |  |  |  |
-| C10 Carga da série anterior | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E11 | passou |
+| C10 Carga da série anterior | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E13 | passou |
 
 ## 2. Execuções
 
@@ -121,6 +121,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `3228952b4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E10 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E11 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
+| E12 | 2026-12-17 | `619df7b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
+| E13 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 
 ## 3. RNF verificados junto
 
@@ -137,6 +139,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-16 | Tela `saude-e-exercicios/ExecucaoTreino` d6f14731→c76bdd42 | C01, C02, C03, C04, C05, C06, C07 | — | E4 |
 | V3 | 2026-12-17 | só web: Cenário `Registrar ao fechar o teclado` novo; Cenário `Fechar o teclado com campo vazio` novo; Cenário `Carga da série anterior` novo; Cenário `Carga com duas casas decimais` novo; RN `RN-SAU-EXECUCAO-003` a882f569→364cfee6; RN `RN-SAU-EXECUCAO-004` c6bb6827→b89abd24; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` f1697900→5de7f3d7; Tela `saude-e-exercicios/ExecucaoTreino` c76bdd42→a8eae146; Componente `RestTimer` 14d6d037→863e1849; Componente `SetRow` 9b27b89f→7ca14cad; Componente `StepProgress` 84ba4408→31f51219; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` b75e6d90→7c5fc2e9 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E10 |
 | V4 | 2026-12-17 | só web: Cenário `Registrar ao fechar o teclado` falta em and, ios, sau; Cenário `Fechar o teclado com campo vazio` falta em and, ios, sau; Cenário `Carga da série anterior` falta em and, ios, sau; Cenário `Carga com duas casas decimais` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-003` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-004` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E11 |
+| V5 | 2026-12-17 | só web: Cenário `Registrar ao fechar o teclado` falta em and, ios, sau; Cenário `Fechar o teclado com campo vazio` falta em and, ios, sau; Cenário `Carga da série anterior` falta em and, ios, sau; Cenário `Carga com duas casas decimais` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-003` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-004` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E12 |
 
 ## 5. Critérios retirados
 

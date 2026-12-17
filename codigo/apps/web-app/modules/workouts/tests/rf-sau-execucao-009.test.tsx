@@ -42,4 +42,15 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     await click('Concluir com o que foi registrado');
     expect(await heading('Resumo do treino')).toBeTruthy();
   });
+
+  it('[RF-SAU-EXECUCAO-009] C01 sair logo depois de começar: a lista mostra o treino em andamento mesmo com a leitura atrasada', async () => {
+    // E2E journey 06 against dev (2026-12-17): the list read the session before the projection had it, and not again.
+    await open('/workouts', { edit: (f) => void (f.session.getActiveSession = async () => null) });
+    await click(/^Iniciar treino · Dia/);
+    await click('Sair da execução (o treino continua em andamento)', 'link');
+    await heading('Treinos');
+    expect(await screen.findByText('Treino em andamento')).toBeTruthy();
+    await click('Continuar', 'link');
+    expect(await screen.findByRole('link', { name: 'Sair da execução (o treino continua em andamento)' })).toBeTruthy();
+  });
 });

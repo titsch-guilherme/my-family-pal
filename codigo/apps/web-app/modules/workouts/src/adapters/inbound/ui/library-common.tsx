@@ -1,9 +1,9 @@
 // Pieces shared by the TreinosPlano and BibliotecaExercicios screens: icons (same paths as the approved prototypes),
 // the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
 
-import { Avatar, Banner, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
@@ -58,6 +58,8 @@ const ROOT = 'health-workouts';
 export const keys = {
   household: [ROOT, 'household'] as const,
   plan: (memberId: string) => [ROOT, 'plan', memberId] as const,
+  /** The member's workout in progress, as the list shows it. */
+  session: (memberId: string) => [ROOT, 'plan', memberId, 'session'] as const,
   workout: (workoutId: string) => [ROOT, 'workout', workoutId] as const,
   search: (q: object) => [ROOT, 'search', q] as const,
   exercise: (exerciseId: string) => [ROOT, 'exercise', exerciseId] as const,
@@ -74,7 +76,7 @@ export function useHousehold() {
 export const SETTLE_DELAYS_MS: readonly number[] = [1000, 2000, 4000, 8000];
 
 /** What the module's queries hold, to tell a read that brought something new from one that is still behind. */
-const shownBy = (client: QueryClient): Map<string, string> =>
+export const shownBy = (client: QueryClient): Map<string, string> =>
   new Map(
     client
       .getQueriesData({ queryKey: [ROOT] })
@@ -83,7 +85,7 @@ const shownBy = (client: QueryClient): Map<string, string> =>
   );
 
 /** True when a query that was on screen before the command now holds something else. */
-const changedSince = (before: Map<string, string>, client: QueryClient): boolean => {
+const changedSince = (before: ReadonlyMap<string, string>, client: QueryClient): boolean => {
   const now = shownBy(client);
   for (const [key, data] of before) if (now.has(key) && now.get(key) !== data) return true;
   return false;
@@ -92,32 +94,35 @@ const changedSince = (before: Map<string, string>, client: QueryClient): boolean
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
- * Runs a command and refreshes what the module shows. The read model is eventually consistent: a read right after the
+ * Refreshes what the module shows after a command; `before` is what it showed until then (`shownBy`). The read model is eventually consistent: a read right after the
  * command may still lack it (E2E journey 05 against dev, 2026-12-14: the list said "Nenhum treino ainda" after the
  * workout was saved). So the module is read now and, while no read differs from what was on screen before the command,
  * again after 1, 2, 4 and 8 s (review of PR 141 and PR 146). After the read that shows the change comes one more, a
  * wait later, because a command changes several read models and they do not arrive together; a query in error keeps
  * the reads going; and they stop when no screen of the module is open any more (review of PR 147).
  */
+export async function settle(client: QueryClient, before: ReadonlyMap<string, string>): Promise<void> {
+  await client.invalidateQueries({ queryKey: [ROOT] });
+  void (async () => {
+    const queries = () => client.getQueryCache().findAll({ queryKey: [ROOT] });
+    let seen = false;
+    for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
+      if (index > 0 && !queries().some((query) => query.getObserversCount() > 0)) return;
+      if (seen && !queries().some((query) => query.state.status === 'error')) return;
+      seen = seen || changedSince(before, client);
+      await wait(delay);
+      await client.invalidateQueries({ queryKey: [ROOT] });
+    }
+  })();
+}
+
+/** Runs a command and refreshes what the module shows (`settle`). */
 export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<R>) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (args: A) => run(...args),
     onMutate: () => shownBy(client),
-    onSuccess: async (_result, _args, before) => {
-      await client.invalidateQueries({ queryKey: [ROOT] });
-      void (async () => {
-        const queries = () => client.getQueryCache().findAll({ queryKey: [ROOT] });
-        let seen = false;
-        for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
-          if (index > 0 && !queries().some((query) => query.getObserversCount() > 0)) return;
-          if (seen && !queries().some((query) => query.state.status === 'error')) return;
-          seen = seen || changedSince(before, client);
-          await wait(delay);
-          await client.invalidateQueries({ queryKey: [ROOT] });
-        }
-      })();
-    },
+    onSuccess: (_result, _args, before) => settle(client, before),
   });
 }
 
@@ -183,8 +188,24 @@ export function MembersHeader(props: { readonly household: Household; readonly m
   );
 }
 
-export function LoadState(props: { readonly error?: unknown }) {
+/**
+ * What a screen shows while a read it needs has not arrived. A read that failed is tried again by the person, and the
+ * screen goes back to loading meanwhile.
+ */
+export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unknown>> }) {
+  const failed = props.of.filter((read) => read.error && !(read.isFetching && read.data === undefined));
   // First load: nothing for 300 ms, then the skeleton of the list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
-  if (!props.error) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
-  return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+  if (!failed.length) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
+  return (
+    <EmptyState
+      role="alert"
+      tone="danger"
+      title={t.common.loadError}
+      actions={
+        <Button variant="outline" onClick={() => failed.forEach((read) => void read.refetch())}>
+          {t.common.retry}
+        </Button>
+      }
+    />
+  );
 }

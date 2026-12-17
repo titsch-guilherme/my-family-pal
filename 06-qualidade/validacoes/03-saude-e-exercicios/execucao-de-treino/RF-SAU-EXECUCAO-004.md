@@ -35,7 +35,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E8 | and, ios, sau |
 | RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` | E8 | and, ios, sau |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E8 | and, ios, sau |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | E8 | and, ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E10 | and, ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
@@ -58,24 +58,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Descanso automático | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C01 Descanso automático | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Descanso automático | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Ajustar e pular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Ajustar e pular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Ajustar e pular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Fim do descanso com o app em segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C03 Fim do descanso com o app em segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C03 Fim do descanso com o app em segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C04 Treino visível fora do app (apps mobile) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C04 Treino visível fora do app (apps mobile) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C04 Treino visível fora do app (apps mobile) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C05 Web sem segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C05 Web sem segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C05 Web sem segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C06 Superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C06 Superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C06 Superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C07 Som nos últimos 3 segundos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C07 Som nos últimos 3 segundos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C07 Som nos últimos 3 segundos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C08 Movimento reduzido | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C08 Movimento reduzido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C08 Movimento reduzido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Ajustar e pular | sau | — | N/A — timer de descanso roda no aparelho, sem command nem contrato no serviço (ADR-0039; spec servico-saude §3) | — | — | — |
 | C03 Fim do descanso com o app em segundo plano | sau | — | N/A — aviso em segundo plano é local do aparelho, sem command nem contrato no serviço (ADR-0039; spec servico-saude §3) | — | — | — |
 | C07 Som nos últimos 3 segundos | sau | — | N/A — som do fim do descanso é tocado no aparelho, sem command nem contrato no serviço (RN-SAU-EXECUCAO-013; spec servico-saude §3) | — | — | — |
@@ -97,11 +97,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Descanso automático | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Superset | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C09 Pausar o descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C09 Pausar o descanso | ios |  |  |  |  |  |
 | C09 Pausar o descanso | and |  |  |  |  |  |
 | C10 Guardar o novo descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C10 Guardar o novo descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E9 | passou |
+| C10 Guardar o novo descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C10 Guardar o novo descanso | ios |  |  |  |  |  |
 | C10 Guardar o novo descanso | and |  |  |  |  |  |
 | C11 Som com o aparelho no silencioso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
@@ -110,8 +110,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C12 Som desligado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C12 Som desligado | ios |  |  |  |  |  |
 | C12 Som desligado | and |  |  |  |  |  |
-| C09 Pausar o descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E9 | passou |
-| C10 Guardar o novo descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E9 | passou |
+| C09 Pausar o descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E11 | passou |
+| C10 Guardar o novo descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E11 | passou |
 | C11 Som com o aparelho no silencioso | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
 | C12 Som desligado | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
 
@@ -130,6 +130,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E8 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E9 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
+| E10 | 2026-12-17 | `619df7b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
+| E11 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 
 ## 3. RNF verificados junto
 
@@ -146,6 +148,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-16 | Tela `saude-e-exercicios/ExecucaoTreino` d6f14731→c76bdd42 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E4 |
 | V3 | 2026-12-17 | só web: Cenário `Pausar o descanso` novo; Cenário `Guardar o novo descanso` novo; Cenário `Som com o aparelho no silencioso` novo; Cenário `Som desligado` novo; RN `RN-SAU-EXECUCAO-005` 21943306→c201ba7b; RN `RN-SAU-EXECUCAO-013` aa6ac98b→0ed508fb; RN `RN-SAU-EXECUCAO-014` novo; Tela `saude-e-exercicios/ExecucaoTreino` c76bdd42→a8eae146; Componente `RestTimer` 14d6d037→863e1849; Componente `SetRow` 9b27b89f→7ca14cad; Componente `StepProgress` 84ba4408→31f51219; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` b75e6d90→7c5fc2e9 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E8 |
 | V4 | 2026-12-17 | só web: Cenário `Pausar o descanso` falta em and, ios, sau; Cenário `Guardar o novo descanso` falta em and, ios, sau; Cenário `Som com o aparelho no silencioso` falta em and, ios, sau; Cenário `Som desligado` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-005` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-013` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E9 |
+| V5 | 2026-12-17 | só web: Cenário `Pausar o descanso` falta em and, ios, sau; Cenário `Guardar o novo descanso` falta em and, ios, sau; Cenário `Som com o aparelho no silencioso` falta em and, ios, sau; Cenário `Som desligado` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-005` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-013` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E10 |
 
 ## 5. Critérios retirados
 

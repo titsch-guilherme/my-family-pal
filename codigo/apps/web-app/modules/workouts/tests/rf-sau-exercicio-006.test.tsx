@@ -2,10 +2,11 @@
 // RF-SAU-EXERCICIO-006 — Recordes pessoais.
 import { cleanup, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { personalRecords } from '../src/domain/exercises.ts';
+import { sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
+import { personalRecords, previousBest } from '../src/domain/exercises.ts';
 import type { ExerciseHistoryItem, ExerciseSummary } from '../src/domain/workouts.ts';
 import { renderWorkouts } from './harness.tsx';
-import { click, heading, open, sessionOf, type } from './session-helpers.ts';
+import { click, heading, open, sessionOf, settle, type } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -56,6 +57,7 @@ describe('RF-SAU-EXERCICIO-006', () => {
       edit: (f) => {
         const s = sessionOf(f);
         f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map(({ best: _best, ...e }) => e) });
+        f.state.session.history.set('dumbbell-pullover', []);
       },
     });
     await heading('Pullover com halter');
@@ -64,5 +66,31 @@ describe('RF-SAU-EXERCICIO-006', () => {
     expect(await screen.findByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
     expect(sessionOf(fake).exercises[3]!.best).toBeUndefined();
     expect(screen.queryByText('Recorde')).toBeNull();
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C01 Recorde na sessão: vale já na segunda sessão, quando o serviço ainda não tem recorde nenhum', async () => {
+    // ListPersonalRecords only has what a second or later session beat: after one session it answers nothing.
+    await open('/workouts/session?state=serie', {
+      edit: (f) => {
+        const s = sessionOf(f);
+        f.state.session.sessions.set(s.memberId, { ...s, exercises: s.exercises.map(({ best: _best, ...e }) => e) });
+        f.state.session.history.set('dumbbell-pullover', sessionsAt(14, [12, 12]));
+      },
+    });
+    await heading('Pullover com halter');
+    await settle();
+    type('Carga da série 1', '14');
+    await click('Registrar série 1');
+    expect(await screen.findByRole('button', { name: 'Corrigir série 1' })).toBeTruthy();
+    expect(screen.queryByText('Recorde')).toBeNull();
+    type('Carga da série 2', '16,5');
+    await click('Registrar série 2');
+    expect(await screen.findByRole('button', { name: 'Corrigir série 2' })).toBeTruthy();
+    expect(screen.getAllByText('Recorde')).toHaveLength(1);
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C01 the marks to beat come from every finished session', () => {
+    expect(previousBest([])).toBeNull();
+    expect(previousBest([item('b', '04', 80, 6), item('a', '01', 60, 12)])).toMatchObject({ loadKg: 80, reps: 12 });
   });
 });

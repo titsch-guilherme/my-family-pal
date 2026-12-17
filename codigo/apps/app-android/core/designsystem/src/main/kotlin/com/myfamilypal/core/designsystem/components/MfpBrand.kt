@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.LinkAnnotation
@@ -59,48 +60,57 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.darkTokens
 
 // Brand pieces of the entry screens (Login, Termos, Criar sua família, Aceitar convite), as the approved prototypes
 // draw them (proto-logo, proto-wordmark, proto-art and proto-entry in 05-design/telas/_compartilhado/proto.css):
-// the K3 symbol on the brand tile with the name, the large wordmark and the block illustration of the cover.
+// the four-block symbol with the name, the large wordmark and the block illustration of the cover.
 
-private const val F_PATH =
-    "M27.16 14.7Q27.66 14.7 27.98 14.57Q28.31 14.44 28.57 14.33Q28.83 14.21 29.1 14.21Q29.49 14.21 29.7 14.41Q29.9 14.61 30.03 15.11L31.14 19.13Q31.24 19.43 31.08 19.62Q30.92 19.82 30.63 19.87Q30.37 19.91 30.14 19.82Q29.91 19.72 29.76 19.4Q29.08 17.97 28.48 17.23Q27.89 16.5 27.25 16.23Q26.61 15.97 25.74 15.97H22.81V31.47Q22.81 31.75 22.97 31.95Q23.14 32.14 23.49 32.21L24.7 32.37Q25.03 32.43 25.16 32.58Q25.3 32.74 25.3 33.02Q25.3 33.28 25.11 33.44Q24.93 33.6 24.54 33.6H17.43Q17.03 33.6 16.85 33.44Q16.67 33.28 16.67 33.02Q16.67 32.55 17.2 32.37L17.99 32.21Q18.33 32.12 18.49 31.93Q18.65 31.75 18.65 31.47V16.83Q18.65 16.55 18.49 16.37Q18.33 16.19 17.99 16.09L17.2 15.93Q16.67 15.75 16.67 15.28Q16.67 15.01 16.85 14.86Q17.03 14.7 17.43 14.7ZM21.2 23.92H25.47Q26.35 23.92 26.72 23.58Q27.09 23.23 27.28 22.23Q27.36 21.95 27.51 21.82Q27.66 21.69 27.89 21.68Q28.41 21.64 28.55 22.19L29.56 26.28Q29.64 26.59 29.55 26.78Q29.45 26.97 29.21 27.05Q28.95 27.13 28.74 27.05Q28.52 26.96 28.33 26.7Q27.95 26.09 27.64 25.76Q27.32 25.43 26.93 25.3Q26.54 25.18 25.92 25.18H21.2Z"
+/** Colours of the four blocks: sálvia, rosé, abeto and nogueira. The brand art uses primitives, one set per theme. */
+private class BrandBlocks(val salvia: Color, val rose: Color, val abeto: Color, val nogueira: Color)
 
-/** K3 symbol ("F" in the rosé ball, 05-design/marca/logotipo/simbolo.svg), on a 48 grid; its colours are the brand's. */
-private val BrandSymbolVector: ImageVector by lazy {
+private val lightBlocks = BrandBlocks(Color(0xFF4A5539), Color(0xFFC58680), Color(0xFF437158), Color(0xFF8D6D52))
+private val darkBlocks = BrandBlocks(Color(0xFF8B966C), Color(0xFFD9A39B), Color(0xFF7FA78F), Color(0xFFC0A084))
+
+private fun brandSymbolVector(c: BrandBlocks): ImageVector =
     ImageVector.Builder("MfpBrandSymbol", 48.dp, 48.dp, 48f, 48f).apply {
-        addPath(addPathNodes("M42 24a18 18 0 1 1-36 0 18 18 0 1 1 36 0z"), fill = SolidColor(Color(0xFFD9A39B)))
-        addPath(addPathNodes(F_PATH), fill = SolidColor(Color(0xFF384129)))
+        // Alone and in the logo the drawing takes 110 % of the grid, centred (05-design/marca/README.md).
+        group(scaleX = 1.1f, scaleY = 1.1f, pivotX = 24f, pivotY = 24f) {
+            block(6f, 6f, 17f, 21f, c.salvia)
+            addPath(addPathNodes("M42 14.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0z"), fill = SolidColor(c.rose))
+            block(25f, 25f, 17f, 17f, c.abeto)
+            block(6f, 29f, 17f, 13f, c.nogueira)
+        }
     }.build()
+
+/** One block of the symbol: a rectangle with 4.5 corners. */
+private fun ImageVector.Builder.block(x: Float, y: Float, w: Float, h: Float, color: Color) {
+    val r = 4.5f
+    val d = "M${x + r} ${y}h${w - 2 * r}a$r $r 0 0 1 $r ${r}v${h - 2 * r}a$r $r 0 0 1-$r ${r}h${2 * r - w}a$r $r 0 0 1-$r-${r}v${2 * r - h}a$r $r 0 0 1 $r-${r}z"
+    addPath(addPathNodes(d), fill = SolidColor(color))
 }
 
-/** Symbol on the brand tile (44 dp, radius-md, `bg-brand`, symbol at 62 %). Decorative: the name beside it is the text. */
-@Composable
-fun MfpBrandTile(modifier: Modifier = Modifier, size: Dp = 44.dp) {
-    Box(
-        modifier.size(size).background(MfpTheme.colors.bgBrand, RoundedCornerShape(12.dp)).clearAndSetSemantics {},
-        contentAlignment = Alignment.Center,
-    ) {
-        androidx.compose.foundation.Image(rememberVectorPainter(BrandSymbolVector), contentDescription = null, modifier = Modifier.size(size * 0.62f))
-    }
-}
+private val lightSymbol by lazy { brandSymbolVector(lightBlocks) }
+private val darkSymbol by lazy { brandSymbolVector(darkBlocks) }
 
-/** The K3 symbol alone (the rosé ball with the F, on its 48 grid), without the tile: the head of "Sobre o app". */
+/**
+ * The "four blocks" symbol (05-design/marca/logotipo/simbolo.svg, ADR-0080), on its 48 grid and without a tile behind.
+ * Decorative: the name beside it is the text.
+ */
 @Composable
 fun MfpBrandSymbol(modifier: Modifier = Modifier, size: Dp = 48.dp) {
     androidx.compose.foundation.Image(
-        rememberVectorPainter(BrandSymbolVector),
+        rememberVectorPainter(if (MfpTheme.colors === darkTokens) darkSymbol else lightSymbol),
         contentDescription = null,
         modifier = modifier.size(size).clearAndSetSemantics {},
     )
 }
 
-/** Logo lockup (proto-logo): the tile and the name in Fraunces 600 22/1, 12 dp apart. */
+/** Logo lockup (proto-logo): the symbol and the name in Fraunces 600 22/1, 12 dp apart. */
 @Composable
 fun MfpBrandLogo(modifier: Modifier = Modifier, name: String = "My Family Pal", showName: Boolean = true) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        MfpBrandTile()
+        MfpBrandSymbol(size = 44.dp)
         if (showName) Text(name, style = MaterialTheme.typography.headlineLarge.copy(fontSize = 22.sp, lineHeight = 22.sp), color = MfpTheme.colors.textPrimary)
     }
 }

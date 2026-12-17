@@ -2,7 +2,7 @@
 // skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults, from the
 // sex and date of birth of the health profile, checked or entered before calculating (RN-SAU-PROGRESSO-010, -011).
 
-import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
+import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, EmptyState, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -111,7 +111,7 @@ export function AssessmentPage() {
     if (profile.data.birthDate) setBirthDate(profile.data.birthDate);
   }, [profile.data, profileLoaded]);
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
@@ -366,12 +366,12 @@ export function AssessmentResultPage() {
   const remove = useCommand(uc.deleteBodyAssessment);
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
-  if (!hh || !member || !history.data) return <LoadState error={household.error ?? history.error} />;
+  if (!hh || !member || !history.data) return <LoadState of={[household, history]} />;
   const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
   const forMember = memberQuery(hh, member);
   const measuresHref = `${routes.measurements.root()}${forMember}`;
   const first = entries[0];
-  if (!first) return <LoadState error={new Error('not_found')} />;
+  if (!first) return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
   const estimate = entries.find((e) => e.source === 'estimated_from_skinfolds');
   const recorded = entries.filter((e) => e !== estimate);
   const sites = recorded.filter((e) => measureById(e.measureId)?.group === 'skinfold').length;

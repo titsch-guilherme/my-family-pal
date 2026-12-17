@@ -175,7 +175,7 @@ struct AboutView: View {
     var body: some View {
         MfpScreen(maxWidth: 560, spacing: MfpSpace.s5) {
             HStack(spacing: MfpSpace.s3) {
-                // The symbol alone (rosé ball with the F, on its 48 grid), as the prototype draws it.
+                // The symbol alone, as the prototype draws it.
                 MfpBrandSymbol().frame(width: 48, height: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(T.brand).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
