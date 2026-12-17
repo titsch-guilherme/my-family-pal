@@ -36,7 +36,7 @@
 .mfp-goals-num { font-variant-numeric: tabular-nums; }
 .mfp-goals-sheet-body { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
 /* In the prototypes the dock follows the fields block (sheet gap 16 + margin 16); here it is inside the form (gap 10). */
-.mfp-goals-sheet-dock { display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 22px; }
+.mfp-goals-sheet-dock { display: flex; gap: 10px; align-items: center; width: 100%; /* 22px above, minus the 4px the sticky row of buttons adds on each side */ margin-block: 18px -4px; }
 .mfp-goals-sheet-dock .mfp-button--primary { flex: 1; }
 .mfp-goals-danger { color: var(--mfp-danger-fg); }
 

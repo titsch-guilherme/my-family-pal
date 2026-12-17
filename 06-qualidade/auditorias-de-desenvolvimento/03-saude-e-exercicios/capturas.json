@@ -19160,9 +19160,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 9200)",
-      "sha": "e9bb2a9e2",
-      "capturado_em": "2026-12-17T10:53:29",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 24209)",
+      "sha": "ed7ae4ac3",
+      "capturado_em": "2026-12-17T11:10:13",
       "origem": "playwright"
     },
     {
@@ -20130,9 +20130,9 @@
       "tema": "claro",
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 9200)",
-      "sha": "e9bb2a9e2",
-      "capturado_em": "2026-12-17T10:56:11",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 24209)",
+      "sha": "ed7ae4ac3",
+      "capturado_em": "2026-12-17T11:10:18",
       "origem": "playwright"
     },
     {
@@ -20466,9 +20466,9 @@
       "tema": "claro",
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 9200)",
-      "sha": "e9bb2a9e2",
-      "capturado_em": "2026-12-17T10:56:16",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 24209)",
+      "sha": "ed7ae4ac3",
+      "capturado_em": "2026-12-17T11:10:21",
       "origem": "playwright"
     },
     {
@@ -20546,9 +20546,9 @@
       "tema": "claro",
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 9200)",
-      "sha": "e9bb2a9e2",
-      "capturado_em": "2026-12-17T10:56:05",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 24209)",
+      "sha": "ed7ae4ac3",
+      "capturado_em": "2026-12-17T11:10:16",
       "origem": "playwright"
     },
     {
@@ -22272,5 +22272,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T11:01:17"
+  "atualizado": "2026-12-17T11:10:21"
 }
