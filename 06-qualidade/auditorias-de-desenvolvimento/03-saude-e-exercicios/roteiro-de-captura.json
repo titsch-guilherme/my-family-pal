@@ -9,7 +9,11 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
       "descricao": "Escolher exercícios para o treino",
       "plataformas": [
         "web",
@@ -34,7 +38,9 @@
       "rfs": [
         "RF-SAU-EXERCICIO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C02"
+      ],
       "descricao": "Filtros: costas + halteres",
       "plataformas": [
         "web",
@@ -56,7 +62,9 @@
       "rfs": [
         "RF-SAU-TREINO-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
       "descricao": "Trocar: mesmos músculos primeiro",
       "plataformas": [
         "web",
@@ -79,7 +87,9 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-EXERCICIO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C04"
+      ],
       "descricao": "Busca sem resultado",
       "plataformas": [
         "web",
@@ -101,7 +111,10 @@
       "rfs": [
         "RF-SAU-EXERCICIO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C01",
+        "RF-SAU-EXERCICIO-003:C03"
+      ],
       "descricao": "Criar exercício da família",
       "plataformas": [
         "web",
@@ -124,7 +137,11 @@
         "RF-SAU-EXERCICIO-002",
         "RF-SAU-EXERCICIO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-002:C01",
+        "RF-SAU-EXERCICIO-002:C02",
+        "RF-SAU-EXERCICIO-004:C03"
+      ],
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "plataformas": [
         "web",
@@ -147,7 +164,10 @@
         "RF-SAU-EXERCICIO-005",
         "RF-SAU-EXERCICIO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C01",
+        "RF-SAU-EXERCICIO-006:C02"
+      ],
       "descricao": "Histórico, 1RM estimado e recordes",
       "plataformas": [
         "web",
@@ -172,9 +192,16 @@
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
         "RF-SAU-TREINO-006",
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
       "descricao": "Plano: visão geral dos dias",
       "plataformas": [
         "web",
@@ -198,9 +225,15 @@
       "estado": "dia",
       "rfs": [
         "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-013"
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-002:C01",
+        "RF-SAU-TREINO-011:C01",
+        "RF-SAU-TREINO-011:C02",
+        "RF-SAU-TREINO-013:C01"
+      ],
       "descricao": "Detalhe do dia: alvos por série e superset",
       "plataformas": [
         "web",
@@ -221,9 +254,13 @@
       "estado": "acoes",
       "rfs": [
         "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-014"
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-013"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-012:C02",
+        "RF-SAU-TREINO-013:C02"
+      ],
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "plataformas": [
         "web",
@@ -246,7 +283,10 @@
         "RF-SAU-TREINO-011",
         "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-011:C03",
+        "RF-SAU-TREINO-015:C01"
+      ],
       "descricao": "Editar séries e descanso",
       "plataformas": [
         "web",
@@ -268,7 +308,9 @@
       "rfs": [
         "RF-SAU-TREINO-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
       "descricao": "Trocar por equivalente",
       "plataformas": [
         "web",
@@ -312,7 +354,10 @@
       "rfs": [
         "RF-SAU-TREINO-016"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01",
+        "RF-SAU-TREINO-016:C02"
+      ],
       "descricao": "Copiar plano para alguém da família",
       "plataformas": [
         "web",
@@ -334,7 +379,9 @@
       "rfs": [
         "RF-SAU-TREINO-016"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01"
+      ],
       "descricao": "Plano copiado",
       "plataformas": [
         "web",
@@ -378,7 +425,9 @@
       "rfs": [
         "RF-SAU-TREINO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-008:C01"
+      ],
       "descricao": "Responsável vendo os treinos do Theo",
       "plataformas": [
         "web",
@@ -400,7 +449,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C04"
+      ],
       "descricao": "Iniciar com um treino já em andamento",
       "plataformas": [
         "web",
@@ -424,7 +475,9 @@
         "RF-SAU-TREINO-003",
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C02"
+      ],
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "plataformas": [
         "web",
@@ -471,7 +524,9 @@
         "RF-SAU-TREINO-003",
         "RF-SAU-TREINO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-004:C01"
+      ],
       "descricao": "Editar treino: nome, exercícios e séries",
       "plataformas": [
         "web",
@@ -493,7 +548,9 @@
       "rfs": [
         "RF-SAU-TREINO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-005:C01"
+      ],
       "descricao": "Excluir treino: sai do plano, sessões ficam",
       "plataformas": [
         "web",
@@ -513,9 +570,15 @@
       "tela": "TreinosPlano",
       "estado": "planoSemanal",
       "rfs": [
-        "RF-SAU-TREINO-006"
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C03",
+        "RF-SAU-TREINO-006:C01",
+        "RF-SAU-TREINO-006:C02",
+        "RF-SAU-TREINO-006:C03"
+      ],
       "descricao": "Plano por dia da semana com horário (Marina)",
       "plataformas": [
         "web",
@@ -582,9 +645,17 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002",
         "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-006"
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
       "descricao": "Registrar série: valores sugeridos",
       "plataformas": [
         "web",
@@ -629,9 +700,16 @@
       "tela": "ExecucaoTreino",
       "estado": "descanso",
       "rfs": [
-        "RF-SAU-EXECUCAO-004"
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXERCICIO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C02",
+        "RF-SAU-EXECUCAO-004:C01",
+        "RF-SAU-EXECUCAO-004:C02",
+        "RF-SAU-EXERCICIO-006:C01"
+      ],
       "descricao": "Descanso automático com ±15 s e recorde",
       "plataformas": [
         "web",
@@ -653,7 +731,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C05"
+      ],
       "descricao": "Fim do descanso",
       "plataformas": [
         "web",
@@ -675,7 +755,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C06"
+      ],
       "descricao": "Exercício só de repetições: barra fixa",
       "plataformas": [
         "web",
@@ -696,9 +778,15 @@
       "estado": "superset",
       "rfs": [
         "RF-SAU-EXECUCAO-004",
-        "RF-SAU-TREINO-013"
+        "RF-SAU-TREINO-013",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C06",
+        "RF-SAU-TREINO-013:C03",
+        "RF-SAU-EXECUCAO-005:C06",
+        "RF-SAU-EXECUCAO-005:C07"
+      ],
       "descricao": "Superset: sem descanso até o segundo",
       "plataformas": [
         "web",
@@ -720,7 +808,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C04"
+      ],
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "plataformas": [
         "web",
@@ -742,7 +832,9 @@
       "rfs": [
         "RF-SAU-EXERCICIO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C02"
+      ],
       "descricao": "Histórico do exercício sem sair",
       "plataformas": [
         "web",
@@ -764,7 +856,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-010:C01"
+      ],
       "descricao": "Responsável conduz o treino do Theo",
       "plataformas": [
         "web",
@@ -786,7 +880,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C03"
+      ],
       "descricao": "Treino esquecido aberto",
       "plataformas": [
         "web",
@@ -808,7 +904,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C04"
+      ],
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "plataformas": [
         "and",
@@ -827,7 +925,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C03"
+      ],
       "descricao": "Treino livre: começa vazio",
       "plataformas": [
         "web",
@@ -849,7 +949,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "plataformas": [
         "web",
@@ -871,7 +973,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C03"
+      ],
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "plataformas": [
         "web",
@@ -893,7 +997,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "plataformas": [
         "web",
@@ -909,15 +1015,167 @@
       "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
     },
     {
+      "id": "execucao-treino-nao-iniciado",
+      "tela": "ExecucaoTreino",
+      "estado": "naoIniciado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C05"
+      ],
+      "descricao": "Ver o treino antes de iniciar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=naoIniciado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"naoIniciado\" do protótipo: Ver o treino antes de iniciar"
+    },
+    {
+      "id": "execucao-treino-pausado",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "descricao": "Treino em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=pausado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"pausado\" do protótipo: Treino em pausa"
+    },
+    {
+      "id": "execucao-treino-descanso-pausado",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "descricao": "Só o descanso em pausa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=descansoPausado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoPausado\" do protótipo: Só o descanso em pausa"
+    },
+    {
+      "id": "execucao-treino-descanso-ajustado",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "descricao": "Guardar o novo descanso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=descansoAjustado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoAjustado\" do protótipo: Guardar o novo descanso"
+    },
+    {
+      "id": "execucao-treino-sugestao-carga",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "descricao": "Sugestão de aumentar a carga",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=sugestaoCarga",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"sugestaoCarga\" do protótipo: Sugestão de aumentar a carga"
+    },
+    {
+      "id": "execucao-treino-ultimo",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=ultimo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"ultimo\" do protótipo: Último exercício, com \"Concluir treino\" no rodapé"
+    },
+    {
       "id": "resumo-treino-resumo",
       "tela": "ResumoTreino",
       "estado": "resumo",
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007"
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
       "descricao": "Resumo com recordes e mapa muscular",
       "plataformas": [
         "web",
@@ -942,7 +1200,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
       "descricao": "Concluir com séries por fazer",
       "plataformas": [
         "web",
@@ -964,7 +1224,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C04"
+      ],
       "descricao": "Descartar o treino",
       "plataformas": [
         "web",
@@ -984,9 +1246,14 @@
       "tela": "ResumoTreino",
       "estado": "salvo",
       "rfs": [
-        "RF-SAU-EXECUCAO-007"
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-TREINO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C01",
+        "RF-SAU-TREINO-007:C01"
+      ],
       "descricao": "Treino salvo",
       "plataformas": [
         "web",
@@ -1008,7 +1275,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C02"
+      ],
       "descricao": "Salvo sem rede",
       "plataformas": [
         "web",
@@ -1030,7 +1299,9 @@
       "rfs": [
         "RF-SAU-EXECUCAO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C05"
+      ],
       "descricao": "Sem recordes e sem séries: só descartar",
       "plataformas": [
         "web",
@@ -1068,13 +1339,63 @@
       "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)"
     },
     {
+      "id": "resumo-treino-por-fazer",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "descricao": "Última página com séries por fazer",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=porFazer",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"porFazer\" do protótipo: Última página com séries por fazer"
+    },
+    {
+      "id": "resumo-treino-corrigir",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "descricao": "Corrigir uma série no resumo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=corrigir",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"corrigir\" do protótipo: Corrigir uma série no resumo"
+    },
+    {
       "id": "objetivos-lista",
       "tela": "Objetivos",
       "estado": "lista",
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
       "descricao": "Objetivos ativos, um com alvo atingido",
       "plataformas": [
         "web",
@@ -1099,7 +1420,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C02"
+      ],
       "descricao": "Sem objetivos",
       "plataformas": [
         "web",
@@ -1121,7 +1444,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C01"
+      ],
       "descricao": "Criar: tipo",
       "plataformas": [
         "web",
@@ -1143,7 +1468,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
       "descricao": "Criar: medida da lista",
       "plataformas": [
         "web",
@@ -1163,9 +1490,13 @@
       "tela": "Objetivos",
       "estado": "criarValores",
       "rfs": [
-        "RF-SAU-OBJETIVO-002"
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-PROGRESSO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02",
+        "RF-SAU-PROGRESSO-005:C02"
+      ],
       "descricao": "Criar: partida, alvo, prazo e nome",
       "plataformas": [
         "web",
@@ -1187,7 +1518,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
       "descricao": "Objetivo criado",
       "plataformas": [
         "web",
@@ -1207,9 +1540,13 @@
       "tela": "Objetivos",
       "estado": "alvoAtingido",
       "rfs": [
-        "RF-SAU-OBJETIVO-005"
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C01",
+        "RF-SAU-OBJETIVO-003:C02"
+      ],
       "descricao": "Alvo atingido: oferecer concluir",
       "plataformas": [
         "web",
@@ -1253,7 +1590,10 @@
       "rfs": [
         "RF-SAU-OBJETIVO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-004:C01",
+        "RF-SAU-OBJETIVO-004:C02"
+      ],
       "descricao": "Editar nome, alvo ou prazo",
       "plataformas": [
         "web",
@@ -1296,9 +1636,12 @@
       "tela": "Objetivos",
       "estado": "arquivados",
       "rfs": [
-        "RF-SAU-OBJETIVO-001"
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C02"
+      ],
       "descricao": "Arquivados",
       "plataformas": [
         "web",
@@ -1320,7 +1663,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C02"
+      ],
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "plataformas": [
         "web",
@@ -1342,7 +1687,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C01"
+      ],
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "plataformas": [
         "web",
@@ -1364,7 +1711,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C01"
+      ],
       "descricao": "Objetivos do Theo",
       "plataformas": [
         "web",
@@ -1386,7 +1735,9 @@
       "rfs": [
         "RF-SAU-OBJETIVO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C02"
+      ],
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "plataformas": [
         "web",
@@ -1435,7 +1786,12 @@
         "RF-SAU-OBJETIVO-003",
         "RF-SAU-PROGRESSO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-003:C01",
+        "RF-SAU-OBJETIVO-003:C03",
+        "RF-SAU-PROGRESSO-002:C01",
+        "RF-SAU-PROGRESSO-002:C02"
+      ],
       "descricao": "Andamento do objetivo, gráfico e registros",
       "plataformas": [
         "web",
@@ -1503,7 +1859,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-002:C03"
+      ],
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "plataformas": [
         "web",
@@ -1547,7 +1905,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C01"
+      ],
       "descricao": "Registrado: andamento recalculado",
       "plataformas": [
         "web",
@@ -1569,7 +1929,10 @@
       "rfs": [
         "RF-SAU-PROGRESSO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C02",
+        "RF-SAU-PROGRESSO-001:C03"
+      ],
       "descricao": "Registrar: valor e data inválidos",
       "plataformas": [
         "web",
@@ -1591,7 +1954,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-003:C01"
+      ],
       "descricao": "Corrigir um registro",
       "plataformas": [
         "web",
@@ -1611,9 +1976,12 @@
       "tela": "Progresso",
       "estado": "partida",
       "rfs": [
-        "RF-SAU-PROGRESSO-003"
+        "RF-SAU-PROGRESSO-003",
+        "RF-SAU-PROGRESSO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C02"
+      ],
       "descricao": "Registro de partida: corrigir, não excluir",
       "plataformas": [
         "web",
@@ -1635,7 +2003,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C01"
+      ],
       "descricao": "Excluir registro",
       "plataformas": [
         "web",
@@ -1657,7 +2027,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-005:C01"
+      ],
       "descricao": "Medida sem objetivo: sugerir criar",
       "plataformas": [
         "web",
@@ -1679,7 +2051,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C01"
+      ],
       "descricao": "Responsável registra pelo Theo",
       "plataformas": [
         "web",
@@ -1701,7 +2075,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C02"
+      ],
       "descricao": "Theo, com conta, vê o próprio progresso",
       "plataformas": [
         "web",
@@ -1770,7 +2146,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C01"
+      ],
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "plataformas": [
         "web",
@@ -1792,7 +2170,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C05"
+      ],
       "descricao": "Valor fora da faixa",
       "plataformas": [
         "web",
@@ -1814,7 +2194,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C03"
+      ],
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "plataformas": [
         "web",
@@ -1858,7 +2240,10 @@
       "rfs": [
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C01",
+        "RF-SAU-PROGRESSO-008:C05"
+      ],
       "descricao": "Salvo: gordura estimada e registros",
       "plataformas": [
         "web",
@@ -1880,7 +2265,9 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C03"
+      ],
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "plataformas": [
         "web",
@@ -1903,7 +2290,9 @@
         "RF-SAU-PROGRESSO-007",
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C04"
+      ],
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "plataformas": [
         "web",

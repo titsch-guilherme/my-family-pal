@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-16-r24",
+  "gerado_em": "2026-12-16T20:15:58",
+  "exportado_em": "2026-12-17T01:08:29Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-17 01:05 UTC (\"aprovar\") e 01:08 UTC (\"aprovado\"): a tela Progresso e o fluxo 01 continuam valendo como estão, sem mudança de desenho, depois das mudanças de texto em RF-SAU-PROGRESSO-006, RF-SAU-EXERCICIO-001 e RF-SAU-TREINO-014.",
+  "itens": {
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f0f86d0aa9e5b2d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    },
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4255142c4160cce7",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino"
+    }
+  }
+}
