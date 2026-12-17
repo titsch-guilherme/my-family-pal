@@ -288,6 +288,9 @@ const settle = async (client: QueryClient, before: Shown, written: Shown | null)
   if (!written) await read();
   void (async () => {
     let seen = false;
+    // Once the family showed the command, the reads that go on are only for who holds the members (Saúde): writing the
+    // command's result again would bring back a value the person has since changed or undone.
+    let caughtUp = false;
     for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
       if (index > 0 && !watched()) return;
       if (!written) {
@@ -300,8 +303,9 @@ const settle = async (client: QueryClient, before: Shown, written: Shown | null)
       if (!written) continue;
       const got = shownBy(client);
       const behind = [...written].filter(([key, mine]) => before.get(key)?.json !== mine.json && got.get(key)?.json === before.get(key)?.json);
-      if ((behind.length === 0 && !heldBehind()) || index === SETTLE_DELAYS_MS.length - 1) return;
-      for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
+      caughtUp ||= behind.length === 0;
+      if ((caughtUp && !heldBehind()) || index === SETTLE_DELAYS_MS.length - 1) return;
+      if (!caughtUp) for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
     }
   })();
 };

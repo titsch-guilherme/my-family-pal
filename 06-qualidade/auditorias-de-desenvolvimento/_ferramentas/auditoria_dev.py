@@ -1407,6 +1407,9 @@ RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/a
              "api-agente": "codigo/servicos/api-agente"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
+# Onde ficam os módulos de cliente de cada plataforma. Um módulo não importa outro (03-arquitetura/01-sistema/09-modulos-e-camadas, R1 a R7).
+MODULOS_PLAT = {"web": "codigo/apps/web-app/modules/{m}", "and": "codigo/apps/app-android/feature/{m}",
+                "ios": "codigo/apps/app-ios/Packages/Features/{M}"}
 
 
 def git(*args: str) -> str:
@@ -1422,18 +1425,20 @@ def pastas_comp(cfg: dict) -> dict[str, set[str]]:
     return out
 
 
-def mudou_desde(sha: str, pastas) -> bool:
-    return _mudou_desde(sha, tuple(sorted(pastas)))
+def mudou_desde(sha: str, pastas, fora=()) -> bool:
+    """`fora`: pastas dentro de `pastas` cujas mudanças não contam."""
+    return _mudou_desde(sha, tuple(sorted(pastas)), tuple(sorted(fora)))
 
 
 @functools.lru_cache(maxsize=None)
-def _mudou_desde(sha: str, pastas: tuple) -> bool:
+def _mudou_desde(sha: str, pastas: tuple, fora: tuple = ()) -> bool:
     """True se alguma pasta mudou entre `sha` e o estado atual (commits ou arquivos não commitados)."""
     if not sha:
         return True
     pastas = [p for p in pastas if os.path.exists(os.path.join(R, p))]
     if not pastas:
         return False
+    pastas += [f":(exclude){p}" for p in fora]
     r = subprocess.run(["git", "diff", "--quiet", sha, "--", *pastas], cwd=R)
     if r.returncode != 0:
         return True
@@ -1658,6 +1663,24 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
     return list(dict.fromkeys(out))
 
 
+def modulos_de_outras_telas(item: dict, plat: str, d: dict) -> list[str]:
+    """Pastas dos módulos de cliente que não desenham este item do roteiro: mudança nelas não envelhece a captura.
+
+    O módulo da tela vem dos RFs do item (`config.json` de 11-especificacoes) e da rota web. Se algum RF não aponta um
+    módulo que exista na plataforma (ex.: a navegação, que fica no shell), a lista é vazia e o app inteiro conta.
+    """
+    modelo = MODULOS_PLAT[plat]
+    pasta = lambda m: modelo.format(m=m, M=m.capitalize())
+    cfg = ler_json(f"11-especificacoes/{d['modulo']}/config.json", {})
+    caps = {r["id"]: r["capacidade"] for r in d["rfs"]}
+    dela = {cfg.get("modulo_por_rf", {}).get(x) or cfg.get("modulo_por_capacidade", {}).get(caps.get(x)) or "?" for x in item.get("rfs", [])}
+    if not dela or any(not os.path.isdir(os.path.join(R, pasta(m))) for m in dela):
+        return []
+    dela.add(re.split(r"[/?#]", ((item.get("web") or {}).get("rota") or "").lstrip("/"))[0])
+    raiz_mods = os.path.dirname(modelo)
+    return sorted(f"{raiz_mods}/{m}" for m in rr.listar_dirs(raiz_mods) if f"{raiz_mods}/{m}" not in {pasta(x) for x in dela if x})
+
+
 def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tuple[list[str], list[str]]:
     """Bloqueios e avisos de um RF nos componentes e plataformas dados.
 
@@ -1722,8 +1745,8 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             cs = [c for c in d["capturas"] if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
             if not cs:
                 bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
-            elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
-                bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
+            elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs):
+                bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no módulo da tela ou na base comum do app")
             else:
                 imgs = [] if plat in item.get("so_evidencia", []) else capturas_de_estado(cs)
                 if imgs and so_captura_de_execucao(cs):

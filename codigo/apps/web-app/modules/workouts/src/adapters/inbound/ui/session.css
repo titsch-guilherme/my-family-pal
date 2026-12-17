@@ -93,9 +93,9 @@
 body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
 
 /* A search with many results scrolls inside the sheet: without this the list is cut and the rest cannot be reached. */
-.mfp-sheet > .mfp-list--divided { overflow-y: auto; }
+.mfp-sheet > .mfp-rs-sheet-list { overflow-y: auto; }
 /* 2px of the row padding for the line: the app font is a fraction wider than the prototype and would break one word. */
-.mfp-sheet > .mfp-list--divided .mfp-list-item__meta { margin-right: -2px; }
+.mfp-sheet > .mfp-rs-sheet-list .mfp-list-item__meta { margin-right: -2px; }
 
 /* The font the app serves is a fraction of a pixel wider than the prototype's: one pixel of the side padding keeps
    "… · halter único" on one line, as in ExecucaoTreino `trocarNaHora`. */

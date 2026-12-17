@@ -8,7 +8,7 @@ import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbou
 import { familyKeys, writeNewMember } from '../src/adapters/inbound/ui/state.ts';
 import type { MemberItem } from '../src/domain/family.ts';
 import type { FamilyGateway } from '../src/domain/family-gateway.ts';
-import { NOW, button, renderFamily } from './harness.tsx';
+import { NOW, button, member, renderFamily } from './harness.tsx';
 
 afterEach(cleanup);
 
@@ -103,6 +103,29 @@ describe('RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem', (
     await waitFor(() => expect(picker.getCurrentResult().data).toContain('Bia'), { timeout: 4000 });
     leave();
   }, 15_000);
+
+  // Review of PR 264, finding 15: the reads go on for Saúde after Família caught up, and each one wrote the first name again.
+  it('a change undone while the reads go on for Saúde does not come back', async () => {
+    const state = createFakeState(() => NOW);
+    const { queryClient } = await renderFamily('/family/members/m-guilherme', { state });
+    const rename = async (name: string) => {
+      fireEvent.click(await button('Editar nome'));
+      fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: name } });
+      fireEvent.click(await button('Salvar'));
+      await waitFor(() => expect(member(state, 'm-guilherme')?.displayName).toBe(name));
+      expect((await screen.findAllByText(`${name} (você)`)).length).toBeGreaterThan(0);
+    };
+    await rename('Gui');
+    // Saúde opened for the first time in the session: its read already has the new name, so it never "changes".
+    const leave = new QueryObserver(queryClient, { queryKey: ['health', 'household'], queryFn: async () => state.families.get('f-1')!.members.map((m) => m.memberId), staleTime: 60_000, meta: { household: true } }).subscribe(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 1500)); // the first read: Família caught up
+    await rename('Guilherme');
+    for (let i = 0; i < 24; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      expect(screen.queryAllByText('Gui (você)')).toHaveLength(0);
+    }
+    leave();
+  }, 20_000);
 
   it('[RF-APP-DADOS-006] C02 A lista já tinha itens: writeNewMember adds the member at the end of the cached list, once', () => {
     const client = new QueryClient();
