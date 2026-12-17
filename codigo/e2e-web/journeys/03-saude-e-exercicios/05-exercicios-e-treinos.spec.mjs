@@ -3,19 +3,19 @@
 // builds a workout, puts it in a plan, copies it to the dependent and deletes it. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-SAU-EXERCICIO-001 · C01 Buscar por nome; C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado;
-//                          C05 Escolher vários para o treino
+//   RF-SAU-EXERCICIO-001 · C01 Buscar por nome; C02 Filtrar por grupo muscular e equipamento; C03 Busca no idioma do
+//                          app; C04 Nada encontrado; C05 Escolher vários para o treino
 //   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
 //   RF-SAU-EXERCICIO-003 · C01 Criar; C02 Campos mínimos; C03 Sem grupo muscular
 //   RF-SAU-EXERCICIO-004 · C02 Excluir em uso; C03 Exercício base não é editável
 //   RF-SAU-TREINO-001 · C01 Lista; C02 Sem treinos
 //   RF-SAU-TREINO-002 · C01 Detalhe
-//   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração
+//   RF-SAU-TREINO-003 · C01 Treino válido; C02 Exercício por duração; C03 Treino sem exercícios
 //   RF-SAU-TREINO-004 · C01 Atualizar carga
 //   RF-SAU-TREINO-005 · C01 Exclusão
 //   RF-SAU-TREINO-008 · C01 Responsável
 //   RF-SAU-TREINO-011 · C01 Séries diferentes; C02 Séries iguais; C03 Ajuste em lote
-//   RF-SAU-TREINO-012 · C02 Reordenar sem arrastar
+//   RF-SAU-TREINO-012 · C01 Arrastar; C02 Reordenar sem arrastar; C03 Superset se move junto
 //   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
 //   RF-SAU-TREINO-014 · C01 Sugestões de troca; C02 Troca mantém as séries
 //   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
@@ -31,9 +31,15 @@ const results = (page) => page.getByRole('list', { name: 'Exercícios', exact: t
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
 const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
 const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
+/** The exercises of the day from top to bottom, by the name each "Ações de …" button carries (the ones of a superset too). */
+const dayOrder = (page) =>
+  page
+    .getByRole('list', { name: 'Exercícios do dia' })
+    .getByRole('button', { name: /^Ações de / })
+    .evaluateAll((buttons) => buttons.map((b) => b.getAttribute('aria-label').replace('Ações de ', '')));
 const OWN = 'Subida no caixote';
 
-test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, accounts, env }) => {
+test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-EXERCICIO-004][RF-SAU-TREINO-001][RF-SAU-TREINO-002][RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-005][RF-SAU-TREINO-008][RF-SAU-TREINO-011][RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014][RF-SAU-TREINO-015][RF-SAU-TREINO-016] 05 exercícios e treinos', async ({ page, browser, accounts, env }) => {
   test.setTimeout(420_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -118,8 +124,40 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(page.getByText('Não foi possível carregar')).toHaveCount(0);
   });
 
-  await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
+  await test.step('com o navegador em en-US, a busca acha os mesmos exercícios pelo nome em inglês', async () => {
+    const context = await browser.newContext({ locale: 'en-US' });
+    const english = await context.newPage();
+    await english.goto(env.appUrl);
+    await english.getByLabel('E-mail', { exact: true }).fill(admin.email);
+    await english.getByLabel('Password', { exact: true }).fill(admin.password);
+    await english.getByRole('button', { name: 'Sign in with e-mail' }).click();
+    await english.getByRole('navigation').getByRole('link', { name: 'Health' }).click();
+    await english.getByRole('link', { name: 'Exercise library' }).click();
+    await english.getByRole('searchbox', { name: 'Search exercises' }).fill('row');
+    const found = english.getByRole('list', { name: 'Exercises', exact: true });
+    await expect(found.getByText('Barbell bent-over row', { exact: true })).toBeVisible();
+    await expect(found.getByText('One-arm dumbbell row', { exact: true })).toBeVisible();
+    await expect(found.getByText(/Remada/)).toHaveCount(0);
+    await context.close();
+  });
+
+  await test.step('treino sem exercícios não salva, mesmo com nome', async () => {
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await search(page).fill('supino reto');
+    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
+    await page.getByRole('button', { name: /^Adicionar 1/ }).click();
+    await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
+    await dialog(page).getByRole('button', { name: 'Remover do dia' }).click();
+    await expect(dayExercises(page)).toHaveCount(0);
+    await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino vazio');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Escolha ao menos um exercício.' })).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Nenhum treino ainda' })).toBeVisible();
+  });
+
+  await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
     await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
@@ -174,6 +212,20 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
   });
 
+  await test.step('no treino salvo: arrastar muda a ordem, não a duração, e a ordem fica', async () => {
+    const PRESS = 'Supino reto com barra';
+    const ROW = 'Remada curvada com barra';
+    const minutes = page.getByRole('region', { name: 'Detalhe do dia' }).getByText(/^Cerca de \d+ min/);
+    const before = await minutes.textContent();
+    await expect.poll(() => dayOrder(page)).toEqual(['Prancha', PRESS, OWN, ROW]);
+    await dayExercises(page).filter({ hasText: ROW }).dragTo(dayExercises(page).filter({ hasText: 'Prancha' }));
+    await expect.poll(() => dayOrder(page)).toEqual([ROW, 'Prancha', PRESS, OWN]);
+    await expect(minutes).toHaveText(before);
+    await page.reload();
+    await workouts(page).filter({ hasText: 'Treino A' }).click();
+    await expect.poll(() => dayOrder(page)).toEqual([ROW, 'Prancha', PRESS, OWN]);
+  });
+
   await test.step('no treino salvo: carga em todas as séries, superset feito e desfeito, troca que mantém as séries', async () => {
     await page.getByRole('button', { name: 'Ações de Remada curvada com barra' }).click();
     await dialog(page).getByRole('button', { name: /Editar séries e descanso/ }).click();
@@ -185,6 +237,11 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await dialog(page).getByRole('button', { name: /Fazer superset com/ }).click();
     await dialog(page).getByRole('button', { name: new RegExp(`^${OWN}`) }).click();
     await expect(page.getByRole('list', { name: 'Superset' })).toBeVisible();
+    // Moving one exercise of the superset moves both, still together.
+    await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
+    await dialog(page).getByRole('button', { name: 'Mover para cima' }).click();
+    await expect.poll(() => dayOrder(page)).toEqual(['Remada curvada com barra', 'Supino reto com barra', OWN, 'Prancha']);
+    await expect(page.getByRole('list', { name: 'Superset' }).getByRole('listitem')).toHaveCount(2);
     await page.getByRole('button', { name: 'Desfazer superset' }).click();
     await expect(page.getByRole('list', { name: 'Superset' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
