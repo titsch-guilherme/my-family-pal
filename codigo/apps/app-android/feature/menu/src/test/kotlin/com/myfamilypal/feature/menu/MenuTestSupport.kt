@@ -36,6 +36,7 @@ import com.myfamilypal.feature.menu.adapters.inbound.MenuTodayViewModel
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
 import com.myfamilypal.feature.menu.application.MenuUseCases
 import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
@@ -69,10 +70,10 @@ val WEEK: LocalDate = LocalDate.of(2026, 12, 7)
 val NEXT_WEEK: LocalDate = LocalDate.of(2026, 12, 14)
 
 /** The example family of the prototype Cardapio (Guilherme, Marina and Lia; today 12/12/2026) over the in-memory gateway. */
-class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult) {
+class MenuWorld(persona: FakeMenuPersona = FakeMenuPersona.Adult, service: (MenuGateway) -> MenuGateway = { it }) {
     val state = FakeMenuState(persona)
     val gateway = FakeMenuGateway(state)
-    val useCases = MenuUseCases(gateway, MenuClock { FAKE_MENU_TODAY })
+    val useCases = MenuUseCases(service(gateway), MenuClock { FAKE_MENU_TODAY })
     val changes = MenuChanges()
     val navigator = RecordingNavigator()
 
