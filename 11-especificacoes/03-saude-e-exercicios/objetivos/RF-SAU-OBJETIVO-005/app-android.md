@@ -144,6 +144,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 |---|---|---|---|
 | `objetivos-alvo-atingido` | Objetivos `alvoAtingido` | compact | — |
 | `objetivos-concluidos` | Objetivos `concluidos` | compact | — |
+| `objetivos-arquivados` | Objetivos `arquivados` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

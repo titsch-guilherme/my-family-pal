@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-003-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 44c611d9f617a1a2
-atualizado: 2026-12-16
+base: ec9b1c24ec97b8e2
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-003 · app-android — Criar treino
@@ -102,6 +102,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
+| BibliotecaExercicios | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
@@ -141,7 +142,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - BibliotecaExercicios: `.bl-chips`: gap 8px · min-width 0 · max-width 100% · padding-bottom 2px
 - BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
 - BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
-- BibliotecaExercicios: `.bl-check`: width 22px · height 22px
+- BibliotecaExercicios: `.bl-check`: min-width 44px · min-height 44px
+- BibliotecaExercicios: `.bl-radio .mfp-checkbox__box`: border-radius 999px
 - BibliotecaExercicios: `.bl-hero`: height 180px · border-radius 20px
 - BibliotecaExercicios: `.bl-hero svg`: width 96px · height 96px
 - BibliotecaExercicios: `.bl-steps`: margin 0 · padding-left 20px · gap 6px · font 400 15px/1.5 "DM Sans"
@@ -271,7 +273,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `05b121d426816855` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -288,7 +290,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `MuscleMap` | `e811b723aa42df93` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -313,3 +315,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |

@@ -4,23 +4,23 @@ status: gerado
 rf: RF-SAU-EXECUCAO-002
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-002 — Registrar série
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXECUCAO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-002--registrar-série) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-09-r02 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-002.md`
+Requisito: [RF-SAU-EXECUCAO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-002--registrar-série) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-16-r23 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-002.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

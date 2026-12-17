@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-002-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 47a20dddc7980d06
-atualizado: 2026-12-16
+base: ac6aa27ebe002ab9
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-002 · app-ios — Registrar série
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -60,7 +60,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -93,7 +93,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
 | ExecucaoTreino | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | ExecucaoTreino | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| ExecucaoTreino | `mfp-rest-timer` | `done` | `MfpRestTimer` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `MfpRestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `MfpSetTable` | falta |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `MfpSheet` | falta |
@@ -106,6 +106,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
 - ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
 - ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
 - ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
@@ -149,6 +157,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `execucao-treino-serie` | ExecucaoTreino `serie` | compact | — |
+| `execucao-treino-descanso` | ExecucaoTreino `descanso` | compact | — |
 | `execucao-treino-peso-corporal` | ExecucaoTreino `pesoCorporal` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
@@ -177,8 +186,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-003` | **Série registrada:** as colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`). Valores sugeridos, nesta ordem: o alvo da série no treino; se não houver alvo de carga, a carga da mesma série na última sessão concluída do exercício; senão, em branco. "Registrar série" grava os valores mostrados e marca a série como feita. Série feita pode ser corrigida até salvar a sessão; depois, pela edição da sessão (`RF-SAU-TREINO-007`). |
-| `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147). "Adicionar série" copia a última série; remover série não feita não pede confirmação e oferece "Desfazer". **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; as três formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
+| `RN-SAU-EXECUCAO-003` | **Série registrada:** as colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`). Valores sugeridos, nesta ordem: o alvo da série no treino; se não houver alvo de carga, a carga da mesma série na última sessão concluída do exercício; senão, **a carga da série anterior já registrada nesta sessão** (DEC-525); senão, em branco. "Registrar série" grava os valores mostrados e marca a série como feita. Série feita pode ser corrigida até salvar a sessão, **na execução e também no resumo** (FB-EXE-04), com volume e recordes recalculados; depois, pela edição da sessão (`RF-SAU-TREINO-007`). |
+| `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147), com **duas casas decimais** na carga: o valor digitado é o valor guardado e mostrado, sem arredondar (DEC-525, FB-EXE-10). "Adicionar série" copia a última série e só leva o foco para o campo de carga se a nova for a série atual (FB-EXE-07). "Remover série", ao lado, tira a última série ainda não feita, sem confirmação e com "Desfazer"; sem série por fazer, o botão não aparece (FB-EXE-08). **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; **fechar o teclado** com o campo da série atual em foco e os campos preenchidos faz o mesmo (DEC-528, FB-EXE-06); com campo vazio, só fecha. Numa série já feita, fechar o teclado grava a correção e não começa outro descanso. Todas as formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -198,6 +207,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C05 Registrar pelo check da linha | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
 | C06 Peso corporal | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
 | C07 Corrigir série já registrada | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
+| C08 Registrar ao fechar o teclado | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
+| C09 Fechar o teclado com campo vazio | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
+| C10 Carga da série anterior | provável N/A | Unitário, Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
+| C11 Carga com duas casas decimais | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-002] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-002 codigo/` achar todos.
 
@@ -215,16 +228,20 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-002` | `9c1e1d2447131193` |
 | Cenário | `Ajustar antes de registrar` | `a9316ee0dd76bb5f` |
+| Cenário | `Carga com duas casas decimais` | `8dfebf89d3a7a98b` |
+| Cenário | `Carga da série anterior` | `3da4c765606b5f30` |
 | Cenário | `Corrigir série já registrada` | `bb20b93a9a925e69` |
+| Cenário | `Fechar o teclado com campo vazio` | `20fa708927761f63` |
 | Cenário | `Peso corporal` | `1e7a27a2650c1b36` |
+| Cenário | `Registrar ao fechar o teclado` | `f642159246a90d5b` |
 | Cenário | `Registrar com um toque` | `b3dd4b6fba07f934` |
 | Cenário | `Registrar pela tecla de envio do teclado` | `01115bf4150e86b6` |
 | Cenário | `Registrar pelo check da linha` | `5e07f2dd2d71514f` |
 | Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
-| RN | `RN-SAU-EXECUCAO-003` | `a882f56902726d9e` |
-| RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` |
+| RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` |
+| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `c76bdd42c5fcd13e` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
@@ -232,12 +249,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `d93df14393e5f570` |
-| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -257,3 +274,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Carga com duas casas decimais` (novo); Cenário `Carga da série anterior` (novo); Cenário `Fechar o teclado com campo vazio` (novo); Cenário `Registrar ao fechar o teclado` (novo); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-003` (a882f569→364cfee6); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |

@@ -143,6 +143,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `objetivos-criar-valores` | Objetivos `criarValores` | compact | — |
 | `progresso-medidas` | Progresso `medidas` | compact | — |
 | `progresso-sem-objetivo` | Progresso `semObjetivo` | compact | — |
 

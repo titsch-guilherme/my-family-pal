@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-015-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-015
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 5981d196ad7ccc23
-atualizado: 2026-12-16
+base: 74152e567f946582
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-015 · app-ios — Descanso por exercício e duração estimada do treino
@@ -161,6 +161,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `treinos-plano-visao-geral` | TreinosPlano `visaoGeral` | compact | — |
 | `treinos-plano-series` | TreinosPlano `series` | compact | — |
 
 **Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
@@ -237,7 +238,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -261,3 +262,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad) |

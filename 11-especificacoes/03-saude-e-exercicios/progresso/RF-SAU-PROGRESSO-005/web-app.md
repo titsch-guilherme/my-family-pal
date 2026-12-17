@@ -143,6 +143,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `objetivos-criar-valores` | Objetivos `criarValores` | compact | — |
 | `progresso-medidas` | Progresso `medidas` | compact, medium, expanded, large | — |
 | `progresso-sem-objetivo` | Progresso `semObjetivo` | compact | — |
 

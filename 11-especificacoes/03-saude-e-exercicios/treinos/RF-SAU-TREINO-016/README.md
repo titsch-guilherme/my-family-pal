@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-016
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família
@@ -18,9 +18,9 @@ Requisito: [RF-SAU-TREINO-016](../../../../01-requisitos-funcionais/03-saude-e-e
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

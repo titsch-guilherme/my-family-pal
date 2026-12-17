@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-16T19:35:31",
+  "atualizado": "2026-12-16T20:23:21",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -762,6 +762,22 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/BibliotecaExercicios",
       "titulo": "Biblioteca de exercícios",
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e66aab34882b7d80",
+      "rfs_hash": {
+        "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
+        "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
+        "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
+        "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
+        "RF-SAU-EXERCICIO-005": "caac341e93b06e53",
+        "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
+        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
+        "RF-SAU-TREINO-014": "bac82d687e83d69d"
+      },
       "historico": [
         {
           "rodada": "2026-12-09-r01",
@@ -804,6 +820,14 @@
           "hash": "2d2bab5f3b7bbd04"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e66aab34882b7d80"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -811,28 +835,32 @@
           "feedback": "",
           "hash": "05b121d426816855"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "05b121d426816855",
-      "rfs_hash": {
-        "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
-        "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
-        "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
-        "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
-        "RF-SAU-EXERCICIO-005": "caac341e93b06e53",
-        "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
-        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
-        "RF-SAU-TREINO-014": "bac82d687e83d69d"
-      }
+      ]
     },
     "TELA:saude-e-exercicios/ExecucaoTreino": {
       "tipo": "TELA",
       "id": "saude-e-exercicios/ExecucaoTreino",
       "titulo": "Execução guiada do treino",
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a8eae146f18e86ca",
+      "rfs_hash": {
+        "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
+        "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
+        "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
+        "RF-SAU-EXECUCAO-004": "55e2a7f1069cfa0b",
+        "RF-SAU-EXECUCAO-005": "8e6198692c9c4ca8",
+        "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
+        "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
+        "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
+        "RF-SAU-EXECUCAO-010": "1f26e19419cb0b80",
+        "RF-SAU-EXECUCAO-011": "0902588e3e35057b",
+        "RF-SAU-EXECUCAO-012": "a3278da90367a9e1",
+        "RF-SAU-EXERCICIO-005": "caac341e93b06e53"
+      },
       "historico": [
         {
           "rodada": "2026-12-09-r01",
@@ -883,6 +911,14 @@
           "hash": "d6f1473123284210"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a8eae146f18e86ca"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -890,24 +926,7 @@
           "feedback": "",
           "hash": "c76bdd42c5fcd13e"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "c76bdd42c5fcd13e",
-      "rfs_hash": {
-        "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
-        "RF-SAU-EXECUCAO-002": "f81d568c6d16601e",
-        "RF-SAU-EXECUCAO-003": "1481b602f6c75704",
-        "RF-SAU-EXECUCAO-004": "b38cf25c35ebd82b",
-        "RF-SAU-EXECUCAO-005": "a0951d50001472a0",
-        "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
-        "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
-        "RF-SAU-EXECUCAO-010": "1f26e19419cb0b80",
-        "RF-SAU-EXERCICIO-005": "caac341e93b06e53"
-      }
+      ]
     },
     "TELA:saude-e-exercicios/ResumoTreino": {
       "tipo": "TELA",
@@ -961,17 +980,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2d363f831d9117a5"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2da0fd57333fdc76"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r12",
-      "data": "2026-12-12",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2d363f831d9117a5",
+      "hash": "2da0fd57333fdc76",
       "rfs_hash": {
-        "RF-SAU-EXECUCAO-007": "66be4503e2284e9f",
-        "RF-SAU-EXECUCAO-008": "f2b95ce17d592fd8",
+        "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
+        "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-TREINO-007": "bb837bd550ee574a"
@@ -981,6 +1008,29 @@
       "tipo": "TELA",
       "id": "saude-e-exercicios/TreinosPlano",
       "titulo": "Treinos: plano e dias",
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r25",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "08eaf45a28dba42d",
+      "rfs_hash": {
+        "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
+        "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
+        "RF-SAU-TREINO-002": "961253c8c4b81275",
+        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
+        "RF-SAU-TREINO-004": "777cf66042b3b770",
+        "RF-SAU-TREINO-005": "9a398df35c99c560",
+        "RF-SAU-TREINO-006": "0869b88625af2724",
+        "RF-SAU-TREINO-008": "7a458b4069f0bb12",
+        "RF-SAU-TREINO-010": "da1174dba38a2ed4",
+        "RF-SAU-TREINO-011": "522823cb86ba29c3",
+        "RF-SAU-TREINO-012": "3d64acbbfd71047c",
+        "RF-SAU-TREINO-013": "ff3403283be5554f",
+        "RF-SAU-TREINO-014": "bac82d687e83d69d",
+        "RF-SAU-TREINO-015": "57aecc15ac416b21",
+        "RF-SAU-TREINO-016": "d383e5730343b722"
+      },
       "historico": [
         {
           "rodada": "2026-12-09-r01",
@@ -991,20 +1041,20 @@
           "hash": "e51add3ec26e117e"
         },
         {
-          "rodada": "2026-12-09-r02",
-          "data": "2026-12-10",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "feedback": "",
-          "hash": "a5af413d7abc6125"
-        },
-        {
           "rodada": "",
           "data": "2026-12-10",
           "revisor": "",
           "decisao": "invalidado",
           "hash": "a1e975c6e0e2a84a",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-09-r02 (a5af413d → a1e975c6)"
+        },
+        {
+          "rodada": "2026-12-09-r02",
+          "data": "2026-12-10",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a5af413d7abc6125"
         },
         {
           "rodada": "2026-12-10-r06",
@@ -1047,37 +1097,30 @@
           "hash": "82701b1a7aad9c2d"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "08eaf45a28dba42d"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "08eaf45a28dba42d"
+        },
+        {
+          "rodada": "2026-12-16-r25",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "08eaf45a28dba42d"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "08eaf45a28dba42d",
-      "rfs_hash": {
-        "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
-        "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
-        "RF-SAU-TREINO-002": "961253c8c4b81275",
-        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
-        "RF-SAU-TREINO-004": "777cf66042b3b770",
-        "RF-SAU-TREINO-005": "9a398df35c99c560",
-        "RF-SAU-TREINO-006": "0869b88625af2724",
-        "RF-SAU-TREINO-008": "7a458b4069f0bb12",
-        "RF-SAU-TREINO-010": "da1174dba38a2ed4",
-        "RF-SAU-TREINO-011": "522823cb86ba29c3",
-        "RF-SAU-TREINO-012": "3d64acbbfd71047c",
-        "RF-SAU-TREINO-013": "ff3403283be5554f",
-        "RF-SAU-TREINO-014": "bac82d687e83d69d",
-        "RF-SAU-TREINO-015": "57aecc15ac416b21",
-        "RF-SAU-TREINO-016": "d383e5730343b722"
-      }
+      ]
     },
     "RF:RF-SAU-EXECUCAO-001": {
       "tipo": "RF",
@@ -1091,14 +1134,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0532b9c81697e3c3"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "61a8b4ba9670e32f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0532b9c81697e3c3"
+      "hash": "61a8b4ba9670e32f"
     },
     "ADR:ADR-0038": {
       "tipo": "ADR",
@@ -1141,14 +1192,22 @@
           "decisao": "aprovado",
           "feedback": "fazer a revisão recomendada em 1.",
           "hash": "0e03f9a5ce0ce310"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "87c3624d09cda799"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
-      "feedback": "fazer a revisão recomendada em 1.",
-      "hash": "0e03f9a5ce0ce310"
+      "feedback": "",
+      "hash": "87c3624d09cda799"
     },
     "RF:RF-SAU-EXECUCAO-002": {
       "tipo": "RF",
@@ -1162,14 +1221,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f81d568c6d16601e"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "27675ab7703a461b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f81d568c6d16601e"
+      "hash": "27675ab7703a461b"
     },
     "RF:RF-SAU-EXECUCAO-003": {
       "tipo": "RF",
@@ -1183,14 +1250,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1481b602f6c75704"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "04d30dc024efdd90"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1481b602f6c75704"
+      "hash": "04d30dc024efdd90"
     },
     "RF:RF-SAU-EXECUCAO-004": {
       "tipo": "RF",
@@ -1220,14 +1295,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b38cf25c35ebd82b"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55e2a7f1069cfa0b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b38cf25c35ebd82b"
+      "hash": "55e2a7f1069cfa0b"
     },
     "RF:RF-SAU-EXECUCAO-005": {
       "tipo": "RF",
@@ -1241,14 +1324,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a0951d50001472a0"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e6198692c9c4ca8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a0951d50001472a0"
+      "hash": "8e6198692c9c4ca8"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -1283,14 +1374,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "66be4503e2284e9f"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "568d5bba3356e03d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "66be4503e2284e9f"
+      "hash": "568d5bba3356e03d"
     },
     "RF:RF-SAU-EXECUCAO-008": {
       "tipo": "RF",
@@ -1304,14 +1403,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f2b95ce17d592fd8"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8bbd6bd8957ef621"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2b95ce17d592fd8"
+      "hash": "8bbd6bd8957ef621"
     },
     "RF:RF-SAU-EXECUCAO-009": {
       "tipo": "RF",
@@ -1383,19 +1490,33 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4efbda3e4f08210a"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "34e27c9f4075468c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4efbda3e4f08210a"
+      "hash": "34e27c9f4075468c"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
       "id": "RF-SAU-EXERCICIO-001",
       "titulo": "Buscar e filtrar exercícios da biblioteca",
+      "decisao": "aprovado",
+      "rodada": "2026-12-15-r22",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1284a58f8788b13a",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -1414,6 +1535,14 @@
           "hash": "9cad1a2db69811fb"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "1284a58f8788b13a"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -1421,13 +1550,7 @@
           "feedback": "",
           "hash": "1284a58f8788b13a"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "1284a58f8788b13a"
+      ]
     },
     "RF:RF-SAU-EXERCICIO-002": {
       "tipo": "RF",
@@ -1546,6 +1669,12 @@
       "tipo": "CAP",
       "id": "CAP-SAU-EXERCICIO",
       "titulo": "exercicios",
+      "decisao": "aprovado",
+      "rodada": "2026-12-15-r22",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f7b58b39d83160d7",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -1564,6 +1693,14 @@
           "hash": "c9d2d1377bd87145"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "f7b58b39d83160d7"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -1571,13 +1708,7 @@
           "feedback": "",
           "hash": "f7b58b39d83160d7"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "f7b58b39d83160d7"
+      ]
     },
     "RF:RF-SAU-OBJETIVO-001": {
       "tipo": "RF",
@@ -2275,6 +2406,12 @@
       "tipo": "RF",
       "id": "RF-SAU-TREINO-014",
       "titulo": "Trocar um exercício do treino por outro equivalente",
+      "decisao": "aprovado",
+      "rodada": "2026-12-15-r22",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bac82d687e83d69d",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2285,6 +2422,14 @@
           "hash": "fb213901ff0232ce"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "bac82d687e83d69d"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -2292,13 +2437,7 @@
           "feedback": "",
           "hash": "bac82d687e83d69d"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "bac82d687e83d69d"
+      ]
     },
     "RF:RF-SAU-TREINO-015": {
       "tipo": "RF",
@@ -2346,6 +2485,12 @@
       "tipo": "CAP",
       "id": "CAP-SAU-TREINO",
       "titulo": "treinos",
+      "decisao": "aprovado",
+      "rodada": "2026-12-15-r22",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a4957515c211aa15",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2364,6 +2509,14 @@
           "hash": "05203a04dc2e9bd7"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "a4957515c211aa15"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -2371,13 +2524,7 @@
           "feedback": "",
           "hash": "a4957515c211aa15"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a4957515c211aa15"
+      ]
     },
     "ART:catalogo-de-exercicios": {
       "tipo": "ART",
@@ -2486,16 +2633,24 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4255142c4160cce7"
+        },
+        {
+          "rodada": "2026-12-16-r24",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4255142c4160cce7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r08",
-      "data": "2026-12-12",
+      "rodada": "2026-12-16-r24",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "4255142c4160cce7",
       "rfs_hash": {
-        "RF-SAU-EXERCICIO-001": "9cad1a2db69811fb",
+        "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
         "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
         "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
@@ -2505,7 +2660,7 @@
         "RF-SAU-TREINO-011": "522823cb86ba29c3",
         "RF-SAU-TREINO-012": "3d64acbbfd71047c",
         "RF-SAU-TREINO-013": "ff3403283be5554f",
-        "RF-SAU-TREINO-014": "fb213901ff0232ce",
+        "RF-SAU-TREINO-014": "bac82d687e83d69d",
         "RF-SAU-TREINO-015": "57aecc15ac416b21",
         "RF-SAU-TREINO-016": "d383e5730343b722"
       }
@@ -2530,25 +2685,35 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b75e6d900e4aae70"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7c5fc2e98682dd63"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r07",
-      "data": "2026-12-12",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b75e6d900e4aae70",
+      "hash": "7c5fc2e98682dd63",
       "rfs_hash": {
-        "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
-        "RF-SAU-EXECUCAO-002": "f81d568c6d16601e",
-        "RF-SAU-EXECUCAO-003": "1481b602f6c75704",
-        "RF-SAU-EXECUCAO-004": "b38cf25c35ebd82b",
-        "RF-SAU-EXECUCAO-005": "a0951d50001472a0",
+        "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
+        "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
+        "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
+        "RF-SAU-EXECUCAO-004": "55e2a7f1069cfa0b",
+        "RF-SAU-EXECUCAO-005": "8e6198692c9c4ca8",
         "RF-SAU-EXECUCAO-006": "73a487a6d468b5a4",
-        "RF-SAU-EXECUCAO-007": "66be4503e2284e9f",
-        "RF-SAU-EXECUCAO-008": "f2b95ce17d592fd8",
+        "RF-SAU-EXECUCAO-007": "568d5bba3356e03d",
+        "RF-SAU-EXECUCAO-008": "8bbd6bd8957ef621",
         "RF-SAU-EXECUCAO-009": "0633e34cc9a1627b",
-        "RF-SAU-EXECUCAO-010": "1f26e19419cb0b80"
+        "RF-SAU-EXECUCAO-010": "1f26e19419cb0b80",
+        "RF-SAU-EXECUCAO-011": "0902588e3e35057b",
+        "RF-SAU-EXECUCAO-012": "a3278da90367a9e1"
       }
     },
     "COMP:Field": {
@@ -2605,14 +2770,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "14d6d0372f28a999"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "863e1849bde4e57a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "14d6d0372f28a999"
+      "hash": "863e1849bde4e57a"
     },
     "COMP:SegmentedControl": {
       "tipo": "COMP",
@@ -2647,14 +2820,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "9b27b89f868bc0ca"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7ca14cadeb36cf5c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9b27b89f868bc0ca"
+      "hash": "7ca14cadeb36cf5c"
     },
     "COMP:StatGroup": {
       "tipo": "COMP",
@@ -2689,14 +2870,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "84ba4408cd950179"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "31f512198ce7e7a4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "84ba4408cd950179"
+      "hash": "31f512198ce7e7a4"
     },
     "RF:RF-SAU-PROGRESSO-007": {
       "tipo": "RF",
@@ -2981,11 +3170,19 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6f0f86d0aa9e5b2d"
+        },
+        {
+          "rodada": "2026-12-16-r24",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6f0f86d0aa9e5b2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r12",
-      "data": "2026-12-12",
+      "rodada": "2026-12-16-r24",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "6f0f86d0aa9e5b2d",
@@ -2997,7 +3194,7 @@
         "RF-SAU-PROGRESSO-003": "d337c88370ef1ff8",
         "RF-SAU-PROGRESSO-004": "11437d11734b117d",
         "RF-SAU-PROGRESSO-005": "30ffdea98eb6e0c3",
-        "RF-SAU-PROGRESSO-006": "b7454609ecf49e84"
+        "RF-SAU-PROGRESSO-006": "66e641056a0f013e"
       }
     },
     "COMP:ProgressChart": {
@@ -3025,6 +3222,12 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d8e0558f7514ad09",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3089,6 +3292,14 @@
           "hash": "89436302932d65ac"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d8e0558f7514ad09"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -3096,13 +3307,7 @@
           "feedback": "",
           "hash": "89436302932d65ac"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "89436302932d65ac"
+      ]
     },
     "COMP:NavigationRail": {
       "tipo": "COMP",
@@ -3158,14 +3363,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f4307673f0d17658"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7d927fc2576189a7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f4307673f0d17658"
+      "hash": "7d927fc2576189a7"
     },
     "CT:RF-SAU-EXECUCAO-002": {
       "tipo": "CT",
@@ -3179,14 +3392,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c3e144e64ae4d297"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c86f8decbeaaeacc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c3e144e64ae4d297"
+      "hash": "c86f8decbeaaeacc"
     },
     "CT:RF-SAU-EXECUCAO-003": {
       "tipo": "CT",
@@ -3221,14 +3442,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "814a81ac3e742d27"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "454437d7b4190326"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "814a81ac3e742d27"
+      "hash": "454437d7b4190326"
     },
     "CT:RF-SAU-EXECUCAO-005": {
       "tipo": "CT",
@@ -3242,14 +3471,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d48586f125ca124a"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a0bcc3ed7ba28cf2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d48586f125ca124a"
+      "hash": "a0bcc3ed7ba28cf2"
     },
     "CT:RF-SAU-EXECUCAO-006": {
       "tipo": "CT",
@@ -3284,14 +3521,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c9bdf874c3f12711"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "145c3873dfc20231"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c9bdf874c3f12711"
+      "hash": "145c3873dfc20231"
     },
     "CT:RF-SAU-EXECUCAO-008": {
       "tipo": "CT",
@@ -3305,14 +3550,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e911e55cfbcae78e"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a2cfe329b8d419f1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r16",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e911e55cfbcae78e"
+      "hash": "a2cfe329b8d419f1"
     },
     "CT:RF-SAU-EXECUCAO-009": {
       "tipo": "CT",
@@ -3360,6 +3613,12 @@
       "tipo": "CT",
       "id": "RF-SAU-EXERCICIO-001 · casos de teste",
       "titulo": "Buscar e filtrar exercícios da biblioteca",
+      "decisao": "aprovado",
+      "rodada": "2026-12-15-r22",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2c3a6d7fa45a8d07",
       "historico": [
         {
           "rodada": "2026-12-13-r16",
@@ -3370,6 +3629,14 @@
           "hash": "16e1307231341fff"
         },
         {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+          "hash": "2c3a6d7fa45a8d07"
+        },
+        {
           "rodada": "2026-12-15-r22",
           "data": "2026-12-17",
           "revisor": "Guilherme",
@@ -3377,13 +3644,7 @@
           "feedback": "",
           "hash": "2c3a6d7fa45a8d07"
         }
-      ],
-      "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
-      "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "2c3a6d7fa45a8d07"
+      ]
     },
     "CT:RF-SAU-EXERCICIO-002": {
       "tipo": "CT",
@@ -4140,6 +4401,210 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "9495a23e5fe0128a"
+    },
+    "PQ:SAU-P-26": {
+      "tipo": "PQ",
+      "id": "SAU-P-26",
+      "titulo": "Com que conta o app indica aumentar, manter ou diminuir a carga?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "68f4afaa2c9d9d36"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-16",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "550c1fde27f1608a",
+          "confirmado_por": "Guilherme, thread do projeto em 2026-12-16 21:59 UTC (r23 aprovado); a única mudança no texto é a marca de Decidido que a aprovação pediu",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-16-r23 (68f4afaa → 550c1fde)"
+        }
+      ],
+      "decisao": "invalidado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "aprovação de 2026-12-16-r23 invalidada por alteração",
+      "hash": "550c1fde27f1608a"
+    },
+    "PQ:SAU-P-27": {
+      "tipo": "PQ",
+      "id": "SAU-P-27",
+      "titulo": "O tempo em pausa conta na duração do treino, e registrar uma série retoma sozinho?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "548c52f0fa1e6166"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-16",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "9a73732d05a0545d",
+          "confirmado_por": "Guilherme, thread do projeto em 2026-12-16 21:59 UTC (r23 aprovado); a única mudança no texto é a marca de Decidido que a aprovação pediu",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-16-r23 (548c52f0 → 9a73732d)"
+        }
+      ],
+      "decisao": "invalidado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "aprovação de 2026-12-16-r23 invalidada por alteração",
+      "hash": "9a73732d05a0545d"
+    },
+    "PQ:SAU-P-28": {
+      "tipo": "PQ",
+      "id": "SAU-P-28",
+      "titulo": "Ao registrar a última série do treino, o app vai sozinho para o resumo?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1212d6a4dc813e6b"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-16",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "a97607f24bb9f14f",
+          "confirmado_por": "Guilherme, thread do projeto em 2026-12-16 21:59 UTC (r23 aprovado); a única mudança no texto é a marca de Decidido que a aprovação pediu",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-16-r23 (1212d6a4 → a97607f2)"
+        }
+      ],
+      "decisao": "invalidado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "aprovação de 2026-12-16-r23 invalidada por alteração",
+      "hash": "a97607f24bb9f14f"
+    },
+    "PQ:SAU-P-29": {
+      "tipo": "PQ",
+      "id": "SAU-P-29",
+      "titulo": "No iPhone em modo silencioso e com o app em segundo plano, o que avisa o fim do descanso? O iOS cala o som das notificações nesse modo",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e6b442a45818b660"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-16",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "93346b1778593ddb",
+          "confirmado_por": "Guilherme, thread do projeto em 2026-12-16 21:59 UTC (r23 aprovado); a única mudança no texto é a marca de Decidido que a aprovação pediu",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-16-r23 (e6b442a4 → 93346b17)"
+        }
+      ],
+      "decisao": "invalidado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "aprovação de 2026-12-16-r23 invalidada por alteração",
+      "hash": "93346b1778593ddb"
+    },
+    "RF:RF-SAU-EXECUCAO-011": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-011",
+      "titulo": "Pausar e retomar o treino",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0902588e3e35057b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0902588e3e35057b"
+    },
+    "RF:RF-SAU-EXECUCAO-012": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-012",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a3278da90367a9e1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a3278da90367a9e1"
+    },
+    "CT:RF-SAU-EXECUCAO-011": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-011 · casos de teste",
+      "titulo": "Pausar e retomar o treino",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "42378c9e54487a46"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "42378c9e54487a46"
+    },
+    "CT:RF-SAU-EXECUCAO-012": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-012 · casos de teste",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0f7d7c4b0a26aae6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r23",
+      "data": "2026-12-16",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0f7d7c4b0a26aae6"
     }
   },
   "rodadas": [
@@ -4412,6 +4877,40 @@
         "em": "2026-12-16T19:35:31",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-17 00:33 UTC (\"5 sim\", cmsg_01BhvHafZXCXoX3zaoHyXggyDsLY5WVNmQVpLGBLvykHGE)"
       }
+    },
+    {
+      "rodada": "2026-12-16-r23",
+      "gerada_em": "2026-12-16T14:48:47",
+      "itens": 181,
+      "registrada_em": "2026-12-16T17:00:22",
+      "revisor": "Guilherme",
+      "aprovados": 31,
+      "rejeitados": 0,
+      "pendentes": 6,
+      "propagado": {
+        "em": "2026-12-16T17:00:22",
+        "confirmado_por": "Guilherme, thread do projeto, \"r23 aprovado\", 2026-12-16 21:59 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-16-r24",
+      "gerada_em": "2026-12-16T20:15:58",
+      "itens": 181,
+      "registrada_em": "2026-12-16T20:18:46",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": -2
+    },
+    {
+      "rodada": "2026-12-16-r25",
+      "gerada_em": "2026-12-16T20:23:15",
+      "itens": 181,
+      "registrada_em": "2026-12-16T20:23:21",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": -1
     }
   ],
   "auditorias": [

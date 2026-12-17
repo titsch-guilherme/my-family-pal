@@ -143,6 +143,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `objetivos-criar-valores` | Objetivos `criarValores` | compact | — |
 | `progresso-medidas` | Progresso `medidas` | compact | — |
 | `progresso-sem-objetivo` | Progresso `semObjetivo` | compact | — |
 

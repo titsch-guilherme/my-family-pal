@@ -143,6 +143,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `objetivos-alvo-atingido` | Objetivos `alvoAtingido` | compact | — |
 | `progresso-objetivo` | Progresso `objetivo` | compact | — |
 | `progresso-foco` | Progresso `foco` | compact | — |
 | `progresso-tabela` | Progresso `tabela` | compact | — |
