@@ -49,8 +49,8 @@ describe('RF-SAU-TREINO-012', () => {
   });
 
   // "Rosca direta" and "Tríceps corda" as a superset between two other exercises.
-  const withSuperset = () =>
-    renderWorkouts('/workouts?workout=w-legs-1', {
+  const withSuperset = (route = '/workouts?workout=w-legs-1') =>
+    renderWorkouts(route, {
       edit: (f) => {
         const line = (id: string, supersetGroup?: number) => ({ ...newWorkoutExercise(catalogExercises('pt-BR').find((e) => e.exerciseId === id)!), ...(supersetGroup ? { supersetGroup } : {}) });
         const workouts = f.state.library.workouts;
@@ -81,6 +81,33 @@ describe('RF-SAU-TREINO-012', () => {
     fireEvent.dragOver(target);
     fireEvent.drop(target);
     await waitFor(() => expect(ids(fake)).toEqual(['back-squat', 'leg-press-45', 'barbell-curl', 'triceps-rope-pushdown']));
+  });
+
+  // In the form each exercise has its own row. The order changes under the pointer, which then sits over the other
+  // exercise of the superset: the place where it will land must not move.
+  it('[RF-SAU-TREINO-012] C03 Superset se move junto (arrastando na edição do treino)', async () => {
+    await withSuperset('/workouts/w-legs-1/edit');
+    const names = () => within(screen.getByRole('list', { name: 'Exercícios do dia' })).getAllByRole('listitem').map((li) => li.querySelector('.tp-ex__name')!.textContent);
+    const row = async (name: string) => (await button(`Ações de ${name}`)).closest('li')!;
+    const over = async (name: string) => void fireEvent.dragOver(await row(name));
+
+    fireEvent.dragStart(await row('Leg press 45°'));
+    await over('Tríceps corda');
+    const above = ['Agachamento livre', 'Leg press 45°', 'Rosca direta', 'Tríceps corda'];
+    expect(names()).toEqual(above);
+    await over('Rosca direta');
+    expect(names()).toEqual(above);
+    fireEvent.drop(await row('Rosca direta'));
+    expect(names()).toEqual(above);
+
+    fireEvent.dragStart(await row('Rosca direta'));
+    await over('Leg press 45°');
+    const pairFirst = ['Agachamento livre', 'Rosca direta', 'Tríceps corda', 'Leg press 45°'];
+    expect(names()).toEqual(pairFirst);
+    await over('Tríceps corda');
+    expect(names()).toEqual(pairFirst);
+    fireEvent.drop(await row('Tríceps corda'));
+    expect(names()).toEqual(pairFirst);
   });
 
   it('[RF-SAU-TREINO-012] C03 Superset se move junto (regra)', () => {
