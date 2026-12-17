@@ -4,6 +4,7 @@
 // Pure (R2): no React, HTTP or browser.
 
 import { elapsedMs } from './session-pause.ts';
+import { SUPERSET_MAX } from './plan.ts';
 import { estimatedOneRepMax, type Equipment, type LogType, type Muscle } from './workouts.ts';
 
 /** One set of the session: target values until it is logged, then the logged values with `completedAt`. */
@@ -206,12 +207,35 @@ export function addExerciseAfter(s: ActiveSession, exercise: number, ex: Omit<Se
   const set: SessionSet = { reps: last.reps ?? 10, ...(last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) };
   const added: SessionExercise = { ...ex, sets: [set, set, set], added: true, supersetGroup: null };
   const at = s.exercises.length === 0 ? 0 : exercise + 1;
-  return { ...s, exercises: [...s.exercises.slice(0, at), added, ...s.exercises.slice(at)] };
+  return { ...s, exercises: withRuns([...s.exercises.slice(0, at), added, ...s.exercises.slice(at)]) };
 }
 
 export const setNote = (s: ActiveSession, exercise: number, note: string): ActiveSession => replaceExercise(s, exercise, (ex) => ({ ...ex, note }));
 
 /* ------------------------------------------------------------------------------------ rest, superset */
+
+/**
+ * Each superset is one run of exercises in a row: a run cut in two by an exercise added in its middle becomes two, and an
+ * exercise left alone has none. The service refuses the same group in two places (RN-SAU-TREINO-013).
+ */
+function superRuns(groups: ReadonlyArray<number | null>): Array<number | null> {
+  const seen = new Set<number>();
+  let last = groups.reduce<number>((n, g) => Math.max(n, g ?? 0), 0);
+  let run: number | null = null;
+  return groups.map((g, i) => {
+    if (g === null || (groups[i - 1] !== g && groups[i + 1] !== g)) return null;
+    if (groups[i - 1] !== g) {
+      run = seen.has(g) ? ++last : g;
+      seen.add(g);
+    }
+    return run;
+  });
+}
+
+function withRuns(exercises: ReadonlyArray<SessionExercise>): SessionExercise[] {
+  const groups = superRuns(exercises.map((e) => e.supersetGroup ?? null));
+  return exercises.map((e, i) => ((e.supersetGroup ?? null) === groups[i] ? e : { ...e, supersetGroup: groups[i]! }));
+}
 
 /** Exercises of the superset that holds `index` (consecutive ones with the same group), or just `index`. */
 export function supersetOf(s: ActiveSession, index: number): number[] {
@@ -240,15 +264,21 @@ export function withWorkoutSupersets(s: ActiveSession, workout: ReadonlyArray<{ 
     groups.push(i < 0 ? null : (left.splice(i, 1)[0]!.supersetGroup ?? null));
   }
   if (left.length > 0) return s;
-  const next = groups.map((g, i) => (g !== null && (groups[i - 1] === g || groups[i + 1] === g) ? g : null));
+  const next = superRuns(groups);
   if (next.every((g, i) => g === (s.exercises[i]!.supersetGroup ?? null))) return s;
   return { ...s, exercises: s.exercises.map((e, i) => ({ ...e, supersetGroup: next[i]! })) };
 }
 
+/** The exercises that would be together if this one were linked with the next: both groups, in order. */
+const joinedWithNext = (s: ActiveSession, index: number): Set<number> => new Set([...supersetOf(s, index), ...supersetOf(s, index + 1)]);
+
+/** There is a next exercise, and the superset of both has at most 4 (RN-SAU-TREINO-013): the service refuses a larger one. */
+export const canLinkSuperset = (s: ActiveSession, index: number): boolean => Boolean(s.exercises[index + 1]) && joinedWithNext(s, index).size <= SUPERSET_MAX;
+
 /** Links an exercise with the next one in a superset, for this session (RF-SAU-EXECUCAO-005); groups already made join. */
 export function linkSuperset(s: ActiveSession, index: number): ActiveSession {
-  if (!s.exercises[index + 1]) return s;
-  const joined = new Set([...supersetOf(s, index), ...supersetOf(s, index + 1)]);
+  if (!canLinkSuperset(s, index)) return s;
+  const joined = joinedWithNext(s, index);
   const group = s.exercises.reduce((n, e) => Math.max(n, e.supersetGroup ?? 0), 0) + 1;
   return { ...s, regrouped: true, exercises: s.exercises.map((e, i) => (joined.has(i) ? { ...e, supersetGroup: group } : e)) };
 }
