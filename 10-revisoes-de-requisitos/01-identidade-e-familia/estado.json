@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-14T07:49:37",
+  "atualizado": "2026-12-16T20:52:09",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4904,14 +4904,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8bb5ada0f3c87692"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "02b851517e18cd42"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8bb5ada0f3c87692"
+      "hash": "02b851517e18cd42"
     },
     "CT:RF-IDF-AUTH-002": {
       "tipo": "CT",
@@ -5028,14 +5036,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "402d918bb0ff1371"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d84229ea8a16064c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r23",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "402d918bb0ff1371"
+      "hash": "d84229ea8a16064c"
     },
     "CT:RF-IDF-AUTH-006": {
       "tipo": "CT",
@@ -5532,14 +5548,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0504f686bd970c26"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "284f3605765f65dd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0504f686bd970c26"
+      "hash": "284f3605765f65dd"
     },
     "CT:RF-IDF-CONVITE-001": {
       "tipo": "CT",
@@ -5656,14 +5680,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3b0e8004d23a8c41"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5ffeeee371f19f49"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r23",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3b0e8004d23a8c41"
+      "hash": "5ffeeee371f19f49"
     },
     "CT:RF-IDF-CONVITE-005": {
       "tipo": "CT",
@@ -5743,14 +5775,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "63a9ba1f532e859b"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9309fb6b62ad5970"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "63a9ba1f532e859b"
+      "hash": "9309fb6b62ad5970"
     },
     "CT:RF-IDF-CONVITE-008": {
       "tipo": "CT",
@@ -5801,14 +5841,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "956be083739adfcc"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "df8d826722c5e3b3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "956be083739adfcc"
+      "hash": "df8d826722c5e3b3"
     },
     "CT:RF-IDF-CONVITE-010": {
       "tipo": "CT",
@@ -5830,14 +5878,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "272e4abbe2870ffa"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1dc1ecde38eb06c2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "272e4abbe2870ffa"
+      "hash": "1dc1ecde38eb06c2"
     },
     "CT:RF-IDF-CONVITE-011": {
       "tipo": "CT",
@@ -5867,14 +5923,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3399e67877b3f6f0"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a982c4eba6e055ae"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r23",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3399e67877b3f6f0"
+      "hash": "a982c4eba6e055ae"
     },
     "CT:RF-IDF-CONVITE-012": {
       "tipo": "CT",
@@ -5925,14 +5989,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1425a92cf3d10786"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5fd9559f35753c7e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1425a92cf3d10786"
+      "hash": "5fd9559f35753c7e"
     },
     "CT:RF-IDF-CONVITE-014": {
       "tipo": "CT",
@@ -5954,14 +6026,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8727a4e51dfb1a6e"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aa00ee6ca8daba02"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8727a4e51dfb1a6e"
+      "hash": "aa00ee6ca8daba02"
     },
     "CT:RF-IDF-CONVITE-015": {
       "tipo": "CT",
@@ -6012,14 +6092,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f2045408f9aed2e2"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "194d5cf11cf34437"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2045408f9aed2e2"
+      "hash": "194d5cf11cf34437"
     },
     "CT:RF-IDF-FAMILIA-002": {
       "tipo": "CT",
@@ -6378,14 +6466,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ea266d81b8114e76"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9299dc1cc1801b34"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r19",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ea266d81b8114e76"
+      "hash": "9299dc1cc1801b34"
     },
     "CT:RF-IDF-SOBRE-004": {
       "tipo": "CT",
@@ -6441,14 +6537,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a63ea309433d32d2"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d6564d871090d1da"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r19",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a63ea309433d32d2"
+      "hash": "d6564d871090d1da"
     },
     "ADR:ADR-0068": {
       "tipo": "ADR",
@@ -7359,6 +7463,16 @@
       "registrada_em": "2026-12-14T06:10:00",
       "revisor": "Guilherme",
       "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "gerada_em": "2026-12-17T01:22:59Z",
+      "pagina": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/revisao.html",
+      "registrada_em": "2026-12-16T20:52:09",
+      "revisor": "Guilherme",
+      "aprovados": 13,
       "rejeitados": 0,
       "pendentes": 0
     }
