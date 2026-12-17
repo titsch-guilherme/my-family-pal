@@ -152,7 +152,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         dependentNotice()
     }
 
-    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 the Member role adds only dependents, without the checkbox (DIV-015)")
+    @Test("(RF-IDF-MEMBRO-001) C03, (RF-IDF-CONVITE-001) C06 the Member role adds only dependents, without the checkbox (DIV-015)")
     func memberAddsDependent() async throws {
         let w = World("u-marina")
         let data = try await list(w)

@@ -47,7 +47,7 @@ private struct NoNavigation: Navigator {
 
     private func form(_ w: World = World(), dependent: Bool = false) -> (AddMemberModel, AddMemberView) {
         let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
-        model.dependent = dependent
+        if dependent { model.dependent = true } // untouched, the box stays as the app opens it
         return (model, AddMemberView(model: model, legal: LegalLinks(environment: .dev, language: "pt-BR"), onDependentCreated: { _ in }))
     }
 
@@ -55,10 +55,10 @@ private struct NoNavigation: Navigator {
 
     @Test("[RF-IDF-CONVITE-001] C01 Formulário de adicionar membro: only the name and the unchecked \"É dependente\"")
     func formFields() throws {
-        let (model, screen) = form()
+        let (_, screen) = form()
         let drawn = try plainTexts(screen)
         #expect(drawn.contains("Nome") && drawn.contains("É dependente"))
-        #expect(!model.dependent)
+        #expect(try !screen.inspect().find(ViewType.Toggle.self).isOn())
         #expect(try screen.inspect().findAll(ViewType.TextField.self).count == 1)
         for absent in ["E-mail", "Telefone", "Papel", "Canal"] { #expect(!drawn.contains(absent), "\(absent)") }
     }
