@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-SAU-EXERCICIO-001 Buscar e filtrar exercícios da biblioteca
@@ -52,30 +52,34 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Buscar por nome | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Buscar por nome | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Buscar por nome | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Filtrar por grupo muscular e equipamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Filtrar por grupo muscular e equipamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Filtrar por grupo muscular e equipamento | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Busca no idioma do app | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Busca no idioma do app | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Busca no idioma do app | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C04 Nada encontrado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Nada encontrado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Nada encontrado | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Escolher vários para o treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Escolher vários para o treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C05 Escolher vários para o treino | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Buscar por nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Filtrar por grupo muscular e equipamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Busca no idioma do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Nada encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C05 Escolher vários para o treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C06 Buscar com erro de digitação | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E3 | passou |
-| C06 Buscar com erro de digitação | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C06 Buscar com erro de digitação | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E3 | passou |
-| C06 Buscar com erro de digitação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Buscar por nome | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Buscar por nome | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Buscar por nome | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Filtrar por grupo muscular e equipamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Filtrar por grupo muscular e equipamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Filtrar por grupo muscular e equipamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Busca no idioma do app | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Busca no idioma do app | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Busca no idioma do app | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Nada encontrado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C04 Nada encontrado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C04 Nada encontrado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Escolher vários para o treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C05 Escolher vários para o treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Escolher vários para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Buscar por nome | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Filtrar por grupo muscular e equipamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Busca no idioma do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Nada encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C05 Escolher vários para o treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C06 Buscar com erro de digitação | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E4 | passou |
+| C06 Buscar com erro de digitação | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Buscar com erro de digitação | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-001.test.tsx` | Local (Vitest) | E4 | passou |
+| C06 Buscar com erro de digitação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Buscar por nome | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Buscar por nome | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C06 Buscar com erro de digitação | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C06 Buscar com erro de digitação | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -86,6 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E3 | 2026-12-15 | `5e55f391` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | branch `claude/project-thread-jsutg4` (busca por relevância, ADR-0076, e ordem proposta da troca); ainda sem PR próprio. Suítes: serviço 207+89, web-app 150 (workouts), Android 434 JVM, iOS 143 swift test e 86 snapshots; todas passaram. Serviço e web-app rodaram em `90a1ba31` e iOS em `9c7376f0`; os commits seguintes até `5e55f391` só mudam a tela da Biblioteca no Android. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E4 | 2026-12-16 | `a4df15f9` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois do merge da main com os PRs 251 e 255. Suítes: serviço 207+89, web-app 160+101+61, Android 460 JVM (200 capturas Roborazzi), iOS 86+163+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 
 ## 3. RNF verificados junto
 

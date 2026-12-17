@@ -59,25 +59,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Iniciar o próximo dia do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Iniciar outro treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Treino livre | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E5 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Já há uma sessão em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E5 | passou |
-| C01 Iniciar o próximo dia do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C02 Iniciar outro treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C03 Treino livre | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C04 Já há uma sessão em andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E5 | passou |
-| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C01 Iniciar o próximo dia do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 Iniciar outro treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
+| C02 Iniciar outro treino | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Iniciar outro treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E8 | passou |
+| C03 Treino livre | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
+| C03 Treino livre | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E8 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E8 | passou |
+| C04 Já há uma sessão em andamento | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C02 Iniciar outro treino | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Treino livre | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C04 Já há uma sessão em andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao001Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C04 Já há uma sessão em andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C01 Iniciar o próximo dia do plano | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E8 | passou |
 
 ## 2. Execuções
 
@@ -92,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-16 | `adc4e709` | Local macOS: Vitest (web-app), Gradle JVM (Android) e swift test (iOS) | passou | [PR 255](https://github.com/titsch-guilherme/my-family-pal/pull/255) (seis defeitos da sessão de treino, DEC-562). Suítes: web-app módulo workouts 156, Android JVM 452 (264 em `feature:workouts`) e iOS Features/Workouts 156; todas passaram. Sem execução em emulador, simulador ou aparelho |
 | E6 | 2026-12-16 | `6cea1580` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois da aprovação da r22 e do merge da main. Suítes: serviço 207+89, web-app 150+101+61, Android 436 JVM (200 capturas Roborazzi), iOS 86+145+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E7 | 2026-12-16 | `0dc525d1` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois do merge da main com o PR 251. Suítes: serviço 207+89, web-app 159+101+61, Android 451 JVM (200 capturas Roborazzi), iOS 86+156+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E8 | 2026-12-16 | `a4df15f9` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois do merge da main com os PRs 251 e 255. Suítes: serviço 207+89, web-app 160+101+61, Android 460 JVM (200 capturas Roborazzi), iOS 86+163+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 
 ## 3. RNF verificados junto
 
