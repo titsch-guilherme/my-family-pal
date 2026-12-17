@@ -26,8 +26,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)` | `e70ac8598e0898ce` | E2 |
 | RN | `RN-APP-NAV-004` | `23e5b44991a8f628` | E2 |
 | RN | `RN-APP-NAV-005` | `f3aa8ea172b2c940` | E2 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `2277e5bfdd1c76d9` | E4 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `5bd0f43fdfb465d7` | E5 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -36,7 +36,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E4 |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E4 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E5 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -47,16 +47,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Voltar a um destino retoma onde parou | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
-| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Voltar a um destino retoma onde parou | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 Rascunho não se perde ao trocar de destino | ios | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
 | C02 Rascunho não se perde ao trocar de destino | web | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
 
@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-12 | `14f79b35` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E3 | 2026-12-12 | `338c0cf8` | Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS) | passou | PR titsch-guilherme/my-family-pal#48; suítes do 00 todas verdes (Android 246 + Maestro 10, iOS 42 + 87 + Maestro 10, web 86 + 60 + 28 + 25); anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E4 | 2026-12-17 | `a3072a99` | Local macOS: Vitest, Gradle JVM (Android) e swift test (iOS) | passou | main depois do PR titsch-guilherme/my-family-pal#260; Android `core/navigation` 49 testes; iOS `Core` 88 (swift test); web-app shell 77; nenhuma falha |
+| E5 | 2026-12-17 | `b802ca6c` | Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#256; web 620 testes, Android 581, iOS 359 (86 + 168 + 92 + 13 de captura); nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04 | — | E2 |
 | V2 | 2026-12-12 | Tela `compartilhado/NavegacaoPrincipal` 0902a098→6c0eaae2 | C01, C02, C03, C04 | — | E3 |
 | V3 | 2026-12-16 | Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→2277e5bf; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02, C03, C04 | — | E4 |
+| V4 | 2026-12-16 | Tela `compartilhado/NavegacaoPrincipal` 2277e5bf→5bd0f43f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03, C04 | — | E5 |
 
 ## 5. Critérios retirados
 
