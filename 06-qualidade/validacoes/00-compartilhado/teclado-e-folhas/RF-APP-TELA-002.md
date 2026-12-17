@@ -90,7 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
-| E4 | 2026-12-17 | `2bd27c595` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm: módulo 00 com 613 testes, 01 com 1828 e 03 com 492, nenhuma falha; capturas Roborazzi refeitas e comparadas |
+| E4 | 2026-12-17 | `f461e71b2` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm no módulo 00 com 898 testes neste SHA, e nos módulos 01 (1829) e 03 (492) no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 
 ## 3. RNF verificados junto
 

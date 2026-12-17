@@ -28,19 +28,19 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-APP-NAV-001 | Destinos principais e ordem padrão | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-001.md](navegacao-principal/RF-APP-NAV-001.md) |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E7 2026-12-17 `f461e71` Local (JVM, Gradle): passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-003.md](navegacao-principal/RF-APP-NAV-003.md) |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento ⚠ revalidar (4 artefato(s)) | 13/13 | E7 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento ⚠ revalidar (4 artefato(s)) | 15/15 | E8 2026-12-17 `f461e71` Local (JVM, Gradle): passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-005.md](navegacao-principal/RF-APP-NAV-005.md) |
 | RF-APP-NAV-006 | Selo de atenção num destino | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-006.md](navegacao-principal/RF-APP-NAV-006.md) |
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado ⚠ revalidar (4 artefato(s)) | 27/27 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | automatizado ⚠ revalidar (4 artefato(s)) | 6/6 | E4 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-008.md](navegacao-principal/RF-APP-NAV-008.md) |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado ⚠ revalidar (4 artefato(s)) | 10/10 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (4 artefato(s)) | 27/27 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (4 artefato(s)) | 32/32 | E7 2026-12-17 `f461e71` Local (JVM, Gradle): passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
 
 ### `teclado-e-folhas`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 6/12 | E3 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
-| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 13/21 | E3 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
+| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 13/19 | E4 2026-12-17 `f461e71` Local (JVM, Gradle): passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
+| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 22/30 | E4 2026-12-17 `f461e71` Local (JVM, Gradle): passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
