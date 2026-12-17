@@ -67,7 +67,7 @@ PR só de documentos não passa pelo portão de código. Ele segue a auditoria d
 
 - **Em qualquer capacidade:** teste falhando num componente que o PR muda; item do pacote ou `config.json` que o próprio PR muda sem registro; CI, caixa preta e `verificar_merge.py`.
 - **Nos RFs tocados das capacidades do PR:** toda a dívida, inclusive a antiga, nos componentes que o PR muda, menos o caso E2E sem jornada (`DEC-662`).
-- **Suítes sem resultado ou velhas:** todas as dos componentes que o PR muda, nos módulos dos RFs tocados. Nos outros módulos, cada pasta que o PR muda precisa de um resultado atual em pelo menos um deles, porque eles dividem as mesmas pastas. Quem muda uma jornada do Maestro roda a suíte E2E daquele módulo.
+- **Suítes sem resultado ou velhas:** todas as dos componentes que o PR muda, nos módulos dos RFs tocados. Nos outros módulos, cada arquivo que o PR muda precisa de um resultado atual de uma suíte que rode os testes da área dele, em pelo menos um módulo: eles dividem as mesmas pastas, mas nem sempre rodam a pasta inteira. Quem muda uma jornada do Maestro roda a suíte E2E daquele módulo.
 - **E2E:** as jornadas que já existem têm de passar. Caso planejado para E2E que ainda não tem jornada só gera aviso (`DEC-662`).
 - **"A revalidar" por componente:** o PR do serviço revalida o serviço. O web, o Android e o iPhone do mesmo RF continuam a revalidar, e cada um é cobrado no seu PR e no portão de qualidade.
 
