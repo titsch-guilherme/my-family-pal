@@ -160,8 +160,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     override suspend fun listMembers(familyId: String) = run {
         val f = familyOf(familyId)
         val viewer = viewerIn(f)
-        // Like the service: pending members only for admins (RN-IDF-FAMILIA-010).
-        f.members.filter { it.status == MemberStatus.Active || isAdmin(viewer) }.map { item(viewer, it) }
+        f.members.map { item(viewer, it) }
     }
 
     override suspend fun getMemberProfile(familyId: String, memberId: String) = run {

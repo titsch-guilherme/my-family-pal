@@ -8,7 +8,7 @@ atualizado: 2026-12-17
 
 # Rodada 2026-12-17-casos-do-iphone — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-17T15:09:32Z · registrado em 2026-12-17T10:11:41
+Revisor: **Guilherme** · exportado em 2026-12-17T15:09:32Z · registrado em 2026-12-17T10:49:01
 
 Resultado: **17 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 17 itens.
 
