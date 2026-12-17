@@ -1,5 +1,5 @@
-// Real-browser check of the on-screen keyboard and of the sheets (RF-APP-TELA-001, RF-APP-TELA-002): layout and touch
-// gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
+// Real-browser check of the on-screen keyboard, of the sheets (RF-APP-TELA-001, RF-APP-TELA-002) and of the navigation
+// with a larger font (RF-APP-NAV-004): layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
 // that shrinks as a phone's does; the touches are real (DevTools protocol).
 //
 //   pnpm --filter "./apps/web-app/**" --parallel dev          (in another terminal)
@@ -134,6 +134,22 @@ const drag = async (page, ys, stepMs, sheet) => {
   const moved = await drag(page, between(bottom - 130, bottom - 90), 30, sheet);
   const after = await content.evaluate((el) => el.scrollTop);
   check('[RF-APP-TELA-002] C03 Folha com conteúdo rolado: in the middle of the content, dragging scrolls it', before > after && after >= 0 && moved === '' && (await box(sheet)).top === top, { before, after, moved });
+}
+for (const width of [390, 320]) {
+  // The browser's larger font setting doubles the root size.
+  const page = await open('family', { width });
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await page.waitForTimeout(200);
+  const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
+    links.map((a) => {
+      const label = [...a.querySelectorAll('span')].filter((el) => !el.children.length && el.textContent.trim() && el.getBoundingClientRect().width > 1 && !/badge/.test(el.className)).at(-1);
+      const { fontSize, lineHeight } = getComputedStyle(label);
+      const r = label.getBoundingClientRect();
+      return { text: label.textContent, size: parseFloat(fontSize), lines: Math.round(r.height / parseFloat(lineHeight)), cut: label.scrollWidth > Math.ceil(r.width) || r.right > window.innerWidth };
+    }),
+  );
+  check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more on a ${width} px phone`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
+  await picture(page, `tab-bar-200-${width}`);
 }
 
 await browser.close();

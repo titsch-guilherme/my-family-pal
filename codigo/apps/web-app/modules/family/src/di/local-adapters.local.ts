@@ -3,7 +3,7 @@
 // personas and fictitious data never reach a published bundle. Inside the local build the `dev.fakeAdapters` flag of
 // config.json still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
-import { createFakeFamilyGateway, createFakeStateFor, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
+import { createFakeFamilyGateway, createFakeStateFor, FAKE_PERSONAS, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
 import { createFakeLicenseSource } from '../adapters/outbound/fake-license-source.ts';
 import type { LicenseSource } from '../domain/about.ts';
 import type { FamilyGateway } from '../domain/family-gateway.ts';
@@ -17,13 +17,15 @@ export interface LocalAdapters {
 
 const PERSONA_KEY = 'mfp.dev-fake.persona';
 
-/** `?persona=nova` (or `dependente`) on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
+const isPersona = (value: string | null): value is FakePersona => FAKE_PERSONAS.some((persona) => persona === value);
+
+/** `?persona=nova` (or another of FAKE_PERSONAS) on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
-    if (asked === 'nova' || asked === 'admin' || asked === 'dependente') sessionStorage.setItem(PERSONA_KEY, asked);
+    if (isPersona(asked)) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'nova' || saved === 'dependente' ? saved : 'admin';
+    return isPersona(saved) ? saved : 'admin';
   } catch {
     return 'admin';
   }

@@ -8,14 +8,18 @@
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
-        "RF-APP-NAV-004"
+        "RF-APP-NAV-004",
+        "RF-APP-NAV-005",
+        "RF-APP-NAV-006"
       ],
       "criterios": [
         "RF-APP-NAV-001:C01",
         "RF-APP-NAV-001:C02",
         "RF-APP-NAV-001:C03",
         "RF-APP-NAV-002:C01",
-        "RF-APP-NAV-004:C01"
+        "RF-APP-NAV-004:C01",
+        "RF-APP-NAV-005:C02",
+        "RF-APP-NAV-006:C02"
       ],
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "plataformas": [
@@ -24,7 +28,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -53,7 +57,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "medium"
         ]
@@ -81,7 +85,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family",
+        "rota": "family?persona=semfalha",
         "tamanhos": [
           "expanded",
           "large"
@@ -106,7 +110,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina1",
+        "rota": "family/members/m-marina1?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -274,7 +278,7 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts",
+        "rota": "workouts?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -526,7 +530,7 @@
         "ios"
       ],
       "web": {
-        "rota": "menu",
+        "rota": "menu?persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -550,7 +554,7 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts",
+        "rota": "workouts?persona=semfalha",
         "tamanhos": [
           "large"
         ]
@@ -574,7 +578,7 @@
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-marina1",
+        "rota": "family/members/m-marina1?persona=semfalha",
         "tamanhos": [
           "medium"
         ]
