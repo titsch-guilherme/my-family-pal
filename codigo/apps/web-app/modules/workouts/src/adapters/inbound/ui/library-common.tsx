@@ -64,9 +64,10 @@ export const keys = {
   history: (memberId: string, exerciseId: string) => [ROOT, 'history', memberId, exerciseId] as const,
 };
 
+/** `meta.household`: the family module reads it again after a change in the family (its `settle`). */
 export function useHousehold() {
   const uc = useLibraryUseCases();
-  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 5_000 });
+  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 5_000, meta: { household: true } });
 }
 
 /** After a command, the waits before each new read while no read has shown a change (DEC-372, as in the app do iOS). */

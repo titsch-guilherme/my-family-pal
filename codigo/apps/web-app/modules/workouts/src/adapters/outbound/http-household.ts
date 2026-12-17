@@ -24,6 +24,9 @@ export interface HttpHousehold extends HouseholdGateway {
   familyId(call?: Call): Promise<string>;
 }
 
+/** A failure that says nothing about the family: the next read may work. */
+const passing = (e: unknown): boolean => e instanceof HttpError && (e.kind === 'network' || e.kind === 'timeout' || (e.kind === 'http' && !e.isClientError));
+
 export function createHttpHousehold(http: HttpClient): HttpHousehold {
   let last: Household | null = null;
   const get = <T>(name: string, params: Record<string, string>, call?: Call) =>
@@ -44,13 +47,13 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
     } while (nextToken);
     return { familyId, viewerMemberId: context.family.memberId, viewerKind: context.family.kind, members };
   }
-  // Read every time: whoever joined the family since the last read shows. Without a connection the last answer stands,
-  // so a workout in progress still opens.
+  // Read every time: whoever joined the family since the last read shows. While the service cannot answer (no
+  // connection, 5xx, 429) the last answer stands, so a workout in progress still opens; a refusal (401, 403) never does.
   const household = async (call?: Call): Promise<Household> => {
     try {
       return (last = await load(call));
     } catch (e) {
-      if (last && e instanceof HttpError && (e.kind === 'network' || e.kind === 'timeout')) return last;
+      if (last && passing(e)) return last;
       throw e;
     }
   };

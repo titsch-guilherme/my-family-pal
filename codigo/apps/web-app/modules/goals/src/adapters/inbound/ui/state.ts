@@ -17,9 +17,10 @@ export const keys = {
   profile: (memberId: string) => [ROOT, 'profile', memberId] as const,
 };
 
+/** `meta.household`: the family module reads it again after a change in the family (its `settle`). */
 export function useHousehold() {
   const uc = useGoalsUseCases();
-  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 60_000 });
+  return useQuery({ queryKey: keys.household, queryFn: ({ signal }) => uc.getHousehold({ signal }), staleTime: 5_000, meta: { household: true } });
 }
 
 export function useGoals(memberId: string | undefined, status: GoalStatus | undefined) {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // RF-APP-DADOS-006 (00-compartilhado, dados-e-conexao; RN-APP-DADOS-008, FL-APP-DADOS-03; DadosEConexao `voltouDaCriacao`)
 // on Família: the member just added is on the list on the way back, even while the read model still lacks it.
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeFamilyGateway, createFakeState } from '../src/adapters/outbound/fake-family-gateway.ts';
@@ -73,6 +73,36 @@ describe('RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem', (
     await waitFor(() => expect(names(screen.getByRole('list', { name: 'Membros da família' }))).toHaveLength(6));
     expect(names(screen.getByRole('list', { name: 'Membros da família' }))[5]).toContain('Bia');
   });
+
+  // E2E journey 00 of the web against dev (2026-12-17) failed now and then: the "De quem são" picker of Saúde kept the family read
+  // before the dependent was added, or read it while the projection still lacked her.
+  it('a query of another module that holds the members (meta.household) gets the new member after the person leaves Família', async () => {
+    const lag = laggingMembers();
+    const { queryClient } = await renderFamily('/family', { state: lag.state, gateway: lag.gateway });
+    const members = { ...createFakeFamilyGateway(lag.state), ...lag.gateway };
+    const picker = new QueryObserver(queryClient, {
+      queryKey: ['health', 'household'],
+      queryFn: async () => (await members.listMembers('f-1')).map((m) => m.displayName),
+      staleTime: 60_000,
+      meta: { household: true },
+    });
+    picker.subscribe(() => {})(); // Saúde visited before: the family is kept
+    await waitFor(() => expect(queryClient.getQueryData(['health', 'household'])).toHaveLength(5));
+    lag.behind();
+    fireEvent.click(await screen.findByRole('link', { name: 'Adicionar membro' }));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bia' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: /É dependente/ }));
+    fireEvent.click(await button('Adicionar à família'));
+    await screen.findByText('Você controla tudo');
+    cleanup(); // the person goes to Saúde, and the read model still lacks Bia for a while
+    const leave = picker.subscribe(() => {});
+    expect(picker.getCurrentResult().data).not.toContain('Bia');
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    expect(picker.getCurrentResult().data).not.toContain('Bia');
+    lag.catchUp();
+    await waitFor(() => expect(picker.getCurrentResult().data).toContain('Bia'), { timeout: 4000 });
+    leave();
+  }, 15_000);
 
   it('[RF-APP-DADOS-006] C02 A lista já tinha itens: writeNewMember adds the member at the end of the cached list, once', () => {
     const client = new QueryClient();
