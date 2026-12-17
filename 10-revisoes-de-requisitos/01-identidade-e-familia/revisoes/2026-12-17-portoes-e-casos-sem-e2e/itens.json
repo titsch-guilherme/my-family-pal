@@ -1,0 +1,99 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+  "gerado_em": "2026-12-17T01:22:59Z",
+  "origem": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/revisao.html",
+  "itens": {
+    "CT:RF-IDF-AUTH-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-001 · casos de teste",
+      "titulo": "Splash padrão do sistema operacional",
+      "hash": "02b851517e18cd42",
+      "resolvido": false
+    },
+    "CT:RF-IDF-AUTH-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-005 · casos de teste",
+      "titulo": "Destino após o login (decidido em 2026-12-07, PQ-022)",
+      "hash": "d84229ea8a16064c",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-010 · casos de teste",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "hash": "284f3605765f65dd",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-004 · casos de teste",
+      "titulo": "Abertura do link (decidido em 2026-12-07, PQ-021)",
+      "hash": "5ffeeee371f19f49",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-007 · casos de teste",
+      "titulo": "Cancelar convite pendente",
+      "hash": "9309fb6b62ad5970",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-009 · casos de teste",
+      "titulo": "Tela de aceite: convite válido",
+      "hash": "df8d826722c5e3b3",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-010 · casos de teste",
+      "titulo": "Aceitar convite",
+      "hash": "1dc1ecde38eb06c2",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-011 · casos de teste",
+      "titulo": "Convite indisponível",
+      "hash": "a982c4eba6e055ae",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-013": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-013 · casos de teste",
+      "titulo": "Convidado já é membro de outra família (decidido em 2026-12-07, PQ-023)",
+      "hash": "5fd9559f35753c7e",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-014 · casos de teste",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "hash": "aa00ee6ca8daba02",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-001 · casos de teste",
+      "titulo": "Criar a primeira família (decidido em 2026-12-07, PQ-022)",
+      "hash": "194d5cf11cf34437",
+      "resolvido": false
+    },
+    "CT:RF-IDF-SOBRE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-003 · casos de teste",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "hash": "9299dc1cc1801b34",
+      "resolvido": false
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "hash": "d6564d871090d1da",
+      "resolvido": false
+    }
+  }
+}

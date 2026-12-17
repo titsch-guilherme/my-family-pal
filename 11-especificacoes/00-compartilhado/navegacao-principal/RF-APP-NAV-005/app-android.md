@@ -110,6 +110,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `nav-barra` | NavegacaoPrincipal `padrao` | compact | — |
 | `nav-tela-interna` | NavegacaoPrincipal `telaInterna` | compact | — |
 | `nav-tela-interna-larga` | NavegacaoPrincipal `telaInterna` | compact | — |
 

@@ -12,6 +12,8 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
 
 **Portão G0 (ADR-0044):** antes de abrir um PR que implementa RFs, rode o `gate` do módulo. Ele bloqueia quando o que o diff toca não está provado, e o relatório que ele gera é **a** evidência do PR (substitui capturas, vídeos e relatórios de teste avulsos).
 
+**Módulo que só usa o mesmo app (DEC-480).** Quando o PR não cita RF do módulo e só mexe num app que ele também usa (`app-android`, `app-ios`, `web-app` ou `landing-page`), o `gate` confere os RFs desse módulo mas só avisa, com a contagem; a lista fica em `divida`, no `gate.json`. Continuam bloqueando: serviço que o módulo usa, teste falhando, item do pacote ou `config.json` que o próprio PR muda. Se a mudança é do módulo, cite o RF no diff ou rode com `--rfs`.
+
 **G0 verde no PR não é módulo completo.** O gate do PR olha só o que o diff toca e sempre imprime `X de Y RFs completos`. Para levar o módulo à base, o portão é `gate <modulo> --fechamento`: todos os RFs, em todos os componentes e plataformas, completos ou adiados com decisão registrada. Origem: [revisão crítica do EP-22](../../08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md) (o G0 passou com 35 RFs parciais e 43 cenários sem teste no Android).
 
 ## Estrutura

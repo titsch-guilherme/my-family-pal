@@ -2,7 +2,16 @@
 // RF-APP-NAV-001 a -010 (01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal) no shell do web-app.
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
-import { arrangeDestinations, isCurrentInMore, normalizeOrder, publishDestinationBadge, type ModuleId } from '@mfp/web-navigation';
+import {
+  arrangeDestinations,
+  configureMemberPreferences,
+  isCurrentInMore,
+  normalizeOrder,
+  publishDestinationBadge,
+  retryMemberPreferences,
+  type ModuleId,
+  type PreferencesUpdate,
+} from '@mfp/web-navigation';
 import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
@@ -12,7 +21,7 @@ import { Link, MemoryRouter, Navigate, useLocation, useNavigate } from 'react-ro
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
 import { NavigationOrderStoreProvider } from '../src/navigation/navigation-context.tsx';
-import { createMemoryNavigationOrderStore, type NavigationOrderStore } from '../src/navigation/order-store.ts';
+import { createMemoryNavigationOrderStore, createPreferencesNavigationOrderStore, type NavigationOrderStore } from '../src/navigation/order-store.ts';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
 import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-registry.ts';
 
@@ -349,6 +358,13 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     expect(store.get('outra-pessoa')).toBeNull();
   });
 
+  it('[RF-APP-NAV-010] C01 depois de salvar, o app confirma "Ordem da navegação salva"', async () => {
+    await renderShell('/settings/navigation');
+    fireEvent.click(await screen.findByRole('button', { name: 'Mover Assistente para cima' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByText('Ordem da navegação salva')).toBeTruthy();
+  });
+
   it('[RF-APP-NAV-010] C07 restaurar a ordem padrão, com confirmação', async () => {
     store.set('dev-user', ['home', 'family', 'assistant', 'health', 'nutrition']);
     await renderShell('/home');
@@ -360,6 +376,37 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
     expect(store.get('dev-user')).toBeNull();
+  });
+});
+
+describe('RF-APP-DADOS-005 Preferências sem conexão', () => {
+  afterEach(() => configureMemberPreferences(null));
+
+  it('[RF-APP-DADOS-005] C01 Preferência sem conexão: salvar a ordem sem rede muda a barra na hora e envia quando a conexão volta', async () => {
+    let online = false;
+    const saved: PreferencesUpdate[] = [];
+    configureMemberPreferences({
+      load: async () => ({ dismissedNotices: [] }),
+      save: async (update) => {
+        if (!online) throw new TypeError('Failed to fetch');
+        saved.push(update);
+      },
+    });
+    store = createPreferencesNavigationOrderStore();
+    await renderShell('/home');
+    await screen.findByRole('heading', { name: 'Hoje' });
+    cleanup();
+    await renderShell('/settings/navigation');
+    fireEvent.click(await screen.findByRole('button', { name: 'Mover Assistente para cima' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    cleanup();
+    await renderShell('/home');
+    await screen.findByRole('heading', { name: 'Hoje' });
+    expect(labels()).toEqual(['Início', 'Alimentação', 'Assistente', 'Saúde', 'Família']);
+    expect(saved).toEqual([]);
+    online = true;
+    await retryMemberPreferences();
+    expect(saved.at(-1)?.navigationOrder?.value).toEqual(['home', 'nutrition', 'assistant', 'health', 'family']);
   });
 });
 

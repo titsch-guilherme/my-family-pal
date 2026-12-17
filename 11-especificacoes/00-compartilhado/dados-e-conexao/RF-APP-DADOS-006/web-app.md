@@ -169,7 +169,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 A lista já tinha itens | cobre | Unitário, Mockado, Screenshot | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-006.test.tsx` |
 | C03 Voltar sem criar | cobre | Unitário | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-006.test.tsx` |
 | C04 O serviço ainda não mostra o item novo | cobre | Unitário, Mockado | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-006.test.tsx` |
-| C05 Criação feita por outro caminho | cobre | E2E | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-006.test.tsx` |
+| C05 Criação feita por outro caminho | cobre | Mockado | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-006.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-006] <título do cenário>`, para `grep -r RF-APP-DADOS-006 codigo/` achar todos.
 
