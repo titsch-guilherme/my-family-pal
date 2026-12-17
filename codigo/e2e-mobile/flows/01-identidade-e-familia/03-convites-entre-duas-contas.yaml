@@ -78,6 +78,7 @@ onFlowComplete:
 - runFlow: ../../subflows/abrir-familia.yaml
 
 # Adicionar membro adulto: formulário, nome obrigatório e a folha de compartilhamento do sistema.
+- startRecording: ${PLAT}-compartilhar-convite-compact
 - tapOn: "Adicionar membro"
 - extendedWaitUntil:
     visible: "Compartilhar convite"
@@ -97,6 +98,7 @@ onFlowComplete:
     visible: ".*https://[a-z.-]+/invite/.*"
     timeout: 20000
 - takeScreenshot: ${PLAT}-compartilhar-convite-compact
+- stopRecording
 - runFlow: ../../subflows/copiar-link-do-convite.yaml
 - evalScript: ${output.linkCancelado = output.link}
 - extendedWaitUntil:
@@ -320,6 +322,7 @@ onFlowComplete:
     visible: "Tornar administrador"
     timeout: 15000
 - assertVisible: "Os adultos da família veem e editam as informações uns dos outros.*"
+- startRecording: ${PLAT}-promover-admin-compact
 - tapOn: "Tornar administrador"
 - extendedWaitUntil:
     visible: "Tornar Rui administrador\\?"
@@ -332,6 +335,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover papel de administrador"
     timeout: 30000
+- stopRecording
 - tapOn: "Remover papel de administrador"
 - extendedWaitUntil:
     visible: "Remover o papel de administrador de Rui\\?"
