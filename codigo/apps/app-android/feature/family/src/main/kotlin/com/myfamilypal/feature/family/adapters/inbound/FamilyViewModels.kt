@@ -588,6 +588,8 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun renewInvite() {
         val c = content ?: return
+        // A new link invite replaces the expired one; RenewInvite is only for a pending member (RN-IDF-CONVITE-009).
+        if (c.member.kind == MemberKind.Dependent) return inviteAccountLink()
         sendInvite { useCases.renewInvite(c.data.viewer.familyId, c.member.memberId) }
     }
 

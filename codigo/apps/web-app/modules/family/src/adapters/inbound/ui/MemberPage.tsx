@@ -414,7 +414,6 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const wide = useWide();
   const linkInvite = inviteOf(invites, profile.memberId, 'link');
   const createLink = useAction(useCases.inviteAccountLink, undefined, { saved: (client, link, familyId: string) => writeInvite(client, familyId, name, link) });
-  const renew = useAction(useCases.renewInvite, undefined, { saved: (client, link, familyId: string) => writeInvite(client, familyId, name, link) });
   const revoke = useAction(useCases.revokeInvite);
   const unlink = useAction(useCases.unlinkAccount);
   const convert = useAction(useCases.convertToAdult);
@@ -473,8 +472,9 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
     if (linkState === 'expired') {
       linkActions.push(
-        <Button key="renew" block={!wide} busy={renew.busy} onClick={async () => {
-          const result = await renew.run(family.familyId, profile.memberId);
+        // A new link invite replaces the expired one; RenewInvite is only for a pending member (RN-IDF-CONVITE-009).
+        <Button key="renew" block={!wide} busy={createLink.busy} onClick={async () => {
+          const result = await createLink.run(family.familyId, profile.memberId);
           if (result.ok) shareLink(result.value);
           else setFailure(errorText(result.error));
         }}>
