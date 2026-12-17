@@ -240,6 +240,13 @@ const inProgress = (session: Session): Session => {
   return session;
 };
 
+/** Paused seconds of the session up to `at`, the pause still running included (RN-SAU-EXECUCAO-014). */
+const pausedUntil = (session: Pick<Session, 'pausedSeconds' | 'pausedAt'> | undefined, at: string): number => {
+  const closed = session?.pausedSeconds ?? 0;
+  if (!session?.pausedAt) return closed;
+  return closed + Math.max(0, Math.round((new Date(at).getTime() - new Date(session.pausedAt).getTime()) / 1000));
+};
+
 /**
  * Rest to start after a set (RN-SAU-EXECUCAO-005, RN-SAU-TREINO-013): the exercise's rest; inside a superset nothing
  * until the last exercise of the group, then the sum of the group's rests. The timer itself runs on the device
@@ -285,7 +292,9 @@ export const logSet = (work: Work, directory: FamilyDirectory, actor: DirectoryM
   checkSetValues(exercise, set, '/');
   const sets = [...exercise.sets.filter((s) => s.setIndex !== input.setIndex), set].sort((a, b) => a.setIndex - b.setIndex);
   const exercises = session.exercises.map((e, i) => (i === input.exerciseIndex ? { ...e, sets, skipped: false } : e)).map(({ skipped, ...e }) => (skipped ? { ...e, skipped } : e));
-  const next: Session = { ...session, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
+  // Logging a set resumes a paused workout (RN-SAU-EXECUCAO-014).
+  const resumed = session.pausedAt ? { pausedSeconds: pausedUntil(session, work.now), pausedAt: null } : {};
+  const next: Session = { ...session, ...resumed, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
   work.put(next);
   return {
     sessionId: session.id,
@@ -301,6 +310,8 @@ export interface DraftInput {
   readonly revision: number;
   readonly exercises: ReadonlyArray<SessionExerciseInput>;
   readonly note?: string;
+  readonly pausedSeconds?: number;
+  readonly pausedAt?: string | null;
 }
 
 /**
@@ -320,6 +331,9 @@ export const updateDraft = (work: Work, directory: FamilyDirectory, actor: Direc
     ...rest,
     exercises: sessionExercises(work, input.exercises, session.exercises),
     ...(note ? { note } : {}),
+    // An app build without the pause leaves what the draft has (RF-SAU-EXECUCAO-011).
+    ...(input.pausedSeconds !== undefined ? { pausedSeconds: input.pausedSeconds } : {}),
+    ...(input.pausedAt !== undefined ? { pausedAt: input.pausedAt } : {}),
     lastActivityAt: work.now,
     revision: input.revision,
   };
@@ -333,6 +347,8 @@ export interface FinishInput {
   readonly workoutId: string | null;
   readonly startedAt: string;
   readonly finishedAt: string;
+  /** Total paused time; absent: the one of the draft. */
+  readonly pausedSeconds?: number;
   readonly exercises: ReadonlyArray<SessionExerciseInput>;
   readonly note?: string;
   readonly updateWorkout?: boolean;
@@ -421,6 +437,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   const started = new Date(input.startedAt).getTime();
   const finished = new Date(input.finishedAt).getTime();
   if (finished < started) throw invalid('invalid-session-period', 'O fim vem depois do início.', '/finishedAt');
+  const pausedSeconds = input.pausedSeconds ?? pausedUntil(existing, input.finishedAt);
   let workout: Workout | undefined;
   if (input.workoutId !== null) {
     workout = work.get('WORKOUT', input.workoutId);
@@ -444,9 +461,10 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     startedAt: input.startedAt,
     finishedAt: input.finishedAt,
     performedAt: input.startedAt,
-    durationMinutes: Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round((finished - started) / 60000))),
+    durationMinutes: Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round((finished - started - pausedSeconds * 1000) / 60000))),
     exercises,
     ...(note ? { note } : {}),
+    ...(pausedSeconds > 0 ? { pausedSeconds } : {}),
     recordedBy: existing?.recordedBy ?? actor.memberId,
     lastActivityAt: work.now,
     revision: (existing?.revision ?? 0) + 1,

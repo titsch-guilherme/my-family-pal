@@ -297,6 +297,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           revision: session.revision,
           exercises: session.exercises.map(sessionExerciseView),
           ...(session.note ? { note: session.note } : {}),
+          pausedSeconds: session.pausedSeconds ?? 0,
+          pausedAt: session.pausedAt ?? null,
           recordedBy: session.recordedBy,
           stale: isStale(session, deps.clock.now()),
         },

@@ -66,6 +66,12 @@
       "type": "string",
       "format": "date-time"
     },
+    "pausedSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400,
+      "description": "Tempo total em pausa, em segundos; sai da duração (RN-SAU-EXECUCAO-014). Sem o campo, vale o do rascunho."
+    },
     "exercises": {
       "type": "array",
       "items": {
@@ -118,8 +124,8 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 999,
-                  "multipleOf": 0.1,
-                  "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                  "multipleOf": 0.01,
+                  "description": "Carga em kg (SI), duas casas decimais; por halter em par de halteres (RN-SAU-TREINO-003)."
                 },
                 "completedAt": {
                   "type": "string",
