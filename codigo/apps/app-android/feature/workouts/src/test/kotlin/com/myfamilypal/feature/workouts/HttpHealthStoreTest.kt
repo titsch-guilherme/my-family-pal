@@ -357,6 +357,17 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 a discarded session leaves the queue and the others stay`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        offline = true
+        archive.save(fixtureSession).ok()
+        archive.save(fixtureSession.copy(id = "s-other")).ok()
+        offline = false
+        archive.drop(fixtureSession.id)
+        assertEquals(setOf("s-other"), archive.flush())
+    }
+
+    @Test
     fun `cr01 SAU-004 a queue kept by an older build is still sent`() = runTest {
         cache.put(HttpSessionArchive.KEY, """{"s-old":${HttpSessionArchive.body("f-1", fixtureSession.copy(id = "s-old"))}}""")
         val archive = HttpSessionArchive(store, cache) { user }

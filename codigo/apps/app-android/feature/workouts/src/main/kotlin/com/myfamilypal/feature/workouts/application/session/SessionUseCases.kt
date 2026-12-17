@@ -100,7 +100,7 @@ class SessionUseCases(
 
     /** "Descartar e começar outra" (RN-SAU-EXECUCAO-001). */
     suspend fun discardAndStart(memberId: String, workoutId: String?): MfpResult<StartResult> {
-        drafts.get(memberId)?.let { close(it.id) }
+        drafts.get(memberId)?.let { discard(it.id) }
         return start(memberId, workoutId)
     }
 
@@ -256,6 +256,8 @@ class SessionUseCases(
 
     /** "Descartar" with its simple confirmation (RN-SAU-EXECUCAO-008): nothing is kept and the plan does not move. */
     override suspend fun discard(sessionId: String): MfpResult<Unit> {
+        // A save cut short by the app closing left a copy in the queue: discarded, it must not be sent.
+        archive.drop(sessionId)
         close(sessionId)
         return MfpResult.Success(Unit)
     }

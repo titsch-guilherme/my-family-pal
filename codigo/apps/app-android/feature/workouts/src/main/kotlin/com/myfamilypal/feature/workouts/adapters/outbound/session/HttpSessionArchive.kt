@@ -69,6 +69,11 @@ class HttpSessionArchive(
         sent
     }
 
+    override suspend fun drop(sessionId: String) = queue.withLock {
+        val all = pending()
+        if (sessionId in all) persist(all - sessionId)
+    }
+
     /** Takes this copy out of the queue; a newer one of the same session, saved meanwhile, stays. */
     private suspend fun leave(id: String, body: JsonObject) = queue.withLock {
         val all = pending()

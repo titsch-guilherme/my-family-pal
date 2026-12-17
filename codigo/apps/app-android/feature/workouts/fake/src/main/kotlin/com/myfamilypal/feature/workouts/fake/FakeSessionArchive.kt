@@ -37,6 +37,8 @@ class FakeSessionArchive(private val store: FakeHealthStore) : SessionArchive {
         return out.map { it.id }.toSet()
     }
 
+    override suspend fun drop(sessionId: String) { pending.remove(sessionId) }
+
     private fun send(session: CompletedSession) {
         if (saved.containsKey(session.id)) return
         saved[session.id] = session

@@ -252,6 +252,7 @@ public struct WorkoutsUseCases: Sendable {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         if let existing = await ongoing(memberId: member.id) {
             guard replacing else { throw WorkoutsError(.conflict, existing.id) }
+            await store.removeUpload(id: existing.id)
             await closed.add(existing.id)
             await store.clear(memberId: member.id)
         }
@@ -345,6 +346,8 @@ public struct WorkoutsUseCases: Sendable {
     /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04). A sessão do app nunca foi iniciada no
     /// serviço (ADR-0038), então não há o que descartar lá (cr01 SAU-011).
     public func discard(_ s: WorkoutSession) async {
+        // A save cut short by the app closing left a copy in the queue: discarded, it must not be sent.
+        await store.removeUpload(id: s.id)
         await ended(s)
     }
 }
