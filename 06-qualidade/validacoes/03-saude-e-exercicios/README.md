@@ -31,7 +31,7 @@ Registros: 47 de 47 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 28/28 | E4 2026-12-16 `a4df15f` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 36/36 | E5 2026-12-16 `1f86821` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
 | RF-SAU-EXERCICIO-002 | Ver exercício | automatizado | 8/8 | E4 2026-12-16 `6cea158` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado | 12/12 | E3 2026-12-16 `6cea158` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado | 12/12 | E3 2026-12-16 `6cea158` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
