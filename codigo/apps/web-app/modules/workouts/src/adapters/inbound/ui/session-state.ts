@@ -2,11 +2,13 @@
 // default) and the active session, kept in React state and changed through the session use cases.
 
 import { useSnackbar } from '@mfp/ui';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import type { ActiveSession } from '../../../domain/session.ts';
 import type { Household, Member } from '../../../domain/workouts.ts';
+import { keys } from './library-common.tsx';
 import { t } from './texts.ts';
 
 export interface SessionData {
@@ -42,6 +44,12 @@ export function useSessionData() {
       controller.abort();
     };
   }, [uc, memberParam, attempt]);
+  // The list of workouts keeps its last read for a while: it gets the session of this screen, or that there is none.
+  const client = useQueryClient();
+  const data = state.status === 'ready' ? state.data : null;
+  useEffect(() => {
+    if (data) client.setQueryData(keys.session(data.member.memberId), data.session);
+  }, [client, data]);
   const setSession = useCallback((session: ActiveSession | null) => setState((s) => (s.status === 'ready' ? { status: 'ready', data: { ...s.data, session } } : s)), []);
   const retry = useCallback(() => {
     setState({ status: 'loading' });

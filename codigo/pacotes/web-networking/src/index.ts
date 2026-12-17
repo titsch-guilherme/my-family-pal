@@ -13,3 +13,4 @@ export { HttpError, isHttpError, isProblemDetails, type HttpErrorKind, type Http
 export { command, query, type CommandCall, type QueryCall } from './cqrs.ts';
 export { readUntilProjected } from './read-until-projected.ts';
 export { createCorrelationId, createTraceparent, newIdempotencyKey, defaultRequestIds, TRACEPARENT_PATTERN } from './ids.ts';
+export { retryLateMember, retryRead } from './retry.ts';

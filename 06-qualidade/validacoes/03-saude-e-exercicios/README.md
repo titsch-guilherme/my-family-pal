@@ -23,8 +23,8 @@ Registros: 49 de 49 RFs; a revalidar: 46.
 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento ⚠ revalidar (15 artefato(s)) | 27/35 | E13 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado ⚠ revalidar (9 artefato(s)) | 8/8 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento ⚠ revalidar (19 artefato(s)) | 21/25 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
-| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (12 artefato(s)) | 24/26 | E12 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (14 artefato(s)) | 21/21 | E13 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (12 artefato(s)) | 24/26 | E13 2026-12-17 `1af13be` Local (Vitest): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (14 artefato(s)) | 21/21 | E14 2026-12-17 `1af13be` Local (Vitest): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 12/12 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 8/14 | E6 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 12/22 | E4 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
@@ -37,8 +37,8 @@ Registros: 49 de 49 RFs; a revalidar: 46.
 | RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (4 artefato(s)) | 8/8 | E9 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
-| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado ⚠ revalidar (10 artefato(s)) | 12/12 | E8 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
-| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado ⚠ revalidar (7 artefato(s)) | 12/12 | E9 2026-12-17 `e92ea47` Local (Vitest): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado ⚠ revalidar (10 artefato(s)) | 12/12 | E9 2026-12-17 `1af13be` Local (Vitest): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado ⚠ revalidar (7 artefato(s)) | 12/12 | E10 2026-12-17 `1af13be` Local (Vitest): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
 
 ### `objetivos`
 
