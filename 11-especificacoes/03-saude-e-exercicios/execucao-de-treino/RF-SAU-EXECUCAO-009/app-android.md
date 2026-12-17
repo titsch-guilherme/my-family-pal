@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-009-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-009
@@ -311,3 +311,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (94003f96→969fd7a4) |
 | 2026-12-16 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42) |
+| 2026-12-16 | status a atualizar → implementada |  |

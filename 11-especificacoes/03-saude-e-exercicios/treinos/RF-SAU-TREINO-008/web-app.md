@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-008-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-008
@@ -284,3 +284,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Não responsável` (removido); Cenário `Quem não é responsável` (novo) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
+| 2026-12-16 | status a atualizar → implementada |  |

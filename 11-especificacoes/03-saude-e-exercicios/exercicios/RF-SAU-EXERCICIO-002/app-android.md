@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-002-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-002
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 4f9119b62f03b39c
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXERCICIO-002 · app-android — Ver exercício
@@ -223,3 +223,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Tela `saude-e-exercicios/BibliotecaExercicios` (226358cf→2d2bab5f) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (d48bb75a→62013224); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4) |
+| 2026-12-16 | status a atualizar → implementada |  |
