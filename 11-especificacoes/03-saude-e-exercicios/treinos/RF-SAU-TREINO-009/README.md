@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-009
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude]
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-009 — Adulto vê e edita os treinos de outro adulto (sem delegação)

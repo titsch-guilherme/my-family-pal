@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-SAU
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # Fila de `servico-saude` — 03-saude-e-exercicios
@@ -19,8 +19,8 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/servico-saude.md) | a atualizar | bloqueada |  |
-| 2 | RF-SAU-EXERCICIO-002 | Ver exercício | [spec](../exercicios/RF-SAU-EXERCICIO-002/servico-saude.md) | a atualizar | bloqueada |  |
+| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/servico-saude.md) | a atualizar | pronta |  |
+| 2 | RF-SAU-EXERCICIO-002 | Ver exercício | [spec](../exercicios/RF-SAU-EXERCICIO-002/servico-saude.md) | a atualizar | pronta |  |
 | 3 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | [spec](../exercicios/RF-SAU-EXERCICIO-003/servico-saude.md) | implementada | pronta |  |
 | 4 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | [spec](../exercicios/RF-SAU-EXERCICIO-004/servico-saude.md) | implementada | pronta |  |
 | 5 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | [spec](../exercicios/RF-SAU-EXERCICIO-005/servico-saude.md) | implementada | pronta |  |
@@ -38,7 +38,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 17 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/servico-saude.md) | implementada | pronta |  |
 | 18 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/servico-saude.md) | implementada | pronta |  |
 | 19 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/servico-saude.md) | implementada | pronta |  |
-| 20 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/servico-saude.md) | a atualizar | bloqueada |  |
+| 20 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/servico-saude.md) | a atualizar | pronta |  |
 | 21 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/servico-saude.md) | implementada | pronta |  |
 | 22 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/servico-saude.md) | implementada | pronta |  |
 | 23 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | a atualizar | pronta |  |

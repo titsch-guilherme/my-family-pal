@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-15
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-TREINO-007 — Registrar sessão de treino realizada
