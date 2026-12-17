@@ -48,10 +48,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Nota do exercício | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Nota do exercício | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Nota do exercício | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-006.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Nota do exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-006.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Nota geral | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Nota geral | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Nota geral | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-006.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Nota geral | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-006.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Nota do exercício | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Nota geral | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
