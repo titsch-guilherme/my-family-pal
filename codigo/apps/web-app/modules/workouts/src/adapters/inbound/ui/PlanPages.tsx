@@ -669,10 +669,6 @@ function DayNumber(props: { readonly n: number; readonly small?: string }) {
 }
 
 /** Exercises of the day: single exercises and supersets (one block that moves together), each with its menu. */
-/**
- * `flat` (the workout form): one row per exercise, supersets are made and undone in the day view; `plainArt`: the
- * generic art of the form instead of the equipment's.
- */
 /** An exercise being dragged, and the one it would land next to. */
 interface Drag {
   readonly from: number;
@@ -680,6 +676,10 @@ interface Drag {
   readonly side: 'before' | 'after';
 }
 
+/**
+ * `flat` (the workout form): one row per exercise, supersets are made and undone in the day view; `plainArt`: the
+ * generic art of the form instead of the equipment's.
+ */
 function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onOrder: (exercises: WorkoutExercise[]) => void; readonly lifted?: Drag | undefined; readonly flat?: boolean; readonly plainArt?: boolean; readonly open?: (index: number) => string }) {
   const { exercises } = props;
   const [drag, setDrag] = useState<Drag | null>(props.lifted ?? null);
@@ -691,6 +691,7 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
   // While dragging, the list shows the order it will have: the dashed place moves with the pointer (RF-SAU-TREINO-012 C01).
   const order = drag ? moveExerciseBeside(exercises, drag.from, drag.beside, drag.side) : exercises;
   const indexOf = (e: WorkoutExercise) => exercises.indexOf(e);
+  const blockOf = (index: number) => blocksOf(exercises).find((block) => block.includes(index))![0]!;
   const start = (index: number) => (ev: DragEvent) => {
     // Our own card shows what is being dragged, so the browser's copy of the row is hidden; Firefox only drags with data.
     ev.dataTransfer?.setData('text/plain', exercises[index]!.exerciseName);
@@ -702,9 +703,12 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
   };
   const over = (index: number) => (ev: DragEvent) => {
     ev.preventDefault();
-    if (!drag || hovered.current === index) return;
-    hovered.current = index;
-    if (index === drag.from) return;
+    // A superset moves as one, so its rows count as one place: in the form, where each has its own row, passing from one
+    // to the other would send the dragged exercise back and forth under a pointer that is not moving.
+    const block = blockOf(index);
+    if (!drag || hovered.current === block) return;
+    hovered.current = block;
+    if (block === blockOf(drag.from)) return;
     const at = order.indexOf(exercises[index]!);
     setDrag({ from: drag.from, beside: index, side: at > order.indexOf(exercises[drag.from]!) ? 'after' : 'before' });
   };
