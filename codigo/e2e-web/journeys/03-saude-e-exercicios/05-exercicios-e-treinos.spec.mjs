@@ -66,6 +66,10 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(results(page).getByText('Remada curvada com barra')).toBeVisible();
     await expect(results(page).getByText('Remada unilateral com halter')).toBeVisible();
     await expect(results(page).getByText('Agachamento livre')).toHaveCount(0);
+    // By relevance (RN-SAU-EXERCICIO-004): no name that starts with the word comes after one that only has it further on.
+    const names = await results(page).getByRole('listitem').getByRole('link').allTextContents();
+    const starts = names.map((name) => /^remada/i.test(name));
+    expect(starts).toEqual([...starts].sort((a, b) => Number(b) - Number(a)));
     await search(page).fill('');
     const groups = page.getByRole('group', { name: 'Filtrar por grupo muscular' });
     const equipment = page.getByRole('group', { name: 'Filtrar por equipamento' });
@@ -186,10 +190,22 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
     await dialog(page).getByRole('button', { name: /Trocar por outro/ }).click();
     await expect(dialog(page)).toContainText('Mesmos músculos · peito');
+    // The three suggestions RN-SAU-TREINO-014 gives as its example for this exercise, in its order.
+    const suggestions = dialog(page).getByRole('listitem');
+    await expect(suggestions.nth(0)).toContainText('Flexão de braços');
+    await expect(suggestions.nth(1)).toContainText('Supino inclinado com halteres');
+    await expect(suggestions.nth(2)).toContainText('Crucifixo com halteres');
+    await expect(dialog(page).getByRole('link', { name: 'Buscar outro exercício' })).toBeVisible();
     await dialog(page).getByRole('button', { name: /^Crucifixo com halteres/ }).click();
     await expect(dayExercises(page).filter({ hasText: 'Supino reto com barra' })).toHaveCount(0);
     await expect(dayExercises(page).filter({ hasText: 'Crucifixo com halteres' })).toBeVisible();
     await expect(dayExercises(page).filter({ hasText: 'Crucifixo com halteres' })).toContainText('3 × 12, 12, 8');
+    // The equipment changed, so the load of the first set (60 kg) does not come along.
+    await page.getByRole('button', { name: 'Ações de Crucifixo com halteres' }).click();
+    await dialog(page).getByRole('button', { name: /Editar séries e descanso/ }).click();
+    await expect(dialog(page).getByRole('textbox', { name: 'Repetições da série 3' })).toHaveValue('8');
+    await expect(dialog(page).getByRole('textbox', { name: 'Carga da série 1' })).toHaveValue('');
+    await dialog(page).getByRole('button', { name: 'Fechar' }).click();
   });
 
   await test.step('exercício da família em uso: excluir avisa de quantos treinos ele sai, e ele sai', async () => {
