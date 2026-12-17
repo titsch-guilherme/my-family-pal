@@ -2,7 +2,7 @@
 // codigo/contratos/family). "Compartilhar de novo" asks the service for the same link (QRY-GetInviteShareLink,
 // RF-IDF-CONVITE-006, ADR-0041).
 
-import { command, query, type HttpClient } from '@mfp/web-networking';
+import { command, query, readUntilProjected, type HttpClient } from '@mfp/web-networking';
 import type { Call, FamilyGateway } from '../../domain/family-gateway.ts';
 import type { FamilySummary, InviteLink, InvitePreview, InviteShareLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../domain/family.ts';
 
@@ -28,7 +28,9 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     },
     getMemberProfile: (familyId, memberId, call) => get<MemberProfile>('GetMemberProfile', { familyId, memberId }, call),
     listPendingInvites: async (familyId, call) => (await get<{ items: PendingInvite[] }>('ListPendingInvites', { familyId }, call)).items,
-    getInvitePreview: (inviteToken, call) => get<InvitePreview>('GetInvitePreview', { inviteToken }, call),
+    // The link can be opened before the invite is projected, and the service answers "unavailable" for both.
+    getInvitePreview: (inviteToken, call) =>
+      readUntilProjected(() => get<InvitePreview>('GetInvitePreview', { inviteToken }, call), (preview) => preview.state === 'valid', call?.signal),
     getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call),
 
     createFamily: (name) => send<{ familyId: string; memberId: string }>('CreateFamily', { name }),

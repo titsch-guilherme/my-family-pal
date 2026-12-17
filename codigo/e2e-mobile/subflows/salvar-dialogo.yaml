@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: salvar o diálogo de nome e conferir que ele fechou
+---
+# AJUDA: texto de ajuda do diálogo, que só existe com ele aberto.
+# iOS: desde o Xcode 27.3 o teclado some enquanto o Maestro digita e volta no toque seguinte, e o diálogo sobe com ele
+# (README, "Teclado do simulador iOS"). O toque no rótulo do campo, que fica dentro do diálogo nas duas posições, traz o
+# teclado de volta antes do toque no botão.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: "Nome"
+          index: 0
+- tapOn: "Salvar"
+# O nome novo já está no campo do diálogo: só vale como salvo com o diálogo fechado. Quem chama
+# confere em seguida o nome novo na tela.
+- extendedWaitUntil:
+    notVisible: ${AJUDA}
+    timeout: 10000

@@ -147,3 +147,31 @@ describe('RF-IDF-CONVITE-007 Link cancelado', () => {
     expect(screen.queryByRole('button', { name: 'Entrar com Google e aceitar' })).toBeNull();
   });
 });
+
+describe('RF-IDF-CONVITE-014 Convite de vínculo', () => {
+  it('[RF-IDF-CONVITE-014] C01 Criar convite de vínculo: o perfil mostra "Vínculo pendente" mesmo que outra mudança chegue antes do convite', async () => {
+    // E2E journey 03 on Android against dev (2026-12-16): the late effect of unlinking ended the reads before the invite.
+    const { createFakeFamilyGateway, createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    const state = createFakeState(() => NOW);
+    const base = createFakeFamilyGateway(state);
+    let old: Awaited<ReturnType<typeof base.listPendingInvites>> | null = null;
+    await renderFamily('/family/members/m-lia1', {
+      state,
+      gateway: {
+        // The projection never shows the invite here, and it does show another change.
+        listPendingInvites: async (familyId, call) => old ?? (await base.listPendingInvites(familyId, call)),
+        createAccountLinkInvite: async (familyId, memberId) => {
+          old = await base.listPendingInvites(familyId);
+          await base.renameFamily(familyId, 'Outra mudança');
+          return base.createAccountLinkInvite(familyId, memberId);
+        },
+      },
+    });
+    expect(await screen.findByText('Sem conta')).toBeTruthy();
+    fireEvent.click(await button(/Compartilhar convite de vínculo/));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Fechar' }));
+    expect(await screen.findByText('Vínculo pendente')).toBeTruthy();
+    expect(screen.queryByText('Sem conta')).toBeNull();
+  });
+});
