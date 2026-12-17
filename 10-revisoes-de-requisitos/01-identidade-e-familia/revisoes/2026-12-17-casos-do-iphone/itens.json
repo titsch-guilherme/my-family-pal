@@ -1,0 +1,127 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-casos-do-iphone",
+  "gerado_em": "2026-12-17T13:48:16Z",
+  "origem": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-casos-do-iphone/revisao-standalone.html",
+  "itens": {
+    "CT:RF-IDF-CONVITE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-001 · casos de teste",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "hash": "aa53cc7236f18bd2",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-002 · casos de teste",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "hash": "4cdcdcde48ed40be",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-003 · casos de teste",
+      "titulo": "Membro pendente após compartilhar",
+      "hash": "b55ce755af99a7eb",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-006 · casos de teste",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "hash": "1237205543228f14",
+      "resolvido": false
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-014 · casos de teste",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "hash": "da187ef0167df438",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-002 · casos de teste",
+      "titulo": "Tela Família (gerenciar membros)",
+      "hash": "73fc932d94ab406b",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-003 · casos de teste",
+      "titulo": "Nome da família",
+      "hash": "b23770bddc97a8dd",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-004 · casos de teste",
+      "titulo": "Promover membro a administrador",
+      "hash": "604324754249790f",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-005 · casos de teste",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "hash": "113c2dd7b6b96e02",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-006 · casos de teste",
+      "titulo": "Remover membro adulto",
+      "hash": "c833ae399ab75a15",
+      "resolvido": false
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-008 · casos de teste",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "hash": "ea2ae4f1aae75e31",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-001 · casos de teste",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
+      "hash": "ef80cb619403b594",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-004 · casos de teste",
+      "titulo": "Conta Google opcional do dependente",
+      "hash": "6b328cc77642a866",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-005 · casos de teste",
+      "titulo": "Uso do app pelo dependente com conta vinculada",
+      "hash": "c571eb8c379f6b14",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-006 · casos de teste",
+      "titulo": "Desvincular conta Google do dependente",
+      "hash": "bdb1e28c15f6b63b",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-007 · casos de teste",
+      "titulo": "Converter perfil de dependente em adulto",
+      "hash": "56ae381579ca0dcf",
+      "resolvido": false
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-010 · casos de teste",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "hash": "815aa960585b6c07",
+      "resolvido": false
+    }
+  }
+}

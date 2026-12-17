@@ -19,8 +19,8 @@ describe('remote family', () => {
 describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
   it('[RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
     const { state } = await renderFamily('/family/create', { as: 'u-casey' });
-    const field = (await screen.findByLabelText('Nome da família')) as HTMLInputElement;
-    expect(field.value).toBe('Família de Casey');
+    // The field shows up before the account's first name is read: the suggested name is what to wait for.
+    await waitFor(() => expect((screen.getByLabelText('Nome da família') as HTMLInputElement).value).toBe('Família de Casey'));
     fireEvent.click(await button('Criar família'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect([...state.families.values()].some((f) => f.name === 'Família de Casey')).toBe(true);

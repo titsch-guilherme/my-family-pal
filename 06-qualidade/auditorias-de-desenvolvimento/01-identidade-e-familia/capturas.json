@@ -4101,8 +4101,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4126,8 +4126,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4176,8 +4176,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4201,8 +4201,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4223,8 +4223,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4245,8 +4245,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4311,8 +4311,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4333,8 +4333,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4355,8 +4355,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4377,8 +4377,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4402,8 +4402,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4427,8 +4427,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:47",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4451,8 +4451,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4475,8 +4475,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4523,8 +4523,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4547,8 +4547,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4571,8 +4571,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4595,8 +4595,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4615,9 +4615,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "app com adaptadores simulados",
-      "sha": "7640ce73",
-      "capturado_em": "2026-12-13T22:32:58",
+      "dados": "contas de teste reais em dev",
+      "sha": "8ab671f79",
+      "capturado_em": "2026-12-17T14:13:36",
       "origem": "maestro"
     },
     {
@@ -4636,9 +4636,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b2dbbaf41",
-      "capturado_em": "2026-12-16T23:39:25",
+      "dados": "contas de teste reais em dev",
+      "sha": "8ab671f79",
+      "capturado_em": "2026-12-17T14:13:36",
       "origem": "maestro"
     },
     {
@@ -4662,8 +4662,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4687,8 +4687,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4737,8 +4737,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4762,8 +4762,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4787,8 +4787,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4812,8 +4812,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4835,8 +4835,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4858,8 +4858,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4904,8 +4904,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4927,8 +4927,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4950,8 +4950,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4973,8 +4973,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -4998,8 +4998,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5023,8 +5023,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5073,8 +5073,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5098,8 +5098,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5123,8 +5123,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5148,8 +5148,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:28",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5179,8 +5179,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5210,8 +5210,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5272,8 +5272,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5303,8 +5303,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5334,8 +5334,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5365,8 +5365,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5392,8 +5392,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5419,8 +5419,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5473,8 +5473,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5500,8 +5500,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5527,8 +5527,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5554,8 +5554,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5575,8 +5575,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5596,8 +5596,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5617,8 +5617,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5638,8 +5638,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5659,8 +5659,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5680,8 +5680,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5722,8 +5722,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5743,8 +5743,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5764,8 +5764,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5785,8 +5785,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5814,8 +5814,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5843,8 +5843,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5901,8 +5901,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5930,8 +5930,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5959,8 +5959,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -5988,8 +5988,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6009,8 +6009,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6030,8 +6030,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6072,8 +6072,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6093,8 +6093,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6136,8 +6136,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6158,8 +6158,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6202,8 +6202,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6224,8 +6224,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6246,8 +6246,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6268,8 +6268,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6290,8 +6290,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6312,8 +6312,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6356,8 +6356,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6378,8 +6378,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6400,8 +6400,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6422,8 +6422,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6443,8 +6443,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6464,8 +6464,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:48",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6513,8 +6513,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6541,8 +6541,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6597,8 +6597,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6625,8 +6625,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6653,8 +6653,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6681,8 +6681,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:29",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:49",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6706,8 +6706,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6731,8 +6731,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6781,8 +6781,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6806,8 +6806,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6831,8 +6831,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6856,8 +6856,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6877,8 +6877,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6898,8 +6898,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6961,8 +6961,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6982,8 +6982,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7024,8 +7024,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7045,8 +7045,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7087,8 +7087,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7108,8 +7108,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7129,8 +7129,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7150,8 +7150,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7172,8 +7172,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7194,8 +7194,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7216,8 +7216,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7238,8 +7238,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7264,8 +7264,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7290,8 +7290,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7316,8 +7316,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7342,8 +7342,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7363,8 +7363,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7384,8 +7384,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7405,8 +7405,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7426,8 +7426,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7452,8 +7452,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7478,8 +7478,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7504,8 +7504,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7530,8 +7530,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7551,8 +7551,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7572,8 +7572,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:50",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7593,8 +7593,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7614,8 +7614,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7639,8 +7639,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7664,8 +7664,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7689,8 +7689,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7714,8 +7714,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7735,8 +7735,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7756,8 +7756,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:30",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7798,8 +7798,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:31",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7819,8 +7819,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:31",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7840,8 +7840,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:31",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7861,8 +7861,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "90dbad861",
-      "capturado_em": "2026-12-17T09:02:31",
+      "sha": "edd68f184",
+      "capturado_em": "2026-12-17T14:18:51",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8072,9 +8072,9 @@
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:31",
       "origem": "playwright"
     },
     {
@@ -8096,9 +8096,9 @@
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:06",
       "origem": "playwright"
     },
     {
@@ -8120,9 +8120,9 @@
       "tema": "escuro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:42:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:33",
       "origem": "playwright"
     },
     {
@@ -8144,9 +8144,9 @@
       "tema": "claro",
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:09",
       "origem": "playwright"
     },
     {
@@ -8207,9 +8207,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:35:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:02",
       "origem": "playwright"
     },
     {
@@ -8228,9 +8228,9 @@
       "tema": "claro",
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:35:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:02",
       "origem": "playwright"
     },
     {
@@ -8278,9 +8278,9 @@
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:50",
       "origem": "playwright"
     },
     {
@@ -8328,9 +8328,9 @@
       "tema": "claro",
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:53",
       "origem": "playwright"
     },
     {
@@ -8374,9 +8374,9 @@
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:45",
       "origem": "playwright"
     },
     {
@@ -8420,9 +8420,9 @@
       "tema": "claro",
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:47",
       "origem": "playwright"
     },
     {
@@ -8754,9 +8754,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "cd9ad74c7",
-      "capturado_em": "2026-12-17T10:26:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:27",
       "origem": "playwright"
     },
     {
@@ -8804,9 +8804,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "cd9ad74c7",
-      "capturado_em": "2026-12-17T10:26:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:30",
       "origem": "playwright"
     },
     {
@@ -8866,9 +8866,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:13",
       "origem": "playwright"
     },
     {
@@ -8928,9 +8928,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:15",
       "origem": "playwright"
     },
     {
@@ -8982,9 +8982,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:37",
       "origem": "playwright"
     },
     {
@@ -9036,9 +9036,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:41",
       "origem": "playwright"
     },
     {
@@ -9090,9 +9090,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:43",
       "origem": "playwright"
     },
     {
@@ -9144,9 +9144,9 @@
       "tema": "claro",
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:50:39",
       "origem": "playwright"
     },
     {
@@ -9165,9 +9165,9 @@
       "tema": "escuro",
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:39:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:12",
       "origem": "playwright"
     },
     {
@@ -9186,9 +9186,9 @@
       "tema": "claro",
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:34:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:19:48",
       "origem": "playwright"
     },
     {
@@ -9323,9 +9323,9 @@
       "tema": "escuro",
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:25",
       "origem": "playwright"
     },
     {
@@ -9344,9 +9344,9 @@
       "tema": "claro",
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:01",
       "origem": "playwright"
     },
     {
@@ -9365,9 +9365,9 @@
       "tema": "escuro",
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:28",
       "origem": "playwright"
     },
     {
@@ -9386,9 +9386,9 @@
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:04",
       "origem": "playwright"
     },
     {
@@ -9518,9 +9518,9 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:08",
       "origem": "playwright"
     },
     {
@@ -9562,9 +9562,9 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:10",
       "origem": "playwright"
     },
     {
@@ -9604,9 +9604,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:37:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:25",
       "origem": "playwright"
     },
     {
@@ -9660,9 +9660,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:04",
       "origem": "playwright"
     },
     {
@@ -9716,9 +9716,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 43000)",
-      "sha": "97da281d7",
-      "capturado_em": "2026-12-17T07:36:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:06",
       "origem": "playwright"
     },
     {
@@ -9766,9 +9766,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:17",
       "origem": "playwright"
     },
     {
@@ -9816,9 +9816,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 63895)",
+      "sha": "d420b468f",
+      "capturado_em": "2026-12-17T12:51:19",
       "origem": "playwright"
     },
     {
@@ -9837,9 +9837,9 @@
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:20",
       "origem": "playwright"
     },
     {
@@ -9858,9 +9858,9 @@
       "tema": "escuro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:20",
       "origem": "playwright"
     },
     {
@@ -9879,9 +9879,9 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:19:56",
       "origem": "playwright"
     },
     {
@@ -9900,9 +9900,9 @@
       "tema": "claro",
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:19:56",
       "origem": "playwright"
     },
     {
@@ -9921,9 +9921,9 @@
       "tema": "escuro",
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:41:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:20:22",
       "origem": "playwright"
     },
     {
@@ -9942,9 +9942,9 @@
       "tema": "claro",
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:36:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 46148)",
+      "sha": "5e7735eec",
+      "capturado_em": "2026-12-17T14:19:59",
       "origem": "playwright"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T12:37:19"
+  "atualizado": "2026-12-17T14:20:33"
 }
