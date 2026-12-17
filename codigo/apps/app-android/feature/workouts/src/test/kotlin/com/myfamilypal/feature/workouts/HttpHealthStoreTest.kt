@@ -68,6 +68,9 @@ class HttpHealthStoreTest {
     /** The status FinishWorkoutSession answers with (null: accepted). */
     private var finishRefusal: HttpStatusCode? = null
 
+    /** The queue on the device while the service answers FinishWorkoutSession. */
+    private var queuedAtFinish: String? = null
+
     /** The family read fails without network while the commands still go (contexts are read once). */
     private var contextOffline = false
 
@@ -90,6 +93,7 @@ class HttpHealthStoreTest {
         if (path.startsWith("/api/health/")) {
             if (offline) throw IOException("no network")
             calls += Call(request, name, body)
+            if (name == "FinishWorkoutSession") queuedAtFinish = cache.get(HttpSessionArchive.KEY)
         }
         val q = request.url.parameters
         when {
@@ -221,10 +225,10 @@ class HttpHealthStoreTest {
         // No network: kept as "Não sincronizada" and sent once when it is back.
         offline = true
         assertFalse(archive.save(session.copy(id = "s-43", workoutId = null)).ok().synced)
-        assertEquals(0, archive.flush())
+        assertEquals(0, archive.flush().size)
         offline = false
-        assertEquals(1, archive.flush())
-        assertEquals(0, archive.flush())
+        assertEquals(1, archive.flush().size)
+        assertEquals(0, archive.flush().size)
         assertValid("FinishWorkoutSession")
         assertEquals(JsonNull, command("FinishWorkoutSession").body!!.jsonObject["workoutId"])
         assertEquals("s-43", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
@@ -300,9 +304,9 @@ class HttpHealthStoreTest {
         val archive = HttpSessionArchive(store, cache) { user }
         assertFalse(archive.save(fixtureSession).ok().synced)
         contextOffline = false
-        assertEquals(1, archive.flush(), "sent once the family is read")
+        assertEquals(1, archive.flush().size, "sent once the family is read")
         assertValid("FinishWorkoutSession")
-        assertEquals(0, archive.flush())
+        assertEquals(0, archive.flush().size)
     }
 
     @Test
@@ -310,11 +314,11 @@ class HttpHealthStoreTest {
         val archive = HttpSessionArchive(store, cache) { user }
         finishRefusal = HttpStatusCode.ServiceUnavailable
         assertFalse(archive.save(fixtureSession).ok().synced, "a failure of the service waits")
-        assertEquals(0, archive.flush())
+        assertEquals(0, archive.flush().size)
         finishRefusal = HttpStatusCode.UnprocessableEntity
-        assertEquals(0, archive.flush(), "a refusal of the body itself would come back the same")
+        assertEquals(0, archive.flush().size, "a refusal of the body itself would come back the same")
         finishRefusal = null
-        assertEquals(0, archive.flush(), "and left the queue")
+        assertEquals(0, archive.flush().size, "and left the queue")
     }
 
     @Test
@@ -324,16 +328,39 @@ class HttpHealthStoreTest {
         assertFalse(archive.save(fixtureSession).ok().synced)
         offline = false
         user = "u-2"
-        assertEquals(0, archive.flush())
+        assertEquals(0, archive.flush().size)
         user = "u-1"
-        assertEquals(1, archive.flush())
+        assertEquals(1, archive.flush().size)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 the session is in the queue before it is sent and leaves with the answer`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        assertTrue(archive.save(fixtureSession).ok().synced)
+        assertTrue(fixtureSession.id in queuedAtFinish.orEmpty(), "an app closed now sends it again")
+        assertFalse(fixtureSession.id in cache.get(HttpSessionArchive.KEY).orEmpty())
+        finishRefusal = HttpStatusCode.UnprocessableEntity
+        assertIs<MfpResult.Failure>(archive.save(fixtureSession))
+        assertFalse(fixtureSession.id in cache.get(HttpSessionArchive.KEY).orEmpty(), "a refused save goes back to the person, not to the queue")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 a copy older than the open session is dropped, not sent`() = runTest {
+        val archive = HttpSessionArchive(store, cache) { user }
+        offline = true
+        archive.save(fixtureSession).ok()
+        offline = false
+        calls.clear()
+        assertTrue(archive.flush { id, _ -> id == fixtureSession.id }.isEmpty())
+        assertTrue(calls.none { it.name == "FinishWorkoutSession" })
+        assertEquals(0, archive.flush().size, "and left the queue")
     }
 
     @Test
     fun `cr01 SAU-004 a queue kept by an older build is still sent`() = runTest {
         cache.put(HttpSessionArchive.KEY, """{"s-old":${HttpSessionArchive.body("f-1", fixtureSession.copy(id = "s-old"))}}""")
         val archive = HttpSessionArchive(store, cache) { user }
-        assertEquals(1, archive.flush())
+        assertEquals(1, archive.flush().size)
         assertEquals("s-old", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
     }
 

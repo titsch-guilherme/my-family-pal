@@ -21,7 +21,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFab
 import com.myfamilypal.core.designsystem.components.MfpField
@@ -109,8 +109,8 @@ private fun ListBody(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            MfpChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
-            CATEGORY_CHIPS.forEach { id -> MfpChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }
+            MfpFilterChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
+            CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }
         }
     }
     when (val r = s.results) {

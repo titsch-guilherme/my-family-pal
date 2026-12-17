@@ -21,6 +21,7 @@ import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
+import com.myfamilypal.feature.workouts.domain.session.SessionMember
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
@@ -28,6 +29,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -90,6 +92,7 @@ class SessionUseCases(
         val session = SessionRules.start(
             id = ids.newId(), memberId = memberId, loggedBy = viewer.memberId, workoutId = workout?.id,
             workoutName = workout?.name.orEmpty(), exercises = workout?.exercises.orEmpty(), history = emptyMap(), now = now(),
+            member = viewer.member(memberId)?.let { SessionMember(it.name, it.tone, it.dependent) },
         )
         drafts.put(session)
         return MfpResult.Success(StartResult.Started(session))
@@ -103,8 +106,8 @@ class SessionUseCases(
 
     suspend fun open(memberId: String): WorkoutSession? = drafts.get(memberId)
 
-    /** The person's own open session, when [viewerId] is not known: the device is enough to go on (RN-SAU-EXECUCAO-010). */
-    suspend fun openOwn(): WorkoutSession? = drafts.own()
+    /** The session on the device, the person's own first, when [viewerId] is not known: enough to go on (RN-SAU-EXECUCAO-010). */
+    suspend fun openOnDevice(): WorkoutSession? = drafts.onDevice()
 
     /** The member who is looking (the session of "Iniciar treino" without a member is theirs). */
     suspend fun viewerId(): String? = (members.viewer() as? MfpResult.Success)?.value?.memberId
@@ -114,14 +117,21 @@ class SessionUseCases(
     suspend fun context(session: WorkoutSession): MfpResult<SessionContext> {
         val viewer = when (val v = members.viewer()) {
             is MfpResult.Success -> v.value
-            // Without network after a restart the family is not known: the person's own session opens all the same.
-            is MfpResult.Failure -> return if (session.memberId != session.loggedBy) v else HealthMember(session.memberId, "", tone = 1, dependent = false).let {
-                MfpResult.Success(SessionContext(session, it, it, guardian = false))
-            }
+            // Without network after a restart the family is not known: the session opens with what was kept with it.
+            is MfpResult.Failure -> return contextOnDevice(session)?.let { MfpResult.Success(it) } ?: v
         }
         val member = viewer.member(session.memberId) ?: return MfpResult.Failure(MfpError.NotFound())
         val by = viewer.member(session.loggedBy) ?: viewer.self
         return MfpResult.Success(SessionContext(session, member, by, guardian = member.dependent && member.id != viewer.memberId))
+    }
+
+    /** Whoever is signed in logged the session (signing out erases it); null for another member in a draft of an older build. */
+    private fun contextOnDevice(s: WorkoutSession): SessionContext? {
+        val known = s.member
+        if (known == null && s.memberId != s.loggedBy) return null
+        val member = HealthMember(s.memberId, known?.name.orEmpty(), known?.tone ?: 1, known?.dependent ?: false)
+        val by = if (s.memberId == s.loggedBy) member else HealthMember(s.loggedBy, "", tone = 1, dependent = false)
+        return SessionContext(s, member, by, guardian = member.dependent && by.id != member.id)
     }
 
     /** No activity for 6 hours: ask to finish or discard (RN-SAU-EXECUCAO-010). */
@@ -265,7 +275,19 @@ class SessionUseCases(
         return PlanPosition(p + 1, plan.cycle[p]?.let { (workouts.get(it) as? MfpResult.Success)?.value?.name })
     }
 
-    suspend fun flush(): Int = archive.flush()
+    /**
+     * Sends the sessions kept on the device; returns how many went. When the app closed between the service accepting a
+     * session and the device closing it, it closes here. A copy older than the open session is not sent: the person went
+     * on with it, and the service keeps the first version it receives.
+     */
+    suspend fun flush(): Int {
+        val sent = archive.flush { id, finishedAt ->
+            // The queue keeps the end in whole seconds.
+            drafts.byId(id)?.let { it.lastActivityAt.truncatedTo(ChronoUnit.SECONDS) > finishedAt } ?: false
+        }
+        for (id in sent) if (drafts.byId(id) != null) close(id)
+        return sent.size
+    }
 
     // ActiveSessionProbe: the plan screen asks whether the member has a session open (TreinosPlano · emAndamento).
     override suspend fun active(memberId: String): ActiveSessionInfo? = drafts.get(memberId)?.let { s ->

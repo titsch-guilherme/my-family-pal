@@ -71,9 +71,9 @@ object AppModule {
     @Provides
     @Singleton
     fun providePendingWorkSync(
-        archive: com.myfamilypal.feature.workouts.domain.session.SessionArchive,
+        sessions: com.myfamilypal.feature.workouts.application.session.SessionUseCases,
         connectivity: com.myfamilypal.core.networking.ConnectivityMonitor,
-    ): com.myfamilypal.app.session.PendingWorkSync = com.myfamilypal.app.session.PendingWorkSync(archive, connectivity, appScope)
+    ): com.myfamilypal.app.session.PendingWorkSync = com.myfamilypal.app.session.PendingWorkSync(sessions, connectivity, appScope)
 
     private val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
 }

@@ -22,8 +22,8 @@ import java.time.temporal.ChronoUnit
 
 /**
  * Finished sessions to the health service (FinishWorkoutSession, B1 of the PR 68 review). The session id is the
- * idempotency key (RN-SAU-EXECUCAO-010): when it cannot go now the body waits in the device cache as "Não sincronizada"
- * and [flush] sends it once, when the app comes back to the front or the network returns (cr01 SAU-003). The body is
+ * idempotency key (RN-SAU-EXECUCAO-010). The body enters the queue in the device cache before it is sent, so an app closed
+ * before the answer sends it again; when it cannot go now it waits there as "Não sincronizada" and [flush] sends it once, when the app comes back to the front or the network returns (cr01 SAU-003). The body is
  * built on the device, so it is kept even when the family could not be read (cr01 SAU-004); it is sent by the
  * same user only (DEC-445), and leaves the queue on success or on a refusal that a retry cannot change.
  */
@@ -33,44 +33,50 @@ class HttpSessionArchive(
     /** The signed-in user; the queue is kept per user, so another account on the device never sends it. */
     private val currentUser: () -> String?,
 ) : SessionArchive {
-    private val mutex = Mutex()
+    /** The queue itself; never held while something is being sent, so a save does not wait for a slow [flush]. */
+    private val queue = Mutex()
+    private val flushing = Mutex()
 
     override suspend fun save(session: CompletedSession): MfpResult<SaveReceipt> {
         val body = body(session)
-        val familyId = when (val f = store.familyId()) {
-            is MfpResult.Failure -> return if (retryable(f.error)) waiting(session.id, body) else f
-            is MfpResult.Success -> f.value
+        val user = currentUser()
+        if (user != null) queue.withLock { persist(pending() + (session.id to Pending(user, body))) }
+        val sent = when (val f = store.familyId()) {
+            is MfpResult.Failure -> f
+            is MfpResult.Success -> store.send(NAME, withFamily(f.value, body), key = session.id)
         }
-        return when (val sent = store.send(NAME, withFamily(familyId, body), key = session.id)) {
-            is MfpResult.Success -> MfpResult.Success(SaveReceipt(synced = true))
-            is MfpResult.Failure -> if (retryable(sent.error)) waiting(session.id, body) else sent
+        if (sent is MfpResult.Failure && retryable(sent.error)) {
+            return if (user == null) MfpResult.Failure(MfpError.Unauthorized) else MfpResult.Success(SaveReceipt(synced = false))
         }
+        leave(session.id, body)
+        return if (sent is MfpResult.Failure) sent else MfpResult.Success(SaveReceipt(synced = true))
     }
 
-    override suspend fun flush(): Int = mutex.withLock {
-        val user = currentUser() ?: return@withLock 0
-        val all = pending()
-        val mine = all.filterValues { it.userId == user || it.userId == LEGACY }
-        if (mine.isEmpty()) return@withLock 0
-        val familyId = (store.familyId() as? MfpResult.Success)?.value ?: return@withLock 0
-        val left = all.toMutableMap()
-        var sent = 0
+    override suspend fun flush(superseded: suspend (String, Instant) -> Boolean): Set<String> = flushing.withLock {
+        val sent = mutableSetOf<String>()
+        val user = currentUser() ?: return@withLock sent
+        val mine = queue.withLock { pending() }.filterValues { it.userId == user || it.userId == LEGACY }
+        if (mine.isEmpty()) return@withLock sent
+        val familyId = (store.familyId() as? MfpResult.Success)?.value ?: return@withLock sent
         for ((id, entry) in mine) {
+            if (finishedAt(entry.body)?.let { superseded(id, it) } == true) { leave(id, entry.body); continue }
             when (val r = store.send(NAME, withFamily(familyId, entry.body), key = id)) {
-                is MfpResult.Success -> { left.remove(id); sent++ }
+                is MfpResult.Success -> { leave(id, entry.body); sent += id }
                 // Kept for the next try; without network the others would fail the same way.
-                is MfpResult.Failure -> if (r.error is MfpError.Network) break else if (!retryable(r.error)) left.remove(id)
+                is MfpResult.Failure -> if (r.error is MfpError.Network) break else if (!retryable(r.error)) leave(id, entry.body)
             }
         }
-        persist(left)
         sent
     }
 
-    private suspend fun waiting(id: String, body: JsonObject): MfpResult<SaveReceipt> {
-        val user = currentUser() ?: return MfpResult.Failure(MfpError.Unauthorized)
-        mutex.withLock { persist(pending() + (id to Pending(user, body))) }
-        return MfpResult.Success(SaveReceipt(synced = false))
+    /** Takes this copy out of the queue; a newer one of the same session, saved meanwhile, stays. */
+    private suspend fun leave(id: String, body: JsonObject) = queue.withLock {
+        val all = pending()
+        if (all[id]?.body == body) persist(all - id)
     }
+
+    private fun finishedAt(body: JsonObject): Instant? =
+        (body["finishedAt"] as? JsonPrimitive)?.contentOrNull?.let { runCatching { Instant.parse(it) }.getOrNull() }
 
     private suspend fun pending(): Map<String, Pending> {
         val text = cache.get(KEY) ?: return emptyMap()

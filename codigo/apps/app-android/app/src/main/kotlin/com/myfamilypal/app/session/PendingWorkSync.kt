@@ -1,7 +1,7 @@
 package com.myfamilypal.app.session
 
 import com.myfamilypal.core.networking.ConnectivityMonitor
-import com.myfamilypal.feature.workouts.domain.session.SessionArchive
+import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
@@ -13,16 +13,16 @@ import kotlinx.coroutines.launch
  * app does with `syncPending`. Each send is idempotent (the session id is the key), so an extra call costs nothing.
  */
 class PendingWorkSync(
-    private val archive: SessionArchive,
+    private val sessions: SessionUseCases,
     connectivity: ConnectivityMonitor,
     private val scope: CoroutineScope,
 ) {
     init {
-        scope.launch { connectivity.online.drop(1).filter { it }.collect { archive.flush() } }
+        scope.launch { connectivity.online.drop(1).filter { it }.collect { sessions.flush() } }
     }
 
     /** The app came to the front, or an account signed in. */
     fun poke() {
-        scope.launch { runCatching { archive.flush() } }
+        scope.launch { runCatching { sessions.flush() } }
     }
 }

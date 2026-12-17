@@ -589,10 +589,11 @@ fun MfpMealCard(
  * Filter or choice chip (mfp-chip): 40 dp pill (48 dp target), 1.5 dp border; selected in the secondary pair with a
  * check and bold text. Disabled is dashed on `bg-subtle`. [check] false marks the selection by the fill only (the
  * Alimentação filters, `.mfp-nutri-chips .mfp-chip__check { display: none }`); [avatar] is the 22 dp avatar of a member
- * chip, which shows no check either.
+ * chip, which shows no check either. Named apart from [MfpChip] (Saúde, MfpHealth.kt): as an overload it took over the
+ * calls of the other modules, with other measures, without any change in them.
  */
 @Composable
-fun MfpChip(
+fun MfpFilterChip(
     text: String,
     selected: Boolean,
     onClick: () -> Unit,

@@ -84,6 +84,9 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     discard: async (s: ActiveSession) => end(s, await session.discardSession(s)),
 
+    /** Saved or discarded in this visit: the answer of a change still on its way must not bring it back to the screen. */
+    hasEnded: (s: ActiveSession): boolean => ended.has(s.sessionId),
+
     /** Name of a workout of the library (the conflict dialog of RF-SAU-EXECUCAO-001 C04); null when unknown. */
     async workoutName(workoutId: string): Promise<string | null> {
       try {

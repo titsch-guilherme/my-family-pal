@@ -37,7 +37,7 @@ import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
-import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpIconButton
@@ -235,7 +235,7 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
     val day = stringResource(R.string.menu_day)
     // The chip keeps a 48 dp touch target around its 40 dp pill, so the rows need no extra gap (8 dp between pills).
     FlowRow(Modifier.fillMaxWidth().trimVertical(4.dp).semantics { contentDescription = day; selectableGroup() }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true, check = false) }
+        MenuRules.weekDays(s.weekStart).forEach { d -> MfpFilterChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true, check = false) }
     }
     if (s.past) {
         // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting

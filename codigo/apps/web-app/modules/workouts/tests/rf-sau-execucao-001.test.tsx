@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-001 Iniciar sessão guiada, on the web-app over the fake gateways.
-import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { click, heading, open, sessionOf } from './session-helpers.ts';
+import { click, heading, held, open, sessionOf, settle } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -46,6 +46,28 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     await click('Descartar e começar outra');
     await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-legs-1'));
     expect(fake.state.session.discarded).toEqual(['s-serie']);
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C04 Já há uma sessão em andamento, com uma série ainda a caminho do serviço', async () => {
+    const service = held();
+    let starts = 0;
+    const fake = await open('/workouts/session?state=serie&workout=w-legs-1', {
+      edit: (f) => {
+        service.edit(f);
+        const session = f.session as { startSession: typeof f.session.startSession };
+        // The new session does not start, so only a late answer could put one on the screen.
+        session.startSession = async () => (starts++, new Promise<never>(() => {}));
+      },
+    });
+    const workout = sessionOf(fake).workoutName!;
+    // Behind the dialog: the change the screen made before the person chose.
+    fireEvent.click(await screen.findByRole('button', { name: 'Registrar série', hidden: true }));
+    await click('Descartar e começar outra');
+    await waitFor(() => expect(starts).toBe(1));
+    service.release();
+    await settle();
+    await settle();
+    expect(screen.queryByText(workout)).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano, depois de uma falha', async () => {
