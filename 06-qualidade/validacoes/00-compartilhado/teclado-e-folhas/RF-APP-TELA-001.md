@@ -47,11 +47,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Campo no fim do formulário | and, ios |  |  |  |  |  |
-| C02 Ação principal com o teclado aberto | and, ios |  |  |  |  |  |
-| C03 Série do treino durante o descanso | and, ios |  |  |  |  |  |
-| C04 Passar para o próximo campo | and, ios |  |  |  |  |  |
-| C05 Fonte grande e tela baixa | and, ios |  |  |  |  |  |
+| C01 Campo no fim do formulário | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Campo no fim do formulário | ios |  |  |  |  |  |
+| C02 Ação principal com o teclado aberto | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Ação principal com o teclado aberto | ios |  |  |  |  |  |
+| C03 Série do treino durante o descanso | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Série do treino durante o descanso | ios |  |  |  |  |  |
+| C04 Passar para o próximo campo | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Passar para o próximo campo | ios |  |  |  |  |  |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpKeyboardTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Fonte grande e tela baixa | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfAppTela001Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Fonte grande e tela baixa | ios |  |  |  |  |  |
 | C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
@@ -66,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: `check-keyboard.mjs` 16 de 16, com o treino em 360 × 640, 320 × 568 e 375 × 553 (revisão do PR) |
+| E3 | 2026-12-17 | `9d362eddc` | Local macOS: JVM, Gradle (Robolectric e Compose) | passou | PR titsch-guilherme/my-family-pal#265; Android: `MfpKeyboardTest`, `MfpSheetTest` e `RfAppTela001Test` |
 
 ## 3. RNF verificados junto
 
@@ -91,3 +98,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 Nenhum.
 
 - O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.
+- Android: o teclado do teste na JVM é o `SimulatedKeyboard`, que entrega ao app o mesmo recuo (`ime`) do teclado do sistema. A conferência com o teclado de verdade fica para o ambiente `dev`.

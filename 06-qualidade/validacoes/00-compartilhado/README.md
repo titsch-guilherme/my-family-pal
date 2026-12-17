@@ -28,19 +28,19 @@ Registros: 18 de 18 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-APP-NAV-001 | Destinos principais e ordem padrão | automatizado | 12/12 | E5 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-001.md](navegacao-principal/RF-APP-NAV-001.md) |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado | 16/16 | E5 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado | 16/16 | E6 2026-12-17 `9d362ed` Local macOS: JVM, Gradle (Robolectric e Compose): passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | automatizado | 12/12 | E5 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-003.md](navegacao-principal/RF-APP-NAV-003.md) |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento | 13/13 | E6 2026-12-17 `3b5b194` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento | 13/13 | E7 2026-12-17 `9d362ed` Local macOS: JVM, Gradle (Robolectric e Compose): passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | automatizado | 16/16 | E5 2026-12-17 `3b5b194` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-005.md](navegacao-principal/RF-APP-NAV-005.md) |
 | RF-APP-NAV-006 | Selo de atenção num destino | automatizado | 14/14 | E5 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-006.md](navegacao-principal/RF-APP-NAV-006.md) |
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado | 27/27 | E5 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | automatizado | 6/6 | E3 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-008.md](navegacao-principal/RF-APP-NAV-008.md) |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado | 10/10 | E4 2026-12-17 `b802ca6` Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS): passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado | 27/27 | E5 2026-12-17 `3b5b194` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado | 27/27 | E6 2026-12-17 `9d362ed` Local macOS: JVM, Gradle (Robolectric e Compose): passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
 
 ### `teclado-e-folhas`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 5/10 | E2 2026-12-17 `f9d5452` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
-| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 9/16 | E2 2026-12-17 `f9d5452` Local macOS: Vitest e Chromium: passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
+| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 11/16 | E3 2026-12-17 `9d362ed` Local macOS: JVM, Gradle (Robolectric e Compose): passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
+| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 16/23 | E3 2026-12-17 `9d362ed` Local macOS: JVM, Gradle (Robolectric e Compose): passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |

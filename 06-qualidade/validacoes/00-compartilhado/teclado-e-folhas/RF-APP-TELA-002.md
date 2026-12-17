@@ -50,13 +50,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Arrastar para fechar | and, ios |  |  |  |  |  |
-| C02 Desistir de arrastar | and, ios |  |  |  |  |  |
-| C03 Folha com conteúdo rolado | and, ios |  |  |  |  |  |
-| C04 Campo dentro da folha | and, ios |  |  |  |  |  |
-| C05 Enviando | and, ios |  |  |  |  |  |
-| C06 Alteração não salva | and, ios |  |  |  |  |  |
-| C07 Fechar sem arrastar | and, ios |  |  |  |  |  |
+| C01 Arrastar para fechar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Arrastar para fechar | ios |  |  |  |  |  |
+| C02 Desistir de arrastar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Desistir de arrastar | ios |  |  |  |  |  |
+| C03 Folha com conteúdo rolado | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Folha com conteúdo rolado | ios |  |  |  |  |  |
+| C04 Campo dentro da folha | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Campo dentro da folha | ios |  |  |  |  |  |
+| C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Enviando | ios |  |  |  |  |  |
+| C06 Alteração não salva | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Alteração não salva | ios |  |  |  |  |  |
+| C07 Fechar sem arrastar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Fechar sem arrastar | ios |  |  |  |  |  |
 | C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
@@ -75,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
+| E3 | 2026-12-17 | `9d362eddc` | Local macOS: JVM, Gradle (Robolectric e Compose) | passou | PR titsch-guilherme/my-family-pal#265; Android: `MfpKeyboardTest`, `MfpSheetTest` e `RfAppTela001Test` |
 
 ## 3. RNF verificados junto
 
