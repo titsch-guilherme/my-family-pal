@@ -68,8 +68,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Recordes em destaque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Séries não feitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C05 Ir ao resumo e voltar |  |  |  |  |  |  |
-| C06 Corrigir uma série no resumo |  |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C05 Ir ao resumo e voltar | web |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | ios |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | and |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C06 Corrigir uma série no resumo | web |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | and |  |  |  |  |  |
 
 ## 2. Execuções
 
