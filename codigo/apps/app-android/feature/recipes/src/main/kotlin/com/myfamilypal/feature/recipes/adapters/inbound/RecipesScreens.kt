@@ -41,7 +41,7 @@ import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpCard
-import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFab
@@ -132,12 +132,12 @@ private fun ListBody(
         // Each chip keeps a 48 dp touch target around its 40 dp pill, which already makes the prototype's 8 dp row gap.
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true)
+        MfpFilterChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true)
         CHIPS.forEach { g ->
             val f = RecipesListViewModel.Filter.Group(g)
-            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
+            MfpFilterChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
         }
-        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
+        MfpFilterChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
     }
     when (s.results) {
         Load.Loading -> RecipesLoading()

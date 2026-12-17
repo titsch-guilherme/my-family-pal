@@ -4,14 +4,15 @@
 # Navegue até a tela descrita em `como_chegar` no roteiro e rode, na raiz do repositório:
 #   06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-dispositivo.sh <modulo> <and|ios> <id-do-roteiro> [--video <segundos>]
 # Com --video, a gravação começa na hora e dura <segundos>: faça o fluxo enquanto grava.
-# A imagem/vídeo vai para <modulo>/_local/midia/ e entra no manifesto capturas.json (tela, estado, RFs do roteiro).
-# MFP_DADOS descreve os dados usados (padrão: app com adaptadores simulados). MFP_PYTHON escolhe o Python (3.9+).
+# A imagem/vídeo vai para a pasta de imagens (DEC-602) e entra no manifesto capturas.json (tela, estado, RFs do roteiro).
+# MFP_DADOS descreve os dados usados (padrão: app com adaptadores simulados). MFP_PYTHON escolhe o Python (3.12+; padrão: python3.14, se existir).
 set -euo pipefail
 MOD="${1:?módulo}"; PLAT="${2:?and ou ios}"; ID="${3:?id do roteiro}"; shift 3
 VIDEO=0
 if [[ "${1:-}" == "--video" ]]; then VIDEO="${2:?segundos}"; fi
 RAIZ="$(git rev-parse --show-toplevel)"
-PY="${MFP_PYTHON:-python3}"
+# auditoria_dev.py needs Python 3.12+; the python3 of macOS is 3.9.
+PY="${MFP_PYTHON:-$(command -v python3.14 || echo python3)}"
 FERR="$RAIZ/06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py"
 PASTA="$(ls -d "$RAIZ"/06-qualidade/auditorias-de-desenvolvimento/*"$MOD"* | head -1)"
 ROT="$PASTA/roteiro-de-captura.json"
