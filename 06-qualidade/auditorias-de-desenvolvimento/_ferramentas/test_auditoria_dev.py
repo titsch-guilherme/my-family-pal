@@ -361,10 +361,21 @@ class ProvaE2ETest(unittest.TestCase):
         self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android", mudou=antes_do_deploy), "")
         self.assertIn("sem o SHA publicado", self.falta([(self.TITULO, "passou")], publicado=""))
 
+    def test_a_deploy_run_with_the_deploy_job_skipped_is_not_what_dev_serves(self):
+        """Review of PR 290: a run with every job skipped also ends `success`."""
+        novo, velho = "a" * 40, "b" * 40
+        def gh(cmd, **kw):
+            a = cmd[1:]
+            saida = (f"2 {novo}\n1 {velho}" if a[:2] == ["run", "list"] else
+                     "skipped" if a[:3] == ["run", "view", "2"] else "success" if a[:3] == ["run", "view", "1"] else "")
+            return mock.Mock(stdout=saida, returncode=0)
+        with mock.patch.object(ad.subprocess, "run", side_effect=gh):
+            self.assertEqual(ad.sha_em_dev(), velho)
+
     def test_a_landing_case_ages_with_the_landing(self):
         """Review of PR 289, finding 4."""
         with mock.patch.object(ad, "ler_json", return_value={}):
-            self.assertEqual(ad.pastas_do_rf("06-landing-page", "RF-LAND-X-001", "x", "web", ["landing-page"]), (["codigo/apps/landing-page"], []))
+            self.assertEqual(ad.pastas_do_rf("06-landing-page", "RF-LAND-X-001", "x", "web", ["landing-page"]), (["codigo/apps/landing-page", "codigo/pacotes/ui-web"], []))
             self.assertEqual(ad.pastas_do_rf("01-x", RF_A, "x", "web", ["web-app", "landing-page"])[0], ad.RAIZ_PLAT["web"])
 
     def test_a_journey_without_file_is_named(self):
