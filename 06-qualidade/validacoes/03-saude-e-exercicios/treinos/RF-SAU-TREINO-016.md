@@ -63,10 +63,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Copiar para um dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-016.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Cópia independente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Cópia independente | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino016Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Cópia independente | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-016.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Cópia independente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-016.test.tsx` | Local (Vitest) | E5 | passou |
 | C04 Sem permissão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Sem permissão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino016Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Sem permissão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-016.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Sem permissão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-016.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Copiar para outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Copiar para um dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Cópia independente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino016Tests.swift` | Local (swift test, macOS) | E3 | passou |
