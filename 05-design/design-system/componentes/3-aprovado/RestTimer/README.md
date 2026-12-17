@@ -3,7 +3,7 @@ id: DS-COMP-RESTTIMER
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-16
 aprovado_em: 2026-12-10
 ---
 
@@ -11,7 +11,7 @@ aprovado_em: 2026-12-10
 
 Painel de **descanso** entre séries (`RF-SAU-EXECUCAO-004`, `RN-SAU-EXECUCAO-005`): começa sozinho ao registrar a série, conta para baixo, aceita ±15 s e some com "Pular descanso" (botão da ActionDock). Ancorado acima da ActionDock, sem bloquear a tabela de séries. **Rascunho.**
 
-Prévia: [`preview.html`](preview.html). Classes `mfp-rest-timer` (`--done`), `__adjust`, `__center`, `__label`, `__time`, `__next`, `__track`, `__fill` (fração restante em `--mfp-rest-value`).
+Prévia: [`preview.html`](preview.html). Classes `mfp-rest-timer` (`--done`, `--paused`), `__adjust`, `__center`, `__label`, `__time`, `__next`, `__track`, `__actions`, `__action`, `__fill` (fração restante em `--mfp-rest-value`).
 
 ## Anatomia
 
@@ -33,6 +33,8 @@ Cor escolhida de propósito: o descanso é uma pausa, então usa `bg-brand`/`tex
 | Contando | Tempo restante e próxima série |
 | Ajustado | ±15 s, entre 0 e 10 min; botões com 48 px de altura |
 | Acabou | `--done` (sálvia clara), vibração e som do aparelho; aviso local se o app estiver em segundo plano (`SAU-P-20`) |
+| Em pausa (proposto, FB-EXE-02) | "Descanso em pausa", tempo parado e mais claro, "Retomar" no lugar de "Pausar"; sem som nem aviso |
+| Depois de ajustar (proposto, FB-EXE-15) | Ação "Usar {tempo} sempre" ao lado de "Pausar"; não aparece em superset |
 | Superset | Só aparece depois do último exercício do grupo |
 | Movimento reduzido | Contagem sem animação do trilho |
 

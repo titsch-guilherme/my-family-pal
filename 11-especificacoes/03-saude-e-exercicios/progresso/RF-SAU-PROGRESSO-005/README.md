@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-005
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-PROGRESSO-005 — Registrar medida sem objetivo

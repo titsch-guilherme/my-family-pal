@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-008-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 193f7c3913fe072e
-atualizado: 2026-12-12
+base: c41c1f0584d65274
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXECUCAO-008 · servico-saude — Salvar ou descartar a sessão e atualizar o treino
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 5 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -52,9 +52,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até "Concluir treino". |
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série) valem **só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". Em treino livre, a opção é "Salvar como treino novo". |
-| `RN-SAU-EXECUCAO-008` | **Resumo:** duração, volume, séries, recordes da sessão (`RN-SAU-EXERCICIO-007`) e **mapa muscular**: grupos primários dos exercícios com ao menos uma série feita em tom forte, secundários em tom claro; exercícios sem grupo muscular não aparecem no mapa. "Concluir treino" com séries por fazer pede confirmação ("Concluir com {feitas} de {total} séries?"). Sessão sem nenhuma série feita não pode ser salva, só descartada. Descartar tem confirmação simples. Salvar faz o plano avançar (`RN-SAU-TREINO-010`). |
+| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até a pessoa chegar ao resumo para salvar, **sem contar o tempo em pausa** (`RN-SAU-EXECUCAO-014`). Salva ou descartada, a sessão sai da navegação: "voltar" não a reabre (`RN-APP-NAV-011`; FB-EXE-18). |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar; mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". |
+| `RN-SAU-EXECUCAO-008` | **Resumo:** duração, volume, séries, recordes da sessão (`RN-SAU-EXERCICIO-007`) e **mapa muscular**: grupos primários dos exercícios com ao menos uma série feita em tom forte, secundários em tom claro; exercícios sem grupo muscular não aparecem no mapa. O resumo é a **última página da execução**, depois do último exercício (DEC-560): chega-se a ela por "Concluir treino", no rodapé do último exercício, deslizando ou tocando no último segmento da barra; ao registrar a última série do treino, o app vai para ela sozinho. Não há mais "Concluir treino" no topo. Com séries por fazer, a página avisa "{feitas} de {total} séries feitas" e o botão "Salvar treino" pede confirmação ("Concluir com {feitas} de {total} séries?"). Enquanto não salvar, a pessoa volta a qualquer exercício. Sessão sem nenhuma série feita não pode ser salva, só descartada. Descartar tem confirmação simples. Salvar faz o plano avançar (`RN-SAU-TREINO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -72,6 +72,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Atualizar as cargas alvo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-008.test.ts` |
 | C04 Descartar | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-008.test.ts` |
 | C05 Sem séries | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-008.test.ts` |
+| C06 Voltar depois de salvar | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-008.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-008] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-008 codigo/` achar todos.
 
@@ -93,9 +94,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Descartar` | `7b1d6d1b019d44b2` |
 | Cenário | `Salvar` | `9a70d4e952fd73c6` |
 | Cenário | `Sem séries` | `981969d85e25462b` |
-| RN | `RN-SAU-EXECUCAO-001` | `91910af996fba49c` |
-| RN | `RN-SAU-EXECUCAO-006` | `2e982da600ef8ba7` |
-| RN | `RN-SAU-EXECUCAO-008` | `977504f883c7a810` |
+| Cenário | `Voltar depois de salvar` | `ad94cc11296ee777` |
+| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
+| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `55a1f0952935f458` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
@@ -117,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Voltar depois de salvar` (novo); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589) |

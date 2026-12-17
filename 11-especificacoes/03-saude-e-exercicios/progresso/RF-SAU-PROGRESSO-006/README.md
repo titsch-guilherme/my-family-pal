@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-006
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta
