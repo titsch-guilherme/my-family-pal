@@ -29,13 +29,17 @@ describe('HTTP household', () => {
     expect(await names(household)).toEqual(['Guilherme', 'Theo']);
   });
 
-  it('keeps the last family without a connection, and not when the service refuses', async () => {
+  it('keeps the last family while the service cannot answer, and not when it refuses', async () => {
     const { state, household } = family();
     await household.getHousehold();
-    state.failure = new HttpError({ kind: 'network', correlationId: 'c' });
+    const failure = (init: { kind: 'network' } | { kind: 'http'; status: number }) => (state.failure = new HttpError({ ...init, correlationId: 'c' }));
+    failure({ kind: 'network' });
     expect(await names(household)).toEqual(['Guilherme']);
-    state.failure = new HttpError({ kind: 'http', status: 403, correlationId: 'c' });
-    await expect(household.getHousehold()).rejects.toBe(state.failure);
+    for (const status of [429, 500, 503]) {
+      failure({ kind: 'http', status });
+      expect(await names(household)).toEqual(['Guilherme']);
+    }
+    for (const status of [401, 403]) await expect((failure({ kind: 'http', status }), household.getHousehold())).rejects.toBe(state.failure);
   });
 
   it('reads the family id once', async () => {
