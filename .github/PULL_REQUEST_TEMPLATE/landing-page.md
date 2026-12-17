@@ -15,7 +15,7 @@
 ## Definition of Done
 
 **Código e build**
-- [ ] `pnpm --filter @mfp/landing-page typecheck test lint build` verde localmente (inclui pré-renderização); `ci-landing-page` verde
+- [ ] `pnpm --filter @mfp/landing-page run "/^(typecheck|test|lint|build)$/"` verde localmente (inclui pré-renderização); `ci-landing-page` verde
 - [ ] HTML pré-renderizado por rota, metadados e sitemap corretos; `noindex` fora de `prod` (RNF-LANDING-SEO-001)
 - [ ] Desempenho e orçamento de JS inicial mantidos (RNF-LANDING-DESEMP-002)
 
