@@ -36,7 +36,7 @@ export const EXERCISES: Readonly<Record<string, Meta>> = {
   'barbell-bent-over-row': meta('barbell-bent-over-row', { best: { loadKg: 45, oneRmKg: 58, reps: 12 } }),
   'one-arm-dumbbell-row': meta('one-arm-dumbbell-row', { best: { loadKg: 28, oneRmKg: 36, reps: 12 } }),
   // RF-SAU-EXECUCAO-002 C01 and -007 C04: dumbbells in pairs, load per dumbbell.
-  'dumbbell-pullover': meta('dumbbell-pullover', { lastNote: 'banco no furo 3; segurar 1 s embaixo.', oneRm: { kg: 19.5, fromLastSession: true }, best: { loadKg: 14, oneRmKg: 19.6, reps: 12 } }),
+  'dumbbell-pullover': meta('dumbbell-pullover', { oneRm: { kg: 19.5, fromLastSession: true }, best: { loadKg: 14, oneRmKg: 19.6, reps: 12 } }),
   'lat-pulldown': meta('lat-pulldown', { best: { loadKg: 60, oneRmKg: 80, reps: 12 } }),
   'seated-cable-row': meta('seated-cable-row', { best: { loadKg: 55, oneRmKg: 70, reps: 12 } }),
   'barbell-curl': meta('barbell-curl', { oneRm: { kg: 33, fromLastSession: true }, best: { loadKg: 27.5, oneRmKg: 36, reps: 12 } }),
@@ -164,9 +164,6 @@ function pullInProgress(variant: string): ActiveSession {
     list[5] = { ...list[5]!, sets: [done({ reps: 12, loadKg: 25 }, 2), { reps: 10, loadKg: 25 }, { reps: 10, loadKg: 25 }] };
     list[6] = { ...list[6]!, sets: [done({ reps: 12, loadKg: 22.5 }, 1), { reps: 12, loadKg: 22.5 }, { reps: 12, loadKg: 22.5 }] };
     current = 5;
-  } else if (variant === 'sugestaoCarga') {
-    const { lastNote: _note, ...pullover } = list[3]!;
-    list[3] = pullover;
   } else if (variant in RESTING || AFTER_FIRST_SET.includes(variant)) {
     list[3] = { ...list[3]!, sets: [done({ reps: 14, loadKg: 14 }, 0), { reps: 12, loadKg: 14 }, { reps: 12, loadKg: 14 }] };
     rest = RESTING[variant] ?? null;
@@ -348,6 +345,10 @@ export const sessionsAt = (loadKg: number, ...sessions: ReadonlyArray<ReadonlyAr
     volumeKg: reps.reduce((n, r) => n + r * loadKg * 2, 0),
   }));
 
+/** Note left on the pullover in the last session ("Nota da última vez"); the state sugestaoCarga has none. */
+const PULLOVER_NOTE = 'banco no furo 3; segurar 1 s embaixo.';
+const noted = ([last, ...older]: ReadonlyArray<ExerciseHistoryItem>): ReadonlyArray<ExerciseHistoryItem> => [{ ...last!, note: PULLOVER_NOTE }, ...older];
+
 /** `summary`: seed for ResumoTreino (by default, when the page is the summary). */
 export const createFakeSessionState = (variant: string | null = null, summary = onSummaryPage()): FakeSessionState => ({
   variant,
@@ -356,7 +357,7 @@ export const createFakeSessionState = (variant: string | null = null, summary = 
   drafts: [],
   finished: [],
   discarded: [],
-  history: new Map(variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : sessionsAt(14, [12, 12, 12, 10], [12, 12, 12])]] : []),
+  history: new Map(variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : noted(sessionsAt(14, [12, 12, 12, 10], [12, 12, 12]))]] : []),
   offline: variant === 'semRede',
 });
 
@@ -476,6 +477,7 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
           sets: s,
           estimatedOneRepMaxKg: last ? estimatedOneRepMax(14, 12) : oneRm,
           volumeKg: s.reduce((n, x) => n + x.loadKg * x.reps * 2, 0),
+          ...(last ? { note: PULLOVER_NOTE } : {}),
         };
       }).reverse();
     },

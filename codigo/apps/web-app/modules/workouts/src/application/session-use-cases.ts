@@ -5,7 +5,7 @@
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
-import { suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
+import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
 import type { Member } from '../domain/workouts.ts';
 import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
@@ -142,21 +142,31 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     /**
-     * RF-SAU-EXECUCAO-012: raise, keep or lower the load, from the last sessions; none for a dependent
-     * (RN-SAU-EXECUCAO-015), without load, or when the history cannot be read.
+     * What the last sessions of the exercise tell the one in progress; nothing when the history cannot be read.
+     * - `note`: "Nota da última vez" (RF-SAU-EXECUCAO-006 C01).
+     * - `suggestion`: raise, keep or lower the load (RF-SAU-EXECUCAO-012); none for a dependent (RN-SAU-EXECUCAO-015)
+     *   or without load.
      */
-    async loadSuggestion(member: Member, ex: SessionExercise, call?: Call): Promise<LoadSuggestion | null> {
-      if (member.kind === 'dependent' || !weighted(ex)) return null;
+    async lastTime(member: Member, ex: SessionExercise, call?: Call): Promise<LastTime> {
       try {
-        return suggestLoad(await session.exerciseHistory(member.memberId, ex.exerciseId, call), ex.sets.map((x) => x.reps), ex.equipment);
+        const history = await session.exerciseHistory(member.memberId, ex.exerciseId, call);
+        return {
+          note: lastNoteOf(history),
+          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment),
+        };
       } catch {
-        return null;
+        return { note: null, suggestion: null };
       }
     },
 
     exerciseHistory: (memberId: string, exerciseId: string, call?: Call) => session.exerciseHistory(memberId, exerciseId, call),
     exerciseChoices: (memberId: string, exerciseId: string | null, text: string, call?: Call) => session.exerciseChoices(memberId, exerciseId, text, call),
   };
+}
+
+export interface LastTime {
+  readonly note: string | null;
+  readonly suggestion: LoadSuggestion | null;
 }
 
 export type SessionUseCases = ReturnType<typeof createSessionUseCases>;

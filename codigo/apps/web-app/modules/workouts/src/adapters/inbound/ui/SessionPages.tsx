@@ -49,6 +49,7 @@ import {
   type SessionExercise,
   type SessionSet,
 } from '../../../domain/session.ts';
+import type { LastTime } from '../../../application/session-use-cases.ts';
 import type { LoadSuggestion } from '../../../domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../../../domain/session-pause.ts';
 import { MAX_REST_SECONDS, adjustRest, keepRest, restToKeep, setExerciseRest } from '../../../domain/session-rest.ts';
@@ -455,18 +456,20 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   };
   const swipe = useSwipe(previous, following);
 
-  /* suggestion of load (RF-SAU-EXECUCAO-012): before the first set of the exercise, never changing the load by itself */
-  const [suggestions, setSuggestions] = useState<Readonly<Record<string, LoadSuggestion | null>>>({});
-  const asked = started && ex && doneSets(ex) === 0 && !ex.skipped ? ex : null;
-  const askedId = asked?.exerciseId;
+  /* the last sessions of the exercise: its note (RF-SAU-EXECUCAO-006 C01) and the suggestion of load (RF-SAU-EXECUCAO-012),
+     shown before the first set and never changing the load by itself */
+  const [lastTimes, setLastTimes] = useState<Readonly<Record<string, LastTime>>>({});
+  const exerciseId = ex?.exerciseId;
   useEffect(() => {
-    if (!asked || !askedId || suggestions[askedId] !== undefined) return undefined;
+    if (!ex || !exerciseId || lastTimes[exerciseId]) return undefined;
     const controller = new AbortController();
-    void uc.loadSuggestion(member, asked, { signal: controller.signal }).then((x) => !controller.signal.aborted && setSuggestions((all) => ({ ...all, [askedId]: x })));
+    void uc.lastTime(member, ex, { signal: controller.signal }).then((x) => !controller.signal.aborted && setLastTimes((all) => ({ ...all, [exerciseId]: x })));
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uc, member, askedId]);
-  const suggestion = askedId ? suggestions[askedId] : null;
+  }, [uc, member, exerciseId]);
+  const lastTime = exerciseId ? lastTimes[exerciseId] : undefined;
+  const asked = started && ex && doneSets(ex) === 0 && !ex.skipped ? ex : null;
+  const suggestion = asked ? lastTime?.suggestion : null;
   const usable = !!asked && !!suggestion && asked.sets.some((x) => x.loadKg !== suggestion.loadKg);
   const tip = suggestion && (usable || suggestion.kind === 'keep') ? suggestion : null;
 
@@ -597,9 +600,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   ) : null}
                 </div>
                 {tip ? <LoadTip suggestion={tip} {...(usable ? { onUse: () => { clearDrafts(index); void change((x) => applyLoad(x, index, tip.loadKg)); } } : {})} /> : null}
-                {ex.lastNote && !leads ? (
+                {lastTime?.note && !leads ? (
                   <p className="mfp-sx-note">
-                    <strong>{t.session.lastNote(ex.lastNote).slice(0, -ex.lastNote.length).trimEnd()}</strong> {ex.lastNote}
+                    <strong>{t.session.lastNote(lastTime.note).slice(0, -lastTime.note.length).trimEnd()}</strong> {lastTime.note}
                   </p>
                 ) : null}
                 {ex.note ? <p className="mfp-sx-note">{t.health.noteRef(ex.note)}</p> : null}

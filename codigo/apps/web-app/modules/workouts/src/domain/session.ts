@@ -42,8 +42,6 @@ export interface SessionExercise {
   readonly setsChanged?: boolean;
   /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004). */
   readonly restChanged?: boolean;
-  /** Note of the last session of this exercise ("Nota da última vez", RF-SAU-EXECUCAO-006). */
-  readonly lastNote?: string | null;
   /** Estimated 1RM shown under the name: the current estimate, or the one of the last session. */
   readonly oneRm?: { readonly kg: number; readonly fromLastSession: boolean } | null;
   readonly best?: PreviousBest;
