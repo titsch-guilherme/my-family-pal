@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-014
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 94eaef4c6a77c590
-atualizado: 2026-12-14
+base: 9ec616053818a5e0
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-CONVITE-014 · servico-identidade-familia — Convite de vínculo de conta Google a perfil de dependente
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-001` | `da77a896575af413` |
 | RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` |
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` |
-| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` |
+| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` |
 <!-- gerado:fim -->
 
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-CONVITE-001` (33d4f34c→da77a896) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` (7ce05833→7e416898) |

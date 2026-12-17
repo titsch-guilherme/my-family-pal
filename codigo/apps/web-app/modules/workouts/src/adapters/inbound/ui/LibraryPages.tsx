@@ -2,7 +2,7 @@
 // exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
 // family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
 
-import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Banner, Checkbox, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -35,7 +35,7 @@ function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
   const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
-  const add = params.get('add') ?? (proto && ['lista', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
     day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
@@ -77,7 +77,7 @@ export function LibraryPage() {
   const typed = useProtoTyped();
   const text = params.get('q') ?? typed;
   const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
-  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'ingles' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
   // The exercises chosen so far, kept while the search changes: a choice does not depend on what the list shows now.
   const [pickedOnes, setPickedOnes] = useState<ReadonlyArray<ExerciseSummary>>([]);
   const [swapPick, setSwapPick] = useState<string | null>(null);
@@ -249,8 +249,8 @@ export function LibraryPage() {
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
-                  {ctx.swap ? <input className="bl-check" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
-                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
+                  {ctx.swap ? <Checkbox className="bl-check bl-radio" label="" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
+                  {ctx.add ? <Checkbox className="bl-check" label="" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
                 </span>
               </div>
             </li>
@@ -448,6 +448,17 @@ function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
   return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
 }
 
+/**
+ * Opened from the session, "back" returns to it: `?back=session`, or `session:<workoutId>:<n>` from a workout still not
+ * started, which is not saved anywhere and opens again by its address (RF-SAU-EXECUCAO-001 C05).
+ */
+function useSessionBack(): { readonly back: string; readonly params: Record<string, string> } | null {
+  const back = useSearchParams()[0].get('back');
+  const [from, workout, exercise] = (back ?? '').split(':');
+  if (back === null || from !== 'session') return null;
+  return { back, params: workout && exercise ? { workout, exercise } : {} };
+}
+
 const heroLabel = () => t.exercises.illustrationLabel;
 
 /** Detalhe do exercício (RF-SAU-EXERCICIO-002): illustration, facts, muscles, steps, the disclaimer and the last time. */
@@ -461,6 +472,8 @@ export function ExerciseDetailPage() {
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
   // moment instead of shown (E2E journey 05 against dev, 2026-12-14: the exercise just created opened with an error).
   const created = (useLocation().state as { created?: boolean } | null)?.created === true;
+  // Opened from the name of the exercise in the session: "back" returns to it (RF-SAU-EXECUCAO-005 C08).
+  const toSession = useSessionBack();
   const exercise = useQuery({
     queryKey: keys.exercise(exerciseId),
     queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }),
@@ -491,7 +504,7 @@ export function ExerciseDetailPage() {
         <WorkoutsTopBar
           overline={t.health.overlineWorkouts}
           title={<span id="ex-title">{x.name}</span>}
-          back={withParams(LIB, { ...keep, ...contextParams(ctx) })}
+          back={toSession ? withParams(`${ROOT}/session`, { ...keep, ...toSession.params }) : withParams(LIB, { ...keep, ...contextParams(ctx) })}
           actions={
             family ? (
               <Link to={withParams(`${LIB}/new`, { ...keep, edit: x.exerciseId })} className={iconButtonClass()} aria-label={t.exercises.editTitle}>
@@ -549,7 +562,7 @@ export function ExerciseDetailPage() {
                   {t.exercises.estimated1rm(kg(Math.round(last.estimatedOneRepMaxKg * 2) / 2))}
                 </p>
               ) : null}
-              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, keep)}>
+              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, { ...keep, ...(toSession ? { back: toSession.back } : {}) })}>
                 {t.exercises.viewHistoryRecords}
               </Link>
             </section>
@@ -591,6 +604,7 @@ const metricValue = (h: ExerciseHistoryItem, m: Metric): number | null =>
 
 /** Histórico do exercício (RF-SAU-EXERCICIO-005) e recordes (-006), of any member the viewer may see. */
 export function ExerciseHistoryPage() {
+  const toSession = useSessionBack();
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
@@ -609,7 +623,7 @@ export function ExerciseHistoryPage() {
       centered
       gap={4}
       aria-labelledby="hi-title"
-      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, keep)} />}
+      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, { ...keep, ...(toSession ? { back: toSession.back } : {}) })} />}
     >
       {history.length ? (
         <>

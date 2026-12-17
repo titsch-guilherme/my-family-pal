@@ -287,9 +287,10 @@ onFlowComplete:
     element: "Personalizar navegação"
     direction: DOWN
 - tapOn: "Personalizar navegação"
-- extendedWaitUntil:
-    visible: "Restaurar padrão"
-    timeout: 15000
+# O botão fica no fim da tela, depois dos atalhos do Início (protótipo NavegacaoPrincipal, estado personalizar).
+- scrollUntilVisible:
+    element: "Restaurar padrão"
+    direction: DOWN
 - tapOn: "Restaurar padrão"
 - takeScreenshot: ${PLAT}-e2e-00-restaurar
 - extendedWaitUntil:
@@ -302,6 +303,9 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Restaurar a ordem padrão\\?"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Sempre em primeiro"
+    direction: UP
 - assertVisible:
     text: "Saúde"
     above: "Família"

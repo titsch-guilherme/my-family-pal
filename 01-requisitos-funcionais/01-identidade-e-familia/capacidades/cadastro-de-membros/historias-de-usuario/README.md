@@ -47,7 +47,7 @@ Cenário: Dependente sem permissão
 |---|---|---|---|---|
 | C01 Adicionar dependente | id-fam | web | and, ios, web | and, ios, web |
 | C02 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | and, web | and, ios, web | and, ios, web |
-| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | id-fam | and, web | — | and, ios, web |
+| C03 Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015) | id-fam, ios | and, web | — | and, ios, web |
 | C04 Dependente sem permissão | id-fam | and, web | — | — |
 
 ### RF-IDF-MEMBRO-002 — Perfil do dependente
@@ -136,8 +136,8 @@ Cenário: Conta vinculada
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Perfil sem conta | — | and | and, ios | and, ios |
-| C02 Vínculo pendente | — | and | — | and, ios |
-| C03 Conta vinculada | id-fam | and | — | and, ios |
+| C02 Vínculo pendente | ios | and | — | and, ios |
+| C03 Conta vinculada | id-fam, ios | and | — | and, ios |
 
 ### RF-IDF-MEMBRO-005 — Uso do app pelo dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
 
@@ -174,7 +174,7 @@ Cenário: Dependente não altera dados de outros membros
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 O que o dependente vê | agente, id-fam | — | — | and, ios |
+| C01 O que o dependente vê | agente, id-fam, ios | — | — | and, ios |
 | C02 O que o dependente faz | agente, id-fam | and | — | and, ios |
 | C03 Responsável e dependente alteram o mesmo dado | agente, id-fam | — | — | and, ios |
 | C04 Dependente não altera dados de outros membros | agente, id-fam | — | — | and, ios |
@@ -198,7 +198,7 @@ Cenário: Desvincular
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Desvincular | id-fam | web | — | and, ios, web |
+| C01 Desvincular | id-fam, ios | web | — | and, ios, web |
 
 ### RF-IDF-MEMBRO-007 — Converter perfil de dependente em adulto (decidido em 2026-12-08, PQ-027)
 
@@ -228,7 +228,7 @@ Cenário: Sem transição automática
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Converter com conta vinculada | id-fam | web | — | and, ios, web |
+| C01 Converter com conta vinculada | id-fam, ios | web | — | and, ios, web |
 | C02 Sem conta vinculada | id-fam | web | and, ios, web | — |
 | C03 Sem transição automática | id-fam | — | — | — |
 
@@ -313,7 +313,7 @@ Cenário: Mesma regra no assistente
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Interface esconde ações não permitidas | agente, id-fam | — | — | and, ios, web | — |
+| C01 Interface esconde ações não permitidas | agente, id-fam | ios | — | and, ios, web | — |
 | C02 Servidor recusa mesmo sem a interface | agente, id-fam | and, ios | — | web | nos celulares, pede dois aparelhos ao mesmo tempo |
 | C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web | — |
 

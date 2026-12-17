@@ -14,10 +14,10 @@ const numberFormat = (max: number, grouping = true) => {
   return f;
 };
 
-/** "14", "17,5" (the value of an input or a cell). */
-export const formatNumber = (n: number): string => numberFormat(1, false).format(n);
-/** "14 kg", "6.418 kg". */
-export const formatKg = (kg: number): string => `${numberFormat(1).format(kg)} ${t.health.unitKg}`;
+/** "14", "17,5", "23,75" (the value of an input or a cell): what was typed, up to two decimals (DEC-525). */
+export const formatNumber = (n: number): string => numberFormat(2, false).format(n);
+/** "14 kg", "23,75 kg", "6.418 kg". */
+export const formatKg = (kg: number): string => `${numberFormat(2).format(kg)} ${t.health.unitKg}`;
 
 /** Parses what the person typed ("17,5", "17.5"); null when it is not a number. */
 export function parseNumber(text: string): number | null {

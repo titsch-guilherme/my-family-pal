@@ -14,7 +14,9 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     expect(session.workoutId).toBe('w-pull-1');
     expect(await heading(session.exercises[0]!.exerciseName)).toBeTruthy();
     const progress = screen.getByRole('list', { name: 'Exercícios do treino' });
-    expect(within(progress).getAllByRole('button')).toHaveLength(session.exercises.length);
+    // One segment per exercise and the summary, the last page.
+    expect(within(progress).getAllByRole('button', { name: /^Exercício/ })).toHaveLength(session.exercises.length);
+    expect(within(progress).getByRole('button', { name: 'Última página: resumo do treino' })).toBeTruthy();
     expect(within(progress).getByRole('button', { name: `Exercício 1 de ${session.exercises.length}: ${session.exercises[0]!.exerciseName} (atual)` }).getAttribute('aria-current')).toBe('step');
   });
 
@@ -104,5 +106,47 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     // The service has the session: trying again opens it instead of asking for another one (409).
     await click('Continuar');
     expect(await heading(sessionOf(fake).exercises[0]!.exerciseName)).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C05 Abrir o treino sem iniciar', async () => {
+    const fake = await open('/workouts?workout=w-pull-1');
+    await click(/^Pullover com halter/, 'link');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    expect(sessionOf(fake)).toBeUndefined();
+    const table = screen.getByRole('table', { name: 'Séries de Pullover com halter' });
+    expect(within(table).getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual(['11412', '21412', '31412', '41410']);
+    expect(within(table).queryByRole('textbox')).toBeNull();
+    expect(within(table).queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pausar o treino' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pular exercício' })).toBeNull();
+    // Another exercise of the workout can be seen, still without starting.
+    await click('Próximo exercício');
+    expect(await heading('Rosca direta')).toBeTruthy();
+    expect(sessionOf(fake)).toBeUndefined();
+    await click('Iniciar treino');
+    await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-pull-1'));
+    expect(await heading('Barra fixa')).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Registrar série' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C06 Tocar num exercício com o treino em andamento', async () => {
+    const fake = await open('/workouts/session?state=descanso&workout=w-pull-1&exercise=5');
+    expect(await heading('Puxada na polia')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).current).toBe(4));
+    expect(sessionOf(fake).sessionId).toBe('s-descanso');
+    expect(screen.getByRole('button', { name: 'Pausar o treino' })).toBeTruthy();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C05 Abrir o treino sem iniciar: voltar do detalhe do exercício traz o mesmo treino', async () => {
+    const fake = await open('/workouts/session?workout=w-pull-1&exercise=2');
+    expect(await screen.findByRole('button', { name: 'Iniciar treino' })).toBeTruthy();
+    await click('Próximo exercício');
+    const name = screen.getByRole('heading', { level: 1 }).textContent!;
+    await click(name, 'link');
+    await click('Voltar', 'link');
+    expect(await heading(name)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Iniciar treino' })).toBeTruthy();
+    expect(sessionOf(fake)).toBeUndefined();
   });
 });

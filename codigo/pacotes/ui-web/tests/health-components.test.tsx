@@ -175,3 +175,62 @@ describe('StatGroup e StepProgress', () => {
     expect(screen.getByText('Exercício 2 de 3')).toBeTruthy();
   });
 });
+
+describe('Execução do treino, r23', () => {
+  it('RestTimer em pausa: marca o estado, retoma e oferece guardar o descanso', () => {
+    const onTogglePause = vi.fn();
+    const onKeep = vi.fn();
+    const { container, rerender } = render(
+      <RestTimer label="Descanso em pausa" remainingSeconds={40} totalSeconds={60} ariaLabel="Descanso em pausa em 40 segundos" paused pauseText="Retomar" onTogglePause={onTogglePause} keepText="Usar 1:15 sempre" onKeep={onKeep} />,
+    );
+    expect(container.querySelector('.mfp-rest-timer--paused')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Retomar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Usar 1:15 sempre' }));
+    expect(onTogglePause).toHaveBeenCalledTimes(1);
+    expect(onKeep).toHaveBeenCalledTimes(1);
+    rerender(<RestTimer label="Descanso" remainingSeconds={40} totalSeconds={60} pauseText="Pausar" onTogglePause={onTogglePause} />);
+    expect(container.querySelector('.mfp-rest-timer--paused')).toBeNull();
+    expect(screen.queryByRole('button', { name: /sempre$/ })).toBeNull();
+  });
+
+  it('SetTable remove série ao lado de adicionar; SetRow sem rótulo não tem check', () => {
+    const onRemove = vi.fn();
+    render(
+      <SetTable label="Séries" headers={{ index: 'Série', values: ['Repetições'], done: 'Feita' }} addLabel="Adicionar série" onAdd={() => undefined} removeLabel="Remover série" onRemove={onRemove}>
+        <SetRow index={1} status="pending" cells={[{ value: '6' }]} />
+      </SetTable>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Remover série' }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('img')).toBeNull();
+  });
+
+  it('SetRow avisa quando o teclado fecha, e não quando o foco vai para outro controle', () => {
+    const onDismiss = vi.fn();
+    render(
+      <>
+        <SetRow index={1} status="current" checkLabel="Registrar série 1" onSubmit={() => undefined} onDismiss={onDismiss} cells={[{ value: '14', inputLabel: 'Carga' }, { value: '12', inputLabel: 'Repetições' }]} />
+        <button type="button">Histórico</button>
+      </>,
+    );
+    const load = screen.getByLabelText('Carga');
+    fireEvent.blur(load, { relatedTarget: screen.getByLabelText('Repetições') });
+    const other = screen.getByRole('button', { name: 'Histórico' });
+    fireEvent.pointerDown(other);
+    fireEvent.blur(load);
+    expect(onDismiss).not.toHaveBeenCalled();
+    // A touch on an empty area of the page closes the keyboard.
+    fireEvent.pointerDown(document.body);
+    fireEvent.blur(load);
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('StepProgress mostra a etapa feita em parte e o resumo como última, que pode estar indisponível', () => {
+    const onSelect = vi.fn();
+    const steps = [{ label: 'Ex 1 (2 de 3 séries feitas)', status: 'partial' }, { label: 'Resumo', status: 'pending', summary: true, disabled: true }] as const;
+    const { container } = render(<StepProgress label="Exercícios" onSelect={onSelect} steps={steps} />);
+    expect(container.querySelector('[class*="--partial"]')).toBeTruthy();
+    expect(container.querySelector('[class*="--summary"]')).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Resumo' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});

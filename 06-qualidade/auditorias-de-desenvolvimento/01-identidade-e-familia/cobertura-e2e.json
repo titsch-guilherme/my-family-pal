@@ -1807,8 +1807,9 @@
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "A jornada confere que a pessoa removida perde o acesso, mas não o aviso \"Você não faz mais parte da família\", que o app ainda não mostra nesse caso (backlog, EP-26)."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
@@ -1817,15 +1818,16 @@
       "plataforma": "ios",
       "situacao": "a-cobrir",
       "jornada": "03-convites-com-aceite-pelo-web",
-      "nota": "Jornada do iOS desativada em 2026-12-17 (backlog, EP-26): volta quando o teclado do simulador estiver estável."
+      "nota": "Jornada do iOS desativada em 2026-12-17 (backlog, EP-26): volta quando o teclado do simulador estiver estável. O app ainda não mostra o aviso de removido (backlog, EP-26)."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "03-convites-entre-duas-contas"
+      "situacao": "a-cobrir",
+      "jornada": "03-convites-entre-duas-contas",
+      "nota": "A jornada confere que a pessoa removida perde o acesso, mas não o aviso \"Você não faz mais parte da família\", que o app ainda não mostra nesse caso (backlog, EP-26)."
     },
     {
       "rf": "RF-IDF-FAMILIA-006",

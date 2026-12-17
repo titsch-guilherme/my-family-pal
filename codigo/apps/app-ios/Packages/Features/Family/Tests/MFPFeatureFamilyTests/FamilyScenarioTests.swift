@@ -152,7 +152,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         dependentNotice()
     }
 
-    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 the Member role adds only dependents, without the checkbox (DIV-015)")
+    @Test("(RF-IDF-MEMBRO-001) C03, (RF-IDF-CONVITE-001) C06 the Member role adds only dependents, without the checkbox (DIV-015)")
     func memberAddsDependent() async throws {
         let w = World("u-marina")
         let data = try await list(w)
@@ -347,7 +347,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(removed == "admin-required")
         let after = try await list(w)
         #expect(after.family.name == "Família de Guilherme")
-        #expect(after.members.contains { $0.memberId == "m-pedro2" })
+        #expect(await w.gateway.member("m-pedro2")?.status == .pending)
     }
 }
 

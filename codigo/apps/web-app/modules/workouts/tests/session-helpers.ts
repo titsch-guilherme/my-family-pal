@@ -1,5 +1,6 @@
 // Steps shared by the guided session scenarios (ExecucaoTreino, ResumoTreino) over the fake gateways.
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { expect } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import type { ActiveSession } from '../src/domain/session.ts';
@@ -30,6 +31,26 @@ export const heading = (name: string | RegExp) => screen.findByRole('heading', {
 export async function settle(): Promise<void> {
   await new Promise((r) => setTimeout(r, 0));
   await new Promise((r) => setTimeout(r, 0));
+}
+
+/** A service that logs one set at a time, each when the test says so: `next` answers the oldest one waiting. */
+export function oneByOne(): { readonly edit: (fake: FakeWorkouts) => void; readonly next: () => Promise<void> } {
+  const waiting: Array<() => void> = [];
+  return {
+    edit: (fake) => {
+      const session = fake.session as { -readonly [K in keyof typeof fake.session]: (typeof fake.session)[K] };
+      const logSet = session.logSet.bind(session);
+      session.logSet = async (...args) => {
+        await new Promise<void>((resolve) => waiting.push(resolve));
+        return logSet(...args);
+      };
+    },
+    next: async () => {
+      await waitFor(() => expect(waiting.length).toBeGreaterThan(0));
+      waiting.shift()!();
+      await settle();
+    },
+  };
 }
 
 /** A service that takes its time: logging a set waits for `release` (the screen must not). */

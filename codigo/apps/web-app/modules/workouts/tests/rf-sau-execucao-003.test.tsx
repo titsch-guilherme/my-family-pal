@@ -15,13 +15,23 @@ describe('RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão', () => {
     await click('Adicionar série');
     await waitFor(() => expect(rows()).toHaveLength(4));
     expect(sessionOf(fake).exercises[3]!.sets[3]).toEqual({ reps: 12, loadKg: 14 });
+    // The current set is still the first one: the focus stays where it was.
+    expect(document.activeElement?.tagName).not.toBe('INPUT');
+  });
+
+  it('[RF-SAU-EXECUCAO-003] C01 Acrescentar série: com todas feitas, o foco vai para a carga da nova', async () => {
+    await open('/workouts/session?state=ultimo');
+    await heading('Tríceps corda');
+    expect(screen.queryByRole('button', { name: 'Remover série' })).toBeNull();
+    await click('Adicionar série');
+    expect(document.activeElement).toBe(await screen.findByLabelText('Carga da série 4'));
+    expect(screen.getByRole('button', { name: 'Remover série' })).toBeTruthy();
   });
 
   it('[RF-SAU-EXECUCAO-003] C02 Remover série', async () => {
     const fake = await open('/workouts/session?state=serie');
     await heading('Pullover com halter');
-    await click('Série 3');
-    await click('Remover série 3');
+    await click('Remover série');
     await waitFor(() => expect(rows()).toHaveLength(2));
     expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(await screen.findByText('Série 3 removida.')).toBeTruthy();

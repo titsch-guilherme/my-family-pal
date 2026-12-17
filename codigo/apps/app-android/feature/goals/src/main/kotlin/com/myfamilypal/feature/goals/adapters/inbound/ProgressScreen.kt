@@ -403,7 +403,9 @@ private fun entryErrors(vm: ProgressViewModel, form: EntryForm): Pair<String?, S
 private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean, today: java.time.LocalDate) {
     val (valueError, dateError) = entryErrors(vm, sheet.form)
     val name = metricLabel(metric)
-    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = stringResource(R.string.progress_record_measure, name.withoutUnitSuffix().lowerFirst(locale())), closeLabel = stringResource(R.string.common_close)) {
+    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = stringResource(R.string.progress_record_measure, name.withoutUnitSuffix().lowerFirst(locale())), closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
+        HealthDock(stringResource(R.string.progress_save_entry), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
+    }) {
         SheetForm {
         MfpField(
             label = name.withoutUnitSuffix(),
@@ -437,7 +439,6 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
         }
         }
         SheetDockGap()
-        HealthDock(stringResource(R.string.progress_save_entry), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
     }
 }
 
@@ -450,7 +451,16 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
     val name = metricLabel(metric).withoutUnitSuffix()
     val initial = sheet.initial && goal != null
     val sheetTitle = if (initial) stringResource(R.string.progress_start_entry_title, shortDate(entry.date, loc)) else stringResource(R.string.progress_entry_title, shortDate(entry.date, loc))
-    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = sheetTitle, closeLabel = stringResource(R.string.common_close)) {
+    MfpSheet(onDismiss = vm::closeSheet, dimBehind = false, title = sheetTitle, closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
+        if (!sheet.initial) {
+            HealthDock(
+                stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true,
+                leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry, leadingEnabled = !busy,
+            )
+        } else {
+            HealthDock(stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
+        }
+    }) {
         SheetForm {
         if (initial) {
             Text(stringResource(R.string.progress_start_entry_body, goal!!.title), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
@@ -488,14 +498,6 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
         }
         }
         SheetDockGap()
-        if (!sheet.initial) {
-            HealthDock(
-                stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true,
-                leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry,
-            )
-        } else {
-            HealthDock(stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
-        }
     }
 }
 

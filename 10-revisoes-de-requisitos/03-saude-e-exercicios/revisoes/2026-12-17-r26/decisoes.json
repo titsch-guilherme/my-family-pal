@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-17-r26",
+  "gerado_em": "2026-12-17T08:00:22",
+  "exportado_em": "2026-12-17T12:58:33Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-17 12:58 UTC (\"7. Casos sem captura: A (Tirar a captura e manter o teste mockado)\"), DEC-569. Só mudam RF-SAU-EXECUCAO-002 C04 e RF-SAU-EXECUCAO-004 C03 e C08. O catálogo de textos continua pendente.",
+  "itens": {
+    "CT:RF-SAU-EXECUCAO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2972f0803a41a30c",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-002 · casos de teste",
+      "titulo": "Registrar série"
+    },
+    "CT:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "048845cb0d3baf82",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-004 · casos de teste",
+      "titulo": "Timer de descanso"
+    }
+  }
+}

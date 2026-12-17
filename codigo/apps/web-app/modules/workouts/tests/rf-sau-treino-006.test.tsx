@@ -42,6 +42,8 @@ describe('RF-SAU-TREINO-006', () => {
     expect(nextInWeek([{ weekday: 'wed', workoutId: 'B', time: '18:00' }], '2026-12-08', 19 * 60 + 42)).toMatchObject({ day: { workoutId: 'B' }, inDays: 1 });
     await renderWorkouts('/workouts', { edit: weekly });
     expect(await screen.findByText(/Próximo treino · amanhã 18:00/)).toBeTruthy();
+    // The tab of that workout names its weekday, as in the prototype.
+    expect(screen.getByText('Qua · Puxar 1')).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-006] C03 Folga', async () => {

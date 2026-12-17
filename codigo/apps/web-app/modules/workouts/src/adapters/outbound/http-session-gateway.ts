@@ -10,9 +10,10 @@ import { uiLocale } from '@mfp/web-navigation';
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
+import { pausedMs } from '../../domain/session-pause.ts';
 import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
-import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView } from '../../domain/workouts.ts';
+import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
 import { withTimeZone } from './health-http-client.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -41,6 +42,9 @@ interface WireSession {
   readonly stale: boolean;
   /** Draft revision kept by the service (cr01 SAU-008); absent in answers of an older service. */
   readonly revision?: number;
+  /** Pause of the workout; absent in answers of an older service. */
+  readonly pausedSeconds?: number;
+  readonly pausedAt?: string | null;
 }
 interface WireExerciseDetail {
   readonly exerciseId: string;
@@ -68,6 +72,9 @@ interface DeviceState {
   readonly current?: number;
   readonly rest?: ActiveSession['rest'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
+  /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
+  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged'>>;
+  readonly regrouped?: boolean;
 }
 
 function readDevice(sessionId: string): DeviceState {
@@ -180,6 +187,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
           ...(e.note ? { note: e.note } : {}),
           ...(e.skipped ? { skipped: true } : {}),
           ...(swapped ? { swappedFrom: swapped } : {}),
+          ...device.changed?.[i],
           ...(b ? { best: b } : {}),
           ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
         };
@@ -200,6 +208,9 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       revision: w.revision ?? device.revision,
       ...(device.current !== undefined ? { current: device.current } : {}),
       rest: device.rest ?? null,
+      pausedSeconds: w.pausedSeconds ?? 0,
+      pausedAt: w.pausedAt ?? null,
+      ...(device.regrouped ? { regrouped: true } : {}),
     };
   }
 
@@ -218,13 +229,24 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   }
 
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
-    writeDevice(s.sessionId, { revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, swapped: s.exercises.map((e) => e.swappedFrom ?? null), ...extra });
+    writeDevice(s.sessionId, {
+      revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, swapped: s.exercises.map((e) => e.swappedFrom ?? null),
+      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
+      ...(s.regrouped ? { regrouped: true } : {}),
+      ...extra,
+    });
 
   return {
     async getActiveSession(memberId, call) {
       const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
       if (session) return toSession(session, call);
       return null;
+    },
+    async previewSession(memberId, workoutId, call) {
+      const w = await get<Pick<Workout, 'name' | 'exercises'>>('GetWorkout', { workoutId }, call);
+      const at = new Date().toISOString();
+      const exercises = w.exercises.map((e): WireExercise => ({ ...e, sets: e.sets.map((x, setIndex) => ({ ...x, setIndex })) }));
+      return toSession({ sessionId: `preview-${workoutId}`, memberId, workoutId, workoutName: w.name, startedAt: at, lastActivityAt: at, exercises, recordedBy: memberId, stale: false }, call);
     },
     async startSession(memberId, workoutId, sessionId) {
       // The result is `{ sessionId, revision, exercises }` (x-result of CMD-StartWorkoutSession); the revision starts the draft.
@@ -247,7 +269,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     },
     async saveDraft(session) {
       const draft = (revision: number) =>
-        send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}) });
+        send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}), pausedSeconds: session.pausedSeconds ?? 0, pausedAt: session.pausedAt ?? null });
       let next = { ...session, revision: session.revision + 1 };
       try {
         await draft(next.revision);
@@ -270,6 +292,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         workoutId: session.workoutId,
         startedAt: session.startedAt,
         finishedAt: options.finishedAt,
+        pausedSeconds: Math.round(pausedMs(session, Date.parse(options.finishedAt)) / 1000),
         exercises: wireExercises(session),
         ...(options.note ? { note: options.note } : {}),
         updateWorkout: options.updateWorkout,

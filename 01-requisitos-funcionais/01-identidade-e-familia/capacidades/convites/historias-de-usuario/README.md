@@ -60,8 +60,8 @@ Cenário: Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)
 | C02 Botão principal para adulto | — | — | and, ios, web | and, ios, web |
 | C03 Botão principal para dependente | — | — | and, ios, web | and, ios, web |
 | C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | — | — | and, ios, web | and, ios, web |
-| C05 Nome obrigatório | — | web | — | and, ios, web |
-| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | — | — | — | and, ios, web |
+| C05 Nome obrigatório | — | ios, web | — | and, ios, web |
+| C06 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | ios | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa
 
@@ -93,8 +93,8 @@ Cenário: Falha ao criar o convite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Abrir a folha de compartilhamento | id-fam | — | — | and, ios | — |
-| C02 O app não escolhe canal | — | — | — | and, ios | — |
+| C01 Abrir a folha de compartilhamento | id-fam, ios | — | — | and, ios | — |
+| C02 O app não escolhe canal | ios | — | — | and, ios | — |
 | C03 Falha ao criar o convite | — | and | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-CONVITE-003 — Membro pendente após compartilhar
@@ -122,7 +122,7 @@ Cenário: Folha de compartilhamento fechada sem enviar
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Membro pendente aparece na lista | id-fam | web | and, ios, web | and, ios, web |
-| C02 Folha de compartilhamento fechada sem enviar | — | — | — | and, ios, web |
+| C02 Folha de compartilhamento fechada sem enviar | ios | — | — | and, ios, web |
 
 ### RF-IDF-CONVITE-004 — Abertura do link (decidido em 2026-12-07, PQ-021)
 
@@ -231,7 +231,7 @@ Cenário: Reenviar convite válido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Reenviar convite válido | — | web | — | and, ios, web |
+| C01 Reenviar convite válido | ios | web | — | and, ios, web |
 
 ### RF-IDF-CONVITE-007 — Cancelar convite pendente
 
@@ -456,7 +456,7 @@ Cenário: Conta já participa de família
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Criar convite de vínculo | id-fam | and | — | and, ios | — |
+| C01 Criar convite de vínculo | id-fam, ios | and | — | and, ios | — |
 | C02 Aceitar convite de vínculo | id-fam | ios | — | and | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 | C03 Conta já participa de família | — | ios | — | and | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
